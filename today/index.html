@@ -13,7 +13,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Geologica,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-weight:800;line-height:1.12;margin:0;text-wrap:balance}p{margin:0}
+h1,h2,h3{font-weight:800;line-height:1.12;margin:0;text-wrap:balance}p{margin:0}.nb{white-space:nowrap}
   p,li{text-wrap:pretty}
 h2{font-size:clamp(26px,6vw,36px)}h3{font-size:21px;line-height:1.25}
 button{font:inherit;color:inherit;cursor:pointer}a{color:var(--link);text-underline-offset:3px}
@@ -57,7 +57,7 @@ section{padding-block:clamp(28px,6vw,52px)}
 .pray{background:var(--night);color:#fff}.pray .big{font-size:clamp(20px,5vw,24px);line-height:1.5}
 .pray hr{width:100%;border:0;border-top:1px solid #ffffff40;margin:10px 0}
 .pray article{display:grid;gap:4px;padding-block:6px}#others{scroll-margin-top:20px}.pray h3{color:var(--gold)}.pray .ref{color:#c3d6c8}
-.end .in{display:grid;gap:26px}.end .nx{display:grid;gap:8px}.nav{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}.nav a:not(.btn){display:inline-flex;align-items:center;min-height:44px}.all{display:flex;flex-wrap:wrap;gap:4px 16px}.all a{min-height:44px;display:inline-flex;align-items:center}
+.end .in{display:grid;gap:26px}.end .nx{display:grid;gap:8px}.end summary{cursor:pointer;min-height:44px;padding-block:9px}.nav{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}.nav a:not(.btn){display:inline-flex;align-items:center;min-height:44px}.all{display:flex;flex-wrap:wrap;gap:4px 16px}.all a{min-height:44px;display:inline-flex;align-items:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 24px;border-radius:999px;background:var(--gold);color:#13281b;font-weight:600;text-decoration:none;justify-self:start}
 footer{background:var(--pale);padding-block:28px 40px}footer .in{display:grid;gap:12px;font-size:15px}
 </style>
@@ -126,6 +126,8 @@ foot:['<b>Потрібна допомога просто зараз?</b> Якщ�
 en:{main:'The main point',from:'From Edison',more:'Read more',today:'Today: day',first:'Start from day 1',all:'All days',name:'Today’s reading',day:'Day',read:'Read',ver:'NASB 1995',look:'What it says',gos:'What this means for you',ask:'Think about it',step:'One step for today',pray:'Pray',tog:'Let’s pray for others',next:'Next',prev:'Previous day',nextb:'Next day',grow:'Want to go further?',growp:'12 short lessons about faith in Jesus, free.',growb:'Open “Growing in Christ”',req:'How can we pray for you?',reqp:'Write on Instagram. Your request will not appear on this page.',reqb:'Message @edi2730',
 foot:['<b>Need help right now?</b> If you are in danger, call your local emergency number. In Ukraine, call 112, or «Людина в біді» for support at any hour: 0&nbsp;800&nbsp;210&nbsp;160, free.','If you are under 18, tell a parent or guardian before you write.','English verses: NASB 1995. Ukrainian verses: Огієнко. AI helped to write these texts.']}};
 const $=i=>document.getElementById(i);
+// Keeps a Bible reference such as «Ефесян 2:8–9» on one line.
+const keep=h=>h.replace(/ (?=\d+:\d)/g,'&nbsp;').replace(/\d+:\d+(?:[–-]\d+(?::\d+)?)?[).,;]*/g,'<span class="nb">$&</span>');
 let L='ua';try{L=localStorage.getItem('today-lang')=='en'?'en':'ua'}catch{}
 const last=DAYS[DAYS.length-1],hash=()=>location.hash.match(/^#(?:day-(\d+)|pray)(-pray)?$/)||[];
 const pick=()=>DAYS.find(d=>d.n==hash()[1])||last;
@@ -135,13 +137,13 @@ for(const k of['ua','en'])$('l-'+k).setAttribute('aria-pressed',k==L);
 $('day').textContent=`${t.day} ${D.n} · ${d.ref}`;$('title').textContent=d.title;$('intro').textContent=d.intro;
 $('art').innerHTML=ART[D.art]||ART.house;
 $('start').innerHTML=many?`<a href="#day-${last.n}"${cur(last)}>${t.today} ${last.n}</a><a href="#day-${DAYS[0].n}"${cur(DAYS[0])}>${t.first}</a>`:'';
-$('app').innerHTML=`<section class="vs"><div class="in"><h2>${t.read}</h2>${d.verses.map((v,j)=>`<p><sup>${(d.from||1)+j}</sup>${v}</p>`).join('')}<p class="ref">${d.ref}, ${t.ver}</p></div></section>
+$('app').innerHTML=keep(`<section class="vs"><div class="in"><h2>${t.read}</h2>${d.verses.map((v,j)=>`<p><sup>${(d.from||1)+j}</sup>${v}</p>`).join('')}<p class="ref">${d.ref}, ${t.ver}</p></div></section>
 <section class="main"><div class="in"><h2>${t.main}</h2><p>${d.main}</p></div></section>
 ${d.note?`<section class="note"><div class="in"><h2>${t.from}</h2><p>${d.note}</p></div></section>`:''}
 <section class="more"><details class="in"><summary>${t.more}</summary><div class="pts">${d.points.map(p=>`<article><h3>${p[0]}</h3>${p.slice(1).map(x=>`<p>${x}</p>`).join('')}</article>`).join('')}<article><h3>${t.gos}</h3><p>${d.gospel}</p></article></div><div class="do"><h3>${t.ask}</h3><ol>${d.ask.map(q=>`<li>${q}</li>`).join('')}</ol><div class="step"><h3>${t.step}</h3><p>${d.step}</p></div></div></details></section>
 <section class="pray"><div class="in"><h2>${t.pray}</h2><p class="big">${d.prayer}</p><hr><h2 id="others">${t.tog}</h2>${d.others.map(o=>`<article><h3>${o[0]}</h3><p>${o[1]}</p><p class="ref">${o[2]}</p></article>`).join('')}</div></section>
 <section class="end"><div class="in"><div class="nx"><h3>${t.next}: ${d.next[0]}</h3><p>${d.next[1]}</p>${many?`<div class="nav">${b?`<a class="btn" href="#day-${b.n}">${t.nextb}</a>`:''}${a?`<a href="#day-${a.n}">${t.prev}</a>`:''}</div><details><summary>${t.all}</summary><div class="all">${DAYS.map(x=>`<a href="#day-${x.n}"${cur(x)}>${x.n}. ${x[L].ref}</a>`).join('')}</div></details>`:''}</div>
-<div class="nx"><h3>${t.grow}</h3><p>${t.growp}</p>${out(GROW,t.growb)}</div><div class="nx"><h3>${t.req}</h3><p>${t.reqp}</p>${out(IG,t.reqb)}</div></div></section>`;
+<div class="nx"><h3>${t.grow}</h3><p>${t.growp}</p>${out(GROW,t.growb)}</div><div class="nx"><h3>${t.req}</h3><p>${t.reqp}</p>${out(IG,t.reqb)}</div></div></section>`);
 $('foot').innerHTML=t.foot.map(x=>`<p>${x}</p>`).join('')};
 const land=()=>{if(/pray$/.test(location.hash)&&hash()[0])$('others').scrollIntoView();else scrollTo(0,0)};
 for(const k of['ua','en'])$('l-'+k).onclick=()=>{L=k;try{localStorage.setItem('today-lang',k)}catch{}draw()};
