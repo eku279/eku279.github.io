@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><title>Слово на сьогодні</title>
+<meta name="claude:search" content="A daily Bible reading page in Ukrainian with an English switch, going through the Gospel of John from the beginning. Day 1 is John 1:1–5: the verses, one main point and short prayers, with the fuller study under Read more. A night landscape with one lit house, deep green and gold. Also called a daily devotional or quiet time page.">
+<meta name="description" content="Щодня короткий уривок з Євангелія від Івана і три молитви. · A short reading from the Gospel of John and three prayers each day.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://eku279.github.io/today/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://eku279.github.io/today/"><meta property="og:title" content="Слово на сьогодні"><meta property="og:description" content="Короткий уривок з Євангелія від Івана і три молитви."><meta property="og:image" content="https://eku279.github.io/today/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="artifact-thumbnail" href="share.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;600;800&display=swap">
+<style>
+/* Sister page to Growing in Christ: same type, leaf green and gold; here the field is seen at night, with one lit window. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1f14);--ink:light-dark(#13281b,#eef5e9);--soft:light-dark(#4d6153,#a9bfae);--pale:light-dark(#e6f1dc,#17351f);--night:#0b2a1b;--gold:#f4c443;--link:light-dark(#14482c,#f4c443);--line:light-dark(#cfdfc6,#2b4c35)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 Geologica,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.12;margin:0;text-wrap:balance}p{margin:0}
+h2{font-size:clamp(26px,6vw,36px)}h3{font-size:21px;line-height:1.25}
+button{font:inherit;color:inherit;cursor:pointer}a{color:var(--link);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.in{max-width:760px;margin:auto;padding-inline:max(18px,4vw)}
+section{padding-block:clamp(28px,6vw,52px)}
+.ref{font-size:15px;color:var(--soft)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.hero{background:var(--night);color:#fff;padding:0}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}
+.bar strong{font-weight:800}
+.lang{display:flex;border:2px solid #fff;border-radius:999px;overflow:hidden;flex:none}
+.lang button{border:0;background:none;color:#fff;min-height:44px;padding:0 14px;font-size:15px}
+.lang button[aria-pressed=true]{background:#fff;color:#14482c;font-weight:600}
+.head{display:grid;gap:14px;padding-block:22px 6px}
+.head h1{font-size:clamp(36px,9.4vw,56px);line-height:1.05}.head p{max-width:44ch;font-size:18px}
+.head .day{font-size:16px;color:var(--gold);font-weight:600}
+.start{display:flex;flex-wrap:wrap;gap:10px}.start:empty{display:none}
+.start a{display:inline-flex;align-items:center;min-height:44px;padding:4px 18px;border-radius:999px;border:2px solid #fff;color:#fff;text-decoration:none;font-weight:600;font-size:16px}
+.start a[aria-current]{background:var(--gold);border-color:var(--gold);color:#13281b}
+.art{display:block;width:100%;height:clamp(190px,44vw,380px)}
+</style>
+<header class="hero">
+<div class="in bar"><strong id="name">Слово на сьогодні</strong><div class="lang" role="group" aria-label="Мова / Language"><button id="l-ua" lang="uk" aria-pressed="true">Українська</button><button id="l-en" lang="en" aria-pressed="false">English</button></div></div>
+<div class="in head"><p class="day" id="day"></p><h1 id="title">Світло, яке не згасло</h1><p id="intro"></p><div class="start" id="start"></div></div>
+<svg class="art" id="art" viewBox="0 0 900 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+</header>
+<style>
+.vs p{font-size:clamp(20px,5vw,24px);line-height:1.5}.vs p+p{margin-top:10px}.vs sup{font-size:14px;color:var(--soft);margin-inline-end:6px;line-height:0}
+.vs .ref{font-size:15px!important;margin-top:16px!important}.vs h2,.pts h2{margin-bottom:20px}
+.main{background:var(--gold);color:#13281b}.main .in,.pray .in{display:grid;gap:12px}.main p{font-size:19px;line-height:1.5}
+.note{padding-bottom:0}.note .in{display:grid;gap:10px}.note p{font-size:19px}
+.more{padding-block:18px}.more summary{cursor:pointer;min-height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:600;font-size:19px;list-style:none}
+.more summary::-webkit-details-marker{display:none}.more summary::after{content:"+";font-size:30px;font-weight:400;line-height:1}.more[open] summary::after,.more details[open] summary::after{content:"–"}
+.pts article{border-top:1px solid var(--line);padding-block:20px;display:grid;gap:10px}.do{display:grid;gap:14px;padding-block:6px 18px}
+.do ol{margin:0;padding-inline-start:26px;display:grid;gap:10px}
+.do .step{background:var(--pale);border-radius:20px;padding:20px;display:grid;gap:8px;margin-top:8px}
+.pray{background:var(--night);color:#fff}.pray .big{font-size:clamp(20px,5vw,24px);line-height:1.5}
+.pray hr{width:100%;border:0;border-top:1px solid #ffffff40;margin:10px 0}
+.pray article{display:grid;gap:4px;padding-block:6px}#others{scroll-margin-top:20px}.pray h3{color:var(--gold)}.pray .ref{color:#c3d6c8}
+.end .in{display:grid;gap:26px}.end .nx{display:grid;gap:8px}.nav{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}.nav a:not(.btn){display:inline-flex;align-items:center;min-height:44px}.all{display:flex;flex-wrap:wrap;gap:4px 16px}.all a{min-height:44px;display:inline-flex;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 24px;border-radius:999px;background:var(--gold);color:#13281b;font-weight:600;text-decoration:none;justify-self:start}
+footer{background:var(--pale);padding-block:28px 40px}footer .in{display:grid;gap:12px;font-size:15px}
+</style>
+<main id="app"></main>
+<footer><div class="in" id="foot"></div></footer>
+<script>
+{
+// One entry per day. To add a day, copy the block, raise n, fill in both languages and draw a new picture in ART.
+// note: Edison's own words for that day. Leave it empty and the part does not show.
+// Links: #day-3 opens a day, #pray opens the newest day's prayers, #day-3-pray that day's prayers.
+const DAYS=[{n:1,art:'house',
+ua:{ref:'Івана 1:1–5',title:'Світло, яке не згасло',
+intro:'Перш ніж розповісти, що зробив Ісус, Іван каже, хто Він.',
+verses:['Споконвіку було Слово, а Слово в Бога було, і Бог було Слово.','Воно в Бога було споконвіку.','Усе через Нього повстало, і ніщо, що повстало, не повстало без Нього.','І життя було в Нім, а життя було Світлом людей.','А Світло у темряві світить, і темрява не обгорнула його.'],
+main:'Ісус був ще до створення світу, і Він є Бог. Він став людиною, помер за наші гріхи й воскрес. Темрява не змогла Його здолати. Кожен, хто вірить у Нього, має вічне життя (Івана&nbsp;3:16).',
+note:'',
+points:[['Він уже був, коли все починалося','Біблія починається словами: «На початку Бог створив Небо та землю» (Буття&nbsp;1:1). Іван повертає нас до цього початку.','Слово тоді вже було. Хто це? Трохи далі Іван пояснює: «Слово сталося тілом» (Івана&nbsp;1:14). Це Ісус.','Ісус був із Богом Отцем ще до створення світу, і Він Сам є Бог. Бог один, але Отець і Син не одна й та сама Особа.'],
+['Усе створено через Нього','Зорі, море, твоє життя: усе, що колись почало існувати, створено через Нього. Тому Ісус не належить до створеного. Він Творець. І життя, якого ми шукаємо в успіху, грошах чи стосунках, є в Ньому.'],
+['Його світло світить і сьогодні','Іван пише «світить», у теперішньому часі. Темрява в його Євангелії означає гріх, невіру і смерть. Грецьке слово, яке Огієнко переклав як «обгорнула», може означати «зрозуміла» або «здолала». Люди не зрозуміли Ісуса й розіп’яли Його. На третій день Він воскрес.']],
+gospel:'Ми всі відвернулися від свого Творця. Біблія називає це гріхом. Ісус, вічне Слово, став людиною, помер за наші гріхи й воскрес (1&nbsp;Коринтян&nbsp;15:3–4). Кожен, хто вірить у Нього, має вічне життя (Івана 3:16). Це Божий дар, заслужити його неможливо (Ефесян 2:8–9).',
+ask:['Де я шукаю життя без Ісуса?','Що я ховаю від Його світла?','Що змінюється для мене, якщо Ісус є Бог, а не лише добрий учитель?'],
+step:'Прочитай Івана 1:1–5 уголос двічі. Потім розкажи Ісусові про одну річ, яку зазвичай ховаєш.',
+prayer:'Господи Ісусе, усе створено через Тебе. Прости, що я шукаю життя без Тебе. Освіти те, що я ховаю, і навчи мене довіряти Тобі. Амінь.',
+others:[['За тих, кому важко','Боже, Ти близький до людей із розбитим серцем. Підтримай тих, хто хворіє, сумує або залишився на самоті, і пошли до них когось із допомогою.','Псалом 33:19'],
+['За переслідуваних християн','Господи, багатьом людям віра в Тебе коштує свободи. Зміцни їх і захисти їхні родини.','Євреїв 13:3'],
+['За народи, які ще не чули про Ісуса','Отче, є народи, які ще не чули доброї звістки про Твого Сина. Пошли до них людей, які про Нього розкажуть.','Римлян 10:14']],
+next:['Івана 1:6–8','Іван Христитель приходить розповісти людям про Світло. Це не той Іван, який написав Євангеліє.']},
+en:{ref:'John 1:1–5',title:'The Light that did not go out',
+intro:'Before John tells us what Jesus did, he tells us who He is.',
+verses:['In the beginning was the Word, and the Word was with God, and the Word was God.','He was in the beginning with God.','All things came into being through Him, and apart from Him nothing came into being that has come into being.','In Him was life, and the life was the Light of men.','The Light shines in the darkness, and the darkness did not comprehend it.'],
+main:'Jesus was there before the world was made, and He is God. He became a man, died for our sins and rose again. The darkness could not overpower Him. Everyone who believes in Him has eternal life (John&nbsp;3:16).',
+note:'',
+points:[['He was already there when everything began','The Bible begins: “In the beginning God created the heavens and the earth” (Genesis&nbsp;1:1). John takes us back to that beginning.','The Word was already there. Who is that? A little later John explains: “the Word became flesh” (John&nbsp;1:14). This is Jesus.','Jesus was with God the Father before the world was made, and He Himself is God. There is one God, but the Father and the Son are not the same Person.'],
+['Everything was made through Him','The stars, the sea, your own life: everything that ever began to exist came into being through Him. So Jesus is not one of the things that were made. He is the Maker. And the life we look for in success, money or relationships is in Him.'],
+['His light is still shining today','John writes “shines”, in the present tense. In his Gospel, darkness means sin, unbelief and death. The Greek word translated “comprehend” can also mean “overpower”. People did not understand Jesus, and they crucified Him. On the third day He rose.']],
+gospel:'We have all turned away from our Maker. The Bible calls this sin. Jesus, the eternal Word, became a man, died for our sins and rose again (1&nbsp;Corinthians&nbsp;15:3–4). Everyone who believes in Him has eternal life (John 3:16). It is God’s gift, and no one can earn it (Ephesians 2:8–9).',
+ask:['Where do I look for life without Jesus?','What am I hiding from His light?','What changes for me if Jesus is God, and not only a good teacher?'],
+step:'Read John 1:1–5 aloud twice. Then tell Jesus about one thing you usually hide.',
+prayer:'Lord Jesus, everything was made through You. Forgive me for looking for life without You. Shine on what I hide, and teach me to trust You. Amen.',
+others:[['For people who are struggling','God, You are near to the brokenhearted. Support those who are sick, grieving or alone, and send someone to help them.','Psalm 34:18'],
+['For persecuted Christians','Lord, for many people faith in You costs them their freedom. Strengthen them and protect their families.','Hebrews 13:3'],
+['For peoples who have not yet heard about Jesus','Father, there are peoples who have not yet heard the good news about Your Son. Send people to tell them about Him.','Romans 10:14']],
+next:['John 1:6–8','John the Baptist comes to tell people about the Light. He is not the John who wrote this Gospel.']}}];
+const ART={house:`<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2a1b"/><stop offset="1" stop-color="#1f5a45"/></linearGradient>
+<linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4c443" stop-opacity=".85"/><stop offset="1" stop-color="#f4c443" stop-opacity=".12"/></linearGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0h900v400H0z"/>
+<g fill="#fff"><circle cx="70" cy="52" r="2"/><circle cx="160" cy="112" r="1.6"/><circle cx="238" cy="38" r="2.4"/><circle cx="318" cy="96" r="1.6"/><circle cx="372" cy="30" r="1.8"/><circle cx="448" cy="74" r="1.6"/><circle cx="530" cy="36" r="2.2"/><circle cx="604" cy="104" r="1.6"/><circle cx="676" cy="48" r="1.8"/><circle cx="752" cy="92" r="2.2"/><circle cx="836" cy="40" r="1.6"/></g>
+<path fill="#1a4c39" d="M0 214c120-46 210-40 330-10s210 14 330-14 170-14 240 6v204H0z"/>
+<path fill="#123c2b" d="M0 262c140-34 260-24 390-2s300 14 510-24v164H0z"/>
+<!-- light from the doorway and window falls on the path -->
+<path fill="url(#beam)" d="M436 268h34c6 50 60 86 150 132H318c70-46 114-82 118-132z"/>
+<!-- house -->
+<path fill="#071c12" d="M352 190h168v80H352z"/><path fill="#0a2618" d="M332 194l42-56h124l42 56z"/><path fill="#071c12" d="M470 118h20v34h-20z"/>
+<path fill="#f4c443" d="M436 212h34v58h-34z"/><path fill="#f4c443" d="M374 212h38v30h-38z"/>
+<path stroke="#071c12" stroke-width="3" d="M393 212v30M374 227h38" fill="none"/>
+<path fill="#ffe9a8" d="M436 212h8v58h-8zM374 212h6v30h-6z"/>
+<!-- near field -->
+<path fill="#0a2618" d="M0 330c90-26 200-22 330 10-20 20-34 38-40 60H0zM900 312c-110-10-200 0-300 28 30 20 52 40 62 60h238z"/>
+<g stroke="#0a2618" stroke-width="4" stroke-linecap="round" fill="none"><path d="M36 336c4-26 2-44-6-62M74 332c2-30 8-48 18-62M116 330c0-26-4-44-12-58M806 316c-2-28 2-46 12-60M846 316c0-26-6-46-16-60M880 318c2-26 0-42-4-54"/></g>
+<g fill="#0a2618"><ellipse cx="29" cy="262" rx="7" ry="20" transform="rotate(-14 29 262)"/><ellipse cx="96" cy="258" rx="7" ry="20" transform="rotate(20 96 258)"/><ellipse cx="102" cy="260" rx="7" ry="20" transform="rotate(-16 102 260)"/><ellipse cx="822" cy="244" rx="7" ry="20" transform="rotate(20 822 244)"/><ellipse cx="827" cy="244" rx="7" ry="20" transform="rotate(-18 827 244)"/><ellipse cx="875" cy="252" rx="7" ry="20" transform="rotate(-8 875 252)"/></g>`};
+const IG='https://www.instagram.com/edi2730/',GROW='https://eku279.github.io/growing/';
+const T={ua:{main:'Головне',from:'Від Едісона',more:'Читати більше',today:'Сьогодні: день',first:'Почати з дня 1',all:'Усі дні',name:'Слово на сьогодні',day:'День',read:'Прочитай',ver:'переклад Огієнка',look:'Що тут сказано',gos:'Що це означає для тебе',ask:'Подумай',step:'Один крок на сьогодні',pray:'Помолися',tog:'Помолімося за інших',next:'Далі',prev:'Попередній день',nextb:'Наступний день',grow:'Хочеш піти далі?',growp:'12 коротких уроків про віру в Ісуса, безкоштовно.',growb:'Відкрити «Рости у Христі»',req:'За що помолитися за тебе?',reqp:'Напиши в Instagram. Твоє прохання не з’явиться на цій сторінці.',reqb:'Написати @edi2730',
+foot:['<b>Потрібна допомога просто зараз?</b> Якщо ти в небезпеці, дзвони 112. «Людина в біді»: 0&nbsp;800&nbsp;210&nbsp;160, цілодобово, безкоштовно.','Якщо тобі немає 18, спершу скажи батькам або опікунам, що хочеш написати.','Українські вірші: переклад Огієнка. Англійські: NASB 1995. Ці тексти створено за допомогою ШІ.']},
+en:{main:'The main point',from:'From Edison',more:'Read more',today:'Today: day',first:'Start from day 1',all:'All days',name:'Today’s reading',day:'Day',read:'Read',ver:'NASB 1995',look:'What it says',gos:'What this means for you',ask:'Think about it',step:'One step for today',pray:'Pray',tog:'Let’s pray for others',next:'Next',prev:'Previous day',nextb:'Next day',grow:'Want to go further?',growp:'12 short lessons about faith in Jesus, free.',growb:'Open “Growing in Christ”',req:'How can we pray for you?',reqp:'Write on Instagram. Your request will not appear on this page.',reqb:'Message @edi2730',
+foot:['<b>Need help right now?</b> If you are in danger, call your local emergency number. In Ukraine, call 112, or «Людина в біді» for support at any hour: 0&nbsp;800&nbsp;210&nbsp;160, free.','If you are under 18, tell a parent or guardian before you write.','English verses: NASB 1995. Ukrainian verses: Огієнко. AI helped to write these texts.']}};
+const $=i=>document.getElementById(i);
+let L='ua';try{L=localStorage.getItem('today-lang')=='en'?'en':'ua'}catch{}
+const last=DAYS[DAYS.length-1],hash=()=>location.hash.match(/^#(?:day-(\d+)|pray)(-pray)?$/)||[];
+const pick=()=>DAYS.find(d=>d.n==hash()[1])||last;
+const draw=()=>{const D=pick(),d=D[L],t=T[L],i=DAYS.indexOf(D),a=DAYS[i-1],b=DAYS[i+1],many=DAYS.length>1,out=(u,x)=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${x}</a>`,cur=x=>x==D?' aria-current="page"':'';
+document.documentElement.lang=L=='ua'?'uk':'en';document.title=t.name;$('name').textContent=t.name;
+for(const k of['ua','en'])$('l-'+k).setAttribute('aria-pressed',k==L);
+$('day').textContent=`${t.day} ${D.n} · ${d.ref}`;$('title').textContent=d.title;$('intro').textContent=d.intro;
+$('art').innerHTML=ART[D.art]||ART.house;
+$('start').innerHTML=many?`<a href="#day-${last.n}"${cur(last)}>${t.today} ${last.n}</a><a href="#day-${DAYS[0].n}"${cur(DAYS[0])}>${t.first}</a>`:'';
+$('app').innerHTML=`<section class="vs"><div class="in"><h2>${t.read}</h2>${d.verses.map((v,j)=>`<p><sup>${(d.from||1)+j}</sup>${v}</p>`).join('')}<p class="ref">${d.ref}, ${t.ver}</p></div></section>
+<section class="main"><div class="in"><h2>${t.main}</h2><p>${d.main}</p></div></section>
+${d.note?`<section class="note"><div class="in"><h2>${t.from}</h2><p>${d.note}</p></div></section>`:''}
+<section class="more"><details class="in"><summary>${t.more}</summary><div class="pts">${d.points.map(p=>`<article><h3>${p[0]}</h3>${p.slice(1).map(x=>`<p>${x}</p>`).join('')}</article>`).join('')}<article><h3>${t.gos}</h3><p>${d.gospel}</p></article></div><div class="do"><h3>${t.ask}</h3><ol>${d.ask.map(q=>`<li>${q}</li>`).join('')}</ol><div class="step"><h3>${t.step}</h3><p>${d.step}</p></div></div></details></section>
+<section class="pray"><div class="in"><h2>${t.pray}</h2><p class="big">${d.prayer}</p><hr><h2 id="others">${t.tog}</h2>${d.others.map(o=>`<article><h3>${o[0]}</h3><p>${o[1]}</p><p class="ref">${o[2]}</p></article>`).join('')}</div></section>
+<section class="end"><div class="in"><div class="nx"><h3>${t.next}: ${d.next[0]}</h3><p>${d.next[1]}</p>${many?`<div class="nav">${b?`<a class="btn" href="#day-${b.n}">${t.nextb}</a>`:''}${a?`<a href="#day-${a.n}">${t.prev}</a>`:''}</div><details><summary>${t.all}</summary><div class="all">${DAYS.map(x=>`<a href="#day-${x.n}"${cur(x)}>${x.n}. ${x[L].ref}</a>`).join('')}</div></details>`:''}</div>
+<div class="nx"><h3>${t.grow}</h3><p>${t.growp}</p>${out(GROW,t.growb)}</div><div class="nx"><h3>${t.req}</h3><p>${t.reqp}</p>${out(IG,t.reqb)}</div></div></section>`;
+$('foot').innerHTML=t.foot.map(x=>`<p>${x}</p>`).join('')};
+const land=()=>{if(/pray$/.test(location.hash)&&hash()[0])$('others').scrollIntoView();else scrollTo(0,0)};
+for(const k of['ua','en'])$('l-'+k).onclick=()=>{L=k;try{localStorage.setItem('today-lang',k)}catch{}draw()};
+addEventListener('hashchange',()=>{draw();land()});draw();if(location.hash)land();document.fonts?.ready.then(()=>{if(/pray$/.test(location.hash)&&scrollY)land()});
+}
+</script></body></html>
