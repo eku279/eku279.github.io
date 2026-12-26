@@ -1,0 +1,29 @@
+# 敖德萨音乐留学生指南 / Studying Music in Odesa
+
+写给来乌克兰敖德萨学音乐的中国学生：来之前要想清楚什么，到了以后先办什么，战争时期每天怎么过。中文和英文。
+
+A guide for Chinese students coming to Odesa, Ukraine, to study music: what to think through first, what to do on arrival, and how to live here in wartime. Chinese and English.
+
+**打开 / Open: https://eku279.github.io/odesa/** (English: https://eku279.github.io/odesa/?l=en)
+
+> 中国驻乌克兰大使馆目前提醒中国公民暂勿来乌（2026年12月11日）。请先看指南的第一部分。
+>
+> The Chinese Embassy currently advises Chinese citizens not to come to Ukraine (11 December 2026). Read the first section of the guide before anything else.
+
+## 内容 / Contents
+
+- 来之前：该不该来、签证和文件、行李、路线 / Before you come: deciding, visa and papers, packing, the route
+- 刚到：头两个月、住处、钱 / On arrival: the first two months, housing, money
+- 战时安全：空袭警报、不能做的事、停电停水、应急包 / Wartime safety: alerts, rules, outages, go-bag
+- 学习和生活：音乐学院、日常、与人相处、骗局、身心健康 / Study and life: the academy, daily life, people, scams, health
+- 随身工具：乌克兰语句子、急救卡 / Tools: Ukrainian phrases to show, an emergency card
+
+## 说明 / Notes
+
+最后核对：2026年12月26日。带数字的内容在页面底部有来源，其余是一般性建议。由AI（Claude）协助整理，另一个AI（Gemini）看过主要的中文内容；没有经过律师或移民官员审核。
+
+Last checked: 26 December 2026. Numbered statements have a source at the bottom of the page; the rest is general advice. Written with the help of AI (Claude), and a second AI (Gemini) reviewed most of the Chinese text. No lawyer or migration officer has checked it.
+
+有错误或补充，请在 [Issues](https://github.com/eku279/eku279.github.io/issues) 留言。 / Corrections and additions are welcome in [Issues](https://github.com/eku279/eku279.github.io/issues).
+
+网页是一个文件（`index.html`），保存后没有网也能打开。 / The page is a single file (`index.html`) and works offline once saved.
