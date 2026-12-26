@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="uk" data-lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Резюме разом</title>
+<meta name="description" content="Безкоштовна сторінка для волонтерів: прості запитання, готове резюме, повідомлення роботодавцю та підготовка до співбесіди.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@600;800&family=Golos+Text:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0d12);--ink:light-dark(#2a1017,#fbeef0);--cherry:light-dark(#8f1836,#7a1530);--link:light-dark(#8f1836,#ffb3c2);--wheat:#f4b93a;--soft:light-dark(#fdeef0,#2c151c);--line:light-dark(#b98a95,#8a5663)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Geologica,system-ui,sans-serif;line-height:1.12;margin:0;text-wrap:balance}
+h2{font-size:clamp(24px,4vw,32px)}h3{font-size:19px}p{margin:8px 0 0;max-width:66ch}a{color:var(--link)}
+.band{padding:clamp(28px,4vw,52px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--wheat);outline-offset:2px}
+html:not([data-lang=en]) e-n,html[data-lang=en] u-a,[hidden]{display:none!important}
+.main{border:0;border-radius:12px;background:var(--wheat);color:#2a1017;font-weight:600;padding:10px 20px;min-height:52px}
+.sec{border:1.5px solid var(--line);border-radius:12px;background:none;padding:8px 16px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--cherry);color:#fff;padding-bottom:0!important}
+.top{display:flex;gap:16px;justify-content:space-between;align-items:start}
+h1{font-size:clamp(32px,5.4vw,52px);font-weight:800}header p{font-size:18px}
+#lang{background:none;border:2px solid #fff;border-radius:999px;padding:0 16px;flex:none;font-size:15px}
+.priv{font-size:16px;font-weight:600}
+.tabs{display:flex;gap:6px;margin-top:24px;flex-wrap:wrap}
+.tabs button{border:0;border-radius:12px 12px 0 0;padding:0 18px;background:rgba(255,255,255,.15);color:#fff;font-weight:600}
+.tabs [aria-selected=true]{background:var(--bg);color:var(--ink)}
+@media(max-width:760px){.tabs{gap:8px;padding-bottom:20px}.tabs button{border-radius:12px;padding:0 14px;font-size:16px}}
+</style>
+<header class="band"><div class="in">
+  <div class="top"><h1><u-a>Резюме разом</u-a><e-n>A résumé, together</e-n></h1><button id="lang" type="button">English</button></div>
+  <p><u-a>Сядьте поруч із людиною, яка шукає роботу. Ставте прості запитання, записуйте відповіді, і за одну зустріч будуть готові резюме та лист роботодавцю.</u-a><e-n>Sit beside someone who is looking for work. Ask simple questions, write down the answers, and one meeting gives you a résumé and a message to the employer. The documents themselves stay in Ukrainian.</e-n></p>
+  <p class="priv"><u-a>Сторінка нікуди не надсилає й не зберігає того, що ви пишете. Закриєте її, і дані зникнуть. Завантажений файл Word залишиться на пристрої.</u-a><e-n>This page doesn't send or save what you type. Close it and the data is gone. A downloaded Word file stays on the device.</e-n></p>
+  <div class="tabs" role="tablist" id="tabs"></div>
+</div></header>
+
+<style>
+.tool{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:32px;align-items:start}
+.step>h2{margin-bottom:6px}.step>p{margin-bottom:18px}
+label,.lab{display:block;font-weight:600;font-size:16px;margin-bottom:14px}label small,.lab small{display:block;font-weight:400;font-size:14.5px}
+input:not([type=checkbox]),textarea,select{display:block;width:100%;margin-top:5px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-weight:400;min-height:46px}
+textarea{min-height:92px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
+.chips button{border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:7px 13px;font-size:15.5px;text-align:left;font-weight:400;line-height:1.3}
+.chips button[aria-pressed=true]{background:var(--cherry);border-color:var(--cherry);color:#fff}
+.job{background:var(--soft);border-radius:16px;padding:18px;margin-bottom:16px}
+.job .top{align-items:center;margin-bottom:10px}
+.yrs{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.now{display:flex;gap:10px;align-items:center;min-height:44px;margin:-6px 0 8px;font-weight:400}.now input{width:22px;height:22px;accent-color:#8f1836;flex:none}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.side{position:sticky;top:16px}
+.cap{font-size:15px;margin:0 0 8px;font-weight:600}
+.paper{background:#fff;color:#1d1a1b;color-scheme:light;border:1px solid #cbb6bb;box-shadow:0 10px 26px rgba(60,10,25,.16);padding:clamp(20px,3.4vw,34px);font-size:14.5px;line-height:1.45;min-height:420px;overflow-wrap:anywhere}
+.paper.ghost{color:#6b6064}
+.paper h2{font-size:25px;margin:0 0 4px}.paper h3{font-size:15.5px;margin:16px 0 4px;padding-bottom:3px;border-bottom:1.5px solid #8f1836}
+.paper p{margin:2px 0}.paper ul{margin:3px 0 8px;padding-left:19px}.paper b{font-weight:600}
+@media(max-width:860px){.tool{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+</style>
+<main class="band"><div class="in tool">
+<div>
+  <section class="step" id="s0">
+    <h2><u-a>Про людину</u-a><e-n>About the person</e-n></h2>
+    <p><u-a>Жирні запитання читайте вголос, дрібний текст призначено вам. Вік, сімейний стан, діагнози й фото в резюме не потрібні.</u-a><e-n>Read the bold questions aloud; the small text is for you. Age, family status, diagnoses and a photo aren't needed on a résumé.</e-n></p>
+    <div class="two">
+      <label><u-a>Ім'я та прізвище</u-a><e-n>First and last name</e-n><input id="name" data-k="name" autocomplete="off"></label>
+      <label><u-a>Місто або район</u-a><e-n>City or district</e-n><small><u-a>Де живете зараз, без вулиці й будинку</u-a><e-n>Where you live now, no street address</e-n></small><input id="city" data-k="city" autocomplete="off" placeholder="Одеса, Таїрова"></label>
+      <label><u-a>Телефон</u-a><e-n>Phone</e-n><small><u-a>Номер, на який справді відповідаєте</u-a><e-n>A number you really answer</e-n></small><input id="phone" data-k="phone" type="tel" autocomplete="off" placeholder="+380…"></label>
+      <label><u-a>Email (якщо є)</u-a><e-n>Email (if any)</e-n><input id="mail" data-k="mail" type="email" autocomplete="off"></label>
+    </div>
+    <label><u-a>Яку роботу шукаєте?</u-a><e-n>What job are you looking for?</e-n><small><u-a>Одна професія на одне резюме. Для іншої роботи зробіть друге.</u-a><e-n>One occupation per résumé. Make a second one for a different job.</e-n></small><input id="goal" data-k="goal" autocomplete="off" placeholder="Кухар"></label>
+    <div class="lab"><u-a>Як можете працювати?</u-a><e-n>How can you work?</e-n></div><div class="chips" id="modes"></div>
+    <label><u-a>За що вас цінували на роботі?</u-a><e-n>What did people value you for at work?</e-n><small><u-a>Одне-два речення словами самої людини. Можна пропустити.</u-a><e-n>One or two sentences in the person's own words. Optional.</e-n></small><textarea autocomplete="off" id="about" data-k="about" placeholder="За десять років жодного разу не зірвали обід. Новачків ставили вчитися до мене."></textarea></label>
+  </section>
+  <section class="step" id="s1" hidden>
+    <h2><u-a>Досвід</u-a><e-n>Experience</e-n></h2>
+    <p><u-a>Почніть з останнього місця. Досить двох-трьох, але серед них має бути основна професія. Догляд за рідними та волонтерство теж досвід.</u-a><e-n>Start with the latest job. Two or three are enough, but include the main occupation. Caring for family and volunteering count too.</e-n></p>
+    <div id="jobs"></div>
+    <div class="nav" style="margin-top:0"><button type="button" class="sec" id="addw"><u-a>Додати роботу</u-a><e-n>Add a job</e-n></button><button type="button" class="sec" id="addh"><u-a>Додати догляд або волонтерство</u-a><e-n>Add caregiving or volunteering</e-n></button></div>
+  </section>
+  <section class="step" id="s2" hidden>
+    <h2><u-a>Навички та освіта</u-a><e-n>Skills and education</e-n></h2>
+    <p><u-a>Позначайте лише те, що людина справді вміє. Про це запитають на співбесіді.</u-a><e-n>Mark only what the person can really do. The interviewer will ask.</e-n></p>
+    <div class="chips" id="skills"></div>
+    <label><u-a>Інші навички</u-a><e-n>Other skills</e-n><small><u-a>Кожна з нового рядка</u-a><e-n>One per line</e-n></small><textarea autocomplete="off" id="skx" data-k="skx"></textarea></label>
+    <label><u-a>Освіта й курси</u-a><e-n>Education and courses</e-n><small><u-a>Кожен запис з нового рядка: що і де вивчали</u-a><e-n>One per line: what and where</e-n></small><textarea autocomplete="off" id="edu" data-k="edu" placeholder="Кухар-кондитер, Одеське професійне училище"></textarea></label>
+  </section>
+  <section class="step" id="s3" hidden>
+    <h2><u-a>Резюме та лист</u-a><e-n>Résumé and message</e-n></h2>
+    <div id="check"></div>
+    <div class="nav"><button type="button" class="main" id="word"><u-a>Завантажити Word</u-a><e-n>Download Word</e-n></button><button type="button" class="sec" id="copyr"><u-a>Скопіювати резюме</u-a><e-n>Copy the résumé</e-n></button><button type="button" class="sec" id="print"><u-a>Друк або PDF</u-a><e-n>Print or PDF</e-n></button></div>
+    <p id="msg" role="status" style="min-height:26px;font-weight:600"></p>
+    <h3 style="margin:14px 0 10px"><u-a>Повідомлення роботодавцю</u-a><e-n>Message to the employer</e-n></h3>
+    <div class="two">
+      <label><u-a>Назва вакансії</u-a><e-n>Job title in the ad</e-n><input id="vac" data-k="vac" autocomplete="off"></label>
+      <label><u-a>Компанія (якщо відома)</u-a><e-n>Company (if known)</e-n><input id="firm" data-k="firm" autocomplete="off"></label>
+    </div>
+    <div class="out" id="letter"></div><p style="margin:0 0 10px;font-size:15px"><u-a>Перш ніж надсилати, прикріпіть файл Word. Якщо надсилаєте без нього, приберіть слова «Резюме додаю».</u-a><e-n>Attach the Word file before sending. If you send without it, remove the words «Резюме додаю» ("My résumé is attached").</e-n></p><button type="button" class="sec" id="copyl"><u-a>Скопіювати повідомлення</u-a><e-n>Copy the message</e-n></button>
+    <h3 style="margin:24px 0 10px"><u-a>Якщо телефонуєте</u-a><e-n>If you phone</e-n></h3>
+    <div class="out" id="call"></div>
+    <details><summary><u-a>Покращити текст за допомогою ШІ (за бажанням)</u-a><e-n>Improve the wording with AI (optional)</e-n></summary>
+      <p><u-a>Сторінка не додає в запит полів з іменем, контактами й місцями роботи. Але особисте могло потрапити в опис справ. Прочитайте запит і приберіть його, перш ніж вставляти в чат.</u-a><e-n>The page leaves the name, contact and workplace fields out of the request. Personal details may still be in the descriptions, so read it and remove them before pasting it into a chat.</e-n></p>
+      <div class="out" id="ai"></div><button type="button" class="sec" id="copya"><u-a>Скопіювати запит</u-a><e-n>Copy the request</e-n></button></details>
+  </section>
+  <section class="step" id="s4" hidden>
+    <h2><u-a>Співбесіда</u-a><e-n>Interview</e-n></h2>
+    <p><u-a>Помічник читає запитання вголос, людина відповідає. Пройдіть список двічі: вдруге відповідати легше.</u-a><e-n>The helper reads each question aloud and the person answers. Go through the list twice: the second time is easier.</e-n></p>
+    <div id="qa"></div>
+  </section>
+  <div class="nav"><button type="button" class="main" id="next"></button><button type="button" class="sec" id="wipe"><u-a>Очистити все</u-a><e-n>Clear everything</e-n></button></div>
+  <div id="sure" hidden class="job" style="margin-top:12px"><b><u-a>Стерти всі дані на цій сторінці?</u-a><e-n>Erase everything on this page?</e-n></b><p><u-a>На спільному комп'ютері видаліть і файл Word із завантажень та кошика.</u-a><e-n>On a shared computer, also delete the Word file from Downloads and the bin.</e-n></p><div class="nav" style="margin-top:10px"><button type="button" class="main" id="yes"><u-a>Так, стерти</u-a><e-n>Yes, erase</e-n></button><button type="button" class="sec" id="no"><u-a>Ні</u-a><e-n>No</e-n></button></div></div>
+</div>
+<aside class="side"><p class="cap" id="cap"></p><div class="paper" id="paper" lang="uk"></div></aside>
+</div></main>
+
+<style>
+.out{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--soft);border-radius:14px;padding:16px;font-size:16px;margin-bottom:10px}
+details{margin-top:24px}summary{cursor:pointer;font-weight:600;min-height:44px;padding-top:9px}details .out{margin-top:12px;font-size:15px}
+#check{margin-top:10px}#check ul{margin:8px 0 0;padding-left:22px}#check .warn{background:var(--wheat);color:#2a1017;border-radius:14px;padding:14px 16px}
+#check .ok{font-weight:600}
+#qa div{padding:14px 0;border-top:1.5px solid var(--line)}#qa p{margin-top:4px;font-size:16px}
+</style>
+
+<style>
+.help{background:var(--cherry);color:#fff}.help .in,.never .in,.find .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:22px 36px}
+.plan{display:grid;gap:8px}.plan div{display:grid;grid-template-columns:62px minmax(0,1fr);gap:12px;align-items:baseline}.plan b{font-size:18px}
+.help ul,.never ul{margin:12px 0 0;padding-left:22px}li{margin-bottom:6px}
+.never{background:var(--wheat);color:#2a1017}.never a{color:inherit;font-weight:600}
+.find .links div{padding:12px 0;border-top:1.5px solid var(--line)}.find .links a{font-weight:600;font-size:18px;display:inline-block;padding:5px 0}.find .links p{margin:0;font-size:16px}
+footer{font-size:15px;padding-top:0!important}
+@media(max-width:760px){.help .in,.never .in,.find .in{grid-template-columns:minmax(0,1fr)}}
+@media print{body>*:not(main),.tool>div:first-child,.cap{display:none!important}.band{padding:0}.tool{display:block}.paper{border:0;box-shadow:none;padding:0;font-size:11pt}.paper li,.paper p{break-inside:avoid}@page{margin:18mm}}
+</style>
+<section class="band help"><div class="in">
+  <div><h2><u-a>Одна зустріч на 45 хвилин</u-a><e-n>One 45-minute meeting</e-n></h2>
+    <ul>
+      <li><u-a>Записуйте словами людини. Не прикрашайте й не дописуйте.</u-a><e-n>Write in the person's own words. Don't embellish or add.</e-n></li>
+      <li><u-a>Не розпитуйте про війну, втрати чи причини переїзду. Для резюме це не потрібно.</u-a><e-n>Don't ask about the war, losses or why they moved. A résumé doesn't need it.</e-n></li>
+      <li><u-a>Не обіцяйте роботу. Обіцяйте допомогу з наступним кроком.</u-a><e-n>Don't promise a job. Promise help with the next step.</e-n></li>
+      <li><u-a>Куди надсилати резюме, вирішує сама людина.</u-a><e-n>The person decides where to apply.</e-n></li>
+      <li><u-a>Віддайте людині файл Word: його можна буде змінити для іншої вакансії. Потім видаліть його зі свого пристрою та з кошика й натисніть «Очистити все».</u-a><e-n>Give the person the Word file so it can be changed for another job. Then delete it from your device and the bin, and press "Clear everything".</e-n></li>
+    </ul></div>
+  <div class="plan" id="plan"></div>
+</div></section>
+<section class="band never"><div class="in">
+  <h2><u-a>Коли вакансія схожа на обман</u-a><e-n>When a job ad looks like a scam</e-n></h2>
+  <div><ul style="margin:0">
+    <li><u-a>Просять заплатити за навчання, документи чи «бронювання місця».</u-a><e-n>They ask you to pay for training, papers or "holding the place".</e-n></li>
+    <li><u-a>Ще до розмови хочуть фото паспорта, дані картки або код з SMS.</u-a><e-n>Before any conversation they want a passport photo, card details or an SMS code.</e-n></li>
+    <li><u-a>Пропонують переказувати гроші через вашу картку або передавати пакунки невідомо від кого.</u-a><e-n>They want you to move money through your card or pass on packages from strangers.</e-n></li>
+    <li><u-a>Обіцяють великі гроші, але не кажуть назви компанії та адреси.</u-a><e-n>They promise big money but give no company name or address.</e-n></li>
+  </ul>
+  <p><a href="https://cyberpolice.gov.ua/article/yak-shaxrayi-obmanyuyut-proponuyuchy-robotu-816/" target="_blank" rel="noopener"><u-a>Поради кіберполіції</u-a><e-n>Cyberpolice advice (Ukrainian)</e-n></a></p>
+  <p><u-a>Кличуть працювати за кордон? Спершу зателефонуйте з мобільного на безкоштовну гарячу лінію <b>527</b>: там консультують, як перевірити пропозицію.</u-a><e-n>Invited to work abroad? First call the free hotline <b>527</b> from a mobile phone: they advise on how to check the offer.</e-n></p></div>
+</div></section>
+<section class="band find"><div class="in">
+  <div><h2><u-a>Де шукати роботу</u-a><e-n>Where to look</e-n></h2><p><u-a>Якщо людина готова, надішліть перший відгук разом. Для місцевих кафе, магазинів і шкіл роздрукуйте кілька резюме. Домовтеся, коли зателефонуєте одне одному.</u-a><e-n>If the person is ready, send the first application together. Print a few copies for local cafés, shops and schools. Agree on when you'll call each other.</e-n></p></div>
+  <div class="links" id="links"></div>
+</div></section>
+<footer class="band"><div class="in"><u-a>Безкоштовно для церков, волонтерів та громад. Це пробна версія: якщо щось незрозуміло, скажіть тому, хто дав вам посилання.</u-a><e-n>Free for churches, volunteers and communities. This is a trial version: if something is unclear, tell whoever gave you the link.</e-n></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),T=(u,e)=>`<u-a>${u}</u-a><e-n>${e}</e-n>`;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const en=()=>document.documentElement.dataset.lang==='en';
+const YEAR=new Date().getFullYear();
+const blank=()=>({name:'',city:'',phone:'',mail:'',goal:'',about:'',skx:'',edu:'',vac:'',firm:'',modes:[],skills:[],jobs:[job('work')]});
+const job=kind=>({kind,t:'',w:'',from:'',to:'',now:false,cat:kind==='home'?'home':'',d:[],x:''});
+let S,step=0;
+const TABS=[['Про людину','Person'],['Досвід','Experience'],['Навички','Skills'],['Резюме та лист','Résumé and message'],['Співбесіда','Interview']];
+const MODES=[['повний день','full day'],['неповний день','part-time'],['позмінно','shifts'],['у вихідні','weekends'],['у нічні зміни','night shifts'],['віддалено','remote'],['з проживанням','with housing']];
+const SKILLS=[['Посвідчення водія, категорія B','Driving licence B'],['Посвідчення водія, категорія C','Driving licence C'],['Посвідчення водія навантажувача','Forklift licence'],['Особиста медична книжка','Medical record book'],['Робота з касою й терміналом','Till and card terminal'],['Word і Excel','Word and Excel'],['Електронна пошта й месенджери','Email and messengers'],['Українська: вільно','Ukrainian: fluent'],['Українська: розмовна','Ukrainian: conversational'],['Англійська: базова','English: basic'],['Англійська: розмовна','English: conversational'],['Навчання новачків','Training newcomers'],['Робота в команді','Teamwork']];
+const CATS={
+kitchen:['Кухня','Kitchen',[['Приготування перших і других страв','Soups and main courses'],['Підготовка й нарізання продуктів','Food prep'],['Випікання хліба, пирогів і десертів','Baking'],['Складання меню й розрахунок продуктів','Menus and quantities'],['Дотримання санітарних норм','Hygiene rules']]],
+trade:['Торгівля','Shop',[['Обслуговування покупців','Serving customers'],['Робота з касою й терміналом','Till and card terminal'],['Викладання товару','Stocking shelves'],['Приймання товару й перевірка термінів придатності','Receiving goods, expiry dates'],['Інвентаризація','Stocktaking']]],
+clean:['Прибирання','Cleaning',[['Прибирання приміщень','Cleaning rooms'],['Миття вікон і підлоги','Windows and floors'],['Прибирання території','Cleaning the grounds'],['Прання й прасування','Washing and ironing'],['Облік мийних засобів','Tracking supplies']]],
+drive:['Водій','Driver',[['Перевезення вантажів','Carrying goods'],['Перевезення пасажирів','Carrying passengers'],['Доставка замовлень','Deliveries'],['Планування маршруту','Route planning'],['Дрібний ремонт автомобіля','Small car repairs']]],
+store:['Склад','Warehouse',[['Приймання й видача товару','Receiving and issuing goods'],['Комплектування замовлень','Picking orders'],['Пакування','Packing'],['Облік залишків','Stock records'],['Керування навантажувачем','Forklift']]],
+build:['Будівництво й ремонт','Building and repair',[['Штукатурні й малярні роботи','Plastering and painting'],['Укладання плитки','Tiling'],['Ремонт сантехніки','Plumbing'],['Електромонтажні роботи','Electrical work'],['Дрібний ремонт меблів і дверей','Furniture and door repairs']]],
+sew:['Пошиття','Sewing',[['Пошиття одягу','Making clothes'],['Ремонт і припасування одягу','Repairs and alterations'],['Робота на промисловій швейній машині','Industrial sewing machine'],['Розкрій тканини','Cutting fabric'],['Перевірка якості виробів','Quality checks']]],
+care:['Догляд','Care',[['Догляд за людьми старшого віку','Care for older people'],['Догляд за дітьми','Childcare'],['Приготування їжі','Cooking'],['Допомога з прийманням ліків за призначенням лікаря','Help with prescribed medicine'],['Супровід до лікарні й на прогулянки','Going along to hospital and on walks']]],
+med:['Медицина','Medical',[['Виконання призначень лікаря','Carrying out doctor\'s orders'],['Ін\'єкції та перев\'язки','Injections and dressings'],['Вимірювання тиску й температури','Blood pressure, temperature'],['Ведення медичної документації','Medical records'],['Стерилізація інструментів','Sterilising instruments']]],
+teach:['Освіта','Teaching',[['Проведення уроків і занять','Teaching lessons'],['Підготовка навчальних планів','Lesson plans'],['Перевірка робіт','Marking work'],['Спілкування з батьками','Talking with parents'],['Організація свят і гуртків','Events and clubs']]],
+office:['Офіс і бухгалтерія','Office and accounts',[['Ведення документів і листування','Documents and letters'],['Складання звітів','Reports'],['Нарахування зарплати','Payroll'],['Робота з Excel і M.E.Doc','Excel and M.E.Doc'],['Приймання дзвінків і запис відвідувачів','Calls and appointments']]],
+guard:['Охорона','Security',[['Чергування на посту','Guard duty'],['Контроль входу й виходу','Entry and exit control'],['Обхід території','Patrols'],['Ведення журналу','Log book'],['Робота з відеокамерами','Cameras']]],
+home:['Догляд і волонтерство','Caregiving, volunteering',[['Догляд за рідною людиною','Caring for a relative'],['Ведення господарства й бюджету','Running a home and budget'],['Пакування й видача допомоги','Packing and giving out aid'],['Приготування їжі для великої групи','Cooking for a large group'],['Робота в саду й на городі','Garden work']]]};
+const QA=[
+['Розкажіть про себе.','Tell me about yourself.','Три речення: ким людина працювала, що вміє найкраще, яку роботу шукає. Без особистого життя.','Three sentences: past work, best skill, job wanted. Leave out private life.'],
+['Що ви робили на останній роботі?','What did you do in your last job?','Назвіть дві справи й один приклад. Відкрийте вкладку «Досвід»: там усе вже записано.','Two duties and one example. It is all in the Experience tab.'],
+['Чому ви звідти пішли?','Why did you leave?','Одне спокійне речення: «Підприємство закрилося». Не критикуйте колишнього керівника.','One calm sentence: "The company closed." Don\'t criticise the old boss.'],
+['Чому у вас була перерва в роботі?','Why is there a gap?','Коротко й про сьогодні: «Треба було доглядати маму. Тепер можу працювати повний день».','Short, and about now: "I was caring for my mother. Now I can work full days."'],
+['Чи надовго ви в цьому місті?','Are you staying in this town?','Чесно: «Так, живу тут і шукаю постійну роботу». Подробиць переїзду розповідати не треба.','Honestly: "Yes, I live here and want steady work." No need to explain the move.'],
+['Чи впораєтеся з комп\'ютером або новою програмою?','Can you handle a computer or a new program?','Назвіть, чим уже користуєтеся, і додайте: «Покажіть, будь ласка. Я запишу кроки й розберуся».','Name what you already use and add: "Please show me. I\'ll write down the steps and work it out."'],
+['Яку зарплату ви хочете?','What pay do you want?','Перед зустріччю подивіться три схожі вакансії. Назвіть суму «на руки». Не називайте меншої, ніж та, на яку справді згодні.','Look at three similar ads first. Name take-home pay, and never less than you would really accept.'],
+['Які у вас запитання до нас?','Any questions for us?','Запитайте: чи працевлаштування офіційне? Який графік? Коли й як виплачують зарплату?','Ask: Is it official employment? What are the hours? When and how is pay given?']];
+const PLAN=[['5 хв','5 min','Познайомтеся. Поясніть, що дані не зберігаються.','Get to know each other. Explain that nothing is saved.'],['15 хв','15 min','Досвід: «Розкажіть про звичайний робочий день».','Experience: "Tell me about an ordinary working day."'],['10 хв','10 min','Навички та освіта. Прочитайте резюме вголос і виправте.','Skills and education. Read the résumé aloud and correct it.'],['10 хв','10 min','Знайдіть одну вакансію й надішліть повідомлення.','Find one vacancy and send the message.'],['5 хв','5 min','Домовтеся про наступний крок і зітріть дані.','Agree on the next step and erase the data.']];
+const LINKS=[['https://dcz.gov.ua/job','Єдиний портал вакансій','State vacancy portal','Вакансії служби зайнятості та великих сайтів. Контакт-центр служби: 1518.','Jobs from the employment service and big sites. Contact centre: 1518.'],
+['https://dcz.gov.ua/profnavch/navchintern','«Досвід має значення»','"Experience matters" (50+)','Державний проєкт для людей 50+: навчання, короткі співбесіди, стажування на 10 робочих днів. Чи триває набір, запитайте за номером 1518.','State project for people 50+: training, short interviews, a 10-working-day placement. Call 1518 to ask if it is open now.'],
+['https://dcz.gov.ua/profnavch/voucher','Ваучер на навчання','Training voucher','Державні кошти на навчання новій професії. Хто може отримати, запитайте за номером 1518.','State money to learn a new trade. Call 1518 to ask who qualifies.'],
+['https://www.work.ua/','Work.ua','Work.ua','Можна розмістити готове резюме.','You can post the finished résumé.'],
+['https://robota.ua/','robota.ua','robota.ua','Ще один великий сайт вакансій.','Another big job site.'],
+['https://www.work.ua/veteran/','Work.ua для ветеранів','Work.ua for veterans','Вакансії з перевагою для ветеранів і поради щодо пошуку роботи.','Jobs that give veterans preference, and job-search advice.']];
+
+const lines=s=>s.split('\n').map(x=>x.trim().replace(/^[-•–—*]\s*/,'')).filter(Boolean);
+const uniq=a=>[...new Set(a)];
+const duties=j=>uniq([...j.d,...lines(j.x)]);
+const yr=s=>/^\d{4}$/.test(s.trim())?+s:null;
+const end=j=>j.now?YEAR:yr(j.to);
+const filled=j=>j.t.trim()||j.w.trim()||duties(j).length;
+const span=j=>{const a=j.from.trim(),b=j.now?'дотепер':j.to.trim();return a&&b?(a===b?a:j.now?`${a} – ${b}`:`${a}–${b}`):a?`з ${a}`:b?(j.now?b:`до ${b}`):''};
+const years=()=>{let n=0,last=0;S.jobs.filter(j=>j.kind==='work'&&yr(j.from)&&end(j)&&end(j)>=yr(j.from)).map(j=>[yr(j.from),end(j)]).sort((a,b)=>a[0]-b[0]).forEach(([a,b])=>{a=Math.max(a,last);if(b>a)n+=b-a;last=Math.max(last,b)});return n};
+const plural=n=>n%10===1&&n%100!==11?'рік':n%10>1&&n%10<5&&(n%100<12||n%100>14)?'роки':'років';
+const exp=()=>{const n=years();return !n?'':`Загальний досвід роботи: ${n>20?'понад 20 років':n+' '+plural(n)}.`};
+const low=s=>/^[А-ЯІЇЄҐ][а-яіїєґ']/.test(s)?s[0].toLowerCase()+s.slice(1):s;
+const sorted=()=>S.jobs.filter(filled).map((j,i)=>[j,i]).sort((a,b)=>((end(b[0])||0)-(end(a[0])||0))||a[1]-b[1]).map(x=>x[0]);
+const skillsAll=()=>uniq([...S.skills,...lines(S.skx)]);
+const cap1=s=>s?s[0].toUpperCase()+s.slice(1):s;
+const empty=()=>!['name','city','phone','mail','goal','about','skx','edu'].some(k=>S[k].trim())&&!S.modes.length&&!S.skills.length&&!S.jobs.some(filled);
+
+// one model for the sheet, the copied text and the Word file: [kind,text]
+const model=()=>{const m=[['name',S.name.trim()||'Ім\'я та прізвище']],c=[S.city,S.phone,S.mail].map(x=>x.trim()).filter(Boolean).join(' · ');
+ if(S.goal.trim())m.push(['goal',cap1(S.goal.trim())]);if(c)m.push(['p',c]);
+ if(S.modes.length)m.push(['p','Формат роботи: '+S.modes.join(', ')]);
+ if(S.about.trim())m.push(['h','Про себе'],['p',lines(S.about).join(' ')]);
+ for(const [k,h] of [['work','Досвід роботи'],['home','Догляд і волонтерство']]){const js=sorted().filter(j=>j.kind===k);if(!js.length)continue;m.push(['h',h]);
+  for(const j of js){const a=[cap1(j.t.trim()),j.w.trim()].filter(Boolean).join(', ');if(a||span(j))m.push(['job',a,span(j)]);duties(j).forEach(d=>m.push(['li',d]))}}
+ if(skillsAll().length){m.push(['h','Навички']);skillsAll().forEach(s=>m.push(['li',s]))}
+ if(lines(S.edu).length){m.push(['h','Освіта й курси']);lines(S.edu).forEach(s=>m.push(['p',s]))}
+ return m};
+const sheet=m=>{let h='',ul=false;for(const [k,a,b] of m){if(ul&&k!=='li'){h+='</ul>';ul=false}
+ h+=k==='name'?`<h2>${esc(a)}</h2>`:k==='goal'?`<p><b>${esc(a)}</b></p>`:k==='h'?`<h3>${esc(a)}</h3>`:k==='job'?`<p><b>${esc(a)}</b>${a&&b?'<br>':''}${esc(b)}</p>`:k==='li'?(ul?'':(ul=true,'<ul>'))+`<li>${esc(a)}</li>`:`<p>${esc(a)}</p>`}return h+(ul?'</ul>':'')};
+const text=m=>m.map(([k,a,b])=>k==='h'?'\n'+a.toUpperCase():k==='li'?'• '+a:k==='job'?[a,b].filter(Boolean).join(' | '):a).join('\n');
+const stem=t=>t.toLowerCase().split(/[^\p{L}']+/u).filter(w=>w.length>3).map(w=>w.slice(0,5));
+const best=()=>{const g=stem(S.vac||S.goal),a=sorted(),hit=j=>stem(j.t).filter(w=>g.includes(w)).length;return a.reduce((b,j)=>hit(j)>hit(b)?j:b,a[0])};
+const letter=()=>{const j=best(),n=S.name.trim(),v=(S.vac||S.goal).trim(),f=S.firm.trim().replace(/[«»"]/g,'');
+ const what=j&&j.t.trim()&&[low(j.t.trim()),j.w.trim()].filter(Boolean).join(', '),last=!what?'':j.kind==='home'?`Є досвід: ${what}.`:j.now?`Нинішнє місце роботи: ${what}.`:j===sorted()[0]?`Останнє місце роботи: ${what}.`:`Досвід за фахом: ${what}.`;
+ const d=j?duties(j).slice(0,3).map(low):[];
+ return ['Добрий день!',[n&&`Мене звати ${n}.`,v?`Пишу щодо вакансії «${cap1(v)}»${f?` у компанії «${f}»`:''}.`:'Пишу щодо вашої вакансії.'].filter(Boolean).join(' '),
+ [exp(),last,d.length&&`Мої обов\'язки: ${d.join('; ')}.`].filter(Boolean).join(' '),
+ 'Резюме додаю. Підкажіть, будь ласка, чи вакансія ще відкрита та коли можна поговорити.',[n,S.phone.trim()].filter(Boolean).join('\n')].filter(Boolean).join('\n\n')};
+const call=()=>{const n=S.name.trim(),v=(S.vac||S.goal).trim();return `«Добрий день! ${n?`Мене звати ${n}. `:''}Телефоную щодо вакансії${v?` «${cap1(v)}»`:''}. Чи вона ще відкрита?»\n\nЗапитайте й запишіть:\n• Який графік і де саме працювати?\n• Яка зарплата «на руки» і коли її виплачують?\n• Чи є стажування і чи його оплачують?\n• Чи працевлаштування офіційне?\n• Коли можна прийти й до кого звернутися?`};
+const ai=()=>{const js=sorted().map(j=>`- ${j.t.trim()||(j.kind==='home'?'Догляд і волонтерство':'Робота')}: ${duties(j).join('; ')||'обов\'язки не вказано'}`).join('\n');
+ return `Допоможіть покращити формулювання в резюме. Пишіть українською, просто й коротко.\n\nБажана робота: ${S.goal.trim()||'не вказано'}\nДосвід:\n${js||'- не вказано'}\nНавички: ${skillsAll().join('; ')||'не вказано'}\n\nПравила:\n- Не додавайте навичок, цифр, досягнень чи обов'язків, яких немає вище.\n- Для кожної роботи дайте 3–5 коротких пунктів.\n- Уникайте загальних слів на кшталт «відповідальність» і «стресостійкість».\n- Наприкінці поставте мені до трьох запитань про те, чого бракує.`};
+const check=()=>{const w=[],p=(u,e)=>w.push(T(u,e)),all=[S.about,S.skx,S.edu,...S.jobs.flatMap(j=>[j.t,j.w,j.x])].join(' ').toLowerCase();
+ if(!S.name.trim())p('Немає імені.','The name is missing.');
+ const ph=S.phone.replace(/\D/g,'');if(!ph&&!S.mail.trim())p('Немає телефону чи email. Роботодавець не зможе відповісти.','No phone or email. The employer can\'t reply.');
+ else if(ph&&!(ph[0]==='0'?ph.length===10:ph.startsWith('380')?ph.length===12:S.phone.trim()[0]==='+'&&ph.length>8&&ph.length<16))p('Перевірте номер телефону: у ньому бракує цифр або є зайві.','Check the phone number: digits are missing or extra.');
+ if(S.mail.trim()&&!/^\S+@\S+\.\S+$/.test(S.mail.trim()))p('Перевірте email.','Check the email.');
+ if(!S.goal.trim())p('Не вказано, яку роботу шукає людина.','The job wanted is missing.');
+ if(!S.jobs.some(filled))p('Немає жодного досвіду. Запитайте про догляд, волонтерство чи підробітки.','No experience yet. Ask about caregiving, volunteering or odd jobs.');
+ S.jobs.filter(filled).forEach(j=>{const n=esc(j.t.trim()||j.w.trim()||'Без назви'),a=yr(j.from),b=end(j);
+  if(j.kind==='work'&&!j.t.trim())p(`«${n}»: допишіть посаду.`,`"${n}": add the job title.`);
+  if(!duties(j).length)p(`«${n}»: допишіть, що людина робила.`,`"${n}": add what the person did.`);
+  if([j.from,j.now?'':j.to].some(y=>y.trim()&&(!yr(y)||yr(y)<1950||yr(y)>YEAR))||(a&&b&&b<a))p(`«${n}»: перевірте роки.`,`"${n}": check the years.`)});
+ if(/в\/ч|військов\S* частин|\d\S*\s+(окрем\S*\s+)?(\S+\s+)?(бригад|батальйон|полк)|(?<!\p{L})зсу(?!\p{L})/u.test(all))p('Схоже, є відомості про службу. Приберіть номери частин, назви підрозділів і місця.','This looks like service details. Remove unit numbers, unit names and places.');
+ if(/паспорт\S*\s*\S*\d|рнокпп|(?<!\p{L})іпн(?!\p{L})|(?<!\d)(\d{10}|\d{4}([ -]?\d{4}){3})(?!\d)/u.test(all))p('Приберіть номери документів і карток. У резюме їх не пишуть.','Remove document and card numbers. They don\'t belong on a résumé.');
+ if(model().reduce((n,[k,a,b])=>n+(k==='h'?2:Math.ceil((a+(b||'')).length/90)),0)>42)p('Резюме довше за одну сторінку. Залиште дві-три найважливіші роботи.','The résumé runs past one page. Keep the two or three most relevant jobs.');
+ return w};
+
+const chipHTML=(arr,on,attr)=>arr.map(([u,e])=>`<button type="button" ${attr} data-v="${esc(u)}" aria-pressed="${on.includes(u)}">${T(esc(u),esc(u)+' <small>('+esc(e)+')</small>')}</button>`).join('');
+const drawJobs=()=>{$('jobs').innerHTML=S.jobs.map((j,i)=>{const h=j.kind==='home',c=CATS[j.cat];return `<div class="job" data-i="${i}">
+ <div class="top"><h3>${h?T('Догляд або волонтерство','Caregiving or volunteering'):T('Робота','Job')}</h3><button type="button" class="sec" data-del>${T('Прибрати','Remove')}</button></div>
+ <div class="two"><label>${h?T('Що це було?','What was it?'):T('Посада','Job title')}<input id="t${i}" data-j="t" autocomplete="off" value="${esc(j.t)}" placeholder="${h?'Догляд за мамою':'Кухар'}"></label>
+ <label>${h?T('Де (за бажанням)','Where (optional)'):T('Де працювали','Where')}<input id="w${i}" data-j="w" autocomplete="off" value="${esc(j.w)}" placeholder="${h?'':'Шкільна їдальня, Херсон'}"></label></div>
+ <div class="yrs"><label>${T('З якого року','From (year)')}<input id="f${i}" data-j="from" inputmode="numeric" maxlength="4" autocomplete="off" value="${esc(j.from)}"></label>
+ <label>${T('До якого року','To (year)')}<input id="o${i}" data-j="to" inputmode="numeric" maxlength="4" autocomplete="off" value="${esc(j.now?'':j.to)}" ${j.now?'disabled':''}></label></div>
+ <label class="now"><input type="checkbox" id="n${i}" data-now ${j.now?'checked':''}>${T('Триває дотепер','Still going on')}</label>
+ ${h?'':`<div class="lab">${T('Оберіть сферу: з\'являться підказки','Pick a field to see suggestions')}</div><div class="chips">${Object.entries(CATS).filter(([k])=>k!=='home').map(([k,[u,e]])=>`<button type="button" data-cat="${k}" aria-pressed="${j.cat===k}">${T(u,e)}</button>`).join('')}</div>`}
+ ${c?`<div class="lab">${T('Що з цього ви робили?','Which of these did you do?')}</div><div class="chips">${chipHTML(c[2],j.d,'data-duty')}</div>`:''}
+ <label>${T('Що ще робили щодня?','What else did you do each day?')}<small>${T('Кожна справа з нового рядка','One per line')}</small><textarea autocomplete="off" id="x${i}" data-j="x">${esc(j.x)}</textarea></label></div>`}).join('')};
+
+const EX={name:'Олена Приклад',city:'Одеса',phone:'+380 00 000 00 00',goal:'Кухар',modes:['повний день'],skills:['Особиста медична книжка'],about:'Новачків ставили вчитися до мене.',edu:'Кухар-кондитер, професійне училище',jobs:[{t:'Кухар',w:'шкільна їдальня',from:'2009',to:'2022',d:['Приготування перших і других страв','Складання меню й розрахунок продуктів']}]};
+const draw=()=>{const e=empty();let m;
+ if(e){const keep=S;S={...blank(),...EX,jobs:EX.jobs.map(j=>({...job('work'),...j}))};m=model();S=keep}else m=model();
+ $('paper').innerHTML=sheet(m);$('paper').classList.toggle('ghost',e);
+ $('cap').innerHTML=e?T('Вигаданий приклад. Почніть писати, і тут з\'явиться ваше резюме.','Made-up example. Start typing and your résumé appears here.'):T('Резюме','Résumé');
+ $('letter').textContent=letter();$('call').textContent=call();$('ai').textContent=ai();$('vac').placeholder=cap1(S.goal.trim());
+ const w=check();$('check').innerHTML=w.length?`<div class="warn"><b>${T('Перевірте перед відправленням','Check before sending')}</b><ul>${w.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:`<p class="ok">${T('Усе на місці. Прочитайте резюме вголос разом.','Everything is there. Read the résumé aloud together.')}</p>`;
+ for(const b of ['word','copyr','print','copyl','copya'])$(b).disabled=e;
+};
+const chips=()=>{$('modes').innerHTML=chipHTML(MODES,S.modes,'data-mode');$('skills').innerHTML=chipHTML(SKILLS,S.skills,'data-skill')};
+const go=(n,scroll)=>{const kb=$('tabs').contains(document.activeElement);step=n;for(let i=0;i<5;i++)$('s'+i).hidden=i!==n;
+ $('tabs').innerHTML=TABS.map(([u,e],i)=>`<button type="button" role="tab" data-t="${i}" aria-selected="${i===n}">${T(u,e)}</button>`).join('');if(kb)$('tabs').children[n].focus();
+ $('next').hidden=n===4;if(n<4)$('next').innerHTML=T('Далі: '+TABS[n+1][0],'Next: '+TABS[n+1][1]);$('msg').textContent='';
+ if(scroll)document.querySelector('main').scrollIntoView()};
+const all=()=>{document.querySelectorAll('[data-k]').forEach(e=>e.value=S[e.dataset.k]);chips();drawJobs();draw()};
+const say=(u,e)=>{$('msg').innerHTML=T(u,e)};
+const flip=(a,v)=>{const i=a.indexOf(v);i<0?a.push(v):a.splice(i,1)};
+
+document.addEventListener('input',e=>{const t=e.target,b=t.closest('.job[data-i]');if(t.dataset.k)S[t.dataset.k]=t.value;else if(b&&t.dataset.j)S.jobs[b.dataset.i][t.dataset.j]=t.value;else if(b&&'now' in t.dataset){S.jobs[b.dataset.i].now=t.checked;$('o'+b.dataset.i).disabled=t.checked}else return;$('msg').textContent='';draw()});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset,c=b.closest('.job[data-i]'),j=c&&S.jobs[c.dataset.i];
+ const press=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');
+ if('t' in d)return go(+d.t);
+ if('mode' in d){flip(S.modes,d.v);press();return draw()}
+ if('skill' in d){flip(S.skills,d.v);press();return draw()}
+ if('duty' in d){flip(j.d,d.v);press();return draw()}
+ if(d.cat){j.cat=j.cat===d.cat?'':d.cat;drawJobs();document.querySelector(`.job[data-i="${c.dataset.i}"] [data-cat="${d.cat}"]`).focus({preventScroll:true});return}
+ if('del' in d){S.jobs.splice(c.dataset.i,1);drawJobs();return draw()}});
+const add=k=>{S.jobs.push(job(k));drawJobs();$('t'+(S.jobs.length-1)).focus()};
+$('addw').onclick=()=>add('work');$('addh').onclick=()=>add('home');
+$('next').onclick=()=>go(step+1,true);
+$('lang').onclick=()=>{const n=en()?'uk':'en';document.documentElement.dataset.lang=document.documentElement.lang=n;$('lang').textContent=n==='en'?'Українська':'English'};
+$('wipe').onclick=()=>{$('sure').hidden=false;$('no').focus()};$('no').onclick=()=>{$('sure').hidden=true};
+$('yes').onclick=()=>{S=blank();$('sure').hidden=true;all();go(0,true)};
+const copy=async t=>{try{await navigator.clipboard.writeText(t);say('Скопійовано.','Copied.')}catch{say('Не вдалося скопіювати. Виділіть текст і скопіюйте вручну.','Copying failed. Select the text and copy it by hand.')}};
+$('copyr').onclick=()=>copy(text(model()));$('copyl').onclick=()=>copy(letter());$('copya').onclick=()=>copy(ai());
+$('print').hidden=window.top!==window;$('print').onclick=()=>window.print();
+
+// a real .docx: an uncompressed zip written by hand, so no library is loaded
+const docx=m=>{const x=s=>esc(s.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'')),run=(t,o='')=>`<w:r><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:cs="Calibri"/>${o}<w:lang w:val="uk-UA"/></w:rPr><w:t xml:space="preserve">${x(t)}</w:t></w:r>`,P=(r,o='')=>`<w:p><w:pPr>${o}</w:pPr>${r}</w:p>`,sz=n=>`<w:sz w:val="${n}"/><w:szCs w:val="${n}"/>`;
+ const body=m.map(([k,a,b])=>k==='name'?P(run(a,'<w:b/>'+sz(36)),'<w:spacing w:after="40"/>'):k==='goal'?P(run(a,'<w:b/>'+sz(26)),'<w:spacing w:after="40"/>'):k==='h'?P(run(a,'<w:b/><w:color w:val="8F1836"/>'+sz(26)),'<w:keepNext/><w:pBdr><w:bottom w:val="single" w:sz="6" w:space="1" w:color="8F1836"/></w:pBdr><w:spacing w:before="220" w:after="80"/>'):k==='job'?P(run(a,'<w:b/>'+sz(22))+(a&&b?run('  '):'')+run(b,'<w:color w:val="555555"/>'+sz(22)),'<w:keepNext/><w:spacing w:before="100" w:after="30"/>'):k==='li'?P(run(a,sz(22)),'<w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr><w:spacing w:after="20"/>'):P(run(a,sz(22)),'<w:spacing w:after="40"/>')).join('');
+ const X='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',W='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"',R='http://schemas.openxmlformats.org/';
+ const files={'[Content_Types].xml':`${X}<Types xmlns="${R}package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/numbering.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/></Types>`,
+ '_rels/.rels':`${X}<Relationships xmlns="${R}package/2006/relationships"><Relationship Id="r1" Type="${R}officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`,
+ 'word/_rels/document.xml.rels':`${X}<Relationships xmlns="${R}package/2006/relationships"><Relationship Id="r1" Type="${R}officeDocument/2006/relationships/numbering" Target="numbering.xml"/></Relationships>`,
+ 'word/numbering.xml':`${X}<w:numbering ${W}><w:abstractNum w:abstractNumId="0"><w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="bullet"/><w:lvlText w:val="•"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="360" w:hanging="240"/></w:pPr></w:lvl></w:abstractNum><w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num></w:numbering>`,
+ 'word/document.xml':`${X}<w:document ${W}><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1020" w:right="1080" w:bottom="1020" w:left="1080" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr></w:body></w:document>`};
+ const tab=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0}),crc=u=>{let c=~0;for(const b of u)c=tab[(c^b)&255]^(c>>>8);return ~c>>>0},E=new TextEncoder(),out=[],dir=[];let off=0;
+ const rec=(sig,f)=>{const v=new DataView(new ArrayBuffer(f.reduce((s,[n])=>s+n,4)));v.setUint32(0,sig,true);let p=4;for(const [n,val] of f){n===2?v.setUint16(p,val,true):v.setUint32(p,val,true);p+=n}return new Uint8Array(v.buffer)};
+ for(const [n,s] of Object.entries(files)){const N=E.encode(n),D=E.encode(s),c=crc(D),core=[[2,20],[2,0x800],[2,0],[2,0],[2,0x5c21],[4,c],[4,D.length],[4,D.length],[2,N.length],[2,0]];
+  const h=rec(0x04034b50,core);out.push(h,N,D);dir.push(rec(0x02014b50,[[2,20],...core,[2,0],[2,0],[2,0],[4,0],[4,off]]),N);off+=h.length+N.length+D.length}
+ const size=dir.reduce((s,a)=>s+a.length,0),n=Object.keys(files).length;
+ return new Blob([...out,...dir,rec(0x06054b50,[[2,0],[2,0],[2,n],[2,n],[4,size],[4,off],[2,0]])],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})};
+$('word').onclick=async()=>{const data=docx(model()),filename=`Резюме ${S.name.trim()||'без імені'}`.replace(/[^\p{L}\d ._-]/gu,'')+'.docx';
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);say('Готово. Шукайте файл у завантаженнях.','Done. Look in your downloads.')}catch{say('Файл не збережено. Скопіюйте резюме кнопкою поруч.','The file wasn\'t saved. Use the copy button instead.')}};
+addEventListener('beforeunload',e=>{if(!empty())e.preventDefault()});
+
+// a tab brought back with the Back button must not show the last person's data
+addEventListener('pageshow',e=>{if(e.persisted){S=blank();$('sure').hidden=true;all();go(0)}});
+$('qa').innerHTML=QA.map(([u,e,h,k])=>`<div><h3>${T(u,e)}</h3><p>${T(h,k)}</p></div>`).join('');
+$('plan').innerHTML=PLAN.map(([a,b,u,e])=>`<div><b>${T(a,b)}</b><span>${T(u,e)}</span></div>`).join('');
+$('links').innerHTML=LINKS.map(([h,u,e,a,b])=>`<div><a href="${h}" target="_blank" rel="noopener">${T(u,e)}</a><p>${T(a,b)}</p></div>`).join('');
+const start=()=>{S=blank();all();go(0)};
+start();
+}
+</script>
+</body>
+</html>
