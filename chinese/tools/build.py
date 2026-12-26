@@ -52,6 +52,15 @@ for f in FILES:
         elif k=='F':cur['f'].append(p)
         elif k=='O':cur['o'].append(p)
         else:warn.append(f'{f}:{n} ? {l[:50]}')
+# common mistakes: lesson|wrong|right|meaning uk|en|why uk|en
+IDS={l['id']:l for l in L}
+for n,l in enumerate(open(H+'lessons/mistakes.txt',encoding='utf-8'),1):
+    if l.startswith('#') or not l.strip():continue
+    p=l.rstrip('\n').split('|')
+    if len(p)!=7 or p[0] not in IDS:warn.append(f'mistakes:{n} {len(p)} fields or no such lesson: {l[:60]}');continue
+    IDS[p[0]].setdefault('m',[]).append(p[1:])
+for l in L:
+    if not l.get('m'):warn.append(f"{l['id']} has no common mistakes")
 D={}
 for i,le in enumerate(L):
     for w in le['w']:
@@ -174,6 +183,13 @@ for li,le in enumerate(L):
     for z,u,e in le['o']:
         parts=[re.sub(r'\{.*?\}','',x) for x in z.split(' ')];tk=tok(z,li,'order');no.append([parts,u,e,' '.join(p for _,p in tk if p)])
     le['o']=no
+    # the right answer gets pinyin, unless it is itself about pinyin or a reading
+    nm=[]
+    for x,y,mu,me,u,e in le.get('m',[]):
+        x=x.split('~');y=y.split('~')
+        y=[[[z,'']] if re.search(r'[^\W\d_\u4e00-\u9fff]',z) else tok(z,li,'mistake') for z in y]
+        nm.append(dict(x=[x[0],x[-1]],y=[y[0],y[-1]],t=[mu,me],w=[rich(u,li),rich(e,li)]))
+    le['m']=nm
     for w in le['w']:
         if w[4]:chars|=set(re.findall(f'[{HAN}]',w[0]))
 

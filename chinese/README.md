@@ -19,13 +19,14 @@ Page: https://eku279.github.io/chinese/
 
 The match between HSK and CEFR is approximate and was chosen for this course.
 
-Each lesson has a dialogue, words, grammar with examples, two or three characters with stroke order, a culture note, a saying, a Bible verse and practice. The site also has a word list, the characters of every level with stroke order, flashcards with spaced repetition and a check for each level. Progress is kept only in the reader's browser.
+Each lesson has a dialogue, words, grammar with examples, two or three common mistakes, two or three characters with stroke order, a culture note, a saying, a Bible verse and practice. The site also has a page with all the common mistakes by level and a short test on them (`#mistakes`), a word list, the characters of every level with stroke order, flashcards with spaced repetition and a check for each level. Progress is kept only in the reader's browser.
 
 ## Files
 
 - `index.html`, `app.js`: the site. No framework and no build step.
 - `lessons/*.txt`: the lessons as plain text. **Edit these.**
 - `lessons/c2-more.txt`: the HSK 7–9 words that no lesson uses (`word|uk|en`, with `{reading}` when a word has two).
+- `lessons/mistakes.txt`: the common mistakes, 303 in all, two or three for each lesson (`lesson|wrong|right|meaning uk|en|why uk|why en`; a field may be `uk~en`). They come after the grammar in the lesson, in its practice and on `#mistakes`. The right sentence gets its pinyin from the script, so check it after a change. Not yet reviewed by Gemini or by a native speaker.
 - `lessons/placement.txt`: which lesson questions the "What is my level?" page (`#level`) may ask. It gives up to five a level, moves up after four right answers and down after two wrong ones, and suggests the lowest level that was not passed.
 - `lessons/roadmap.txt`: the plan the levels were written from.
 - `data/*.json`: made from the lessons by `tools/build.py`. Don't edit by hand.
