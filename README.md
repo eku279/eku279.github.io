@@ -16,6 +16,7 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 | `interpreter` | Sermon interpreter's helper, English and Ukrainian |
 | `church` | AI helper for churches |
 | `rezume` | Résumé helper for job seekers |
+| `napriam` | Find your direction: for Ukrainian university students, what AI changes in 15 fields and a plan for one month (draft) |
 | `dokazy` | Evidence folder: claims to the Register of Damage for Ukraine (draft, not checked by a lawyer) |
 | `dopomoha` | What help am I entitled to: payments, subsidies and other help for people on low incomes (draft) |
 | `dorosle` | Adult life: a manual for Ukrainian university students, with a budget calculator, renting, first job, health and food (draft). Figures and ticks stay in the reader's own browser |
@@ -44,7 +45,7 @@ Almost every page ends with `<script src="/next.js" data-page="..." defer></scri
 - **Bible passages:** `tools/passages.py` reads the references on every page and writes `bible/passages.json` for the passage page. Run it after adding lessons, or leave it to the Monday check.
 - **Words:** `glossary/glossary.json` is the one word list. After changing it, run `python3 tools/words.py`. That updates the glossary page, the table files and the interpreter's helper, and checks the words in Growing in Christ.
 - The résumé helper, the evidence folder and `dopomoha` promise to store nothing, so they don't load `next.js`: their links are in their own HTML, and `?l=en` opens them in English.
-- Those three and the Odesa guide link only to practical pages, not to Bible pages.
+- Those three, `napriam` and the Odesa guide link only to practical pages, not to Bible pages.
 
 The home page also describes the Channel Manager tool. Google's sign-in settings for that tool may point to this address, so keep that section and `privacy.html`. `googlee4f469806b3f8bdd.html` proves to Google Search Console whose site this is: keep it too.
 
