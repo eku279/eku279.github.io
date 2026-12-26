@@ -14,8 +14,9 @@ for try in 1 2 3 4 5 6; do
   git checkout -q -B main origin/main -f
   cp "$keep"/*.json sections/data/
   python3 tools/sections.py --index
+  python3 tools/passages.py
   python3 tools/sitemap.py
-  git add sections/data sitemap.xml
+  git add sections/data bible/passages.json sitemap.xml
   git commit -qm "Passages: $msg" || { echo "Nothing new"; exit 0; }
   git push -q origin main && { echo "Published: $msg"; exit 0; }
   sleep $((RANDOM % 15 + 5))

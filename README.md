@@ -5,6 +5,7 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 | Folder | Page |
 |---|---|
 | `today` | Слово на сьогодні, a passage from John and prayers for each day |
+| `start` | З чого почати / Where to start: short reading paths for people who are new to the Bible. «Що в тебе зараз?» (What are you going through?, `#needs`) gives six readings for each of six feelings; what someone picks there is never stored. Both lists are in `start/paths.json`; the readings themselves are those of `chapters` and `sections` |
 | `chapters` | Біблія, розділ за розділом: a short devotional on each chapter, added one book at a time. The texts are in `chapters/data`, one file per book; `index.json` is the menu. How they are written: `chapters/GUIDE.md`; `tools/chapters.py` builds them |
 | `sections` | Біблія, уривок за уривком: the same, but one devotional for each headed passage (where the NASB 1995 begins a new heading; only the verse numbers are taken from it). A passage that is one whole chapter links to `chapters`. Rules: `sections/GUIDE.md`; `tools/sections.py` builds them |
 | `pytannia` | Розмова на кухні, honest questions that keep people from believing, linked to the lessons. Ukrainian, English and a Chinese set for students (`#zh`) |
@@ -17,6 +18,7 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 | `english` | English course for Ukrainian speakers |
 | `chinese` | Chinese course in Ukrainian and English (draft; more levels are being added) |
 | `level` | Level check in English and Chinese, about 5 minutes, with a result to send to a teacher. `#english` and `#chinese` open one test. The questions come from the two courses: run `tools/level.py` after changing them |
+| `counsel` | Одягнути нове / Put on the new: 23 Bible lessons on personal struggles, in Ukrainian and English (draft). The subjects follow the 24 chapters of John C. Broger's *Self-Confrontation*; the book is under copyright, so never paste or translate its text here. `lessons.json` holds the texts, and the same data stands inside `index.html` (`const D`): change both. The reader's notes stay in their own browser. Keep the safety boxes and check their phone numbers |
 | `koly` | Коли болить, help for grief and hard times |
 | `catechism` | Two Reformed catechisms in Ukrainian, as open data |
 | `glossary` | Church glossary in English, Ukrainian and Chinese |
@@ -50,6 +52,7 @@ After every change GitHub also runs the tests of `dokazy` and `dopomoha` (`.gith
 
 - `today`, `chapters` and `sections` go through whole books of the Bible, so their English verses are from the Berean Standard Bible (public domain; the text is in `interpreter/bible`). The NASB may not be used there: its publisher allows up to 1,000 verses, but not a whole book.
 - `growing`, `rodyna`, `nedilia`, `udvoh`, `istoria`, `workbook`, `pytannia` and `books` quote single passages from the NASB 1995. Keep the notice with the link to www.Lockman.org on those pages.
+- `counsel` quotes the Berean Standard Bible in English and Biblica's Open New Ukrainian Translation in Ukrainian (CC BY-SA 4.0: keep the notice in its footer). That translation counts most psalms one lower.
 - `games/bible` quotes single verses: NASB 1995 in English (keep the notice on its start page), Огієнко in Ukrainian. It never pictures God, Jesus or an angel: the Shepherd in John 10 is only heard, and only in words from that chapter.
 - `games/holy-war` quotes seven single verses: Berean Standard Bible in English, Огієнко in Ukrainian. It never pictures Emmanuel, only his banners and people around him: keep it that way.
 - The music in `games/bible` and `games/audio` is in the public domain: "Der Herr ist mein getreuer Hirt" (`fold`), "A Mighty Fortress" (`stand`), "O Lamm Gottes, unschuldig" (`gaza`), "Praise to the Lord, the Almighty" (`body`) and the Genevan Psalm 42 (`come`), all in Bach's settings, then "Amazing Grace" (`music-en`) and "Mo Li Hua" (`music-zh`). `tools/music` arranges and plays them with free instruments (MuseScore_General, MIT). If a tune is rendered again, copy its new loop times into `TUNE` in `games/bible/engine.js` or `LOOP` in `games/play.js`.
@@ -67,7 +70,7 @@ Almost every page ends with `<script src="/next.js" data-page="..." defer></scri
 - The résumé helper, the evidence folder and `dopomoha` promise to store nothing, so they don't load `next.js`: their links are in their own HTML, and `?l=en` opens them in English.
 - Those three, `napriam` and the Odesa guide link only to practical pages, not to Bible pages.
 
-- **Choosing a reading:** `pick.js` draws the menus «Обери, що читати» (book, chapter, whole chapter or passage) on `today`, `chapters` and `sections`, from the two `data/index.json` files. New readings appear in the menus by themselves. Keep `data-pick`, `data-topick` and the `pick.js` line when you edit those pages.
+- **Choosing a reading:** `pick.js` draws the menus «Обери, що читати» (book, chapter, whole chapter or passage) on `today`, `chapters` and `sections`, from the two `data/index.json` files. New readings appear in the menus by themselves. The same script adds the share buttons, the paths of `start` (an address with `?path=john`) and «Продовжити» (Continue), which is kept only in the reader’s own browser. Keep `data-pick`, `data-topick`, `data-resume`, `data-way`, `data-share` and the `pick.js` line when you edit those pages.
 
 ## Pages that open without internet
 
