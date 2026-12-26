@@ -53,6 +53,10 @@ def source(folder, n, c):
         if n == 19:
             uc, uv = psalm(c, v, uv)
         out[v] = (en, uk.replace(a, b).replace("'", "’") if a else uk.replace("'", "’"), uc, uv)
+    if n == 19 and c == 65 and out[1][1].endswith("покликуйте Богові:"):   # in the source Ohienko's text of Psalm 65 stands one verse too low
+        first, last = re.split(r"\s*\(65-14\)\s*", out[13][1])
+        text = [out[v][1] for v in range(2, 13)] + [first, last]
+        out = {v: (out[v][0], text[v - 1], out[v][2], v + 1) for v in range(1, 14)}
     return out
 
 
