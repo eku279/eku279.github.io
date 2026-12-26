@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://eku279.github.io/silly/loading-simulator/">
+<title>Loading Simulator</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Limelight&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--red:#a3182f;--deep:#5e0c1e;--ink:#2b0d18;--blush:#ffe3dc;--paper:#fff6f3;--teal:#17626c;--yel:#ffc928}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--blush);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+#app{min-height:100%;display:grid;grid-template-rows:auto minmax(270px,1fr) auto}
+header{background:var(--deep);color:#ffe3dc;display:flex;align-items:center;gap:8px;padding:4px max(12px,3vw)}
+header b{font:400 19px/1 Limelight,serif;flex:1}
+header button{background:none;border:0;color:inherit;font:600 14px Figtree,sans-serif;min-height:44px;padding:0 10px;border-radius:8px;cursor:pointer}
+button:focus-visible{outline:3px solid #17626c;outline-offset:2px}header button:focus-visible{outline-color:#ffe3dc;outline-offset:-3px}
+#stage{position:relative;overflow:hidden;background:var(--teal)}
+#svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#bub{position:absolute;background:#fff;color:var(--ink);border-radius:16px;padding:9px 14px;font-weight:600;line-height:1.3;max-width:min(300px,68%);opacity:0;transition:opacity .2s;pointer-events:none}
+#bub.on{opacity:1}
+.duo #bub{max-width:min(300px,52%)}.duo #riv{width:112px;right:28px}.duo #rb{right:146px;max-width:52%}
+.card{grid-template-rows:auto minmax(222px,1fr) auto!important}#dt{outline:0}
+#bub i{position:absolute;bottom:-9px;width:18px;height:12px;background:#fff;clip-path:polygon(0 0,100% 0,35% 100%);margin-left:-9px}
+#riv{position:absolute;right:clamp(30px,8vw,150px);top:46px;width:clamp(132px,18vw,210px);border:0;padding:0;background:none;cursor:pointer;color:#fff;font:600 13px/1.2 Figtree,sans-serif;transform:translateY(-190px);transition:transform .9s cubic-bezier(.2,.9,.3,1)}
+#riv.on{transform:none}#riv svg{display:block;width:100%}
+#riv span{display:block;background:var(--deep);border-radius:0 0 10px 10px;padding:6px 8px 8px}
+#riv u{text-underline-offset:3px}
+#rb{position:absolute;right:clamp(30px,8vw,150px);background:#d9e6ec;color:#14252c;border-radius:12px;padding:7px 12px;font-weight:600;font-size:15px;line-height:1.3;max-width:min(250px,66%);opacity:0;transition:opacity .2s;pointer-events:none}
+#rb.on{opacity:1}
+.lid{position:absolute;left:0;right:0;height:51%;background:#4a1a2b;transition:transform .45s ease-in-out;pointer-events:none;color:#ffe3dc;display:flex;justify-content:center;padding:0 24px;text-align:center}
+#l1{top:0;transform:translateY(-102%);align-items:flex-end;border-bottom:5px solid #2b0d18}
+#l2{bottom:0;transform:translateY(102%);align-items:flex-start;padding-top:22px;font-size:17px}
+.shut #l1,.shut #l2{transform:none}
+#panel{background:var(--blush);padding:14px max(16px,4vw) max(16px,env(safe-area-inset-bottom));border-top:10px solid #7a3b26}
+.in{max-width:980px;margin:auto}
+h1,h2{font:400 clamp(36px,6vw,52px)/1.05 Limelight,serif;margin:0 0 8px;text-wrap:balance}
+h2{font-size:clamp(29px,4.6vw,40px)}
+p{margin:0 0 10px;max-width:66ch}
+.go{background:var(--red);color:#fff;border:0;border-radius:12px;font:700 18px Figtree,sans-serif;padding:14px 26px;min-height:52px;cursor:pointer;box-shadow:0 4px 0 var(--deep)}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 var(--deep)}
+.alt{background:none;border:2px solid var(--red);color:var(--red);border-radius:12px;font:700 16px Figtree,sans-serif;min-height:52px;padding:0 18px;cursor:pointer}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:6px}
+#read{display:flex;gap:14px;align-items:center;min-height:70px}
+#pc{font:400 46px/1 Limelight,serif;width:3.05em;flex:none;font-variant-numeric:tabular-nums}
+#st{font-size:17px;line-height:1.3;font-weight:600;flex:1}
+#conf{display:flex;align-items:center;gap:10px;margin:6px 0 12px;font-size:14px;font-weight:600}
+#conf span{flex:none}#conf em{font-style:normal;margin-left:auto;flex:none}
+#bulbs{display:flex;gap:3px}
+#bulbs i{width:11px;height:11px;flex:none;border-radius:50%;background:#e2b5ab;transition:background .4s}
+#bulbs i.on{background:var(--red)}
+#acts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#acts button{background:var(--paper);color:var(--ink);border:0;border-radius:12px;box-shadow:0 3px 0 #dfa99d;min-height:72px;padding:8px 4px 7px;font:600 14px/1.15 Figtree,sans-serif;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+#acts button:active{transform:translateY(2px);box-shadow:0 1px 0 #dfa99d}
+#acts button:disabled{opacity:.42;cursor:default}
+#acts svg{width:30px;height:30px}
+#acts .hold{background:var(--teal);color:#fff;box-shadow:0 3px 0 #0c3f46}
+.crit{font-weight:600}.crit span{font-weight:400}
+.stats{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;margin:0 0 10px;padding:0;list-style:none}
+.stats b{font-size:18px}
+dialog{border:0;border-radius:16px;background:var(--paper);color:var(--ink);padding:20px;width:min(560px,calc(100% - 24px));max-height:88%}
+dialog::backdrop{background:rgba(43,13,24,.72)}
+dialog ol{list-style:none;margin:0 0 14px;padding:0}
+dialog li{padding:9px 0;border-top:1px solid #ecc5bb}dialog li b{display:block}
+dialog li.no{color:#74505b}
+[hidden]{display:none!important}
+@media(min-width:800px){#acts{grid-template-columns:repeat(6,minmax(0,1fr))}#acts button{min-height:84px;font-size:15px}#pc{font-size:60px}#st{font-size:20px}#bub{font-size:19px}#conf{font-size:15px}.lid{font-size:20px}#over{padding-bottom:6px}}
+@media(max-width:379px){#bulbs i{width:9px;height:9px}#conf{gap:7px;font-size:13px}}
+@media(max-width:480px){header b{font-size:15px;white-space:nowrap}header button{padding:0 7px}}
+@media(max-height:640px){#acts button{min-height:58px}#acts svg{width:24px;height:24px}#app{grid-template-rows:auto minmax(235px,1fr) auto}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header><b id="hd">Loading Simulator</b><button id="prog" type="button">Endings <span id="nf">0</span>/8</button><button id="mute" type="button" aria-pressed="false">Sound on</button></header>
+<main id="stage" aria-label="Theatre stage">
+  <svg id="svg" aria-hidden="true"></svg>
+  <button id="riv" type="button" aria-label="Talk to Sterling, the rival bar" tabindex="-1"></button>
+  <div id="rb"></div>
+  <div id="bub" role="status"><span></span><i></i></div>
+  <div class="lid" id="l1"></div><div class="lid" id="l2"><span id="heard"></span></div>
+</main>
+<section id="panel"><div class="in">
+  <div id="title">
+    <h1>Loading Simulator</h1>
+    <p>A game about a loading bar with stage fright. Help Barnaby get from 0% to 100%, or don't. This page finished loading some time ago. If anything looks stuck from here on, that is the plot.</p>
+    <div class="row"><button class="go" id="go" type="button">Raise the curtain</button><span>About 3 minutes. Eight endings.</span></div>
+  </div>
+  <div id="play" hidden>
+    <div id="read"><div id="pc">0%</div><div id="st"></div></div>
+    <div id="conf"><span>Confidence</span><div id="bulbs" role="img"></div><em id="att">Attempt 1</em></div>
+    <div id="acts"></div>
+  </div>
+  <div id="over" hidden></div>
+</div></section>
+</div>
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt" tabindex="-1" autofocus>Endings</h2><ol id="el"></ol><button class="go" id="dx" type="button">Return to your seat</button></dialog>
+<script>
+{
+/* ---------- words ---------- */
+const STATUS=[[
+'Loading','Still loading','Locating the beginning','Preparing to prepare','Unfolding the interface','Checking that it is on','Counting to one hundred, privately','Convincing the pixels','Warming up the numbers','Reading the terms so you do not have to','Placing the first thing next to the second thing','Sharpening the corners','Asking permission from the cursor','Fetching something from the other room','Measuring the wait','Alphabetising the zeros','Putting the ones after the zeros','Removing a small stone from the mechanism','Finding the good scissors','Loading the word "loading"'
+],[
+'Asking the other bar for advice','The other bar has not replied','Rehearsing the last 1%','Ironing the background','Untangling two similar blues','Drafting a polite letter to the server','Waiting for the kettle','Rounding up. Rounding down. Rounding up','Returning a borrowed pixel','Pretending to compress something','Taking the stairs','Looking busy','Apologising to the buffer','Explaining the situation to a nearby folder','Moving the left side to the right side','Moving the right side back','Weighing the icons','Polishing a button nobody will press','Finding out who has been using the good font','Holding a short meeting about the delay','Buttering both sides of the file','Queuing behind itself','Losing count, starting from a number that feels right','Calling the number on the back of the screen'
+],[
+'Downloading a chair, for the wait','Negotiating with a comma','Teaching a square to relax','Installing the feeling of progress','Remembering where 47 goes','Letting the numbers out for some air','One of the numbers has not come back','Continuing without the 6','Asking a goose to stand further away','Folding the internet along the dotted line','Translating silence into a smaller file','Watering the desktop','The desktop is now damp','Returning a phone call from 2009','Knocking on the inside of your screen','Please knock back','Interviewing candidates for the role of 73%','Seating the vowels','Moving a piano through a very small cable','The piano is through. The pianist is not','Blowing gently on a warm integer','Swapping your cursor for an identical one','Locating a second Tuesday','Lowering expectations by rope'
+],[
+'Loading what the other loading left behind','Paying a pigeon in exact change','Nobody is to mention the soup','Mentioning the soup','Reuniting the 6 with its family','Ageing the file in oak','Asking the moon to dim the other one','Removing the floor to look for it','Replacing the floor with a similar floor','Reading your screen from the back','It says something different from the back','Proposing marriage between two spreadsheets','They would like a long engagement','Hiding behind the percentage','Turning 88 on its side to rest it','Auditioning a new alphabet','The new alphabet has only nice letters','Introducing the beginning to the end','They do not get on','Putting the lid back on Thursday','Returning the goose','The goose has a receipt','Loading the applause, in case','Loading the silence, in case','Practising the number 100 in a mirror','In the mirror it is 001','Weighing the word "nearly"','Quietly becoming a ladder','No longer becoming a ladder'
+]];
+const FRIGHT=['The last 1% is a long way down.','Barnaby can see the end from here.','He has reached the bit with the lights on.','There is one per cent left and it is looking at him.','He has stopped at 99%, where the view is.','Everything is done except the part people remember.','The audience has gone quiet in a supportive way. It is not helping.','One more. It is only one more. He knows how many it is.'];
+const PANIC=[
+['He has gone back to 12%.','I left something at 12%.'],
+['Back to 12%. He knows everyone there.','It was very bright up there.'],
+['He is at 12% again. It has a door he can close.','Somebody coughed. I took it as a no.'],
+['12%. A smaller number, with fewer expectations.','I had it. Then I noticed that I had it.'],
+['He has returned to 12% to check that it is still there.','It is still there. So that is good.'],
+['Barnaby has withdrawn to 12% for operational reasons.','What if 100 is just another 99?'],
+['12%. The run back took no time at all. He is quick when he wants to be.','I would like to describe that as a rehearsal.'],
+['He is at 12%, facing the wall.','Do not look at me. Look at the percentage. No, not that either.'],
+['Back to 12%. The audience has written it down.','My legs did it. I was against it.']];
+const NEED={
+doubt:['What if I am only a rectangle?','I think the first 40% was luck.','Other bars make this look easy.','Do I seem like someone who finishes things?','I have been rounding up. I feel you should know.','Is there anything nice you could say? It need not be long.','My mother was a spinning circle. She never arrived anywhere.'],
+hungry:['I did not eat before this. I thought it would be quick.','Is someone frying onions?','My stomach made the loading sound. That was not me loading.','I keep thinking about toast. Whole minutes of toast.','I could do 20% on a biscuit. I have done it before.','That checkbox in row one is eating something.','I am running on one grape.'],
+shy:['You are looking at me quite directly.','Could everyone face the other way? Just for the middle part.','I load better unobserved. Most things do.','I can feel you reading the number.','Do you have to watch? I am asking for a friend. The friend is me.','Eyes. So many eyes. Yours are the main ones.','There is a lot of front on this stage.'],
+drowsy:['It is very warm in this spotlight.','I will just rest at this percentage for a moment.','Zzz. Forty. Zzz. Forty.','I have closed one eye to save power.','Wake me when I am finished.','I dreamed I was a scroll bar. I went up and down. It was lovely.'],
+smug:['Frankly, I could do this in my sleep. I might take the afternoon off.','There is no hurry. I am basically finished, apart from the loading.','I have decided that 60 is the new 100.','I thought I might stop here and give a short talk.','You cannot rush quality. I am the quality.','Nobody has ever been sacked from being a bar. I checked.'],
+racing:['Is the number going up or am I going up?','I cannot remember which way air goes.','My heart is doing the percentage out loud.','Everything is happening at once and I am all of it.','I have breathed in eleven times. When does the other one start?','I can hear my own corners.']};
+const FIT={doubt:'cheer',hungry:'snack',shy:'away',drowsy:'tap',smug:'threat',racing:'breathe'};
+const SNACK=['half a biscuit','one warm crouton','a grape','a very small sandwich','a cracker, unsalted','the good half of a pretzel','a spoonful of cold rice','a mint from a hotel','a carrot, already peeled','one chip, but a long one'];
+const GOOD={
+cheer:[['You tell him he is doing well. You mean it, or you sound like it.','Which part? No. Do not tell me. Thank you.'],['You say that many people admire a steady rectangle.','Many? I would have been fine with several.'],['You tell him he has a trustworthy left side.','I have always led with it.'],['You remind him that he has already done most of the numbers.','I have, haven\'t I. Even 31. Nobody likes 31.'],['You say you would wait for him over any other bar.','I will be putting that on my wall. I am my wall.'],['You tell him his yellow is very even.','I do it by hand.']],
+snack:[['He accepts {s} and eats it with great dignity.','Thank you. That went straight to my left end.'],['He takes {s}. The bar gets slightly thicker.','I will remember this at 100%.'],['He eats {s} without breaking eye contact.','That was structural.'],['He eats {s} in one go. A crumb falls into the orchestra pit.','Leave it. The musicians have been waiting.'],['{S} is accepted, inspected and gone.','I feel I could lift a decimal point.']],
+away:[['You look away. The relief is audible.','Thank you. Do not peek.'],['You study the wall. It is a good wall.','You are very natural at that.'],['You take an interest in the ceiling.','Perfect. Stay like that. Not for ever.'],['You close your eyes, as a professional courtesy.','I am going to do some of it now.']],
+tap:[['You tap him once on the shoulder area.','I was awake. I was loading inwardly.'],['You tap. Somewhere inside, a number falls into place.','Yes. Hello. What are we at?'],['You tap the glass. He sits up straight, as far as a bar can.','I am up. I am extremely horizontal.'],['One tap. He resumes, and denies having stopped.','I was only checking the floor.']],
+threat:[['You mention the refresh button, in passing.','There is no need for that. I was just leaving. For 100.'],['You let your finger drift towards refresh.','I see. I have remembered that I am busy.'],['You say the word "refresh" and look out of the window.','Point taken. Talk cancelled.'],['You ask, in general terms, how long a refresh takes.','Working. Look at me, working.']],
+breathe:[['You breathe in together. You breathe out together. He finishes slightly later.','Oh. There are two directions. That helps.'],['You breathe slowly until he copies you.','In for four. Out for forty. Per cent.'],['You take one slow breath on his behalf.','I felt that. I felt that in my padding.'],['Together you breathe out. A curtain moves.','That was us. We did weather.']]};
+const BAD={
+cheer:[['You tell him he is doing well. It is not what he needed.','Now there is pressure as well.'],['You encourage him. He takes it as a deadline.','People only say that to things that are losing.'],['You clap, once. It echoes.','Was that for me or at me?'],['You give a thumbs up. He looks for what is above you.','I do not know what the thumb wants.']],
+snack:[['You offer {s}. This is not a food problem.','Not now. I would only have to hold it.'],['He looks at {s} and then at you.','You think I am the kind of bar who can be bought. Not at the moment, I can\'t.'],['You offer {s}. It is noted and declined.','Please put that somewhere I cannot see it.']],
+away:[['You look away. He assumes it is because of his work.','Oh. Right. I see.'],['You turn your head. It is the wrong moment for turning your head.','Am I that hard to watch?']],
+tap:[['You tap him. He was in the middle of a thought.','That was my last thought. I had been saving it.'],['You tap the bar. The bar is not a door.','Occupied.'],['You tap him in a way he will describe to others.','I would ask you not to do the glass.'],['You tap. Several per cent come loose.','Those were not decorative.']],
+threat:[['You bring up the refresh button. The room gets colder.','I have given you some of my best percentages.'],['You threaten to refresh. He sits down inside himself.','That is a horrible word and you said it calmly.'],['You hover over refresh. He sees the hovering.','I had a brother who was refreshed. He does not know me now.']],
+breathe:[['You breathe at him. He is not sure what for.','Is that a noise you are making on purpose?'],['You lead a breathing exercise. The audience joins in. He does not.','Now it is humid.'],['You breathe slowly and meaningfully.','Are you all right?']]};
+const IDLE={
+cheer:[['You say something kind. He stores it for later.','I will have that at about 70%.'],['You encourage him, out of season.','Thank you. I was fine, but thank you.'],['You tell him to keep going. He had been going.','That was the plan, yes.'],['Another kind word. They are starting to lose their edges.','You said that before. I liked it more when it was rare.']],
+snack:[['He is not hungry, but he takes {s} to be polite.','I will find room. I am mostly room.'],['He accepts {s} and gets a little rounder.','If I burst, that counts as loading.'],['He puts {s} away for a difficult moment.','This is the difficult moment. It is gone.']],
+away:[['You look away. He gets on with it.','Good. It goes faster when it is nobody\'s business.'],['You find something else to look at. There is not much.','Take your time. I will be over here, increasing.']],
+tap:[['You tap him. It makes no difference, in a friendly way.','Yes, still a bar.'],['You tap the bar. One pixel moves over to make room.','That tickles, administratively.'],['You tap. It is recorded as a tap.','If you do that again I will have to charge you a per cent.']],
+threat:[['You mention refreshing, for no reason.','We were having a nice time.'],['You threaten to refresh. He had not done anything.','I will remember that. That is what the memory is for.']],
+breathe:[['You breathe together. It was not necessary, but it was nice.','We should do this without the loading sometime.'],['You take a slow breath. The percentage waits politely.','After you.']]};
+const THREATS=[null,null,'That is twice. I am keeping a list. It is short and you are all of it.','Three times. I have started packing my smaller numbers.','Four. Say it once more and I will press it myself.'];
+const FULLISH={5:'I am getting full. I mean that in the ordinary sense.',6:'One more and I will be full in the technical sense as well.'};
+const TIRED=['You have done that several times in a row now. It is becoming a habit, not a kindness.','He has started to expect it, and to dread it.','He has asked for it in writing.'];
+const HEARD=['You are looking away. You hear small, purposeful footsteps.','You hear a percentage being placed carefully on top of another.','You hear humming. It stops when you notice it.','Something slides. Something says "good".','You hear him tell somebody that you are quite nice, really.','You hear a number go up. You could not say which one.','You hear him practising a bow.','You hear a stapler. You decide not to ask.'];
+const LONELY=['It has gone quiet. He may think you have left.','You hear him say "hello?" to nobody in particular.','He has started describing the scenery out loud, to feel accompanied.'];
+const RIVAL=['I am Sterling. I do not go back. I would not know how.','I load in one direction. Forward. You may take notes.','Twelve per cent? I passed through it once. I did not stop.','I am told he has feelings. I had mine removed for speed.','Some of us were 40% before breakfast.','Is he resting, or is that the performance?','I have never met 99. I expect it will be glad.','I am doing this with one end tied behind my back. It is the left end.','They have asked me to be a banister. I said no.'];
+const TALK=[['You say hello to Sterling. He looks at your shoes.','I do not talk while loading. That was not talking.'],['You ask Sterling what he is loading. There is a pause.','Something important. It is behind a door. I have not asked.'],['You ask Sterling if he has any friends.','I have several rivals. It is similar. There is more admin.'],['You tell Sterling that Barnaby asked about him.','Did he. What did he say? I am not interested. What did he say?']];
+const JEAL=['Oh, are we talking to him now.','He is very shiny. That is fine. I can see that he is shiny.','Did he mention me? Do not tell me. Did he?','You can sit with him if you want.'];
+const TAB=['You went to another tab. He did not want to say anything about it.','You left for a moment. He told everyone you were parking the car.','You are back. He pretends he had not been watching the door.'];
+const WORD=['Hiding','Faint','Faint','Wobbly','Wobbly','Upright','Upright','Steady','Bold','Bold','Vain'];
+const END={
+reveal:{t:'One hundred per cent',hint:'Get his confidence high and be watching at 99%, from the fourth attempt on.',
+ beats:[['He looks at 99. He looks at you. He takes the step.','I am going to do it now, before I notice.'],['100%. Nobody breathes, including the software.','Oh. It is quite roomy up here.'],['Barnaby has finished loading. We can now show you what he was loading.','You will like this. I have been carrying it the whole time.'],['It was another loading bar.','This is Little Barnaby. He is a bit nervous.'],['Little Barnaby has reached 99%.','Give him a moment. Look away, if you can.']],
+ x:'Barnaby reached 100% and revealed that he had been loading another loading bar. The new one is smaller and has the same problem. Barnaby has offered to stand beside him and say nothing, which is what he always wanted from you.',c:['A complete success, in that it was completed.','The Evening Interval']},
+quit:{t:'He has other plans',hint:'Let his confidence run out.',
+ beats:[['Barnaby has put down the percentage.','I do not think I am a bar. I think I am just long.'],['He is taking his bow tie and one small suitcase.','No, stay there. You will only make it a scene.'],['He has left by the side door. It is marked 0%.','']],
+ x:'Barnaby has resigned from loading and taken a job as a shelf. He is very good at it. He holds four books and a plant, and nobody asks him how far along he is. The file you were waiting for has been posted to you in an envelope.',c:['I left at the same time as he did and we shared a taxi.','Seat F12, The Folding Chair Review']},
+rival:{t:'Sterling gets there first',hint:'Take too long after Sterling arrives.',
+ beats:[['Sterling has reached 100% without changing expression.',''],['Sterling has finished loading. It is a photograph of Sterling.',''],['The photograph is also at 100%. Barnaby says it is a good likeness.','']],
+ x:'The rival bar finished first and has loaded a large picture of himself, which is now also looking at Barnaby. Sterling asked what happens next. Nobody had ever got that far. He has been standing there for a while. Barnaby has brought him a chair.',c:['Fast, flawless, and over before I had found my glasses.','The Weekly Buffer']},
+refresh:{t:'He refreshed himself',hint:'Threaten to refresh once too often, for no good reason.',
+ beats:[['You said it five times. Barnaby has pressed it himself.','There. Now neither of us has to wonder.'],['The curtain has closed. There is a sound of furniture.',''],['The curtain has opened. He is wearing a name badge.','Good evening. I am new. Have we met?']],
+ x:'Barnaby has refreshed himself and remembers nothing. He is cheerful, polite and at 3%. He asked whether you had been waiting long. The audience looked at you. You said you had only just arrived.',c:['The second first act was better than the first first act.','Theatre and Bandwidth']},
+full:{t:'One hundred per cent full',hint:'Feed him seven times.',
+ beats:[['He has finished the seventh snack. Something has clicked.','Oh. Oh, that is all of it. That is all of the room.'],['Barnaby is now 100% full. This is a different 100%, but it is legally a 100%.','I would like to lie down. I am lying down. I would like to stay.']],
+ x:'The bar is full. The contents are mainly biscuit. The file you asked for could not be fitted in and has been left outside in a bag. A committee has met and agreed that "full" and "loaded" are close enough for a weekday.',c:['A generous evening. I was offered a crouton.','Interval Snacks Monthly']},
+unseen:{t:'Nobody saw it',hint:'Be looking away when a fairly confident Barnaby decides at 99%.',
+ beats:[['You hear one small step. Then you hear nothing, but proudly.',''],['You open your eyes. He is at 100%.','Did you see it? I did it just then. You saw it.'],['You did not see it. Neither did anyone else. They were being considerate too.','I did a little turn at the end and everything.']],
+ x:'Barnaby reached 100% while you were looking away. It cannot be confirmed. He has described it to you four times and it gets slightly better each time. In the latest version there was a horse.',c:['I am told it was magnificent.','The Late Edition']},
+enough:{t:'Ninety-nine is plenty',hint:'Get through six attempts with him fairly calm. Mistakes help Sterling; talking slows Sterling down.',
+ beats:[['Six visits to 99%. He has started to like the wallpaper.','Can I ask you something? What is actually wrong with 99?'],['You think about it. Nobody can find anything wrong with 99.','I have put a table in. There is tea.']],
+ x:'You and Barnaby have agreed to stop at 99%. The file works perfectly well. It is missing the last page, on which, according to those who have seen it, everyone simply says goodbye.',c:['It did not finish. I did not want it to. I was home by nine.','The Patient Observer']},
+duet:{t:'Fifty and fifty',hint:'Talk to Sterling four times while Barnaby feels at least fairly good about himself.',
+ beats:[['Sterling has come down from the box. He used the stairs, one per cent at a time.',''],['Barnaby has offered him half of the bar.','You take that end. I have always been nervous about that end.'],['50% and 50%. A steward has checked the sum. It is 100%.','We did not tell anyone what we were loading. We forgot.']],
+ x:'Barnaby loaded the first half and Sterling loaded the second half, backwards, which he had apparently always wanted to try. They met in the middle and shook corners. They are now one bar and are looking for a flat.',c:['I cried at 74, and that was during the seating.','Two Halves Quarterly']}};
+const KEYS=Object.keys(END);
+
+/* ---------- helpers ---------- */
+const $=i=>document.getElementById(i),R=Math.random,cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const bags=new Map();
+const draw=a=>{let b=bags.get(a);if(!b||!b.length){b=a.map((x,i)=>i);for(let i=b.length;i-->1;){const j=R()*(i+1)|0;[b[i],b[j]]=[b[j],b[i]]}bags.set(a,b)}return a[b.pop()]};
+let found=[],muted=false;
+try{found=(JSON.parse(localStorage.getItem('loadsim-found'))||[]).filter(k=>END[k]);muted=localStorage.getItem('loadsim-mute')==='1'}catch(e){}
+const save=()=>{try{localStorage.setItem('loadsim-found',JSON.stringify(found));localStorage.setItem('loadsim-mute',muted?'1':'0')}catch(e){}};
+
+/* ---------- sound: silent until the first tap on Start ---------- */
+let ac=null;
+const wake=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}};
+const tone=(f,to,d,v=.07,type='triangle',at=0)=>{if(!ac||muted||G.mode==='title')return;try{const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)}catch(e){}};
+const noise=(d,v,at=0,hp=900)=>{if(!ac||muted)return;try{const n=ac.sampleRate*d|0,b=ac.createBuffer(1,n,ac.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=(R()*2-1)*(1-i/n);const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;f.type='highpass';f.frequency.value=hp;g.gain.value=v;s.connect(f).connect(g).connect(ac.destination);s.start(ac.currentTime+at)}catch(e){}};
+const SFX={good(){tone(440,460,.12);tone(660,680,.18,.07,'triangle',.1)},bad(){tone(220,150,.25,.07,'sine')},idle(){tone(360,350,.09,.05,'sine')},snack(){for(let i=0;i<4;i++)noise(.06,.1,i*.13,1500)},panic(){tone(900,130,1.1,.07)},top(){tone(330,335,.5,.04,'sine');tone(495,500,.5,.03,'sine',.25)},tick(){tone(520+G.p*4,520+G.p*4,.04,.018,'sine')},clap(){for(let i=0;i<34;i++)noise(.05,.06*(1-i/45),i*.06+R()*.05,1000)},arrive(){[392,494,587].forEach((f,i)=>tone(f,f,.3,.05,'square',i*.14))}};
+
+/* ---------- state ---------- */
+const fresh=()=>({mode:'title',p:37,dp:37,c:30,att:1,ph:'climb',pt:0,t:0,mood:null,mt:0,marks:[18,55],bag:[],fb:[],away:false,at:0,rv:-1,talk:0,snacks:0,threats:0,nt:0,visits:0,last:'',rep:0,cd:{},st:'',stT:0,say:'',sayT:0,rs:'',rsT:0,rsP:0,lt:0,ls:'',rq:9,end:'',beat:0,bt:0,co:.72,cot:.72,q:0,kid:-1,open:1,rec:0});
+let G=fresh();
+const setSt=(s,d=3)=>{G.st=s;G.stT=d};
+const say=(s,d=4.5)=>{G.say=s;G.sayT=s?d:0};
+const rsay=(s,d=4.5)=>{G.rs=s;G.rsT=d};
+function start(){G=fresh();G.mode='play';G.p=0;G.cot=1;bags.delete(STATUS[0]);setSt('Loading. This is the game now.',3);say('Good evening. I will be your loading bar.',4);show()}
+function nextMood(fr){
+  const src=fr?'fb':'bag';
+  if(!G[src].length){G[src]=fr?['shy','doubt','racing']:['hungry','drowsy','smug','racing','shy','doubt'];G[src].sort(()=>R()-.5);if(G.att===1){if(fr)G[src]=['doubt','racing','shy'];else{G[src]=G[src].filter(x=>x!=='doubt'&&x!=='hungry');G[src].push('hungry','doubt')}}}
+  G.mood=G[src].pop();G.mt=fr?7:8.5;say(draw(NEED[G.mood]),fr?7:8.5)}
+function finish(k){if(G.mode!=='play')return;G.mode='end';G.end=k;G.beat=0;G.mood=null;G.away=k==='unseen';G.rs='';beat()}
+function beat(){const b=END[G.end].beats[G.beat],k=G.end,i=G.beat;setSt(b[0],99);say(b[1],99);G.bt=b[1]?4.6:3.4;
+  if(k==='reveal'){if(i===0)G.p=99;if(i===1){G.p=100;SFX.clap()}if(i===3){G.kid=0;SFX.arrive()}}
+  if(k==='quit'){if(i===1)G.q=.01;if(i===0)G.p=Math.min(G.p,12)}
+  if(k==='rival'){G.rv=100;if(i===0)SFX.arrive();if(i===1)rsay('Tremendous. It is me.',9);if(i===2)G.rs=''}
+  if(k==='refresh'){if(i===1){G.cot=0;SFX.panic()}if(i===2){G.cot=1;G.p=3;G.c=60;SFX.arrive()}}
+  if(k==='full'){G.p=100;if(i===1)SFX.clap()}
+  if(k==='unseen'){if(i>=1){G.away=false;G.p=100;if(i===1)SFX.clap()}}
+  if(k==='enough')G.p=99;
+  if(k==='duet'){if(i===0){G.rv=-1}if(i>=1)G.p=50;if(i===2)SFX.clap()}
+  ui()}
+function done(){G.mode='card';if(!found.includes(G.end)){found.push(G.end);save()}G.sayT=6;card();show()}
+function resolve(){
+  const need={4:74,5:66,6:58}[G.att]||999;
+  if(G.away&&G.att>=3&&G.c>=45)return finish('unseen');
+  if(!G.away&&G.c>=need)return finish('reveal');
+  if(G.att>=6)return finish(G.c>=36?'enough':'quit');
+  G.ph='panic';G.pt=0;G.c=cl(G.c-4,0,100);G.mood=null;const l=draw(PANIC);setSt(l[0],4.4);say(l[1],4.4);if(G.away){G.away=false}SFX.panic()}
+function step(dt){
+  G.t+=dt;G.co+=(G.cot-G.co)*Math.min(1,dt*2.4);
+  if(G.rsT>0&&(G.rsT-=dt)<=0){G.rs='';G.rsP=0}
+  if(G.lt>0&&(G.lt-=dt)<=0&&G.mode==='play'&&!G.say)say(G.ls,3.5);
+  if(G.mode==='play'){
+    G.rec=G.t;
+    for(const k in G.cd)G.cd[k]-=dt;
+    if(G.sayT>0&&(G.sayT-=dt)<=0)G.say='';
+    G.stT-=dt;
+    if(G.mood){G.mt-=dt;if(G.mt<=0){G.mood=null;G.c=cl(G.c-2,0,100);G.say='';if(G.ph==='climb')setSt('He waited for you to do something. Then he did something himself.',3.2)}}
+    if(G.away){G.at+=dt;if(G.at>9)G.c=cl(G.c-dt*1.6,0,100)}
+    if(G.ph==='climb'){
+      if(G.stT<=0)setSt(draw(STATUS[Math.min(3,G.att-1)]),3);
+      const w=.95+.65*Math.sin(G.t*1.9)*Math.sin(G.t*.83+1);
+      const o=G.p;G.p+=dt*6.2*w*(G.mood?.3:1)*(G.away?1.5:1);
+      if((o/6|0)!==(G.p/6|0)&&!G.away)SFX.tick();
+      if(!G.mood&&!G.away&&G.marks.length&&G.p>G.marks[0]){G.marks.shift();nextMood(false)}
+      if(G.p>=99){G.p=99;G.ph='fright';G.pt=0;G.visits++;setSt(draw(FRIGHT),7);nextMood(true);if(G.away&&G.mood==='shy'){G.mood=null;G.c=cl(G.c+6,0,100)}SFX.top()}
+    }else if(G.ph==='fright'){G.pt+=dt;G.p=99+Math.min(.9,G.pt/8);if(G.pt>=7.4)resolve()}
+    else if(G.ph==='panic'){G.pt+=dt;const e=cl(G.pt/1.3,0,1);G.p=99.9-87.9*(1-(1-e)**3);if(G.pt>4.4){G.ph='climb';G.att++;G.marks=[17+R()*10,50+R()*18];if(G.att===2)G.rq=5;}}
+    if(G.mode==='play'){
+      if(G.att>=2&&G.rv<0&&(G.rq-=dt)<=0){G.rv=1;G.rq=7;rsay('Good evening. I am Sterling. I am also loading. I expect I will finish.',6);G.rsP=1;setSt('A second bar has arrived.',4);SFX.arrive()}
+      else if(G.rv>=0){const f=G.ph==='fright';G.rv=Math.min(f?99:100,G.rv+dt*100/155*(1-G.talk*.12));if((G.rq-=dt)<=0){G.rq=15+R()*7;if(!G.say||G.ph==='panic')rsay(draw(RIVAL),5);else G.rq=2}if(G.rv>=100)finish('rival')}
+      if(G.c<=0)finish('quit')}
+  }else if(G.mode==='end'){
+    if(G.end==='quit'&&G.q>0)G.q=Math.min(1,G.q+dt/5);
+    if(G.kid>=0){G.kid=Math.min(99,G.kid+dt*17)}
+    if((G.bt-=dt)<=0){G.beat++;if(G.beat<END[G.end].beats.length)beat();else done()}
+  }else if(G.mode==='card'){if(G.kid>=0){G.kid+=dt*12;if(G.kid>=104)G.kid=12}if(G.q>0)G.q=1;if(G.sayT>0&&(G.sayT-=dt)<=0)G.say=''}
+  const dd=G.p-G.dp;G.dp+=dd*Math.min(1,dt*9);
+}
+function act(k){
+  if(G.mode!=='play'||(G.cd[k]||0)>0)return;
+  if(k==='away'&&G.away){G.away=false;G.at=0;G.cd.away=1;setSt(draw(['You look back. He was at that percentage the whole time, he says.','You look back. He has moved, and is standing very still about it.','You look back. Nobody mentions it.']),3);SFX.idle();ui();return}
+  if(G.away)return;
+  G.cd[k]=k==='snack'||k==='threat'?5:.8;
+  const sn=draw(SNACK),fx=s=>s.replace('{s}',sn).replace('{S}',sn[0].toUpperCase()+sn.slice(1));
+  let l;const hit=G.mood&&FIT[G.mood]===k,had=G.mood;
+  if(G.last===k)G.rep++;else{G.last=k;G.rep=1}
+  if(k==='snack')G.snacks++;
+  if(k==='threat'){G.nt++;if(!hit)G.threats++}
+  if(hit){G.c+=G.ph==='fright'?9:8;G.rep=0;if(G.ph==='climb')G.p=Math.min(99,G.p+4);G.mood=null;l=draw(GOOD[k]);SFX.good()}
+  else if(had){G.c-=5;if(G.ph==='climb')G.p=Math.max(1,G.p-6);if(G.rv>=0)G.rv=Math.min(99,G.rv+4);l=draw(BAD[k]);SFX.bad()}
+  else{l=draw(IDLE[k]);SFX.idle();if(k==='threat'){G.c-=4;if(G.ph==='climb')G.p=Math.max(1,G.p-10)}else if(G.rep>=4){G.c-=3}else if(G.rep<=2&&k!=='tap')G.c+=1}
+  if(k==='snack')SFX.snack();
+  G.c=cl(G.c,0,100);
+  setSt(!had&&G.rep>=4&&k!=='threat'&&k!=='snack'?draw(TIRED):fx(l[0]),3.6);
+  let b=l[1];if(k==='threat'&&!hit&&THREATS[G.threats])b=THREATS[G.threats];if(k==='snack'&&FULLISH[G.snacks])b=FULLISH[G.snacks];
+  if(k==='away'){G.away=true;G.at=0;G.cd.away=.6}
+  if(had&&!hit){say(b,3);const m=G.mood;G.mt=Math.max(G.mt,3.5)}else say(b,4);
+  if(G.snacks>=7)finish('full');else if(G.threats>=5)finish('refresh');else if(G.c<=0)finish('quit');
+  ui()}
+function talk(){
+  if(G.mode!=='play'||G.rv<0||G.away)return;if((G.cd.talk||0)>0){setSt('Sterling is still considering the last thing you said.',3);return}G.cd.talk=10;
+  if(G.talk<4){const l=TALK[G.talk++];setSt(l[0],4);rsay(l[1],5);if(G.talk<4){G.c=cl(G.c-3,0,100);if(!G.mood){G.lt=4.4;G.ls=draw(JEAL);G.say=''}}G.rsP=1;SFX.idle()}
+  if(G.talk>=4){if(G.c>=50)finish('duet');else{setSt('Sterling would come down, if Barnaby seemed a little surer of himself. Five bulbs or so.',5);G.rsP=1;rsay('I could come down. If he wanted. He would have to be ready.',5)}}
+  ui()}
+
+/* ---------- drawing ---------- */
+const NS='http://www.w3.org/2000/svg';let W=390,H=330,E={},M={};
+const face=(id)=>`<g id="${id}"><g class="ey"><ellipse cx="-8" cy="-3" rx="6" ry="7" fill="#fff"/><ellipse cx="8" cy="-3" rx="6" ry="7" fill="#fff"/><g class="pu"><circle cx="-8" cy="-3" r="3" fill="#2b0d18"/><circle cx="8" cy="-3" r="3" fill="#2b0d18"/></g></g><path class="cl" d="M-13-2q5 4 10 0M3-2q5 4 10 0" stroke="#2b0d18" stroke-width="2.4" fill="none" stroke-linecap="round"/><path class="br" stroke="#2b0d18" stroke-width="2.4" fill="none" stroke-linecap="round"/><path class="mo" stroke="#2b0d18" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+const BR={calm:'M-13-13h8M5-13h8',worry:'M-14-11l8-4M14-11l-8-4',smug:'M-13-12h8M5-16l8 1',happy:'M-13-13q4-4 8 0M5-13q4-4 8 0'};
+const MO={calm:'M-4 9h8',worry:'M-6 11q3-4 6 0t6 0',smug:'M-4 9q6 3 9-3',happy:'M-7 7q7 8 14 0',o:'M-3 10a3 3.5 0 1 0 6 0a3 3.5 0 1 0-6 0',zz:'M-3 10h5'};
+const setFace=(g,x)=>{if(!g||g._x===x)return;g._x=x;const m={calm:['calm','calm'],worry:['worry','worry'],smug:['smug','smug'],happy:['happy','happy'],shy:['worry','calm'],o:['worry','o'],zz:['calm','zz']}[x];g.querySelector('.br').setAttribute('d',BR[m[0]]);g.querySelector('.mo').setAttribute('d',MO[m[1]]);g.querySelector('.ey').style.display=x==='zz'?'none':'';g.querySelector('.cl').style.display=x==='zz'?'':'none'};
+function build(){
+  const r=$('stage').getBoundingClientRect();W=Math.max(300,r.width);H=Math.max(200,r.height);
+  const s=$('svg');s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const fl=H-58,side=cl(W*.085,24,120),bw=Math.min(W-2*side-26,780),x0=(W-bw)/2,k=cl(Math.min(W/420,H/330),1,1.5),bh=50*k;
+  M={fl,side,bw,x0,k,bh,by:fl-16*k-bh-4};
+  const half=W/2+4;let folds='';const n=7;
+  for(let i=0;i<n;i++){const a=i*half/n,b=half/n;folds+=`<path d="M${a} 0h${b}V${H-34}q${-b/2} 12 ${-b} 0z" fill="url(#cf)"/>`}
+  const cu=folds+`<rect width="${half}" height="7" y="${H-62}" fill="#e8a13a" opacity=".85"/>`;
+  let val='';const vn=Math.max(5,Math.round(W/92)),vw=W/vn;for(let i=0;i<vn;i++)val+=`<path d="M${i*vw} 0h${vw}v22q${-vw/2} 30 ${-vw} 0z" fill="url(#vf)"/><path d="M${i*vw} 22q${vw/2} 30 ${vw} 0" transform="translate(0 0)" fill="none" stroke="#e8a13a" stroke-width="4"/>`;
+  /* painted backdrop: hills, a far city of windows, clouds shaped like file folders */
+  const hy=fl;let win='';const wn=Math.round(W/46);for(let i=0;i<wn;i++){const h=40+((i*37)%5)*17*k,w=34;win+=`<path d="M${i*46} ${hy}v${-h}h${w}v${h}z" fill="#2b8089"/><path d="M${i*46+w-9} ${hy}v${-h}h9v${h}z" fill="#236f78"/>`+[0,1,2].map(j=>h>30+j*20?`<rect x="${i*46+7}" y="${hy-h+9+j*18}" width="12" height="9" rx="1.5" fill="${(i*3+j)%4?'#4c9aa0':'#ffd97a'}"/>`:'').join('')}
+  const cloud=(x,y,z)=>`<path transform="translate(${x} ${y}) scale(${z})" d="M0 30V6q0-6 6-6h20l7 8h38q6 0 6 6v16z" fill="#3f959d"/><path transform="translate(${x} ${y}) scale(${z})" d="M0 30h77v-7H0z" fill="#358890"/>`;
+  /* audience: other interface parts, seen from behind */
+  const aud=[];const aw=58,an=Math.ceil(W/aw)+1;for(let i=0;i<an;i++){const x=i*aw-8+(i%2)*6,y=H-30-(i*7%9);const c='#3a0c1c',d='#551529';
+    aud.push([`<rect x="${x}" y="${y}" width="34" height="40" rx="7" fill="${c}"/><path d="M${x+8} ${y+16}l7 8 12-14" stroke="${d}" stroke-width="5" fill="none" stroke-linecap="round"/>`,`<rect x="${x-3}" y="${y+4}" width="48" height="26" rx="13" fill="${c}"/><circle cx="${x+32}" cy="${y+17}" r="9" fill="${d}"/><path d="M${x+14} ${y+28}h14v20h-14z" fill="${c}"/>`,`<path d="M${x+4} ${y-8}l30 24-14 2 5 24-13 2-4-22-9 8z" fill="${c}"/>`,`<circle cx="${x+18}" cy="${y+12}" r="17" fill="none" stroke="${c}" stroke-width="9"/><path d="M${x+18} ${y-5}a17 17 0 0 1 17 17" stroke="${d}" stroke-width="9" fill="none"/>`,`<rect x="${x-2}" y="${y+2}" width="46" height="40" rx="6" fill="${c}"/><path d="M${x+13} ${y+12}h16l-8 9z" fill="${d}"/>`][(i*3+1)%5])}
+  s.innerHTML=`<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0f4a56"/><stop offset="1" stop-color="#2f8f94"/></linearGradient>
+  <linearGradient id="cf"><stop stop-color="#7d1023"/><stop offset=".45" stop-color="#c02440"/><stop offset="1" stop-color="#8a1328"/></linearGradient>
+  <linearGradient id="vf" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#6d0d1f"/><stop offset="1" stop-color="#b92039"/></linearGradient>
+  <linearGradient id="wd" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c77b4a"/><stop offset="1" stop-color="#8f4a2c"/></linearGradient>
+  <linearGradient id="yf" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffdc55"/><stop offset="1" stop-color="#f7a81b"/></linearGradient>
+  <linearGradient id="pf" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff3c4"/><stop offset="1" stop-color="#f2cf86"/></linearGradient>
+  <linearGradient id="sf" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#eef5f8"/><stop offset="1" stop-color="#8fa9b5"/></linearGradient>
+  <linearGradient id="lt" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff6d0" stop-opacity=".5"/><stop offset="1" stop-color="#fff6d0" stop-opacity=".16"/></linearGradient></defs>
+  <rect width="${W}" height="${H}" fill="url(#bg)"/>${cloud(W*.16,H*.27,k)}${cloud(W*.6,H*.2,k*1.25)}${W>700?cloud(W*.36,H*.17,k):''}
+  <path d="M0 ${fl}V${fl-70*k}Q${W*.25} ${fl-150*k} ${W*.5} ${fl-80*k}T${W} ${fl-90*k}V${fl}z" fill="#24757e"/>${win}
+  <path d="M0 ${fl-6}H${W}V${H}H0z" fill="url(#wd)"/>${Array.from({length:Math.ceil(W/64)},(_, i)=>`<path d="M${i*64} ${fl-6}L${W/2+(i*64-W/2)*1.35} ${H}" stroke="#7a3b26" stroke-width="1.5" opacity=".6"/>`).join('')}
+  <g id="spot"><path d="M-12 -20L${-62*k} ${fl+16}h${124*k}L12 -20z" fill="url(#lt)"/><ellipse cy="${fl+16}" rx="${64*k}" ry="9" fill="#ffe9b0" opacity=".55"/></g>
+  <g id="prop"></g>
+  <g id="kid"></g>
+  <g id="bar"><ellipse id="sh" cx="${bw/2}" cy="${bh+20*k}" rx="${bw/2}" ry="7" fill="#5a2516" opacity=".45"/>
+   <g id="legs"><path d="M${bw*.12} ${bh-4}v${18*k}m0 0h${12*k}M${bw*.88} ${bh-4}v${18*k}m0 0h${12*k}" stroke="#2b0d18" stroke-width="${5*k}" stroke-linecap="round" stroke-linejoin="round" fill="none"/></g>
+   <g id="shell"></g><g id="silv"></g><g id="fill"><g id="wl"></g><rect id="fr"/><rect id="fh" fill="#fff" opacity=".45"/><g id="fg">${face('bf')}<g id="sw" fill="#bfeaf5" stroke="#4c9aa0" stroke-width="1"><path d="M16-18q5 7 0 10q-5-3 0-10z"/><path d="M-19-14q4 6 0 9q-4-3 0-9z"/></g></g>
+   <g id="tie"><path d="M0 0l-12-7v14zM0 0l12-7v14z" fill="#a3182f"/><circle r="4" fill="#5e0c1e"/></g></g><g id="badge"></g></g>
+  <g id="conft"></g>
+  <g id="cl">${cu}</g><g id="cr">${cu}</g>${val}
+  ${aud.join('')}`;
+  E={};['spot','prop','kid','bar','legs','shell','silv','fill','wl','fr','fh','fg','bf','sw','tie','badge','conft','cl','cr','sh'].forEach(i=>E[i]=$(i));
+  E.half=half;E.sig='';render(0)}
+let conf=[];
+function render(dt){
+  if(!E.bar)return;const {bw,x0,k,fl,side}=M,sn=G.end==='full'&&G.mode!=='play'?13:G.snacks,bh=M.bh+Math.min(sn*3.2,40)*k,by=fl-14*k-bh+4,m=G.mood,play=G.mode==='play',endd=G.mode==='end'||G.mode==='card',k_=G.end;
+  const p=cl(G.dp,0,100),pad=5*k,ih=bh-2*pad,fw=Math.max(ih,(bw-2*pad)*p/100),fx=pad+fw-ih/2;
+  const shake=RM?0:G.ph==='fright'&&play?Math.sin(G.t*42)*1.3:G.ph==='panic'&&play&&G.pt<1.3?Math.sin(G.t*30)*2:0,bob=RM||shake?0:Math.sin(G.t*2.2)*1.6;
+  E.bar.setAttribute('transform',`translate(${x0+shake} ${by+bob})`);
+  const dy=bh-M.bh;E.legs.setAttribute('transform',`translate(0 ${dy})`);E.sh.setAttribute('cy',bh+17*k);
+  const sg=bh+'|'+W;if(E.sig!==sg){E.sig=sg;E.shell.innerHTML=`<rect width="${bw}" height="${bh}" rx="${bh/2}" fill="#2b0d18"/><rect x="2.5" y="2.5" width="${bw-5}" height="${bh-5}" rx="${bh/2-2}" fill="#fff6f3"/><rect x="${pad}" y="${pad}" width="${bw-2*pad}" height="${ih}" rx="${ih/2}" fill="#e6bfb6"/><path d="M${pad+ih/2} ${pad+3}H${bw-pad-ih/2}" stroke="#c99b91" stroke-width="5" stroke-linecap="round"/>`}
+  const low=(play||k_==='quit')&&(G.c<22||G.ph==='panic');
+  for(const [a,v] of [['x',pad],['y',pad],['width',fw],['height',ih],['rx',ih/2],['fill',low?'url(#pf)':'url(#yf)']])E.fr.setAttribute(a,v);
+  for(const [a,v] of [['x',pad+ih*.32],['y',pad+ih*.12],['width',Math.max(4,fw-ih*.64)],['height',ih*.11],['rx',ih*.055]])E.fh.setAttribute(a,v);
+  const z=cl(ih/40,1,1.9);E.fg.setAttribute('transform',`translate(${fx} ${pad+ih/2}) scale(${z})`);E.tie.setAttribute('transform',`translate(${fx} ${bh+1}) scale(${k})`);
+  E.sw.style.display=(play&&(G.ph!=='climb'||m==='racing'||m==='shy'))?'':'none';
+  let f='calm';if(play){f=G.ph==='fright'?'o':G.ph==='panic'?'worry':m==='doubt'||m==='racing'?'worry':m==='hungry'?'o':m==='shy'?'shy':m==='drowsy'?'zz':m==='smug'?'smug':G.c>55?'happy':'calm'}else if(G.mode==='title')f='happy';else f={reveal:'happy',quit:'worry',rival:'calm',refresh:G.p<5?'happy':'worry',full:G.beat?'zz':'o',unseen:'happy',enough:'smug',duet:'happy'}[k_]||'calm';
+  setFace(E.bf,f);
+  const pu=E.bf.querySelector('.pu'),lx=m==='shy'?-2.6:G.rv>0&&k_==='rival'?2:Math.sin(G.t*.7)*1.6,ly=m==='shy'?2:G.rv>0&&k_==='rival'?-3:G.kid>=0?-3:0;pu.setAttribute('transform',`translate(${lx} ${ly})`);
+  /* leaving: the filling walks off on its own */
+  if(k_==='quit'&&G.q>0&&endd){const d=(x0+bw*.2+80)*G.q;E.fill.setAttribute('transform',`translate(${-d} ${20*k*Math.min(1,G.q*8)})`);if(!E.wl.firstChild)E.wl.innerHTML=`<path d="M${pad+ih*.35} ${bh-6}v14h8M${pad+ih*.65} ${bh-6}v14h8" stroke="#2b0d18" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(${pad+ih+10} ${bh-20})"><path d="M8 0v-6h12v6" stroke="#2b0d18" stroke-width="3" fill="none"/><rect width="28" height="20" rx="3" fill="#8f4a2c"/><path d="M0 12h28v8H0z" fill="#6f361f"/></g>`;E.fill.style.display=G.q>=1?'none':''}
+  else{if(E.wl.firstChild)E.wl.innerHTML='';E.fill.setAttribute('transform','');E.fill.style.display=''}
+  /* badge / signs on the bar */
+  const note=!endd?'':k_==='quit'&&G.q>=1?'Gone to be a shelf':k_==='refresh'&&G.beat>=2?'Hello, I am new':k_==='full'&&G.beat>=1?'Full':'';
+  if(E.badge._t!==note+sg){E.badge._t=note+sg;const w=note.length*7.6+24;E.badge.innerHTML=note?`<g transform="translate(${bw*.56} ${bh/2}) rotate(-3)"><rect x="${-w/2}" y="-15" width="${w}" height="30" rx="4" fill="#fff"/><rect x="${-w/2}" y="-15" width="${w}" height="6" rx="3" fill="#a3182f"/><text y="8" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="700" font-size="14" fill="#2b0d18">${note}</text></g>`:''}
+  /* duet */
+  const du=endd&&k_==='duet'&&G.beat>=1;if(E.silv._o!==du+sg){E.silv._o=du+sg;const w=(bw-2*pad)/2;E.silv.innerHTML=du?`<rect x="${bw/2-ih/2}" y="${pad}" width="${w+ih/2}" height="${ih}" rx="${ih/2}" fill="url(#sf)"/><g transform="translate(${bw/2+ih/2} ${pad+ih/2}) scale(${z})">${face('sf2')}<path d="M-13-20h26M-9-20v-15h18v15z" fill="#14252c" stroke="#14252c" stroke-width="3" stroke-linejoin="round"/></g>`:'';if(du)setFace($('sf2'),'happy')}
+  /* little one */
+  if(G.kid>=0&&endd){if(!E.kid.firstChild){E.kid.innerHTML=`<rect x="-14" y="17" width="${150*k+28}" height="7" rx="3" fill="#8f4a2c"/><path d="M${20*k} 24v${H}M${130*k} 24v${H}" stroke="#6f361f" stroke-width="5"/><rect y="-9" width="${150*k}" height="26" rx="13" fill="#2b0d18"/><rect x="2" y="-7" width="${150*k-4}" height="22" rx="11" fill="#fff6f3"/><rect id="kf" x="4" y="-5" height="18" rx="9" fill="url(#yf)"/><g id="kg">${face('kface')}</g>`}
+    const kw=Math.max(18,(150*k-8)*Math.min(99,G.kid)/100);$('kf').setAttribute('width',kw);$('kg').setAttribute('transform',`translate(${4+kw-9} 4) scale(.5)`);setFace($('kface'),G.kid>85?'o':'happy');E.kid.setAttribute('transform',`translate(${W/2-75*k} ${by-34*k})`)}
+  else if(E.kid.firstChild)E.kid.innerHTML='';
+  /* tea table */
+  const pr=endd&&k_==='enough'&&G.beat>=1?'t':endd&&k_==='rival'&&G.beat>=1?'r':'';if(E.prop._t!==pr+W+H){E.prop._t=pr+W+H;const c=W/2,ps=Math.min(k*1.15,(by-62)/72);
+    E.prop.innerHTML=pr==='t'?`<g transform="translate(${c} ${by-26*k})"><path d="M-46 26h92v6h-92z" fill="#8f4a2c"/><path d="M-34 32v40M34 32v40" stroke="#6f361f" stroke-width="5"/><path d="M-30 6h28v10q0 10-10 10h-8q-10 0-10-10z" fill="#fff"/><path d="M-2 10q9 0 7 6t-9 5" stroke="#fff" stroke-width="4" fill="none"/><path d="M-22 0q-4-6 0-10M-12 0q-4-6 0-10" stroke="#d9f0f0" stroke-width="2.5" fill="none" stroke-linecap="round"/><circle cx="24" cy="20" r="6" fill="#d99a4e"/><circle cx="34" cy="20" r="6" fill="#c98438"/></g>`:pr==='r'?`<g transform="translate(${W/2-56*ps} ${by-72*ps}) scale(${ps})"><rect width="112" height="68" fill="#e8a13a"/><rect x="7" y="7" width="98" height="54" fill="#d9e6ec"/><rect x="17" y="31" width="78" height="20" rx="10" fill="#14252c"/><rect x="19" y="33" width="74" height="16" rx="8" fill="url(#sf)"/><g transform="translate(83 41) scale(.42)">${face('pf2')}</g><path d="M74 31h18M77 31v-12h12v12z" fill="#14252c" stroke="#14252c" stroke-width="2"/></g>`:'';if(pr==='r')setFace($('pf2'),'smug')}
+  /* spotlight + curtain */
+  E.spot.setAttribute('transform',`translate(${G.kid>=0&&endd?W/2:x0+fx} 0)`);E.spot.style.display=k_==='quit'&&G.q>=1&&endd?'none':'';
+  const sc=1-cl(G.co,0,1)*(1-side/E.half);E.cl.setAttribute('transform',`scale(${sc} 1)`);E.cr.setAttribute('transform',`translate(${W} 0) scale(${-sc} 1)`);
+  /* paper confetti for the kinder endings */
+  const cf=endd&&(k_==='reveal'&&G.beat>=1||k_==='unseen'&&G.beat>=1||k_==='duet'&&G.beat>=2||k_==='rival')&&!RM;
+  if(cf&&!conf.length){conf=Array.from({length:36},()=>[R()*W,-R()*H,30+R()*40,R()*6,R()*360]);E.conft.innerHTML=conf.map((_,i)=>`<rect width="8" height="5" fill="${['#ffc928','#fff6f3','#e8506a','#7fd0d0'][i%4]}"/>`).join('')}
+  if(!cf&&conf.length){conf=[];E.conft.innerHTML=''}
+  if(cf&&E.conft.childNodes.length!==conf.length)E.conft.innerHTML=conf.map((_,i)=>`<rect width="8" height="5" fill="${['#ffc928','#fff6f3','#e8506a','#7fd0d0'][i%4]}"/>`).join('');
+  conf.forEach((c,i)=>{c[1]+=c[2]*dt;if(c[1]>fl+20)c[1]=fl+20;E.conft.childNodes[i].setAttribute('transform',`translate(${c[0]+(c[1]<fl?Math.sin(G.t*2+c[3])*8:0)} ${c[1]}) rotate(${c[4]+(c[1]<fl?G.t*60:0)})`)});
+  /* bubble */
+  const ron=G.rv>=0&&!(endd&&k_!=='rival'&&(G.mode==='card'||G.beat>=1)),duo=W<700&&ron;$('stage').classList.toggle('duo',duo);
+  const b=$('bub'),q=$('rb');let on=!!G.say&&!G.away&&!(G.mode==='card'&&H<290),qo=!!G.rs&&!G.away&&ron&&!(G.mode==='card'&&H<290);if(duo&&on&&qo){if(G.rsP)on=false;else qo=false}if(b._t!==G.say&&G.say){b._t=G.say;b.firstChild.textContent=G.say;b._w=0}
+  if(on){b._w=b.offsetWidth;b._h=b.offsetHeight;
+    let bx=k_==='quit'&&G.q>0&&endd?x0+30:x0+fx,top=by-b._h-16*k;if(G.kid>=0&&endd)top=Math.max(48,by-34*k-26-b._h-8);if(pr==='t')top=Math.max(48,by-44*k-b._h);
+    const L=cl(bx-b._w/2,side+4,Math.max(side+4,(duo?W-146:W-side-4)-b._w));b.style.left=L+'px';b.style.top=Math.max(44,top)+'px';b.lastChild.style.left=cl(bx-L,18,b._w-18)+'px';b.lastChild.style.display=pr==='t'||G.kid>=0&&endd?'none':''}
+  /* Sterling */
+  const rv=$('riv');if(rv.classList.contains('on')!==ron){rv.classList.toggle('on',ron);rv.tabIndex=ron&&play?0:-1}
+  if(ron){const w=cl(G.rv/100*112,14,112);$('rf').setAttribute('width',w);$('rg').setAttribute('transform',`translate(${14+w-9} 38)`);const s=`Sterling ${Math.floor(G.rv)}%`;if($('rn')._s!==s){$('rn')._s=s;$('rn').textContent=s}$('rt').style.display=play?'':'none'}
+  if(q._t!==G.rs&&G.rs){q._t=G.rs;q.textContent=G.rs}if(qo){q.style.top=duo?'100px':rv.offsetTop+rv.offsetHeight+6+'px';if(on&&!duo&&q.offsetTop+q.offsetHeight>b.offsetTop&&q.offsetLeft<b.offsetLeft+b.offsetWidth){if(G.rsP)on=false;else qo=false}}
+  b.classList.toggle('on',on);q.classList.toggle('on',qo);
+  $('stage').classList.toggle('shut',G.away);
+}
+$('riv').innerHTML=`<svg viewBox="0 0 140 62"><path d="M0 62V14Q70-14 140 14v48z" fill="#3a0c1c"/><path d="M0 14Q70-14 140 14" stroke="#e8a13a" stroke-width="4" fill="none"/><rect x="12" y="27" width="116" height="22" rx="11" fill="#14252c"/><rect x="14" y="29" width="112" height="18" rx="9" fill="#5b727c"/><rect id="rf" x="14" y="29" width="14" height="18" rx="9" fill="url(#sf)"/><g id="rg"><g transform="scale(.48)">${face('rface')}</g><path d="M-9-12H9M-6-12v-11H6v11z" fill="#0b1519" stroke="#0b1519" stroke-width="2" stroke-linejoin="round"/></g><path d="M0 56h140v6H0z" fill="#e8a13a"/></svg><span><b id="rn">Sterling</b> <u id="rt">Talk</u></span>`;
+setFace($('rface'),'smug');
+
+/* ---------- controls ---------- */
+const ic=d=>`<svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ACTS=[['cheer','Encourage','<path d="M4 5h22v14H14l-6 6v-6H4z" fill="#ffc928"/><path d="M10 12h10"/>'],['tap','Tap him','<path d="M12 26l-6-8q-1-3 2-3l3 2V7q0-3 2.500-3T16 7v7l7 2q3 1 2 5l-1 5z" fill="#ffc928"/>'],['away','Look away','<path d="M3 14q12 11 24 0" /><path d="M7 18l-2 4M15 20v4M23 18l2 4"/>'],['snack','Offer a snack','<circle cx="15" cy="15" r="11" fill="#e0a255"/><path d="M11 11v.1M18 10v.1M12 18v.1M19 17v.1" stroke-width="3.600"/>'],['breathe','Breathe with him','<path d="M3 11h15q4 0 4-3.500T18.500 4 15 7M3 17h20q4 0 4 3.500T23.500 24 20 21M3 23h9"/>'],['threat','Threaten to refresh','<path d="M25 15a10 10 0 1 1-3-7.200" stroke="#a3182f"/><path d="M23 2v7h-7" stroke="#a3182f"/>']];
+$('acts').innerHTML=ACTS.map(([k,l,d])=>`<button type="button" id="a-${k}">${ic(d)}<span>${l}</span></button>`).join('');
+$('bulbs').innerHTML='<i></i>'.repeat(10);
+for(const [k] of ACTS)$('a-'+k).addEventListener('click',()=>{wake();act(k)});
+$('riv').addEventListener('click',()=>{wake();talk()});
+$('go').addEventListener('click',()=>{wake();start();SFX.arrive()});
+$('mute').addEventListener('click',()=>{muted=!muted;save();if(!muted)wake();mu()});
+const mu=()=>{$('mute').textContent=muted?'Sound off':'Sound on';$('mute').setAttribute('aria-pressed',muted)};
+const list=()=>{$('nf').textContent=found.length;$('el').innerHTML=KEYS.map(k=>found.includes(k)?`<li><b>${END[k].t}</b>Seen. ${END[k].hint}</li>`:`<li class="no"><b>Not seen yet</b>${END[k].hint}</li>`).join('')};
+let hold=false;
+$('prog').addEventListener('click',()=>{list();hold=true;$('dlg').showModal()});
+$('dx').addEventListener('click',()=>$('dlg').close());$('dlg').addEventListener('close',()=>hold=false);
+$('stage').addEventListener('click',e=>{if(G.mode==='end'&&G.bt<END[G.end].beats.length*9&&!e.target.closest('#riv')&&G.t-(G.sk||0)>.8){G.sk=G.t;G.bt=0}});
+addEventListener('keydown',e=>{if(hold||e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;const i='123456'.indexOf(e.key);if(i>=0&&e.key&&G.mode==='play'){wake();act(ACTS[i][0])}else if(e.key==='7')talk()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&G.mode==='play'&&G.t>5){setSt(draw(TAB),4)}});
+function card(){const e=END[G.end],s=Math.round(G.rec),mm=Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+  $('over').innerHTML=`<h2>${e.t}</h2><p>${e.x}</p><p class="crit">“${e.c[0]}” <span>${e.c[1]}</span></p><ul class="stats"><li><b>${mm}</b> spent waiting</li><li><b>${G.visits}</b> ${G.visits===1?'visit':'visits'} to 99%</li><li><b>${G.snacks}</b> ${G.snacks===1?'snack':'snacks'}</li><li><b>${G.nt}</b> ${G.nt===1?'threat':'threats'}</li></ul><div class="row"><button class="go" id="again" type="button">Load again</button><button class="alt" id="ends" type="button">Endings ${found.length} of 8</button></div>`;
+  $('again').addEventListener('click',()=>{wake();start()});$('ends').addEventListener('click',()=>$('prog').click())}
+function show(){$('app').classList.toggle('card',G.mode==='card');$('title').hidden=G.mode!=='title';$('play').hidden=!(G.mode==='play'||G.mode==='end');$('over').hidden=G.mode!=='card';$('nf').textContent=found.length;$('hd').style.visibility=G.mode==='title'?'hidden':'';ui();if(G.mode==='card')scrollTo(0,0)}
+const L={};const put=(id,v)=>{if(L[id]!==v){L[id]=v;$(id).textContent=v}};
+function ui(){
+  if(G.mode!=='play'&&G.mode!=='end')return;
+  const sp=G.end==='refresh'&&G.beat===1;
+  put('pc',G.away||sp?'?%':G.end==='duet'&&G.beat>=1?(G.beat>1?'100%':'50%'):G.end==='rival'?Math.floor(G.dp)+'%':G.end==='quit'&&G.beat>1?'None':G.ph==='fright'&&G.mode==='play'?G.p.toFixed(1)+'%':Math.round(G.dp)+'%');
+  put('st',G.away&&G.mode==='play'?'You cannot see the percentage. That is the kindness.':G.st);
+  if(G.away){const n=Math.floor(G.at/3.2);if(L.hn!==n||!L.hz){L.hn=n;L.hz=1;$('heard').textContent=G.mode==='end'?'You hear one small, brave step.':G.ph==='fright'?'You hear him arrive at 99%. If he finishes now, nobody will have seen it.':G.at>9?draw(LONELY):n===0?HEARD[0]:draw(HEARD)}if(G.ph==='fright'&&L.hz!==2&&G.mode==='play'){L.hz=2;$('heard').textContent='You hear him arrive at 99%. If he finishes now, nobody will have seen it.'}}else L.hz=0;
+  const c=Math.round(G.c/10);if(L.c!==c){L.c=c;[...$('bulbs').children].forEach((e,i)=>e.className=i<c?'on':'');$('bulbs').setAttribute('aria-label',`${c} of 10 bulbs lit`)}
+  put('att',G.mode==='end'?'Final scene':WORD[c]+' · Attempt '+G.att);
+  for(const [k] of ACTS){const b=$('a-'+k),d=G.mode!=='play'||G.away&&k!=='away'||(G.cd[k]||0)>0;if(b.disabled!==d)b.disabled=d}
+  const a=$('a-away'),t=G.away?'Look back':'Look away';if(L.aw!==t){L.aw=t;a.lastChild.textContent=t;a.classList.toggle('hold',G.away)}
+}
+/* ---------- loop ---------- */
+let prev=0;
+function loop(n){const dt=Math.min(.1,(n-prev)/1000||0);prev=n;if(!hold)step(dt);ui();render(hold?0:dt);requestAnimationFrame(loop)}
+function boot(d){if(d&&d.G&&d.G.mode){G=Object.assign(fresh(),d.G);if(G.mode==='card')card()}else say('Hello. I am Barnaby. I am fine.',1e9);mu();list();build();show();const ro=new ResizeObserver(build);ro.observe($('stage'));requestAnimationFrame(n=>{prev=n;loop(n)})}
+window.claude?.hot?.snapshot?.(()=>({G}));
+self.loadSim={get G(){return G},step,act,talk,start,ui,render,FIT,END,STATUS};
+if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>

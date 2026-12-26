@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://eku279.github.io/silly/potato-manager/">
+<title>Potato Manager</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Besley:wght@700;800&family=Schibsted+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--plum:#4a1d33;--deep:#34121f;--wall:#5f2943;--gold:#e6b566;--pale:#f8e6c6;--ink:#2a1019;--soft:#6d4a58;--line:#e4d6da;--paper:#fff;--leaf:#5b8f22}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--plum);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid #2f6fed;outline-offset:2px}
+h1,h2{font-family:Besley,Georgia,serif;font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,9.5vw,50px)}h2{font-size:clamp(24px,6.4vw,33px)}
+h1:focus,h2:focus{outline:0}
+#app{min-height:100%;display:flex;flex-direction:column}
+#bar{display:flex;align-items:center;gap:10px;height:48px;padding:0 8px 0 16px;background:var(--deep);color:var(--pale);flex:none}
+#co{display:flex;align-items:center;gap:8px;flex:1;font-weight:700;white-space:nowrap;overflow:hidden}
+#co svg{width:26px;height:18px;flex:none}#co span{overflow:hidden;text-overflow:ellipsis}
+#bar button{background:none;border:0;height:44px;padding:0 9px;font-size:14px;color:var(--pale);white-space:nowrap;border-radius:8px}
+#qq{font-size:14px;color:var(--gold);font-weight:700;white-space:nowrap}
+#stage{position:relative;height:clamp(130px,21vh,210px);flex:none;overflow:hidden;background:var(--wall);transition:height .35s}
+#stage svg{width:100%;height:100%;display:block}
+body[data-k=rep] #stage{height:120px}body[data-k=title] #stage{height:clamp(200px,34vh,300px)}body[data-k=end] #stage{height:clamp(200px,32vh,280px)}
+#spud{cursor:pointer;transition:transform 1.5s cubic-bezier(.4,0,.3,1);transform-box:view-box;transform-origin:400px 270px}
+#spud:focus{outline:0}#spud:focus-visible .rim{stroke:#fff;stroke-width:5}
+#cap{background:var(--deep);color:var(--pale);font-size:14px;line-height:1.35;padding:6px 16px;min-height:38px;display:flex;align-items:center;flex:none}
+#kpi{display:grid;grid-template-columns:repeat(4,1fr);background:var(--gold);color:var(--ink);flex:none}
+#kpi div{padding:5px 4px 5px 12px;border-left:1px solid #c9964733}
+#kpi b{display:block;font:800 19px/1.1 Besley,Georgia,serif;font-variant-numeric:tabular-nums}
+#kpi span{font-size:13px;white-space:nowrap}
+#kpi .hit b{animation:hit .7s}@keyframes hit{30%{transform:translateY(-4px)}}
+body[data-k=title] #kpi{display:none}
+#desk{flex:1;padding:12px 12px 24px}
+#doc{background:var(--paper);border-radius:4px;padding:14px 18px 18px;max-width:620px;margin:0 auto;box-shadow:0 2px 0 #c9b7bd,6px 8px 0 #0002}
+#doc.in{animation:in .32s}@keyframes in{from{transform:translateY(14px);opacity:0}}
+#doc .from{font-size:14px;color:var(--soft);margin:0 0 6px;display:flex;justify-content:space-between;gap:12px}
+#doc p{margin:10px 0 0;text-wrap:pretty}
+.opts{display:grid;gap:9px;margin-top:16px}
+.opts button,.go{width:100%;min-height:50px;text-align:left;padding:11px 14px;border-radius:6px;border:2px solid var(--plum);background:#fff;font-weight:700;line-height:1.3}
+.opts button:hover{background:#fbf1f4}.opts button:active{background:#f1dfe6}
+.go{background:var(--plum);color:#fff;text-align:center;margin-top:14px}.go:hover{background:#64294a}.go:active{background:var(--deep)}
+.go[disabled]{background:#d9ccd1;border-color:#d9ccd1;color:#6d4a58;cursor:default}
+.chose{font-size:15px;color:var(--soft)}
+.minute{font-size:18px;line-height:1.45}
+  .move{list-style:none;margin:12px 0 0;padding:0;border-top:2px solid var(--ink)}
+.move li{display:grid;grid-template-columns:104px 1fr;gap:12px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.35}
+.move b{display:block;font:800 18px/1.1 Besley,Georgia,serif}
+.up b::before{content:"▲ ";font-size:12px}.dn b::before{content:"▼ ";font-size:12px;color:#a9244b}.fl b::before{content:"● ";font-size:10px}
+.mix{display:grid;gap:8px;margin-top:14px}
+.mix button{border:0;border-bottom:3px solid var(--gold);background:#fdf5e6;padding:10px 12px;min-height:50px;text-align:left;font:700 20px/1.2 Besley,Georgia,serif;display:flex;justify-content:space-between;gap:10px;align-items:center;border-radius:4px 4px 0 0}
+.mix svg{width:20px;flex:none}
+.crit{padding:11px 0;border-bottom:1px solid var(--line)}
+.crit header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.crit strong{font-size:16px}.rate{display:flex;gap:4px}
+.rate button{width:44px;height:44px;border:2px solid var(--line);background:#fff;border-radius:6px;font-weight:700}
+.rate button[aria-pressed=true]{background:var(--plum);border-color:var(--plum);color:#fff}
+.crit em{display:block;font-style:normal;font-size:14px;color:var(--soft);min-height:21px;margin-top:4px}
+.logo{display:grid!important;grid-template-columns:64px 1fr;gap:14px;align-items:center}
+.logo svg{width:64px;height:46px}.logo span{font:800 20px/1.1 Besley,Georgia,serif;display:block;overflow-wrap:anywhere}.logo small{font-size:14px;font-weight:400;color:var(--soft)}
+figure{margin:14px 0 0;border-top:2px solid var(--ink);padding-top:8px}
+figcaption{font-weight:700;font-size:15px;line-height:1.3}figcaption small{display:block;font-weight:400;font-size:14px;color:var(--soft)}
+figure svg{width:100%;height:auto;display:block;margin-top:4px;overflow:visible}
+figure text{font:13px "Schibsted Grotesk",sans-serif;fill:var(--ink)}
+.two{display:grid;gap:0 20px}
+blockquote{margin:14px 0 0;padding:12px 14px;background:#fdf5e6;font-size:15px;line-height:1.4}
+blockquote cite{display:block;font-style:normal;font-size:14px;color:var(--soft);margin-top:3px}
+.file{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:10px 0 0;padding:0;list-style:none;font-size:14px;line-height:1.25}
+.file li{padding:8px 10px;background:#f7f1f3;color:var(--soft);border-radius:4px}.file .got{background:var(--gold);color:var(--ink);font-weight:700}
+.sub{font-weight:700;margin-top:20px!important}
+dl{margin:14px 0 0;border-top:2px solid var(--ink)}dl div{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.35}dt{color:var(--soft)}dd{margin:0;text-align:right;font-weight:700}
+@media(min-width:900px){
+ html,body{overflow:hidden}
+ #app{display:grid;height:100%;grid-template:48px 1fr auto auto/minmax(0,1.2fr) minmax(430px,1fr);grid-template-areas:"bar bar" "st desk" "kpi desk" "cap desk"}
+ #bar{grid-area:bar;padding-inline:24px 16px}#stage,body[data-k] #stage{grid-area:st;height:auto}#kpi{grid-area:kpi}#cap{grid-area:cap;padding:12px 24px;font-size:16px;min-height:62px}
+ #desk{grid-area:desk;overflow-y:auto;padding:36px 32px;display:flex}#doc{margin:auto;width:100%;padding:28px 30px 30px}
+ #kpi div{padding:12px 6px 12px 24px}#kpi b{font-size:28px}#kpi span{font-size:14px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body data-k="title">
+<div id="app">
+<header id="bar"><div id="co"></div><span id="qq"></span><button id="mute" aria-pressed="false">Sound on</button><button id="quit" hidden>Resign</button></header>
+<div id="stage"><svg id="sc" viewBox="0 30 800 430" role="img" aria-label="A boardroom. A potato rests on the table.">
+<defs>
+<linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f2037"/><stop offset="1" stop-color="#743350"/></linearGradient>
+<linearGradient id="gl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8d9a0" stop-opacity=".05"/><stop offset="1" stop-color="#f8d9a0" stop-opacity=".34"/></linearGradient>
+<linearGradient id="gt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a85f3c"/><stop offset="1" stop-color="#8a4730"/></linearGradient>
+<linearGradient id="gs" x1="0" y1="0" x2="0" y2="1"><stop id="sk1" offset="0" stop-color="#8fb4cf"/><stop id="sk2" offset="1" stop-color="#e8dccb"/></linearGradient>
+<linearGradient id="gp" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="var(--a1,#ecc584)"/><stop offset="1" stop-color="var(--a2,#cf9a52)"/></linearGradient>
+<clipPath id="cp"><path d="M296 281c-8-41 24-74 74-81 38-6 62 5 91 11 36 8 60 33 52 72-7 36-44 56-101 57-62 1-108-15-116-59z"/></clipPath>
+<clipPath id="cw"><rect x="64" y="70" width="168" height="196"/></clipPath>
+</defs>
+<rect x="-50" y="-900" width="900" height="1260" fill="url(#gw)"/>
+<g fill="none" stroke="#3f172b" stroke-width="3" opacity=".55"><path d="M20-900V330M270-900V330M530-900V330M780-900V330M-10 296H810"/></g>
+<path d="M352-900h96l150 1250H202z" fill="url(#gl)"/>
+<g id="window"><rect x="52" y="58" width="192" height="220" fill="#34121f"/><g clip-path="url(#cw)"><rect x="64" y="70" width="168" height="196" fill="url(#gs)"/><g fill="#a98d9c"><path d="M64 190h34v-26h26v40h20v-56h34v70h26v-34h28v90H64z"/></g><g fill="#7d5a6d"><path d="M64 226h22v-18h36v30h30v-44h26v52h54v24H64z"/></g><g id="outside"></g></g><path d="M148 70v196M64 160h168" stroke="#34121f" stroke-width="7"/><rect x="44" y="270" width="208" height="14" fill="#8a4730"/><rect x="44" y="270" width="208" height="4" fill="#b9714c"/></g>
+<g id="frame"><rect x="566" y="82" width="176" height="150" fill="#34121f"/><rect x="574" y="90" width="160" height="134" fill="#f8e6c6"/><g id="poster"></g></g>
+<g id="back"></g>
+<path d="M-60 330H860L960 418H-160z" fill="url(#gt)"/><path d="M-60 330H860l5 5H-65z" fill="#c98359"/><rect x="-160" y="418" width="1120" height="20" fill="#6a3222"/><rect x="-160" y="438" width="1120" height="900" fill="#34121f"/>
+<g fill="#241019"><path d="M66 1300V470q0-34 34-34h92q34 0 34 34v830zM320 1300V470q0-34 34-34h92q34 0 34 34v830zM574 1300V470q0-34 34-34h92q34 0 34 34v830z"/></g><g fill="none" stroke="#56243b" stroke-width="4"><path d="M70 640V472q0-32 32-32h88q32 0 32 32v168M324 640V472q0-32 32-32h88q32 0 32 32v168M578 640V472q0-32 32-32h88q32 0 32 32v168"/></g>
+<g fill="#f6eee6"><path d="M96 366l84-8 14 32-92 6z"/><path d="M604 358l84 8-8 30-90-6z"/></g><g stroke="#b79aa6" stroke-width="3"><path d="M112 373l58-5M116 382l62-5M616 367l60 6M614 378l56 5"/></g>
+<g id="under"></g>
+<g id="spud" tabindex="0" role="button" aria-label="Look at the potato"><g id="pot"></g></g>
+<g id="front"></g>
+</svg></div>
+<div id="kpi"></div><div id="cap" role="status"></div>
+<main id="desk"><section id="doc"><h1>Potato Manager</h1><p>The board is being seated.</p></section></main>
+</div>
+<script>{
+const $=i=>document.getElementById(i),R=Math.random,pick=a=>a[R()*a.length|0],shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=R()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const store={get(k,d){try{const v=JSON.parse(localStorage.getItem('potato-'+k));return v??d}catch{return d}},set(k,v){try{localStorage.setItem('potato-'+k,JSON.stringify(v))}catch{}}};
+
+/* ---------- WRITING ----------
+ event: [id, from, title, body, [[button, minutes, tendencies, prop], x3]]
+ tendencies: o onion, s soup, g growth, d retirement, p potato in charge, m market, a audit, w split */
+const EV=[
+['cold','Facilities','The potato is 14 degrees','It has always been 14 degrees. The difference is that somebody has now written it down.',[['Raise the heating','The building is now 31 degrees. The potato is 15. Staff have been asked to bring less wool.',{g:1}],['Issue the potato a blanket','A blanket was procured after a tender with three bidders. The potato has made no comment on the winner.',{d:1},'blanket'],['Stop writing it down','The thermometer has been reassigned to Marketing, where it is doing well.',{a:1}]]],
+['soil','Legal','There is soil on the potato','Legal wishes to know whether the soil is an asset, a liability or a subsidiary. They would like an answer before anybody blows on it.',[['It is an asset','The soil has been valued at 40 cents and insured for 90.',{m:1}],['It is a subsidiary','The soil now has its own board. It meets on Thursdays and has asked for the potato’s cooperation.',{p:1}],['Wash it off','Net assets fell by two grams. A statement was released and then wiped down.',{s:1}]]],
+['leave','Human Resources','The potato has not used its holiday','It has accrued 212 days. Under the policy it must now go somewhere, and it must be seen to go.',[['Send it to the seaside','It spent nine days on a bench facing the sea. It has returned the same colour.',{d:2}],['Offer it the windowsill','The windowsill was approved as domestic travel. There is a good deal of light there.',{g:2}],['Pay out the days','The potato received a cheque for 212 days. The cheque is currently under the potato.',{p:1}]]],
+['lunch','Catering','A question about the potato','Catering have seen the potato. They ask, in writing, whether it is “for anything”.',[['Reply that it is the company','Catering have replied “understood” and attached a list of herbs.',{s:1}],['Ban Catering from the sixth floor','Trays are now left at the lift. The trays contain butter and nothing else.',{s:1,d:1}],['Ask what they had in mind','They had slides.',{s:3}]]],
+['onion','Correspondence','A letter from an onion','The paper is good. It proposes “a conversation”. It is signed by an onion, or by someone sitting very close to one.',[['Take the meeting','You sat opposite the onion for an hour. Several of your team were in tears. Talks are described as constructive.',{o:3},'onion'],['Decline politely','The onion thanks you for your candour. It will remain on the windowsill, where you can see it.',{o:1},'onion'],['Reply to all','All 340 employees have been invited to merge with an onion. So far 211 have accepted.',{o:2},'onion']]],
+['password','Information Technology','The potato needs a password','It has had access to every system since March. IT would like it to choose something with a number in it.',[['Choose one on its behalf','The password is “potato1”. IT calls this strong, for the sector.',{m:1}],['Make it change every 30 days','The potato is now locked out. Nothing has been affected.',{a:1}],['Revoke its access','Access was revoked and output is unchanged. This has raised questions about everybody else’s access.',{p:2}]]],
+['photo','Marketing','The potato has a following','A photograph of the potato has been viewed eleven times. Nine of those were Marketing.',[['Publish another','It was a photograph of the same side. Engagement doubled to 22.',{m:2}],['Show the other side','The other side has been released to major investors only. They have asked for the first side again.',{m:1,a:1}],['Say nothing further','The silence was widely praised. Marketing is taking credit for it.',{d:1}]]],
+['count','The Auditors','We have counted the potato','The figure is one. They would like to count it again to be certain, which will take six weeks.',[['Permit a second count','The final figure is one, with a margin of error of one.',{a:2}],['Submit your own count','You submitted a figure of one. The auditors described this as “convenient”.',{a:2}],['Offer them biscuits','Everything has been signed. Two biscuits remain unaccounted for.',{m:1}]]],
+['second','Strategy','A paper entitled “Two?”','Strategy believes there may be room in the company for a second potato. The paper is 90 pages long and mostly margin.',[['Approve the search','The search has begun. It has a three-year budget and excludes shops.',{g:1,w:1}],['Reject it','The paper has been retitled “One.” and approved unanimously.',{d:1}],['Ask for something cheaper','Strategy has suggested cutting the current one in half.',{w:3}]]],
+['carrot','Security','A carrot was found in reception','It was discovered at 08:14. It was wearing a visitor’s badge, and the badge was in date.',[['Escort it out','The carrot was asked to keep its hands where Security could see them. This took some time to resolve.',{d:1}],['Offer it an internship','The carrot starts on Monday. It has asked for nothing and is already well liked.',{o:1},'carrot'],['Question it','It was questioned for four hours and has not changed its story.',{a:1}]]],
+['hm','The Chairman’s Office','The Chairman has looked at the potato','Mr Osgood looked at it for eleven seconds on his way out. He said “Hm.” A transcript is attached.',[['Commission a study of “Hm”','It has been confirmed as a descending “Hm”. The board is divided on how far it descended.',{a:1}],['Adopt “Hm” as a company value','“Hm” is now on the wall, between “Integrity” and the fire exit.',{p:1},'hm'],['Ask him what he meant','He was thinking about a boat.',{d:1}]]],
+['carbon','Sustainability','The potato’s footprint is zero','It does not travel, consume or produce. Our Sustainability team of fourteen flies in each quarter to confirm this.',[['Accept an award','The award for Least Activity was presented overseas. The potato attended by courier.',{m:1},'award'],['Cancel the flights','Emissions fell by 100 percent. The team has flown out to explain why.',{a:1}],['Plant a tree in its name','The tree is doing well and has been approached about a role.',{g:2}]]],
+['hazard','Health and Safety','The potato is on a table','If it were on the floor, it would be a trip hazard. Health and Safety asks what the company is doing about the floor.',[['Install a velvet rope','A rope now protects the potato. Four people have tripped over the rope.',{p:1},'rope'],['Remove the floor','Facilities has quoted for this. The quote is for a lower floor.',{w:1}],['Train everybody','All staff have completed “You and the Potato”, modules one to nine. Colin failed module six, “Eye Contact”.',{d:1}]]],
+['survey','Human Resources','The potato’s wellbeing survey','It returned the form blank. Under the scoring guide, this means “content”.',[['Accept the result','The potato is officially the happiest person in the building. The others have been told.',{p:1}],['Conduct it verbally','The interviewer left after forty minutes, saying she had never felt so listened to.',{d:1}],['Adopt its methods','All staff are to remain still until Friday. Productivity is up 3 percent.',{p:2}]]],
+['press','Press Office','A journalist is on line two','She asks, “What does the potato do?” She has been placed on hold. The hold music is a cello.',[['Tell her it does not comment','The headline reads “Potato Silent”. The market took this as strength.',{m:2}],['Invite her to observe','She watched the potato for one afternoon and has left journalism.',{d:1}],['Leave her on hold','It has been nineteen days. She says the cello is improving.',{a:1}]]],
+['sprout','Facilities','There is a small thing on the potato','It is two millimetres long and pale. Nobody wishes to be the one who says “sprout”.',[['Report it as organic growth','Investors were told the growth was organic. It is the first time the term has been used correctly.',{g:3}],['Dim the lights','The lights are at 10 percent. The sprout is fine. Accounts has walked into a door.',{g:2}],['Ask it to sign a confidentiality agreement','The sprout has signed nothing but is understood to be bound.',{g:2,a:1}]]],
+['cushion','Procurement','Three cushions have been shortlisted','The potato has rested on bare wood since the company was founded. This was eleven weeks ago.',[['Approve the velvet','The potato now sits two centimetres higher. Colleagues say it has changed.',{p:1},'cushion'],['Approve the cheapest','It has arrived. It is a photograph of a cushion.',{a:1}],['Keep the bare wood','You said this company was built on bare wood. People stood up.',{d:1}]]],
+['office','Estates','The potato has the corner office','You work in the corridor beside it. Estates would like to confirm that this is still what everybody wants.',[['Request a swap','The request was put to the potato. It did not move, which Human Resources has recorded as a no.',{p:2}],['Improve the corridor','Your chair now turns. It has been a very strong quarter for the chair.',{m:1}],['Share the office','It is a considerate colleague. It has not once used the telephone.',{d:1}]]],
+['rival','Market Intelligence','A rival has a larger potato','Theirs is 340 grams. Ours is 210. Our press office has now said “size is not everything” twice, unprompted.',[['Weigh ours again','It is 209. The scales have been dismissed.',{a:1}],['Announce that ours is denser','Investors were told that ours is denser. Nobody has asked than what.',{m:2}],['Send congratulations','They replied with a photograph. It is a very large potato. You have put the photograph in a drawer.',{d:1}]]],
+['loan','Treasury','The bank will lend against the potato','The terms are fair. The bank’s one condition is that it may hold the potato.',[['Accept','The bank has the potato on alternate weekends.',{m:2}],['Refuse','The bank asked whether it could hold it for just one minute. You timed it.',{d:1}],['Offer a drawing instead','The drawing was accepted as collateral. It is now worth more than the potato.',{m:1,a:1}]]],
+['lab','The Innovation Lab','The next version is ready','After nine months of work, the Lab is ready to unveil it. It is on a trolley, under a cloth.',[['Lift the cloth','It was the same potato. The applause was real.',{m:2}],['Do not lift the cloth','The cloth alone has been patented in eleven countries.',{m:1}],['Ask what is new','The new version is “rotated”. Battery life is unlimited, as there is no battery.',{p:1}]]],
+['machine','Automation','Could a machine do the potato’s job?','A trial machine was asked to do what the potato does. It switched itself off, which was judged 94 percent accurate.',[['Install the machine','The machine has been placed beside the potato. They get on.',{w:1}],['Protect the potato’s job','You promised that no potato would be made redundant. The potato took this calmly.',{p:1,d:1}],['Ask about the other 6 percent','The machine hummed slightly. The potato does not hum.',{a:1}]]],
+['forest','Learning and Development','The leadership retreat','For two days, senior staff will go to a forest and learn to lead as the potato leads.',[['Send the executives','Nine executives lay down in the soil. Eight returned. The ninth says he is very happy and would like to be watered.',{g:2}],['Hold it online','The potato had the most reliable connection.',{p:1}],['Send only the potato','It returned with fresh soil and a clearer sense of itself.',{g:2}]]],
+['speech','Events','An invitation to speak','The Root Vegetable Forum has invited you to give the keynote. In a separate and warmer letter, it has invited the potato.',[['Speak yourself','You spoke for twenty minutes. All of the questions were for the potato.',{p:2}],['Let the potato speak','It stood at the lectern for twenty minutes. Three people have asked for a copy.',{p:3}],['Both decline','Two empty chairs were placed on the stage. Reviews were positive.',{d:1}]]],
+['insure','The Insurers','Your cover does not include mash','The potato is insured against theft, flood and opinion. The insurer asks whether you would like to add mash.',[['Add mash','The premium reflects the risk. The risk reflects Catering.',{s:2}],['Decline','The insurer wrote the word “brave” in the margin.',{s:2}],['Ask how often it happens','The insurer was quiet for a while and then said “Sundays”.',{s:2}]]],
+['idle','Operations','The potato is idle 24 hours a day','Operations notes that the industry average is also 24. Still, they feel something should be said.',[['Set a target of 23','The target was missed by one hour. The potato has been spoken to.',{a:1}],['Extend the day to 25 hours','The potato was idle for all 25. This is a company record.',{p:1}],['Share it between departments','Fractional allocation was approved. Procurement has asked for a knife, for clarity.',{w:3}]]],
+['dividend','Investor Relations','The shareholders would like a dividend','They have noted that there is one asset, and that there are fourteen of them.',[['Pay it in potato','Legal has begun drawing lines on the potato in pencil.',{w:3}],['Pay it in gratitude','Each shareholder received a letter of thanks with a face value of four cents.',{d:1}],['Promise it for next year','They asked what would be different next year. You said “the year”.',{m:1}]]],
+['botanist','Visitors’ Book','A botanist came to see it','She walked round it once. She said “Interesting”, and then she said “Are you sure?”',[['Ask what she meant','She said “Never mind” and left with her coat half on.',{a:3}],['Have her shown out','She was shown out. She looked back twice.',{a:3}],['Show her the certificate','The certificate says “Potato”. It is in your handwriting.',{a:3}]]],
+['chair','Company Secretary','The onion has bought a chair','An onion has acquired 4 percent of the company, together with one seat at the table. It is within its rights.',[['Welcome it','It sat through the entire agenda. Everyone who spoke to it closely had to leave the room.',{o:3},'onion'],['Remove the chair','The onion is still at the same height. Nobody is sure how.',{o:2},'onion'],['Buy 4 percent of the onion','You now own one outer layer. It is papery, and so is the contract.',{o:3},'onion']]],
+['birthday','Human Resources','The potato is eleven weeks old','In its field, this is considered senior.',[['Hold a small party','There was cake. The potato did not have any and was admired for it.',{d:2}],['Open a pension','The pension matures in forty years. The potato matures sooner.',{d:3}],['Say nothing','Nobody mentioned it. The potato seemed to know.',{d:2}]]],
+['exchange','The Stock Exchange','Trading was paused by accident','Somebody leaned on a button. While nobody could buy the shares, demand for them rose sharply.',[['Ask them to lean again','Shares rose on news that there was no news.',{m:3}],['Explain what we do','Trading resumed and then, during the explanation, stopped.',{m:1}],['Ring a bell','A bell was rung. It is not known what it opened.',{m:2}]]],
+['recipe','Print Room','A recipe was left in the printer','It serves four. There are four people on the board.',[['Shred it','The shredder operator asked whether you meant the paper.',{s:2}],['Launch an investigation','After two weeks the investigation has confirmed a leek.',{s:2}],['File it','It has been filed under “Contingency”.',{s:3}]]],
+['succession','The Board','If something should happen to you','The board asks who would run the company in your absence. They asked this while looking at the potato.',[['Name the potato','The potato is now Deputy Chief Executive. Its first act was to take no questions.',{p:3},'deputy'],['Name Colin','Colin has declined. He said he could not follow you, or in fact the potato.',{p:1}],['Say that nothing will happen','The minutes record this as “either a promise or a forecast”.',{d:1}]]],
+['music','Internal Communications','The company needs a song','Several staff have asked for one. By several, Internal Communications means Colin, on several occasions.',[['Commission it','It is one note, held for four minutes. Accounts found it moving.',{d:1}],['Let Colin write it','It has eleven verses. The potato is mentioned in none of them.',{w:1}],['Record the potato','The recording is silent, and has been played at two weddings.',{p:1,m:1}]]],
+['lift','Facilities','The lift has started saying “potato”','It says it at every floor. No one has programmed this. The engineer has asked to work from home.',[['Leave it','Visitors now know what to expect.',{m:1}],['Have it say something else','It now says “potatoes”. Auditors have been alerted to the plural.',{a:2}],['Take the stairs','The stairs are quiet, though in a way that suggests they know.',{d:1}]]]
+];
+const CONS=[
+['c1','Consultants','Six consultants have arrived','They have borrowed your potato in order to tell you what it is. The fee is 40,000.',[['Hear the findings','Finding one: it is a potato. Finding two will be invoiced separately.',{m:1}],['Ask for a framework','The framework is a square divided into four. The potato is in all of them.',{w:2}],['Challenge the fee','They have lowered the fee and removed the word “a” from the report.',{a:1}]]],
+['c2','Consultants','The potato must be aligned','The consultants are firm about this. They will not say with what.',[['Align it with the window','The potato now faces the light. It appears to be taking an interest.',{g:2}],['Align it with the table','The table was aligned already. The table has been thanked.',{d:1}],['Align it with the consultants','The potato now faces the consultants. It has begun to invoice them.',{p:2}]]],
+['c3','Consultants','Benchmarked against nine other potatoes','Ours came fifth out of ten on every measure. The consultants call this “a story”.',[['Tell the story','It is a short story. The middle is the strongest part.',{m:1}],['Insist on first place','A category was created. We now lead the world in being this potato.',{m:2}],['Ask to see the other nine','The other nine had been served at lunch. We now lead the sector outright.',{s:2,m:1}]]],
+['c4','Consultants','A workshop has been arranged','Everyone will write one word about the potato on a sticky note. There are 340 of you and one word available.',[['Attend','The notes were grouped into themes. The theme is potato.',{w:1}],['Send the potato','It was covered in notes for an hour and has been described as a very engaged participant.',{p:2}],['Ask what the outcome will be','The outcome will be a second workshop. An onion has offered to facilitate.',{o:2},'onion']]]
+];
+const CRIS=[
+['x1','Crisis meeting','It has rolled slightly left','At 09:42 the potato moved four centimetres to the left. Nobody touched it. All leave is cancelled. The room is waiting for you to speak.',[['Roll it back','It was returned to the centre by two people in gloves. A third person held the box the gloves came in.',{d:1,back:1}],['Move everything else to the left','The building has been adjusted. The potato is central again and the lift no longer reaches.',{m:1}],['Redefine the centre','The centre is now wherever the potato is. New maps are being printed.',{p:2}]]],
+['x2','Crisis meeting','The potato is not where it was','It is four centimetres from where it was. It is, however, exactly where it is. Legal has asked us not to say this aloud.',[['Say it was planned','You said it was phase one. You have now been asked about phase two.',{m:2}],['Address all staff','You spoke for an hour from the stairs. Nobody had noticed, and now they cannot sleep.',{a:1}],['Wait for it to come back','A candle has been left in the original spot. The potato is being given space.',{g:1}]]],
+['x3','Crisis meeting','Leftward movement confirmed','Two independent witnesses describe a roll. One says “gentle”. The other has asked for a lawyer.',[['Blame the table','The table has been suspended on full pay, along with everything on it.',{w:1}],['Blame the onion','There was no evidence. The onion has accepted your apology and a seat on two committees.',{o:3},'onion'],['Tilt the room','The room was tilted two degrees. The potato is back, and so is all the furniture.',{s:1,back:1}]]]
+];
+const CRIT=[
+['Punctuality','Has never once arrived.','Was here when we came in.','Has never been late. Has never left.'],
+['Leadership','Followed by no one, though watched by many.','Sits at the head of whichever side it is on.','Staff would follow it anywhere. It has not gone anywhere.'],
+['Communication','Replies to no emails.','Consistent in tone.','Never interrupts. Two directors have cried and thanked it.'],
+['Teamwork','Did not help with the chairs.','Did not hinder with the chairs.','Always there for colleagues. Always exactly there.'],
+['Initiative','Waited to be told, and then waited.','No unapproved actions this year.','Rolled left without being asked, in a sense.'],
+['Attention to detail','Did not notice this review.','Has several eyes. None appear to be in use.','No errors have ever been traced to the potato.'],
+['Working under pressure','Would become mash.','Untested. Catering has offered to test it.','Remained a potato throughout.'],
+['Appearance','Came in covered in soil.','Dressed the same as at interview.','Wears its own jacket at all times.'],
+['Handling of feedback','Gave no sign of having heard it.','Took it in silence.','Did not become defensive. Did not become anything.']];
+const NAMES=[['P.','The full stop cost extra.'],['Potāto','The line above the a is a horizon.'],['Tuberion','Tested well with people who did not hear it.'],['Formerly Potato','Honest about the past. Vague about the present.'],['The Potato Company Company','Twice the company.'],['Potato & Potato','There is one. This was discussed.'],['O','It is the potato, seen from above.'],['Potato Global','It has a globe’s shape, broadly.'],['Not Just Potato','Legal has asked us to reconsider this one.'],['Groundwell','Focus groups thought it was a dentist.'],['Potato (Holdings)','The brackets are the holdings.'],['Still Potato','Chosen for its accuracy.']];
+const LOGO=['A bold oval.','An oval, but braver.','The first oval, on a Monday.','An oval with room to grow.','A quieter oval.','The same oval, invoiced again.'];
+const VERB=['steward','leverage','be near','quietly own','optimise','stand behind','monitor','respect','not disturb','believe in'],OBJ=['one potato','a potato of record','our potato','what we believe is a potato','the potato, as found','a potato and its shadow','potato-led stillness'],TAIL=['for as long as it lasts','without touching it','in a responsible room','at a reasonable temperature','on behalf of our chairs','across all four seasons','until asked to stop','before lunch','to the nearest potato'];
+const WHY={
+ pU:['A man in Accounts nodded.','Analysts mistook the potato for a larger one.','Somebody sold a chair.','The word “robust” was used near the potato.','It was a Tuesday.','A rival’s potato was described as “fine”.','The lift arrived promptly.','Investors misread a comma.','The potato was seen from a better angle.','A pigeon landed on the Exchange and stayed.','The report was printed on thicker paper.','Nobody asked a follow-up question.','The Chairman found his glasses.','Somebody said “potato” with confidence.','A decimal point was dusted.','The shares were bought by a man looking for sheds.'],
+ pD:['A major shareholder had soup.','The potato was mentioned in a quiet voice.','It rained near the Exchange.','An analyst looked at the potato directly.','Somebody asked what the company does.','The decimal point was moved for cleaning.','A carrot did well.','The chart was held upside down for an hour.','The word “mash” appeared in a crossword.','A chair squeaked during the silence.','Investors were hungry.','The potato was described as “still there”.','A clock was wrong in the same building.','The word “just” was used before “a potato”.','An economist sighed on a train.'],
+ mU:['There was cake, for an unrelated reason.','The potato held a door. It was against the door.','Colin has gone home early.','Staff felt seen, though not by the potato.','The kettle was replaced with a kettle.','A meeting was cancelled to make room for nothing.','The car park was repainted grey.','Everyone received a laminated card.','Somebody found the good stapler.','The plant in reception turned out to be real.'],
+ mD:['The cake was for the potato.','Staff compared their salaries with the potato’s.','The good stapler is missing.','Colin is back.','The laminated cards have expired.','The potato was given the parking space.','A survey asked how morale was.','The biscuit budget was aligned.','Somebody whistled in the lift and then stopped.','The plant in reception turned out to be plastic.'],
+ sU:['Two departments used the same door.','An arrow was added to a diagram.','The diagram was made circular.','Legal and Catering made eye contact.','Somebody joined the dots. There were two.','A silo was renamed.','The word “together” was put on a mug.','Three teams are now waiting for each other.','Everybody sneezed at once.'],
+ sD:['The arrow was pointing at a wall.','The mug broke.','Two teams merged and cannot find each other.','The circle was found to be an oval.','Somebody asked what synergy is.','A working group finished its work.','The shared calendar was taken literally.','The dots were in different buildings.']};
+const LOOK=['You look at the potato. The meeting is adjourned until you stop.','The potato is stationary.','No change. A note has been made of the no change.','You believe it looked slightly to the left. It has no way of doing this.','The potato is present. It has been marked as present.','You nod at the potato. It lets this pass.','It is a potato from this side as well.','You ask how it is. Minutes are taken of the pause.','Its silence has been forwarded to Legal.','It is exactly as heavy as it looks.','You clear your throat. The potato does not clear anything.','Somebody has dusted it. Nobody has admitted to this.','It has the stillness of someone with a very good contract.','You tap the potato. Human Resources has asked you not to.','For a moment you understand it. The moment passes.','Colin is also looking at the potato. You both leave.'];
+const IDLE=['Potato status: potato.','Potato status: unchanged since the last status.','340 employees. One potato. No incidents.','The potato has been briefed.','The room is quiet. The potato is quieter.','The potato is aware of the agenda, or on top of it.','Today’s potato forecast: potato, with potato later.','Everything is under control, and so is the potato.'];
+const TONE=[['Read the figures slowly','The analysts lowered their pens in respect.'],['Read the figures twice','The second reading was considered more optimistic.'],['Take no questions','Relieved applause. Nobody had any.'],['Take one question, from the potato','The room waited nine minutes. It was a good question.'],['Point at the line','Everyone looked at the line. The line held.'],['Thank the line','The line has been thanked.'],['Turn the chart to face the wall','The wall is said to be cautiously encouraged.'],['Whisper the total','“One,” you whispered. A man at the back closed his eyes.'],['Pause for a long time','The pause was quoted in three newspapers.'],['Blame the season','The season has declined to comment.'],['Stand up, then sit down','Analysts called it a volatile presentation with a strong finish.'],['Promise more of the same','This is the first promise the company is certain to keep.']];
+const SAY=['We continue to rate it a potato.','I came in with questions and I am leaving with a coat that is not mine.','The fundamentals are round.','If you remove the potato from the numbers, the numbers are much easier to read.','I have covered this company for years and I still think about lunch.','Growth is flat, but it is a very convincing flat.','We see limited upside, and a rather nice underside.','It is hard to value. It is also hard, which is a good sign.','I asked for guidance. I was shown the potato again.','The outlook is brown.','Management seems tired. The potato does not.','Hold. Ideally with both hands.','We have upgraded it from “potato” to “the potato”.'];
+const WHO=['Senior analyst','Junior analyst, standing','Analyst, by telephone','Analyst who had come to fix the projector','Pension fund manager','Analyst, now retired'];
+const LEG=['“Present.”','“Adequate, in good lighting.”','“The one with the chair.”','“Firm but unnecessary.”','“A safe pair of hands, near a potato.”','“Often in the room.”','“Tall, for the quarter.”','“Not the potato.”'];
+const END={
+onion:{k:'o',n:'The merger',t:'Merged with an onion',m:'Approve a merger with the onion',b:['The companies are now one company. The potato and the onion were introduced, placed four centimetres apart and photographed not looking at each other.','Combined assets have doubled to two. There were tears at the signing, all of them from people sitting next to the onion.','You have been kept on as Head of Distance.'],h:'1, and an onion'},
+soup:{k:'s',n:'The soup',t:'The company has been liquidated',m:'Approve Catering’s proposal',b:['The word “liquidated” was used in the motion. Catering took it as an instruction, and had brought a pan.','It was leek and potato. The board had two bowls each and passed a vote of thanks. The auditors have recorded the asset as “consumed in the ordinary course of business”.','It needed salt. This is noted in the accounts.'],h:'0 (approx. 4 bowls)'},
+grow:{k:'g',n:'Succession',t:'The potato has been planted',m:'Approve “organic growth”, outdoors',b:['It was lowered into a bed behind the car park at 11:00. Mr Osgood said a few words about soil. Then everybody waited for eleven weeks.','There are now nine potatoes. Assets are up 800 percent, which is the best result in the history of business.','Nobody can say which of them was the original. All nine have been given the corner office.'],h:'9'},
+retire:{k:'d',n:'Retirement',t:'The potato has retired',m:'Offer the potato a dignified retirement',b:['After eleven weeks of service, it has stepped back to spend more time as a potato. It was presented with a clock, which it is leaning on.','It now lives by the sea, on a small table, under a parasol. You visit on Sundays. Neither of you talks about work.','The company continues without an asset. No difference has been detected.'],h:'1, emeritus'},
+boss:{k:'p',n:'The new Chief Executive',t:'You have been replaced by the potato',m:'Appoint the potato as Chief Executive',b:['The board thanked you for your service while facing the potato. Its performance scores were higher, and it had not asked for a chair that turns.','On its first morning it made no announcements, cancelled no projects and sent no emails. Staff are calling it the best leadership they have ever known.','You have been offered a place on the table.'],h:'1, and it holds you'},
+ipo:{k:'m',n:'The flotation',t:'The potato has gone public',m:'Float the potato on the stock market',b:['At 09:00 the potato was carried onto the trading floor and placed against the bell. The bell made a low sound. Everybody cheered and then looked it up.','By noon the company was worth more than several countries’ sheds. By four o’clock somebody had asked what it did, and it was worth a potato.','This is regarded in the industry as a correct valuation.'],h:'1, owned by 41,000 people'},
+sweet:{k:'a',n:'The restatement',t:'It was a sweet potato',m:'Allow the auditors to finish',b:['The audit is complete. The asset is a sweet potato. This is not a type of potato. It is not even closely related to one.','Every report since the founding has been withdrawn. The plaque, the maps and 340 laminated cards are to be recalled. Colin says he knew.','You have written to the potato’s family, and then, on advice, to a different family.'],h:'0 (restated)'},
+split:{k:'w',n:'The stock split',t:'A fourteen-for-one split',m:'Approve a fourteen-for-one split',b:['Shareholders asked for a stock split. The motion did not say which stock. Procurement came in with a knife and a ruler.','There are now fourteen wedges, one for each shareholder. Every one of them has asked whether theirs is the front.','The value per wedge is one fourteenth of the previous value. Finance is calling this “perfectly executed”.'],h:'1, in 14 places'},
+same:{k:'',n:'Continuity',t:'Nothing has changed',m:'Change nothing',b:['The board discussed the future for six hours and has voted for the past, which it feels it knows better.','The potato remains the potato. You remain the Chief Executive. The table has been thanked again.','Next year’s plan is this year’s plan with a different date. The date is still being discussed.'],h:'1'}};
+const EK=Object.keys(END);
+const SKY=[['#9db9cc','#e9e2da'],['#7fb7d8','#dcebd2'],['#5fa3d6','#ffe7a8'],['#8a6f9d','#f0b27e'],['#2a2140','#6d4668']];
+
+/* ---------- SOUND ---------- */
+let ac,mute=store.get('mute',false);
+function wake(){if(!ac)try{ac=new(window.AudioContext||window.webkitAudioContext)}catch{}if(ac&&ac.state==='suspended')ac.resume().catch(()=>{})}
+function tone(f,t=0,d=.25,v=.08,ty='sine',f2){if(mute||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type=ty;o.frequency.setValueAtTime(f,s);if(f2)o.frequency.exponentialRampToValueAtTime(f2,s+d);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(v,s+.012);g.gain.exponentialRampToValueAtTime(.0004,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d+.02)}
+function hush(t,d,v,fr){if(mute||!ac)return;const n=ac.sampleRate*d|0,b=ac.createBuffer(1,n,ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(R()*2-1)*(1-i/n);const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;f.type='bandpass';f.frequency.value=fr;g.gain.value=v;s.connect(f).connect(g).connect(ac.destination);s.start(ac.currentTime+t)}
+const snd={paper(){hush(0,.16,.16,3200);hush(.07,.12,.1,4600)},stamp(){tone(120,0,.16,.3,'sine',52);hush(0,.05,.2,900)},tick(){tone(900,0,.04,.04,'triangle')},up(){tone(523,.12,.3,.05);tone(659,.22,.4,.05)},down(){tone(392,.12,.3,.05);tone(330,.22,.45,.05)},roll(){for(let i=0;i<7;i++)tone(95-i*4,i*.17,.13,.2,'sine',60);tone(110,1.4,1.4,.09,'sawtooth',104)},thud(){tone(140,0,.12,.25,'sine',70)},end(){[196,247,294,392].forEach((f,i)=>tone(f,i*.16,2.2,.06,'triangle'))}};
+
+/* ---------- PICTURE ---------- */
+const SP='M296 281c-8-41 24-74 74-81 38-6 62 5 91 11 36 8 60 33 52 72-7 36-44 56-101 57-62 1-108-15-116-59z';
+const eye=(x,y,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-9 0q9-7 18 0" fill="none" stroke="#7f5426" stroke-width="3.4" stroke-linecap="round"/><path d="M-6 4q6 3 12 0" fill="none" stroke="#f3d6a1" stroke-width="2.4" stroke-linecap="round" opacity=".8"/></g>`;
+const potato=()=>`<path class="rim" d="${SP}" fill="url(#gp)"/><g clip-path="url(#cp)"><path d="M280 300c60 34 170 30 240-50v110H280z" fill="var(--a3,#a8733a)" opacity=".62"/><path d="M322 236c22-24 70-30 104-22-40-2-78 6-104 22z" fill="#fff" opacity=".35"/><g fill="#8d5f2c" opacity=".55"><circle cx="345" cy="292" r="3"/><circle cx="470" cy="246" r="3.4"/><circle cx="430" cy="318" r="3"/><circle cx="398" cy="222" r="2.6"/><circle cx="321" cy="262" r="2.6"/><circle cx="488" cy="288" r="2.6"/><circle cx="378" cy="312" r="2.4"/></g></g>${eye(362,254,-8)}${eye(438,276,6)}${eye(410,240,4)}${eye(336,300,-14)}${eye(478,264,12)}`;
+const shoot=(x,y,s,r)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M0 4C-3-14 5-24 1-42" fill="none" stroke="#b9cf6f" stroke-width="7" stroke-linecap="round"/><path d="M1-40C-20-44-24-60-20-68-4-66 4-54 1-40zM1-40C16-48 26-46 32-60 14-68 2-56 1-40z" fill="#7fb23a"/><path d="M1-40c-6-10-12-18-21-28" stroke="#5b8f22" stroke-width="2" fill="none"/></g>`;
+const onion=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="4" cy="50" rx="46" ry="8" fill="#0003"/><path d="M0-62C-4-40-52-34-50 6c2 30 26 44 50 44s48-14 50-44C52-34 4-40 0-62z" fill="#c7793f"/><path d="M12 50c24-4 38-18 38-44C51-20 28-30 14-40c14 24 18 60-2 90z" fill="#96512a"/><path d="M0-60C-20-30-26 10-10 49M0-60C2-30 4 10 2 50M-2-58c-24 22-40 40-38 74" fill="none" stroke="#f0b98a" stroke-width="3" opacity=".7"/><path d="M-3-58q-6-14-10-18M1-58q2-14 8-20" stroke="#96512a" stroke-width="4" fill="none" stroke-linecap="round"/></g>`;
+const wedge=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><path d="M-40 10Q0-34 40 10Q0 22-40 10z" fill="#c98f47"/><path d="M-37 9Q0-20 37 9Q0 17-37 9z" fill="#f6dc9a"/></g>`;
+const P={ // [layer, svg]
+cushion:['under','<ellipse cx="400" cy="358" rx="146" ry="16" fill="#0003"/><path d="M268 334q132-22 264 0 16 14 0 24-132 18-264 0-16-10 0-24z" fill="#b3274e"/><path d="M268 346q132 20 264 0 6 8 0 12-132 18-264 0-8-6 0-12z" fill="#7d1535"/><circle cx="262" cy="346" r="7" fill="#e6b566"/><circle cx="538" cy="346" r="7" fill="#e6b566"/>'],
+blanket:['pot','<path d="M300 262c18-46 60-64 104-62 56 2 98 22 108 66 6 30 2 56-6 78-60 14-150 14-206 0-8-26-8-54 0-82z" fill="#3e7c8c"/><path d="M476 224c22 12 34 30 36 52 4 28 0 48-6 68-18 5-40 8-62 9 26-40 40-86 32-129z" fill="#2b5b69"/><g stroke="#f8e6c6" stroke-width="6" opacity=".85" fill="none"><path d="M299 268q104-26 212 4M296 304q108-14 216 4"/></g><path d="M300 344q100 15 206 0" fill="none" stroke="#f8e6c6" stroke-width="5" stroke-dasharray="3 8"/>'],
+onion:['back',onion(200,232,.62)],
+carrot:['front','<g transform="translate(150 336) rotate(-8)"><ellipse cx="6" cy="16" rx="52" ry="6" fill="#0003"/><path d="M-46 0Q-20-20 40-14 52-10 50 4 48 16 38 16-20 18-46 0z" fill="#ee7f2d"/><path d="M-46 0Q0 12 50 4q-2 12-12 12Q-20 18-46 0z" fill="#bf5716"/><path d="M48-6q22-16 34-10M50 0q22-4 34 2M48 6q14 6 26 14" stroke="#7fb23a" stroke-width="6" stroke-linecap="round"/><rect x="-8" y="-8" width="24" height="16" rx="2" fill="#fff"/><path d="M-4-2h16M-4 3h10" stroke="#8a6a77" stroke-width="2"/></g>'],
+hm:['back','<g transform="translate(286 70)"><rect width="66" height="50" fill="#f8e6c6"/><text x="33" y="34" text-anchor="middle" font-family="Besley,serif" font-weight="800" font-size="26" fill="#34121f">Hm</text></g>'],
+award:['front','<g transform="translate(640 330)"><ellipse cx="4" cy="18" rx="34" ry="6" fill="#0003"/><rect x="-24" y="2" width="48" height="16" fill="#34121f"/><path d="M-6 2h12v-22H-6z" fill="#c08c3a"/><path d="M-26-66h52c0 30-10 48-26 48s-26-18-26-48z" fill="#e6b566"/><path d="M8-66h18c0 30-10 48-26 48 10-8 14-26 8-48z" fill="#c08c3a"/><path d="M-26-60h-12q0 24 18 26M26-60h12q0 24-18 26" fill="none" stroke="#e6b566" stroke-width="5"/></g>'],
+rope:['front','<g><g fill="#e6b566"><rect x="246" y="300" width="9" height="98"/><rect x="545" y="300" width="9" height="98"/><circle cx="250" cy="296" r="10"/><circle cx="550" cy="296" r="10"/><ellipse cx="250" cy="400" rx="22" ry="6"/><ellipse cx="550" cy="400" rx="22" ry="6"/></g><path d="M250 308Q400 412 550 308" fill="none" stroke="#7d1535" stroke-width="13"/><path d="M250 305Q400 408 550 305" fill="none" stroke="#c9335f" stroke-width="6"/></g>'],
+deputy:['front','<g><path d="M318 372h164l8 26H310z" fill="#e6b566"/><path d="M310 398h180v6H310z" fill="#a9782f"/><text x="400" y="392" text-anchor="middle" font-family="Besley,serif" font-weight="800" font-size="19" fill="#34121f">Deputy CEO</text></g>']};
+const FIN={
+onion:()=>['',onion(590,322,1.05),1],
+soup:()=>['x','<ellipse cx="400" cy="372" rx="150" ry="14" fill="#0003"/><path d="M262 286h276c0 54-54 84-138 84s-138-30-138-84z" fill="#f4f0f2"/><path d="M420 370c76-4 118-34 118-84h-40c0 40-24 70-78 84z" fill="#c9bcc2"/><ellipse cx="400" cy="286" rx="138" ry="28" fill="#fff"/><ellipse cx="400" cy="287" rx="124" ry="22" fill="#edd48e"/><path d="M340 284q20-10 40 0t40 0" fill="none" stroke="#fff6d8" stroke-width="5"/><g fill="#7fb23a"><circle cx="432" cy="292" r="5"/><circle cx="450" cy="283" r="4"/><circle cx="414" cy="298" r="4"/><circle cx="366" cy="297" r="4"/></g><g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".45"><path d="M360 244q-14-18 0-36t0-36M402 238q-14-18 0-36t0-36M444 244q-14-18 0-36t0-36"/></g><path d="M560 372l70-14" stroke="#d9ced3" stroke-width="9" stroke-linecap="round"/><ellipse cx="640" cy="356" rx="20" ry="10" fill="#d9ced3"/>'],
+grow:()=>['x','<ellipse cx="400" cy="374" rx="150" ry="14" fill="#0003"/><path d="M300 270h200l-22 100H322z" fill="#c7623c"/><path d="M440 270h60l-22 100h-50z" fill="#97401f"/><rect x="288" y="254" width="224" height="26" fill="#dd7a50"/><ellipse cx="400" cy="256" rx="104" ry="11" fill="#4a2a1c"/>'+[[400,250,2.1,0],[356,252,1.5,-16],[446,252,1.6,14]].map(a=>shoot(...a)).join('')+[[206,352],[250,368],[166,372],[556,366],[600,350],[640,372],[222,384],[592,386]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="25" ry="17" fill="#d9a860"/><path d="M${x-22} ${y+6}q22 16 46-8-4 20-24 19-16 0-22-11z" fill="#a8733a"/>`).join('')],
+retire:()=>['','<g><path d="M650 110V396" stroke="#e8d9cf" stroke-width="9"/><path d="M400 176Q520 40 650 90 760 60 800 190 720 160 650 176 520 150 400 176z" fill="#e6574a"/><path d="M500 118Q560 78 650 90L650 176Q560 156 480 163z" fill="#fff"/><path d="M650 90q60 6 80 82-40-4-80 4z" fill="#fff"/><g transform="translate(254 328)"><circle r="42" fill="#e6b566"/><circle r="33" fill="#fff"/><path d="M0-22V0l14 9" stroke="#34121f" stroke-width="5" fill="none" stroke-linecap="round"/><rect x="-30" y="36" width="60" height="9" fill="#a9782f"/></g></g>'],
+boss:()=>['','<path d="M300 372h200l8 28H292z" fill="#e6b566"/><path d="M292 400h216v7H292z" fill="#a9782f"/><text x="400" y="394" text-anchor="middle" font-family="Besley,serif" font-weight="800" font-size="21" fill="#34121f">Chief Executive</text><g transform="translate(120 300)"><path d="M-54 10H54V78H-54z" fill="#c58f58"/><path d="M20 10h34v68H20z" fill="#94632f"/><path d="M-54 10l-16-16h58l12 16zM54 10l16-16H12L0 10z" fill="#ddb07c"/><path d="M-30-4v-30h22v30zM10-6l16-34 10 4L24-4z" fill="#3e7c8c"/><text x="-16" y="54" text-anchor="middle" font-family="Besley,serif" font-weight="800" font-size="20" fill="#34121f">You</text></g>',0,'<path d="M270 340V150q0-70 70-70h120q70 0 70 70v190z" fill="#241019"/><path d="M288 330V156q0-58 56-58h112q56 0 56 58v174z" fill="#3b1626"/>'],
+ipo:()=>['','<g transform="translate(610 250)"><path d="M0-62V-88H84V92" fill="none" stroke="#6a3222" stroke-width="10" stroke-linejoin="round"/><path d="M-60 44c14-12 12-104 60-104s46 92 60 104z" fill="#e6b566"/><path d="M14-58c34 10 34 92 46 102H20c10-40 8-80-6-102z" fill="#b5812f"/><rect x="-68" y="42" width="136" height="14" rx="7" fill="#f4d292"/><circle cy="64" r="11" fill="#b5812f"/><path d="M-60 102H104V90H-60z" fill="#6a3222"/></g><g transform="translate(180 300)"><rect x="-86" y="-40" width="172" height="70" fill="#241019"/><text y="-10" text-anchor="middle" font-family="Besley,serif" font-weight="800" font-size="24" fill="#e6b566">SPUD ▲ 1</text><text y="17" text-anchor="middle" font-family="Schibsted Grotesk,sans-serif" font-size="18" fill="#f8e6c6">then ▼ 1</text></g>'],
+sweet:()=>['s','<g transform="translate(400 372) rotate(-5)"><rect x="-150" y="-26" width="300" height="52" rx="6" fill="#fff" stroke="#b3274e" stroke-width="6"/><text y="10" text-anchor="middle" font-family="Besley,serif" font-weight="800" font-size="29" fill="#b3274e">Not a potato</text></g>'],
+split:()=>['x','<ellipse cx="400" cy="376" rx="190" ry="16" fill="#0003"/><path d="M220 356h360l-20 22H240z" fill="#f4f0f2"/>'+[[270,350,-4],[340,354,3],[412,352,-2],[484,354,4],[540,348,-6],[304,328,6],[374,330,-3],[444,330,2],[510,328,-3],[338,304,-5],[408,306,4],[474,304,-2],[372,282,3],[440,282,-4]].map(a=>wedge(...a)).join('')],
+same:()=>['','']};
+const oval=(c='#e6b566',e='')=>`<svg viewBox="0 0 64 46" aria-hidden="true"><ellipse cx="32" cy="23" rx="27" ry="17" fill="${c}" ${e}/></svg>`;
+const OV=['','transform="rotate(-3 32 23)"','transform="rotate(3 32 23)"'];
+function scene(){
+ const f=S.fin?FIN[S.fin]():null,L={back:'',under:'',front:''},pr=f?[]:S.props;
+ let bl='';for(const k of pr)P[k][0]==='pot'?bl=P[k][1]:L[P[k][0]]+=P[k][1];
+ L.under+=f&&f[0]==='x'?'':'<ellipse cx="406" cy="340" rx="112" ry="13" fill="#0004"/>';
+ if(f){L.back+=f[3]||'';if(f[0]!=='s'&&f[0]!=='x'&&!f[2]||f[0]==='x')L.front+=f[1];else L.front+=f[1]}
+ for(const k in L)$(k).innerHTML=L[k];
+ const lv=f&&f[0]==='x'?0:S.sprout;
+ $('pot').innerHTML=f&&f[0]==='x'?'':(lv>2?shoot(352,208,.8,-18):'')+(lv>1?shoot(452,212,.75,16):'')+(lv?shoot(408,202,lv>1?1:.55,3):'')+potato()+bl;
+ const st=$('sc').style,sw=f&&f[0]==='s';st.setProperty('--a1',sw?'#e88a5c':'#ecc584');st.setProperty('--a2',sw?'#c2552f':'#cf9a52');st.setProperty('--a3',sw?'#8a3220':'#a8733a');
+ $('spud').style.transform=S.left&&!f?'translate(-62px,-3px) rotate(-19deg)':'none';
+ $('spud').style.pointerEvents=f&&f[0]==='x'?'none':'';
+ const s=SKY[S.fin==='retire'?2:S.fin?4:Math.max(0,S.q-1)];$('sk1').setAttribute('stop-color',s[0]);$('sk2').setAttribute('stop-color',s[1]);
+ $('poster').innerHTML=`<ellipse cx="654" cy="146" rx="50" ry="31" fill="#cf9a52" ${S.brand?'transform="rotate(-3 654 146)"':''}/><text x="654" y="208" text-anchor="middle" font-family="Besley,serif" font-weight="800" font-size="${S.co.length>16?13:S.co.length>9?17:22}" fill="#34121f">${S.co}</text>`;
+ $('co').innerHTML=oval('#e6b566')+`<span>${S.co}</span>`;
+}
+function fit(){const b=$('stage').getBoundingClientRect(),H=Math.max(200,800*b.height/Math.max(1,b.width));$('sc').setAttribute('viewBox',`0 ${Math.round(276-H*.57)} 800 ${Math.round(H)}`)}
+const ro=new ResizeObserver(fit);ro.observe($('stage'));
+
+/* ---------- GAME ---------- */
+let S,busy=false;const bag={};
+const draw=k=>{if(!bag[k]||!bag[k].length)bag[k]=shuf(WHY[k]);return bag[k].pop()};
+const some=(k,a)=>{if(!bag[k]||!bag[k].length)bag[k]=shuf(a);return bag[k].pop()};
+const say=t=>$('cap').textContent=t;
+const fresh=()=>({i:-1,q:0,price:4.1,mo:61,sy:12,hist:[4.1],w:{o:0,s:0,g:0,d:0,p:0,m:0,a:0,w:0},props:[],sprout:0,left:false,co:'Potato Ltd',brand:0,mission:'',beats:[],fin:null,why:[],rate:0});
+const all={};for(const [k,a] of [['ev',EV],['cons',CONS],['cris',CRIS]])for(const e of a)all[e[0]]={k,e};
+function plan(){
+ let seen=store.get('seen',[]);let un=shuf(EV.map(e=>e[0]).filter(i=>!seen.includes(i)));
+ if(un.length<4){seen=[];un=shuf(EV.map(e=>e[0]))}
+ const p=un.slice(0,4);store.set('seen',[...seen,...p]);const E=id=>['ev',id];
+ return [['mission'],...shuf([E(p[0]),E(pick(CONS)[0])]),['rep'],...shuf([E(p[1]),['review']]),['rep'],['rebrand'],E(pick(CRIS)[0]),['rep'],E(p[2]),E(p[3]),['rep'],['final']];
+}
+function kpi(hit=[]){const f=S.price.toFixed(2);$('kpi').innerHTML=[['p',f,'Share price'],['m',S.mo+'%','Morale'],['s',(S.sy+'').replace('-','−'),'Synergy'],['n',S.fin?({soup:0,sweet:0,grow:9})[S.fin]??1:1,(S.fin==='grow'||S.fin==='soup'||S.fin==='sweet')?'Potatoes':'Potato']].map(([k,v,l])=>`<div class="${hit.includes(k)?'hit':''}"><b>${v}</b><span>${l}</span></div>`).join('')}
+function doc(html,k){document.body.dataset.k=k||'ev';const d=$('doc');d.innerHTML=html;d.classList.remove('in');void d.offsetWidth;d.classList.add('in');$('desk').scrollTop=0;scrollTo(0,0);const h=d.querySelector('h1,h2');if(h&&S.i>=0){h.tabIndex=-1;h.focus({preventScroll:true})}}
+const on=(sel,fn)=>$('doc').querySelectorAll(sel).forEach((b,i)=>b.onclick=()=>fn(i,b));
+const head=(a,t)=>`<p class="from"><span>${a}</span><span>${S.q?'Quarter '+S.q:''}</span></p><h2>${t}</h2>`;
+function title(){
+ S=fresh();scene();kpi();$('quit').hidden=true;$('qq').textContent='';say('The potato is ready for you.');
+ const got=store.get('ends',[]);
+ doc(`<h1>Potato Manager</h1><p>You have been appointed Chief Executive. The company has 340 employees, six floors and one asset. The asset is a potato. It does nothing.</p><p>You have four quarters.</p><button class="go" id="start">Accept the position</button>${got.length?`<p class="sub">Outcomes on file: ${got.length} of ${EK.length}</p><ul class="file">${EK.map(k=>`<li class="${got.includes(k)?'got':''}">${got.includes(k)?END[k].n:'Not yet filed'}</li>`).join('')}</ul>`:''}`,'title');
+ $('start').onclick=()=>{snd.stamp();S.beats=plan();S.q=1;$('quit').hidden=false;next()};
+}
+function next(){S.i++;const b=S.beats[S.i];beat(b)}
+function beat(b){
+ $('qq').textContent=S.fin?'Year end':'Q'+S.q;$('quit').hidden=false;
+ if(R()<.75&&b[0]!=='rep')say(some('idle',IDLE));
+ kpi();
+ ({mission,ev:()=>event(all[b[1]]),rep:report,review,rebrand,final:board})[b[0]]();
+}
+/* moves the figures and returns the table of reasons */
+function shift(tend={}){
+ for(const k in tend)if(k in S.w)S.w[k]+=tend[k];
+ const o=[],dir=R()<.54?1:-1;let d=dir*(.06+R()*.62);if(S.price+d<.2)d=.31;d=Math.round(d*100)/100;S.price=Math.round((S.price+d)*100)/100;S.hist.push(S.price);
+ const r=draw(d>0?'pU':'pD');S.why.push([d,r]);o.push([d>0,(d>0?'+':'−')+Math.abs(d).toFixed(2),'Share price',r]);
+ const m=R()<.5,up=R()<.52;let v=2+(R()*11|0);
+ if(m){let nv=S.mo+(up?v:-v);nv=Math.max(3,Math.min(104,nv));v=Math.abs(nv-S.mo)||1;S.mo=nv;o.push([up,(up?'+':'−')+v,'Morale',draw(up?'mU':'mD')])}
+ else{S.sy+=up?v:-v;o.push([up,(up?'+':'−')+v,'Synergy',draw(up?'sU':'sD')])}
+ kpi(['p',m?'m':'s']);d>0?snd.up():snd.down();
+ return `<ul class="move">${o.map(([u,n,l,w])=>`<li class="${u?'up':'dn'}"><span><b>${n}</b>${l}</span><span>${w}</span></li>`).join('')}</ul>`;
+}
+function result(from,t,chose,text,tend,btn='Continue'){
+ if(tend&&tend.g){const b=S.sprout;S.sprout=S.w.g+tend.g>=5?3:S.w.g+tend.g>=3?2:S.w.g+tend.g>=2?1:S.sprout;if(S.sprout>b)say('There has been a development on top of the potato.')}
+ const tab=shift(tend);scene();snd.stamp();
+ doc(`${head(from,t)}<p class="chose">You decided: ${chose}</p><p class="minute">${text}</p>${tab}<button class="go">${btn}</button>`);
+ on('.go',()=>{snd.paper();next()});
+}
+function event({k,e}){
+ const [id,from,t,b,c]=e,x=k==='cris';
+ snd.paper();if(id==='sprout'&&!S.sprout){S.sprout=1;S.w.g=Math.max(S.w.g,1)}
+ if(x){S.left=true;snd.roll();say('The potato has moved. Please remain seated.')}
+ scene();
+ doc(`${head(from,t)}<p>${b}</p><div class="opts">${c.map(o=>`<button>${o[0]}</button>`).join('')}</div>`,k);
+ on('.opts button',i=>{const [lab,out,w,prop]=c[i];if(prop&&!S.props.includes(prop))S.props.push(prop);if(w.back)S.left=false;result(from,t,lab.toLowerCase().replace(/“hm”/,'“Hm”').replace('colin','Colin'),out,w)});
+}
+function mission(){
+ snd.paper();const A=[VERB,OBJ,TAIL].map(shuf),n=[0,0,0];
+ const arrow='<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 7a7 7 0 1 1-1 5M4 2v5h5" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
+ doc(`${head('First order of business','The mission statement')}<p>A company cannot begin without one. Tap a line to change it. This normally takes eleven weeks.</p><p class="sub">We exist to</p><div class="mix">${A.map((a,i)=>`<button id="m${i}"><span>${a[0]}</span>${arrow}</button>`).join('')}</div><button class="go">Adopt it</button>`);
+ on('.mix button',(i,b)=>{n[i]=(n[i]+1)%A[i].length;b.firstChild.textContent=A[i][n[i]];snd.tick()});
+ on('.go',()=>{S.mission=`We exist to ${A[0][n[0]]} ${A[1][n[1]]} ${A[2][n[2]]}.`;result('First order of business','The mission statement','to mean every word',`“${S.mission}” `+pick(['It has been engraved on a plaque. The plaque faces the potato.','It was read aloud to all staff. Colin asked for it to be read again, slower.','Legal has approved it, apart from the words.','It cost 60,000. The full stop was included.']),{})});
+}
+function review(){
+ snd.paper();const c=shuf(CRIT).slice(0,4),r=[0,0,0,0];
+ doc(`${head('Human Resources','Annual performance review')}<p>Employee: the potato. Please score it fairly, from 1 to 5. It will not see this, or anything.</p>${c.map((x,i)=>`<div class="crit"><header><strong id="c${i}">${x[0]}</strong><div class="rate" role="group" aria-labelledby="c${i}">${[1,2,3,4,5].map(n=>`<button aria-pressed="false" data-c="${i}" data-n="${n}">${n}</button>`).join('')}</div></header><em></em></div>`).join('')}<button class="go" disabled>Score all four to continue</button>`);
+ const go=$('doc').querySelector('.go');
+ on('.rate button',(j,b)=>{const i=+b.dataset.c,n=+b.dataset.n;r[i]=n;snd.tick();b.parentNode.querySelectorAll('button').forEach(e=>e.setAttribute('aria-pressed',e===b));b.closest('.crit').querySelector('em').textContent=c[i][n<3?1:n<4?2:3];if(r.every(Boolean)){go.disabled=false;go.textContent='Sign the review'}});
+ go.onclick=()=>{const s=r.reduce((a,b)=>a+b);S.rate=s;const [o,w]=s<10?[pick(['The potato has been placed on an improvement plan. The plan is to improve. A date has been set and the potato has not been told.','The potato has received a formal warning. It took the news lying down.']),{s:2,a:1}]:s<15?[pick(['The potato meets expectations. The expectation was a potato.','A solid year. The word “solid” was checked with Facilities.']),{d:2}]:[pick(['An outstanding result. The potato has been offered a rise. It is now on a small box.','The potato has scored higher than you did. It has been asked to look over your work.']),{p:3}];
+ result('Human Resources','Annual performance review',`${s} out of 20`,o+pick([' It also reviewed you. The form came back blank, which Legal calls “damning”.',' It has been given a copy to keep, and is keeping it in the sense that it is underneath.','']),w)};
+}
+function rebrand(){
+ snd.paper();const n=shuf(NAMES).slice(0,3),l=shuf(LOGO);
+ doc(`${head('Brand Agency','The rebrand')}<p>The agency has spent five months and 90,000 rethinking the company from the ground up. There are three directions. Please respond emotionally.</p><div class="opts">${n.map((x,i)=>`<button class="logo">${oval('#cf9a52',OV[i])}<span>${x[0]}<small style="display:block;font-family:'Schibsted Grotesk',sans-serif">${l[i]}</small></span></button>`).join('')}</div>`);
+ on('.opts button',i=>{S.co=n[i][0];S.brand=1;result('Brand Agency','The rebrand',S.co,`${n[i][1]} `+pick(['The new sign is up. It is the old sign, cleaned.','Every pencil in the building has been replaced. The potato is unaffected.','Customers have been informed. There were none, so this was quick.']),pick([{m:2},{m:1,w:1},{m:1,a:1}]))});
+}
+/* ---------- CHARTS OF NOTHING ---------- */
+const T=(x,y,t,a='start',e='')=>`<text x="${x}" y="${y}" text-anchor="${a}" ${e}>${t}</text>`,ax='<path d="M30 14V120H330" fill="none" stroke="#2a1019" stroke-width="1.5"/>',G='#cf9a52',PL='#4a1d33',svg=(b,h=146)=>`<svg viewBox="0 0 340 ${h}" role="img">${b}</svg>`;
+const mon=()=>[['Jan','Feb','Mar'],['Apr','May','Jun'],['Jul','Aug','Sep'],['Oct','Nov','Dec']][S.q-1];
+const CH=[
+()=>['Potatoes held','By month. The trend is the potato.',svg(ax+T(24,71,'1','end')+T(24,124,'0','end')+`<path d="M60 66H310" stroke="${G}" stroke-width="5"/>`+mon().map((m,i)=>`<circle cx="${70+i*115}" cy="66" r="7" fill="${PL}"/>`+T(70+i*115,140,m,'middle')).join(''))],
+()=>['Assets by type','Other is included for balance.',svg(`<circle cx="80" cy="72" r="60" fill="${G}"/><path d="M80 72V12" stroke="${PL}" stroke-width="2"/>`+T(168,50,'Potato')+T(320,50,'100%','end','font-weight="700"')+T(168,78,'Other')+T(320,78,'0%','end','font-weight="700"')+T(168,106,'Under review')+T(320,106,'Potato','end','font-weight="700"'))],
+()=>['Potatoes, this year against last','An identical performance, on a larger chart.',svg(ax+`<rect x="70" y="40" width="80" height="80" fill="#cbb7bf"/><rect x="200" y="40" width="80" height="80" fill="${G}"/>`+T(110,32,'1','middle')+T(240,32,'1','middle')+T(110,140,'Last year','middle')+T(240,140,'This year','middle'))],
+()=>['Potato against potato','Correlation: perfect. Sample size: potato.',svg(ax+`<path d="M30 120L300 20" stroke="${PL}" stroke-dasharray="4 5" stroke-width="2"/><ellipse cx="165" cy="70" rx="12" ry="8" fill="${G}" stroke="${PL}" stroke-width="2"/>`+T(184,90,'the potato')+T(330,140,'Potato','end')+T(36,14,'Potato'))],
+()=>['Organisation chart','Approved by both boxes.',svg(`<rect x="105" y="6" width="130" height="36" fill="${G}"/>`+T(170,29,'Potato','middle','font-weight="700"')+`<path d="M170 42V62M60 82V62H280V82" fill="none" stroke="${PL}" stroke-width="2"/><rect x="10" y="82" width="100" height="36" fill="#f1e6ea"/><rect x="120" y="82" width="100" height="36" fill="${PL}"/><path d="M170 62v20" stroke="${PL}" stroke-width="2"/><rect x="230" y="82" width="100" height="36" fill="#f1e6ea"/>`+T(60,105,'338 others','middle')+T(170,105,'You','middle','style="fill:#fff"')+T(280,105,'Colin','middle')+T(170,138,'Dotted lines were removed for morale','middle'))],
+()=>['Product roadmap','On schedule.',svg([['Be a potato',0,1],['Remain a potato',.12,1],['Review potato',.55,.2],['Launch',.96,.02]].map(([l,s,w],i)=>T(0,26+i*31,l)+`<rect x="${128+s*205}" y="${12+i*31}" width="${Math.min(w,1-s)*205}" height="18" fill="${i%2?PL:G}"/>`).join('')+T(128,142,'Now')+T(333,142,'Later','end'))],
+()=>['What changed this quarter','Bridge from opening potato to closing potato.',svg(`<path d="M8 112H332" stroke="${PL}" stroke-width="1.5"/>`+[['Opening',1],['Gains',0],['Losses',0],['Closing',1]].map(([l,v],i)=>(v?`<rect x="${14+i*82}" y="34" width="66" height="78" fill="${G}"/>`:`<path d="M${14+i*82} 34h66" stroke="${PL}" stroke-width="2" stroke-dasharray="4 4"/>`)+T(47+i*82,26,v,'middle','font-weight="700"')+T(47+i*82,132,l,'middle')).join(''))],
+()=>['Potato pipeline','No drop-off at any stage.',svg(['Potato identified','Potato qualified','Potato in talks','Potato'].map((l,i)=>`<rect x="20" y="${4+i*34}" width="300" height="28" fill="${i<3?'#f0d3a0':G}"/>`+T(170,23+i*34,l+': 1','middle')).join(''))],
+()=>['Five-year forecast','Best case and worst case shown.',svg(ax+T(24,71,'1','end')+`<path d="M30 66H150" stroke="${PL}" stroke-width="4"/><path d="M150 66H326" stroke="${G}" stroke-width="4" stroke-dasharray="8 6"/>`+T(238,54,'best case','middle')+T(238,86,'worst case','middle')+T(150,140,'Today','middle'))],
+()=>['Distance travelled',S.left?'Centimetres. Leftward is shown as a positive.':'Centimetres. The scale has been enlarged to help.',svg(ax+mon().map((m,i)=>{const v=S.left&&i===2?4:0;return(v?`<rect x="${50+i*96}" y="50" width="60" height="70" fill="#b3274e"/>`:'')+T(80+i*96,v?42:112,v,'middle','font-weight="700"')+T(80+i*96,140,m,'middle')}).join(''))]
+];
+function priceChart(){
+ const h=S.hist,mx=Math.max(...h)+.15,mn=Math.min(...h)-.15,X=i=>34+i*(286/Math.max(1,h.length-1)),Y=v=>104-(v-mn)/(mx-mn)*74;
+ const big=S.why.slice(-3).reduce((a,b)=>Math.abs(b[0])>Math.abs(a[0])?b:a),l=h.length-1;
+ return ['Share price',`Largest move: ${big[1]}`,svg(`<path d="M30 112H330" stroke="#2a1019" stroke-width="1.5"/><path d="M${h.map((v,i)=>X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('L')}" fill="none" stroke="${PL}" stroke-width="3" stroke-linejoin="round"/><circle cx="${X(l)}" cy="${Y(h[l])}" r="6" fill="${G}" stroke="${PL}" stroke-width="2"/>`+T(X(l)+6,Y(h[l])<34?Y(h[l])+24:Y(h[l])-11,h[l].toFixed(2),'end','font-weight="700"')+T(30,130,'Appointment')+T(330,130,'Now','end'),134)];
+}
+const fig=([t,s,g])=>`<figure><figcaption>${t}<small>${s}</small></figcaption>${g}</figure>`;
+function report(){
+ snd.paper();const t=shuf(TONE).slice(0,3);
+ say(`End of Q${S.q}. The potato has been asked to look busy.`);
+ doc(`${head(S.co,['First quarter results','Second quarter results','Third quarter results','Full year results'][S.q-1])}${fig(some('chart',CH)())}${fig(priceChart())}<blockquote>“${some('say',SAY)}”<cite>${some('who',WHO)}</cite></blockquote><p class="sub">How will you present this?</p><div class="opts" style="margin-top:8px">${t.map(x=>`<button>${x[0]}</button>`).join('')}</div>`,'rep');
+ on('.opts button',i=>{snd.stamp();const l=S.beats[S.i+1][0]==='final';if(!l)S.q++;next();scene();say(t[i][1])});
+}
+function board(){
+ snd.paper();scene();const got=store.get('ends',[]);
+ const top=EK.filter(k=>END[k].k).map(k=>[k,S.w[END[k].k]+R()*1.6+(got.includes(k)?0:1.2)]).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]);
+ const m=S.force?[S.force,...top.filter(k=>k!==S.force).slice(0,2)]:top;const o=[...m,'same'];
+ doc(`${head('The Board','The future of the company')}<p>Year end. The board has met to decide what happens to the potato. Four motions are on the table, beside it. You have the casting vote, as everyone else is looking out of the window.</p><div class="opts">${o.map(k=>`<button data-e="${k}">${END[k].m}</button>`).join('')}</div>`,'final');
+ on('.opts button',(i,b)=>ending(b.dataset.e));
+}
+function ending(k){
+ S.fin=k;const E=END[k],g=store.get('ends',[]),isNew=!g.includes(k);if(isNew){g.push(k);store.set('ends',g)}
+ snd.stamp();setTimeout(snd.end,250);scene();kpi();$('qq').textContent='Year end';$('quit').hidden=true;
+ say({onion:'The potato and the onion have been left to talk.',soup:'The potato is still in the building, in a way.',grow:'The potatoes are stationary.',retire:'The potato is stationary, but by choice.',boss:'The potato will see you now.',ipo:'The potato is stationary. The market is not.',sweet:'The sweet potato is stationary.',split:'All fourteen are stationary.',same:'Potato status: potato.'}[k]);
+ const ch=S.price-4.1;
+ doc(`<p class="from"><span>Outcome: ${E.n}</span><span>${isNew?'New on file':'Already on file'}</span></p><h2>${E.t}</h2>${E.b.map(p=>`<p>${p}</p>`).join('')}<dl><div><dt>Potatoes held</dt><dd>${E.h}</dd></div><div><dt>Share price</dt><dd>${S.price.toFixed(2)} (${ch<0?'−':'+'}${Math.abs(ch).toFixed(2)})</dd></div><div><dt>Potato’s review score</dt><dd>${S.rate} of 20</dd></div><div><dt>You were remembered as</dt><dd>${pick(LEG)}</dd></div></dl><blockquote>“${S.mission}”<cite>The mission, which was ${pick(['achieved','technically achieved','not mentioned again','found behind a radiator'])}</cite></blockquote><button class="go">Accept another position</button><p class="sub">Outcomes on file: ${g.length} of ${EK.length}</p><ul class="file">${EK.map(x=>`<li class="${g.includes(x)?'got':''}">${g.includes(x)?END[x].n:'Not yet filed'}</li>`).join('')}</ul>`,'end');
+ on('.go',()=>{snd.paper();title()});
+}
+/* ---------- CONTROLS ---------- */
+addEventListener('pointerdown',wake,true);addEventListener('keydown',wake,true);addEventListener('click',wake,true);
+const mu=()=>{$('mute').textContent=mute?'Sound off':'Sound on';$('mute').setAttribute('aria-pressed',mute)};mu();
+$('mute').onclick=()=>{mute=!mute;store.set('mute',mute);mu();snd.tick()};
+let qt;$('quit').onclick=()=>{const b=$('quit');if(b.dataset.sure){delete b.dataset.sure;b.textContent='Resign';clearTimeout(qt);snd.stamp();title();say('Your resignation was read to the potato.')}else{b.dataset.sure=1;b.textContent='Really?';qt=setTimeout(()=>{delete b.dataset.sure;b.textContent='Resign'},3000)}};
+const look=()=>{snd.thud();say(some('look',LOOK))};$('spud').onclick=look;$('spud').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();look()}};
+/* a new version of the page puts the current meeting back */
+function start(d){title();if(d&&d.S&&d.S.i>=0&&d.S.beats&&d.S.beats[d.S.i]){S=d.S;scene();if(S.fin)ending(S.fin);else beat(S.beats[S.i])}}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));hot?.ready?hot.ready(start):start(hot?.data);
+window.__potato={get S(){return S},EV,CONS,CRIS,END};
+}</script></body></html>

@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://eku279.github.io/silly/pigeon-job-interview/">
+<title>Pigeon Job Interview</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;700&family=Kalam:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--wall:#f4a78e;--plum:#3d1a3f;--deep:#2a1030;--paper:#fff6f1;--ink:#2a1030;--green:#0a6e55;--mint:#8fe3c4;--foot:#e5533d}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--plum);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button:focus-visible{outline:3px solid var(--mint);outline-offset:2px}
+#app{height:100dvh;min-height:560px;display:flex;flex-direction:column;background:var(--plum)}
+header{display:flex;align-items:center;gap:12px;background:var(--deep);color:#fff;padding:max(8px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 8px max(16px,env(safe-area-inset-left))}
+#stage{flex:1;font-size:14px;line-height:1.25}
+#stage b{display:block;font-weight:700}
+#stage b,#stage span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#stage span{display:block;color:#f7c9b9}
+#imp{width:112px;font-size:13px;text-align:right}
+#bar{height:7px;border-radius:9px;background:#5d3860;margin-top:4px;overflow:hidden}
+#bar i{display:block;height:100%;width:4%;background:var(--mint);border-radius:9px;transition:width .7s}
+#mute{width:44px;height:44px;border:0;border-radius:50%;background:#5d3860;display:grid;place-items:center;flex:none}
+#mute svg{width:22px;height:22px}
+main{flex:1;min-height:0;display:flex;flex-direction:column}
+#view{flex:1;min-height:170px;background:var(--wall);position:relative;overflow:hidden}
+#view svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#side{display:flex;flex-direction:column;background:var(--plum)}
+#talk{background:var(--paper);height:216px;padding:14px max(16px,env(safe-area-inset-right)) 10px max(16px,env(safe-area-inset-left));overflow:auto;cursor:pointer}
+#who{font-weight:700;color:var(--green);margin:0 0 2px;font-size:15px}
+#act,.act{margin:0 0 6px;font-size:15px;color:#7c5470;font-style:italic}.act{margin:10px 0 0}
+#act:empty,#note:empty,#who:empty{display:none}
+#line{margin:0;font-size:17px;line-height:1.4;text-wrap:pretty}
+#line .h{opacity:0}
+#note{margin:8px 0 0;font:400 17px/1.25 Kalam,cursive;color:var(--green)}
+#pad{padding:12px max(16px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;min-height:118px}
+#pad button{border:0;border-radius:14px;background:var(--wall);color:var(--deep);font-weight:700;font-size:15px;line-height:1.15;padding:10px 4px 9px;box-shadow:0 5px 0 #b4614c;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;min-height:84px;transition:transform .08s,box-shadow .08s}
+#pad button:active{transform:translateY(4px);box-shadow:0 1px 0 #b4614c}
+#pad button:disabled{opacity:.38;cursor:default}
+#pad button svg{width:38px;height:38px}
+#pad .wide{grid-column:1/-1;background:var(--mint);box-shadow:0 5px 0 #3f9d7c;font-size:18px}
+#pad .wide:active{box-shadow:0 1px 0 #3f9d7c}
+h1,h2{font-family:Gloock,Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+/* title */
+.title header{display:none}
+.title #talk{height:auto;padding-top:22px;padding-bottom:16px;cursor:default}
+h1{font-size:clamp(38px,10.5vw,52px)}
+.intro{margin:10px 0 0;max-width:46ch}
+.small{font-size:14px;color:#7c5470;margin:10px 0 0}
+/* end */
+.end #app{height:auto;min-height:100dvh}
+.end #view{flex:none;height:min(42vh,340px)}
+.end #talk{height:auto;overflow:visible;cursor:default;padding-top:20px;padding-bottom:22px;flex:1}
+.end #pad{min-height:0}
+h2{font-size:32px;margin-bottom:10px}
+.post{color:var(--green);font-weight:700;margin:0 0 4px}
+.end p.b{margin:0 0 10px;max-width:62ch}
+.tally{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0;border-block:2px solid var(--ink);padding:10px 0}
+.tally div{font-size:13px;line-height:1.2}
+.tally b{display:block;font:400 26px/1.1 Gloock,Georgia,serif}
+.quote{font:400 18px/1.35 Kalam,cursive;color:var(--green);margin:0 0 14px}
+h3{font-size:16px;margin:18px 0 6px}
+#files{list-style:none;margin:0;padding:0;display:grid;gap:0}
+#files li{padding:8px 0;border-top:1px solid #e3c4bb;font-size:15px;display:flex;gap:10px;align-items:baseline}
+#files li b{flex:none;width:9.5em}
+#files li.no{color:#7c5470}
+#files li.now b{color:var(--green)}
+@media(max-height:700px){#talk{height:202px}#pad{min-height:104px}#pad button{min-height:74px}#pad button svg{width:32px;height:32px}}
+@media(min-width:900px){
+ header{padding-inline:max(28px,calc(50vw - 620px))}
+ main{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(340px,1fr)}
+ #view{min-height:0;height:100%}
+ #side{min-height:0}
+ #talk,.title #talk{height:auto;flex:1;padding:36px 34px}
+ #line{font-size:21px;line-height:1.42}#who{font-size:17px}#act,.act{font-size:17px}#act{margin-bottom:12px}#note{font-size:21px;margin-top:18px}
+ #pad{padding:20px 28px 28px;min-height:150px;gap:14px}#pad button{min-height:104px;font-size:16px}#pad button svg{width:46px;height:46px}
+ .title #talk{display:flex;flex-direction:column;justify-content:center}
+ .end #app{height:100dvh}.end #view{height:100%}.end #talk{overflow:auto}
+ h2{font-size:42px}
+}
+</style>
+</head>
+<body class="title">
+<div id="app">
+ <header>
+  <div id="stage"><b id="st1">Reception</b><span id="st2">Candidate 2 of 2</span></div>
+  <div id="imp"><span id="impt">Adequate</span><div id="bar"><i></i></div></div>
+  <button id="mute" aria-label="Mute sound" aria-pressed="false"></button>
+ </header>
+ <main>
+  <div id="view" role="img" aria-label="An office. A pigeon in a tie stands on the interviewer's desk."></div>
+  <div id="side">
+   <div id="talk" aria-live="polite">
+    <h1>Pigeon Job Interview</h1>
+    <p class="intro">You have applied for the post of accountant at Pellworth Thrupp. You are a pigeon. You can peck, stare, or walk in a circle. They will see you now.</p>
+    <p class="small">About three minutes. Sound starts when you go in.</p>
+   </div>
+   <div id="pad"><button class="wide" id="go">Go in</button></div>
+  </div>
+ </main>
+</div>
+<script>
+{
+const $=s=>document.querySelector(s), V=$('#view'), rnd=n=>Math.floor(Math.random()*n), pick=a=>a[rnd(a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const speed=()=>window.__fast?60:1;           // test hook: runs the timings faster
+const wait=ms=>new Promise(r=>setTimeout(r,ms/speed()));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- the script: [question, peck, stare, circle], each answer [reaction, note] ---------- */
+const PW='Ms Pellworth, Head of People', TH='Mr Thrupp, Senior Partner', IY='Ms Iyer, Risk', BE='Mr Bell, Systems', GE='Gerald Whitcombe, the other candidate';
+const CV=[
+["I have your CV here. It is crumbs. I'll be honest, I had to read it twice. Is there anything you would like to add?",
+ ["You have cut it down to one page. And now to no pages. I wish everybody would do that.","Edits own work. Ruthless."],
+ ["You're right, I should read it properly. Education, rye. Experience, rye. This large one I take to be the degree.","Strong academic background (rye)."],
+ ["You have walked through it and moved Skills to the top. It is a much better document now.","Restructures without being asked."]],
+["Thank you for sending your CV ahead. It arrived in a paper bag. Would you talk me through it?",
+ ["You're removing the older positions, one by one. Quite right. Nobody needs to know what we did in our twenties.","Keeps CV current."],
+ ["You feel it speaks for itself. I've had eleven people in here this week and every CV needed somebody standing next to it, explaining.","CV speaks for itself. Mostly sourdough."],
+ ["Chronological order, then reverse chronological order. You've given me both. I've only ever been given one.","Thorough. Covered both directions."]]
+];
+const MAIN=[
+["Where do you see yourself in five years?",
+ ["Four taps. Not five. You intend to finish early.","Ahead of schedule."],
+ ["You're looking at my chair. Most candidates wait until the second interview to do that.","Wants my job. Fair."],
+ ["Exactly where you are now, having been everywhere else. I have asked that question 611 times and that is the first honest answer.","Realistic about career path (circular)."]],
+["What is your greatest weakness?",
+ ["Crumbs, you're telling me. The small things everybody else sweeps off the table. In this profession we call that materiality.","Weakness is a strength. First time I have believed it."],
+ ["No, you're right. It isn't you who ought to be answering that. I interrupt people. I've always interrupted people.","Discussed my weaknesses. Helpful."],
+ ["You keep returning to the same point until it is settled. That isn't a weakness. That's a reconciliation.","Reconciles."]],
+["Why do you want to work here?",
+ ["You have gone straight to the biscuit. The gentleman before you said 'the culture'.","Honest about the biscuits."],
+ ["You're looking past me at the ledge. Ah. You already work here. You have worked here longer than I have.","Internal candidate?"],
+ ["You've inspected the entire desk before giving me an answer. We call that due diligence, and we bill for it.","Billable."]],
+["Tell me about a time you dealt with conflict at work.",
+ ["Once, in the middle of the table, and then silence. I can picture that meeting. I can picture how short it was.","Resolves conflict in one movement."],
+ ["And he backed down? Yes. I expect I would have too.","He backed down."],
+ ["You left, did a lap, and came back when everyone was calmer. We send managers on a four-day course to learn that.","Has clearly done the course."]],
+["How do you work under pressure?",
+ ["I dropped the stapler on purpose just then. Your rate did not change. I was counting.","Steady. Two pecks a second."],
+ ["I have been clicking this pen to unsettle you. I've stopped now. I would like it noted that I was the one who stopped.","I stopped first."],
+ ["Same speed, same direction. We had a partner who ran in circles under pressure. You walk.","Walks."]],
+["So. Tell me a little about yourself.",
+ ["Brief, percussive, and no mention of hobbies. Thank you. You've no idea.","No hobbies. Marvellous."],
+ ["Not one word about yourself. You have made this about the work. Or about me. I'd like to sit down. I am sitting down.","Selfless. I was already sitting down."],
+ ["Front, side, back, side. I have been hiring for thirty years and nobody has ever shown me the back.","Fully transparent."]],
+["How would your last colleagues describe you?",
+ ["'Always at the table.' Yes. I can hear them saying it.","A presence at the table. On it, also."],
+ ["I telephoned your referee this morning. There was a long silence and some wind. It's consistent.","References check out."],
+ ["'Always around.' Reliability has gone out of fashion. I never cared for fashion.","Always around."]],
+["What does teamwork mean to you?",
+ ["Everyone at one crumb, and nobody asking whose crumb it is. May I have that framed?","Get this framed."],
+ ["You're looking at the ledge. That's your team out there, isn't it? They came on a weekday.","Team came to support. On a weekday."],
+ ["You left a space behind you as you walked, for the rest of us to follow. I very nearly did.","Leads from the front, then the side."]],
+["There is a gap in your CV. Could you explain it?",
+ ["You've eaten the gap. I can't see it any more. The matter is closed.","Gap closed."],
+ ["You're right. It's none of my business. I apologise for the question, and for the tone.","Apologised. Twice."],
+ ["You went round it. So shall we.","Gap circumvented."]],
+["How do you prioritise your workload?",
+ ["The nearest thing first, then the next nearest. We paid a firm forty thousand for a chart that says that.","Better than the chart."],
+ ["You consider the whole list until most of it goes away. It's daring. Most of it does go away.","Let the inbox come to them."],
+ ["Every task gets its turn and nobody shouts. I should warn you that we have never tried this.","Revolutionary (in the literal sense)."]],
+["Are you comfortable with double-entry bookkeeping?",
+ ["One on the left. One on the right. Debit, credit. I have not seen it done so cleanly outside a textbook.","Double entry, demonstrated live."],
+ ["One eye for the debits, one eye for the credits, and no way of looking at only one of them. You were built for this.","Anatomically suited to the role."],
+ ["You left a point and came back to it exactly. The books are closed. I felt them close.","Books closed."]],
+["What motivates you?",
+ ["Food. The last nine all said 'a challenge'. I've offered people both, and I have seen which one they take.","Motivated by food. So is everyone."],
+ ["I understand. It's private.","Private. Did not press."],
+ ["The next step, and then the one after. Not the destination. I notice there isn't a destination.","No destination. Refreshing."]],
+["How would you handle a difficult client?",
+ ["You remove whatever they were holding. After that the meeting has nothing to be about.","Took the client's sandwich (hypothetical)."],
+ ["You let them talk until they can hear themselves. I've been talking for two minutes. Oh. I see what you did.","Did it to me."],
+ ["You show them your back, briefly, and let them imagine life without you. We would have kept the Dunmore account.","Could have saved Dunmore."]],
+["Tell me about a time you failed.",
+ ["You're tapping the window. You flew into it once, and you've come back to it. I don't have a follow-up question.","Returned to the window. Brave."],
+ ["No recollection whatsoever. Our legal team is going to adore you.","No recollection. Notify Legal."],
+ ["And afterwards you got up and walked on, in what I would call a very similar direction. That's resilience.","Resilient. Similar direction."]],
+["Which software packages are you familiar with?",
+ ["You type with the whole head. This department has been using two fingers since 1996.","Types with whole head."],
+ ["You looked at my laptop and it's begun its updates. It has been refusing since March.","Fixed my laptop. By looking."],
+ ["Loops. You are describing a loop. I'll put you in touch with Mr Bell in Systems. He gets lonely.","Understands loops."]],
+["How do you feel about working overtime?",
+ ["You haven't looked up since I asked. That's overtime. You're doing some now.","Already doing overtime."],
+ ["Point taken. I ought to be at home by now. I have a family.","Protects work-life balance. Mine."],
+ ["The clock isn't an authority to you. You'd be here at dawn anyway, wouldn't you? On the roof.","Here at dawn regardless."]],
+["What would you do in your first ninety days?",
+ ["Thirty. Sixty. Ninety. That's a plan. The others brought slides.","Clear 30/60/90 plan. No slides."],
+ ["Watch. Say nothing. Let the department wonder. It took our last director a year to think of that, and by then he'd spoken.","Knows when not to speak (always)."],
+ ["A tour of the whole building, on foot. And you haven't asked about a parking space.","No parking space required."]],
+["How would you describe your management style?",
+ ["Hands off. I can see that. Very plainly hands off.","Hands off."],
+ ["I've sat up straight. You didn't ask me to sit up straight.","I sat up straight."],
+ ["Management by walking about. There is a 300-page book on it. You've done it in two seconds.","Has internalised the book."]],
+["Why should we hire you?",
+ ["You've pecked the job description at the word 'essential'. Not near it. At it.","Essential."],
+ ["I had a list of reasons we shouldn't. I can't find it. I don't believe there was a list.","No list."],
+ ["You made your case, walked all the way round it, and found no holes. I can't find one either.","No holes found in case."]],
+["What would you do if you found an error in our accounts?",
+ ["Strike it out at once. Page four. Let me just look. There is an error on page four. There has been since 2011.","CHECK PAGE FOUR."],
+ ["You would look at whoever made it. I'd like to say that it was a very busy quarter.","It was a busy quarter."],
+ ["Go back to the beginning and check it again. Everyone says that. You're the first to actually set off.","Set off immediately."]]
+];
+const PANEL=[
+[TH,"When I joined this firm we had one ledger and one chair. What do you know about tradition?",
+ [TH,"That's how my father knocked. 'Come in,' we'd say. He never did.","Reminded Mr Thrupp of his father."],
+ [TH,"My portrait looks at me like that. I have always respected that portrait.","Has the look of a portrait."],
+ [TH,"Round again. Same as last year, same as the year before. That, Philippa, is an audit.","Mr Thrupp has explained auditing. Finally."]],
+[IY,"What do you think is the biggest risk to this firm?",
+ [IY,"The candidate has pecked our fire certificate. Would somebody read me the date on it? Thank you. Everyone stay calm.","Fire certificate: renew."],
+ [IY,"The candidate is looking at Mr Thrupp. I have been trying to put that in a report for six years.","Risk identified. He is asleep."],
+ [IY,"Concentration. All four of us are on one side of this table. The candidate is the only one who has diversified.","Diversified across table."]],
+[BE,"What makes a strong password, would you say?",
+ [BE,"Tap, tap, pause, tap. I couldn't repeat that, and I was listening. That's the whole idea.","Password secure. Even from Mr Bell."],
+ [BE,"Won't tell me. Three years I've been making the training videos, and that's the first one who wouldn't tell me.","Passed security training. Mr Bell emotional."],
+ [BE,"It's changing it. It's changing it regularly. Sorry. I need a moment.","Mr Bell needed a moment."]],
+[TH,"Do you play golf?",
+ [TH,"All short game. Good. The long game is vanity.","Strong short game."],
+ [TH,"No. Do you know, nor do I. I've been going every Saturday since 1988 and nobody has ever asked me like that.","Mr Thrupp has given up golf."],
+ [TH,"Walks the course. No buggy. Write that down, Philippa, the candidate walks the course.","Walks the course."]],
+[IY,"Can you be trusted with confidential information?",
+ [IY,"It has shredded the document. I hadn't said it was confidential. It wasn't prepared to take the chance.","Destroys documents proactively."],
+ [IY,"Nothing. I have asked three times and got nothing. I've just told it something about my brother-in-law and still got nothing.","Discreet. We all now know about the brother-in-law."],
+ [IY,"It has checked behind the door, under the table and behind me. I don't do that, and I am Risk.","More Risk than Risk."]],
+[BE,"Have you tried turning it off and on again?",
+ [BE,"It pressed the button. It just pressed the button. People ring me up and describe the button.","Pressed the button."],
+ [BE,"It's asking whether I have. I haven't. I'll be honest with the room, I haven't.","Mr Bell to turn it off and on again."],
+ [BE,"Off, round, on. That is the full cycle. I've got that on a mug.","Completed a full cycle. As on mug."]],
+["The panel","Mr Thrupp appears to have fallen asleep. Nobody says anything. The panel waits to see how you will deal with it.",
+ [TH,"Quite right! Approved! Where are we?","Obtained approval from Mr Thrupp. For what, unclear."],
+ [IY,"It's letting him rest. That's the kindest thing I have seen happen in this room.","Compassionate leadership."],
+ [BE,"Hear that? No claws. It normally clicks. It's going round quietly on purpose.","Can also not click."]],
+[IY,"Would you call yourself a people person?",
+ [IY,"It says that people drop things. There is real warmth in that.","Values what people drop."],
+ [IY,"That's a no. I've waited my whole career for a candidate to say no.","Not a people person. Ms Iyer thrilled."],
+ [IY,"It approached each of us once, and then left. That is the correct amount.","Correct amount of people person."]],
+[BE,"How would you explain a spreadsheet to a child?",
+ [BE,"One box, then the next box. Yeah. It is just that, isn't it? I've been making it sound hard.","Can simplify. Unlike Mr Bell."],
+ [BE,"You'd wait for the child to work it out. I've got two at home. I'm going to try that.","Parenting advice accepted."],
+ [BE,"Do the edges first, like a jigsaw. If somebody had told me that I'd have stayed at school.","Would have kept Mr Bell in school."]]
+];
+const RIVAL1=[
+["This is Mr Whitcombe, our other candidate. He has brought three references, a degree and a lemon cake.",
+ "Twenty-two years in practice. Four languages. I once balanced a hospital. It's a pleasure to meet y— is that a pigeon?",
+ [PW,"You've opened up his cake to see whether it was sound. Did you test the cake, Mr Whitcombe? No. He didn't test the cake.","G.W. did not test the cake."],
+ [GE,"Why is it looking at me? It can't have read my file. Has it read my file?","Did not need the file."],
+ [PW,"It has walked all the way round you, Mr Whitcombe. That's a site visit. Nobody asked it to do one.","Conducted a site visit of Gerald."]],
+["Mr Whitcombe will be joining us for a moment. He is the other candidate. He is chartered.",
+ "I've prepared a five-year forecast for the firm, in colour, with a summary. I did wonder about the bird. Is the bird staying?",
+ [PW,"You have gone straight to page two of his forecast and made a hole in it. Mr Whitcombe, were you aware of the hole?","Found hole in G.W.'s forecast."],
+ [GE,"It's making me doubt year three. Nobody has ever made me doubt year three.","G.W. now doubts year three."],
+ [PW,"'Is the bird staying.' And you calmly walked the length of the room to show that you were. Very measured.","Staying."]]
+];
+const RIVAL2=[
+["Here's one for both of you. A client has assets of 90,000 and debts of 140,000. Mr Whitcombe, you first.",
+ "They're insolvent by fifty thousand. I'd advise them to call creditors together and stop trading today.",
+ [PW,"One tap. 'Insolvent.' You used sixteen words, Mr Whitcombe. I counted, because I had the time.","One word where G.W. used sixteen."],
+ [GE,"I mean, yes, it could be more complicated than that. When you look at it. When it looks at you. Could I check my working?","G.W. checking his working. Was correct."],
+ [PW,"What goes out will come back. You're suggesting that we wait. I think the client would prefer that, you know.","Client would prefer this."]],
+["A technical one, for you both. Section 14 of the tax code. Mr Whitcombe?",
+ "Certainly. I know it by heart. [He recites Section 14, with footnotes. It takes a while. He is flawless.]",
+ [PW,"You pecked during footnote nine. Was it wrong? He says it wasn't wrong. I notice that he looked worried, though.","Challenged footnote nine."],
+ [GE,"I left out a comma. All right? In the third paragraph. I didn't think that anybody would notice.","Extracted confession re: comma."],
+ [PW,"Round and round, and it ends where it started. That is Section 14. You have summarised Section 14.","Summarised Section 14 correctly."]],
+["Last one together. What would the other candidate bring to this firm? Mr Whitcombe?",
+ "With respect, it's a pigeon.",
+ [PW,"You have pecked his business card, and you've kept it. He insulted you and you networked.","Networks under fire."],
+ [GE,"I'm sorry. That was beneath me. I've not been happy for some time, actually. Not since the hospital.","G.W. opened up. Has not been happy."],
+ [PW,"You gave him some space. He called you a pigeon, and you gave him space.","Gave him space."]]
+];
+const CLOSE=[
+["We're nearly there. Do you have any questions for us?",
+ ["'When is lunch?' One o'clock. That's the only question at this stage that has ever had an answer.","Asked about lunch. Sound."],
+ ["No. I've covered everything. I have been doing all of the talking since you came in.","No questions. I have several."],
+ ["'Which way is out?' It's that way. I would ask you, personally, not to use it.","Knows where the exit is. Worrying."]],
+["If we made you an offer, when could you start?",
+ ["Now. That was an invoice you just processed. You've started.","Started already. Backdate contract."],
+ ["You started some time ago, didn't you? I was the one being interviewed.","Unclear who was interviewing whom."],
+ ["After one more lap. That will be your notice period. I respect a candidate who works out their notice.","Notice period: one lap."]],
+["It's a formality, but do you hold a full driving licence?",
+ ["You've pecked that question off the form. Then it's off the form.","Form improved."],
+ ["No. And you're looking at me as though I'm the one who needs a car to get across a car park.","I do drive across the car park."],
+ ["You walked here. With wings. There's a humility in that which I'll be telling my sister about.","Walked here. With wings."]]
+];
+const DIR=[
+ ["You peck the desk.","You peck, and look briefly surprised.","You peck the desk. A pen rolls off it.","You peck, in the accounting sense."],
+ ["You stare.","You stare. Somewhere, a radiator ticks.","You stare. You are thinking about bread.","You stare. It has been eleven seconds.","You stare. Nothing is going on in there.","You stare. A blink is considered.","You stare, slightly tilted.","You stare as if you have left the oven on.","You stare. The plant looks away first.","You stare. You have forgotten the question.","You stare. There was a question, wasn't there?"],
+ ["You walk in a circle.","You walk in a circle, clockwise.","You walk in a circle and forget why.","You walk in a circle, head first.","You walk in a slightly smaller circle.","You walk in a circle. It is almost an oval.","You set off with purpose. You are back.","You walk in a circle, nodding.","You walk in a circle and leave a small feather.","You turn to leave, all the way round.","You walk in a circle. Your feet are very loud."]
+];
+/* stage directions that must match a particular reply, keyed by the note */
+const DX={
+"Edits own work. Ruthless.":"You eat the CV.","Keeps CV current.":"You eat the CV from the bottom up.",
+"Strong academic background (rye).":"You stare at the crumbs.","Restructures without being asked.":"You walk in a circle, through the CV.","Thorough. Covered both directions.":"You walk through the CV and back again.",
+"Ahead of schedule.":"You peck the desk four times.","Wants my job. Fair.":"You stare at a point just behind her.",
+"Weakness is a strength. First time I have believed it.":"You peck up a crumb nobody else had seen.",
+"Honest about the biscuits.":"You peck the biscuit.","Internal candidate?":"You stare past her, at the window.","Billable.":"You walk in a circle around the stapler.",
+"Resolves conflict in one movement.":"You peck the desk once.","Steady. Two pecks a second.":"You peck, and go on pecking.",
+"No hobbies. Marvellous.":"You peck the desk, briskly.","A presence at the table. On it, also.":"You peck the table.",
+"Get this framed.":"You peck a crumb, and leave half.","Team came to support. On a weekday.":"You stare at the window ledge.",
+"Gap closed.":"You peck a piece out of the page.","Better than the chart.":"You peck the nearest thing. Then the next nearest.",
+"Double entry, demonstrated live.":"You peck once on the left and once on the right.","Anatomically suited to the role.":"You stare with one eye on each side of your head.",
+"Motivated by food. So is everyone.":"You peck a seed out of the carpet.","Took the client's sandwich (hypothetical).":"You peck the pen out of her hand.",
+"Returned to the window. Brave.":"You peck the window.","Types with whole head.":"You peck the laptop.","Fixed my laptop. By looking.":"You stare at the laptop.",
+"Already doing overtime.":"You peck, without looking up.","Clear 30/60/90 plan. No slides.":"You peck three times.",
+"Hands off.":"You peck. You have no hands.","Essential.":"You peck the job description.","CHECK PAGE FOUR.":"You peck page four.",
+"Reminded Mr Thrupp of his father.":"You peck the table twice.","Fire certificate: renew.":"You peck something on the wall.","Risk identified. He is asleep.":"You stare at Mr Thrupp, who is asleep.",
+"Password secure. Even from Mr Bell.":"You peck twice, pause, and peck again.","Destroys documents proactively.":"You peck a document into strips.",
+"More Risk than Risk.":"You walk in a circle, a wide one.","Pressed the button.":"You peck a button.",
+"Obtained approval from Mr Thrupp. For what, unclear.":"You peck the table beside Mr Thrupp.","Compassionate leadership.":"You stare at Mr Thrupp.","Can also not click.":"You walk in a circle on the soft part of the blotter.",
+"Values what people drop.":"You peck something off the floor.","Correct amount of people person.":"You walk past everybody, and back.","Can simplify. Unlike Mr Bell.":"You peck one square of the desk mat.",
+"Did not need the file.":"You stare at Gerald.","G.W. now doubts year three.":"You stare at Gerald.","G.W. checking his working. Was correct.":"You stare at Gerald.","Extracted confession re: comma.":"You stare at Gerald.","G.W. opened up. Has not been happy.":"You stare at Gerald.",
+"G.W. did not test the cake.":"You peck the cake.","Found hole in G.W.'s forecast.":"You peck the forecast.","Conducted a site visit of Gerald.":"You walk in a circle around Gerald.","Staying.":"You walk in a circle.",
+"One word where G.W. used sixteen.":"You peck the desk once.","Challenged footnote nine.":"You peck, during footnote nine.","Networks under fire.":"You peck Gerald's business card, and keep it.","Gave him space.":"You walk in a circle, away from Gerald.",
+"Asked about lunch. Sound.":"You peck at your own reflection in a spoon.","Started already. Backdate contract.":"You peck a sheet of paper.","Form improved.":"You peck the form.",
+"Knows where the exit is. Worrying.":"You walk in a circle, by way of the door."};
+const TEST=[
+ [["7","You press 7. It is the correct 7."],["Enter","You press Enter. The other candidate did not reach Enter until lunchtime."],["=B4","You peck a formula by accident. It is accepted."],["3.14","You type a decimal. Somebody behind the glass gasps."],["0","Zero. You have eliminated a cost."],["9%","You add a percentage. Nobody will ever ask of what."]],
+ [["(blank)","You leave the cell blank. In accounting this is called discretion."],["pending","You look at the cell until it says 'pending'."],["auto","The software loses its nerve and fills this one in itself."],["n/a","Not applicable. You are the first to say so."],["(blank)","You have been still for so long that the screen dims, respectfully."],["see note","There is no note. This will occupy a junior until June."]],
+ [["ghhhj77","You cross the keyboard. The cell accepts it as a supplier code."],["88888","You stand on the 8 for some time. Revenue improves."],["jkkl;;","Two semicolons. A sophisticated touch."],["#REF!","An error message. You walk over that as well."],["ffffg","You enter a figure in F. The column was F. Nobody can fault it."],["TTTTT","You have put on Caps Lock. The numbers feel more confident."]]
+];
+const ROWS=["Rent","Salaries","Stationery","Biscuits","Travel"];
+const TESTEND=[
+ "It balances. You did most of that with your face, and it balances. It has been eleven thousand out since 2009.",
+ "You barely touched it, and it balances. Every person before you made it worse by helping.",
+ "I don't recognise a single figure in this. But it balances. It has never balanced. Would somebody print it?"];
+const OFFERS=[1,40,400,4000,40000,250000];
+const STAREUP=[
+ "I'm sorry. Of course. One seed was insulting. Forty. Forty seeds, and I'll have a word with whoever wrote 'one'.",
+ "You're not saying anything. It's too low. I'd be quiet too. Four hundred, and a lamp of your own.",
+ "Four thousand, mixed. I have just gone above my own salary, for the record. I hadn't realised I could be paid in seeds.",
+ "Forty thousand seeds and a bowl. An actual bowl. Please say something. Please don't say anything.",
+ "Two hundred and fifty thousand. That is the seed reserve. That is all of the seeds. There's nothing behind that number."];
+const WALKUP=[
+ "Please, sit down. Or whichever it is that you do. We can improve on that, and we'll add dental. You have no teeth. We'd honour it anyway.",
+ "You're walking away. No, wait. We can go higher. And a window ledge of your own, south-facing, no spikes."];
+/* ---------- endings ---------- */
+const ENDS={
+ grade2:{t:"Accountant, Grade II",h:"For the well-rounded candidate.",b:["You got the job. The actual job, the one in the advertisement.","You have a desk, a lamp and a pension you cannot spell. On Tuesdays there is a meeting. You peck a little, stare a little, and walk in the occasional circle, and at your first review you are told that you fit right in."]},
+ cfo:{t:"Chief Financial Officer",h:"For those who let silence do the work.",b:["The accounting job was withdrawn during the interview, because it was felt to be beneath you.","You now hold quarterly calls with investors. You say nothing on them for forty minutes. The share price has doubled, and an article has been written about your restraint."]},
+ audit:{t:"Head of Internal Audit",h:"For an eye, and a beak, for detail.",b:["Every single thing you pecked turned out to be wrong with the company.","The biscuit budget, a forecast, a staple, a door that had never been a door. Staff now go quiet when they hear tapping. You have a clipboard, and you have eaten part of it."]},
+ consult:{t:"Consultant",h:"For those who keep coming back to the point.",b:["You will not be joining the firm. You will be advising it, for a good deal more.","Twice a month you come in, walk around the problem, and end up where you began. Each time you leave a two-line invoice. Nobody has ever queried it, though Mr Bell did ask for your slides."]},
+ statue:{t:"Bronze, in the Foyer",h:"For a candidate who truly never moved.",b:["You held still for so long that somebody assumed you were the new sculpture.","You were unveiled on Thursday. The plaque says 'Integrity'. Staff touch your foot for luck before the year end. You are the only member of the firm who has never been late, and you are salaried."]},
+ oneseed:{t:"One Seed, Gross",h:"For those who know their worth at once.",b:["You accepted the opening offer before Ms Pellworth had finished sliding it across the desk.","It was one seed. After tax it was most of a seed. The finance press has called it the most disciplined pay deal in a generation, and three chief executives have been asked, in public, why they need two."]},
+ walkout:{t:"You Walked Out",h:"For those who are prepared to leave the table.",b:["You walked in a circle that was, this time, slightly too large. It took in the window.","From the ledge you could see them all at the glass, holding up a bigger number. The post has been left open for you. They leave the window open too, and there is a little bowl. In the annual report you are listed under 'key relationships'."]},
+ gerald:{t:"Gerald Has Resigned",h:"For those who look at Gerald, and go on looking.",b:["You got the job. Gerald asked if he could have yours. Not the accounting one. The other one.","He lives on the ledge now. He is chartered, he has four languages, and he is improving at bread. He sends you a forecast on Fridays. Year three looks wonderful."]}
+};
+const KEY='pigeon-interview-v1';
+let seen={};try{seen=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+
+/* ---------- sound ---------- */
+let AC=null,muted=false;
+function tone(f,t0,d,type='sine',v=.12,f2){if(!AC||muted)return;const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+t0;o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+Math.min(.02,d/4));g.gain.exponentialRampToValueAtTime(.0005,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.02)}
+const S={
+ peck(n=2){for(let i=0;i<n;i++){tone(900,i*.28+.12,.05,'triangle',.22,240);tone(180,i*.28+.12,.07,'sine',.2,90)}},
+ stare(){tone(98,0,1.9,'sine',.16,92);tone(147,.3,1.5,'sine',.06,139)},
+ walk(){for(let i=0;i<10;i++)tone(i%2?620:520,i*.19,.035,'square',.035,300)},
+ coo(){if(!AC||muted)return;[[0,.22,300,340],[.28,.55,350,290],[.9,.3,310,280]].forEach(([s,d,a,b])=>{const o=AC.createOscillator(),g=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain(),t=AC.currentTime+s;o.frequency.setValueAtTime(a,t);o.frequency.linearRampToValueAtTime(b,t+d);l.frequency.value=24;lg.gain.value=.05;l.connect(lg).connect(g.gain);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.09,t+.05);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g).connect(AC.destination);o.start(t);l.start(t);o.stop(t+d+.05);l.stop(t+d+.05)})},
+ note(){for(let i=0;i<4;i++)tone(2300+rnd(900),i*.07,.04,'sawtooth',.012,1500)},
+ key(){tone(1400+rnd(400),0,.03,'square',.04,500)},
+ seed(n){for(let i=0;i<Math.min(16,n);i++)tone(1500+rnd(1400),i*.045+Math.random()*.03,.03,'triangle',.07,900)},
+ end(){[262,330,392,523].forEach((f,i)=>tone(f,i*.14,.7,'triangle',.1))},
+ tap(){tone(500,0,.04,'sine',.06,380)}
+};
+const spk=on=>`<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" fill="#fff"/>${on?'<path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/>':'<path d="M16 9.5l5 5M21 9.5l-5 5"/>'}</svg>`;
+$('#mute').innerHTML=spk(true);
+$('#mute').onclick=e=>{muted=!muted;const b=$('#mute');b.innerHTML=spk(!muted);b.setAttribute('aria-pressed',muted);b.setAttribute('aria-label',muted?'Turn sound on':'Mute sound')};
+
+/* ---------- drawing ---------- */
+const DEFS=`<defs>
+<linearGradient id="neck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#56607a"/><stop offset=".38" stop-color="#138a72"/><stop offset=".68" stop-color="#7a4aa0"/><stop offset="1" stop-color="#6d7590"/></linearGradient>
+<linearGradient id="bodyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9afc4"/><stop offset="1" stop-color="#737b98"/></linearGradient>
+<linearGradient id="brz" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d99a52"/><stop offset="1" stop-color="#7d4a22"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3b8"/><stop offset="1" stop-color="#ffc9a6"/></linearGradient>
+<linearGradient id="wallg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6b199"/><stop offset="1" stop-color="#ee967c"/></linearGradient>
+<linearGradient id="deskg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b3f5d"/><stop offset="1" stop-color="#54264a"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#cdeee4" stop-opacity=".5"/></linearGradient></defs>`;
+/* pigeon: feet at 0,0, facing left, about 190 tall */
+function pigeon(id,o={}){const b=o.bronze,B=b?'url(#brz)':'url(#bodyg)',N=b?'url(#brz)':'url(#neck)',H=b?'#c98a45':'#5f6884',F=b?'#8a5428':'#e5533d',W=b?'#8f5a2c':'#8a91ab',D=b?'#5e3516':'#3b3f57';
+return `<g id="${id}"><ellipse class="sh" cx="14" cy="2" rx="78" ry="10" fill="#2a1030" opacity=".28"/><g class="flip">
+<g class="legs" stroke="${F}" stroke-width="7" stroke-linecap="round" fill="none"><g class="l1"><path d="M22-38V-2M22-3L4 1M22-3L12 4M22-3L36 1"/></g><g class="l2"><path d="M-6-38V-2M-6-3L-24 1M-6-3L-16 4M-6-3L8 1"/></g></g>
+<g class="bod"><path d="M62-92L148-60Q152-50 140-46L58-50Z" fill="${D}"/><path d="M66-84L140-58Q142-52 134-50L60-52Z" fill="${W}"/>
+<path d="M-52-96C-62-58-36-28 6-28C50-28 84-46 104-62C92-92 50-122 6-126C-26-128-46-118-52-96Z" fill="${B}"/>
+<path d="M-50-78C-46-44-22-28 6-28C44-28 78-42 98-58C60-46 0-40-50-78Z" fill="#2a1030" opacity=".16"/>
+<path class="wing" d="M-8-104C28-120 78-94 122-60C84-46 36-44 8-58C-10-68-18-92-8-104Z" fill="${W}"/>
+<path d="M44-98L62-50M70-86L84-48" stroke="${D}" stroke-width="9" stroke-linecap="round" opacity=".85"/></g>
+<g class="head"><path d="M-54-88C-62-122-54-152-44-168C-32-186-4-184 2-164C8-142 14-124 34-108C10-84-34-72-54-88Z" fill="${N}"/>
+${b?'':`<path d="M-46-96L-34-104L-26-94L-34-88Z" fill="#c23b52"/><path d="M-40-90L-28-92L-20-54L-32-42L-46-54Z" fill="#e2526a"/><path d="M-40-90L-34-91L-34-44L-46-54Z" fill="#c23b52"/>`}
+<g class="hs"><circle cx="-21" cy="-168" r="25" fill="${H}"/><path d="M-42-172Q-66-168-70-154Q-56-156-42-158Z" fill="${b?'#8a5428':'#4a4157'}"/><path d="M-44-176Q-54-176-54-168L-42-166Z" fill="${b?'#e0b070':'#fff1ea'}"/><circle cx="-26" cy="-173" r="9" fill="${b?'#8a5428':'#ff8a1f'}"/><circle class="pu" cx="-27" cy="-173" r="4.6" fill="#1a0a1e"/><circle cx="-29" cy="-175.500" r="1.700" fill="#fff"/></g>
+<g class="hf" style="display:none"><circle cx="-23" cy="-168" r="28" fill="${H}"/><circle cx="-43" cy="-172" r="12.500" fill="#ff8a1f"/><circle cx="-3" cy="-172" r="12.500" fill="#ff8a1f"/><circle cx="-43" cy="-172" r="6.200" fill="#1a0a1e"/><circle cx="-3" cy="-172" r="6.200" fill="#1a0a1e"/><circle cx="-45.500" cy="-175" r="2.300" fill="#fff"/><circle cx="-5.500" cy="-175" r="2.300" fill="#fff"/><ellipse cx="-23" cy="-164" rx="8" ry="5" fill="#fff1ea"/><path d="M-30-162Q-23-138-16-162Z" fill="#4a4157"/></g>
+</g></g></g>`}
+const mini=(x,y,s=.3,f=1)=>`<g transform="translate(${x} ${y}) scale(${s*f} ${s})"><path d="M20-34V0M-4-34V0" stroke="#e5533d" stroke-width="9"/><path d="M62-92L148-60L136-46L58-50Z" fill="#4a4d66"/><path d="M-52-96C-62-58-36-28 6-28C50-28 84-46 104-62C92-92 50-122 6-126C-26-128-46-118-52-96Z" fill="#8f96b0"/><path d="M-54-88C-62-122-54-152-44-168C-32-186-4-184 2-164C8-142 14-124 34-108C10-84-34-72-54-88Z" fill="#2c7f78"/><circle cx="-21" cy="-168" r="25" fill="#5f6884"/><path d="M-42-172L-70-154L-42-158Z" fill="#4a4157"/><circle cx="-26" cy="-173" r="9" fill="#ff8a1f"/><circle cx="-26" cy="-173" r="4.500" fill="#1a0a1e"/></g>`;
+/* people: shoulders end at y=80, head centre about y=-128 */
+const LOOK={
+ pw:{skin:'#f0c3a4',hair:'#6b2f2a',coat:'#0d7a61',sh:'#fff',gl:1,h:`<circle cx="0" cy="-196" r="24"/><path d="M-50-116C-60-190-26-194 0-194C26-194 60-190 50-116C46-150 26-164 2-164C-24-164-44-150-50-116Z"/>`},
+ th:{skin:'#eebb9d',hair:'#f4efef',coat:'#4b4a63',sh:'#fff',tie:'#b98018',h:`<path d="M-50-128C-62-150-50-168-42-166C-46-152-44-138-44-122ZM50-128C62-150 50-168 42-166C46-152 44-138 44-122Z"/><path d="M-26-106C-14-116-4-112 0-108C4-112 14-116 26-106C14-98 4-100 0-102C-4-100-14-98-26-106Z"/>`},
+ iy:{skin:'#a8693f',hair:'#241521',coat:'#c23b52',sh:'#ffe3b8',h:`<path d="M-50-70C-66-150-46-190 0-190C46-190 66-150 50-70C44-90 46-130 38-146C16-150-6-156-16-168C-24-150-42-146-44-120C-46-100-46-84-50-70Z"/>`},
+ be:{skin:'#8a5232',hair:'#1f1414',coat:'#e0a030',sh:'#5b3a86',gl:1,h:`<path d="M-48-134C-54-186-24-192 0-192C24-192 54-186 48-134C40-156 24-160 0-160C-24-160-40-156-48-134Z"/><path d="M-34-104C-30-76-14-68 0-68C14-68 30-76 34-104C26-90 16-88 0-88C-16-88-26-90-34-104Z"/>`},
+ ge:{skin:'#f3cdb4',hair:'#c98a45',coat:'#29406b',sh:'#fff',tie:'#29406b',h:`<path d="M-48-126C-58-180-30-190 4-190C40-190 56-168 48-126C44-146 38-154 30-158C8-150-22-152-34-160C-42-152-46-142-48-126Z"/>`}
+};
+function person(id,x,y,s){const p=LOOK[id];return `<g id="p-${id}" transform="translate(${x} ${y}) scale(${s})"><g class="bob">
+${id==='iy'?`<path d="M-54-60C-72-170-40-192 0-192C40-192 72-170 54-60Z" fill="${p.hair}"/>`:''}
+<path d="M-104 96C-104-14-66-52-24-62L24-62C66-52 104-14 104 96Z" fill="${p.coat}"/><path d="M24-62C66-52 104-14 104 96L56 96C62 20 50-30 14-56Z" fill="#2a1030" opacity=".18"/>
+<path d="M-26-62L0 30L26-62Z" fill="${p.sh}"/>${p.tie?`<path d="M-9-54L9-54L6-42L14 16L0 32L-14 16L-6-42Z" fill="${id==='ge'?'#d8552f':p.tie}"/>`:''}
+<path d="M-26-62L-44-40L-4 34ZM26-62L44-40L4 34Z" fill="${p.coat}" stroke="#2a1030" stroke-opacity=".25" stroke-width="2"/>
+<rect x="-17" y="-92" width="34" height="42" rx="14" fill="${p.skin}"/><path d="M-17-82Q0-66 17-82V-70Q0-54-17-70Z" fill="#2a1030" opacity=".16"/>
+<ellipse cx="-47" cy="-126" rx="9" ry="13" fill="${p.skin}"/><ellipse cx="47" cy="-126" rx="9" ry="13" fill="${p.skin}"/>
+<path d="M-46-138C-46-176-24-186 0-186C24-186 46-176 46-138C46-98 24-72 0-72C-24-72-46-98-46-138Z" fill="${p.skin}"/>
+<g fill="${p.hair}">${p.h}</g>
+<g class="eyes"><ellipse class="wh" cx="-18" cy="-130" rx="9" ry="7" fill="#fff"/><ellipse class="wh" cx="18" cy="-130" rx="9" ry="7" fill="#fff"/><g class="pup"><circle cx="-18" cy="-130" r="4.600" fill="#1a0a1e"/><circle cx="18" cy="-130" r="4.600" fill="#1a0a1e"/></g></g>
+<g class="lids" style="display:none"><path d="M-28-130Q-18-122-8-130M8-130Q18-122 28-130" stroke="#1a0a1e" stroke-width="3.500" fill="none" stroke-linecap="round"/></g>
+<g class="brow" stroke="${id==='th'?'#cfc6c6':p.hair}" stroke-width="5.500" stroke-linecap="round" fill="none"><path d="M-29-146Q-18-152-8-147"/><path d="M8-147Q18-152 29-146"/></g>
+${p.gl?'<g fill="none" stroke="#2a1030" stroke-width="3.500"><circle cx="-18" cy="-130" r="15"/><circle cx="18" cy="-130" r="15"/><path d="M-3-132Q0-135 3-132"/></g>':''}
+<path d="M-2-126Q-8-112 2-110" stroke="#2a1030" stroke-opacity=".35" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path class="mouth" d="M-12-92Q0-92 12-92" stroke="#7a2436" stroke-width="4.500" fill="none" stroke-linecap="round"/></g></g>`}
+const MOUTH=['M-12-92Q0-92 12-92','M-13-94Q0-86 13-94','M-8-92Q0-104 8-92Q0-78-8-92Z','M-16-96Q0-74 16-96Z','M-14-90Q0-98 14-90'];
+function mood(id,m){const g=document.getElementById('p-'+id);if(!g)return;const q=s=>g.querySelector(s);
+ q('.mouth').setAttribute('d',MOUTH[m]);q('.mouth').setAttribute('fill',m===2||m===3?'#7a2436':'none');
+ q('.brow').setAttribute('transform',`translate(0 ${[0,-3,-13,-8,-6][m]})`);
+ g.querySelectorAll('.wh').forEach(e=>e.setAttribute('ry',[6,7,12,9,8][m]))}
+function sleep(id,on){const g=document.getElementById('p-'+id);if(!g)return;g.querySelector('.eyes').style.display=on?'none':'';g.querySelector('.lids').style.display=on?'':'none'}
+const skyline=(x,y,w,h)=>{let r='',i=0;const hs=[.42,.7,.5,.86,.6,.38,.74,.55];for(let k=x;k<x+w;k+=w/8,i++)r+=`<rect x="${k}" y="${y+h-h*hs[i%8]*.72}" width="${w/8+1}" height="${h*hs[i%8]*.72}" fill="${i%2?'#e58a76':'#d4766b'}"/>`;return r};
+function windowArt(x,y,w,h,n){let m='';const f=[1,-1,1,1,-1,1,-1,1];for(let i=0;i<n;i++)m+=mini(x+30+i*((w-50)/7),y+h-3,.33,f[i]);
+ return `<rect x="${x-14}" y="${y-14}" width="${w+28}" height="${h+20}" fill="#fff6f1"/><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="url(#sky)"/><circle cx="${x+w*.76}" cy="${y+h*.3}" r="${h*.15}" fill="#fff6f1"/>${skyline(x,y,w,h)}<g id="ledge">${m}</g><rect x="${x+w/2-4}" y="${y}" width="8" height="${h}" fill="#fff6f1"/><path d="M${x} ${y+h}L${x+w*.3} ${y}H${x+w*.42}L${x+w*.12} ${y+h}Z" fill="#fff" opacity=".22"/><rect x="${x-26}" y="${y+h-2}" width="${w+52}" height="16" fill="#fff6f1"/><rect x="${x-26}" y="${y+h+12}" width="${w+52}" height="7" fill="#2a1030" opacity=".18"/>`}
+const wall=()=>`<rect x="-300" y="-200" width="1400" height="1000" fill="url(#wallg)"/><rect x="-300" y="330" width="1400" height="300" fill="#d9705a"/><rect x="-300" y="322" width="1400" height="12" fill="#fff6f1"/>${[-220,-70,80,230,380,530,680,830].map(x=>`<rect x="${x}" y="352" width="120" height="200" fill="none" stroke="#b9533f" stroke-width="4"/>`).join('')}`;
+const desk=(y=430)=>`<rect x="-300" y="${y}" width="1400" height="420" fill="url(#deskg)"/><rect x="-300" y="${y}" width="1400" height="9" fill="#b0697f"/>`;
+const crumbs=(cx,cy,n,seed=1)=>{let r='',q=seed;const R=()=>(q=(q*16807)%2147483647)/2147483647;for(let i=0;i<n;i++)r+=`<ellipse cx="${(cx+(R()-.5)*150).toFixed(1)}" cy="${(cy+(R()-.5)*56).toFixed(1)}" rx="${(3+R()*6).toFixed(1)}" ry="${(2.500+R()*4).toFixed(1)}" fill="${['#e9b06a','#f3cf95','#c98a45'][i%3]}"/>`;return r};
+const cvArt=`<g id="cv"><path d="M300 470L470 462L492 560L284 570Z" fill="#fff6f1"/><path d="M300 470L470 462L471 467L299 476Z" fill="#fff"/><g fill="#7c5470" font-family="Figtree" font-size="15" font-weight="700" transform="rotate(-3 380 500)"><text x="306" y="490">Curriculum vitae</text></g><g id="crumbs">${crumbs(386,526,34,77)}</g></g>`;
+const plate=(x,y,t,w=170)=>`<path d="M${x} ${y}h${w}l10 34h-${w+20}z" fill="#f0b64a"/><path d="M${x-10} ${y+34}h${w+20}v7h-${w+20}z" fill="#a8731c"/><text x="${x+w/2}" y="${y+24}" text-anchor="middle" font-family="Gloock,serif" font-size="19" fill="#2a1030">${t}</text>`;
+const plant=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><g fill="#0a6e55"><path d="M0-40C-50-70-60-130-40-170C-14-140 0-90 0-40Z"/><path d="M0-40C40-80 60-120 52-160C16-140-2-90 0-40Z"/></g><path d="M0-40C-16-100-6-160 6-200C24-150 16-90 0-40Z" fill="#12906f"/><path d="M-34-44H34L26 10H-26Z" fill="#fff6f1"/><path d="M8-44H34L26 10H4Z" fill="#2a1030" opacity=".12"/></g>`;
+let P={x:0,y:0,s:1.35,f:1,hx:0,hy:0,hr:0,front:0,leg:0,by:0}, home={}, cam={x:400,y:300,z:1}, raf=0, idle=1;
+const count=()=>Math.min(8,1+Math.floor(G.imp/12));
+let sceneNo='';
+function set(name,extra={}){sceneNo=name;let a='',px=570,py=535,ps=1.4;cam={x:400,y:300,z:1};
+ const n=G?count():2;
+ if(name==='title'){a=wall()+windowArt(440,60,320,190,3)+plant(60,430,1.150)+person('pw',215,400,1.420)+desk()+cvArt+plate(40,448,'Ms Pellworth')}
+ if(name==='office')a=wall()+windowArt(440,60,320,190,n)+plant(60,430,1.150)+person('pw',225,400,1.420)+desk()+(extra.cv?cvArt:`<path d="M300 480l120-6 14 66-140 8z" fill="#fff6f1"/><path d="M316 494l84-4M318 508l90-4M320 522l60-3" stroke="#c99a92" stroke-width="4"/>`)+plate(40,448,'Ms Pellworth');
+ if(name==='rival'){a=wall()+windowArt(250,60,320,190,n)+person('pw',170,400,1.350)+person('ge',660,400,1.450)+desk()+plate(30,448,'Ms Pellworth')+`<g transform="translate(690 505)"><ellipse cx="0" cy="22" rx="66" ry="14" fill="#fff6f1"/><path d="M-48-18H48V14Q0 28-48 14Z" fill="#f6d25c"/><ellipse cx="0" cy="-18" rx="48" ry="13" fill="#fff6f1"/><circle cx="0" cy="-24" r="8" fill="#f0b64a"/></g>`;px=430;ps=1.300}
+ if(name==='panel'){a=wall()+`<g><rect x="545" y="60" width="170" height="200" fill="#a8731c"/><rect x="557" y="72" width="146" height="176" fill="#7b3f5d"/><svg x="557" y="72" width="146" height="176" viewBox="-110 -215 220 265">${person('th',0,0,1).replace('id="p-th"','')}</svg></g>`+person('th',95,410,1.150)+person('pw',285,410,1.150)+person('iy',475,410,1.150)+person('be',655,410,1.150)+desk()+[[20,'Mr Thrupp'],[205,'Ms Pellworth'],[395,'Ms Iyer'],[590,'Mr Bell']].map(([x,t])=>plate(x,444,t,140)).join('');px=400;py=572;ps=1.020}
+ if(name==='test'){a=wall()+desk(380)+`<path d="M330 340h140l16 62H314z" fill="#8d4a66"/><rect x="118" y="28" width="564" height="326" rx="16" fill="#2a1030"/><rect x="134" y="44" width="532" height="294" fill="#fff"/><g id="grid"></g>`+keys();px=400;py=535;ps=1.050}
+ if(name==='pay'){a=wall()+windowArt(440,60,320,190,n)+plant(60,430,1.150)+person('pw',225,400,1.420)+desk()+`<g id="pile"></g><g id="slip"></g>`;px=640}
+ if(name.startsWith('end-')){const r=endArt(name.slice(4));a=r.a;px=r.x;py=r.y;ps=r.s}
+ home={x:px,y:py,s:ps};Object.assign(P,{x:px,y:py,s:ps,f:1,hx:0,hy:0,hr:0,front:0,leg:0,by:0});idle=1;
+ const bronze=name==='end-statue';if(bronze)idle=0;
+ V.innerHTML=`<svg viewBox="16 45 768 520" preserveAspectRatio="xMidYMid meet" overflow="visible" aria-hidden="true">${DEFS}<g id="cam">${a}${pigeon('pig',{bronze})}${name.startsWith('end-')?endArt(name.slice(4)).top||'':''}</g></svg>`;
+ if(name!=='test'&&!name.startsWith('end-'))['pw','iy','be','th','ge'].forEach(i=>look(i));
+ draw()}
+function look(id){const g=document.getElementById('p-'+id);if(!g)return;const m=g.getAttribute('transform').match(/translate\(([-\d.]+)/);const dx=P.x-+m[1];g.querySelector('.pup').setAttribute('transform',`translate(${Math.max(-4,Math.min(4,dx/50))} 2)`)}
+function keys(){let r='<path d="M150 412H650L700 585H100Z" fill="#2a1030"/>';for(let i=0;i<4;i++){const y=424+i*38,x0=150-i*11,w=(650+i*11-x0-10)/11;for(let k=0;k<11;k++)r+=`<rect x="${(x0+6+k*w).toFixed(1)}" y="${y}" width="${(w-7).toFixed(1)}" height="31" rx="5" fill="${(k+i*3)%13===5?'#8fe3c4':'#fff6f1'}"/>`}return r}
+function grid(vals,done){const g=$('#grid');if(!g)return;const y0=44,rh=42;let r=`<rect x="134" y="44" width="532" height="42" fill="#0a6e55"/><text x="150" y="73" font-size="25" font-weight="700" fill="#fff" font-family="Figtree">Year-end accounts</text>`;
+ ROWS.forEach((n,i)=>{const y=y0+rh*(i+1);r+=`<rect x="134" y="${y}" width="532" height="${rh}" fill="${i===vals.length&&!done?'#ffe3b8':i%2?'#fdeee7':'#fff'}"/><text x="150" y="${y+30}" font-size="25" fill="#2a1030" font-family="Figtree">${n}</text>${vals[i]!=null?`<text x="650" y="${y+30}" text-anchor="end" font-size="25" font-weight="700" fill="#2a1030" font-family="Figtree">${esc(vals[i])}</text>`:''}`});
+ const y=y0+rh*6;r+=`<rect x="134" y="${y}" width="532" height="${rh}" fill="${done?'#8fe3c4':'#f6d3c6'}"/><text x="150" y="${y+30}" font-size="25" font-weight="700" fill="#2a1030" font-family="Figtree">Difference</text><text x="650" y="${y+30}" text-anchor="end" font-size="25" font-weight="700" fill="#2a1030" font-family="Figtree">${done?'0.00, balanced':'11,204.67'}</text><path d="M430 86V338" stroke="#e3c4bb" stroke-width="2"/>`;g.innerHTML=r}
+function pile(n){let r='',q=n+7;const R=()=>(q=(q*16807)%2147483647)/2147483647;const c=n===1?1:Math.min(170,Math.round(14*Math.log(n)+Math.pow(Math.log10(n),3.050)*.85));for(let i=0;i<c;i++){const t=1-Math.sqrt(R()),w=c===1?0:60+c*.55,h=c===1?0:c*.62;const x=395+(R()-.5)*2*w*(1-t),y=552-t*h-(R()*8);r+=`<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="9" ry="5.500" transform="rotate(${Math.floor(R()*180)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="${['#3b2a3f','#f3cf95','#c98a45','#fff1dc'][i%4]}" stroke="#2a1030" stroke-opacity=".4"/>`}
+ $('#pile').innerHTML=r;$('#slip').innerHTML=`<path d="M40 462L292 454L300 548L34 558Z" fill="#fff6f1"/><text x="166" y="492" text-anchor="middle" font-size="22" fill="#7c5470" font-family="Figtree" font-weight="700">Our offer</text><text x="166" y="534" text-anchor="middle" font-size="38" fill="#2a1030" font-family="Gloock,serif">${n.toLocaleString('en')} ${n===1?'seed':'seeds'}</text>`}
+function endArt(id){
+ if(id==='grade2')return{x:470,y:480,s:1.350,a:`<rect x="-300" y="-200" width="1400" height="1000" fill="#f4a78e"/><rect x="90" y="90" width="620" height="420" fill="#d9705a"/><rect x="90" y="90" width="620" height="14" fill="#fff6f1"/>${[[130,140,'#fff6f1'],[222,150,'#8fe3c4'],[610,130,'#ffe3b8']].map(([x,y,c],i)=>`<rect x="${x}" y="${y}" width="74" height="60" fill="${c}" transform="rotate(${i*4-3} ${x} ${y})"/>`).join('')}<text x="260" y="186" font-size="17" text-anchor="middle" font-family="Kalam">Tues: mtg</text>${desk(450)}<path d="M190 460C190 380 210 330 250 300" stroke="#2a1030" stroke-width="10" fill="none"/><path d="M226 320L282 276L318 330Q276 350 226 320Z" fill="#0a6e55"/><path d="M240 334L200 452H420L312 330Z" fill="#ffe3b8" opacity=".5"/><ellipse cx="190" cy="462" rx="46" ry="10" fill="#2a1030"/>`,top:plate(245,500,'Accountant, Grade II',310)};
+ if(id==='cfo')return{x:415,y:452,s:1.500,a:`<rect x="-300" y="-200" width="1400" height="1000" fill="#7b3f5d"/>${windowArt(60,50,680,250,8)}<path d="M250 480V190Q250 120 330 120H490Q570 120 570 190V480Z" fill="#2a1030"/><path d="M276 470V200Q276 146 336 146H484Q544 146 544 200V470Z" fill="#4a2350"/><g fill="#2a1030"><circle cx="340" cy="210" r="6"/><circle cx="410" cy="210" r="6"/><circle cx="480" cy="210" r="6"/><circle cx="340" cy="290" r="6"/><circle cx="480" cy="290" r="6"/></g>${desk(440)}`,top:plate(225,505,'Chief Financial Officer',350)};
+ if(id==='audit')return{x:520,y:520,s:1.500,a:wall()+desk(440)+[0,1,2,3,4,5].map(i=>`<rect x="${70+i%2*10}" y="${410-i*34}" width="190" height="32" rx="4" fill="${['#0a6e55','#c23b52','#f0b64a','#5b3a86','#0a6e55','#c23b52'][i]}"/><rect x="${240+i%2*10}" y="${415-i*34}" width="18" height="22" fill="#fff6f1"/>`).join('')+`<path d="M250 480l170-8 20 92-196 8z" fill="#fff6f1"/><path d="M272 500l120-6M274 518l126-6M278 536l80-4" stroke="#c99a92" stroke-width="5"/><g fill="none" stroke="#e5533d" stroke-width="6"><ellipse cx="318" cy="516" rx="36" ry="13"/><path d="M400 540l22 14m0-14l-22 14"/></g>`,top:`<g transform="translate(395 285)"><path d="M46 46L104 112" stroke="#2a1030" stroke-width="20" stroke-linecap="round"/><circle r="66" fill="url(#glass)"/><circle r="66" fill="none" stroke="#f0b64a" stroke-width="12"/></g>`};
+ if(id==='consult')return{x:560,y:530,s:1.500,a:wall()+`<path d="M150 560L190 90M400 560L360 90" stroke="#54264a" stroke-width="12"/><rect x="110" y="70" width="330" height="330" fill="#fff6f1"/><rect x="110" y="70" width="330" height="22" fill="#54264a"/><path d="M275 145a85 85 0 1 1-60 25" fill="none" stroke="#e5533d" stroke-width="13" stroke-linecap="round"/><path d="M194 164l30-6-2 32z" fill="#e5533d" stroke="#e5533d" stroke-width="6"/><text x="275" y="240" text-anchor="middle" font-family="Kalam" font-size="28" fill="#2a1030">Problem</text><text x="275" y="355" text-anchor="middle" font-family="Kalam" font-size="28" fill="#2a1030">(see above)</text><rect x="-300" y="505" width="1400" height="300" fill="#54264a"/>`,top:`<g transform="rotate(-6 250 500)"><rect x="150" y="440" width="210" height="110" fill="#fff"/><text x="168" y="474" font-family="Gloock,serif" font-size="25" fill="#2a1030">Invoice</text><text x="168" y="504" font-family="Figtree" font-size="19" fill="#2a1030">1 lap, walked</text><text x="168" y="532" font-family="Figtree" font-size="19" font-weight="700" fill="#0a6e55">9,000 seeds</text></g>`};
+ if(id==='statue')return{x:405,y:362,s:1.550,a:`<rect x="-300" y="-200" width="1400" height="1000" fill="#f6b199"/>${[40,190,560,710].map(x=>`<rect x="${x}" y="-300" width="60" height="780" fill="#fff6f1"/><rect x="${x+40}" y="-300" width="20" height="780" fill="#e9c6b8"/><rect x="${x-10}" y="460" width="80" height="24" fill="#fff6f1"/>`).join('')}<rect x="-300" y="480" width="1400" height="300" fill="#d9705a"/><path d="M400 -300L200 480H600Z" fill="#fff6f1" opacity=".35"/><path d="M285 366H525L545 540H265Z" fill="#54264a"/><path d="M270 352H540V376H270Z" fill="#7b3f5d"/><path d="M450 376H525L545 540H470Z" fill="#2a1030" opacity=".3"/><rect x="315" y="420" width="180" height="64" fill="#f0b64a"/><text x="405" y="462" text-anchor="middle" font-family="Gloock,serif" font-size="32" fill="#2a1030">Integrity</text>`};
+ if(id==='oneseed')return{x:560,y:520,s:1.550,a:`<rect x="-300" y="-200" width="1400" height="1000" fill="#54264a"/><path d="M290 -300L120 480H470Z" fill="#ffe3b8" opacity=".28"/>${desk(455)}<ellipse cx="295" cy="500" rx="160" ry="30" fill="#ffe3b8" opacity=".3"/><path d="M190 420Q295 396 400 420Q424 456 400 494Q295 516 190 494Q166 456 190 420Z" fill="#c23b52"/><path d="M190 420Q295 396 400 420Q396 446 295 448Q196 446 190 420Z" fill="#e2526a"/><g fill="#f0b64a"><circle cx="186" cy="420" r="9"/><circle cx="404" cy="420" r="9"/><circle cx="186" cy="494" r="9"/><circle cx="404" cy="494" r="9"/></g><ellipse cx="295" cy="420" rx="24" ry="13" fill="#2a1030"/><path d="M276 416Q295 408 314 416M276 424Q295 430 314 424" stroke="#fff6f1" stroke-width="3" fill="none"/>`};
+ if(id==='walkout')return{x:200,y:505,s:1.500,a:`<rect x="-300" y="-200" width="1400" height="1000" fill="url(#sky)"/><circle cx="130" cy="120" r="54" fill="#fff6f1"/>${skyline(-100,180,520,330)}<rect x="400" y="-200" width="700" height="1000" fill="#d9705a"/><rect x="450" y="60" width="330" height="400" fill="#fff6f1"/><rect x="466" y="76" width="298" height="370" fill="#54264a"/><svg x="466" y="76" width="298" height="370" viewBox="466 76 298 370">${person('pw',545,400,1.050)}${person('be',705,410,.950)}</svg><g transform="rotate(-4 620 390)"><rect x="500" y="338" width="236" height="92" fill="#fff"/><text x="618" y="374" text-anchor="middle" font-family="Kalam" font-weight="700" font-size="25" fill="#2a1030">500,000 seeds?</text><text x="618" y="410" text-anchor="middle" font-family="Kalam" font-size="25" fill="#c23b52">Please.</text></g><rect x="-300" y="500" width="1400" height="30" fill="#fff6f1"/><rect x="-300" y="530" width="1400" height="300" fill="#b9533f"/><path d="M340 470H400L390 500H350Z" fill="#0a6e55"/><ellipse cx="370" cy="470" rx="30" ry="8" fill="#f3cf95"/>`};
+ return{x:560,y:500,s:1.350,a:`<rect x="-300" y="-200" width="1400" height="1000" fill="url(#sky)"/><circle cx="640" cy="120" r="50" fill="#fff6f1"/>${skyline(-60,150,920,360)}${mini(60,496,.6,-1)}<rect x="-300" y="495" width="1400" height="28" fill="#fff6f1"/><rect x="-300" y="523" width="1400" height="300" fill="#b9533f"/><path d="M246 470V500M246 498L222 504M246 498L240 508M246 498L262 505M324 470V500M324 498L300 504M324 498L318 508M324 498L340 505" stroke="#e5533d" stroke-width="11" stroke-linecap="round"/>${person('ge',285,352,1.350)}<g transform="translate(285 352) scale(1.35)"><path d="M-14-122L0-126L14-122L0-86Z" fill="#c98a45"/><path d="M-60-122Q0-150 60-122" fill="none" stroke="#c98a45" stroke-width="2.500"/></g><g transform="translate(0 -46)"><path d="M150 350C90 380 90 450 130 480C170 470 176 400 176 360ZM420 350C480 380 480 450 440 480C400 470 394 400 394 360Z" fill="#c98a45"/><path d="M118 420l40-6M122 446l38-6M452 420l-40-6M448 446l-38-6" stroke="#8a5428" stroke-width="4"/></g>`}}
+/* pigeon + camera pose */
+function draw(){const g=$('#pig');if(!g)return;const q=s=>g.querySelector(s);
+ g.setAttribute('transform',`translate(${P.x.toFixed(1)} ${P.y.toFixed(1)}) scale(${P.s.toFixed(3)})`);
+ q('.flip').setAttribute('transform',`scale(${P.f} 1)`);
+ q('.bod').setAttribute('transform',`translate(0 ${P.by.toFixed(1)})`);
+ q('.head').setAttribute('transform',`translate(${P.hx.toFixed(1)} ${(P.hy+P.by).toFixed(1)}) rotate(${P.hr.toFixed(1)} -8 -96)`);
+ q('.hs').style.display=P.front?'none':'';q('.hf').style.display=P.front?'':'none';
+ q('.l1').setAttribute('transform',`rotate(${(Math.sin(P.leg)*24).toFixed(1)} 22 -38)`);
+ q('.l2').setAttribute('transform',`rotate(${(-Math.sin(P.leg)*24).toFixed(1)} -6 -38)`);
+ $('#cam').setAttribute('transform',`translate(400 300) scale(${cam.z.toFixed(4)}) translate(${(-cam.x).toFixed(1)} ${(-cam.y).toFixed(1)})`)}
+let talker='',blink=0;
+function loop(t){raf=requestAnimationFrame(loop);if(!$('#pig'))return;
+ if(idle&&!calm){const k=t/1000;P.by=Math.sin(k*2.200)*1.300;const tw=Math.floor(k*1.300);P.hr=[0,0,-7,0,4,0,0,-3,8,0][tw%10];P.hx=[0,-3,0,0,2,0,-3,0,0,0][tw%10];draw();
+  const b=document.querySelector(`#p-${talker} .bob`);if(b)b.setAttribute('transform',typing?`translate(0 ${(Math.sin(k*13)*1.800).toFixed(2)})`:'');}}
+function anim(ms,fn){if(window.__fast||calm)ms=calm?200:1;return new Promise(r=>{let done=0;const t0=performance.now();const end=()=>{if(!done){done=1;fn(1);draw();r()}};setTimeout(end,ms+400);(function f(){if(done)return;const k=Math.min(1,(performance.now()-t0)/ms);fn(k);draw();k<1?requestAnimationFrame(f):end()})()})}
+const ease=k=>k<.5?2*k*k:1-2*(1-k)*(1-k);
+async function perform(a){idle=0;P.hx=P.hy=P.hr=P.by=0;P.front=0;
+ if(a===0){S.peck(2);let ate=0;await anim(760,k=>{const c=(k*2)%1,d=k>=1?0:Math.sin(Math.min(1,c*1.150)*Math.PI);P.hr=-104*d;P.hy=30*d;P.hx=-6*d;P.by=5*d;if(!ate&&k>.4){ate=1;const e=$('#crumbs');if(e)e.innerHTML=crumbs(386,526,5,77)}})}
+ else if(a===1){S.stare();P.front=1;const cx=home.x-23*home.s,cy=home.y-168*home.s;await anim(1700,k=>{const e=ease(Math.min(1,k*1.150));cam.z=1+e*1.050;cam.x=400+(cx-400)*e*.900;cam.y=300+(cy-300)*e*.900;P.hr=k>.55?6*Math.min(1,(k-.55)*6):0});await wait(250);await anim(260,k=>{cam.z=2.050-1.050*k;cam.x=400+(cx-400)*.900*(1-k);cam.y=300+(cy-300)*.900*(1-k);P.hr=6*(1-k)});P.front=0;cam={x:400,y:300,z:1}}
+ else{S.walk();const rx=sceneNo==='panel'?120:sceneNo==='test'?190:125,ry=22;await anim(1900,k=>{const t=k*Math.PI*2;P.x=home.x-rx+rx*Math.cos(t);if(sceneNo==='panel'||sceneNo==='rival'||sceneNo==='test')P.x=home.x+rx*Math.sin(t)*-1;const dep=(sceneNo==='panel'||sceneNo==='rival'||sceneNo==='test')?1-Math.cos(t):Math.sin(t);P.y=home.y-ry*(sceneNo==='office'||sceneNo==='pay'||sceneNo==='title'?Math.sin(t)*.900+0:dep*.500);P.s=home.s*(1-(home.y-P.y)*.003);const e=.001,nx=(sceneNo==='panel'||sceneNo==='rival'||sceneNo==='test')?-Math.cos(t+e):-Math.sin(t+e);P.f=k>=1?1:nx<0?1:-1;P.leg=k>=1?0:k*Math.PI*18;P.hx=k>=1?0:Math.sin(k*Math.PI*36)*6});const c=$('#crumbs');if(c)c.innerHTML=crumbs(380,526,34,4111);Object.assign(P,{x:home.x,y:home.y,s:home.s,f:1})}
+ P.hx=P.hy=P.hr=P.by=P.leg=0;idle=1;draw()}
+
+/* ---------- dialogue ---------- */
+let typing=false,skip=null,cont=null,choose=null,armed=0;
+const ICON=[
+`<svg viewBox="0 0 40 40"><circle cx="24" cy="15" r="11" fill="#2a1030"/><path d="M15 17L4 31L22 25Z" fill="#e5533d"/><circle cx="22" cy="13" r="3" fill="#fff6f1"/><path d="M3 37h22" stroke="#2a1030" stroke-width="3" stroke-linecap="round"/></svg>`,
+`<svg viewBox="0 0 40 40"><path d="M2 20Q20 1 38 20Q20 39 2 20Z" fill="#fff6f1" stroke="#2a1030" stroke-width="3"/><circle cx="20" cy="20" r="9" fill="#ff8a1f"/><circle cx="20" cy="20" r="4.500" fill="#2a1030"/></svg>`,
+`<svg viewBox="0 0 40 40" fill="none" stroke="#2a1030" stroke-width="4" stroke-linecap="round"><path d="M33 14A15 15 0 1 0 35 22"/><path d="M34 4V14H24" stroke-linejoin="round"/></svg>`];
+const NAMES=['Peck','Stare','Walk in a circle'];
+function pad(mode,label){const p=$('#pad');armed=performance.now()+(window.__fast?0:220);
+ if(mode==='acts')p.innerHTML=NAMES.map((n,i)=>`<button data-a="${i}" id="a${i}">${ICON[i]}${n}</button>`).join('');
+ else if(mode==='off')p.querySelectorAll('button').forEach(b=>b.disabled=true);
+ else p.innerHTML=`<button class="wide" id="next">${label||'Continue'}</button>`}
+$('#pad').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;if(b.id==='go'||b.id==='again'){start();return}if(performance.now()<armed)return;
+ if(b.dataset.a!=null&&choose){const c=choose;choose=null;c(+b.dataset.a)}else if(b.id==='next')advance()});
+function advance(){if(typing&&skip){skip();return}if(cont&&performance.now()>=armed){S.tap();const c=cont;cont=null;c()}}
+$('#talk').addEventListener('click',advance);
+V.addEventListener('click',advance);
+addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey)return;const k=e.key.toLowerCase(),i={1:0,2:1,3:2,p:0,s:1,w:2,c:2}[k];
+ if(i!=null&&choose&&!e.repeat){const c=choose;choose=null;c(i);return}
+ if((k===' '||k==='enter')&&!e.target.closest?.('button')){e.preventDefault();advance()}
+ else if(k==='m'&&!document.body.classList.contains('title'))$('#mute').click()});
+async function say(who,text,{act='',note='',tk='',hold=true,label}={}){talker=tk||{[PW]:'pw',[TH]:'th',[IY]:'iy',[BE]:'be',[GE]:'ge'}[who]||'';
+ $('#talk').innerHTML='<p id="act"></p><p id="who"></p><p id="line"></p><p id="note"></p>';$('#talk').scrollTop=0;
+ $('#act').textContent=act;$('#who').textContent=who;const L=$('#line');typing=true;let i=0,stop=calm;skip=()=>{stop=true};
+ if(hold)pad('next',label);
+ const a=document.createElement('span'),h=document.createElement('span');h.className='h';h.textContent=text;L.append(a,h);
+ while(i<text.length&&!stop){i+=2;a.textContent=text.slice(0,i);h.textContent=text.slice(i);await wait(24)}
+ a.textContent=text;h.textContent='';typing=false;skip=null;
+ if(note){$('#note').textContent='Notes: '+note;S.note()}
+ if(hold){armed=performance.now()+(window.__fast?0:120);await new Promise(r=>cont=r)}}
+const ask=()=>new Promise(r=>{pad('acts');choose=r});
+function status(a,b){$('#st1').textContent=a;$('#st2').textContent=b}
+const LV=['Adequate','Promising','Impressive','Formidable','Remarkable','Historic'];
+function impress(n){G.imp=Math.min(100,G.imp+n);$('#bar i').style.width=Math.max(4,G.imp)+'%';$('#impt').textContent=LV[Math.min(5,Math.floor(G.imp/17))];const l=$('#ledge');if(l&&sceneNo!=='panel'){const w=sceneNo==='rival'?250:440;let m='';const f=[1,-1,1,1,-1,1,-1,1];for(let i=0;i<count();i++)m+=mini(w+30+i*(270/7),247,.33,f[i]);l.innerHTML=m}}
+let G=null;
+const dirs={};
+const direction=a=>{if(!dirs[a]||!dirs[a].length)dirs[a]=shuffle(DIR[a]);return dirs[a].pop()};
+function doing(d){const p=document.createElement('p');p.className='act';p.textContent=d;$('#note').before(p);$('#talk').scrollTop=9e3}
+async function answer(notes){const a=await ask();G.n[a]++;pad('off');const d=DX[notes[a]]||direction(a);doing(d);await perform(a);return[a,d]}
+function moodFor(id){mood(id,pick(G.imp<25?[1,4,0]:G.imp<60?[1,2,3]:[2,3,3]))}
+async function beat(q,who=PW){mood('pw',0);await say(who,q[0],{hold:false});const[a,d]=await answer([1,2,3].map(i=>q[i][1])),r=q[a+1];impress(8);moodFor('pw');G.notes.push(r[1]);await say(PW,r[0],{act:d,note:r[1]})}
+
+/* ---------- one round ---------- */
+async function start(){
+ if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}try{AC?.resume?.()}catch(e){}
+ G={n:[0,0,0],t:[0,0,0],g:[],imp:0,notes:[],seeds:0,perk:0};document.body.className='';scrollTo(0,0);impress(0);S.coo();
+ const m=shuffle(MAIN),pn=shuffle(PANEL);
+ // 1 CV
+ set('office',{cv:1});status('Your CV','Submitted as crumbs');
+ await beat(pick(CV));
+ // 2 first interview
+ set('office');
+ for(let i=0;i<3;i++){status('First interview',`Question ${i+1} of 3`);await beat(m[i])}
+ // 3 rival
+ set('rival');status('The other candidate','He is well qualified');await rival(pick(RIVAL1));
+ // 4 test
+ await test();
+ // 5 panel
+ set('panel');status('Panel interview','Four people and you');
+ await say(PW,"I've asked a few colleagues to join us. Word has got round. Mr Bell has never come up to this floor before.");
+ for(let i=0;i<3;i++){status('Panel interview',`Question ${i+1} of 3`);await panelQ(pn[i])}
+ // 6 rival again, then closing
+ set('rival');status('Final two','You and Gerald');await rival(pick(RIVAL2));
+ set('office');status('Back with Ms Pellworth','Her afternoon is clear');await beat(m[3]);
+ status('Any other business','Nearly there');await beat(pick(CLOSE));
+ // 7 pay
+ const e=await pay();finish(e||decide())}
+async function rival(q){mood('ge',1);await say(PW,q[0]);await say(GE,q[1],{hold:false});const[a,d]=await answer([2,3,4].map(i=>q[i][2])),r=q[a+2];G.g.push(a);impress(8);moodFor('pw');mood('ge',a===1?2:4);G.notes.push(r[2]);await say(r[0],r[1],{act:d,note:r[2]})}
+async function panelQ(q){const nap=q[0]==='The panel';['pw','iy','be','th'].forEach(i=>mood(i,0));sleep('th',nap||Math.random()<.35&&q[0]!==TH);
+ await say(q[0],q[1],{hold:false});const[a,d]=await answer([2,3,4].map(i=>q[i][2])),r=q[a+2];if(nap&&a===0||r[0]===TH)sleep('th',false);impress(8);
+ const id={[TH]:'th',[IY]:'iy',[BE]:'be'}[r[0]];['pw','iy','be','th'].forEach(i=>mood(i,1));mood(id,pick([2,3]));G.notes.push(r[2]);await say(r[0],r[1],{act:d,note:r[2]})}
+async function test(){set('test');status('Spreadsheet test','Entry 1 of 5');const v=[],pool=TEST.map(shuffle);grid(v);
+ await say(PW,"Now a short practical. These are our year-end accounts. They are 11,204.67 out. You may use the keyboard in whatever way feels natural.",{label:'Step onto the keyboard'});
+ $('#talk').innerHTML='<p id="act"></p><p id="who">Year-end accounts</p><p id="line">The first cell is waiting.</p><p id="note"></p>';
+ for(let i=0;i<5;i++){status('Spreadsheet test',`Entry ${i+1} of 5`);const a=await ask();G.t[a]++;pad('off');await perform(a);const[c,l]=pool[a].pop();S.key();v.push(c);grid(v);$('#line').textContent=l}
+ status('Spreadsheet test','Checking your work');pad('next','Submit');armed=performance.now()+(window.__fast?0:350);await new Promise(r=>cont=r);
+ grid(v,true);S.end();impress(8);const b=G.t.indexOf(Math.max(...G.t));G.notes.push('It balances.');
+ await say(PW,TESTEND[b],{act:'The room goes quiet.',note:'It balances. IT BALANCES.'})}
+async function pay(){set('pay');status('Salary negotiation','All figures in seeds');let i=0,w=0,left=5;pile(1);
+ await say(PW,"We would like to make you an offer. I'll slide it across the desk. It's an opening position. One seed.",{hold:false});
+ while(true){const a=await ask();pad('off');const d=direction(a);doing(d);await perform(a);
+  if(a===0){G.seeds=OFFERS[i];S.seed(6);if(i===0){mood('pw',2);await say(PW,"You've eaten the offer. So that's a yes. You didn't even look at the second page. There was a second page.",{act:d,note:'Accepted ONE seed.',label:'Sign here'});return'oneseed'}
+   mood('pw',3);await say(PW,`You've eaten part of the offer, which I'm told is binding. ${OFFERS[i].toLocaleString('en')} seeds. Welcome. I'll fetch the paperwork.`,{act:d,note:`Agreed at ${OFFERS[i].toLocaleString('en')}. Worth it.`,label:'Sign here'});return''}
+  if(a===2){w++;if(w===3){mood('pw',2);await say(PW,"That circle's rather large. You're going past the lamp. You're going past the plant. No, that is the window. That's the window.",{act:"You walk in a circle, a big one.",note:'Gone.',label:'Follow the pigeon'});G.seeds=0;return'walkout'}}
+  if(i>=5){G.seeds=OFFERS[5];mood('pw',3);await say(PW,"There is no more. I've shown you the bottom of the sack. I'm going to take that as agreement, because I don't think that I could go through it again.",{act:d,note:'Agreed at everything.',label:'Sign here'});return''}
+  i++;G.seeds=OFFERS[i];pile(OFFERS[i]);S.seed(4+i*3);mood('pw',[1,4,2,2,2][i-1]);impress(2);status('Salary negotiation',`Offer: ${OFFERS[i].toLocaleString('en')} seeds`);
+  await say(PW,a===1?STAREUP[i-1]:`${WALKUP[w-1]} ${OFFERS[i].toLocaleString('en')} seeds.`,{act:d,hold:false})}}
+function decide(){const[p,s,c]=G.n,t=p+s+c;if(s/t>=.9)return'statue';if(G.g.every(a=>a===1))return'gerald';const m=Math.max(p,s,c);if(m/t<.5)return'grade2';return m===p?'audit':m===s?'cfo':'consult'}
+function finish(id){const E=ENDS[id],first=!seen[id];seen[id]=1;try{localStorage.setItem(KEY,JSON.stringify(seen))}catch(e){}
+ window.__last=id;document.body.className='end';set('end-'+id);status('Outcome',first?'New file opened':'Already on file');S.end();setTimeout(()=>S.coo(),900);
+ if(id==='walkout')['pw','be'].forEach(i=>mood(i,4));if(id==='gerald')mood('ge',3);
+ const ids=Object.keys(ENDS),n=ids.filter(k=>seen[k]).length;
+ $('#talk').innerHTML=`<p class="post">Outcome of your application</p><h2>${E.t}</h2>${E.b.map(b=>`<p class="b">${b}</p>`).join('')}
+ <div class="tally"><div><b>${G.n[0]+G.t[0]}</b>peck${G.n[0]+G.t[0]===1?'':'s'}</div><div><b>${G.n[1]+G.t[1]}</b>stare${G.n[1]+G.t[1]===1?'':'s'}</div><div><b>${G.n[2]+G.t[2]}</b>circle${G.n[2]+G.t[2]===1?'':'s'}</div><div><b>${G.seeds>=1000?G.seeds/1000+'k':G.seeds}</b>${G.seeds===1?'seed a year':'seeds a year'}</div></div>
+ <p class="quote">From your file: “${esc(pick(G.notes))}”</p>
+ <h3>Outcomes on file: ${n} of ${ids.length}</h3><ul id="files">${ids.map(k=>`<li class="${seen[k]?'':'no'} ${k===id?'now':''}">${seen[k]?`<b>${ENDS[k].t}</b>`:'<b>Sealed</b>'}<span>${ENDS[k].h}</span></li>`).join('')}</ul>`;
+ $('#talk').scrollTop=0;scrollTo(0,0);
+ $('#pad').innerHTML='<button class="wide" id="again">Apply again</button>'}
+set('title');loop(0);
+window.__game={set,ENDS,MAIN,PANEL,CV,RIVAL1,RIVAL2,CLOSE,DX,say,finish,get G(){return G},set G(v){G=v}};
+}
+</script>
+</body>
+</html>

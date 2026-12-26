@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://eku279.github.io/silly/the-meeting/">
+<title>The Meeting</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--wall:#12575c;--deep:#0a3439;--pit:#072a2e;--wood:#cf8a4e;--ink:#0b2225;--paper:#fff;--red:#ff5a3a;--gold:#f6bd3b;--pale:#d5ecea;
+--D:#ff7a3d;--F:#2f8fe0;--O:#3fae62;--A:#a45bd6;--V:#d9356b;--C:#e0a100;--T:#7c8d8f;--G:#0b2225}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--pit);color:#fff;font:16px/1.4 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+h1,h2,p{margin:0}
+#app{height:100%;display:grid;grid-template-rows:auto minmax(190px,1fr) auto auto;grid-template-columns:minmax(0,1fr);user-select:none;-webkit-user-select:none}
+
+#hud{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:7px 12px 7px;background:var(--pit)}
+#time{font:700 25px/1 "Courier Prime",Courier,monospace;letter-spacing:-.5px}
+#left{font-size:13px;color:var(--pale)}
+#dl{display:flex;justify-content:space-between;gap:8px;font-size:13px;line-height:1.2;color:var(--pale);white-space:nowrap}
+#dl b{color:#fff}
+#tiles{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;margin-top:3px}
+#tiles i{position:relative;overflow:hidden;height:23px;border-radius:3px;background:#134247;font:800 15px/24px Archivo,Arial,sans-serif;text-align:center;color:#3f7378}
+#tiles i::before{content:"";position:absolute;inset:0;background:var(--red);transform-origin:left;transform:scaleX(var(--f,0));transition:transform .25s}
+#tiles i:first-child::before{background:var(--gold)}
+#tiles span{position:relative}
+#tiles .on{color:#fff}#tiles .on:first-child{color:var(--ink)}
+.l{display:none}#dl{font-stretch:88%}
+@media(min-width:600px){.l{display:inline}.s{display:none}}
+.ctl{display:flex;gap:6px}
+.ctl button{width:44px;height:44px;border-radius:8px;background:#134247;display:grid;place-items:center}
+.ctl svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+#room{position:relative;overflow:hidden;background:linear-gradient(#0f4b50,var(--wall) 60%)}
+#scene{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:block}
+.c{cursor:pointer;outline:none}
+.c:focus-visible .halo{opacity:.5}
+.halo{opacity:0;transition:opacity .2s}
+.c.focus .halo{opacity:.34}
+.bob{animation:bob 4s ease-in-out infinite}
+.lift{transition:transform .5s}
+@keyframes bob{50%{transform:translateY(-2.5px)}}
+.m-talk,.m-scare,.m-happy,.e-scare{display:none}
+.talk .m-idle,.scare .m-idle,.scare .m-talk,.happy .m-idle,.happy .m-talk{display:none}
+.talk .m-talk{display:block;animation:talk .28s steps(2) infinite;transform-box:fill-box;transform-origin:center}
+.scare .m-talk,.happy .m-talk{display:none}
+.scare .m-scare,.scare .e-scare,.happy .m-happy{display:block}
+.scare .e-idle{display:none}
+@keyframes talk{50%{transform:scaleY(.4)}}
+.e-idle{animation:blink 5.3s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,96%,100%{transform:scaleY(1)}98%{transform:scaleY(.1)}}
+.badge{display:none}
+.wait .badge{display:block}
+.away{opacity:0;pointer-events:none}
+.c{transition:opacity .8s}
+#cal,#graham,#pigeon,#biscuits,#balloon,#bigcal{opacity:0;transition:opacity .4s,transform .4s}
+#cal.up,#graham.up,#pigeon.up,#biscuits.up,#balloon.up,#bigcal.up{opacity:1}
+#dim{opacity:0;transition:opacity 1.2s;pointer-events:none}
+.dim #dim{opacity:.42}.night #dim{opacity:.5}.night #sky{fill:#0b1c3a}.night #stars{opacity:1}
+#stars{opacity:0}
+
+#say{position:absolute;left:50%;top:9px;width:min(520px,calc(100% - 18px));transform:translateX(-50%);background:#fff;color:var(--ink);border-radius:12px;padding:8px 12px 9px;box-shadow:0 4px 0 #0003}
+#say::after{content:"";position:absolute;top:100%;left:var(--tx,50%);margin-left:-9px;border:9px solid transparent;border-top:13px solid #fff;border-bottom:0}
+#say.quiet{background:var(--deep);color:var(--pale);box-shadow:none}#say.quiet::after{display:none}
+#say.sil{background:var(--gold);color:var(--ink)}
+#who{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;line-height:1.2}
+#who b{font-weight:700}
+.tag{flex:none;color:#fff;background:var(--k);border-radius:4px;padding:2px 8px;font-weight:700;font-size:14px}
+#line{font-size:17px;line-height:1.25;font-weight:600;margin:4px 0 7px;min-height:42px;display:flex;align-items:center}
+#bar{position:relative;height:9px;border-radius:5px;background:#dfe7e7;overflow:hidden}
+#bar u{position:absolute;left:0;top:0;bottom:0;width:35%;background:repeating-linear-gradient(120deg,#0b2225 0 3px,#9fb3b4 3px 7px)}
+#bar i{position:absolute;inset:0;background:var(--k,#0b2225);transform-origin:left;opacity:.86}
+#low{position:absolute;left:0;right:0;bottom:7px;display:grid;gap:5px;justify-items:center;pointer-events:none;padding:0 9px}
+#you,#ev{border-radius:10px;padding:6px 11px;font-size:15px;line-height:1.25;max-width:520px;transition:opacity .25s,transform .25s}
+#you{background:var(--ink);color:#fff}
+#you b{color:var(--gold)}#you.bad b{color:#ff9c86}
+#ev{background:var(--gold);color:var(--ink);display:flex;gap:9px;align-items:center;font-weight:500}
+#ev{grid-row:3;grid-column:1;z-index:2;margin:6px 9px;max-width:none;pointer-events:none;box-shadow:0 0 0 7px #fff}#ev.gone{box-shadow:none}#mins{grid-row:3;grid-column:1}
+.menu #ev,.over #ev{display:none}.over #mins{grid-row:4}.over #end{grid-row:3}
+#ev svg{flex:none;width:30px;height:30px}
+#you.gone,#ev.gone{opacity:0;transform:translateY(8px)}
+
+#mins{background:#fff;color:#16282a;font:15px/1.32 "Courier Prime",Courier,monospace;height:86px;overflow-y:auto;padding:7px 14px;overscroll-behavior:contain}
+#mins p{padding-left:3.6em;text-indent:-3.6em;margin-bottom:3px}
+#mins b{display:inline-block;width:3.6em;text-indent:0}
+#mins .cur::after{content:"";display:inline-block;width:.5em;height:1em;background:#16282a;vertical-align:-2px;margin-left:1px}
+#mh{display:none}
+
+#moves{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:7px 9px calc(8px + env(safe-area-inset-bottom,0px));background:var(--pit)}
+#moves button{position:relative;min-height:46px;text-align:left;padding:4px 8px 4px 10px;border-radius:7px;background:#e9f4f3;color:var(--ink);line-height:1.15;transition:background .3s,transform .08s;box-shadow:inset 0 -3px 0 #0002}
+#moves button:active{transform:translateY(2px)}
+#moves strong{display:block;font-size:15px;font-weight:700;font-stretch:88%;white-space:nowrap}
+#moves small{display:flex;gap:9px;font-size:13px;font-stretch:90%;color:#2c4a4d;white-space:nowrap}
+#moves small span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--k);margin-right:4px}
+#moves .pips{position:absolute;right:8px;bottom:9px;display:flex;gap:2px}
+.pips i{width:8px;height:11px;border-radius:2px;background:#b9cccc}
+.pips i.f{background:#12575c}
+#moves .p1{background:#c3d6d5}#moves .p0{background:#8fa9a9;color:#0b2225;box-shadow:none}
+#moves .p0 small{color:#12292b}
+#moves .hint{outline:3px solid var(--gold);outline-offset:-1px}
+
+#hud{grid-area:1/1}#room{grid-area:2/1}#moves{grid-area:4/1}
+.menu #room{grid-area:1/1}.menu #start{grid-area:2/1}
+@media(max-height:640px) and (max-width:899px){#mins{height:62px}#ev{font-size:14px;padding:2px 10px}}
+.sheet{padding:16px 16px 22px;background:var(--pit)}
+.sheet h1{font-size:clamp(38px,11vw,52px);line-height:1;font-weight:800;font-stretch:82%;letter-spacing:-.5px}
+.sheet h2{font-size:clamp(29px,8vw,42px);line-height:1.03;font-weight:800;font-stretch:84%}
+.sheet .lead{font-size:17px;line-height:1.38;margin:7px 0 11px;max-width:62ch}
+.how{list-style:none;margin:16px 0 4px;padding:0;display:grid;gap:7px;font-size:15.5px;line-height:1.33;color:var(--pale);max-width:66ch}
+.how b{color:#fff}
+.go{background:var(--red);color:#26080200;color:#1d0703;font-weight:800;font-size:18px;padding:12px 22px;min-height:50px;border-radius:9px;box-shadow:inset 0 -4px 0 #0003}
+.alt{background:#134247;color:#fff;padding:12px 18px;min-height:50px;border-radius:9px;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.verdict{display:inline-block;background:var(--v,var(--gold));color:var(--ink);font-weight:700;border-radius:4px;padding:2px 9px;margin-bottom:8px;font-size:15px}
+#stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;margin:0 0 14px;max-width:560px}
+#stats div{font-size:14px;line-height:1.2;color:var(--pale)}
+#stats b{display:block;color:#fff;font-size:25px;line-height:1.1;font-weight:800}
+#found{margin-top:16px;font-size:14px;color:var(--pale);display:flex;flex-wrap:wrap;gap:6px}#found b{width:100%;color:#fff}#found span{background:#134247;border-radius:4px;padding:3px 9px}#found .no{background:none;box-shadow:inset 0 0 0 1px #3b686c}
+.menu #app,.over #app{height:auto;min-height:100%;grid-template-rows:auto 46vh auto auto}
+.menu #app{grid-template-rows:minmax(236px,1fr) auto;min-height:100%}
+.menu #hud,.menu #mins{display:none}
+.over #mins{height:auto;padding:16px 16px 26px}
+.over #mh,.menu #mh{display:block;font-weight:700;padding:0;text-indent:0;margin-bottom:8px}
+#pause{position:absolute;inset:0;background:#072a2ee0;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;padding:16px;z-index:3}
+#pause p:first-child{font-size:26px;font-weight:800}
+@media(min-width:900px){
+#app,.over #app{height:100%;grid-template-columns:minmax(0,1fr) 350px;grid-template-rows:auto minmax(0,1fr) auto}
+#hud{padding:12px 20px;gap:4px 22px}#time{font-size:36px}#left,#dl{font-size:15px}#tiles i{height:32px;font-size:20px;line-height:33px}
+#mins,.over #mins{grid-column:2;grid-row:1/4;height:auto;order:0;padding:24px 22px;font-size:16px}
+#mh{display:block;font-weight:700;padding:0!important;text-indent:0!important;margin-bottom:12px!important}
+#moves,.over #end{grid-area:3/1}.menu #start{grid-area:1/2}
+#moves{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:12px 16px 16px}
+#moves button{min-height:62px}#moves strong{white-space:normal;font-size:16px}#moves small{gap:8px}#moves{align-items:stretch}#moves button{padding-bottom:28px}#moves strong{padding-right:32px}#moves .pips{top:10px;bottom:auto}#moves small{position:absolute;left:10px;bottom:7px}
+#say{top:18px}#line{font-size:20px}#you,#ev{font-size:17px}#ev{grid-row:2;align-self:end;justify-self:center;width:520px;margin:0 0 54px;box-shadow:none}
+.menu #app{grid-template-columns:minmax(0,1fr) 470px;grid-template-rows:minmax(0,1fr)}
+.menu #start{align-content:center;display:grid;justify-items:start;padding:30px}
+.sheet{padding:22px 26px 26px}
+#stats{grid-template-columns:repeat(4,auto);max-width:none}
+}
+@media(min-width:900px) and (max-height:640px){.menu #app{height:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="menu">
+<main id="app">
+<div id="hud">
+  <div><div id="time">10:00</div><div id="left">60 min left</div></div>
+  <div><div id="dl"><span><span class="s">Decision danger</span><span class="l">Danger of a decision</span></span><b id="word">Remote</b></div><div id="tiles" role="meter" aria-label="Danger of a decision" aria-valuemin="0" aria-valuemax="100"></div></div>
+  <div class="ctl"><button id="bmute" aria-label="Mute sound"></button><button id="bpause" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>
+</div>
+<div id="room">
+  <svg id="scene" viewBox="0 0 780 330" preserveAspectRatio="xMidYMax meet" aria-label="A meeting room. Seven colleagues sit behind a long table."></svg>
+  <div id="say" class="quiet" aria-live="polite" hidden><div id="who"><b id="wn"></b><span class="tag" id="tg"></span></div><div id="line"></div><div id="bar"><i id="fill"></i><u></u></div></div>
+  <div id="low"><div id="you" class="gone"></div></div>
+  <div id="pause" hidden><p>The meeting is paused</p><p>Nobody has noticed.</p><button class="go" id="bresume">Resume the meeting</button></div>
+</div>
+<div id="mins" tabindex="0" aria-label="Minutes of the meeting"><p id="mh">Minutes of the meeting to agree the date of the next meeting</p></div>
+<div id="ev" class="gone"></div>
+<div id="moves" hidden></div>
+<section class="sheet" id="start">
+  <h1>The Meeting</h1>
+  <p class="lead">You are in a meeting about when to hold the next meeting. It lasts one hour. You win if nothing is decided.</p>
+  <div class="row"><button class="go" id="bstart">Take your seat</button><span id="seen" style="font-size:14px;color:var(--pale)"></span></div>
+  <ul class="how">
+    <li><b>Colleagues will say useful things.</b> Each remark has a type: a date, a fact, an offer. Answer it with a move that lists the same type.</li>
+    <li><b>Wait for the pause.</b> A move made in the striped end of the timer works best. After that, the remark is taken seriously.</li>
+    <li><b>Moves wear out.</b> Three bars is fresh. No bars, and people begin to notice.</li>
+    <li><b>Leave tangents alone.</b> They are doing your work for you.</li>
+    <li><b>Do not reach total silence.</b> Meetings have ended that way.</li>
+  </ul>
+</section>
+<section class="sheet" id="end" hidden></section>
+</main>
+<script>
+/* ---------- the words ---------- */
+const KINDS={D:"Date",F:"Fact",O:"Offer",A:"Agreement",V:"Vote",C:"Calendar",T:"Tangent"};
+const WEIGHT={D:6,F:5,O:5,A:7,V:7,C:9,T:0};
+
+const PEOPLE=[
+{id:"howard",n:"Howard Pell",m:"Mr Pell",r:"Chair",habit:"calls votes, and gets quicker as lunch approaches"},
+{id:"dot",n:"Dot Winslow",m:"Ms Winslow",r:"Minutes",habit:"writes down whatever sounds like agreement"},
+{id:"trevor",n:"Trevor Oakes",m:"Mr Oakes",r:"Facilities",habit:"cares only about the room"},
+{id:"nia",n:"Nia Croft",m:"Ms Croft",r:"New starter",habit:"never falls for the same move twice running"},
+{id:"beatrix",n:"Beatrix Lund",m:"Ms Lund",r:"Strategy",habit:"speaks at length, occasionally in the right direction"},
+{id:"marjorie",n:"Marjorie Flint",m:"Ms Flint",r:"Operations",habit:"brings a larger calendar each time"},
+{id:"colin",n:"Colin Peabody",m:"Mr Peabody",r:"Finance",habit:"seconds anything that is left unanswered"}];
+
+/* kind, words, and the word that "Question a word" will question */
+const REMARKS={
+howard:[["V","Shall we just have a show of hands?","hands"],["V","All those in favour of the morning?","favour"],["V","Let us vote and be done with it.","done"],["V","I propose we vote on whether to vote.","vote"],["A","I think we have a consensus there.","consensus"],["A","Good. That sounds settled to me.","settled"],["D","What is wrong with next week?","week"],["V","Hands up for Tuesday. Then lunch.","lunch"],["A","If nobody objects, I will call that a yes.","yes"],["V","A quick yes or no from everyone, please.","quick"]],
+dot:[["A","So I am writing down “Tuesday”. Yes?","down"],["A","I have that as agreed. Shall I underline it?","underline"],["A","Then that is Action One.","action"],["F","For the record, nobody has said no to Tuesday.","nobody"],["A","I will put “all present were content”.","content"],["F","The last meeting was also on a Tuesday.","last"],["A","Can I move this to the Decisions column?","column"],["F","We have agreed on this twice already. I have the page.","twice"]],
+trevor:[["T","This table used to be in a different room."],["T","You can hear the pipes if everyone stops breathing."],["T","That ceiling tile is not one of ours."],["T","I have a man coming about the door. He is good with doors."],["T","These chairs go up to a height you would not believe."],["F","This room is free every Tuesday. I hold the key.","free"],["O","I could just reserve the room now.","reserve"],["F","The other room seats eight. There are eight of us.","eight"],["T","Somebody has been adjusting the blinds."],["O","I will put a sign on the door. It takes a minute.","sign"]],
+nia:[["O","I can send the invitation now, if that helps!","now"],["O","Shall I set up a short poll?","short"],["O","I am happy to own this one.","own"],["D","Would Tuesday at ten work for people?","ten"],["O","I have already drafted the email.","email"],["O","I could ask everyone and report back today.","today"],["F","I checked. All eight of us are free at ten.","free"],["D","Could it be this same time next week?","same"],["O","I will do it. It is only one click.","click"]],
+beatrix:[["T","A date is a kind of promise we make to a square."],["T","Before “when”, there is “whither”."],["T","I would like us to imagine the meeting as a river."],["T","What does the calendar want?"],["D","In a very real sense, it is Tuesday.","real"],["D","Perhaps the answer is simply the ninth.","simply"],["T","I have a diagram. It is mostly arrows."],["A","I sense that we are aligned.","aligned"],["T","We are asking what day. We should be asking what is a day."],["D","The journey is over. The destination is ten o’clock.","destination"]],
+colin:[["A","I agree with that.","that"],["A","I agree with Howard. And with Marjorie.","and"],["A","Yes. Same. Tuesday.","same"],["F","Tuesday would cost us nothing.","nothing"],["D","Any Tuesday would do. They are all the same price.","price"],["A","I was about to say exactly that.","exactly"],["F","Every hour we discuss this costs an hour.","hour"],["V","I second it. Whatever it was.","second"]],
+marjorie:[["C","I brought a calendar.","brought"],["C","I brought the desk calendar. It has everybody’s names on it.","everybody"],["C","I brought the wall calendar. Tuesday is highlighted.","highlighted"],["C","This is the year planner. It folds out.","planner"],["C","I had one printed at the correct size.","correct"],["C","There is exactly one free square. It is this one.","square"],["C","I have colour-coded us. We overlap here.","overlap"],["D","Tuesday. Ten o’clock. This room. Forty minutes.","forty"]]};
+
+const TOPIC={ /* how the minutes describe a remark */
+D:["{N} proposed a date.","{N} named a day of the week.","{N} suggested that a day be chosen from among the days.","{N} said “Tuesday”, or words to that effect.","A specific time was mentioned by {N}."],
+F:["{N} introduced a fact.","{N} shared information that was accurate.","{N} stated something that could be checked.","A relevant fact was tabled by {N} without warning.","{N} had looked something up."],
+O:["{N} offered to do it.","{N} volunteered.","{N} described a task and then offered to complete it.","{N} expressed a willingness to act.","An offer of help was received from {N}."],
+A:["{N} detected agreement.","{N} felt that the matter was settled.","{N} attempted a summary.","{N} reported a consensus in the room.","{N} used the word “agreed”."],
+V:["{N} called for a vote.","{N} asked for a show of hands.","{N} moved towards a vote.","Hands were requested by {N}.","{N} invited people to have a view."],
+C:["{N} produced a calendar.","{N} directed the meeting to a calendar.","A calendar was unfolded by {N}.","{N} pointed at a free square.","{N} presented the week, in full, with colours."],
+T:["{N} raised a separate matter.","{N} spoke about something else.","{N} widened the discussion.","{N} was heard at some length."]};
+
+const MOVES=[
+{id:"data",t:"Ask for more data",k:"FV",say:["Do we have the figures for that?","I would want to see last year’s Tuesdays first.","Is that the average, or the median?","Could we get that broken down by region?","What is the sample size?","I would be more comfortable with a graph."],
+min:["Further figures were requested, including figures on the figures.","It was agreed to be wrong to proceed without a graph.","Data was called for. Its nature will be established by data.","The median was discussed. It was in the middle.","A baseline was sought. Nobody knew where it had last been."]},
+{id:"sub",t:"Form a subcommittee",k:"OV",say:["This feels like one for a smaller group.","Let us give it to a subcommittee.","Could two people take this away and not hurry?","I think it deserves its own meeting.","We should form a working group. Loosely.","A panel, perhaps. With a remit."],
+min:["The matter passed to Subcommittee {S}, whose members have not been told.","Subcommittee {S} was formed. It will first agree when to meet.","Subcommittee {S} was given a remit, a chair, and no key to the room.","Subcommittee {S} will report to Subcommittee {S1}, should there be one.","Subcommittee {S} was established and warmly forgotten."]},
+{id:"circle",t:"Let’s circle back",k:"DA",say:["Let us circle back to that.","Can we put a pin in it?","I would like to park that, but in a good space.","Great point. Later.","Let us come at that again from the other side.","We should return to that when it is warmer."],
+min:["The meeting will circle back to this. The size of the circle was not specified.","A pin was put in it. This is the {P} pin.","The point was parked. The parking area is now under pressure.","It was agreed to return to this, though not from which direction.","The item was moved to a list of items that have been moved."]},
+{id:"screen",t:"Share the wrong screen",k:"FC",say:["Let me just share my screen. No. That is my shopping.","Can everyone see this? It should not be this.","One moment. That is a recipe for soup.","Here it is. No, that is my boiler manual.","Sorry, that is my other desktop. That is also my other desktop.","Bear with me. That is a photograph of a shed."],
+min:["A screen was shared. It showed soup. Discussion of the soup followed.","The meeting was shown a boiler manual and found it clear and well organised.","A slide was displayed that was not a slide.","The meeting viewed a photograph of a shed. The shed was well received.","Forty-one open tabs were noted. The Chair asked after one of them."]},
+{id:"define",t:"Question a word",k:"DC",say:["What do we actually mean by “{W}”?","Can I just stop you at “{W}”?","The word “{W}” means different things to different people.","Is “{W}” the word we want?","I wonder if “{W}” is doing too much work there.","Who are we excluding when we say “{W}”?"],
+min:["The meaning of “{W}” was questioned. The dictionary was found to take a position.","The meeting could no longer say with confidence what “{W}” means.","The word “{W}” was withdrawn from use, pending a definition.","Three definitions of “{W}” were heard. All were kind.","It was observed that “{W}”, said enough times, stops being a word. This was tested."]},
+{id:"thank",t:"Thank them at length",k:"OA",say:["Before we go on, can we recognise how much work that was?","I just want to thank you. And your whole team. And theirs.","That took courage. Can we sit with that?","I would like us all to say one thing we valued there.","Thank you. No, really. Thank you. I mean it. Thank you.","Can we give that a moment? A long one?"],
+min:["Thanks were given. The thanks were thanked. It continued.","Appreciation was expressed for so long that its subject was lost.","A round of gratitude went clockwise, then anticlockwise.","{N} was thanked until {N} stopped.","The contribution was celebrated in place of being used."]},
+{id:"mute",t:"“You broke up there”",k:"DF",say:["Sorry, you broke up after “hello”.","I think you are on mute. In the room, I mean.","Could you say that again, but from the beginning?","We lost you there. We can see you. We lost you.","Is it my hearing, or the Wi-Fi?","I only caught the vowels."],
+min:["The remark was not heard, despite {N} being one metre away.","{N} was asked to repeat it, then to repeat the repetition.","An audio problem was reported. No equipment was in use.","Only the vowels were received. They have been minuted.","The meeting spent some time establishing who could hear whom. All could."]},
+{id:"minutes",t:"Read back the minutes",k:"AV",say:["Could we hear the minutes so far?","Before that, can Dot read us the last item? And the ones before?","I would like the wording checked. All of it.","Is that comma where we left it?","Can we approve the previous minutes first?","I believe I was recorded as “present”. I would like to discuss that."],
+min:["The minutes were read back. This was then added to the minutes.","A comma was challenged. It will remain, under review.","The previous minutes were corrected to show that they had been corrected.","The meeting listened to an account of itself.","The word “present” was debated by those who were."]},
+{id:"heat",t:"Mention the draught",k:"OC",say:["Is it warm in here, or is it just this side?","Could somebody look at the thermostat?","There is a draught. It is quite a decisive draught.","I cannot think about dates at nineteen degrees.","Is that window meant to be a window?","Does anyone else feel a breeze from the plan?"],
+min:["The temperature was raised. The temperature was then lowered.","Two people stood up to look at the thermostat. It is ornamental.","A draught was reported. Mr Oakes knows the draught.","The window was opened, closed, and held at a compromise.","All present described how warm they were. The answers did not converge."]},
+{id:"graham",t:"Wait for Graham",k:"",say:["Should we not wait for Graham?","I would hate to do this without Graham.","Has anyone asked Graham?","Graham will have a view on that."],
+min:["It was felt that Graham should be here. Graham was sent a message.","The meeting paused for Graham. Graham is reported to be parking.","It was again regretted that Graham was absent. Graham is reported to be in the lift.","Graham."]}];
+const GRAHAM=["Works on anything","Graham is parking","Graham is in the lift","Graham is outside"];
+
+const WRONG=["This did not address the point, and the point survived.","The meeting listened politely and then carried on.","{N} answered the objection, which was unhelpful.","The objection was found to be about something else.","{N} said “yes, that is exactly why”, and continued."];
+const WORN=["It was noted that this had been said before.","Several people mouthed the words along with it.","The room had been expecting this and was ready.","The remark was recognised and given no weight."];
+const NIAOLD="Ms Croft had written that one down last time and was prepared.";
+const LANDED=["Nobody prevented this.","There was nodding.","The meeting saw no difficulty with this, which is a difficulty.","This was allowed to stand.","A silence followed in which people appeared to think.","Progress was made. The Chair apologised for the inconvenience.","It was considered reasonable."];
+const SECOND="Mr Peabody seconded it.";
+const TIMED=["Well timed.","Perfectly placed.","Into the pause.","Beautifully late."];
+const TRUN=["This was useful to nobody and lasted some time.","The Chair thanked {N} and could not remember what had come before.","The meeting followed {N} there and has not entirely returned.","Four minutes passed. They were not missed."];
+const TCUT=["{N} was interrupted, and the meeting remembered why it was here.","{N} stopped. In the space this left, someone looked at the agenda.","The tangent was cut short, to general and dangerous focus."];
+const FILL=["You spoke into the silence. People sat up.","Nobody had said anything, but it was answered.","The remark had no cause. The meeting took it as one."];
+
+/* 32 events: words, icon, effects. d danger, hold seconds, fresh / worn move, clock minutes, prop */
+const EVENTS=[
+["Biscuits arrive. All remarks stop while the good ones are identified.","biscuit",{d:-7,hold:4,prop:"biscuits"}],
+["A pigeon lands on the window sill and appears to have a day in mind.","pigeon",{d:4,prop:"pigeon"}],
+["The projector turns itself on. It would like to update.","lamp",{fresh:"screen",hold:2}],
+["Somebody’s phone rings. Everybody checks that it is not theirs. It is Howard’s.","phone",{d:-4,hold:3}],
+["The next group is waiting outside the glass. They have a clear agenda.","door",{d:7}],
+["A leaf falls from the plant. It is minuted.","plant",{d:-3}],
+["The lights go off because nobody has moved. Trevor waves at them.","lamp",{d:-5,hold:3,dim:1}],
+["A flip chart is found. It still says “DECIDE” from a previous team.","paper",{d:8}],
+["The coffee has run out. Morale becomes procedural.","cup",{d:5}],
+["Coffee returns. It is a different coffee. There are views.","cup",{d:-6}],
+["A chair lowers itself slowly during a sentence. Nobody mentions it.","chair",{d:-4,hold:2}],
+["The wall clock is found to be three minutes slow. Time is adjusted.","clock",{clock:3}],
+["The wall clock is found to be two minutes fast. The meeting regains them.","clock",{clock:-2}],
+["An agenda is discovered. It has one item.","paper",{d:9}],
+["A second agenda is discovered. It contradicts the first.","paper",{d:-8}],
+["Somebody has booked this room to discuss who books this room.","door",{d:-5}],
+["The marker pens are all dry. Nothing can be written down large.","paper",{d:-6}],
+["One marker pen works.","paper",{d:6}],
+["A visitor opens the door, says “sorry”, and is thanked for the input.","door",{d:-3,hold:2}],
+["Trevor measures the table. It is the same as before.","chair",{d:-3,fresh:"heat"}],
+["An old balloon drifts past. It is not known what was celebrated.","balloon",{d:-5,prop:"balloon"}],
+["The fire drill has been postponed to a date to be agreed.","phone",{d:-4,fresh:"sub"}],
+["An email arrives asking how the meeting is going.","phone",{d:5}],
+["The dictionary has been borrowed. Words are briefly vulnerable.","paper",{fresh:"define"}],
+["Colin finds a pie chart in his bag. It is an actual pie.","biscuit",{d:-6,hold:2}],
+["The air vent begins to hum. It is close to a tune.","lamp",{fresh:"heat",d:-2}],
+["Somebody says “circle back” before you can.","phone",{worn:"circle",d:3}],
+["Facilities announce that thanking people now requires a form.","paper",{worn:"thank"}],
+["The Wi-Fi improves without warning. Everyone can be heard.","phone",{worn:"mute",d:4}],
+["A spreadsheet is emailed round. It answers every question asked so far.","paper",{worn:"data",d:5}],
+["The spreadsheet is found to be from a different company.","paper",{fresh:"data",d:-6}],
+["Someone sighs. It is unclear who. An inquiry is considered.","cup",{d:-4}]];
+
+const ENDINGS={
+decision:{t:"It is Tuesday",v:"A decision was reached",c:"#ff8a70",x:["The next meeting will be on Tuesday at ten. It is in the diary. It has a colour.","There was a short period of applause, and then the sound of people realising they were free. You had one job, which was to prevent there being a job."],m:"RESOLVED: that the next meeting be held on Tuesday at 10:00. There was no other business. There was no longer any business."},
+booked:{t:"You have accepted the invitation",v:"Ms Flint has booked it",c:"#ff8a70",x:["While you were dealing with the others, Marjorie’s third calendar went unanswered. An invitation has been sent to eight people. Eight have accepted, including you. You do not recall accepting.","It repeats weekly. There is no end date."],m:"Ms Flint informed the meeting that the matter had been dealt with. The meeting asked when. Ms Flint said “during”."},
+graham:{t:"Graham has arrived",v:"Graham decided",c:"#ff8a70",x:["You asked for Graham once too often, and he came. He put down his coat, said “Tuesday”, and picked up his coat.","The matter took four seconds. Graham was in the building for ninety. Several people have asked if he would do their other meetings."],m:"Graham joined the meeting. Graham left the meeting. Between these, the matter was closed."},
+accident:{t:"The meeting has ended",v:"By accident",c:"#f6bd3b",x:["The silence went on slightly too long. Howard said “well”. Dot closed the laptop. Somebody’s chair moved, and then they were all standing, and it could not be undone.","No next meeting was set. No one is responsible for this. Seven people are now in the corridor, in daylight, with the rest of the day in front of them. They are terrified. One of them is holding the plant."],m:"The meeting ended at {t}. This was not on the agenda. The minutes will continue until someone stops them."},
+subs:{t:"Everyone is in a subcommittee",v:"Nothing was decided, in parallel",c:"#8fe0b0",x:["With the seventh subcommittee, the meeting ran out of people. They have taken their cups and gone to separate rooms, each to agree when to meet.","Colin and Dot remain. They are Subcommittee Four. Colin agrees with Dot. Dot is writing that down."],m:"There being more subcommittees than members, the meeting was dissolved into its parts. Each part has requested a room."},
+win:{t:"Nothing was decided",v:"A successful meeting",c:"#8fe0b0",x:["The hour has passed. Eight people have given it their full attention, and the question is in exactly the condition in which it was found.","It was agreed that a further meeting is needed to choose the date. Nobody could say when."],m:"The meeting closed at 11:00 with the question intact. Thanks were given to the table."},
+perfect:{t:"You have been made Chair",v:"An exemplary meeting",c:"#8fe0b0",x:["At no point did a decision come close. Senior people have asked how it was done, and have been told that figures will follow.","You are now Permanent Chair of the Standing Group on Next Steps. There is a badge. It says “Interim”."],m:"The meeting recorded its admiration for whoever had been steering. No one could establish that anyone had."},
+overrun:{t:"The meeting is still going",v:"It has overrun",c:"#8fe0b0",x:["Eleven o’clock came just as a decision was becoming likely, so nobody dared to stop. The next group was let in and given chairs. They have been absorbed.","It is now dark. There are twenty-three people in the room, and one of them has asked what about Tuesday."],m:"The meeting was extended. At 14:00 the meeting was extended. At 19:30 the meeting asked what it was extending."}};
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),R=Math.random,pick=a=>a[Math.floor(R()*a.length)],clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const bags={};
+/* draws from a list without repeats until it is empty */
+function deal(key,list){let b=bags[key];if(!b||!b.length){b=bags[key]=[...list];for(let i=b.length;i>1;){const j=Math.floor(R()*i--);[b[i],b[j]]=[b[j],b[i]]}}return b.pop()}
+
+/* ---------- drawing ---------- */
+const X=[58,168,279,390,501,612,722];
+const LOOK={
+howard:{skin:"#f0c3a0",sh:"#d99f7c",coat:"#31435f",s:1.1,back:"",
+ hair:'<path d="M-26 -98C-31 -112-22 -126-12 -122C-16 -114-22 -110-22 -96ZM26 -98C31 -112 22 -126 12 -122C16 -114 22 -110 22 -96Z" fill="#eef1f2"/>',
+ x:'<path d="M-14 -56L0 -40L14 -56L9 -62H-9Z" fill="#fff"/><path d="M0 -52L-13 -59V-45ZM0 -52L13 -59V-45Z" fill="#d9356b"/><path d="M-13 -78Q0 -86 13 -78Q6 -73 0 -76Q-6 -73 -13 -78" fill="#eef1f2"/>',brow:"#dfe4e6"},
+dot:{skin:"#8a5a3c",sh:"#6f452c",coat:"#f0b43a",s:.96,back:'<circle cx="0" cy="-131" r="15" fill="#241914"/><path d="M-27 -86C-32 -122-14 -127 0 -127S32 -122 27 -86Z" fill="#241914"/>',
+ hair:'<path d="M-25 -97C-24 -122 24 -122 25 -97C14 -110 -14 -110 -25 -97Z" fill="#241914"/><path d="M12 -132L30 -146" stroke="#ff7a3d" stroke-width="4" stroke-linecap="round"/>',
+ x:'<path d="M-10 -58Q0 -44 10 -58" fill="none" stroke="#fff" stroke-width="5"/><g fill="none" stroke="#fff" stroke-width="2"><circle cx="-10" cy="-93" r="8"/><circle cx="10" cy="-93" r="8"/><path d="M-2 -93H2"/></g>',brow:"#241914"},
+trevor:{skin:"#dda57d",sh:"#bf8460",coat:"#3c6ea3",s:1.04,back:"",
+ hair:'<path d="M-27 -101C-28 -127 28 -127 27 -101Z" fill="#e4572e"/><path d="M-30 -103H12Q14 -97 8 -97H-34Q-36 -102 -30 -103" fill="#b8401c"/><path d="M-25 -88C-26 -58-12 -55 0 -55S26 -58 25 -88C20 -76 12 -79 0 -79S-20 -76 -25 -88Z" fill="#6b4226"/>',
+ x:'<path d="M-30 -48L-20 8H-8L-14 -54ZM30 -48L20 8H8L14 -54Z" fill="#ffd23f"/>',brow:"#6b4226"},
+nia:{skin:"#6d432b",sh:"#54311d",coat:"#3fae62",s:.93,back:'<g fill="#17110f"><circle cx="-24" cy="-106" r="17"/><circle cx="24" cy="-106" r="17"/><circle cx="-12" cy="-122" r="17"/><circle cx="12" cy="-122" r="17"/><circle cx="-29" cy="-88" r="13"/><circle cx="29" cy="-88" r="13"/></g>',
+ hair:'<path d="M-24 -101C-20 -120 20 -120 24 -101C12 -109 -12 -109 -24 -101Z" fill="#17110f"/><path d="M-25 -103Q0 -121 25 -103" fill="none" stroke="#ff7a3d" stroke-width="6"/>',
+ x:'<g class="hand"><path d="M36 -20L50 -78" stroke="#3fae62" stroke-width="17" stroke-linecap="round"/><circle cx="52" cy="-90" r="10" fill="#6d432b"/></g><path d="M-9 -56L0 -44L9 -56Z" fill="#fff"/>',brow:"#17110f"},
+beatrix:{skin:"#f6d2b8",sh:"#dfad8d",coat:"#7b3fa0",s:1.02,back:'<path d="M-30 -70C-42 -122-16 -138 4 -136C36 -134 36 -96 30 -70Z" fill="#b23a2a"/>',
+ hair:'<path d="M-26 -94C-26 -130 10 -160 24 -136C32 -122 14 -122 20 -110C24 -102 27 -98 25 -92C14 -100 -8 -98 -26 -94Z" fill="#c9472f"/>',
+ x:'<path d="M-13 -66H13V-54H-13Z" fill="#5f2d80"/><circle cx="-27" cy="-76" r="7" fill="#f6bd3b"/><circle cx="27" cy="-76" r="7" fill="#f6bd3b"/>',brow:"#8a2a1c"},
+marjorie:{skin:"#e9b996",sh:"#cf9670",coat:"#d42f2f",s:1.05,back:'<path d="M-32 -66C-34 -124 -16 -126 0 -126S34 -124 32 -66Z" fill="#7d8a90"/>',
+ hair:'<path d="M-29 -80C-32 -126 32 -126 29 -80C27 -96 24 -104 18 -107H-18C-24 -104 -27 -96 -29 -80Z" fill="#a9b5ba"/>',
+ x:'<path d="M-12 -57L0 -34L12 -57Z" fill="#fff"/><g fill="#fff2" stroke="#1b1b1b" stroke-width="2.6"><path d="M-19 -99H-3V-88Q-11 -83 -19 -88ZM19 -99H3V-88Q11 -83 19 -88Z"/></g>',brow:"#6a767b"},
+colin:{skin:"#f2caa9",sh:"#dba680",coat:"#c9b48a",s:.98,back:"",
+ hair:'<path d="M-26 -90C-30 -104 -25 -112 -21 -111C-23 -103 -22 -96 -22 -90ZM26 -90C30 -104 25 -112 21 -111C23 -103 22 -96 22 -90Z" fill="#8a6238"/><path d="M-8 -121Q2 -131 10 -120" fill="none" stroke="#8a6238" stroke-width="3" stroke-linecap="round"/>',
+ x:'<path d="M-11 -58L0 -20L11 -58Z" fill="#dff0f0"/><path d="M-4 -52H4L6 -26L0 -19L-6 -26Z" fill="#2f8fe0"/><path d="M-12 -79Q0 -85 12 -79Q8 -73 0 -76Q-8 -73 -12 -79" fill="#8a6238"/>',brow:"#8a6238"}};
+function face(l){return `
+<g class="e-idle"><circle cx="-9.500" cy="-93" r="3.400" fill="#1b1512"/><circle cx="9.500" cy="-93" r="3.400" fill="#1b1512"/></g>
+<g class="e-scare"><circle cx="-10" cy="-94" r="8" fill="#fff" stroke="#1b1512"/><circle cx="10" cy="-94" r="8" fill="#fff" stroke="#1b1512"/><circle cx="-10" cy="-93" r="2" fill="#1b1512"/><circle cx="10" cy="-93" r="2" fill="#1b1512"/></g>
+<path d="M-15 -103L-5 -104M5 -104L15 -103" stroke="${l.brow}" stroke-width="3.200" stroke-linecap="round"/>
+<path d="M0 -92Q5 -84 0 -83" fill="none" stroke="${l.sh}" stroke-width="2.600" stroke-linecap="round"/>`}
+const MOUTH='<g fill="none" stroke="#4a1d14" stroke-width="2.800" stroke-linecap="round"><path class="m-idle" d="M-6 -71H6"/><path class="m-happy" d="M-10 -73Q0 -62 10 -73" fill="#fff"/></g><ellipse class="m-talk" cx="0" cy="-70" rx="7" ry="5.500" fill="#4a1d14"/><ellipse class="m-scare" cx="0" cy="-69" rx="6" ry="8" fill="#4a1d14"/>';
+function body(l){return `<g class="bob" style="animation-delay:-${(R()*4).toFixed(2)}s"><g transform="scale(${l.s})">${l.back}
+<path d="M-46 80V24C-48 -38 -34 -54 0 -56C34 -54 48 -38 46 24V80Z" fill="${l.coat}"/><path d="M14 -55C36 -50 48 -36 46 24V80H22V24C28 -10 26 -36 14 -55Z" fill="#0003"/>
+<path d="M-9 -74H9V-55Q0 -47 -9 -55Z" fill="${l.sh}"/><path d="M-25 -96C-25 -118 25 -118 25 -96C25 -74 12 -62 0 -62S-25 -74 -25 -96Z" fill="${l.skin}"/>
+<path d="M12 -111C22 -108 25 -102 25 -96C25 -74 12 -62 0 -62C16 -72 19 -90 12 -111Z" fill="${l.sh}" opacity=".55"/>${face(l)}${l.hair}${l.x}${MOUTH}</g></g>`}
+function calendar(w,h,big){let s=`<g transform="translate(${-w/2},${-h})"><rect width="${w}" height="${h}" rx="4" fill="#fff"/><path d="M0 4Q0 0 4 0H${w-4}Q${w} 0 ${w} 4V${h*.2}H0Z" fill="#ff5a3a"/>`;
+ const cw=w/7,ch=h*.8/5;for(let i=0;i<35;i++){const c=i%7,r=Math.floor(i/7),on=i==15;s+=`<rect x="${c*cw+cw*.14}" y="${h*.2+r*ch+ch*.16}" width="${cw*.72}" height="${ch*.68}" fill="${on?"#f6bd3b":c>4?"#c9d6d8":"#e6eeee"}"/>`}
+ return s+`<circle cx="${cw*1.5}" cy="${h*.2+2.5*ch}" r="${cw*.62}" fill="none" stroke="#d42f2f" stroke-width="${big?5:2.4}"/></g>`}
+const GR={skin:"#e2ab85",sh:"#c4875f",coat:"#1d2a33",s:1.25,back:"",hair:'<path d="M-26 -94C-30 -126 26 -132 27 -96C18 -108 -10 -108 -26 -94Z" fill="#33251c"/>',x:'<path d="M-24 -52L-6 24H-34ZM24 -52L6 24H34Z" fill="#8c6a45"/><path d="M-9 -57L0 -40L9 -57Z" fill="#fff"/>',brow:"#33251c"};
+$("scene").innerHTML=`
+<g><rect x="-900" y="120" width="2600" height="230" fill="#0d464b"/><rect x="-900" y="114" width="2600" height="8" fill="#0a3a3f"/>
+<g transform="translate(40,-190)"><rect x="-8" y="-8" width="236" height="226" fill="#0a3a3f"/><rect id="sky" width="220" height="210" fill="#a9dce6"/><g id="stars" fill="#fff"><circle cx="40" cy="40" r="2.500"/><circle cx="90" cy="70" r="2"/><circle cx="150" cy="30" r="2.500"/><circle cx="190" cy="90" r="2"/><circle cx="60" cy="110" r="2"/></g><g fill="#6fb4c2"><path d="M0 210V130H40V100H78V150H110V84H150V140H186V116H220V210Z"/></g><path d="M0 0H70L0 120Z" fill="#fff5"/><path d="M110 0V210M0 104H220" stroke="#e8f2f2" stroke-width="7"/><rect width="220" height="210" fill="none" stroke="#e8f2f2" stroke-width="9"/><rect x="-12" y="208" width="244" height="13" fill="#e8f2f2"/>
+<g id="pigeon" transform="translate(166,206)"><path d="M-30 -8C-20 -34 6 -36 14 -46C20 -58 36 -54 34 -42C32 -24 20 -6 -2 -4Z" fill="#8492a6"/><path d="M34 -46L44 -42L34 -40Z" fill="#ff7a3d"/><circle cx="26" cy="-46" r="2.400"/><path d="M2 -4V2M10 -5V2" stroke="#ff7a3d" stroke-width="3"/><path d="M-24 -12C-10 -28 6 -26 12 -18C4 -10 -10 -8 -24 -12Z" fill="#5d6a7e"/></g></g>
+<g transform="translate(330,-170)"><rect width="270" height="168" rx="4" fill="#dfeaea"/><rect x="7" y="7" width="256" height="154" fill="#fff"/><text x="24" y="46" font-family="Archivo,Arial" font-weight="700" font-size="22" fill="#12575c">Next meeting:</text><text id="wb" x="24" y="104" font-family="Archivo,Arial" font-weight="800" font-size="42" fill="#d42f2f"></text><path d="M24 118H240" stroke="#9fb3b4" stroke-width="3"/><path d="M150 140Q190 126 236 142" stroke="#dbe6e6" stroke-width="10" fill="none"/><rect x="60" y="163" width="150" height="9" fill="#b7c8c9"/></g>
+<g transform="translate(690,-110)"><circle r="40" fill="#e8f2f2"/><circle r="33" fill="#fff"/><path id="hm" d="M0 0V-25" stroke="#0b2225" stroke-width="4" stroke-linecap="round"/><path id="hh" d="M0 0V-16" stroke="#0b2225" stroke-width="6" stroke-linecap="round" transform="rotate(300)"/></g>
+<g transform="translate(-70,120)"><path d="M0 0C-50 -60 -40 -110 -10 -130C-10 -80 0 -60 4 0ZM4 0C10 -70 40 -100 66 -100C60 -60 30 -30 8 0ZM0 0C-30 -30 -70 -34 -84 -20C-60 0 -30 6 0 4Z" fill="#2f8a57"/><path d="M4 0C10 -70 40 -100 66 -100C40 -60 20 -30 8 0Z" fill="#236b43"/><path d="M-34 0H38L30 80H-26Z" fill="#cf8a4e"/></g>
+<g transform="translate(850,120)"><rect x="-10" y="-260" width="170" height="380" fill="#0a3a3f"/><rect y="-250" width="150" height="370" fill="#cf8a4e"/><rect x="24" y="-220" width="102" height="140" fill="#a9dce6"/><circle cx="130" cy="-50" r="8" fill="#f6bd3b"/></g>
+<g id="balloon" transform="translate(300,-10)"><path d="M0 44Q8 70 -4 96" stroke="#fff8" stroke-width="2" fill="none"/><path d="M0 44C-34 20 -30 -28 0 -28S34 20 0 44Z" fill="#ff5a3a"/><path d="M8 -22C30 -14 24 26 2 42C16 20 18 0 8 -22Z" fill="#0002"/><path d="M-5 50L0 42L5 50Z" fill="#d42f2f"/></g>
+<g id="bigcal" transform="translate(465,118)">${calendar(300,300,1)}</g></g>
+<g id="graham" transform="translate(445,176)">${body(GR)}</g>
+<g id="ppl">${PEOPLE.map((p,i)=>`<g class="c" id="c-${p.id}" data-i="${p.id}" tabindex="0" role="button" aria-label="${p.n}, ${p.r}" transform="translate(${X[i]},${i%2?232:226})"><g class="lift"><ellipse class="halo" cx="0" cy="-70" rx="66" ry="92" fill="#fff"/>${body(LOOK[p.id])}<rect x="-52" y="-150" width="104" height="170" fill="transparent"/><g class="badge" transform="translate(0,-168)"><path d="M-9 14L0 28L9 14Z" fill="#fff"/><circle r="21" fill="#fff"/><circle class="bk" r="15" fill="#000"/><circle class="br" r="18" fill="none" stroke="#0b2225" stroke-width="5" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90)"/><path d="M0 -7V2M0 7V7.500" stroke="#fff" stroke-width="4.500" stroke-linecap="round"/></g></g></g>`).join("")}
+<g id="cal" transform="translate(612,240)" style="pointer-events:none"></g></g>
+<g style="pointer-events:none"><path d="M-900 236H1700V262H-900Z" fill="#e3a567"/><path d="M-900 262H1700V600H-900Z" fill="#cf8a4e"/><path d="M-900 262H1700V270H-900Z" fill="#a9683a"/><path d="M-300 296Q200 284 700 300T1500 292M-300 318Q300 308 900 320" stroke="#b87843" stroke-width="3" fill="none"/>
+<g transform="translate(168,250)"><path d="M-30 -24H30L34 2H-34Z" fill="#c9d6d8"/><path d="M-26 -20H26L29 -2H-29Z" fill="#8fa3a6"/><rect x="-38" y="1" width="76" height="5" rx="2" fill="#e8f2f2"/></g>
+${[[92,"#fff"],[330,"#ff5a3a"],[560,"#fff"],[752,"#f6bd3b"]].map(([x,c])=>`<g transform="translate(${x},252)"><ellipse cx="4" cy="3" rx="18" ry="4" fill="#0002"/><path d="M-11 -20H11L9 2H-9Z" fill="${c}"/><path d="M11 -16Q21 -14 11 -4" fill="none" stroke="${c}" stroke-width="4"/><ellipse cy="-20" rx="11" ry="3" fill="#4a2a17"/></g>`).join("")}
+<g fill="#fff"><path d="M232 244H282L290 256H228Z"/><path d="M420 246H466L470 257H414Z"/><path d="M660 244H706L716 256H662Z"/></g><path d="M240 249H276M428 251H458M672 249H700" stroke="#9fb3b4" stroke-width="2"/>
+<g id="biscuits" transform="translate(390,252)"><ellipse cy="2" rx="46" ry="9" fill="#e8f2f2"/><g fill="#a9683a"><circle cx="-20" cy="-5" r="10"/><circle cx="2" cy="-8" r="10"/><circle cx="22" cy="-5" r="10"/></g><g fill="#4a2a17"><circle cx="-22" cy="-7" r="2"/><circle cx="-16" cy="-3" r="2"/><circle cx="0" cy="-11" r="2"/><circle cx="5" cy="-6" r="2"/><circle cx="20" cy="-7" r="2"/><circle cx="25" cy="-2" r="2"/></g></g></g>
+<rect id="dim" x="-900" y="-900" width="2600" height="1600" fill="#04181c"/>`;
+const ICON={biscuit:'<circle cx="15" cy="15" r="12" fill="#a9683a"/><g fill="#4a2a17"><circle cx="11" cy="11" r="2"/><circle cx="19" cy="13" r="2"/><circle cx="13" cy="19" r="2"/><circle cx="20" cy="20" r="1.500"/></g>',
+pigeon:'<path d="M2 24C6 12 16 12 19 7C22 2 28 5 26 10C25 18 20 25 12 26Z" fill="#5d6a7e"/><path d="M26 7L30 9L26 11Z" fill="#d42f2f"/>',
+lamp:'<path d="M8 4H22L27 16H3Z" fill="#0b2225"/><path d="M15 16V26M9 26H21" stroke="#0b2225" stroke-width="3"/>',
+phone:'<rect x="8" y="2" width="14" height="26" rx="3" fill="#0b2225"/><rect x="10" y="5" width="10" height="18" fill="#a9dce6"/>',
+door:'<rect x="6" y="2" width="18" height="27" fill="#a9683a"/><circle cx="20" cy="16" r="2" fill="#0b2225"/>',
+plant:'<path d="M15 18C4 14 5 5 8 2C13 6 15 10 15 18C16 9 22 5 27 6C25 13 21 17 15 18Z" fill="#236b43"/><path d="M8 18H22L20 28H10Z" fill="#8c4a22"/>',
+paper:'<path d="M6 2H19L25 8V28H6Z" fill="#fff"/><path d="M10 12H21M10 17H21M10 22H17" stroke="#0b2225" stroke-width="2"/>',
+cup:'<path d="M5 8H21L19 26H7Z" fill="#fff"/><path d="M21 11Q28 13 20 20" fill="none" stroke="#fff" stroke-width="3"/><ellipse cx="13" cy="8" rx="8" ry="2.500" fill="#4a2a17"/>',
+chair:'<path d="M9 2H21V14H9Z" fill="#12575c"/><path d="M6 15H24V19H6Z" fill="#0b2225"/><path d="M15 19V25M8 28L15 24L22 28" stroke="#0b2225" stroke-width="2.500" fill="none"/>',
+clock:'<circle cx="15" cy="15" r="13" fill="#fff"/><path d="M15 7V15L20 18" stroke="#0b2225" stroke-width="2.500" fill="none"/>',
+balloon:'<path d="M15 21C5 14 7 2 15 2S25 14 15 21Z" fill="#d42f2f"/><path d="M15 21Q18 25 14 29" stroke="#0b2225" stroke-width="1.500" fill="none"/>'};
+
+/* ---------- sound ---------- */
+let ac=null,muted=false;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+muted=store.get("meeting-mute")==="1";
+function wake(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume()}catch(e){ac=null}}
+function tone(f,t,v,type,to,at){if(!ac||muted)return;try{const n=ac.currentTime+(at||0),o=ac.createOscillator(),g=ac.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(to,n+t);g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(v,n+.006);g.gain.exponentialRampToValueAtTime(.0001,n+t);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+t+.02)}catch(e){}}
+const SFX={key(){tone(1500+R()*700,.018,.018,"square")},speak(i){for(let j=0;j<4;j++)tone(150+i*32+R()*40,.075,.05,"triangle",130+i*30,j*.09)},good(){tone(420,.09,.09,"triangle",300);tone(300,.16,.08,"triangle",210,.09)},timed(){tone(520,.08,.09,"triangle");tone(390,.08,.09,"triangle",0,.08);tone(260,.22,.09,"triangle",0,.16)},bad(){tone(190,.22,.11,"sawtooth",150)},land(){tone(660,.1,.08,"sine");tone(880,.24,.08,"sine",0,.1)},event(){tone(980,.05,.06,"sine");tone(740,.12,.06,"sine",0,.07)},end(w){(w?[262,330,392,523]:[392,370,349,262]).forEach((f,i)=>tone(f,.34,.09,"triangle",0,i*.17))}};
+function muteIcon(){$("bmute").innerHTML=`<svg viewBox="0 0 24 24"><path d="M4 9.500H8L13 5V19L8 14.500H4Z"/>${muted?'<path d="M17 9.500L21.500 14.500M21.500 9.500L17 14.500"/>':'<path d="M16.500 9Q18.500 12 16.500 15M19 6.500Q22.500 12 19 17.500"/>'}</svg>`;$("bmute").setAttribute("aria-label",muted?"Turn sound on":"Mute sound")}
+
+/* ---------- state ---------- */
+const HOUR=158,SPM=HOUR/60; /* seconds of play in the hour, seconds per meeting minute */
+let S=null,running=false,paused=false,last=0;
+const P=id=>PEOPLE.find(p=>p.id===id),M=id=>MOVES.find(m=>m.id===id);
+let found=[];try{found=JSON.parse(store.get("meeting-endings")||"[]").filter(k=>ENDINGS[k])}catch(e){found=[]}
+function fresh(){return{t:0,danger:28,peak:28,rem:[],focus:null,pips:Object.fromEntries(MOVES.map(m=>[m.id,3])),re:Object.fromEntries(MOVES.map(m=>[m.id,0])),next:1,marj:15,ev:13,hold:0,sil:0,subs:0,pin:0,graham:0,booked:0,calN:0,niaLast:null,said:0,done:0,landed:0,timed:0,over:null,evs:[...EVENTS].sort(()=>R()-.5),evn:0,youT:0,evT:0,uid:0}}
+const clockAt=t=>{const m=Math.min(60,Math.floor(t/SPM));return m>=60?"11:00":"10:"+String(m).padStart(2,"0")};
+
+/* ---------- minutes, typed live ---------- */
+let q=[],cur=null,tick=0;
+function minute(txt){q.push([clockAt(S?S.t:0),txt])}
+function type(dt){if(!cur){if(!q.length)return;const[t,x]=q.shift(),p=document.createElement("p"),b=document.createElement("b"),s=document.createElement("span");b.textContent=t;p.append(b,s);$("mins").append(p);p.className="cur";cur={p,s,x,i:0}}
+ cur.i+=dt*(58+q.length*90);const n=Math.min(cur.x.length,Math.floor(cur.i));if(n!==cur.s.textContent.length){cur.s.textContent=cur.x.slice(0,n);if((tick++)%4===0)SFX.key();if(innerWidth>=900||!document.body.classList.contains("over"))$("mins").scrollTop=1e6}
+ if(n>=cur.x.length){cur.p.className="";cur=null}}
+function flush(){while(q.length||cur)type(99)}
+
+/* ---------- play ---------- */
+const fillIn=(s,r)=>s.replace(/\{N\}/g,r?P(r.who).m:"The speaker").replace(/\{W\}/g,r&&r.w?r.w:"Tuesday").replace(/\{S1\}/g,S.subs+1).replace(/\{S\}/g,S.subs).replace(/\{P\}/g,ord(S.pin)).replace(/\{t\}/g,clockAt(S.t)).replace(/^./,c=>c.toUpperCase());
+const ord=n=>["first","first","second","third","fourth","fifth","sixth","seventh","eighth","ninth","tenth"][n]||"latest";
+function move(d){S.danger=clamp(S.danger+d,0,100);S.peak=Math.max(S.peak,S.danger)}
+function spawn(who){const prog=S.t/HOUR,busy=S.rem.map(r=>r.who);
+ if(!who){const pool=PEOPLE.filter(p=>p.id!=="marjorie"&&!busy.includes(p.id)&&p.id!==S.prev).map(p=>p.id);who=S.said<1?"nia":pick(pool)}
+ if(busy.includes(who))return;
+ let r;if(who==="marjorie"){r=S.calN<REMARKS.marjorie.length?REMARKS.marjorie[S.calN]:deal("marjorie",REMARKS.marjorie);S.calN++}else r=deal(who,REMARKS[who]);
+ if(S.said<2)for(let i=0;i<9&&r[0]==="T";i++)r=deal(who,REMARKS[who]);
+ let ttl=r[0]==="T"?6:9.2-2.6*prog;if(who==="marjorie")ttl-=.9;if(who==="howard"&&prog>.7)ttl-=1.1;if(S.said<2)ttl=14;
+ const o={id:++S.uid,who,k:r[0],x:r[1],w:r[2]||"Tuesday",ttl,left:ttl,tut:S.said<2};S.prev=who;S.rem.push(o);S.said++;move(WEIGHT[o.k]);
+ if(!S.focus)S.focus=o.id;SFX.speak(PEOPLE.findIndex(p=>p.id===who));
+ if(who==="marjorie"){const n=Math.min(S.calN,6),w=[0,46,66,88,112,138,165][n];$("cal").innerHTML=calendar(w,w*.8,n>3);$("cal").classList.add("up")}
+ paint();check()}
+function drop(r){S.rem=S.rem.filter(o=>o!==r);if(r.who==="marjorie")$("cal").classList.remove("up");if(S.focus===r.id){const n=[...S.rem].sort((a,b)=>a.left-b.left)[0];S.focus=n?n.id:null}}
+function land(r){drop(r);const topic=fillIn(deal("t"+r.k,TOPIC[r.k]),r);
+ if(r.k==="T"){move(-6);S.tang=(S.tang||0)+1;minute(topic+" "+fillIn(deal("trun",TRUN),r));SFX.good();return paint(),check()}
+ S.landed++;move(WEIGHT[r.k]+1);let x=topic+" "+deal("land",LANDED);
+ if(r.who==="marjorie"){S.booked++;x+=S.booked<3?` Ms Flint made a small tick. That is ${S.booked===1?"one":"two"}.`:""}
+ else if(r.who!=="colin"&&!S.rem.some(o=>o.who==="colin")){move(2);x+=" "+SECOND}
+ minute(x);SFX.land();you("",`${P(r.who).n.split(" ")[0]} was taken seriously.`,1);paint();check()}
+function use(id){if(!S||S.over||paused||!running)return;const m=M(id),r=S.rem.find(o=>o.id===S.focus);
+ const p=S.pips[id];S.pips[id]=Math.max(0,p-1);S.re[id]=0;
+ const line0=id==="graham"?m.say[Math.min(S.graham,3)]:deal("s"+id,m.say),line=fillIn(line0,r);
+ if(id==="graham"){S.graham++;if(S.graham>=4){you(line,"The door opens.",1);return finish("graham")}}
+ if(!r){move(6);S.sil=0;minute(deal("fill",FILL));you(line,"That broke the silence.",0);SFX.bad();paint();return check()}
+ drop(r);const topic=fillIn(deal("t"+r.k,TOPIC[r.k]),r),timed=r.left/r.ttl<=.35,wt=WEIGHT[r.k];
+ if(r.k==="T"){move(7);minute(fillIn(deal("tcut",TCUT),r));you(line,"You interrupted a tangent.",1);SFX.bad();paint();return check()}
+ const same=r.who==="nia"&&S.niaLast===id;if(r.who==="nia")S.niaLast=id;
+ const fits=id==="graham"||m.k.includes(r.k);
+ if(id==="sub")S.subs++;if(id==="circle")S.pin++;
+ if(!fits||same){move(wt*.6);minute(topic+" "+(same?NIAOLD:fillIn(deal("wrong",WRONG),r)));you(line,same?"Nia was ready for that.":"That did not stop it.",1);SFX.bad()}
+ else if(p===0){move(3);minute(topic+" "+deal("worn",WORN));you(line,"Worn out.",1);SFX.bad()}
+ else{const d=(id==="graham"?wt+1:p===3?wt+2:p===2?wt+.5:wt*.5)+(timed?3:0);move(-d);S.done++;if(timed)S.timed++;
+  minute(topic+" "+fillIn(id==="graham"?m.min[Math.min(S.graham-1,3)]:deal("m"+id,m.min),r));you(line,timed?deal("timed",TIMED):p===1?"Only just.":"It passed.",0);timed?SFX.timed():SFX.good()}
+ S.next=Math.min(S.next,2.4);
+ if(S.subs>=7)return finish("subs");
+ paint();check()}
+function you(line,out,bad){const e=$("you");e.textContent=line?`“${line}” `:"";const b=document.createElement("b");b.textContent=out;e.append(b);e.className=bad?"bad":"";S.youT=2.6}
+function event(){const e=S.evs[S.evn++];if(!e)return;const[x,ic,f]=e;
+ if(f.d)move(f.d);if(f.hold)S.hold=Math.max(S.hold,f.hold);if(f.fresh)S.pips[f.fresh]=3;if(f.worn){S.pips[f.worn]=0;S.re[f.worn]=0}
+ if(f.clock)S.t=clamp(S.t+f.clock*SPM,0,HOUR);
+ if(f.prop){$(f.prop).classList.add("up");S.prop=f.prop}if(f.dim)$("room").classList.add("dim");
+ $("ev").innerHTML=`<svg viewBox="0 0 30 30">${ICON[ic]}</svg><span></span>`;$("ev").lastChild.textContent=x+(f.fresh?` “${M(f.fresh).t.replace(/[“”]/g,"")}” is fresh again.`:f.worn?` “${M(f.worn).t.replace(/[“”]/g,"")}” is worn out.`:"");
+ $("ev").className="";S.evT=4.6;minute(x);SFX.event();paint();check()}
+function check(){if(S.over)return;if(S.booked>=3)return finish("booked");if(S.danger>=100)return finish("decision")}
+function step(dt){if(!S||S.over)return;
+ const h=S.hold>0;S.hold=Math.max(0,S.hold-dt);S.t+=dt;if(S.said>2)move(.12*dt);
+ if(!h)for(const r of[...S.rem]){r.left-=dt;if(r.left<=0){land(r);if(S.over)return}}
+ for(const m of MOVES)if(m.id!=="graham"&&S.pips[m.id]<3){S.re[m.id]+=dt;if(S.re[m.id]>=19){S.re[m.id]=0;S.pips[m.id]++;paint()}}
+ S.next-=h?0:dt;S.marj-=h?0:dt;S.ev-=dt;
+ const prog=S.t/HOUR,max=S.said<3?1:prog>.55?3:2;
+ if(S.marj<=0){if(S.rem.length<3){S.marj=17-5*prog;spawn("marjorie");if(S.over)return}else S.marj=1}
+ if(S.next<=0&&S.rem.length<max){S.next=(5.4-1.7*prog)*(.8+R()*.4);spawn();if(S.over)return}
+ if(S.ev<=0){S.ev=11.500+R()*3;event();if(S.over)return}
+ if(S.danger<=7){S.sil+=dt;if(S.sil>=8)return finish("accident")}else S.sil=Math.max(0,S.sil-dt*2);
+ if(S.youT>0&&(S.youT-=dt)<=0)$("you").classList.add("gone");
+ if(S.evT>0&&(S.evT-=dt)<=0){$("ev").classList.add("gone");if(S.prop)$(S.prop).classList.remove("up");S.prop=null;$("room").classList.remove("dim")}
+ if(S.t>=HOUR)return finish(S.danger>=65?"overrun":S.peak<56?"perfect":"win")}
+
+/* ---------- display ---------- */
+$("tiles").innerHTML=[..."TUESDAY"].map(c=>`<i><span>${c}</span></i>`).join("");
+$("moves").innerHTML=MOVES.map((m,i)=>`<button id="mv-${m.id}" data-m="${m.id}"><strong>${m.t}</strong><small>${m.k?[...m.k].map(k=>`<span style="--k:var(--${k})">${KINDS[k]}</span>`).join(""):`<em style="font-style:normal" id="gs"></em>`}</small><div class="pips"><i></i><i></i><i></i></div></button>`).join("");
+const tiles=[...$("tiles").children];
+function paint(){if(!S)return;
+ for(const m of MOVES){const b=$("mv-"+m.id),p=m.id==="graham"?3-Math.min(3,S.graham):S.pips[m.id];b.className="p"+p;[...b.lastChild.children].forEach((e,i)=>e.className=i>=3-p?"f":"");
+  b.setAttribute("aria-label",`${m.t}. ${m.k?"Works on "+[...m.k].map(k=>KINDS[k]).join(" and "):GRAHAM[Math.min(3,S.graham)]}. Freshness ${p} of 3.`)}
+ $("gs").textContent=GRAHAM[Math.min(3,S.graham)];
+ const f=S.rem.find(o=>o.id===S.focus);
+ for(const p of PEOPLE){const g=$("c-"+p.id),r=S.rem.find(o=>o.who===p.id);g.classList.toggle("talk",!!r&&!S.over);g.classList.toggle("focus",!!r&&r===f);g.classList.toggle("wait",!!r&&r!==f&&!S.over);if(r)g.querySelector(".bk").setAttribute("fill",getComputedStyle(document.documentElement).getPropertyValue("--"+r.k).trim())}
+ if(f&&f.tut&&f.k!=="T")for(const m of MOVES)if(m.k.includes(f.k))$("mv-"+m.id).classList.add("hint");
+ const say=$("say");say.hidden=!!S.over;
+ if(f){say.className="";say.style.setProperty("--k",`var(--${f.k})`);$("wn").textContent=`${P(f.who).n}, ${P(f.who).r}`;$("tg").textContent=KINDS[f.k];$("tg").hidden=false;$("line").textContent=f.x;$("bar").hidden=false;$("bar").lastChild.hidden=f.k==="T";
+  const a=$("c-"+f.who).getBoundingClientRect(),b=say.getBoundingClientRect();if(b.width)say.style.setProperty("--tx",clamp(a.left+a.width/2-b.left,20,b.width-20)+"px")}
+ live()}
+let lw="";
+function live(){const f=S.rem.find(o=>o.id===S.focus),d=S.danger;
+ $("time").textContent=clockAt(S.t);$("left").textContent=Math.max(0,60-Math.floor(S.t/SPM))+" min left";
+ tiles.forEach((e,i)=>{const v=clamp(d/100*7-i,0,1);e.style.setProperty("--f",v);e.classList.toggle("on",v>=.5)});
+ $("word").textContent=d<=7?"Silence":d<30?"Remote":d<50?"Possible":d<70?"Likely":d<86?"Probable":"Imminent";$("tiles").setAttribute("aria-valuenow",Math.round(d));
+ $("wb").textContent="TUESDAY".slice(0,Math.round(d/100*7));
+ $("hm").setAttribute("transform",`rotate(${S.t/HOUR*360})`);$("hh").setAttribute("transform",`rotate(${300+S.t/HOUR*30})`);
+ const sil=d<=7&&!S.over;
+ if(f){$("fill").style.transform=`scaleX(${clamp(f.left/f.ttl,0,1)})`}
+ else if(!S.over){const s=$("say"),c=sil?"sil":"quiet";s.className=c==="sil"?"quiet sil":"quiet";$("tg").hidden=true;$("bar").hidden=true;$("wn").textContent=sil?"Total silence":"A pause";$("line").textContent=sil?`The meeting may end by accident in ${Math.max(1,Math.ceil(8-S.sil))}. Say anything.`:"Papers are straightened."}
+ if(sil&&f)$("wn").textContent=`Nearly silent. The meeting may end in ${Math.max(1,Math.ceil(8-S.sil))}.`;
+ else if(f)$("wn").textContent=`${P(f.who).n}, ${P(f.who).r}`;
+ for(const r of S.rem)if(r!==f)$("c-"+r.who).querySelector(".br").setAttribute("stroke-dasharray",`${clamp(r.left/r.ttl*100,0,100)} 100`);
+ for(const p of PEOPLE)$("c-"+p.id).classList.toggle("scare",S.over?["accident"].includes(S.over):sil&&S.sil>2)}
+
+/* ---------- beginning and end ---------- */
+function clearScene(){for(const i of["cal","graham","pigeon","biscuits","balloon","bigcal"])$(i).classList.remove("up");$("room").className="";for(const p of PEOPLE){const g=$("c-"+p.id);g.setAttribute("class","c");g.firstChild.style.transform=""}$("you").className=$("ev").className="gone"}
+function begin(){wake();clearScene();for(const k in bags)delete bags[k];S=fresh();q=[];cur=null;[...$("mins").children].forEach(e=>e.id!=="mh"&&e.remove());
+ document.body.className="";$("start").hidden=$("end").hidden=true;$("moves").hidden=false;$("say").hidden=false;$("pause").hidden=true;paused=false;running=true;last=0;scrollTo(0,0);
+ minute("Present: Mr Pell (Chair), Ms Winslow (minutes), Mr Oakes, Ms Croft, Ms Lund, Ms Flint, Mr Peabody, and you. Apologies: Graham.");paint();SFX.event()}
+function finish(k){if(S.over)return;S.over=k;running=false;const E=ENDINGS[k],win=!["decision","booked","graham"].includes(k);
+ minute(E.m.replace("{t}",clockAt(S.t)));clearScene();S.rem=[];S.focus=null;
+ const isNew=!found.includes(k);if(isNew){found.push(k);store.set("meeting-endings",JSON.stringify(found))}
+ for(const p of PEOPLE){const g=$("c-"+p.id);if(k==="accident"){g.classList.add("scare");g.firstChild.style.transform="translateY(-26px)"}else if(k==="subs"&&!["dot","colin"].includes(p.id))g.classList.add("away");else if(["decision","booked","graham"].includes(k))g.classList.add("happy")}
+ if(k==="graham")$("graham").classList.add("up");if(k==="booked"||k==="decision")$("bigcal").classList.add("up");if(k==="overrun")$("room").classList.add("night");
+ paint();$("say").hidden=true;if(["decision","graham","booked"].includes(k))$("wb").textContent="TUESDAY";
+ document.body.className="over";$("moves").hidden=true;const e=$("end");e.hidden=false;
+ e.innerHTML=`<span class="verdict" style="--v:${E.c}">${E.v}</span><h2>${E.t}</h2>${E.x.map(x=>`<p class="lead">${x}</p>`).join("")}
+<div id="stats">${[[S.done,"useful remarks prevented"],[S.landed,"taken seriously anyway"],[Math.round(S.peak)+"%","highest danger of a decision"],[S.subs,S.subs===1?"subcommittee formed":"subcommittees formed"]].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join("")}</div>
+<div class="row"><button class="go" id="bagain">Hold another meeting</button><button class="alt" id="bcopy">Copy the minutes</button></div>
+<p id="found"><b>Outcomes recorded: ${found.length} of ${Object.keys(ENDINGS).length}</b>${Object.keys(ENDINGS).map(i=>found.includes(i)?`<span>${ENDINGS[i].t}</span>`:`<span class="no">To be confirmed</span>`).join("")}</p>`;
+ $("bagain").onclick=begin;$("bcopy").onclick=async()=>{flush();const t=[...$("mins").children].map(p=>p.id==="mh"?p.textContent+"\n":p.firstChild.textContent+"  "+p.lastChild.textContent).join("\n");try{await navigator.clipboard.writeText(t);$("bcopy").textContent="Minutes copied"}catch(x){$("bcopy").textContent="Could not copy"}};
+ SFX.end(win);scrollTo(0,0);setTimeout(()=>{if(S&&S.over===k)flush()},9000)}
+function pause(on){if(!running||S.over)return;paused=on;$("pause").hidden=!on;if(on)$("bresume").focus({preventScroll:true})}
+
+/* ---------- hands ---------- */
+$("moves").addEventListener("click",e=>{const b=e.target.closest("button");if(b)use(b.dataset.m)});
+const aim=id=>{if(!S||S.over)return;const r=S.rem.find(o=>o.who===id);if(r){S.focus=r.id;paint()}};
+$("ppl").addEventListener("click",e=>{const g=e.target.closest(".c");if(g)aim(g.dataset.i)});
+$("ppl").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const g=e.target.closest(".c");if(g){e.preventDefault();aim(g.dataset.i)}}});
+$("bstart").onclick=begin;$("bpause").onclick=()=>pause(!paused);$("bresume").onclick=()=>{wake();pause(false)};
+$("bmute").onclick=()=>{muted=!muted;store.set("meeting-mute",muted?"1":"0");wake();muteIcon()};
+addEventListener("keydown",e=>{if(e.metaKey||e.ctrlKey||e.altKey||!S||S.over||e.repeat)return;const n="1234567890".indexOf(e.key);if(n>=0)use(MOVES[n].id);else if(e.key==="p"||e.key==="Escape")pause(!paused);else if(e.key==="m")$("bmute").click();else if((e.key==="ArrowRight"||e.key==="ArrowLeft")&&S.rem.length){e.preventDefault();const i=S.rem.findIndex(o=>o.id===S.focus);S.focus=S.rem[(i+(e.key==="ArrowRight"?1:S.rem.length-1))%S.rem.length].id;paint()}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pause(true)});
+muteIcon();if(found.length)$("seen").textContent=`Outcomes recorded so far: ${found.length} of 8`;
+function frame(t){const dt=last?Math.min(.1,(t-last)/1000):0;last=t;if(S){if(running&&!paused){step(dt);if(!S.over)live()}if(!paused)type(dt)}requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+window.theMeeting={get S(){return S},step,use,aim,begin,finish};
+}
+</script>
+</body>
+</html>

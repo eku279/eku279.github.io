@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://eku279.github.io/silly/snail-racing-manager/">
+<title>Snail Racing Manager</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--green:#0f4a2c;--deep:#0a3520;--leaf:#8ed04b;--ink:#10231a;--paper:#fff;--mist:#eef6e6;--red:#d7262b;--sun:#ffd75e;--stone:#ead9b8;--line:#cfdcc4}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--green);color:var(--ink);font:16px/1.5 Barlow,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3,.num{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;line-height:1.05;margin:0;font-weight:700}
+h1,h2{font-style:italic;font-weight:800;letter-spacing:-.005em}
+p{margin:0}
+button{font:600 16px/1.2 Barlow,Arial,sans-serif;color:inherit;border:0;border-radius:8px;min-height:44px;padding:8px 14px;cursor:pointer;background:var(--mist);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.5;cursor:default}
+.go{background:var(--red);color:#fff;font-weight:700}
+.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+#app{min-height:100%;display:flex;flex-direction:column}
+#app>*{flex:1 0 auto}
+svg{display:block}
+
+/* title */
+.title{display:flex;flex-direction:column;min-height:560px;color:#fff;background:var(--green)}
+.stage{position:relative;flex:1;overflow:hidden;min-height:430px}
+.stage>.bg{position:absolute;inset:0;width:100%;height:100%}
+.title header{position:relative;padding:clamp(24px,6vh,64px) max(6vw,20px) 0;max-width:1240px;width:100%;margin:0 auto;color:var(--deep)}
+.title h1{font-size:clamp(54px,14vw,116px);line-height:.88;max-width:6.4em}
+.title header p{font-size:clamp(17px,2vw,21px);max-width:24em;margin-top:14px;font-weight:500}
+.title .hero{position:absolute;width:min(84vw,560px);left:50%;bottom:4%;transform:translateX(-50%)}
+.title footer{padding:18px max(6vw,20px) 22px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:center}
+.title footer .go{font-size:20px;min-height:56px;padding:10px 28px}
+.title footer p{flex-basis:100%;text-align:center;font-size:15px}
+@media(min-width:760px){.title .hero{left:auto;right:4vw;transform:none;bottom:3%;width:min(50vw,680px,92vh)}.title footer{justify-content:flex-start;max-width:1240px;width:100%;margin:0 auto}.title footer p{flex-basis:auto;text-align:left}}
+
+/* setup */
+.setup{display:flex;flex-direction:column;background:var(--green);color:#fff}
+.setup .top{max-width:1240px;width:100%;margin:0 auto;padding:18px max(4vw,16px) 0}
+.steps{display:flex;gap:6px;margin-bottom:16px}
+.steps span{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.22)}
+.steps span.on{background:var(--leaf)}
+.setup h2{font-size:clamp(34px,6vw,52px)}
+.setup .top p{margin-top:8px;max-width:44em;color:#dcebd3}
+.cards{list-style:none;margin:18px auto 0;padding:4px max(4vw,16px) 16px;max-width:1240px;width:100%;display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.card{background:#fff;color:var(--ink);border-radius:12px;display:grid;grid-template-columns:92px minmax(0,1fr);gap:4px 14px;padding:14px;text-align:left;width:100%;height:100%;align-content:start;font-weight:400;align-items:start}
+.card>svg{grid-row:1/4;width:92px;height:auto}
+.card h3{font-size:25px}
+.card small{font-size:14px;color:#3b5a48;font-weight:600;line-height:1.35}
+.card p{font-size:15px;line-height:1.4}
+@media(hover:hover){.card:hover{background:var(--mist)}}
+.car{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:18px max(4vw,16px) 8px;margin:0;list-style:none;scrollbar-width:none;max-width:100%}
+.car::-webkit-scrollbar{display:none}
+.car li{flex:0 0 min(84vw,370px);scroll-snap-align:center;background:#fff;color:var(--ink);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.car .pic{padding:14px 26px 0;height:170px;display:flex;align-items:flex-end;justify-content:center;background:linear-gradient(#ffe9a6,#ffd9a0 78%,#d9c295 78%)}
+.car .pic svg{width:min(210px,80%)}
+.car .txt{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.car h3{font-size:32px}
+.car .txt small{font-size:14px;font-weight:600;color:#3b5a48}
+.car ul{margin:0;padding:0 0 0 18px;font-size:15px;line-height:1.4}
+.car li li{all:revert;margin-bottom:4px}
+.car blockquote{margin:0;font-size:15px;line-height:1.4;background:var(--mist);padding:10px 12px;border-radius:8px}
+.car .go{margin-top:auto}
+.nav button:not(.ghost){color:var(--ink)}
+.nav{display:flex;gap:10px;justify-content:center;padding:10px 16px 24px}
+.sheet{max-width:1000px;width:100%;margin:18px auto 24px;padding:0 max(4vw,16px)}
+.sheet .in{background:#fff;color:var(--ink);border-radius:14px;overflow:hidden;display:grid}
+.sheet .pic{background:linear-gradient(#ffe9a6,#ffd9a0 80%,#d9c295 80%);display:grid;place-items:end center;padding:20px 20px 12px}
+.sheet .pic svg{width:min(290px,76%)}
+.sheet dl{margin:0;padding:18px;display:grid;grid-template-columns:84px minmax(0,1fr);gap:8px 12px;font-size:15px;line-height:1.4}
+.sheet dt{font-weight:700}.sheet dd{margin:0}
+.sheet .act{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.sheet .act .go{flex:1 1 220px;min-height:54px;font-size:18px}
+@media(min-width:800px){.sheet .in{grid-template-columns:1fr 1.1fr}}
+
+/* race */
+.race{position:fixed;inset:0;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;background:var(--deep);color:#fff}
+.bar{display:flex;align-items:center;gap:8px;padding:6px 10px 6px 14px}
+.bar .num{font-size:28px;font-variant-numeric:tabular-nums}
+.bar .pl{font-size:19px;margin-left:4px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:"Barlow Condensed",Arial,sans-serif;font-weight:600}
+.bar button{padding:6px 10px;font-size:14px;background:rgba(255,255,255,.13);color:#fff}
+.bar .ic{width:44px;padding:0;display:grid;place-items:center}
+.scene{position:relative;height:clamp(210px,40vh,430px);overflow:hidden;background:#cfe;container-type:size}
+.scene>.bg{position:absolute;inset:0;width:100%;height:100%}
+.veil{position:absolute;inset:0;background:#16365a;opacity:0;transition:opacity 2.5s;pointer-events:none;z-index:40}
+.scene.shade .veil{opacity:.26}
+.rain{position:absolute;inset:-40px 0 0;opacity:0;transition:opacity 2s;background:repeating-linear-gradient(100deg,transparent 0 21px,rgba(255,255,255,.5) 21px 22px);pointer-events:none;z-index:41}
+.scene.wet .rain{opacity:.55}
+.lane{position:absolute;left:0;right:0;height:0}
+.slime{position:absolute;height:6px;bottom:-1px;border-radius:4px;background:linear-gradient(90deg,rgba(255,255,255,.2),rgba(255,255,255,.85))}
+.bite{position:absolute;bottom:-4px;width:15px;height:8px;border-radius:50% 45% 55% 50%;background:#5c4a30;margin-left:-7px}
+.sn{position:absolute;bottom:-3px;width:clamp(44px,min(15.4cqw,21cqh),118px);margin-left:calc(clamp(44px,min(15.4cqw,21cqh),118px)/-2);transition:bottom 4s}
+.sn>svg{width:100%;overflow:visible;transition:transform .7s}
+.sn.back>svg{transform:scaleX(-1)}
+.sn i{position:absolute;left:calc(100% + 3px);bottom:6px;font:700 14px/1 "Barlow Condensed",Arial,sans-serif;color:var(--ink);background:#fff;border-radius:3px;padding:4px 6px;font-style:normal;white-space:nowrap;opacity:0;transition:opacity .4s;z-index:4}
+.sn.lt i{left:auto;right:calc(100% + 3px)}
+.sn.pit:not(.lt) i{margin-left:58px}
+.sn i.my{background:var(--red);color:#fff;opacity:1}
+.sn.sleep i,.sn.eat i,.sn.wrong i,.sn.hide i,.sn.pit i{opacity:1}
+.stalk{transform-box:fill-box;transform-origin:50% 100%;transition:transform 1s}
+.sleep .stalk{transform:scaleY(.4)}
+.head{transition:transform 1.2s}
+.hide .head{transform:translate(-34px,18px) scale(.6)}
+.lid{opacity:0}.sleep .lid{opacity:1}
+@keyframes inch{50%{transform:scaleX(1.035)}}
+@keyframes chew{50%{transform:translateY(3px)}}
+.run .bod{animation:inch 1.6s ease-in-out infinite;transform-box:fill-box;transform-origin:0 100%}
+.eat .head{animation:chew .8s ease-in-out infinite}
+.crew{position:absolute;bottom:-5px;width:70px;margin-left:-20px;opacity:0;transition:opacity .6s;z-index:5}
+.crew.on{opacity:1}
+.leafy{position:absolute;width:clamp(44px,11cqw,84px);left:-20%;z-index:30}
+.lights{position:absolute;left:50%;top:8px;transform:translateX(-50%);display:flex;gap:6px;background:#14251c;border-radius:8px;padding:7px 9px;z-index:35;transition:opacity 1s}
+.lights span{width:24px;height:24px;border-radius:50%;background:#35493d;transition:background .8s}
+.lights span.on{background:var(--red)}
+.lights.off{opacity:0}
+.mid{display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;background:#fff;color:var(--ink)}
+.tabs{display:flex;background:var(--mist)}
+.tabs button{flex:1;border-radius:0;background:none;font-weight:600;font-size:15px;padding:4px;box-shadow:inset 0 -3px transparent}
+.tabs button.on{background:#fff;box-shadow:inset 0 3px var(--red)}
+.pan{overflow-y:auto;min-height:0;padding:8px 14px 14px;overscroll-behavior:contain}
+.pans{min-height:0;display:grid}
+.pans>.pan{display:none}.pans>.pan.on{display:block}
+.pan>h3{display:none}
+.msg{padding:6px 0;font-size:15.5px;line-height:1.36;border-top:1px solid var(--line)}
+.msg:first-child{border:0}
+.msg b{font-weight:700;margin-right:5px}
+.msg.rc b{color:var(--red)}.msg.you{color:#14572f}
+.msg.new{animation:slip .35s}
+@keyframes slip{from{transform:translateY(-8px);opacity:.2}}
+.msg:first-child{font-size:17px;font-weight:500}
+.tel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tel button{text-align:left;padding:8px 10px;font-weight:500;font-size:14px;line-height:1.2}
+.tel button span{display:block;font:700 23px/1.1 "Barlow Condensed",Arial,sans-serif}
+.trace{width:100%;height:60px;margin-bottom:8px;background:var(--mist);border-radius:8px}
+.pos{list-style:none;margin:0;padding:0}
+.pos li{display:grid;grid-template-columns:26px 44px minmax(0,1fr) auto;gap:8px;align-items:center;padding:4px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.25}
+.pos li:first-child{border:0}.pos li.me{font-weight:700}
+.pos small{display:block;font-weight:500;font-size:13px;color:#3b5a48}
+.pos .num{font-size:20px}
+.ctl{background:var(--deep);padding:10px 12px max(12px,env(safe-area-inset-bottom));min-height:194px}
+.orders{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.orders button{background:#1c5c3a;color:#fff;font-size:15px;padding:6px 4px}
+.orders .go{grid-column:1/-1;background:var(--red);font-size:17px;min-height:48px}
+.ask{color:#fff}
+.ask p{font-size:15.5px;line-height:1.35;margin-bottom:8px}
+.ask p b{color:var(--sun)}
+.ask .o{display:flex;flex-wrap:wrap;gap:8px}
+.ask .o button{flex:1 1 44%;background:#fff;color:var(--ink);font-size:15px;padding:6px 10px}
+.ask .fuse{height:4px;background:rgba(255,255,255,.2);border-radius:2px;margin-bottom:8px;overflow:hidden}
+.ask .fuse div{height:100%;background:var(--sun);width:100%}
+@media(min-width:900px){
+ .race{grid-template-rows:auto minmax(260px,42vh) minmax(0,1fr) auto}
+ .scene{height:100%}
+ .bar{padding:8px 24px}
+ .tabs{display:none}
+ .mid{grid-template-rows:minmax(0,1fr)}
+ .pans{grid-template-columns:1.3fr 1fr 1fr}
+ .pans>.pan{display:block;padding:14px 22px;border-left:1px solid var(--line)}
+ .pan>h3{display:block;font-size:22px;margin-bottom:6px}
+ .ctl{min-height:96px;padding:14px 24px}
+ .orders{grid-template-columns:repeat(6,minmax(0,1fr)) 1.5fr}
+ .orders .go{grid-column:auto;order:9}
+ .ask{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:4px 24px;align-items:center}
+ .ask .fuse{grid-column:1/-1}.ask p{margin:0;font-size:17px}
+ .ask .o button{flex-basis:30%}
+}
+/* dialog */
+.dlg{position:fixed;inset:0;background:rgba(6,28,17,.72);z-index:90;display:grid;place-items:center;padding:16px}
+.dlg>div{background:#fff;color:var(--ink);max-width:460px;width:100%;border-radius:14px;padding:22px;max-height:92%;overflow:auto}
+.dlg h2{font-size:32px;margin-bottom:10px}
+.dlg p+p{margin-top:10px}
+.dlg .o{display:grid;gap:8px;margin-top:16px}
+
+/* ending */
+.end{background:var(--green);color:#fff}
+.end .top{position:relative;overflow:hidden;color:var(--deep);background:linear-gradient(#ffe08a,#ffc98a)}
+.end .top .w{max-width:1100px;margin:0 auto;padding:30px max(5vw,18px) 0;display:grid;gap:10px}
+.end h1{font-size:clamp(38px,8vw,66px)}
+.end .top p{font-size:17px;max-width:40em}
+.end .pod{height:clamp(118px,33vw,236px);margin-top:6px;position:relative}
+.end .pod>svg{width:100%;height:100%}
+.end .w2{max-width:1100px;margin:0 auto;padding:24px max(5vw,18px) 36px;display:grid;gap:26px}
+.end h2{font-size:29px;margin-bottom:8px}
+.end table{width:100%;border-collapse:collapse;font-size:15.5px}
+.end td{padding:8px 6px;border-top:1px solid rgba(255,255,255,.22);vertical-align:top;line-height:1.3}
+.end td:first-child{font:700 21px/1 "Barlow Condensed",Arial,sans-serif;width:36px}
+.end td:last-child{text-align:right;color:#d5e8ca}
+.end tr.me td{background:rgba(255,255,255,.13)}
+.qa p{margin-bottom:8px}.qa .q{font-weight:700}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.facts div{font-size:15px;line-height:1.3}.facts .num{display:block;font-size:34px;color:var(--leaf)}
+.got{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.got li{background:var(--leaf);color:var(--deep);border-radius:6px;padding:4px 10px;font-size:14px;font-weight:600}
+.got li.no{background:rgba(255,255,255,.13);color:#d5e8ca;font-weight:500}
+.end .act{display:flex;flex-wrap:wrap;gap:10px}
+.end .act button{flex:1 1 200px;min-height:54px}
+@media(min-width:850px){.end .w2{grid-template-columns:1fr 1fr}.end .act{grid-column:1/-1}}
+@media(max-height:700px) and (max-width:899px){.scene{height:220px}.ctl{min-height:168px;padding-top:8px}}
+@media(max-height:520px) and (max-width:899px){.race{grid-template:auto minmax(0,1fr) auto/minmax(0,1.15fr) minmax(0,1fr)}.bar{grid-column:1/-1;padding-block:2px}.scene{height:100%}.mid{grid-column:2;grid-row:2/4}.ctl{grid-column:1;min-height:0;padding:8px}.orders{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.orders .go{grid-column:auto;min-height:44px;font-size:15px}.orders button{font-size:14px;line-height:1.05}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app"><p style="color:#fff;padding:24px">The snails are being carried to the grid.</p></div>
+<script>
+{
+"use strict";
+/* ---------- the paddock: all written material ---------- */
+const SNAILS=[
+{id:'gerald',n:'Gerald Swift',s:'#c8452e',s2:'#f3b27a',b:'#c9a66b',meta:'Age 6. 41 starts, 2 finishes, 1 of them this one',
+ h:['Won the Patio Cup after every rival went home.','Led the Birdbath 500 for eleven days. The race was four minutes.','Retired twice. Did not notice either time.'],q:'“He has pace. We have never located it.” His previous manager'},
+{id:'marjorie',n:'Marjorie Vane',s:'#7a3f8f',s2:'#d9a9e0',b:'#b9a184',meta:'Age 5. 29 starts, holder of one record',
+ h:['Holds the record for the longest pit stop: nine days.','Fined for overtaking a parked wheelbarrow under yellow flags.','Runner-up in the Gutter Classic, a race with one entrant.'],q:'“When Marjorie commits to a corner, she stays in it.” Her engineer'},
+{id:'dennis',n:'Big Dennis',s:'#3f6f45',s2:'#a9cf7f',b:'#a98f63',meta:'Age 8. Heaviest snail on the grid by a full lettuce',
+ h:['Was listed as scenery for most of last season.','Blocked the whole field at Drainpipe Bend by breathing in.','Has never been overtaken by anything that wanted to stay clean.'],q:'“You do not steer Dennis. You inform him.” The team doctor'},
+{id:'philippa',n:'Philippa Trail',s:'#e08a1e',s2:'#ffe08a',b:'#d8b98a',meta:'Age 3. Rookie of the Year, by default',
+ h:['Fastest ever lap of a dinner plate.','Slept through her own signing, her debut and her award.','Tipped for greatness by a man who was looking at another snail.'],q:'“Enormous potential. All of it still in the shell.” The scouting report'},
+{id:'prof',n:'The Professor',s:'#4a5f8f',s2:'#b9c8ea',b:'#a7a08f',meta:'Age 11. 60 starts, still thinking about the first',
+ h:['Has seen the finish line and reported nothing of interest.','Once stopped mid-race for a full review of the kerb.','Published his racing line. It was a circle.'],q:'“He is three moves ahead. They are the same move.” A rival strategist'},
+{id:'kevin',n:'Kevin',s:'#8a6a4a',s2:'#d8bd93',b:'#c2b091',meta:'Age unknown. No paperwork',
+ h:['There is no record of Kevin before Tuesday.','He was on the grid when we unlocked the gate.','He had a helmet with him.'],q:'“We have stopped asking.” The licensing office'},
+{id:'contessa',n:'Contessa di Muro',s:'#b72f63',s2:'#ffc1d4',b:'#dcc6a8',meta:'Age 7. Three titles, one of them sporting',
+ h:['Races only on north-facing surfaces, by contract.','Withdrew from the Greenhouse Open over the lighting.','Won the Long Wall Trophy vertically.'],q:'“She will finish when she is ready to be seen finishing.” Her agent'},
+{id:'unit7',n:'Unit 7',s:'#5a6b73',s2:'#c6d6db',b:'#9fb0a3',meta:'Age 2. Developed over eighteen months in a wind tunnel',
+ h:['The wind tunnel was a hairdryer and a shoebox.','Produces 40 gigabytes of data per race and one opinion.','Upgraded this winter with the same snail.'],q:'“The numbers are excellent. The snail is a snail.” Head of research'}];
+const TEAMS=[['Damp Corner Racing','Hollis Brack'],['Terracotta Performance','Wilma Stopes'],['Gutter Dynamics','Anselm Drew'],['Underleaf Grand Prix','Petra Lunt'],['Compost and Sons','Old Mr Compost'],['North Wall Engineering','Fenella Grout'],['Moss Technical','Desmond Hale']];
+const TACTICS=[
+{id:'flat',n:'Flat out from the start',d:'Maximum attack. Our snail already lies flat, so we are halfway there.',r:'Gains 3 mm a minute. Costs a nap.',i:'M8 30h34M30 18l14 12-14 12'},
+{id:'stop',n:'The one-stop',d:'A single visit for lettuce, executed perfectly by eleven people.',r:'Pit crew are faster. They have been told so.',i:'M12 40q-2-28 20-28t18 28zM31 14v26'},
+{id:'slime',n:'Slime conservation',d:'Leave less behind. Win late, when others are dry.',r:'Slow early. Slow late, but with intent.',i:'M31 10q16 20 16 28a16 14 0 01-32 0q0-8 16-28z'},
+{id:'rev',n:'The unexpected direction',d:'Rivals prepare for a snail going forwards. We will deny them that.',r:'High chance of going the wrong way first.',i:'M52 30h-34M30 18L16 30l14 12'},
+{id:'nap',n:'Strategic hibernation',d:'Rest while the others tire. Rest while they recover. Rest.',r:'Cannot be told apart from sleep.',i:'M16 14h16L16 34h16M38 26h10L38 40h10'},
+{id:'none',n:'No plan, stated firmly',d:'A blank page, laminated, with the word FINAL on it.',r:'Used by most teams. Admitted by none.',i:'M14 10h34v32H14zM20 26h22'}];
+const HELMETS=[
+{id:'open',n:'The Classic',d:'Open face, one stripe. Passed every safety test it was shown.'},
+{id:'full',n:'The Full Visor',d:'Total protection from flies, spray and the location of the track.'},
+{id:'aero',n:'The Teardrop',d:'Cuts drag by a third at 90 km/h. We are one shortfall away.'},
+{id:'knit',n:'The Winter Specification',d:'Knitted by the chief mechanic’s aunt to the full technical drawing.'},
+{id:'plume',n:'The Ceremonial',d:'For podiums, parades and winds under 2 km/h.'},
+{id:'thim',n:'The Thimble',d:'It is a thimble. The invoice says composite cranial shell.'}];
+const SPONSORS=[
+{id:'grout',n:'Dampwell Grout',d:'“It stays where you put it.” They saw a kindred spirit.',r:'Clause 4: the word “grout” must be said on the radio with feeling.',c:'#7a5a3c'},
+{id:'half',n:'Halfway Insurance',d:'Covers the first half of everything.',r:'Clause 9: no claims after two minutes of racing.',c:'#23598f'},
+{id:'crack',n:'Grimble’s Plain Crackers',d:'“You know what they taste like.”',r:'Clause 2: the snail may not appear more exciting than the cracker.',c:'#b07a1e'},
+{id:'doors',n:'The Association of Doors',d:'Representing doors, both kinds.',r:'Clause 11: the snail must be shown a door on request.',c:'#7d2f2f'},
+{id:'gravel',n:'Municipal Gravel',d:'Gravel for towns that already have some.',r:'Clause 6: gravel is never to be called “small rocks”.',c:'#55606a'},
+{id:'tepid',n:'Tepid Energy Drink',d:'All the energy of lukewarm water, and the same recipe.',r:'Clause 1: the drink must be held near a winner.',c:'#167a6b'}];
+
+const WHO={eng:'Ingrid, race engineer',let:'Tobias, lettuce strategy',dat:'Dr Marsh, slime data',mec:'Pim, chief mechanic',rc:'Race control',pr:'Nadia, press office',you:'You'};
+
+/* ambient radio: [speaker, line] */
+const CHAT=[
+['eng','Gap to the snail ahead is one snail.'],['eng','Track temperature is “floor”.'],['eng','Nothing to report. I will report it again in ten seconds.'],
+['eng','{me} is looking at something. We are trying to find out what.'],['eng','We are in the window. It is a large window. It is most of the race.'],['eng','Radio check. {me}, if you can hear me, do exactly what you are doing.'],
+['eng','Understood. That was not directed at you. I was agreeing with the kettle.'],['eng','Keep your head down. Your other head. The front.'],['eng','We are losing time in the straight. It is all straight.'],
+['eng','Sector one complete. Sector one was the grid.'],['eng','I have the sector times. They are dates.'],['eng','{rv} is within striking distance. By late afternoon.'],
+['eng','Both eyes are now facing forward. Marking the time.'],['eng','I need everyone calm. {me} is calm. Copy {me}.'],
+['let','The lettuce is ready. The lettuce has been ready since Thursday.'],['let','Humidity in the lettuce is perfect. I am not crying. That is the humidity.'],['let','We have three compounds on the wall. One of them is cabbage. Do not tell the others.'],
+['let','Romaine is holding up better than expected. Better than I am.'],['let','A leaf has gone missing. I have counted the crew’s cheeks.'],['let','If we box now we come out behind {rv}. If we box later we also do.'],['let','I would like it noted that I warned everyone about the rocket.'],
+['dat','Slime output is nominal. I have waited my whole career to say so.'],['dat','We are seeing a trend. It is a flat one, but it is ours.'],['dat','The model gives us a ninety per cent chance of a race.'],['dat','I have found four thousandths of a second. I have put them somewhere safe.'],
+['dat','The left eyestalk is running two degrees warm. The right one is jealous.'],['dat','Simulation has finished. In the simulation it is still Wednesday.'],['dat','Correlation between our orders and events remains at zero. Very stable.'],['dat','{me} is now at racing speed. I checked it against a wall, and the wall lost.'],
+['mec','I have torqued the shell. It was already on.'],['mec','Spare helmet is polished. Spare snail is not a phrase I like.'],['mec','Somebody has left a spanner on the track. {rv} is climbing it.'],['mec','Permission to run onto the track slowly.'],['mec','The jack works on everything except {me}. We have tried it on Tobias.'],
+['pr','The press want a quote. I have given them your silence.'],['pr','{sp} are delighted with the visibility. Nobody has moved for a while.'],['pr','We are trending in the shed.'],['pr','I have three statements ready: triumph, dignity and fog.'],
+['rc','Blue flags for {rv}, who is being lapped by the afternoon.'],['rc','Track limits are being monitored. The track is not aware of them.'],['rc','All teams are reminded that shouting “go on” is a form of coaching.'],['rc','Car park notice: a wheelbarrow is blocking the safety snail.'],['rc','The race leader is under investigation for leading.'],
+['me','(Eleven seconds of quiet breathing.)'],['me','(A small wet sound. The channel closes.)'],['me','(Static. It may be opinion.)'],['me','(No reply. An eyestalk is raised, then reconsidered.)']];
+
+/* status lines when snails change what they are doing */
+const STM={
+eat:['{me} has stopped to eat the track.','{me} is eating the racing line. That was the good part.','{me} has begun lunch. Lunch is tarmac.','We are losing track. {me} is swallowing it.'],
+sleep:['{me} has fallen asleep. Beautifully, if that helps.','{me} is asleep in the fast lane.','Eyes are in. {me} is down. Repeat, bedtime.','{me} is conserving energy at a rate I would call total.'],
+wrong:['{me} has turned round. We are now leading the race the other way.','{me} is heading for the start with real purpose.','{me} has gone back for something.','Wrong way. Wrong way. Excellent form, though.'],
+hide:['{me} has gone inside. We respect the privacy of the driver.','{me} is in the shell with the door shut.'],
+go:['{me} is moving again. Everybody act normal.','{me} is under way. I felt a breeze.','And we have motion. Do not point at it.','{me} has resumed. No reason was given.']};
+const STR={eat:['{rv} is eating the track. {rt} call it a fuel stop.','{rv} has bitten the apex.'],sleep:['{rv} is asleep. Overtake quietly.','{rv} has nodded off in front of a grandstand of woodlice.'],wrong:['{rv} is coming back towards us. Wave, but not warmly.','{rv} is going the wrong way and gaining.'],hide:['{rv} has withdrawn into the shell to take a call.'],go:[]};
+
+/* race events. fx receives (S, me, rv) */
+const EV=[
+{w:'rc',t:'A light drizzle has begun. Declared a wet race. The snails are for it.',f:(S,m)=>{S.fx.wet=S.t+22;S.sn.forEach(x=>boost(x,1.5,12))}},
+{w:'rc',t:'A cloud is now covering the track. All sector times are cancelled out of respect.',f:S=>{S.fx.shade=S.t+16}},
+{w:'rc',t:'The safety snail has been deployed. It will reach the track on Friday.',f:S=>S.sn.forEach(x=>boost(x,.7,10))},
+{w:'rc',t:'Yellow flag. A pea is on the circuit. Marshals are deciding who it belongs to.',f:(S,m,r)=>act(r,'eat',9)},
+{w:'eng',t:'{rv} has made a move up the inside. It started before the race.',f:(S,m,r)=>boost(r,1.9,12)},
+{w:'mec',t:'There is a slime spill in lane four. It is all slime in lane four.',f:(S,m,r)=>boost(r,1.6,8)},
+{w:'eng',t:'Contact. {me} and {rv} have touched eyestalks. Both have apologised by leaving.',f:(S,m,r)=>{act(m,'hide',6);act(r,'hide',8)}},
+{w:'rc',t:'A child in the grandstand said “aw”. Under Article 14 this is outside assistance.',f:(S,m)=>mor(4)},
+{w:'dat',t:'We have set the fastest sector of the day. I have checked, and it was a smudge on the lens.',f:()=>mor(2)},
+{w:'eng',t:'A wind has got up. {me} is experiencing downforce. Also sideforce. Also leaf.',f:(S,m)=>boost(m,.6,8)},
+{w:'rc',t:'{rv} has been given a five-second penalty. It has not altered the race in any measurable way.',f:(S,m,r)=>act(r,'hide',5)},
+{w:'let',t:'{rt} have boxed for spinach. Spinach! In December! They are either brilliant or out of lettuce.',f:(S,m,r)=>{act(r,'eat',8)}},
+{w:'pr',t:'{sp} have asked if the snail could look more like the logo.',f:()=>mor(-2)},
+{w:'eng',t:'{me} has overtaken a pebble. The pebble’s team have lodged nothing. Class act, the pebble.',f:(S,m)=>{boost(m,1.6,8);mor(5)}},
+{w:'rc',t:'The grandstand is reminded not to do the wave. It is over in one woodlouse and it upsets the others.',f:()=>{}},
+{w:'mec',t:'The helmet has slipped over one eye. {me} is now racing in half the race.',f:(S,m)=>act(m,'wrong',7)},
+{w:'eng',t:'{rv} has stopped to look at its reflection in our slime. We are in its head.',f:(S,m,r)=>act(r,'sleep',9)},
+{w:'dat',t:'A ladybird has landed on {me}. That is eleven per cent extra weight and a passenger.',f:(S,m)=>boost(m,.65,10)},
+{w:'rc',t:'Someone has watered the plants next to the circuit. The race is briefly a festival.',f:S=>{S.sn.forEach(x=>boost(x,1.7,9))}},
+{w:'eng',t:'{rv} and {rv2} are side by side. They have been introduced and are getting on well.',f:(S,m,r)=>act(r,'hide',7)},
+{w:'rc',t:'The lap counter has fallen over. It is still lap one. It was always going to be lap one.',f:()=>{}},
+{w:'let',t:'I dropped a crouton near turn one. Nobody move. {rv} moved.',f:(S,m,r)=>{act(r,'wrong',9)}},
+{w:'pr',t:'A journalist asked {me} for one word on the race so far. We got a bubble. It is being printed as “determined”.',f:()=>mor(3)},
+{w:'mec',t:'The pit board has been out for a minute. It says “HELLO”. We could not agree on the rest.',f:(S,m)=>boost(m,1.3,6)},
+{w:'rc',t:'A gust has turned the track sign round. The finish is now legally where it was.',f:(S,m,r)=>act(r,'wrong',8)},
+{w:'eng',t:'{me} has found another gear. Pim says there are no gears. Pim is being asked to leave the wall.',f:(S,m)=>boost(m,2,9)},
+{w:'dat',t:'We have lost the telemetry for four seconds. On inspection nothing was different.',f:()=>{}},
+{w:'rc',t:'The stewards are having soup. All incidents until the bread arrives will be described as racing incidents.',f:(S,m,r)=>boost(r,1.5,8)},
+/* decisions */
+{w:'eng',t:'{me} has reached a fork. It is a real fork, from a picnic. Left or right?',o:[['Left','Left is confirmed. {me} has gone over it.',(S,m)=>boost(m,1.6,8)],['Right','Right is confirmed. {me} has gone over it.',(S,m)=>boost(m,1.6,8)],['Remove the fork','Pim has the fork. The marshals have Pim.',(S,m)=>act(m,'sleep',6)]]},
+{w:'pr',t:'{sp} would like a mention on live radio. Right now, and with warmth.',o:[['Praise them warmly','Lovely. They have asked if you are free for weddings.',()=>mor(3)],['Read out the contract','You read clause one through four. {me} dozed off at clause two.',(S,m)=>act(m,'sleep',8)],['Say nothing','They heard that. They have framed it.',()=>mor(-3)]]},
+{w:'mec',t:'There is a dandelion growing on the racing line. It was not there on the track walk.',o:[['Go around it','Going around. This adds two days, which I will find elsewhere.',(S,m)=>boost(m,.7,8)],['Go through it','{me} is going through it by the traditional method of eating.',(S,m)=>{act(m,'eat',8);mor(8)}],['File it as a rival','The dandelion is now classified seventh.',()=>mor(2)]]},
+{w:'let',t:'I can see rain, sun and a bird. I need a compound decision and I need it with confidence.',o:[['Soft','Soft it is. It was already chewed. Good call.',()=>mor(5)],['Hard','Iceberg. Brave. We will tell its family.',(S,m)=>boost(m,1.4,10)],['Is the bird a problem?','It is a pigeon on a chimney two streets away. I have asked it to move along.',(S,m)=>act(m,'hide',6)]]},
+{w:'dat',t:'I have two screens and they disagree. One says attack. The other is a screensaver of fish.',o:[['Trust the data','Attacking. The attack will be felt in roughly forty seconds.',(S,m)=>boost(m,1.8,10)],['Trust the fish','The fish are calm. So is {me}. So, at last, am I.',()=>mor(8)]]},
+{w:'eng',t:'{rt} are offering a truce. They will stop overtaking us if we stop being overtaken.',o:[['Agree','Signed. Neither side can tell the difference.',()=>mor(4)],['Refuse','Refused. {rp} has thrown a glove. It has landed on {rv}.',(S,m,r)=>act(r,'hide',9)],['Ask for it in writing','It has arrived in writing. {me} has eaten it.',(S,m)=>act(m,'eat',6)]]},
+{w:'mec',t:'Permission to change the front eyes.',o:[['Denied','Copy. Putting the eyes back in the drawer.',()=>{}],['What eyes?','The spares. The spare eyes. Forget I called.',()=>mor(-2)],['Granted','I have looked closely at the job and it turns out they are attached.',(S,m)=>act(m,'hide',7)]]}];
+
+/* protests from rival teams */
+const PRO=[
+'{rt} protest that your snail’s shadow crossed into their lane without indicating.',
+'{rt} protest that your helmet is wider than the regulations, or the regulations are narrower.',
+'{rt} protest that {me} “looked at” {rv} in a manner likely to affect morale.',
+'{rt} protest that your slime is of a higher quality than yours is known to be.',
+'{rt} protest that your engineer breathed on the snail in the direction of travel.',
+'{rt} protest that your lettuce was seen carrying a second lettuce.',
+'{rt} protest that {me} is two snails. They have asked to see underneath.',
+'{rt} protest that you, personally, have a confident posture.',
+'{rt} protest that {me} slept in their lane without a booking.',
+'{rt} protest that your last protest was printed on nicer paper.'];
+const PROLOSE=['Protest upheld. {me} is given a ten-second penalty and does not look up.','Protest upheld. Your team loses one lettuce and some standing.','Upheld. The stewards were sorry about it and used your full name.','Upheld. A written warning has been placed in front of {me} and eaten.'];
+const PROWIN=['Protest dismissed. {rp} has gone for a walk around the shed.','Dismissed. The stewards could not find the rule, the lane or their glasses.','Dismissed. The evidence was a drawing.','Dismissed with a sigh of four seconds. That is a team record.'];
+const COUNTER=['You protest that their protest was delivered at a jog.','You protest that {rv} is wearing last season’s expression.','You protest the word “protest”. The stewards have sent for a dictionary.','You protest that {rp} is standing on tiptoe.'];
+
+/* orders */
+const ORD=[
+{id:'push',n:'Push now',say:['{me}, push now. Push, push.','This is it. Everything you have, {me}.','I have run out of ways to say push. Push.'],
+ ok:['Message received. {me} has leaned forward.','{me} is pushing. I have put a ruler down so we can tell.','That is maximum attack. Hold on to your hats.','{me} heard “bush”, and is now looking for a bush. At speed, though.'],f:(S,m)=>{wake(m);boost(m,2,11);mor(-5)}},
+{id:'hold',n:'Hold position',say:['Hold position, {me}. Hold position.','Maintain the gap. Whatever the gap is.'],
+ ok:['{me} is holding position. {me} was born for this order.','Position held. Perfectly. Alarmingly.','{me} has held it so well a marshal is painting round him.'],f:(S,m)=>{act(m,'hide',7);mor(3)}},
+{id:'turn',n:'Turn around',say:['{me}, turn around. Please turn around.','Other way, {me}. The way with the flag.'],
+ ok:[],f:(S,m)=>{if(m.st=='wrong'){act(m,'go',8);boost(m,1.4,8);say('eng',tx('Turning. Turning. Still turning. And {me} is facing the correct wall.'))}else{act(m,'wrong',9);say('eng',tx('{me} was going the right way. Now, thanks to teamwork, we have both options covered.'));mor(-3)}}},
+{id:'wake',n:'Wake up',say:['Good morning, {me}.','{me}, wake up. It is the race.'],
+ ok:[],f:(S,m)=>{if(m.st=='sleep'){act(m,'go',9);say('eng',tx(pick(['Eyes are out. {me} is awake and disappointed.','{me} has woken up and asked, with an eyestalk, whether it is over.'])))}else{act(m,'hide',5);say('eng',tx('{me} was already awake. That startled {me}, me and a wasp.'));mor(-4)}}},
+{id:'praise',n:'Quiet praise',say:['You are doing very well, {me}.','No notes, {me}. Lovely sliding.','I am proud of you, {me}. Do not reply.'],
+ ok:['{me} has gone slightly pinker. That is either pride or the grout.','Morale is up. One eyestalk is doing a sort of loop.','{me} is glowing. We are checking whether that is allowed.'],f:()=>mor(10)},
+{id:'swap',n:'Let team-mate by',say:['{me}, let your team-mate through.','{me}, your team-mate is faster than you.'],
+ ok:['We are a one-snail team. {me} is waiting anyway. What a professional.','{me} has moved aside for nobody. Nobody has gone through. Nobody is quick today.','There is no team-mate. The order has still caused tension in the team.'],f:(S,m)=>{act(m,'hide',6);mor(-2)}}];
+const COMP=[['Soft (butterhead)','A set of softs. Good grip, no crunch.',1.9,12],['Medium (romaine)','Mediums. Sensible. My father used romaine.',1.6,16],['Hard (iceberg)','Hards. It is mostly water, and so is {me}.',1.4,22]];
+const PITL=['Box, box, box. {me} has been carried in on a saucer.','Leaf is on. One nibble. Two nibbles. The crew are not breathing.','Four crew on the leaf, one on the shell, one just enjoying it.'];
+const PITO=['Out in {n} seconds. A new world record, in that nobody else has kept records.','{n} seconds. The crew are hugging. {me} has taken the leaf along.','{n} seconds, and one of the crew was briefly part of the leaf. Good stop.'];
+
+/* useless telemetry: [name, value(S,m), explanation] */
+const TEL=[
+['Slime pressure',S=>(1+.09*Math.sin(S.t/5)+.02*Math.sin(S.t*2)).toFixed(2)+' bar','Slime pressure is how hard the slime is trying. That is a healthy amount of trying.'],
+['Eyestalk divergence',S=>Math.round(24+18*Math.sin(S.t/7))+'°','Divergence is the angle between what {me} sees and what {me} also sees.'],
+['Distance from the Sun',()=>'147.1 M km','Distance from the Sun is steady. If it changes suddenly we box.'],
+['Ambition',S=>(.3+.2*Math.sin(S.t/11)).toFixed(1)+'%','Ambition peaked in practice, when the lettuce van went past.'],
+['Thoughts per hour',S=>(2+(S.t/60|0)*.5).toFixed(1),'We count a thought each time both eyes stop. It may be wind.'],
+['Tyre wear',()=>'None','No tyre wear at all. We are the only sport to have solved it.'],
+['Aware of race',S=>S.t>150&&S.t<158?'Possibly':'No','That light has come on once. We evacuated the garage and it was a crumb on the sensor.'],
+['Morale',S=>S.mor>75?'Radiant':S.mor>50?'Adequate':S.mor>30?'Damp':'Leaving soon','Morale is measured by asking. We are still waiting for the first reading, so this is Nadia’s guess.'],
+['Downforce',S=>(38+Math.sin(S.t/4)*.6).toFixed(1)+' g','That is the weight of the snail. In a corner it would be downforce.'],
+['Lettuce on board',S=>S.pits+' leaf'+(S.pits==1?'':'s'),'Regulations allow three. After that we are technically a salad.'],
+['Track remaining',S=>(100-S.bites*.3).toFixed(1)+'%','That is how much track has not been eaten. Keep an eye on it. They all are.'],
+['Lap time',()=>'Pending','The lap time will be available after the lap. I have put a cake in the oven to compare.']];
+
+/* skip ahead */
+const SKIP=[[
+ {h:'Skip ahead?',p:['Snail racing lasts four minutes. People have given up entire Tuesdays for this sport.','The race is continuing behind this notice, as it would have done with your support.'],o:[['Return to my post',0],['Continue with the insult',1]]},
+ {h:'State your reason',p:['Your answer will be read aloud to the snail.'],o:[['I am in a hurry','“In a hurry.” The stewards have written it down and underlined “a”.'],['Nothing is happening','“Nothing.” {me} has moved four millimetres since you opened this form.'],['My thumb slipped','We have contacted the thumb. It says it was following team orders.']]},
+ {h:'Form 9(b): Impatience',r:1,p:['By signing you accept that thirty seconds of elite competition will take place without you, and that they may have been the good ones.'],o:[['I have changed my mind',0],['Sign it','GO']]}],
+ [{h:'Again.',p:['The pit crew had only just put their caps back on.','Tobias would like you to look at the lettuce while you do this.'],o:[['Look at the lettuce and stay',0],['Avoid the lettuce’s gaze',1]]},
+ {h:'An apology is required',p:['Before the next thirty seconds are thrown away, choose the wording. It goes on the wall of the garage.'],o:[['“I regret my pace.”','GO'],['“Snails deserve better.”','GO'],['I will watch the race',0]]}],
+ [{h:'The board has met',p:['It was a short meeting, held at walking speed so that you could see how it is done.','A third skip will be taken as your resignation. A fruit basket is standing by.'],o:[['Stay. Watch. Learn.',0],['Skip, and accept the fruit','OUT']]}]];
+
+/* endings */
+const ENDS={
+win:{n:'Victory by four millimetres',h:'{me} wins by four millimetres',
+ p:'The gap was measured with a ruler, then with a better ruler. {me} crossed the line at full speed, continued for six seconds, and began eating the photographer’s bag. The team celebrated by standing up.',
+ say:[[206,'eng','Final centimetres. I would like everyone to know I am wearing the lucky cardigan.'],[212,'dat','{me} is ahead. It may be a parallax error. Do not breathe on the parallax.'],[218,'let','I cannot look. I am looking at a radish.'],[225,'eng','Come on, {me}. Come on. Slide like nobody is timing it.'],[232,'rc','{me} is across the line. Chequered flag. Somebody fetch the ruler.']]},
+classified:{n:'Classified with dignity',h:'{me} is classified {pos}',
+ p:'{w} took the win for {wt}. Our own race was described by the press office as “complete”. {me} beat every snail further back and several that were not taking part. We take the positives home in a small box.',
+ say:[[206,'eng','Thirty seconds. We need a miracle, or for the others to be shown a cucumber.'],[212,'let','I have a cucumber. Legal are on the phone about it.'],[219,'eng','{w} is pulling away. I can see the light between them. It is a thin light.'],[226,'pr','I am opening the statement marked “dignity”.'],[233,'rc','{w} takes the flag. The flag was closer than anyone thought.']]},
+prestart:{n:'Won before it began',h:'{w} won eleven minutes before the start',
+ p:'Reviewing the footage, the stewards found that {w} had crossed the finish line by accident at 2:49 pm while looking for shade. The race began at 3:00. The rules say “first across the line” and do not say when. Everything you did today took place after the result. {wq}',
+ say:[[206,'eng','This is the finest race I have ever engineered. Every decision has counted.'],[212,'rc','The stewards are reviewing some earlier footage. Please keep racing.'],[219,'eng','Why earlier? Why is it earlier?'],[226,'rc','A snail has been found to have crossed the line. Before the start. By accident.'],[233,'rc','The race already has a winner. It has had one the whole time.']]},
+photo:{n:'The photo finish',h:'It is too close to call, and will be until March',
+ p:'{me} and {w} crossed together. The photograph was sent for development, came back, and is of a thumb. Eleven officials will now compare the two snails from memory. Both have been asked to remember where they were.',
+ say:[[206,'eng','{me} and {w} are level. Eyestalk to eyestalk.'],[213,'dat','I have them separated by a number so small that it is mostly noughts.'],[220,'eng','Extend the eyes, {me}! Eyes count!'],[227,'rc','Photographer, stand by. Photographer, the other way round.'],[233,'rc','They are over. Both of them. We are going to need the photograph.']]},
+eaten:{n:'The finish line was eaten',h:'There is no longer a finish line',
+ p:'With two centimetres to go the whole field stopped, lowered their heads and ate it. The stewards measured {b} grams of missing circuit. Without a line nobody can finish, so in law the race is still going. Your shift ends when it does.',
+ say:[[206,'eng','They are bunching up at the line. I do not like how they are looking at it.'],[212,'let','That is a hungry look. I have seen it across a salad bar.'],[219,'mec','{w} has licked the paint.'],[226,'rc','Please do not eat the finish line. Please. It is hand painted.'],[233,'rc','The finish line has been eaten. We are looking for the pen.']]},
+winter:{n:'Suspended until spring',h:'The race is suspended until spring',
+ p:'At a little under four minutes every snail on the circuit fell asleep. Marshals tried a bell, a warm lamp and a sincere conversation. The field will be left where it is under a clean tea towel, and racing will resume in April at the same speed.',
+ say:[[206,'eng','{me} has yawned. I did not know they could. I have yawned.'],[212,'dat','{w} is asleep. It is spreading from left to right.'],[219,'rc','Will the front row please wake up. Will the back row please wake up. Hello.'],[226,'let','(Snoring.)'],[233,'rc','The race is suspended until spring. Quietly, please.']]},
+wrong:{n:'First to the start',h:'{me} has won the race to the start',
+ p:'{me} reached the wrong end of the circuit with no other snail in sight. The stewards agree that nobody has ever done it faster, or done it. The record book has been turned upside down so that it can be entered properly.',
+ say:[[206,'eng','{me} is well clear of the field. Behind the field. Clear, though.'],[212,'dat','If the track were the other way round this would be the greatest drive in history. I am turning my screen.'],[219,'eng','Clean air ahead. Clean everything ahead. There is a wall.'],[226,'pr','Do I open “triumph” or “fog”?'],[233,'rc','{me} has reached the start. In reverse order, that is a win.']]},
+retire:{n:'Left the sport',h:'{me} has left the sport to live in a flowerpot',
+ p:'With the finish in view, {me} turned off the circuit, climbed a small terracotta pot and announced a retirement by not coming down. The parting statement was a line of slime that several of us read as “enough”. The pot is said to be south facing.',
+ say:[[206,'eng','{me} is leaving the racing line. {me} is leaving all the lines.'],[212,'mec','That is a flowerpot. We do not have a strategy for a flowerpot.'],[219,'eng','{me}, come back. We can talk about the praise.'],[226,'pr','{me} looks happy. I have no template for happy.'],[233,'rc','{me} has retired from the race, the season and the subject.']]},
+weight:{n:'Over the lettuce limit',h:'{me} won, and is now a salad',
+ p:'{me} crossed the line first, and was then weighed. After {l} lettuce stops the snail was found to be more than half leaf, which under Article 31 is a salad. Salads may enter but cannot win. The trophy goes to {w}, who has already started on the plinth.',
+ say:[[206,'eng','{me} leads. A heavy sort of lead, but a lead.'],[212,'let','I may have been generous with the leaf. I regret one of them.'],[219,'rc','Would the leading team please have the snail ready for the scales.'],[226,'let','{me} is rustling. Why is there rustling?'],[233,'rc','{me} is first over the line. Officials are approaching with a salad bowl.']]},
+dsq:{n:'Disqualified on paper',h:'{me} won, on every surface except paper',
+ p:'{me} took the flag. The stewards then stacked the {x} upheld protests against you and found that the stack was taller than the snail. That is the limit. {w} is promoted to first. You are promoted to the car park.',
+ say:[[206,'eng','We lead. Nobody say the word “stewards”.'],[212,'rc','The stewards heard that.'],[219,'eng','Ten centimetres of clean track, and then the rest of our lives.'],[226,'rc','The paperwork is being stacked. It is being stacked next to the snail.'],[233,'rc','{me} crosses first. Please remain calm while we find a taller snail.']]},
+leaf:{n:'Beaten by a leaf',h:'The race was won by a leaf',
+ p:'A small birch leaf blew in from the hedge, passed all six snails in four seconds and crossed the line with a flourish. {me} had been about to win. We lodged a protest at once, but the leaf had filled in an entry form, and its handwriting was better than ours.',
+ say:[[206,'eng','{me} leads. This is happening. Somebody ring my mother.'],[212,'dat','There is a breeze from the hedge. Probably nothing. I will write it down.'],[219,'eng','One centimetre! What is that? Who is that in the brown?'],[227,'rc','We have a new leader. It is a leaf.'],[233,'rc','The leaf takes the flag. The leaf has also taken the flag with it.']]},
+resign:{n:'Asked to leave quietly',h:'You have been replaced by someone slower',
+ p:'You skipped three times. The board accepted your resignation before you offered it, which they admit was hasty. {me} finished the race without you and, when told, showed no emotion, twice. The fruit basket is in the car park. The gate is slow. You will want to wait for it.',say:[]}};
+const REASON=['+{g} mm','+{g} mm, facing away','Asleep, but on course','Finished, then unfinished','Stopped to look at a brick','+{g} mm and a leaf','Still going','Found under the scoreboard'];
+const QS=[['What went through your mind at the start?','(Fourteen seconds of silence. An eyestalk comes out, sees the microphone and goes back.)'],['Talk us through that middle section.','(The snail eats the edge of the microphone.)'],['Was there ever a moment of doubt?','(A bubble forms. It pops. The room nods.)'],['A word for the younger snails watching at home?','(The snail has left. The snail had been leaving for some time.)'],['How much of this was the team?','(The snail turns to face the team. It takes a minute. Nobody can read the look.)'],['Did you hear the radio out there?','(One eye points at the manager. One eye points at the door.)']];
+const SPQ={grout:'“Our snail stayed where it was put. We could not ask for more.” Dampwell Grout',half:'“We enjoyed the first two minutes. We cannot comment on the rest.” Halfway Insurance',crack:'“At no point was the snail more exciting than the cracker.” Grimble’s Plain Crackers',doors:'“The snail was shown a door and chose not to use it. That is what doors are for.” The Association of Doors',gravel:'“Gravel. Thank you.” Municipal Gravel',tepid:'“The drink was held near the snail throughout. It has not changed temperature.” Tepid Energy Drink'};
+/* ---------- helpers ---------- */
+const $=q=>document.querySelector(q),app=$('#app');
+const pick=a=>a[Math.random()*a.length|0],rnd=(a,b)=>a+Math.random()*(b-a),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const ordn=n=>['first','second','third','fourth','fifth','sixth'][n-1];
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('srm.'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('srm.'+k,JSON.stringify(v))}catch(e){}}};
+let ch={snail:null,tac:null,hel:null,spo:null},S=null,raf=0;
+
+/* ---------- sound ---------- */
+let AC=null,mute=store.get('mute',false);
+function wakeAudio(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state=='suspended')AC.resume().catch(()=>{})}
+function tone(f,d,type='sine',v=.05,at=0,f2){if(!AC||mute)return;const t=AC.currentTime+at,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d+.05)}
+const SFX={radio(){tone(1150,.05,'square',.012);tone(880,.06,'square',.01,.07)},you(){tone(620,.07,'triangle',.05);tone(820,.09,'triangle',.05,.08)},rc(){tone(523,.25,'triangle',.05);tone(392,.35,'triangle',.05,.18)},
+munch(){for(let i=0;i<4;i++)tone(170+i%2*50,.07,'sawtooth',.03,i*.17,90)},snore(){tone(95,.8,'triangle',.06,0,60);tone(180,.6,'sine',.03,.9,240)},
+light(){tone(440,.22,'square',.02)},start(){tone(880,.7,'square',.025)},pit(){for(let i=0;i<3;i++)tone(300+i*90,.06,'square',.02,i*.09)},paper(){tone(700,.05,'sawtooth',.015);tone(500,.08,'sawtooth',.015,.06)},
+sad(){tone(330,.5,'triangle',.06);tone(262,.9,'triangle',.06,.45)},win(){[523,659,784,1047].forEach((f,i)=>tone(f,.32,'triangle',.06,i*.16))}};
+
+/* ---------- drawing ---------- */
+let uid=0;
+function helmetArt(id,c,c2){
+ const strap='<path d="M88 40q2 14 12 16" fill="none" stroke="#2b2b2b" stroke-width="1.6"/>';
+ const dome=(x='')=>`<path d="M84 40Q83 19 99 19T115 40Q99 45 84 40Z" fill="${c}"/><path d="M107 21Q116 27 115 40l-6 1.5Q111 28 104 19Z" fill="#000" opacity=".16"/><path d="M89 31q2-7 8-9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".75"/>${x}`;
+ return {open:strap+dome(`<path d="M96 19h7l1 24h-9z" fill="${c2}"/>`),
+ full:`<path d="M83 52Q80 18 99 18T116 50Q100 60 83 52Z" fill="${c}"/><path d="M95 32Q108 28 116 35L115 46Q104 48 95 45Z" fill="#1c2a33"/><path d="M99 34q7-2 13 0" stroke="#9fd3e6" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M87 30q3-7 9-8" stroke="#fff" stroke-width="2.4" fill="none" opacity=".75" stroke-linecap="round"/><path d="M83 50q-1-6 0-12l10 0 0 16q-6 0-10-4Z" fill="${c2}"/>`,
+ aero:strap+`<path d="M58 36Q80 20 98 19Q114 20 115 40Q100 45 84 41Q70 41 58 36Z" fill="${c}"/><path d="M58 36Q82 31 114 33L115 38Q84 35 66 38.500Z" fill="${c2}"/><path d="M84 26q7-3 13-3" stroke="#fff" stroke-width="2.200" fill="none" opacity=".75" stroke-linecap="round"/>`,
+ knit:`<path d="M84 38Q84 16 99 16T115 38Z" fill="${c}"/><path d="M88 26l5 5 5-5 5 5 5-5 4 4" stroke="${c2}" stroke-width="2.600" fill="none"/><rect x="82" y="35" width="35" height="8" rx="4" fill="${c2}"/><path d="M87 36v6M92 36v6M97 36v6M102 36v6M107 36v6M112 36v6" stroke="#000" opacity=".18"/><circle cx="99" cy="14" r="5.500" fill="#fff"/><path d="M96 12l3 3 3-4" stroke="#c9d4cc" fill="none"/>`,
+ plume:strap+`<path d="M97 20Q78 14 70 26Q66 8 88 5Q104 4 101 20Z" fill="${c2}"/><path d="M74 21Q82 9 97 17" stroke="#fff" fill="none" stroke-width="1.500" opacity=".8"/>`+dome(`<path d="M84 37Q99 42 115 37v4Q99 46 84 41Z" fill="#e9c14a"/>`),
+ thim:`<path d="M85 42L88 17Q99 12 110 17L114 42Q99 47 85 42Z" fill="#b9c3c8"/><path d="M104 14Q109 15 110 17L114 42l-7 2Z" fill="#7f8c93"/><path d="M85 38Q99 43 114 38v5Q99 48 85 43Z" fill="#dfe6e9"/><g fill="#7c8990"><circle cx="93" cy="22" r="1.200"/><circle cx="98" cy="22.500" r="1.200"/><circle cx="103" cy="22" r="1.200"/><circle cx="92" cy="28" r="1.200"/><circle cx="98" cy="28.500" r="1.200"/><circle cx="104" cy="28" r="1.200"/><circle cx="91" cy="34" r="1.200"/><circle cx="98" cy="34.500" r="1.200"/><circle cx="105" cy="34" r="1.200"/></g>`}[id]||''}
+function snailArt(s,hel){const u='g'+(++uid);
+ return `<svg viewBox="0 -4 124 84" aria-hidden="true"><defs><clipPath id="${u}"><circle cx="48" cy="38" r="30"/></clipPath></defs>
+<ellipse cx="60" cy="75" rx="56" ry="4" fill="#000" opacity=".2"/>
+<g class="bod"><path d="M4 74Q22 60 44 60L76 60Q86 56 85 42Q85 31 98 31Q113 32 113 47Q113 66 98 74Z" fill="${s.b}"/><path d="M4 74Q22 69 46 69H84Q104 68 112 52Q111 67 98 74Z" fill="#000" opacity=".14"/></g>
+<g class="head"><g class="stalk"><path d="M94 34Q91 20 92 6M104 34Q107 21 111 8" stroke="${s.b}" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="92" cy="4" r="6" fill="#fff"/><circle cx="111.500" cy="6" r="6" fill="#fff"/><circle cx="94" cy="4.500" r="2.800" fill="#14251c"/><circle cx="113.500" cy="6.500" r="2.800" fill="#14251c"/><g class="lid" fill="${s.b}"><circle cx="92" cy="4" r="6.400"/><circle cx="111.500" cy="6" r="6.400"/></g></g>
+<path d="M85 46Q84 31 99 31T113 47Q112 58 99 59T85 46Z" fill="${s.b}"/><path d="M103 53q4 1 7-2" stroke="#4b3a28" stroke-width="1.800" fill="none" stroke-linecap="round"/><circle cx="101" cy="47" r="1.200" fill="#4b3a28"/>
+${hel?helmetArt(hel.id,hel.c,hel.c2):''}</g>
+<circle cx="48" cy="38" r="30" fill="${s.s}"/><g clip-path="url(#${u})"><path d="M48 38m0-0q9-8 13 2q2 15-14 16q-20-1-20-20q2-23 25-23q28 2 28 29" fill="none" stroke="${s.s2}" stroke-width="7" stroke-linecap="round"/><path d="M78 26Q80 62 42 68L60 80 90 60Z" fill="#000" opacity=".2"/><circle cx="58" cy="48" r="38" fill="none" stroke="#000" stroke-width="10" opacity=".08"/></g><path d="M26 26Q32 14 45 12" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".65"/>${hel&&hel.sp?`<circle cx="33" cy="54" r="10" fill="#fff"/><circle cx="33" cy="54" r="8" fill="${hel.sp.c}"/><text x="33" y="57.500" text-anchor="middle" font-family="Barlow Condensed,Arial" font-weight="700" font-size="9.500" fill="#fff">${ini(hel.sp)}</text>`:''}</svg>`}
+const ini=a=>a.n.replace('The ','').replace(' of ',' ').split(' ').slice(0,2).map(w=>w[0]).join('');
+const helCol=()=>({id:ch.hel||'open',c:'#d7262b',c2:'#ffffff',sp:SPONSORS.find(x=>x.id==ch.spo)});
+const bush=(x,y,r,c)=>`<g fill="${c}"><circle cx="${x}" cy="${y}" r="${r}"/><circle cx="${x+r}" cy="${y+r*.25}" r="${r*.8}"/><circle cx="${x-r}" cy="${y+r*.3}" r="${r*.75}"/></g>`;
+const flower=(x,y,c,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M0 0V26" stroke="#2f7d3b" stroke-width="3"/><path d="M0 18q10-2 12-10q-10 0-12 10" fill="#3f9a45"/>${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-7" rx="4.500" ry="7" fill="${c}" transform="rotate(${a})"/>`).join('')}<circle r="4" fill="#ffd75e"/></g>`;
+const pot=(x,y,k=1)=>`<g transform="translate(${x} ${y}) scale(${k})"><path d="M-24 0H24L18 44H-18Z" fill="#c9603a"/><path d="M8 0H24L18 44H6Z" fill="#8f3d22" opacity=".55"/><rect x="-28" y="-10" width="56" height="13" rx="3" fill="#dd7850"/></g>`;
+function titleArt(){return `<svg class="bg" viewBox="0 0 1200 802" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd86b"/><stop offset="1" stop-color="#ffc79a"/></linearGradient><linearGradient id="gr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3b9148"/><stop offset="1" stop-color="#0f4a2c"/></linearGradient></defs>
+<rect width="1200" height="900" fill="url(#sk)"/><circle cx="930" cy="250" r="120" fill="#fff3c4"/>
+${[0,150,310,470,640,800,960,1130].map((x,i)=>bush(x,520+i%3*16,80+i%2*22,'#9cc873')).join('')}
+${[60,240,420,600,790,980,1160].map((x,i)=>bush(x,600+i%2*18,74,'#5da652')).join('')}
+<rect y="590" width="1200" height="310" fill="url(#gr)"/>
+${[330,410,690,760].map((x,i)=>flower(x,560+i%2*14,['#fff','#ff8fb0','#fff','#f0503c'][i],1.700)).join('')}
+<path d="M0 640H1200V790H0Z" fill="#ead9b8"/><path d="M0 640H1200V654H0Z" fill="#fff"/><g fill="#d7262b">${Array.from({length:15},(_,i)=>`<path d="M${i*84} 640h42v14h-42z"/>`).join('')}</g><path d="M0 654H1200V666H0Z" fill="#000" opacity=".12"/>
+<path d="M0 716Q300 706 470 722" stroke="#fff" stroke-width="16" fill="none" opacity=".75" stroke-linecap="round"/>
+<path d="M0 790H1200V802H0Z" fill="#b89f70"/></svg>`}
+function sceneArt(){const ch=[];for(let r=0;r<16;r++)for(let c=0;c<2;c++)if((r+c)%2)ch.push(`<rect x="${940+c*12}" y="${126+r*17.200}" width="12" height="17.200" fill="#14251c"/>`);
+return `<svg class="bg" viewBox="0 0 1000 420" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="s2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd86b"/><stop offset="1" stop-color="#ffd0a0"/></linearGradient></defs><rect width="1000" height="420" fill="url(#s2)"/>
+${[40,190,340,520,700,860,990].map((x,i)=>bush(x,66+i%2*8,48,i%2?'#78b75c':'#8fc56c')).join('')}
+<rect y="84" width="1000" height="336" fill="#3f9148"/>
+<rect x="250" y="56" width="400" height="44" fill="#0f4a2c"/><rect x="250" y="50" width="400" height="8" fill="#d7262b"/>
+${Array.from({length:22},(_,i)=>`<ellipse cx="${262+i*18}" cy="${78+i%2*11}" rx="7" ry="8" fill="${['#e2523f','#55606a','#f0b429','#7b8a92'][i%4]}"/><circle cx="${262+i*18}" cy="${70+i%2*11}" r="4" fill="#14251c"/>`).join('')}
+<rect y="112" width="1000" height="296" fill="#ead9b8"/>
+<rect y="112" width="1000" height="10" fill="#fff"/><rect y="398" width="1000" height="10" fill="#fff"/><g fill="#d7262b">${Array.from({length:17},(_,i)=>`<rect x="${i*60}" y="112" width="30" height="10"/><rect x="${i*60}" y="398" width="30" height="10"/>`).join('')}</g>
+${[1,2,3,4,5].map(i=>`<path d="M0 ${122+i*46}H1000" stroke="#cdb88e" stroke-width="2" stroke-dasharray="14 12"/>`).join('')}
+<rect x="200" y="122" width="8" height="276" fill="#fff"/><g id="fin"><rect x="940" y="122" width="24" height="276" fill="#fff"/>${ch.join('')}</g></svg>
+<svg class="bg" id="eaten" style="display:none" viewBox="0 0 1000 420" preserveAspectRatio="none"><path d="M932 122h38q9 40-3 70t4 70-6 60 5 76h-40q-8-40 4-70t-8-66 7-70-3-70Z" fill="#8a744c"/></svg>`}
+const leafArt='<svg viewBox="0 0 80 60"><path d="M6 40Q14 6 66 10Q70 46 24 50Q14 50 6 40Z" fill="#a8662a"/><path d="M66 10Q70 46 24 50Q20 50 14 47Q44 40 66 10Z" fill="#7a431a"/><path d="M2 46Q30 34 62 13M26 36l2-14M38 29l12 6" stroke="#5a3012" stroke-width="2" fill="none"/></svg>';
+const crewArt=`<svg viewBox="0 0 70 34"><path d="M8 26Q10 4 34 6Q60 2 62 26Q40 34 8 26Z" fill="#8ed04b"/><path d="M10 26Q36 16 60 24M34 7l1 14M20 12l6 10M50 11l-6 9" stroke="#4d8a24" stroke-width="2" fill="none"/>${[6,24,46,64].map(x=>`<g transform="translate(${x} 26)"><circle r="4.500" fill="#1d1d1d"/><circle cy="-6" r="3.500" fill="#1d1d1d"/><path d="M-4-7a4 4 0 018 0z" fill="#d7262b"/><path d="M-4 3l-3 4M4 3l3 4M0 4v4" stroke="#1d1d1d" stroke-width="1.500"/></g>`).join('')}</svg>`;
+
+/* ---------- title and setup ---------- */
+function title(){cancelAnimationFrame(raf);S=null;const k=SNAILS[store.get('last',0)%8]||SNAILS[0];
+ app.innerHTML=`<main class="title"><div class="stage">${titleArt()}<header><h1>Snail Racing Manager</h1><p>One snail. One metre. Four minutes. Everything you have worked for, moving at the speed of varnish.</p></header><div class="hero">${snailArt(k,{id:'full',c:'#d7262b',c2:'#fff'})}</div></div><footer><button class="go" id="enter">Enter the paddock</button><button class="ghost" id="snd">${mute?'Sound is off':'Sound is on'}</button><p>${foundCount()?`Endings witnessed: ${foundCount()} of ${Object.keys(ENDS).length}`:'Sound starts when you do. The snail starts when it is ready.'}</p></footer></main>`;
+ $('#enter').onclick=()=>{wakeAudio();SFX.you();ch={snail:null,tac:null,hel:null,spo:null};setup(0)};
+ $('#snd').onclick=e=>{mute=!mute;store.set('mute',mute);wakeAudio();SFX.you();e.target.textContent=mute?'Sound is off':'Sound is on'}}
+const foundCount=()=>Object.keys(store.get('ends',{})).filter(k=>ENDS[k]).length;
+const bar=i=>`<div class="steps" role="img" aria-label="Step ${i+1} of 5">${[0,1,2,3,4].map(k=>`<span class="${k<=i?'on':''}"></span>`).join('')}</div>`;
+function setup(i){window.scrollTo(0,0);const sn=SNAILS.find(x=>x.id==ch.snail);
+ if(i==0){app.innerHTML=`<main class="setup"><div class="top">${bar(0)}<h2>Sign your driver</h2><p>Eight snails are available. Seven are available because nobody else has asked.</p></div>
+<ul class="car" tabindex="0" aria-label="Snails">${SNAILS.map(s=>`<li><div class="pic">${snailArt(s)}</div><div class="txt"><h3>${s.n}</h3><small>${s.meta}</small><ul>${s.h.map(x=>`<li>${x}</li>`).join('')}</ul><blockquote>${s.q}</blockquote><button class="go" data-s="${s.id}">Sign ${s.n}</button></div></li>`).join('')}</ul>
+<div class="nav"><button id="pv">Previous</button><button id="nx">Next snail</button><button class="ghost" id="bk">Leave</button></div></main>`;
+  const c=$('.car'),step=d=>c.scrollBy({left:d*(c.children[0].offsetWidth+14),behavior:'smooth'});
+  $('#pv').onclick=()=>step(-1);$('#nx').onclick=()=>step(1);$('#bk').onclick=title;c.onkeydown=e=>{if(e.key=='ArrowRight'){step(1);e.preventDefault()}if(e.key=='ArrowLeft'){step(-1);e.preventDefault()}};
+  app.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{ch.snail=b.dataset.s;SFX.paper();setup(1)});return}
+ const list=(head,sub,arr,key,art)=>{app.innerHTML=`<main class="setup"><div class="top">${bar(i)}<h2>${head}</h2><p>${sub}</p></div><ul class="cards">${arr.map(a=>`<li><button class="card" data-k="${a.id}">${art(a)}<h3>${a.n}</h3><p>${a.d}</p>${a.r?`<small>${a.r}</small>`:'<small></small>'}</button></li>`).join('')}</ul><div class="nav"><button class="ghost" id="bk">Back</button></div></main>`;
+  $('#bk').onclick=()=>setup(i-1);app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{ch[key]=b.dataset.k;SFX.paper();setup(i+1)})};
+ if(i==1)list('Agree the tactics',`The meeting took six hours. ${sn.n} attended the last four, having set off during the first two.`,TACTICS,'tac',a=>`<svg viewBox="0 0 62 58"><rect width="62" height="58" rx="10" fill="#0f4a2c"/><path d="${a.i}" fill="none" stroke="#8ed04b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>`);
+ if(i==2)list('Fit the helmet','Safety first. Speed is a good deal further down the list.',HELMETS,'hel',a=>snailArt(sn,{id:a.id,c:'#d7262b',c2:'#fff'}));
+ if(i==3)list('Choose a sponsor','Their name goes on the shell. In return they get to be disappointed in person.',SPONSORS,'spo',a=>`<svg viewBox="0 0 62 58"><circle cx="31" cy="29" r="28" fill="${a.c}"/><circle cx="31" cy="29" r="23" fill="none" stroke="#fff" stroke-width="2"/><text x="31" y="39" text-anchor="middle" fill="#fff" font-family="Barlow Condensed,Arial" font-weight="700" font-size="27">${ini(a)}</text></svg>`);
+ if(i==4){const f=k=>({tac:TACTICS,hel:HELMETS,spo:SPONSORS})[k].find(x=>x.id==ch[k]);
+  app.innerHTML=`<main class="setup"><div class="sheet">${bar(4)}<h2>Final briefing</h2><div class="in" style="margin-top:14px"><div class="pic">${snailArt(sn,helCol())}</div><dl><dt>Driver</dt><dd>${sn.n}. Weighed, polished and facing roughly the right way.</dd><dt>Tactics</dt><dd>${f('tac').n}. ${f('tac').r}</dd><dt>Helmet</dt><dd>${f('hel').n}. It fits. It should; we built the head around it.</dd><dt>Sponsor</dt><dd>${f('spo').n}. ${f('spo').r}</dd><dt>Circuit</dt><dd>One metre of paving stone, one lap, no corners. Drivers have described it as long.</dd><dt>Your job</dt><dd>Give orders on the radio, call pit stops for lettuce, and answer the stewards. The snail will do the rest, or not.</dd></dl></div><div class="act"><button class="go" id="grid">Carry the snail to the grid</button><button class="ghost" id="bk">Back</button></div></div></main>`;
+  $('#grid').onclick=()=>{wakeAudio();SFX.you();race()};$('#bk').onclick=()=>setup(3)}}
+
+/* ---------- race ---------- */
+const LEN=240,X0=12,XK=.74;
+function tx(t,r){const m=S.sn[0];r=r||S.rv||S.sn[1];const r2=S.sn.find(x=>x!==m&&x!==r)||r,sp=SPONSORS.find(x=>x.id==ch.spo);
+ const map={me:m.n,rv:r.n,rv2:r2.n,rt:r.team[0],rp:r.team[1],sp:sp.n,w:S.win?S.win.n:r.n,wt:S.win?S.win.team[0]:'',pos:ordn(S.finPos||place(m)),b:(2+S.bites*.4).toFixed(1),l:S.pits,x:S.lost};
+ return t.replace(/\{(\w+)\}/g,(a,k)=>map[k]??a)}
+const place=m=>order().indexOf(m)+1,order=()=>[...S.sn].sort((a,b)=>b.pos-a.pos);
+function mor(d){S.mor=clamp(S.mor+d,0,100)}
+function boost(x,k,d){x.bk=k;x.bu=S.t+d}
+function act(x,st,d){if(S.fin||x.st=='pit')return;x.st=st;x.until=S.t+d;if(st=='eat'){bite(x);if(x===S.sn[0])SFX.munch()}if(st=='sleep'&&x===S.sn[0])SFX.snore();face(x)}
+function wake(x){if(x.st!='pit'&&!S.fin&&x.st!='go'){x.st='go';x.until=S.t+rnd(9,14);face(x)}}
+function bite(x){S.bites++;const el=document.createElement('div');el.className='bite';el.style.left=(X0+x.pos*XK+6)+'%';x.lane.prepend(el)}
+const LAB={sleep:'zzz',eat:'chewing',wrong:'wrong way',hide:'not in',pit:'pit stop'};
+function face(x){x.el.className='sn '+(x.st=='go'?'run':x.st)+(x.st=='wrong'?' back':'');x.tag.textContent=x.i||(x.st=='pit')?LAB[x.st]||'':x.n+(LAB[x.st]&&S.t>0?': '+LAB[x.st]:'')}
+function say(who,t,cls){if(!S||S.quiet)return;const l=$('#log');if(!l)return;const nm=who=='me'?S.sn[0].n:WHO[who];l.querySelector('.new')?.classList.remove('new');
+ const d=document.createElement('div');d.className='msg new '+(who=='rc'?'rc ':'')+(who=='you'?'you ':'');const b=document.createElement('b');b.textContent=nm+':';d.append(b,' '+t);l.prepend(d);while(l.children.length>45)l.lastChild.remove();l.scrollTop=0;S.last=S.t;S.said++;
+ (who=='rc'?SFX.rc:who=='you'?SFX.you:SFX.radio)()}
+const later=(d,f)=>S.q.push([S.t+d,f]);
+const ICO={on:'<svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9z" fill="#fff"/><path d="M16 8q4 4 0 8M19 5q7 7 0 14" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',off:'<svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9z" fill="#fff"/><path d="M16 9l6 6M22 9l-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>'};
+function race(){
+ const mine=SNAILS.find(x=>x.id==ch.snail),teams=shuffle(TEAMS),riv=shuffle(SNAILS.filter(x=>x!==mine)).slice(0,5);
+ S={t:-13,mor:60,pits:0,lost:0,won:0,skips:0,orders:0,said:0,bites:0,last:-13,q:[],fx:{},hist:[],tel:0,cd:0,ev:shuffle(EV),pr:shuffle(PRO),chat:shuffle(CHAT),nextEv:9,nextChat:4,prT:[46,94,142,186].map(x=>x+rnd(-5,5)),ask:null,fin:null,over:false};
+ app.innerHTML=`<main class="race"><div class="bar"><span class="num" id="clk">4:00</span><span class="pl" id="pl">On the grid</span><button id="skip">Skip ahead</button><button class="ic" id="mu" aria-label="Mute sound">${mute?ICO.off:ICO.on}</button></div>
+<div class="scene" id="scene" role="img" aria-label="Six snails on a one-metre track">${sceneArt()}<div class="lights" id="lights">${'<span></span>'.repeat(5)}</div><div id="lanes"></div><div class="leafy" id="leaf">${leafArt}</div><div class="veil"></div><div class="rain"></div></div>
+<div class="mid"><div class="tabs"><button class="on" data-p="0">Team radio</button><button data-p="1">Telemetry</button><button data-p="2">Order</button></div><div class="pans"><section class="pan on"><h3>Team radio</h3><div id="log" aria-live="polite"></div></section><section class="pan"><h3>Telemetry</h3><svg class="trace" id="trace" preserveAspectRatio="none" viewBox="0 0 60 40" role="img" aria-label="Slime pressure trace"><polyline fill="none" stroke="#1c7a45" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><div class="tel">${TEL.map((a,i)=>`<button data-t="${i}">${a[0]}<span></span></button>`).join('')}</div></section><section class="pan"><h3>Running order</h3><ol class="pos" id="pos"></ol></section></div></div>
+<div class="ctl" id="ctl"></div></main>`;
+ S.sn=[mine,...riv].map((s,i)=>({...s,i,pos:i?rnd(-2,1):0,low:0,st:'go',until:rnd(3,11),bk:1,bu:0,sk:rnd(.85,1.15),team:i?teams[i]:['Your team','You']}));
+ const slots=shuffle([0,1,2,3,4,5]);
+ S.sn.forEach((x,i)=>{const l=x.lane=document.createElement('div');l.className='lane';l.style.top=(38+slots[i]*11.100)+'%';l.style.zIndex=10+slots[i];l.innerHTML=`<div class="slime"></div><div class="sn">${snailArt(x,i?{id:pick(HELMETS).id,c:x.s2,c2:x.s}:helCol())}<i class="${i?'':'my'}"></i></div>`;$('#lanes').append(l);x.el=l.querySelector('.sn');x.tag=l.querySelector('i');x.sl=l.querySelector('.slime');x.low=x.pos;face(x)});
+ S.crew=document.createElement('div');S.crew.className='crew';S.crew.innerHTML=crewArt;S.sn[0].lane.append(S.crew);S.rv=S.sn[1];
+ app.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{app.querySelectorAll('.tabs button').forEach(z=>z.classList.toggle('on',z===b));app.querySelectorAll('.pan').forEach((p,k)=>p.classList.toggle('on',k==b.dataset.p))});
+ app.querySelectorAll('.tel button').forEach(b=>b.onclick=()=>{S.tel++;say('dat',tx(TEL[b.dataset.t][2]))});
+ $('#mu').onclick=()=>{mute=!mute;store.set('mute',mute);wakeAudio();$('#mu').innerHTML=mute?ICO.off:ICO.on;$('#mu').setAttribute('aria-label',mute?'Unmute sound':'Mute sound')};
+ $('#skip').onclick=skip;
+ controls();
+ say('eng',tx('Radio check. This is Ingrid on the wall. {me} is on the grid and pointing at the correct horizon.'));
+ later(3,()=>say('rc','Will the owner of the snail wandering near the finish line please collect it.'));
+ later(7,()=>say('let','Five lights. When they go out, nothing will happen. Do not be alarmed.'));
+ for(let i=0;i<5;i++)S.q.push([-9+i*1.700,()=>{$('#lights').children[i].classList.add('on');SFX.light()}]);
+ S.q.push([0,()=>{$('#lights').classList.add('off');SFX.start();say('rc','Lights out, and the race is under way. Please keep watching. It is under way.');
+   if(ch.tac=='rev'){act(S.sn[0],'wrong',15)}if(ch.tac=='flat')boost(S.sn[0],1.500,20);if(ch.tac=='nap')act(S.sn[0],'sleep',14)}]);
+ S.q.push([4,()=>say('eng',pick(['Clean getaway. Nobody has got away.','A perfect start. All six are still at it.','Reaction time is still being measured. It is still being reacted.']))]);
+ let lt=performance.now();cancelAnimationFrame(raf);
+ const loop=n=>{const dt=Math.min(.1,(n-lt)/1000);lt=n;if(!S||S.over)return;const r=window.srm.rate;for(let i=0;i<r&&S&&!S.over;i++)step(dt);if(S&&!S.over){draw();raf=requestAnimationFrame(loop)}};raf=requestAnimationFrame(loop)}
+
+function controls(){const c=$('#ctl');if(!c)return;S.ask=null;c.innerHTML=`<div class="orders"><button class="go" id="box">Box for lettuce</button>${ORD.map((o,i)=>`<button data-o="${i}">${o.n}</button>`).join('')}</div>`;
+ c.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>give(ORD[b.dataset.o]));$('#box').onclick=pit;lock()}
+function lock(){const off=S.t<S.cd||S.t<0||S.fin;$('#ctl').querySelectorAll('.orders button').forEach(b=>b.disabled=!!off)}
+function give(o){const m=S.sn[0];S.orders++;S.cd=S.t+4.500;lock();say('you',tx(pick(o.say)));if(m.st=='pit'){later(1.500,()=>say('eng','{me} is in the pits with a full mouth. Try later.'.replace('{me}',m.n)));return}
+ later(rnd(1.500,2.600),()=>{if(S.fin)return;const t=o.ok.length?tx(pick(o.ok)):'';if(t)say('eng',t);o.f(S,m)})}
+function pit(){const m=S.sn[0];if(m.st=='pit'){S.cd=S.t+3;lock();say('let','We are already in the box. This is the box.');return}
+ ask({w:'let',t:'Copy, boxing. Which lettuce?',opts:COMP.map(c=>[c[0],'',()=>{S.pits++;act(m,'hide',.1);m.st='pit';const n=rnd(8,13);m.until=S.t+n;face(m);S.crew.style.left=(X0+m.pos*XK+3)+'%';S.crew.classList.add('on');SFX.pit();say('let',tx(c[1]));
+   later(3.500,()=>say('mec',tx(pick(PITL))));m.done=()=>{S.crew.classList.remove('on');boost(m,c[2]+(ch.tac=='stop'&&S.pits==1?.4:0),c[3]);mor(12);say('mec',tx(pick(PITO).replaceAll('{n}',n.toFixed(1))));if(S.pits==3)later(4,()=>say('let',tx('That is three stops. One more and {me} is legally a salad.')))}}]),dur:14,none:()=>say('let','No answer. I will put the lettuce back. It heard everything.')})}
+function ask(a){S.ask={...a,at:S.t,dur:a.dur||17};const c=$('#ctl');c.innerHTML=`<div class="ask"><div class="fuse"><div></div></div><p><b></b> <span></span></p><div class="o"></div></div>`;c.querySelector('b').textContent=(a.head||WHO[a.w])+':';c.querySelector('span').textContent=a.t;
+ a.opts.forEach(o=>{const b=document.createElement('button');b.textContent=o[0];b.onclick=()=>{if(!S||!S.ask)return;if(o[3])say('you',o[3]);controls();o[2]();if(o[1])later(1.200,()=>say(a.w,o[1]))};c.querySelector('.o').append(b)});SFX.paper()}
+function protest(){const r=S.rv=pick(S.sn.slice(1)),t=tx(S.pr.pop()),lose=()=>{S.lost++;act(S.sn[0],'hide',8);say('rc',tx(pick(PROLOSE),r));if(S.lost==2)later(3,()=>say('pr','That is two upheld against us. A third and they start stacking them.'))},win=()=>{S.won++;mor(4);act(r,'hide',7);say('rc',tx(pick(PROWIN),r))};
+ S.last=S.t;ask({w:'rc',head:'Protest',t,opts:[
+  ['Contest it','',()=>{say('you',pick(['We contest this in full, and also in part.','We have brought a diagram. It is of something else.','We deny it, the lane and the shadow.']));later(6,()=>{if(!S.fin)Math.random()<.3?lose():win()})}],
+  ['Accept with regret','',()=>{say('you',pick(['We accept, and we are sorry, and we were not looking.','A fair point, badly spelled. We accept.']));later(3,()=>{if(!S.fin)lose()})}],
+  ['Counter-protest','',()=>{say('you',tx(pick(COUNTER),r));later(6,()=>{if(S.fin)return;const q=Math.random();if(q<.3)lose();else if(q<.7)win();else say('rc','Both protests have been upheld against each other and are now resting.')})}]],
+  none:()=>{say('rc','No reply received. The silence has been marked, and it did badly.');later(3,()=>{if(S.fin)return;Math.random()<.4?lose():say('rc','The protest has also gone quiet. Both silences have been filed together.')})}})}
+function event(){const e=S.ev.pop();if(!e)return;const r=S.rv=pick(S.sn.slice(1)),m=S.sn[0];S.evs=(S.evs||0)+1;
+ if(e.o){S.last=S.t;ask({w:e.w,t:tx(e.t,r),opts:e.o.map(o=>[o[0],tx(o[1],r),()=>o[2](S,m,r),o[0]+'.']),none:()=>say(e.w,'No answer. I have written down “no answer” and circled it.')})}
+ else{say(e.w,tx(e.t,r));e.f(S,m,r)}}
+
+function step(dt){S.t+=dt;const t=S.t,m=S.sn[0];
+ const due=S.q.filter(x=>x[0]<=t);if(due.length){S.q=S.q.filter(x=>x[0]>t);due.forEach(x=>S&&!S.over&&x[1]())}
+ if(!S||S.over)return;
+ if(t>0&&!S.fin){
+  const par=t/205*76;
+  for(const x of S.sn){if(t>x.until){if(x.done){const f=x.done;x.done=0;x.st='go';f()}
+     const was=x.st;let n='go';if(was=='go'||was=='pit'){const q=Math.random();if(was=='go')n=q<.24?'eat':q<.42?'sleep':q<.58?'wrong':q<.64?'hide':'go'}
+     const nap=x===m&&ch.tac=='nap'&&n=='sleep'?1.600:1;x.st=n;x.until=t+(n=='go'?rnd(10,18):rnd(6,11)*nap);if(n=='eat')bite(x);face(x);
+     if(x===m&&(n!='go'||was!='go')&&was!='pit'){say('eng',tx(pick(STM[n])));if(n=='eat')SFX.munch();if(n=='sleep')SFX.snore()}
+     else if(x!==m&&STR[n]&&STR[n].length&&t-S.last>2.500&&Math.random()<.4)say('eng',tx(pick(STR[n]),x))}
+   const adj=clamp(1+(par-x.pos)/22,.35,2.100),k=(t<x.bu?x.bk:1)*x.sk*(x===m&&ch.tac=='slime'&&t<100?.8:1);
+   if(x.st=='go')x.pos+=.74*adj*k*dt;else if(x.st=='wrong')x.pos-=.3*dt;
+   x.pos=clamp(x.pos,-8,93)}
+  if(S.fx.wet!==undefined)$('#scene').classList.toggle('wet',t<S.fx.wet);if(S.fx.shade!==undefined)$('#scene').classList.toggle('shade',t<S.fx.shade);
+  if(S.ask){if(t-S.ask.at>S.ask.dur){const n=S.ask.none;controls();n()}}
+  if(t<203){
+   if(!S.ask&&S.prT.length&&t>S.prT[0]){S.prT.shift();protest();S.nextEv=Math.max(S.nextEv,t+8)}
+   else if(!S.ask&&t>S.nextEv&&t-S.last>1.600&&t<196){event();S.nextEv=t+rnd(8,10.500)}
+   else if(t>S.nextChat&&t-S.last>3.600){const c=S.chat.pop();if(c)say(c[0],tx(c[1],pick(S.sn.slice(1))));else S.chat=shuffle(CHAT);S.nextChat=t+rnd(4,6)}}
+  if(ch.spo=='grout'&&t>70&&!S.gr){S.gr=1;say('eng','For contractual reasons: grout. Oh, grout. Thank you.')}
+  if(ch.spo=='half'&&t>120&&!S.gr){S.gr=1;say('pr','We are past halfway. We are no longer insured. Everybody sit on your hands.')}
+  if(ch.spo=='gravel'&&t>80&&!S.gr){S.gr=1;say('pr',tx('{me} has passed some small ro— some gravel. Some lovely gravel.'))}
+  if(ch.spo=='doors'&&t>90&&!S.gr){S.gr=1;say('pr',tx('Two men from the sponsor are here with a door. {me} has been shown the door. Everyone is satisfied.'))}
+  if(ch.spo=='tepid'&&t>85&&!S.gr){S.gr=1;say('pr','The drink is being held near the leader. The leader has moved away from it, and that was the fastest sector.')}
+  if(ch.spo=='crack'&&t>75&&!S.gr){S.gr=1;say('pr',tx('{sp} report that {me} is briefly more exciting than the cracker. Please slow down.'))}
+  if(!S.wr&&t>138){S.wr=1;if(window.srm.force=='wrong'||(!window.srm.force&&(ch.tac=='rev'?Math.random()<.5:Math.random()<.05)&&S.pits<4)){S.end='wrong';m.st='wrong';m.until=999;m.pos=Math.min(m.pos,46);face(m);say('eng',tx('{me} has turned round, and this time it looks like a decision.'))}}
+  if(S.end=='wrong'){m.st='wrong';m.until=999;m.done=0;S.crew.classList.remove('on');m.pos-=.12*dt;if(!m.el.classList.contains('back'))face(m)}
+  if(t>205)finale()}
+ else if(S.fin){for(const x of S.sn){const left=S.arr-t;if(left>.05)x.pos+=(x.tg-x.pos)/left*dt}
+  if(S.fin=='leaf'&&t>221){const k=clamp((t-221)/11.500,0,1);$('#leaf').style.left=(-15+k*k*106)+'%';$('#leaf').style.top=(30+16*Math.sin(k*9))+'%';$('#leaf').style.transform=`rotate(${Math.sin(k*14)*30}deg)`}
+  if(t>=LEN)return finish(S.fin)}
+ if(S.t>=S.tick||S.tick===undefined){S.tick=S.t+.500;panel()}}
+function decide(){const f=window.srm.force;if(f&&f!='resign')return f;if(S.end)return S.end;if(S.pits>=4)return'weight';if(S.mor<=30)return'retire';if(S.lost>=3)return'dsq';
+ const p=place(S.sn[0]),seen=store.get('ends',{}),w={win:p==1?5:p==2?2:.6,classified:p>2?3:1.200,prestart:2.200,photo:p<4?1.800:.8,eaten:S.bites>15?2.200:1.200,winter:ch.tac=='nap'?5:1.200,leaf:p<3?2:1.200};
+ let tot=0;for(const k in w){if(seen[k])w[k]*=.45;tot+=w[k]}let q=Math.random()*tot;for(const k in w)if((q-=w[k])<0)return k;return'win'}
+function finale(){const m=S.sn[0],e=S.end=decide(),rs=S.sn.slice(1).sort((a,b)=>b.pos-a.pos);S.quiet=0;S.ask=null;S.q=[];S.crew.classList.remove('on');$('#scene').classList.remove('wet','shade');
+ S.win=rs[0];S.finPos=1;S.arr=233;m.done=0;
+ rs.forEach((x,i)=>x.tg=clamp(96-i*rnd(2,4),70,97));m.tg=100;let st='go';
+ if(e=='classified'){S.finPos=clamp(place(m),2,6);rs[0].tg=100;m.tg=97-(S.finPos-2)*3.500;rs.slice(1).forEach((x,i)=>x.tg=(i+2<S.finPos?97.500:93)-i*3)}
+ if(e=='prestart'){m.tg=99;S.win=Math.random()<.35?m:pick(rs);rs[0].tg=100;S.finPos=2}
+ if(e=='photo')rs[0].tg=100;
+ if(e=='eaten')S.sn.forEach(x=>x.tg=rnd(97,99));
+ if(e=='winter'){S.arr=222;S.sn.forEach(x=>x.tg=clamp(x.pos+rnd(4,14),60,95))}
+ if(e=='wrong'){m.tg=-8;rs.forEach((x,i)=>x.tg=92-i*3)}
+ if(e=='retire'){m.tg=88;rs[0].tg=100}
+ if(e=='leaf')m.tg=98.500;
+ S.sn.forEach(x=>{x.st=(x===m&&e=='wrong')||x.tg<x.pos-1?'wrong':'go';x.tg==null&&(x.tg=90);if(x!==m&&x.st=='wrong'){x.st='hide';x.tg=x.pos}});S.fin=e;S.sn.forEach(face);
+ ENDS[e].say.forEach(l=>S.q.push([l[0],()=>say(l[1],tx(l[2]))]));
+ const set=(x,s)=>{x.st=s;face(x)};
+ if(e=='winter')S.sn.forEach((x,i)=>S.q.push([209+i*3,()=>{x.tg=x.pos;set(x,'sleep');SFX.snore()}]));
+ if(e=='eaten'){S.q.push([227,()=>{S.sn.forEach(x=>{set(x,'eat');S.bites+=3});SFX.munch()}]);S.q.push([233,()=>{$('#eaten').style.display='block';$('#fin').style.display='none';SFX.munch()}])}
+ if(e=='retire'){S.q.push([207,()=>{m.lane.insertAdjacentHTML('beforeend',`<svg id="pot" viewBox="-32 -14 64 62" style="position:absolute;width:min(12cqw,12cqh);left:${X0+88*XK}%;margin-left:calc(min(12cqw,12cqh)/-2);bottom:26cqw;max-height:none">${pot(0,0)}</svg>`);const p=$('#pot'),sc=$('#scene').getBoundingClientRect(),ln=m.lane.getBoundingClientRect();S.up=ln.top-sc.top-sc.height*.245;p.style.bottom=S.up+'px'}]);S.q.push([222,()=>{m.el.style.bottom=(S.up+$('#pot').getBoundingClientRect().height*.82)+'px'}])}
+ controls()}
+
+function draw(){const t=S.t;for(const x of S.sn){x.el.style.left=(X0+x.pos*XK)+'%';x.el.classList.toggle('lt',x.pos>58);x.low=Math.min(x.low,x.pos);x.sl.style.left=(X0+x.low*XK-4)+'%';x.sl.style.width=Math.max(0,(x.pos-x.low)*XK+3)+'%'}
+ if(S.ask){const f=$('.fuse div');if(f)f.style.width=clamp(100-(t-S.ask.at)/S.ask.dur*100,0,100)+'%'}else if(!S.fin)lock()}
+function panel(){const t=S.t,left=Math.ceil(LEN-Math.max(0,t)),c=$('#clk');if(!c)return;c.textContent=(left/60|0)+':'+String(left%60).padStart(2,'0');$('#pl').textContent=t<0?'On the grid':`Running ${['1st','2nd','3rd','4th','5th','6th'][place(S.sn[0])-1]}`;
+ app.querySelectorAll('.tel button span').forEach((s,i)=>s.textContent=TEL[i][1](S,S.sn[0]));
+ S.hist.push(20-13*Math.sin(t/5)-3*Math.sin(t*2)-rnd(0,2));if(S.hist.length>60)S.hist.shift();$('#trace polyline').setAttribute('points',S.hist.map((v,i)=>i+','+v.toFixed(1)).join(' '));
+ const p=$('#pos'),o=order();const DO={go:'racing',eat:'eating the track',sleep:'asleep',wrong:'going the other way',hide:'in the shell',pit:'boxing for lettuce'};
+ p.innerHTML=o.map((x,i)=>`<li class="${x.i?'':'me'}"><span class="num">${i+1}</span><span>${x.mini||(x.mini=snailArt(x))}</span><span>${x.n}<small>${x.team[0]}, ${t<0?'waiting':DO[x.st]}</small></span><span>${i?'+'+Math.max(1,Math.round((o[0].pos-x.pos)*10))+' mm':'Leader'}</span></li>`).join('')}
+
+/* ---------- skip ---------- */
+function skip(){if(!S||S.over)return;if(S.t<0){say('rc','The race has not started. You cannot skip ahead of nothing.');return}
+ if(S.fin||S.t>198){say('rc','The finish is moments away. The skip button has been covered with a cloth.');return}
+ const flow=SKIP[Math.min(S.skips,2)];let reason='';const show=i=>{const f=flow[i];const d=$('.dlg')||app.appendChild(document.createElement('div'));d.className='dlg';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');
+  d.innerHTML=`<div><h2>${f.h}</h2>${f.r&&reason?`<p>${reason}</p>`:''}${f.p.map(p=>`<p>${p}</p>`).join('')}<div class="o"></div></div>`;SFX.sad();
+  f.o.forEach((o,k)=>{const b=document.createElement('button');b.textContent=o[0];if(!k)b.className='go';b.onclick=()=>{if(!S||S.over){d.remove();return}
+   if(o[1]===0){d.remove();mor(3);say('eng',pick(['Good to have you back. You missed nothing, and it was beautiful.','Thank you. The crew have put their caps back on.']))}
+   else if(o[1]=='GO'){d.remove();jump()}else if(o[1]=='OUT'){d.remove();S.skips++;finish('resign')}
+   else if(typeof o[1]=='number')show(o[1]);else{reason=tx(o[1]);show(i+1)}};d.querySelector('.o').append(b)});d.querySelector('button').focus()};show(0)}
+function jump(){if(S.fin||S.t>198)return;S.skips++;if(S.ask)controls();S.quiet=1;const end=Math.min(203,S.t+30),l=$('#log'),d=document.createElement('div');while(S.t<end&&!S.fin){step(.1);if(S.ask){controls()}}S.quiet=0;mor(-9);S.last=S.t;S.nextEv=Math.max(S.nextEv,S.t+9);S.nextChat=S.t+8;
+ say('rc','Thirty seconds of racing have been skipped. Nobody will discuss them.');later(3,()=>say('eng',S.skips==1?'The crew have taken their caps off. You missed the best bit. I am not going to say what it was.':'Tobias has gone to sit in the van. The lettuce is with him.'))}
+
+/* ---------- ending ---------- */
+function finish(e){if(S.over)return;if(!S.win)S.win=S.sn.slice(1).sort((a,b)=>b.pos-a.pos)[0];if(!S.finPos)S.finPos=place(S.sn[0]);S.over=true;cancelAnimationFrame(raf);$('.dlg')?.remove();
+ const E=ENDS[e],m=S.sn[0],seen=store.get('ends',{});seen[e]=1;store.set('ends',seen);store.set('last',SNAILS.findIndex(x=>x.id==m.id));
+ const good=['win','photo','wrong','leaf'].includes(e)||(e=='prestart'&&S.win===m);
+ S.wq=S.win===m?'Congratulations. You had already won when you arrived.':S.win.team[1]+' has thanked the shade.';
+ const T=s=>tx(s).replace('{wq}',S.wq);
+ let rows=order().filter(x=>x!==m);const put=(x,i)=>{rows=rows.filter(y=>y!==x);rows.splice(i,0,x)};
+ if(S.win!==m)put(S.win,0);const at={win:0,prestart:S.win===m?0:1,photo:0,wrong:5,retire:5,weight:5,dsq:5,leaf:0,classified:S.finPos-1,resign:clamp(S.finPos-1,1,5),eaten:2,winter:3}[e];put(m,at);
+ const spec={win:'First, by 4 mm',photo:'Level, pending thumb',wrong:'First, wrong end',retire:'In a flowerpot',weight:'Salad',dsq:'Taller paperwork',leaf:'First among snails',resign:'Unsupervised'}[e];
+ const rs=shuffle(REASON);let g=4;const line=(x,i)=>{g+=Math.round(rnd(3,22));if(e=='winter')return'Asleep';if(e=='eaten')return pick(['Chewing','Swallowing','Full','Asking for more']);if(x===m&&spec)return spec;if(e=='prestart'&&x===S.win)return'2:49 pm, by accident';if(e=='photo'&&x===S.win)return'Level, pending thumb';if(i==0&&!['wrong','leaf'].includes(e))return'Winner';if(e=='prestart'&&x===m)return'Raced very well, later';return rs[i%rs.length].replace('{g}',g)};
+ const body=rows.map((x,i)=>`<tr class="${x===m?'me':''}"><td>${e=='winter'||e=='eaten'?'–':i+1+(e=='leaf'?1:0)}</td><td>${x.n}<br><small>${x===m?'Your team':x.team[0]}</small></td><td>${line(x,i)}</td></tr>`).join('');
+ const stand=e=='leaf'?`<svg x="430" y="6" width="140" height="104" viewBox="0 0 80 60">${leafArt.replace(/<\/?svg[^>]*>/g,'')}</svg>`:'';const w1=e=='retire'||e=='leaf'?m:(['weight','dsq','classified','prestart','resign'].includes(e)?S.win:m);
+ const sv=(x,X,Y,W,h,cls='')=>`<svg class="${cls}" x="${X}" y="${Y}" width="${W}" height="${W*.677}" viewBox="0 -4 124 84">${snailArt(x,h).replace(/^<svg[^>]*>|<\/svg>$/g,'')}</svg>`;
+ const second=w1===m?S.win===m?rows.find(x=>x!==m):S.win:m,hc=x=>x===m?helCol():{id:'open',c:x.s2,c2:x.s};
+ const pod=e=='retire'?`${pot(500,150,1.900)}${flower(455,92,'#fff',1.300)}${sv(m,425,10,150,hc(m))}`:`<path d="M390 120H610V240H390Z" fill="#fff"/><path d="M590 120H610V240H590Z" fill="#cfdcc4"/><path d="M190 165H390V240H190ZM610 180H810V240H610Z" fill="#eef6e6"/><g font-family="Barlow Condensed,Arial" font-weight="700" font-size="50" fill="#d7262b" text-anchor="middle"><text x="500" y="185">1</text><text x="290" y="216" font-size="38">2</text><text x="710" y="224" font-size="34">3</text></g>${stand||sv(w1,424,16,152,hc(w1),e=='winter'?'sleep':'')}${sv(e=='leaf'?m:second,226,81,128,hc(e=='leaf'?m:second),e=='winter'?'sleep':'')}${sv(rows.find(x=>x!==w1&&x!==second&&(e!='leaf'||x!==m)),648,97,126,{id:'knit',c:'#7a3f8f',c2:'#ffe08a'},e=='winter'?'sleep':'')}`;
+ const qa=shuffle(QS).slice(0,3),all=Object.entries(ENDS),n=all.filter(x=>seen[x[0]]).length;
+ app.innerHTML=`<main class="end"><div class="top"><div class="w"><h1>${T(E.h)}</h1><p>${T(E.p)}</p><div class="pod"><svg viewBox="150 0 700 240" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${pod}</svg></div></div></div><div class="w2">
+<section><h2>Official classification</h2><table>${e=='leaf'?'<tr><td>1</td><td>A birch leaf<br><small>Independent</small></td><td>Winner</td></tr>':''}${body}</table></section>
+<section class="qa"><h2>Post-race interview with ${m.n}</h2>${qa.map(q=>`<p class="q">${q[0]}</p><p>${q[1]}</p>`).join('')}<p style="margin-top:16px">${SPQ[ch.spo]}</p></section>
+<section><h2>Your race in numbers</h2><div class="facts"><div><span class="num">${S.orders}</span>orders given on the radio</div><div><span class="num">0</span>orders understood by the snail</div><div><span class="num">${S.pits}</span>visits for lettuce</div><div><span class="num">${(S.bites*.4).toFixed(1)} g</span>of track eaten by the field</div><div><span class="num">${S.won} / ${S.lost}</span>protests won and lost</div><div><span class="num">${S.skips}</span>${S.skips?'grave insults to the sport':'insults to the sport. Thank you'}</div></div></section>
+<section><h2>Endings witnessed: ${n} of ${all.length}</h2><ul class="got">${all.map(x=>`<li class="${seen[x[0]]?'':'no'}">${seen[x[0]]?x[1].n:'Sealed by the stewards'}</li>`).join('')}</ul></section>
+<div class="act"><button class="go" id="again">Race again, same snail</button><button id="fresh">Sign a different snail</button><button class="ghost" id="home">Go home</button></div></div></main>`;
+ app.scrollIntoView&&window.scrollTo(0,0);good?SFX.win():SFX.sad();
+ $('#again').onclick=()=>{wakeAudio();race()};$('#fresh').onclick=()=>{ch={snail:null,tac:null,hel:null,spo:null};setup(0)};$('#home').onclick=title}
+
+/* ---------- start ---------- */
+window.srm={rate:1,force:null,get S(){return S},ends:Object.keys(ENDS)};
+const hot=window.claude&&window.claude.hot,boot=d=>{d=d||{};if(d.ch&&SNAILS.some(s=>s.id==d.ch.snail)&&d.ch.spo&&d.on){ch=d.ch;setup(4)}else title()};
+if(hot&&hot.snapshot)hot.snapshot(()=>({ch,on:!!S&&!S.over}));
+hot&&hot.ready?hot.ready(boot):boot(hot&&hot.data);
+}
+</script>
+</body>
+</html>

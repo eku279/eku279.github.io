@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Silly games</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="description" content="Twenty-five very serious games about nothing. Free, in the browser.">
+<link rel="canonical" href="https://eku279.github.io/silly/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://eku279.github.io/silly/"><meta property="og:title" content="Silly games"><meta property="og:description" content="Twenty-five very serious games about nothing. Free, in the browser."><meta property="og:image" content="https://eku279.github.io/silly/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232340c8'/%3E%3Cellipse cx='16' cy='21' rx='11' ry='5' fill='%23b8860b'/%3E%3Cpath d='M6 13h20v6a10 5 0 0 1-20 0z' fill='%23ffc93c'/%3E%3Cellipse cx='16' cy='13' rx='10' ry='5' fill='%23ffe07a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&display=swap">
+<style>
+:root{color-scheme:light;--blue:#2340c8;--deep:#182c94;--sun:#ffc93c;--ink:#14121f}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;background:var(--blue)}
+body{margin:0;color:#fff;font:500 17px/1.4 "Bricolage Grotesque",system-ui,sans-serif}
+.in{max-width:1240px;margin:auto;padding:clamp(28px,6vw,64px) max(16px,3.4vw) 40px}
+h1{margin:0;font-weight:800;font-size:clamp(50px,13.5vw,124px);line-height:.9;letter-spacing:-.035em}
+header p{margin:16px 0 0;font-size:clamp(18px,2.2vw,23px);max-width:34ch;text-wrap:pretty}
+.do{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 30px}
+button{font-family:inherit;font-weight:700;font-size:18px;line-height:1.1;min-height:52px;padding:0 22px;border:0;border-radius:14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#any{background:var(--sun);color:var(--ink);box-shadow:0 5px 0 #b57f00}
+#any:active{transform:translateY(4px);box-shadow:0 1px 0 #b57f00}
+#grp{background:var(--deep);color:#fff}
+#grp[aria-pressed=true]{background:#fff;color:var(--deep)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,max(150px,17%)),1fr));gap:26px 16px}
+li a{display:block;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:18px;background:var(--deep);transition:transform .18s}
+b{display:block;margin:11px 0 3px;font-weight:700;font-size:19px;line-height:1.12;text-wrap:balance}
+li span{display:block;font-size:16px;line-height:1.3;color:#dfe5ff;text-wrap:pretty}
+[data-group] b::after{content:"Group mode";display:table;margin-top:6px;padding:4px 8px;border-radius:7px;background:var(--sun);color:var(--ink);font-size:14px;line-height:1}
+.only li:not([data-group]){display:none}
+@media(hover:hover){a:hover img{transform:rotate(-2deg) scale(1.02)}a:hover b{text-decoration:underline;text-underline-offset:3px}}
+@media(min-width:900px){ul{gap:36px 24px}}
+@media(prefers-reduced-motion:reduce){img{transition:none}a:hover img{transform:none}}
+footer{margin-top:48px;font-size:16px;color:#dfe5ff}
+footer a{color:#fff;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<div class="in">
+<header>
+<h1>Silly games</h1>
+<p>Twenty-five very serious games about nothing. Each takes a few minutes you will not get back.</p>
+<div class="do"><button id="any" type="button">Surprise me</button><button id="grp" type="button" aria-pressed="false">Play with a group</button></div>
+</header>
+<main><ul id="all">
+<li><a href="do-not-press-the-button/"><img src="pics/do-not-press-the-button.webp" alt="" width="420" height="420"><b>Do Not Press the Button</b><span>You were asked nicely.</span></a></li>
+<li><a href="parallel-parking-a-whale/"><img src="pics/parallel-parking-a-whale.webp" alt="" width="420" height="420"><b>Parallel Parking a Whale</b><span>The space is too small. Mirrors, please.</span></a></li>
+<li><a href="goose-lawyer/"><img src="pics/goose-lawyer.webp" alt="" width="420" height="420"><b>Goose Lawyer</b><span>Your whole defence is one honk.</span></a></li>
+<li data-group><a href="is-it-soup/"><img src="pics/is-it-soup.webp" alt="" width="420" height="420"><b>Is It Soup?</b><span>A judge in a wig will decide. Then he will change his mind.</span></a></li>
+<li><a href="escape-the-unlocked-room/"><img src="pics/escape-the-unlocked-room.webp" alt="" width="420" height="420"><b>Escape the Unlocked Room</b><span>The door is open. Please don’t look at it.</span></a></li>
+<li><a href="pigeon-job-interview/"><img src="pics/pigeon-job-interview.webp" alt="" width="420" height="420"><b>Pigeon Job Interview</b><span>You may peck, stare or walk in a circle.</span></a></li>
+<li><a href="snail-racing-manager/"><img src="pics/snail-racing-manager.webp" alt="" width="420" height="420" loading=lazy><b>Snail Racing Manager</b><span>One metre. Four minutes. Pure speed.</span></a></li>
+<li data-group><a href="is-this-a-chair/"><img src="pics/is-this-a-chair.webp" alt="" width="420" height="420" loading=lazy><b>Is This a Chair?</b><span>It starts easy. Then there is a horse.</span></a></li>
+<li><a href="staring-contest-with-a-fish/"><img src="pics/staring-contest-with-a-fish.webp" alt="" width="420" height="420" loading=lazy><b>Staring Contest With a Fish</b><span>He has no eyelids. You have hope.</span></a></li>
+<li><a href="potato-manager/"><img src="pics/potato-manager.webp" alt="" width="420" height="420" loading=lazy><b>Potato Manager</b><span>Lead a company whose only asset is a potato.</span></a></li>
+<li><a href="sock-detective/"><img src="pics/sock-detective.webp" alt="" width="420" height="420" loading=lazy><b>Sock Detective</b><span>One sock is missing. The dryer wants a lawyer.</span></a></li>
+<li><a href="bread-or-not-bread/"><img src="pics/bread-or-not-bread.webp" alt="" width="420" height="420" loading=lazy><b>Bread or Not Bread</b><span>It’s bread. Are you sure, though?</span></a></li>
+<li><a href="cat-employee-of-the-month/"><img src="pics/cat-employee-of-the-month.webp" alt="" width="420" height="420" loading=lazy><b>Cat Employee of the Month</b><span>Knock it off the desk. Get promoted.</span></a></li>
+<li><a href="loading-simulator/"><img src="pics/loading-simulator.webp" alt="" width="420" height="420" loading=lazy><b>Loading Simulator</b><span>The bar is nervous. Be kind to it.</span></a></li>
+<li><a href="haunted-toaster/"><img src="pics/haunted-toaster.webp" alt="" width="420" height="420" loading=lazy><b>Haunted Toaster</b><span>It only wants to talk about setting 3.</span></a></li>
+<li><a href="rock-dating-show/"><img src="pics/rock-dating-show.webp" alt="" width="420" height="420" loading=lazy><b>Rock Dating Show</b><span>Three rocks, one Sylvia, very long pauses.</span></a></li>
+<li data-group><a href="apology-simulator/"><img src="pics/apology-simulator.webp" alt="" width="420" height="420" loading=lazy><b>Apology Simulator</b><span>You walked into a lamp post. It’s hurt.</span></a></li>
+<li><a href="extreme-paint-drying/"><img src="pics/extreme-paint-drying.webp" alt="" width="420" height="420" loading=lazy><b>Extreme Paint Drying</b><span>Live coverage. The crowd goes mild.</span></a></li>
+<li><a href="sandwich-architect/"><img src="pics/sandwich-architect.webp" alt="" width="420" height="420" loading=lazy><b>Sandwich Architect</b><span>Every slice needs planning permission.</span></a></li>
+<li><a href="elevator-small-talk/"><img src="pics/elevator-small-talk.webp" alt="" width="420" height="420" loading=lazy><b>Elevator Small Talk</b><span>Forty floors with Glenn. Only weather.</span></a></li>
+<li><a href="invisible-art-auction/"><img src="pics/invisible-art-auction.webp" alt="" width="420" height="420" loading=lazy><b>Invisible Art Auction</b><span>Bid on paintings nobody has ever seen.</span></a></li>
+<li><a href="museum-of-one-spoon/"><img src="pics/museum-of-one-spoon.webp" alt="" width="420" height="420" loading=lazy><b>Museum of One Spoon</b><span>Fourteen rooms. Yes, the same spoon.</span></a></li>
+<li><a href="professional-waiter/"><img src="pics/professional-waiter.webp" alt="" width="420" height="420" loading=lazy><b>Professional Waiter</b><span>Stand in a queue. Rise through the ranks.</span></a></li>
+<li><a href="terms-and-conditions-the-game/"><img src="pics/terms-and-conditions-the-game.webp" alt="" width="420" height="420" loading=lazy><b>Terms and Conditions: The Game</b><span>Read it all. There is a biscuit. And a quiz.</span></a></li>
+<li><a href="the-meeting/"><img src="pics/the-meeting.webp" alt="" width="420" height="420" loading=lazy><b>The Meeting</b><span>You win if nothing gets decided.</span></a></li>
+</ul></main>
+<footer>Made with AI. Found a mistake? Write to <a href="https://www.instagram.com/edi2730/">@edi2730</a>.</footer>
+</div>
+<script src="list.js"></script>
+<script>
+const all=document.getElementById('all'),grp=document.getElementById('grp');
+grp.onclick=()=>{const on=all.classList.toggle('only');grp.setAttribute('aria-pressed',on);grp.textContent=on?'Show all games':'Play with a group'};
+document.getElementById('any').onclick=()=>{const g=all.classList.contains('only')?[...all.querySelectorAll('[data-group] a')].map(a=>a.getAttribute('href').replace('/','')):0;
+location.href=(g?g[Math.floor(Math.random()*g.length)]:another())+'/'};
+</script>
+</body>
+</html>

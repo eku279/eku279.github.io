@@ -1,0 +1,522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://eku279.github.io/silly/goose-lawyer/">
+<title>Goose Lawyer</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Gloock&family=Libre+Franklin:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--wine:#3b0c19;--wine2:#54142a;--paper:#fffefb;--ink:#27131b;--soft:#6d4f5a;--bill:#ff8a1f;--rule:#e9d6d8;--red:#a3142e}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--wine);color:var(--ink);font:16px/1.5 "Libre Franklin",system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px}
+button:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#paper button:focus-visible{outline-color:var(--red)}
+[hidden]{display:none!important}
+#app{height:100%;display:grid;grid-template:"stage" minmax(150px,33%) "jury" auto "paper" minmax(0,1fr) "ctl" auto/minmax(0,1fr)}
+#stage{grid-area:stage;position:relative;overflow:hidden;background:#8e1f33}
+#stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#bar{position:absolute;inset:8px 8px auto;display:flex;gap:8px;justify-content:space-between;align-items:flex-start;pointer-events:none}
+#bar button{pointer-events:auto;background:rgba(42,6,16,.82);color:#fff;border:0;border-radius:8px;padding:0 13px;font-size:14px;font-weight:600;white-space:nowrap;flex:none}
+#status{background:rgba(42,6,16,.82);color:#fff;border-radius:8px;padding:5px 10px;font-size:13px;line-height:1.35;text-align:center;margin:0}
+#title{position:absolute;left:18px;bottom:12px;margin:0;color:#fff;font:400 clamp(40px,9vw,76px)/.95 Gloock,Georgia,serif;pointer-events:none}
+#title span{display:block}
+#shout{position:absolute;pointer-events:none;color:#fff;font:400 40px/1 Gloock,Georgia,serif;left:5%;top:32%;opacity:0;transform-origin:0 100%;text-shadow:3px 3px 0 var(--wine),-2px -2px 0 var(--wine),3px -2px 0 var(--wine),-2px 3px 0 var(--wine),0 6px 0 var(--wine);white-space:nowrap}
+#shout.go{animation:shout 1.15s ease-out}
+@keyframes shout{0%{opacity:0;transform:scale(.5)}12%{opacity:1;transform:scale(1.08)}75%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.02)}}
+#exhibit{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;opacity:0;transform:translateY(24px);transition:opacity .35s,transform .35s}
+#exhibit.on{opacity:1;transform:none}
+#exhibit svg{height:86%;max-width:80%}
+#jury{grid-area:jury;background:#6d3219;border-block:4px solid #4a1f10;display:flex;align-items:flex-end;justify-content:center;gap:12px;padding:5px 12px 0;overflow:hidden}
+#jury svg{height:clamp(44px,8vh,96px);flex:0 1 auto;max-width:72%;overflow:visible}
+#jury p{margin:0 0 6px;color:#ffe9d6;font-size:13px;line-height:1.3;width:98px;flex:none}
+#jury b{display:block;color:#fff;font-size:14px}
+.juror{transition:transform .25s}
+#jury.duck .juror{transform:translateY(34px)}
+#paper{grid-area:paper;background:var(--paper);overflow-y:auto;overscroll-behavior:contain;padding:14px 18px 18px;font:16px/1.45 "Courier Prime","Courier New",monospace}
+#paper>*{max-width:62ch;margin-inline:auto}
+.l{margin-block:0 13px}
+.l b{display:block;font-size:14px}
+.l.dir{font-style:italic;color:var(--soft)}
+.l.honk{font-weight:700}
+.l.honk span{display:block;font:400 21px/1.1 Gloock,Georgia,serif}
+.l.honk.z0 span{font-size:16px;color:var(--soft)}.l.honk.z2 span{font-size:30px}.l.honk.z3 span{font-size:50px;color:var(--red)}
+.l.mean{background:#fdeeea;padding:9px 12px;border-radius:4px;transition:color .3s}
+.l.struck q{text-decoration:line-through;color:var(--soft)}
+q{quotes:"“" "”"}
+.head{text-align:center;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:14px}
+.head h2,.verdict h2{font:400 26px/1.1 Gloock,Georgia,serif;margin:0 0 4px}
+.head p{margin:0;font-size:14px}
+#docket{font-family:"Libre Franklin",system-ui,sans-serif}
+#docket p.how{margin-block:0 14px}
+.case{display:grid;grid-template-columns:58px 1fr;gap:12px;align-items:center;width:100%;text-align:left;background:#fff;border:0;border-top:1px solid var(--rule);padding:12px 4px}
+.case:hover{background:#fdeeea}
+.case svg{width:58px;height:58px}
+.case strong{display:block;font:400 20px/1.15 Gloock,Georgia,serif}
+.case em{font-style:normal;font-size:15px;color:var(--soft);display:block;line-height:1.35}
+.case i{font-style:normal;font-size:14px;font-weight:600;color:var(--red);display:block;margin-top:2px}
+.found{border-top:1px solid var(--rule);padding-top:14px;margin-top:0;font-size:15px}
+.found h3{font:400 20px/1.2 Gloock,Georgia,serif;margin:0 0 6px}
+.found ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.found li{border:1px solid var(--rule);border-radius:4px;padding:3px 9px;font-size:14px;color:var(--soft)}
+.found li.y{background:var(--red);border-color:var(--red);color:#fff}
+.verdict{border:3px double var(--ink);padding:18px 16px;margin-top:8px;margin-bottom:10px}
+.verdict h2{font-size:34px;color:var(--red);text-align:center;margin-bottom:12px}
+.verdict p{margin:0 0 11px}
+.verdict dl{margin:12px 0 0;border-top:1px solid var(--ink);padding-top:10px;display:grid;grid-template-columns:1fr auto;gap:3px 12px;font-size:15px}
+.verdict dd{margin:0;font-weight:700;text-align:right}
+#ctl{grid-area:ctl;background:var(--wine);color:#fff;padding:10px 16px 14px;min-height:178px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+#ctl.after{min-height:0}
+#ctl>*{width:100%;max-width:640px;margin-inline:auto}
+#room{margin:0 auto;font-size:15px;line-height:1.35;color:#ffdcd2;text-align:center;min-height:2.7em;display:grid;place-items:center}
+#ui{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.big{display:block;width:100%;border:0;border-radius:12px;background:var(--bill);color:#2c0a12;font:400 25px/1 Gloock,Georgia,serif;min-height:62px;box-shadow:inset 0 -6px 0 #d9660a;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.big:active,.big.down{box-shadow:inset 0 3px 0 #d9660a}
+.alt{background:var(--wine2);color:#fff;border:0;border-radius:10px;font-weight:600;padding:0 14px;flex:1}
+.row{display:flex;gap:10px}
+#vol{-webkit-appearance:none;appearance:none;width:100%;height:34px;margin:0;background:none;display:block;touch-action:none}
+#vol::-webkit-slider-runnable-track{height:14px;border-radius:7px;background:linear-gradient(90deg,#ffe9d6 calc(var(--v)*1%),#7a2b40 0)}
+#vol::-moz-range-track{height:14px;border-radius:7px;background:linear-gradient(90deg,#ffe9d6 calc(var(--v)*1%),#7a2b40 0)}
+#vol::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;border-radius:50%;background:#fff;border:6px solid var(--bill);margin-top:-7px}
+#vol::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:#fff;border:6px solid var(--bill)}
+#zones{display:grid;grid-template-columns:repeat(4,1fr);font-size:13px;text-align:center;color:#dba9b3;margin:-2px 0 8px}
+#zones .on{color:#fff;font-weight:700}
+.shake{animation:shake .45s}
+@keyframes shake{20%{transform:translate(-6px,3px)}40%{transform:translate(5px,-4px)}60%{transform:translate(-4px,2px)}80%{transform:translate(2px,-1px)}}
+body[data-view=docket] #app{grid-template-rows:minmax(190px,40%) auto minmax(0,1fr) 0}
+@media(min-width:860px){
+ #app,body[data-view=docket] #app{grid-template:"stage paper" minmax(0,1fr) "jury paper" auto "ctl paper" auto/minmax(0,1.55fr) minmax(360px,1fr)}
+ #paper{padding:26px 30px;border-left:8px solid #4a1f10}
+ #ctl{min-height:190px;padding-block:14px 20px}
+ #room{font-size:17px}
+ #jury p{width:120px;font-size:14px}#jury b{font-size:16px}
+}
+@media(max-height:600px) and (max-width:859px){#ctl{min-height:0}#room{min-height:0}.big{min-height:50px}#app{grid-template-rows:minmax(110px,27%) auto minmax(0,1fr) auto}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation-duration:.01s!important;transition:none!important}#shout.go{animation:none;opacity:1}}
+</style>
+</head>
+<body data-view="docket">
+<div id="app">
+ <section id="stage" aria-label="The courtroom">
+  <svg id="scene" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+  <div id="exhibit" aria-hidden="true"></div>
+  <div id="shout" aria-hidden="true"></div>
+  <h1 id="title"><span>Goose</span><span>Lawyer</span></h1>
+  <div id="bar"><button id="leave" hidden>Leave court</button><p id="status" hidden></p><button id="mute" aria-pressed="false" style="margin-left:auto">Sound on</button></div>
+ </section>
+ <section id="jury"><svg id="jurors" viewBox="0 0 630 100" aria-hidden="true"></svg><p>The jury <b id="jmood" aria-live="polite">Unmoved</b></p></section>
+ <main id="paper" tabindex="0" aria-label="Court record"></main>
+ <section id="ctl" hidden>
+  <p id="room"></p>
+  <div id="ui">
+   <input id="vol" type="range" min="0" max="100" value="12" aria-label="Honk volume" style="--v:12">
+   <div id="zones" aria-hidden="true"><span>Whispered</span><span>Leading</span><span>Stern</span><span>Devastating</span></div>
+   <button id="honk" class="big">Hold to honk</button>
+  </div>
+  <button id="go" class="big" hidden>Proceed</button>
+  <div id="after" class="row" hidden><button id="again" class="alt">Retry the case</button><button id="next" class="alt" style="background:var(--bill);color:#2c0a12">Next case</button></div>
+ </section>
+</div>
+<script>
+/* ---------- The words. Every m[] and r[] runs whispered, leading, stern, devastating. best = the volume the moment calls for. ---------- */
+const ZONES=['Whispered','Leading','Stern','Devastating'];
+const HONKS=['honk','Honk?','Honk.','HONK'];
+const CASES=[
+{id:'sandwich',def:'Gerald',title:'Little Sedge v. Gerald',charge:'Theft of a sandwich',blurb:'Egg and cress, one half, taken from a bench in broad daylight.',goose:{body:'#f6f2f4',shade:'#cfc6d2',spot:0},
+ pet:'half a sandwich',
+ ex:{name:'Exhibit A, a crust',art:'crust'},
+ A:{name:'Mr. Alan Trimble',role:'accountant, and owner of the sandwich',p:{skin:'#f0c3a2',hair:'#8b8078',style:'comb',coat:'#5f6b80',tie:'#c9a227',glasses:1}},
+ B:{name:'Warden Hilda Nettlefold',role:'keeper of the park for thirty-one years',p:{skin:'#c98d68',hair:'#3a2a26',style:'bun',coat:'#3f5a3c',hat:'#33492f'}},
+ plea:{say:'Gerald, you are charged with the theft of one half of an egg and cress sandwich. How does the defendant plead?',room:'The room is quiet. A plea should be heard, but not from the car park.',best:2,
+  m:['Not guilty, Your Honour, and the defendant would prefer not to raise the matter in front of his mother.','Is it not the case, Your Honour, that a plea presupposes a crime, and a crime presupposes a sandwich?','Not guilty, Your Honour. Not to the whole, not to the half, and not to the cress.','Not guilty. My client further denies the existence of lunch.'],
+  r:['The plea is entered. It was a very small plea.','That is not a plea, Counsel, but it is a good question. I shall enter it as not guilty.','A plea of not guilty is entered. Thank you for your clarity.','Not guilty is entered. The clerk will please pick up the clerk.']},
+ open:{say:'Members of the jury, this is a simple matter. There was a sandwich. There was a goose. There was then only a goose.',room:'The prosecutor has been brief. The jury is leaning in, waiting to be led somewhere.',best:1,
+  m:['I ask only that you look at the defendant’s feet. They are not the feet of a thief. They are barely feet.','Might a sandwich, left alone on a bench, not be said to have left its owner first?','My learned friend has established that a goose existed. The defence concedes the goose. We concede nothing else.','You will hear the word “sandwich” many times today. I ask you to hear, beneath it, the word “abandonment”.'],
+  r:['Several jurors look at the feet. The feet are considered.','Juror four writes down “left its owner first” and underlines it.','The jury nods. The goose has indeed been conceded.','A juror in the back row whispers the word “abandonment” to nobody.']},
+ a1:{say:'I put the sandwich down to answer a telephone call. When I turned back, half of it was gone. The defendant was standing there. He was chewing.',room:'Mr. Trimble has rehearsed this in a mirror. He seems to want somebody to ask about the telephone call.',best:1,
+  m:['Mr. Trimble, take your time. Nobody here is angry about the sandwich.','And who, Mr. Trimble, was so important that you turned your back on egg and cress?','You say chewing. Geese have no teeth, Mr. Trimble. I refer you to the goose.','You turned your back. You turned your back on the only thing in this world that was waiting for you.'],
+  r:['Oh. Everybody else has been a bit angry about it.','It was... it was a recorded message. About my car’s warranty.','No teeth? Then what was he... I was so sure about the chewing.','I only looked away for a moment! It was a warranty call! I do not even have a car!']},
+ a2:{say:'I make the same sandwich every day. I have made it for eleven years. I know what I saw.',room:'His voice wavers on the word “eleven”. Kindness may do more here than force.',best:0,
+  m:['Eleven years is a long time to have the same lunch, Alan. Has anybody ever asked you how it was?','Would you say, sir, that by the eleventh year it was still you who was having the sandwich?','Eleven years. Four thousand sandwiches. And today you accuse the first soul to show an interest in one.','You were not robbed of a sandwich, Mr. Trimble. You were relieved of it.'],
+  r:['No. No, nobody ever has.','I... I do not think I have tasted it since the spring of year three.','He did seem to like it. He seemed to like it very much.','Relieved. Yes. That is the word. I went home and had soup.'],
+  broke:'I withdraw the complaint! I left the other half there on purpose! I have been leaving it there every day since!',held:'I maintain that it was my sandwich. I would only add that it was dry.'},
+ e:{say:'The prosecution presents Exhibit A: the crust. Recovered at the scene, with a bite taken out of it in the shape of a goose.',room:'The crust speaks for itself. It must be answered with authority.',best:2,
+  m:['The defence asks that the crust be allowed to rest.','Could that not equally be the shape of a small, determined accountant?','A crust proves that somebody did not finish. The defendant, as the court can see, is a finisher.','That crust has been in an evidence bag for nine weeks. I put it to you that the only crime here is the smell.'],
+  r:['A moment of silence is held for the crust. It was not on the schedule.','Everyone looks at the crust, then at Mr. Trimble’s mouth, then at the crust.','The jury studies the defendant. He does look like a finisher.','The judge asks for a window to be opened. The window is entered as Exhibit B.']},
+ b1:{say:'I have watched that goose for six summers. He knows the word “picnic”. He knows it in writing.',room:'The Warden is iron. Iron does not respond to murmuring.',best:3,
+  m:['Warden, surely a love of reading is to be encouraged in the young.','And who, Warden, left the word “picnic” lying about where a goose might read it?','Six summers of watching a goose, Warden. Is there a Mr. Nettlefold, and does he know?','You did not watch him, Warden. You kept him company. You have been keeping him company for six years and you have called it a patrol.'],
+  r:['It was a sign, Counsel. He was not meant to enjoy it.','I painted that sign. I did the lettering myself. I thought it was rather nice.','That is a personal question, and the answer is that he is aware.','It is a patrol! There is a clipboard! ...There used to be a clipboard.']},
+ b2:{say:'Rule fourteen: no wildlife to be fed. It is my rule. I have never broken it.',room:'She touches her coat pocket. Something in it is wrapped in paper.',best:2,
+  m:['Warden, there appears to be a little something in your pocket. I mention it only as a friend.','And if I were to ask what is in your left pocket, Warden, would the answer have crusts?','Turn out your pocket, Warden. The left one. The one the defendant has been looking at since ten o’clock.','Rule fourteen! And yet the whole pond knows you by your footsteps!'],
+  r:['That is a handkerchief. It is a handkerchief with egg in it.','It is... a personal sandwich. I am allowed a personal sandwich.','(produces half an egg and cress sandwich, wrapped, labelled “G.”)','Lots of people have footsteps! ...He does come running, though.'],
+  broke:'Fourteen is a terrible rule! I wrote it on a bad day! He was so thin that first winter!',held:'The pocket is a matter for the parks department. I have nothing further to say about the pocket.'},
+ close:{say:'The defence may close. The jury will please put away its own sandwiches.',room:'It has all come to this. Mr. Trimble is holding the Warden’s hand. Make them feel it.',best:3,
+  m:['Members of the jury, somewhere tonight there is a bench, and on it, nothing. Was it not kinder when there was a goose?','Ask yourselves: when did anybody last want something of yours that much?','You have heard of a sandwich. You have seen a crust. You have met two lonely people and one goose who brought them together. The defence rests.','Half! He took HALF! In a world that takes everything, members of the jury, this goose left half!'],
+  r:['A tissue is passed along the front row. It is passed back. It is passed along again.','Juror two takes out her own sandwich, looks at it, and closes her eyes.','The defence rests. The defendant is, in fact, asleep.','The jury is on its feet. One of them is on somebody else’s.']},
+ win:'Gerald is free to go. He has gone. He has taken the prosecutor’s lunch.',
+ fine:'Half a sandwich is awarded to the defendant, so that he has a full one.',
+ lose:'Gerald is ordered to repay the sandwich. He is doing so now, and the court asks him to stop.'},
+
+{id:'pond',def:'Marjorie',title:'Little Sedge v. Marjorie',charge:'Trespass in a pond',blurb:'An ornamental pond, privately owned, entered on foot and then not on foot.',goose:{body:'#cdbfae',shade:'#9d8c7c',spot:1},
+ pet:'one pond',
+ ex:{name:'Exhibit A, a sign',art:'sign'},
+ A:{name:'Mr. Rupert Carraway-Finch',role:'gentleman, and registered owner of the pond',p:{skin:'#f4cdb4',hair:'#d8b45c',style:'wave',coat:'#6d2f52',tie:'#f2e8d8',mous:1}},
+ B:{name:'A mallard',role:'resident of the pond, sworn in as far as was possible',duck:1,p:{}},
+ plea:{say:'Marjorie, it is alleged that on the ninth of June you entered a private pond and remained there in a manner described as “permanent”. How do you plead?',room:'The judge owns a pond. Tread softly.',best:0,
+  m:['Not guilty, Your Honour. She thought it was a puddle with ambition.','Not guilty, Your Honour, and may I ask who among us has never remained somewhere?','Not guilty. The defendant did not enter the pond. The defendant resumed it.','Not guilty! One cannot trespass upon water, Your Honour. It was moving when she got there!'],
+  r:['I have a pond like that myself. The plea is entered.','The bench will not be answering that. Not guilty is entered.','“Resumed.” Very well. I shall write that down, and think about it later.','The plea is entered, and the water jug is to be moved further from Counsel.']},
+ open:{say:'A man’s pond is his castle. The accused arrived without invitation, without shoes, and without any intention of leaving.',room:'The prosecutor has drawn a line. It needs to be firmly crossed.',best:2,
+  m:['The defendant was not given a chance to bring shoes. Nobody has ever offered her shoes.','Has my learned friend ever met a castle that was wet all the way through?','The deed to this land goes back to 1911. The deed to being a goose goes back rather further.','A castle! Then where was the drawbridge? Where was the welcome? WHERE, sir, WAS THE BREAD?'],
+  r:['The jury looks at the defendant’s bare feet with fresh concern.','The prosecutor begins to answer, then thinks about moats, and sits down.','Juror six, a solicitor, exhales through her nose in admiration.','The word “bread” remains in the room for some time.']},
+ a1:{say:'I looked out of the breakfast room and there she was. In the middle of it. Going round. As though it were hers.',room:'Mr. Carraway-Finch is wealthy and at ease. He has not been spoken to sharply since school.',best:3,
+  m:['It must have been a lovely morning, sir, apart from the outrage.','And in which direction was she going round, sir? Would you say it was the correct one?','You have a breakfast room, Mr. Carraway-Finch. My client has a breakfast. Let us keep a sense of proportion.','WHEN DID YOU LAST GO IN THE POND, RUPERT?'],
+  r:['It was, rather. There was mist. I resent how good she looked in it.','Clockwise. The gardener says that is... yes. Correct.','There are two breakfast rooms. I see now that I should not have said so.','I... never. I have never been in it. I was told I would be allowed when I was older.']},
+ a2:{say:'It is a purely ornamental pond. Nobody is supposed to enjoy it.',room:'He is staring out of the window at a gutter with water in it. Lead him to it.',best:1,
+  m:['It is all right, sir. A person may have a pond and still be thirsty.','Did nobody ever ask you, Rupert, whether you would like to go round as well?','An ornament that nobody enjoys is a bill, sir. You have been the owner of a very large, wet bill.','Forty years! Forty years on the edge of your own pond with your socks on!'],
+  r:['Nanny used to say something like that. Then she would close the curtains.','No. They asked if I would like it dredged. It is not the same thing.','Four thousand a year. It is mostly for algae.','They are very good socks! ...They have never been wet.'],
+  broke:'Let her stay! Let her stay, and let me come in! I should like to go round! Clockwise! Before lunch!',held:'I maintain that it is my pond. I shall be going home by way of it, slowly.'},
+ e:{say:'Exhibit A. A sign, clearly displayed, at goose height. It reads: “No geese.”',room:'It is a very plain sign. A question might be raised about its audience.',best:1,
+  m:['It is a sad sign, Your Honour. The defendant asks that it be turned to face the wall.','“No geese.” And would my learned friend call that an instruction, or merely an observation that was accurate until she arrived?','The sign is in English. My client is in feathers. I ask the court to find the point at which they met.','No geese! And below it, in smaller letters, “ducks by arrangement”! ARRANGED BY WHOM?'],
+  r:['The sign is turned. It says “No geese” on the other side as well.','The prosecutor reads the sign again. It does now seem more like an observation.','The judge spends some time looking for the point at which they met.','A murmur goes through the gallery. The mallard slides lower in its seat.']},
+ b1:{say:'Quack.',tr:'The witness states that he has lived at the pond, by arrangement, since March, and that the defendant “does take up a lot of the middle”.',room:'The witness is a duck, under oath, and very small. Speak to him as you would wish to be spoken to.',best:0,
+  m:['You are doing very well. In your own words, or word, tell us about the middle.','Would it be fair to say that before she came, nobody was using the middle?','You say she takes up the middle. Show the jury, with your wings, how much middle there was.','YOU ARE A DUCK, SIR. WHOSE SIDE ARE YOU ON?'],
+  r:['Quack. (The witness states that it was cold in the middle, and that he mostly stayed at the edge.)','Quack. (The witness concedes that the middle had been going to waste.)','(The witness demonstrates. It was a modest amount of middle.)','(The witness puts his head under his wing. The court waits.)']},
+ b2:{say:'Quack. Quack.',tr:'The witness adds that he was promised “exclusive use of the reeds” in exchange for his testimony today.',room:'A remarkable admission. The prosecutor has gone pale. This wants firmness, not thunder.',best:2,
+  m:['Thank you. That took courage, and you have such little shoulders.','And who, would you say, promised you those reeds? Is he in the room? Is he wearing a grey suit?','Let the record show that the witness has been offered reeds. I ask for the reeds to be entered as evidence.','THE REEDS! Bought and sold! Is there one honest plant left in this pond?'],
+  r:['Quack. (The witness thanks Counsel, and notes that he is average for a mallard.)','(The witness looks at the prosecutor. The prosecutor looks at his shoes.)','Quack. (The witness offers to give the reeds back. He has only used a few.)','(The witness has left the stand. The witness has come back for his hat.)'],
+  broke:'Quack! Quack! Quack! (The witness wishes to change his testimony. She was kind to him. She let him go first at the bread.)',held:'Quack. (The witness has nothing to add, and asks which way the reeds are.)'},
+ close:{say:'Counsel, your closing address. The bench will confess that it has been thinking about its own pond.',room:'The judge is gazing at nothing. One soft word would carry to the back wall.',best:0,
+  m:['A pond does not know who owns it. It only knows who is in it. The defence rests, and hopes that you may too.','If a pond is empty, and nobody goes round, can we really say that it has been had at all?','Property is a line drawn on land. My client was on water. I rest my case, and she floats on hers.','LET HER FLOAT! LET US ALL FLOAT! WHO AMONG YOU IS NOT, AT THIS MOMENT, SECRETLY FLOATING?'],
+  r:['Nobody speaks. Somewhere a radiator drips, and three people start to cry.','Juror five closes his eyes and moves his head slowly in a circle. Clockwise.','The jury admires the line. It is then asked to stop admiring the line.','Two jurors have taken their shoes off. It is not clear when.']},
+ win:'Marjorie may return to the pond. Mr. Carraway-Finch has asked if there is room.',
+ fine:'Marjorie is awarded the middle of the pond, in perpetuity, and visiting rights to the edge.',
+ lose:'Marjorie is banned from the pond. She has been shown the ban. She is sitting on it.'},
+
+{id:'crossing',def:'Kenneth',title:'Little Sedge v. Kenneth',charge:'Loitering on a zebra crossing',blurb:'Three hours and ten minutes, in both directions, with intent.',goose:{body:'#8f97a6',shade:'#626a7b',spot:2},
+ pet:'one crossing',
+ ex:{name:'Exhibit A, a photograph',art:'photo'},
+ A:{name:'Mrs. Doreen Applegarth',role:'driver of the number 9 bus',p:{skin:'#8d5a3e',hair:'#e8e2e0',style:'curl',coat:'#24476b',tie:'#e2574c'}},
+ B:{name:'Dr. Colin Strand',role:'traffic engineer, and designer of the crossing',p:{skin:'#efc09f',hair:'#b5532a',style:'bald',coat:'#b9b3a4',glasses:1,beard:1}},
+ plea:{say:'Kenneth, you are accused of stepping onto a zebra crossing at 8:40 in the morning and concluding the matter at 11:50. How do you plead?',room:'The gallery is full of people who were late that day. Turn the question around.',best:1,
+  m:['Not guilty, Your Honour. He was looking for his other side of the road.','Not guilty, Your Honour. Does the law say how long a crossing should take, or does it only say “cross”?','Not guilty. The defendant had right of way, and he took it as far as it went.','Not guilty! He is STILL CROSSING, Your Honour. In his heart he has never stopped!'],
+  r:['Not guilty is entered. The bench hopes that he found it.','I have looked. It only says “cross”. The plea is entered.','He appears to have taken it for three hours. Not guilty is entered.','The plea is entered. The court has also been asked to enter an earplug.']},
+ open:{say:'Forty-one vehicles. One funeral for a hamster. A string quartet, in a van, playing to nobody. All of them, waiting for a goose.',room:'That was a strong opening. The jury is sitting up. This one needs the whole goose.',best:3,
+  m:['He did look both ways, members of the jury. He was very thorough about the second one.','And of those forty-one vehicles, did even one of them have somewhere better to be than beside a goose?','A zebra crossing gives the pedestrian priority. It does not specify a species. The clue, one would think, is in the name.','They were not waiting for a goose! They were stopped, for the first time in years, and THEY DID NOT KNOW WHAT TO DO WITH THEIR HANDS!'],
+  r:['The jury pictures the second look. It pictures it for some time.','Juror one, who was in vehicle seventeen, slowly shakes his head.','The clerk is asked to check whether a zebra has ever used one.','Every person in the room looks at their hands.']},
+ a1:{say:'I have driven the number 9 for twenty-six years and I have never been late. Then he sat down. On a stripe. He looked right at me.',room:'Mrs. Applegarth respects plain speaking and dislikes fuss. Be plain.',best:2,
+  m:['It was the white stripe, wasn’t it, Mrs. Applegarth? The warm one.','When he looked at you, madam, was it as one professional to another?','Twenty-six years on a number 9. In all that time, has the bus ever once been allowed to finish at 10?','TWENTY-SIX YEARS, and who has ever stopped for YOU?'],
+  r:['It had the sun on it. I would have sat there myself.','It was a bit like that. He nodded. I nodded. Then he shut his eyes.','It goes to the depot, Counsel. We do not talk about 10.','There is a bell. Everybody rings it. It has never been for me.']},
+ a2:{say:'I had fifty people on board. I told them I was very sorry. And do you know, not one of them got off.',room:'She has stopped looking at the prosecutor. She is nearly there. Ask her why.',best:1,
+  m:['It must have been peaceful, Doreen, with the engine off.','And why do you think, Mrs. Applegarth, that nobody got off?','Fifty people stayed. I have never seen a bus so well attended by choice.','THEY STAYED, DOREEN! THEY STAYED FOR YOU AND THE GOOSE!'],
+  r:['You could hear a blackbird. I did not know that road had one.','Mr. Hobbs had brought a flask. It went round. There was... there was singing.','They have formed a club. We meet on Thursdays. In the bus.','They did, didn’t they? A lady gave me a mint!'],
+  broke:'It was the best morning of my life! I had never seen the road before! I had only ever used it!',held:'I am sticking to my statement. I shall say that he was a considerate sort of obstacle.'},
+ e:{say:'Exhibit A: a photograph from the traffic camera at 10:15. The defendant is in the centre of the frame. He is, you will observe, posing.',room:'The jury is squinting at it. A gentle remark could change what they see.',best:0,
+  m:['It is the only photograph he has of himself. The defence wonders if he might keep it afterwards.','Would my learned friend agree that, in the kindest sense, it is his good side?','A photograph shows one moment out of eleven thousand seconds. He may have been moving in all the others.','LOOK AT HIM! IS THAT THE FACE OF A DELAY, OR THE FACE OF A DESTINATION?'],
+  r:['Juror three asks if copies will be available.','The prosecutor turns the photograph sideways. It is still his good side.','The jury squints harder. Somebody says he does look slightly blurred.','The word “destination” is heard in the gallery. A man removes his cap.']},
+ b1:{say:'The crossing was modelled for a walking speed of 1.2 metres per second. The defendant’s speed, averaged over the morning, was zero, and on two occasions it was negative.',room:'Dr. Strand is hiding behind his numbers. Something large may bring him out.',best:3,
+  m:['Those are lovely figures, Doctor. Did you do them all by yourself?','And did your model, Doctor, include the possibility that somebody might simply like it there?','You designed a crossing, Doctor, and your complaint is that somebody has used all of it.','DOES YOUR MODEL HAVE A GOOSE IN IT, DR. STRAND? YES OR NO?'],
+  r:['I did, actually. Nobody at the council reads the appendix.','There was no field for that. I did ask for a field for that.','Usually they just walk over it. They do not even look down.','No! There was a goose in the draft! They made me take it out!']},
+ b2:{say:'It is only a crossing. It is twelve stripes. I chose the spacing. It is not as though anybody has ever noticed the spacing.',room:'He said “spacing” very quietly. Answer him in kind.',best:0,
+  m:['He noticed, Colin. He sat on every one of them.','Is it possible, Doctor, that for three hours and ten minutes you had an admirer?','For the record, Doctor, the spacing is excellent. The defence has walked it.','TWELVE STRIPES, DOCTOR, AND YOU HAVE COUNTED EVERY ONE OF THEM ALONE!'],
+  r:['Every one? Even the ninth? I was so worried about the ninth.','An admirer. I had a letter once. It was about a drain.','It is fifty-five centimetres. The guidance says fifty to sixty-five. I went with my heart.','There used to be a team! There were two of us! Malcolm went into roundabouts!'],
+  broke:'It is not an obstruction! It is a review! It is the only review I have ever had, and it was three hours long!',held:'I stand by the figures. I would ask that the ninth stripe be mentioned in the minutes.'},
+ close:{say:'Counsel, please conclude. There are, I am told, eleven people waiting to park.',room:'The jury has travelled a long way today. Bring it across, plainly and without hurry.',best:2,
+  m:['He got to the other side in the end. We all do. He just wanted to see it first.','When you leave this court, members of the jury, and you reach the kerb, will you be crossing, or will you only be getting over?','A crossing is the one place in this town where the traffic must wait for the small. My client is small. The traffic waited. The system works. I rest.','STOP! Now look around you. THAT, members of the jury, is what he gave us!'],
+  r:['There is a long pause. Somebody starts to say something, and then does not need to.','Juror seven makes a note to go home a different way, slowly.','The system works. Juror two says it aloud, as if it were news.','Everyone has stopped. Outside, eleven people have stopped looking for a space.']},
+ win:'Kenneth is free to go. He is halfway across the courtroom. We are all waiting.',
+ fine:'The crossing is renamed in his honour. Traffic is advised to bring a flask.',
+ lose:'Kenneth is ordered to leave the crossing within a reasonable time. He has asked what is meant by “time”.'},
+
+{id:'swan',def:'Desmond',title:'Little Sedge v. Desmond',charge:'Impersonating a swan',blurb:'At a wedding, for a fee, with a napkin.',goose:{body:'#fffdfa',shade:'#d6cfdf',spot:3},
+ pet:'one wedding',
+ ex:{name:'Exhibit A, a napkin',art:'napkin'},
+ A:{name:'Miss Cordelia Vane',role:'wedding planner, never previously deceived',p:{skin:'#e9b795',hair:'#1f1a24',style:'bob',coat:'#c4517a',tie:'#fff',pearls:1}},
+ B:{name:'Mr. Edmund Vole',role:'proprietor, Vole & Son Swan Hire',p:{skin:'#f1c8ae',hair:'#6c6a70',style:'comb',coat:'#3a3a42',tie:'#8a1f2f',mous:1}},
+ plea:{say:'Desmond, it is alleged that you attended a wedding as a swan, accepted payment as a swan, and were photographed, extensively, as a swan. How do you plead?',room:'The charge is grave and the evidence is glossy. Begin with a bang.',best:3,
+  m:['Not guilty, Your Honour. He has never felt less like a swan than he does this morning.','Not guilty, Your Honour. Did he say he was a swan, or did he simply arrive and let hope do the rest?','Not guilty. The defendant was engaged as “one elegant bird”. He is one, and he was elegant.','NOT GUILTY! And if Your Honour could have SEEN him on that lake, Your Honour would have THROWN RICE!'],
+  r:['The plea is entered. Somebody please give him a biscuit.','An interesting distinction. The plea is entered, with hope.','He does hold himself well. Not guilty is entered.','The bench has never thrown rice. Not guilty is entered, a little wistfully.']},
+ open:{say:'A swan is a promise, members of the jury. On the happiest day of their lives, a young couple was handed a goose with a napkin on it.',room:'The jury adores weddings. A small, tender word would go in like a needle.',best:0,
+  m:['He practised for a week. He used a puddle. He did not want to let anybody down.','And did the marriage, members of the jury, turn out to be any less real than the bird?','The couple ordered grace, silence, and a long neck. My client supplied two of the three.','WHO AMONG US HAS NOT, AT A WEDDING, PRETENDED TO BE SOMETHING LARGER?'],
+  r:['There is a sound from juror six. It is the sound of a person picturing the puddle.','Juror one looks at his ring, and turns it round once.','The jury tries to work out which two. It decides not to ask.','Several jurors remember a hat. One remembers a dance.']},
+ a1:{say:'I have arranged two hundred weddings. I noticed at the vows. A swan is mute. This one said “honk” when the registrar asked if anybody objected.',room:'Miss Vane does not frighten, but she can be led, gently, back to the lake.',best:1,
+  m:['It was a beautiful wedding, Miss Vane. He still has the ribbon.','And did anybody, in that silence, stop the wedding? Or did they laugh, for the first time in the whole day?','If he had been a swan, madam, and had objected, you would have called it dignified.','HE WAS NOT OBJECTING, MISS VANE! HE WAS OVERCOME!'],
+  r:['I chose that ribbon. He was the only one who kept it straight.','They did laugh. The bride laughed so much that she had to hold on to the groom.','I would have put it in the brochure. That is true. I would have.','Overcome? I have not seen anybody overcome at a wedding since I started charging for it.']},
+ a2:{say:'I am a professional. I can tell a swan from a goose at a hundred metres. It is only that... I had been awake for three days.',room:'She is straightening the edge of the witness box. Do not press. Offer her a chair.',best:0,
+  m:['Three days is too long, Cordelia. Who arranges things for you?','And in those three days, Miss Vane, did anybody save you a piece of the cake?','You booked the flowers, the cars, the band and the weather. You were let down by one bird, by eleven inches of neck.','TWO HUNDRED WEDDINGS, CORDELIA! AND NOT ONCE HAVE YOU SAT DOWN!'],
+  r:['There is a folder. There is a folder for that. The folder is empty.','They gave me a box. There was a fork in it. There was only a fork.','I did book the weather. It was very expensive, and it was on time.','There is never a chair! I put out the chairs, and there is never a chair!'],
+  broke:'He brought me a bread roll! At midnight, behind the marquee! No swan has ever brought me a bread roll!',held:'I shall say only that he was punctual, which is more than I can say for the string quartet.'},
+ e:{say:'Exhibit A: a linen napkin, folded into the shape of a swan’s neck, and worn. The accused did not merely mislead. He accessorised.',room:'This is absurd, and someone should say so with a perfectly straight face.',best:2,
+  m:['He folded it himself, Your Honour. He has no thumbs.','If a napkin may be a swan on a dinner plate, may it not be a swan upon a goose?','Every table at that wedding had a napkin folded as a swan. I see no charges against the napkins.','WILL MY LEARNED FRIEND ALSO BE ARRESTING THE TABLECLOTH?'],
+  r:['The jury looks at the folds, then at the wings, then at the folds.','The judge puts down her pen in order to consider this properly.','The prosecutor turns to an assistant. They had not thought about the other napkins.','The prosecutor does not rule it out.']},
+ b1:{say:'Vole and Son have supplied swans since 1954. We were undercut. By a goose. He charged one bread roll. I have a van to run.',room:'Mr. Vole said “Vole and Son”. There is nobody sitting beside him. Follow that thread.',best:1,
+  m:['It must be a quiet van, Mr. Vole.','“Vole and Son”, sir. And which one, if I may ask, are you?','Since 1954 you have rented out creatures who did not wish to go. My client volunteered.','ONE BREAD ROLL, SIR! WHAT DO THE SWANS SEE OF YOUR FEE?'],
+  r:['There is a radio. It only gets the one programme. It is about vans.','I am the Son. I have always been the Son. I am sixty-three.','They hiss at me. Every morning. I had assumed it was hello.','They get pondweed! They get a very good class of pondweed!']},
+ b2:{say:'A swan has standards. A swan does not dance. He danced, your goose. He danced with everybody’s grandmother.',room:'He is gripping his hat. One great blow, and the whole swan industry comes down.',best:3,
+  m:['Your swans have never danced, Mr. Vole? Not even when nobody was looking?','And when you saw the grandmothers, sir, were they complaining?','A swan would have stood on the lawn and been admired. The defendant asked the grandmothers first.','AND WHEN DID ANYBODY LAST DANCE WITH YOU, MR. VOLE?'],
+  r:['I found one swaying once. I turned the van lights off, and left it to it.','There was a queue. My own mother was in it. She was in it twice.','She has a bad hip, my mother. He went at her pace.','Nineteen... it was... it was a barn dance. There was a girl. She was allergic to feathers.'],
+  broke:'I do not even LIKE swans! I wanted to do balloons! Father said there was no future in balloons!',held:'I say it was unfair competition. I shall also say that Mother has asked for his card.'},
+ close:{say:'Counsel, your closing words. The bride and groom are in the gallery. She has brought the photographs.',room:'The whole room is on the edge of its seat. Do not shout it. Mean it.',best:2,
+  m:['They asked for a swan. They got somebody who stayed to help with the chairs.','When they are old, and they open that album, whom do you suppose they will look for first?','He was asked to be beautiful for one afternoon. He had one napkin and no training. Members of the jury, he was beautiful. The defence rests.','HE IS NOT A SWAN! HE HAS NEVER BEEN A SWAN! AND THEY WOULD HAVE HIM BACK TOMORROW!'],
+  r:['In the gallery, the groom puts his head on the bride’s shoulder. It is a lot for him.','The bride holds up the album. He is on the cover.','For a moment nobody is quite sure what Desmond is, and it does not matter.','“We would!” shouts the bride. She is asked to be quiet. She will not be.']},
+ win:'Desmond leaves the court without a stain on his character, and with a booking for August.',
+ fine:'The court declares Desmond a swan for all ceremonial purposes. The swans have been informed.',
+ lose:'Desmond is ordered to be a goose at all times. He says that he will try, but he makes no promises about August.'}
+];
+
+const OBJECTIONS=[
+{g:'Objection! Counsel is leading the witness.',best:0,m:['I would never lead the witness, Your Honour. I was walking near the witness, and he came along.','Leading, Your Honour? Would my friend not agree that somebody has to?','I am asking plain questions, Your Honour. If they have a direction, it is forward.','THE WITNESS WAS LOST, YOUR HONOUR. I MERELY HAD A LANTERN.']},
+{g:'Objection! Counsel is honking.',best:2,m:['I had hoped that it would not be noticed, Your Honour.','And if I am honking, Your Honour, is my friend not also, in his way, honking?','I am addressing the court in the only language that has never lied to me.','YES.']},
+{g:'Objection! Hearsay. I heard it myself.',best:1,m:['Then my friend has very good ears, and I compliment him upon them.','And if my friend heard it, and is now saying it, is that not hearsay as well?','The rule excludes what was heard. It says nothing about what was honked.','THEN HEAR THIS!']},
+{g:'Objection! Counsel is eating the evidence.',best:0,m:['I was only checking it for freshness, Your Honour. It is a courtesy.','Can evidence be said to have been eaten, Your Honour, if it was always going to be?','I am taking it into consideration, Your Honour. It is a goose’s way of doing so.','THE EVIDENCE IS WITH ME NOW, AND IT AGREES WITH ME!']},
+{g:'Objection! Relevance.',best:2,m:['It is relevant to me, Your Honour, and I have so few things.','May I ask my friend, in turn, what any of us are relevant to?','It goes to motive, it goes to character, and, with the court’s permission, it goes to lunch.','EVERYTHING IS RELEVANT, YOUR HONOUR! THAT IS WHAT IS SO TIRING!']},
+{g:'Objection! Counsel has bitten my trouser leg.',best:0,m:['It was a nip, Your Honour, and it was in confidence.','And was the trouser leg, at the relevant time, minding its own business?','I was establishing a boundary, Your Honour, and the trouser leg was on it.','LET THE TROUSERS SPEAK FOR THEMSELVES!']},
+{g:'Objection! Counsel is standing on the exhibits.',best:1,m:['I am so sorry, Your Honour. It was the only way to see.','Would the court prefer that I stood on nothing, Your Honour, as the prosecution does?','I am standing on the facts, Your Honour. They happened to be underneath.','I AM THREE FEET TALL, YOUR HONOUR! I STAND ON WHAT I CAN!']},
+{g:'Objection! That was not a question.',best:1,m:['It was a small one, Your Honour. It may have fallen on the floor.','Was it not?','It was a statement, Your Honour, shaped like a door. The witness may walk through it.','IT WAS THE ANSWER, YOUR HONOUR! THE QUESTION IS COMING!']},
+{g:'Objection! Counsel is staring at me.',best:3,m:['My eyes are on the sides of my head, Your Honour. I am staring at everybody.','Is my friend quite sure that it is Counsel who is staring, and not his conscience?','I am reading my friend’s face, Your Honour. It is a short book.','I HAVE NOT BLINKED SINCE THE OPENING STATEMENTS, AND I SHALL NOT BLINK NOW!']},
+{g:'Objection! The defence is a goose.',best:3,m:['I had been hoping to tell people in my own time.','And has my friend only noticed this now, after the whole of the morning?','I am a member of the bar, Your Honour. I have a certificate, and I have not eaten most of it.','I AM THE DEFENCE, SIR! THE GOOSE IS MERELY HOW I ARRIVED!']}
+];
+const OVER=['Overruled. I should like to hear where this is going.','Overruled. Sit down, Mr. Crake. The goose has the floor, and a good deal of the carpet.','Overruled. It was well put, and rather moving.','Overruled. The bench has looked in the book, and the book agrees with the goose.','Overruled. Mr. Crake, you are to stop objecting to things that you simply do not like.','Overruled, with admiration.'];
+const SUST=['Sustained. The honk is struck from the record. The jury will disregard the honk. (The jury does not disregard the honk.)','Sustained. Strike the honk. Counsel, I let you off with a warning, and a look.','Sustained. The reporter will remove the honk. The reporter will also remove the feather from her typewriter.','Sustained. That honk never happened. Will somebody please tell the windows.','Sustained, reluctantly. It was a good honk, but it was the wrong honk.'];
+const PATIENCE=['Counsel, that is the second time today I have had to straighten my own wig.','Counsel, the building is listed. Please honk accordingly.','Counsel, one more like that and I shall have to look up what happens next.','The bench’s tea has moved to the other side of the bench. Counsel is asked to reflect upon that.'];
+const WHEEZE=['The defence asks for a moment. The defence has honked beyond its means.','Counsel had more to say. Counsel had, regrettably, no more air to say it with.','(The reporter has typed a single comma.)','The defence waives the remainder of that honk, and would like some water in a bowl.'];
+const WHEEZER=['Counsel held that too long, and it has gone. We have all done it.','Take your time, Counsel. The honk will come back. They always do.','The bench heard a small whistle. It will not be ruling upon the whistle.'];
+const JMOOD=['Unmoved','Listening','Attentive','Moved','Weeping','No longer impartial'];
+const FORE=['We have, Your Honour. It took four minutes, and three of those were spent looking for a tissue.','We have, Your Honour. We were agreed before we had sat down. Some of us did not sit down.','We have, Your Honour. We argued long into the corridor.','We have, Your Honour. We asked for the last honk to be read back to us, and nobody could do it without crying.'];
+const VERDICTS={
+bench:{n:'The goose is now the judge',t:['Justice Pemberton removes her wig, looks at it for a while, and sets it down in front of Counsel. “I have sat here for nineteen years,” she says, “and I have never once been that clear.”','The judge has stepped down. Counsel has stepped up. Her first ruling is “honk”, and it is upheld.'],k:'fine',p:'In future, where the law is unclear, a goose shall be asked.'},
+acclaim:{n:'Not guilty, by acclamation',t:['The jury finds the defendant not guilty and would like to go further. It asks whether there is anything stronger than “not guilty”. The clerk looks. There is not.','The defendant is carried out on the shoulders of the jury, who set off in no particular direction.'],k:'fine',p:'An accusation against a goose shall henceforth be accompanied by an apology.'},
+withdrawn:{n:'All charges withdrawn',t:['Before the foreman can speak, Mr. Crake stands. “The prosecution withdraws,” he says. “From the case. From the profession. I am going to see my sister.”','He leaves his briefcase behind. There is nothing in it but a photograph of a lake.'],k:'win',p:'A prosecutor may be excused at any time if he has stopped being sure.'},
+free:{n:'Not guilty',t:['The jury finds the defendant not guilty. The foreman adds that it was close, until the honking, and that after the honking it was not.','The judge thanks the jury. The jury thanks the goose. Nobody thanks Mr. Crake, and he notices.'],k:'win',p:'It shall be a complete defence that one is a goose.'},
+contempt:{n:'In contempt, and acquitted',t:['There is no glass left in the west window. Justice Pemberton finds Counsel in contempt of court, and sentences her to one hour in the judicial pond.','The defendant is acquitted, as nobody in the jury can now hear the charge.'],k:'win',p:'A honk may be so loud as to be legally binding.'},
+settle:{n:'Settled out of court',t:['Counsel spoke so softly that Mr. Crake had to come closer, and then closer still. By the afternoon they were sharing a chair. By four o’clock there was an agreement.','Nobody else heard the terms. Both sides describe them as “warm”.'],k:'win',p:'A matter may be settled in a whisper, provided that everybody leans.'},
+wrong:{n:'Guilty (the prosecutor)',t:['The jury has been led so skilfully, and for so long, that it returns a verdict of guilty against Mr. Crake. He was not on trial. “It just seemed to follow,” says the foreman.','Mr. Crake is fined one loaf. He pays it, thoughtfully. He feels better than he has in years.'],k:'win',p:'A jury may be led anywhere that it was already hoping to go.'},
+hung:{n:'A hung jury',t:['The jury cannot agree. Six are for the goose, and one is for the goose but wishes to be asked properly.','No verdict is recorded, and the defendant is released until the matter can be heard again. It will not be heard again. Everyone is tired.'],k:'win',p:'Where a jury is divided, the goose shall have both halves.'},
+mistrial:{n:'A mistrial, on medical grounds',t:['Counsel has wheezed three times. The court doctor listens to her chest and reports that there is a great deal of honk still in there, but that it is resting.','The trial is abandoned. The defendant goes home. The bill is sent to Mr. Crake.'],k:'win',p:'A honk held in too long belongs to nobody.'},
+guilty:{n:'Guilty',t:['A gasp. It has never happened before in Little Sedge. The foreman cannot meet anybody’s eye.','The defendant is sentenced to continue being a goose, for life. The defendant had been planning to. An appeal is lodged four minutes later, and is won in five.'],k:'lose',p:'None. The page has been torn out of the book.'}
+};
+</script>
+<script>
+/* ---------- The art ---------- */
+{
+const $=i=>document.getElementById(i),R=a=>a[Math.random()*a.length|0],clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* people: mood 0 composed, 1 uneasy, 2 shaken, 3 broken */
+const hairBack={bun:h=>`<circle cx="0" cy="-52" r="17" fill="${h}"/><path d="M-38,-4C-44,-54 44,-54 38,-4Z" fill="${h}"/>`,bob:h=>`<path d="M-44,26C-52,-60 52,-60 44,26L30,30 -30,30Z" fill="${h}"/>`,curl:h=>[[-34,-10],[-36,-28],[-24,-42],[-6,-50],[14,-48],[30,-36],[37,-18],[35,0],[-36,6]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="14" fill="${h}"/>`).join(''),wig:h=>`<path d="M-44,44C-58,-62 58,-62 44,44L26,50 -26,50Z" fill="${h}"/>`+[-1,1].map(s=>[0,1,2,3].map(i=>`<ellipse cx="${s*40}" cy="${-14+i*17}" rx="13" ry="8" fill="#e9e0e4" stroke="#b9abb4" stroke-width="2"/>`).join('')).join(''),wave:h=>`<path d="M-38,-2C-46,-56 46,-62 39,-2Z" fill="${h}"/>`,comb:h=>`<path d="M-37,0C-42,-46 42,-46 37,0Z" fill="${h}"/>`,bald:h=>`<path d="M-38,8C-40,-14 40,-14 38,8Z" fill="${h}"/>`,slick:h=>`<path d="M-37,-2C-44,-56 44,-56 37,-2Z" fill="${h}"/>`};
+const hairFront={bun:h=>`<path d="M-35,-10C-30,-44 30,-44 35,-10C16,-28 -10,-30 -35,-10Z" fill="${h}"/>`,bob:h=>`<path d="M-37,-4C-38,-52 38,-52 37,-4L30,-18 -30,-18Z" fill="${h}"/>`,curl:h=>`<path d="M-34,-14C-24,-44 24,-44 34,-14C14,-26 -14,-26 -34,-14Z" fill="${h}"/>`,wig:h=>`<path d="M-37,-8C-34,-50 34,-50 37,-8C20,-26 6,-28 0,-34C-6,-28 -20,-26 -37,-8Z" fill="${h}"/><path d="M0,-34V-46" stroke="#b9abb4" stroke-width="2"/>`,wave:h=>`<path d="M-37,-8C-40,-50 10,-62 38,-34C44,-24 38,-10 36,-6C30,-30 0,-24 -37,-8Z" fill="${h}"/>`,comb:h=>`<path d="M-35,-14C-20,-46 26,-42 36,-14C16,-32 -6,-34 -35,-14Z" fill="${h}"/>`,bald:()=>`<ellipse cx="-12" cy="-26" rx="12" ry="5" fill="#fff" opacity=".35" transform="rotate(-20 -12 -26)"/>`,slick:h=>`<path d="M-36,-10C-30,-46 30,-46 36,-10C24,-34 4,-22 0,-20C-4,-24 -24,-32 -36,-10Z" fill="${h}"/>`};
+function face(p,m,talk,shout){
+ const b=[0,-4,-7,-9][m],eye=m==3?`<path d="M-21,-3q7,6 14,0M7,-3q7,6 14,0" fill="none" stroke="#2a1318" stroke-width="3.2" stroke-linecap="round"/>`:`<ellipse cx="-14" cy="-3" rx="${m==2?5:3.6}" ry="${m==2?6:4}" fill="${m==2?'#fff':'#2a1318'}"/><ellipse cx="14" cy="-3" rx="${m==2?5:3.6}" ry="${m==2?6:4}" fill="${m==2?'#fff':'#2a1318'}"/>${m==2?'<circle cx="-14" cy="-3" r="2.4" fill="#2a1318"/><circle cx="14" cy="-3" r="2.4" fill="#2a1318"/>':''}`;
+ const brow=shout?`<path d="M-24,-17L-7,-11M24,-17L7,-11" stroke="${p.brow||'#2a1318'}" stroke-width="4.5" stroke-linecap="round"/>`:`<path d="M-23,${-13}L-7,${-14+b}M23,${-13}L7,${-14+b}" stroke="${p.brow||'#2a1318'}" stroke-width="3.6" stroke-linecap="round"/>`;
+ const mouth=shout?`<ellipse cx="0" cy="24" rx="11" ry="${talk?12:8}" fill="#5a1420"/>`:talk?`<ellipse cx="0" cy="23" rx="8" ry="6" fill="#5a1420"/>`:m==3?`<path d="M-12,27q4,-7 8,-1t8,-1 8,2" fill="none" stroke="#5a1420" stroke-width="3.4" stroke-linecap="round"/>`:m==2?`<path d="M-9,26q9,-8 18,0" fill="none" stroke="#5a1420" stroke-width="3.4" stroke-linecap="round"/>`:`<path d="M-9,23q9,${m?0:2} 18,0" fill="none" stroke="#5a1420" stroke-width="3.4" stroke-linecap="round"/>`;
+ return `<path d="M0,0q7,9 0,12" fill="none" stroke="#5a1420" stroke-opacity=".45" stroke-width="3" stroke-linecap="round"/>${eye}${p.glasses?`<g fill="#fff" fill-opacity=".22" stroke="#2a1318" stroke-width="2.6"><circle cx="-14" cy="-3" r="10.5"/><circle cx="14" cy="-3" r="10.5"/><path d="M-4,-4q4,-3 8,0"/></g>`:''}${brow}${p.beard?`<path d="M-33,8C-32,52 32,52 33,8C24,20 14,14 0,14C-14,14 -24,20 -33,8Z" fill="${p.hair}"/>`:''}${mouth}${p.mous?`<path d="M0,13C-6,9 -20,14 -23,20C-12,21 -4,20 0,16C4,20 12,21 23,20C20,14 6,9 0,13Z" fill="${p.hair}"/>`:''}${m==2?'<path d="M30,-24q6,9 0,12q-6,-3 0,-12Z" fill="#bfe6f2"/>':''}${m==3?'<path d="M-19,4C-24,16 -22,26 -20,32Q-13,26 -14,5ZM19,4C24,16 22,26 20,32Q13,26 14,5Z" fill="#bfe6f2" opacity=".95"/>':''}`;
+}
+let uid=0;
+function person(p,m=0,talk=0,shout=0,robe=0){
+ const c='c'+(++uid),sk=p.skin;
+ return `<path d="M-84,130C-84,66 -50,54 -18,48L18,48C50,54 84,66 84,130Z" fill="${p.coat}"/><path d="M18,48C50,54 84,66 84,130L34,130Z" fill="#1c0510" opacity=".22"/><path d="M-20,48L0,86 20,48Z" fill="#fffaf5"/>${robe?'<path d="M-9,56L-13,96 -1,96 0,58 1,96 13,96 9,56Z" fill="#fff" stroke="#cbbfc9" stroke-width="1.5"/>':p.tie?`<path d="M-6,56L6,56 9,98 0,108 -9,98Z" fill="${p.tie}"/>`:''}${p.pearls?[-16,-9,0,9,16].map((x,i)=>`<circle cx="${x}" cy="${58+[0,6,9,6,0][i]}" r="4" fill="#fff" stroke="#d9c3cd"/>`).join(''):''}
+ ${hairBack[p.style](p.hair)}<path d="M-14,28V54Q0,66 14,54V28Z" fill="${sk}"/><path d="M-14,38Q0,50 14,38V50Q0,60 -14,48Z" fill="#5a1420" opacity=".25"/>
+ <clipPath id="${c}"><ellipse rx="35" ry="41"/></clipPath><ellipse cx="-35" cy="2" rx="6" ry="9" fill="${sk}"/><ellipse cx="35" cy="2" rx="6" ry="9" fill="${sk}"/><ellipse rx="35" ry="41" fill="${sk}"/><g clip-path="url(#${c})"><path d="M10,-44C26,-10 24,20 4,44H40V-44Z" fill="#7a1c33" opacity=".16"/></g>
+ ${hairFront[p.style](p.hair)}${p.hat?`<path d="M-50,-22Q0,-38 50,-22Q46,-12 0,-22Q-46,-12 -50,-22Z" fill="#23341f"/><path d="M-32,-25C-34,-62 34,-62 32,-25Q0,-36 -32,-25Z" fill="${p.hat}"/>`:''}${face(p,m,talk,shout)}`;
+}
+function duck(m,talk){
+ return `<path d="M-60,110C-70,60 -30,50 -10,44L10,44C40,50 66,66 62,110Z" fill="#8c7a70"/><path d="M-40,108C-40,76 -10,66 30,72C44,84 44,100 40,108Z" fill="#6e5d55"/><path d="M-20,46C-22,30 22,30 20,46C22,58 -22,58 -20,46Z" fill="#fff"/><ellipse cy="8" rx="30" ry="32" fill="#1f6b52"/><path d="M8,-22C26,-6 24,24 6,40C34,34 38,-16 8,-22Z" fill="#103f33" opacity=".6"/>${m==3?'<path d="M-18,0q6,5 12,0M8,0q6,5 12,0" stroke="#0c1f1a" stroke-width="3" fill="none"/><path d="M-13,6q-7,14 0,18q7,-4 0,-18ZM14,6q-7,14 0,18q7,-4 0,-18Z" fill="#bfe6f2"/>':`<circle cx="-12" cy="0" r="${m==2?6:4.5}" fill="#fff"/><circle cx="14" cy="0" r="${m==2?6:4.5}" fill="#fff"/><circle cx="-12" cy="0" r="2.6" fill="#0c1f1a"/><circle cx="14" cy="0" r="2.6" fill="#0c1f1a"/>`}<path d="M-18,14Q1,4 20,14Q16,${talk?20:24} 1,${talk?21:25}Q-14,${talk?20:24} -18,14Z" fill="#f0c23b"/>${talk?'<path d="M-13,24Q1,30 15,24Q12,36 1,36Q-10,36 -13,24Z" fill="#cf9a1f"/>':''}<path d="M-26,-22C-24,-40 26,-40 28,-22Q0,-30 -26,-22Z" fill="#3a2a26"/><path d="M-36,-20Q0,-34 38,-20Q0,-14 -36,-20Z" fill="#3a2a26"/>`;
+}
+/* the goose: h honk 0..1, c charge 0..1 */
+function goose(o,h=0,c=0,blink=0){
+ const hx=72+h*46-c*26,hy=-186+h*10-c*16,w=40+c*7,op=h*30,puff=1+c*.07;
+ const dark=o.gown?'#231019':o.body;
+ return `<g stroke="#e8761a" stroke-width="8" stroke-linecap="round"><path d="M-22,20V46M14,20V46"/><path d="M-22,46H2M14,46H38"/></g>
+ <path d="M-90,-52C-108,-72 -128,-84 -142,-86C-136,-74 -132,-70 -124,-62C-134,-62 -138,-60 -142,-56C-126,-44 -106,-34 -90,-32Z" fill="${o.shade}"/>
+ <g transform="scale(${puff})"><path d="M-112,-62C-86,-78 -70,-98 -26,-100C42,-102 80,-64 72,-18C66,22 10,34 -35,26C-80,18 -98,-18 -112,-62Z" fill="${dark}"/>
+ <path d="M72,-18C66,22 10,34 -35,26C-62,21 -80,6 -92,-14C-50,14 30,14 72,-30Z" fill="${o.gown?'#12060c':o.shade}"/>
+ <path d="M-74,-62C-34,-88 30,-74 36,-34C14,0 -50,-2 -108,-34C-92,-42 -82,-50 -74,-62Z" fill="${o.gown?'#3d1e2d':o.shade}"/>
+ <path d="M-50,-46C-20,-58 8,-52 24,-34M-64,-34C-34,-34 -10,-26 10,-18" fill="none" stroke="${o.gown?'#5a3145':o.body}" stroke-width="4" stroke-linecap="round" opacity=".8"/></g>
+ <path d="M38,-62C${84+h*14-c*10},-92 ${34+h*20-c*24},-136 ${hx-6},${hy+8}" fill="none" stroke="${o.body}" stroke-width="${w}" stroke-linecap="round"/>
+ <path d="M52,-54C${100+h*14-c*10},-92 ${50+h*20-c*24},-132 ${hx+6},${hy+16}" fill="none" stroke="${o.shade}" stroke-width="9" stroke-linecap="round" opacity=".75"/>
+ ${o.spot==1?`<path d="M${hx-22},${hy+30}Q${hx},${hy+42} ${hx+18},${hy+30}" stroke="#7c6a5a" stroke-width="10" fill="none"/>`:''}
+ ${o.gown?'<path d="M14,-88C30,-104 72,-100 82,-78L74,-60C58,-74 36,-76 20,-66Z" fill="#fff"/><path d="M44,-72L34,-26 52,-24 54,-70ZM58,-70L62,-24 80,-30 68,-72Z" fill="#fff" stroke="#c8bccb" stroke-width="2"/>':''}
+ <g transform="translate(${hx},${hy}) rotate(${-h*16+c*8})"><g transform="rotate(${op} 18 8)"><path d="M18,6L64,10Q58,20 22,18Z" fill="#c9590c"/></g><ellipse rx="30" ry="26" fill="${o.body}"/>${o.spot==2?'<path d="M-28,8C-30,-22 -6,-30 10,-24C0,-10 -6,8 -10,24C-20,22 -26,16 -28,8Z" fill="#4b5264"/>':''}<path d="M20,-14C36,-14 58,-2 72,4Q66,12 22,12Z" fill="#ff8a1f"/><path d="M20,-14C36,-14 58,-2 72,4L62,4C48,-2 34,-6 20,-6Z" fill="#ffb25e"/><circle cx="46" cy="-1" r="1.8" fill="#8a3a06"/>
+ ${blink?'<path d="M1,-7h12" stroke="#1b0b12" stroke-width="3.4" stroke-linecap="round"/>':'<circle cx="7" cy="-7" r="5.2" fill="#1b0b12"/><circle cx="9" cy="-9" r="1.7" fill="#fff"/>'}<path d="M-3,${-17-h*3}L16,${-14+c*3}" stroke="${o.gown?'#8d8194':o.shade}" stroke-width="4" stroke-linecap="round"/>${o.wig?`<path d="M-30,30C-44,-8 -30,-42 4,-38C22,-36 28,-24 24,-17C8,-24 -6,-18 -8,-2C-10,14 -14,26 -30,30Z" fill="#f4eef0"/>${[[-26,-8],[-30,8],[-28,24],[-12,-28],[8,-32]].map(q=>`<ellipse cx="${q[0]}" cy="${q[1]}" rx="12" ry="8" fill="#e9e0e4" stroke="#a899a4" stroke-width="2.4"/>`).join('')}`:''}${o.spot==3?'<path d="M-12,-24C-22,-44 -4,-58 8,-48C-2,-48 -2,-38 6,-26Z" fill="#fff" stroke="#cbbfd2" stroke-width="2"/>':''}</g>`;
+}
+const EX={
+crust:'<path d="M40,150C40,120 200,120 200,150C200,176 40,176 40,150Z" fill="#fff"/><path d="M58,146C60,132 180,132 182,146C180,160 60,160 58,146Z" fill="#e4dbe4"/><path d="M66,142C60,96 84,60 128,62C146,62 152,74 148,84C160,80 170,92 164,102C178,104 180,124 170,142Z" fill="#b8692c"/><path d="M80,140C76,104 94,76 124,76C134,80 134,88 130,94C146,94 152,102 148,112C160,114 160,130 156,140Z" fill="#fbe6bd"/><path d="M84,140q14,-12 24,-2t24,-2 20,4Z" fill="#f4cf3f"/><path d="M92,136l-6,-12M100,134l2,-14M126,134l6,-12" stroke="#3f8a3a" stroke-width="4" stroke-linecap="round"/>',
+sign:'<path d="M112,120h16v66h-16Z" fill="#7a4524"/><rect x="34" y="36" width="172" height="92" rx="6" fill="#fff" stroke="#23404a" stroke-width="6"/><text x="120" y="76" text-anchor="middle" font-family="Gloock,serif" font-size="30" fill="#a3142e">No geese</text><text x="120" y="104" text-anchor="middle" font-family="Libre Franklin,sans-serif" font-size="14" fill="#23404a">Ducks by arrangement</text><circle cx="46" cy="48" r="3" fill="#23404a"/><circle cx="194" cy="48" r="3" fill="#23404a"/>',
+photo:`<g transform="rotate(-3 120 110)"><rect x="24" y="28" width="192" height="160" fill="#fff"/><rect x="34" y="38" width="172" height="118" fill="#8a8f98"/><rect x="34" y="38" width="172" height="34" fill="#c5dbe6"/><path d="M50,72V50h34v22M160,72V46h34v26" fill="#a9707a"/>${[0,1,2,3,4,5].map(i=>`<path d="M${44+i*28},150l${6-i*2},-44h15l${2-i},44Z" fill="#fff"/>`).join('')}<rect x="150" y="62" width="50" height="36" rx="5" fill="#e2574c"/><rect x="155" y="67" width="40" height="13" fill="#d6ecf5"/><rect x="40" y="70" width="36" height="22" rx="6" fill="#33689a"/><g transform="translate(112,138) scale(.33)">${goose({body:'#8f97a6',shade:'#626a7b',spot:2})}</g><text x="120" y="177" text-anchor="middle" font-family="Courier Prime,monospace" font-size="15" fill="#27131b">Camera 4, 10:15</text></g>`,
+napkin:'<ellipse cx="120" cy="164" rx="86" ry="16" fill="#54142a" opacity=".35"/><path d="M52,160C60,112 104,110 128,124C150,112 178,118 192,160Z" fill="#fff"/><path d="M128,124C150,112 178,118 192,160L132,160Z" fill="#e2d8e4"/><path d="M70,152C74,96 44,84 62,52C74,34 100,40 100,58L84,62C78,60 76,66 80,76C92,100 92,124 88,156Z" fill="#fff" stroke="#d3c6d6" stroke-width="3"/><path d="M100,58l20,8-34,0Z" fill="#ff8a1f"/><path d="M112,150l14,-22 10,28M150,154l10,-26 14,28" fill="none" stroke="#cbbdce" stroke-width="3"/>'};
+
+const JUDGE={skin:'#dca27e',hair:'#f4eef0',style:'wig',coat:'#7a1830',glasses:1,brow:'#a99aa2'},CRAKE={skin:'#efc8b2',hair:'#2b2230',style:'slick',coat:'#565063',tie:'#a3142e'},QUILL={skin:'#a86b4b',hair:'#5d2f22',style:'bun',coat:'#c9704a',glasses:1};
+const LAWYER={body:'#fffcf8',shade:'#d3cad8',gown:1};
+const win=x=>`<path d="M${x},250V110C${x},40 ${x+110},40 ${x+110},110V250Z" fill="#4a0d1c"/><path d="M${x+8},244V112C${x+8},52 ${x+102},52 ${x+102},112V244Z" fill="url(#sky)"/><path d="M${x+8},244V214C${x+30},196 ${x+66},210 ${x+102},192V244Z" fill="#d98a86"/><path d="M${x+55},62V244M${x+8},124H${x+102}M${x+8},184H${x+102}" stroke="#4a0d1c" stroke-width="6"/>`;
+$('scene').innerHTML=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd3b5"/><stop offset="1" stop-color="#fff0dc"/></linearGradient><linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a5562c"/><stop offset="1" stop-color="#843f20"/></linearGradient></defs>
+<rect x="-400" width="1300" height="600" fill="#961f36"/>${[-4,-3,-2,-1,0,1,2,3,4,5,6,7,8].map(i=>`<rect x="${i*100+4}" width="46" height="330" fill="#8a1a30"/>`).join('')}
+${win(-120)}${win(60)}${win(730)}<path d="M66,250L170,250 330,600 90,600ZM734,250L838,250 860,600 610,600Z" fill="#ffd9b8" opacity=".09"/>
+<rect x="-400" y="300" width="1300" height="150" fill="#6d3219"/>${[...Array(17)].map((_,k)=>k-5).map(i=>`<rect x="${i*78-10}" y="316" width="62" height="118" fill="#7d3b1e"/><path d="M${i*78-10},434V316H${i*78+52}" fill="none" stroke="#99502c" stroke-width="3"/>`).join('')}
+<rect x="-400" y="440" width="1300" height="160" fill="#4d1d17"/><path d="M-400,480H900M-400,530H900" stroke="#3f1511" stroke-width="4"/>
+<rect x="318" y="20" width="264" height="230" fill="url(#wood)"/><path d="M300,20H600L584,2H316Z" fill="#c67a45"/><path d="M318,250V20h12V250ZM570,250V20h12V250Z" fill="#c67a45"/>
+<g transform="translate(450,64)"><circle r="37" fill="#e7b46c"/><circle r="30" fill="#961f36"/><path d="M0,-20V18M-18,-12H18M-10,18H10" stroke="#ffe0b0" stroke-width="4" stroke-linecap="round"/><path d="M-26,4h16q-8,9 -16,0ZM10,4h16q-8,9 -16,0Z" fill="#ffe0b0"/><path d="M-18,-12l-8,16M-18,-12l8,16M18,-12l-8,16M18,-12l8,16" stroke="#ffe0b0" stroke-width="1.6"/></g>
+<g id="judge" transform="translate(450,170)"></g>
+<path d="M330,256H570V390H330Z" fill="url(#wood)"/><path d="M312,238H588V260H312Z" fill="#c67a45"/><path d="M312,260H588V268H312Z" fill="#4a1f10" opacity=".5"/><rect x="352" y="284" width="196" height="90" fill="none" stroke="#c67a45" stroke-width="4"/><g id="gavel" transform="translate(540,232)"><path d="M-2,4L34,-14" stroke="#5a2712" stroke-width="7" stroke-linecap="round"/><rect x="-18" y="-12" width="26" height="18" rx="4" fill="#5a2712" transform="rotate(-26)"/></g><rect x="346" y="222" width="34" height="16" fill="#fff"/><rect x="342" y="230" width="44" height="8" fill="#e6d7dc"/>
+<g id="wit" transform="translate(680,262)"></g>
+<path d="M604,352H756V500H604Z" fill="url(#wood)"/><path d="M594,340H766V360H594Z" fill="#c67a45"/><path d="M620,376H672V484H620ZM688,376H740V484H688Z" fill="none" stroke="#c67a45" stroke-width="4"/>
+<g transform="translate(452,376) scale(.78)" id="quill"></g><path d="M372,478H532V560H372Z" fill="#7a3a1e"/><path d="M362,468H542V484H362Z" fill="#b56a3a"/><g><path d="M412,468V446H492V468Z" fill="#2c3f4a"/><path d="M420,446L426,428H478L484,446Z" fill="#40596a"/><rect x="430" y="404" width="44" height="30" fill="#fff"/><path d="M436,412h32M436,419h26" stroke="#8d8194" stroke-width="2"/></g>
+<g id="dtable"><g id="deft" transform="translate(96,440) scale(.72)"></g><path d="M0,478H196V600H0Z" fill="#7a3a1e"/><path d="M0,464H208V484H0Z" fill="#b56a3a"/><rect x="120" y="446" width="60" height="18" fill="#fff"/><rect x="126" y="438" width="50" height="9" fill="#efdfe3"/></g>
+<path d="M214,560H398V600H214Z" fill="#23404a"/><path d="M226,528H386V562H226Z" fill="#a3142e"/><path d="M218,500H390V530H218Z" fill="#c9862f"/><path d="M234,528h8v34h-8ZM370,528h8v34h-8ZM228,500h8v30h-8ZM372,500h8v30h-8Z" fill="#fff" opacity=".45"/>
+<g id="law" transform="translate(296,446) scale(1.16)"></g><g id="waves" fill="none" stroke="#fff" stroke-linecap="round"></g>
+<g id="crake" transform="translate(836,392) scale(1.2)"></g><g id="bits"></g>`;
+
+/* ---------- Scene state and camera ---------- */
+const S={jm:0,jt:0,wm:0,wt:0,ct:0,cs:0,cm:0,h:0,c:0,bl:0,cs2:CASES[0]};
+const drawJudge=()=>$('judge').innerHTML=person(S.wig?{...JUDGE,style:'bun',hair:'#8b8078'}:JUDGE,S.jm,S.jt,0,1);
+const drawWit=()=>$('wit').innerHTML=!S.w?'':S.w.duck?duck(S.wm,S.wt):person(S.w.p,S.wm,S.wt);
+const drawCrake=()=>$('crake').innerHTML=person(CRAKE,S.cm,S.ct,S.cs);
+const drawLaw=()=>$('law').innerHTML=goose({...LAWYER,wig:S.wig},S.h,S.c,S.bl);
+const drawDef=()=>$('deft').innerHTML=goose(S.cs2.goose);
+$('quill').innerHTML=person(QUILL);
+const SHOT={wide:[450,300,900],title:[205,290,690],goose:[372,276,450],judge:[450,176,330],wit:[680,285,340],crake:[800,390,360],quill:[452,425,300],def:[160,390,330]};
+let cam=[...SHOT.title],goal=SHOT.title,camOn=0;
+function setCam(){$('scene').setAttribute('viewBox',`${cam[0]-cam[2]/2} ${cam[1]-cam[2]/3} ${cam[2]} ${cam[2]/1.5}`)}
+function shot(n){goal=SHOT[n];if(calm){cam=[...goal];setCam();return}if(!camOn){camOn=1;requestAnimationFrame(function f(){let d=0;for(let i=0;i<3;i++){const k=(goal[i]-cam[i]);cam[i]+=k*.16;d+=Math.abs(k)}setCam();if(d>.6)requestAnimationFrame(f);else{cam=[...goal];setCam();camOn=0}})}}
+setInterval(()=>{if(S.c||S.h||calm||document.hidden)return;S.bl=1;drawLaw();setTimeout(()=>{S.bl=0;drawLaw()},130)},4300);
+
+const JP=[['#f0c3a2','#6b4a35','comb','#5b7a86'],['#8d5a3e','#2a1c1a','bun','#c98b3a'],['#f4cdb4','#c9c2c6','bald','#7a5a86',1],['#c98d68','#1f1a24','bob','#4b7a5a'],['#e9b795','#b5532a','wave','#a8506a'],['#6f432e','#dcd6d6','curl','#33689a',1],['#efc09f','#8b6b3a','slick','#8a6b4a']].map(a=>({skin:a[0],hair:a[1],style:a[2],coat:a[3],glasses:a[4],mous:a[2]=='slick'}));
+function drawJury(p){$('jurors').innerHTML=JP.map((j,i)=>{const m=clamp(Math.floor(p*4+[0,-.4,.2,-.2,.35,.1,-.5][i]),0,3);return `<g class="juror" style="transition-delay:${i*25}ms"><g transform="translate(${45+i*90},46) scale(.82)">${person({...j,tie:''},m)}</g></g>`}).join('');
+ $('jmood').textContent=JMOOD[clamp(Math.floor(p*6),0,5)]}
+
+/* ---------- Sound: made here, and silent until the first tap ---------- */
+let AC=null,muted=false,store={v:{},done:{}};
+try{const s=JSON.parse(localStorage.getItem('goose-lawyer')||'{}');store={v:s.v||{},done:s.done||{}};muted=!!s.muted}catch(e){}
+const save=()=>{try{localStorage.setItem('goose-lawyer',JSON.stringify({...store,muted}))}catch(e){}};
+function ac(){if(muted)return null;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!='running')AC.resume().catch(()=>{});return AC}catch(e){return null}}
+function noise(a,t,d,f,g,q=1){const b=a.createBuffer(1,a.sampleRate*d|0,a.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*(1-i/x.length);const s=a.createBufferSource(),fl=a.createBiquadFilter(),gn=a.createGain();s.buffer=b;fl.type='bandpass';fl.frequency.value=f;fl.Q.value=q;gn.gain.value=g;s.connect(fl).connect(gn).connect(a.destination);s.start(t)}
+function honkSound(v,wheeze){const a=ac();if(!a)return;const t=a.currentTime+.01;if(wheeze){noise(a,t,.9,2300,.1,6);noise(a,t+.25,.6,1500,.06,8);return}
+ const z=v/100,d=.24+z*.75,base=250-z*35,g=a.createGain(),o=a.createOscillator(),o2=a.createOscillator(),top=.035+z*.13;
+ o.type='sawtooth';o2.type='square';for(const[k,m]of[[o,1],[o2,1.012]]){k.frequency.setValueAtTime(base*m,t);k.frequency.linearRampToValueAtTime(base*m*1.12,t+.07);k.frequency.setValueAtTime(base*m*1.72,t+.09);k.frequency.linearRampToValueAtTime(base*m*1.6,t+d*.7);k.frequency.linearRampToValueAtTime(base*m*1.2,t+d)}
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(top,t+.03);g.gain.setValueAtTime(top*.9,t+d*.7);g.gain.linearRampToValueAtTime(0,t+d);
+ for(const[f,q,k]of[[820,3,1],[1500,4,.75],[2500,5,.3+z*.2]]){const b=a.createBiquadFilter(),h=a.createGain();b.type='bandpass';b.frequency.value=f;b.Q.value=q;h.gain.value=k;o.connect(b);o2.connect(b);b.connect(h).connect(g)}
+ g.connect(a.destination);o.start(t);o2.start(t);o.stop(t+d+.05);o2.stop(t+d+.05);if(z<.3)noise(a,t,d,1100,.05,2)}
+const gavel=(n=2)=>{const a=ac();if(a)for(let i=0;i<n;i++){noise(a,a.currentTime+i*.24,.13,240,.5,1.2);noise(a,a.currentTime+i*.24,.04,1400,.12)}};
+const tick=()=>{const a=ac();if(a)noise(a,a.currentTime,.018,2600+Math.random()*900,.035,2)};
+const muteUI=()=>{$('mute').textContent=muted?'Sound off':'Sound on';$('mute').setAttribute('aria-pressed',muted)};
+$('mute').onclick=()=>{muted=!muted;if(muted&&AC)AC.suspend().catch(()=>{});save();muteUI();ac()};muteUI();
+addEventListener('pointerdown',ac,{passive:true});
+
+/* ---------- The record ---------- */
+const paper=$('paper');let run=0,skip=false,typing=false,pend=null;
+const STOP={},live=my=>{if(my!==run)throw STOP};
+const sleep=ms=>new Promise(r=>{let t=setTimeout(done,ms);function done(){clearTimeout(t);skipper=null;r()}skipper=done});let skipper=null;
+paper.addEventListener('click',()=>{if(typing)skip=true;else if(skipper)skipper()});
+const down=()=>{paper.scrollTop=paper.scrollHeight};
+function add(cls,html){const d=document.createElement('div');d.className='l '+cls;d.innerHTML=html;paper.append(d);down();return d}
+const VOICE={judge:['Justice Pemberton','judge','jt',drawJudge],crake:['Mr. Crake, prosecuting','crake','ct',drawCrake],wit:['','wit','wt',drawWit]};
+async function type(el,text,my,talk){
+ typing=true;skip=false;let i=0,n=0;const v=talk&&VOICE[talk];
+ while(i<text.length&&!skip){i+=2;el.textContent=text.slice(0,i);if(++n%4==0){down();if(v){S[v[2]]^=1;v[3]()}else tick()}await new Promise(r=>setTimeout(r,22));if(my!==run)break}
+ el.textContent=text;typing=false;skip=false;if(v){S[v[2]]=0;v[3]()}down();live(my)}
+async function say(who,text,my,o={}){live(my);const v=VOICE[who];shot(o.shot||v[1]);const d=add('',`<b>${esc(who=='wit'?S.w.name:v[0])}</b><span></span>`);await type(d.lastChild,text,my,who)}
+async function dir(text,my,s){live(my);if(s)shot(s);const d=add('dir','');await type(d,'('+text+')',my)}
+
+/* ---------- The honk ---------- */
+const vol=$('vol'),btn=$('honk'),zone=v=>v<25?0:v<50?1:v<75?2:3;
+function setVol(v){vol.value=v;vol.style.setProperty('--v',v);const z=zone(v);[...$('zones').children].forEach((e,i)=>e.className=i==z?'on':'');vol.setAttribute('aria-valuetext',ZONES[z]+' honk')}
+vol.oninput=()=>setVol(+vol.value);setVol(12);
+let hold=null;
+function press(){if(!pend||hold)return;const at=+vol.value;hold={t:performance.now(),at};btn.classList.add('down');shot('goose');const me=hold;(function f(){if(hold!==me)return;const e=performance.now()-me.t;if(e>170){const v=clamp((e-170)/1900*100,0,100);setVol(v);S.c=v/100;drawLaw();btn.textContent=v>=100?'Let go, Counsel':'Let go to honk'}if(e>3600)return release(true);requestAnimationFrame(f)})()}
+function release(wheeze){if(!hold)return;const e=performance.now()-hold.t,v=e<200?hold.at:+vol.value;hold=null;btn.classList.remove('down');btn.textContent='Hold to honk';setVol(v);if(pend){const p=pend;pend=null;p({v,wheeze:wheeze===true})}}
+btn.addEventListener('pointerdown',e=>{if(e.button)return;try{btn.setPointerCapture(e.pointerId)}catch(x){}press()});
+for(const n of['pointerup','pointercancel'])btn.addEventListener(n,()=>release());
+btn.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
+btn.addEventListener('contextmenu',e=>e.preventDefault());
+btn.addEventListener('click',e=>{if(e.detail===0&&!hold&&pend&&!keyed){press();release()}keyed=false});
+let keyed=false;
+addEventListener('keydown',e=>{if((e.key==' '||e.key=='Enter')&&!$('ui').hidden&&!$('ctl').hidden&&(e.target==btn||e.target==paper||e.target==document.body)){e.preventDefault();if(!e.repeat)press()}});
+addEventListener('keyup',e=>{if((e.key==' '||e.key=='Enter')&&hold){keyed=e.target==btn;e.preventDefault();release();setTimeout(()=>keyed=false,50)}});
+addEventListener('blur',()=>{if(hold)release()});
+
+function burst(z){if(calm)return;const n=[0,0,5,16][z],g=$('bits');let P=[...Array(n)].map((_,i)=>({x:430+Math.random()*40,y:240+Math.random()*30,vx:3+Math.random()*13,vy:-7+Math.random()*7,r:Math.random()*360,k:i%3,s:.8+Math.random()*.9}));let f=0;(function go(){if(++f>75){g.innerHTML='';return}g.innerHTML=P.map(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.22;p.vx*=.975;p.r+=5;return `<g transform="translate(${p.x},${p.y}) rotate(${p.r}) scale(${p.s})" opacity="${Math.min(1,(75-f)/20)}">${p.k?'<path d="M-14,-18H14V18H-14Z" fill="#fff"/><path d="M-8,-9H8M-8,-1H8M-8,7H4" stroke="#b9abb4" stroke-width="2"/>':'<path d="M-18,0C-6,-9 10,-7 20,0C10,7 -6,7 -18,0Z" fill="#fff"/><path d="M-18,0H16" stroke="#cbbfd2" stroke-width="1.5"/>'}</g>`}).join('');if(P.length)requestAnimationFrame(go)})()}
+let shoutT;
+async function perform({v,wheeze},my){const z=zone(v);shot('goose');honkSound(v,wheeze);const s=$('shout');s.textContent=wheeze?'hhhh':HONKS[z];s.style.fontSize=[24,34,50,innerWidth<860?68:120][wheeze?0:z]+'px';s.classList.remove('go');void s.offsetWidth;s.classList.add('go');clearTimeout(shoutT);shoutT=setTimeout(()=>s.classList.remove('go'),1150);
+ if(!wheeze&&z==3){burst(3);const st=$('stage');st.classList.remove('shake');void st.offsetWidth;if(!calm)st.classList.add('shake');$('jury').classList.add('duck');setTimeout(()=>$('jury').classList.remove('duck'),900)}else burst(z);
+ const dur=wheeze?700:380+v*7,t0=performance.now(),amp=wheeze?.2:.35+v/100*.65;
+ await new Promise(r=>(function f(){const k=(performance.now()-t0)/dur;if(k>=1||my!==run){S.h=S.c=0;drawLaw();$('waves').innerHTML='';return r()}S.c=0;S.h=amp*Math.min(1,k*7)*Math.min(1,(1-k)*5);drawLaw();const n=wheeze?0:z+1;$('waves').innerHTML=[...Array(n)].map((_,i)=>{const q=(k*1.6+i/n)%1,R0=26+q*(50+z*34);return `<path d="M${506+R0*.8},${236-R0*.55}Q${506+R0*1.25},${236} ${506+R0*.8},${236+R0*.55}" stroke-width="${3+z*1.6}" opacity="${(1-q)*.9}"/>`}).join('');requestAnimationFrame(f)})());
+ live(my)}
+
+let G;
+function ui(mode,room){$('ctl').className=mode;$('ctl').hidden=false;$('room').hidden=mode=='after';$('ui').hidden=mode!='honk';$('go').hidden=mode!='go';$('after').hidden=mode!='after';if(room!=null)$('room').textContent=room;btn.disabled=mode!='honk';requestAnimationFrame(down)}
+function proceed(my,label='Proceed'){ui('go','');$('go').textContent=label;return new Promise(r=>{pgo=r}).then(()=>{live(my);ui('go','The court is in session.');$('go').hidden=true})}
+let pgo=null;$('go').onclick=()=>{const p=pgo;pgo=null;p&&p()};
+/* one moment that asks for a honk */
+async function beat(b,my){
+ ui('honk',b.room);status();
+ const h=await new Promise(r=>pend=r);live(my);ui('wait','');$('ui').hidden=true;$('room').hidden=false;$('room').textContent='Let the record show a honk.';
+ await perform(h,my);const z=zone(h.v),d=Math.abs(z-b.best);
+ add('honk z'+(h.wheeze?0:z),`<b>Counsel for the defence, ${h.wheeze?'briefly':ZONES[z].toLowerCase()}</b><span>${h.wheeze?'hhhh':HONKS[z]}</span>`);
+ shot('quill');$('room').textContent='Miss Quill is typing what that meant.';
+ const m=add('mean','<b>As recorded by Miss Quill, court reporter</b><q></q>');await sleep(260);live(my);
+ await type(m.lastChild,(h.wheeze?R(WHEEZE):b.m[z]).replace(/“/g,'‘').replace(/”/g,'’'),my);await sleep(420);live(my);
+ $('room').textContent='';
+ if(h.wheeze){G.wheeze++;await say('judge',R(WHEEZER),my);return{d:9,z:-1,m}}
+ G.n[z]++;G.score+=[13,6,0,-7][d];drawJury(G.score/130);return{d,z,m}}
+function status(){const s=$('status');if(!G||!S.w||!G.inBox){s.hidden=true;return}s.hidden=false;s.textContent=(S.w.duck?'The mallard':S.w.name.replace(/^(\S+) .* (\S+)$/,'$1 $2'))+': '+['composed','uneasy','shaken','in pieces'][S.wm]}
+async function warn(z,my){if(z==3&&G.n[3]>1&&G.n[3]<7&&G.n[3]%2==0){gavel(2);S.jm=2;drawJudge();await say('judge',PATIENCE[(G.n[3]/2-1)%4],my);S.jm=0;drawJudge()}}
+
+async function witness(w,b1,b2,my){
+ S.w=w;S.wm=0;G.inBox=true;drawWit();status();await dir(`${w.name}, ${w.role}, takes the stand.`,my,'wit');await sleep(500);let tot=0;
+ for(const[i,b]of[b1,b2].entries()){
+  await say('wit',b.say,my);if(b.tr){await sleep(250);await dir('Through an interpreter: '+b.tr,my)}
+  const r=await beat(b,my);
+  if(r.z>=0){tot+=r.d;S.wm=clamp(S.wm+(r.d<2?1:0)+(r.d==0&&i==0?.5:0),0,3)|0;if(i==0&&r.d==0)S.wm=2;drawWit();status();shot('wit');await sleep(300);await witSay(b.r[r.z],my);await warn(r.z,my)}else tot+=2;
+  if(i==1){await sleep(300);const br=tot<=2;S.wm=br?3:1;drawWit();status();if(br){G.broke++;G.score+=4;drawJury(G.score/130);await dir('The witness breaks down.',my,'wit')}await witSay(w===S.cs2.A?S.cs2.a2[br?'broke':'held']:S.cs2.b2[br?'broke':'held'],my);if(br)await dir(R(['A chair is brought. A second chair is brought, for the first person who brought a chair.','The clerk offers a glass of water. The witness holds it, and does not drink it.','The witness is helped down by the prosecutor, who does not seem to mind.','The court pauses. Someone in the gallery starts to clap, and is right to.']),my)}
+  await proceed(my);
+  if(i==0)await objection(my,true)}
+ G.inBox=false;status();S.w=null;S.wm=0;drawWit()}
+/* a reply: words in brackets at the start are stage directions */
+async function witSay(t,my){if(t[0]=='('&&t.endsWith(')')&&t.indexOf(')')==t.length-1)await dir(t.slice(1,-1).replace(/^./,c=>c.toUpperCase()),my,'wit');else await say('wit',t,my)}
+async function objection(my){
+ const o=G.obj.pop();S.cs=1;drawCrake();gavel(1);await say('crake',o.g,my);
+ const r=await beat({...o,room:['He is on thin ice. A murmur will do it.','He has left himself open. Ask him something.','Answer that, Counsel, and answer it squarely.','He has gone too far. Remind him who he is dealing with.'][o.best]},my);S.cs=0;drawCrake();
+ if(r.z>=0){const won=r.d==0||(r.d==1&&Math.random()<.65);gavel(2);await say('judge',won?R(OVER):R(SUST),my);if(won){G.over++;S.cm=clamp(G.over,0,2);drawCrake()}else r.m.classList.add('struck')}
+ await proceed(my)}
+
+function verdictOf(g){const n=g.n;
+ if(g.wheeze>=3)return'mistrial';if(n[3]>=7)return'contempt';if(n[0]>=7)return'settle';if(n[1]>=7)return'wrong';
+ if(g.score>=126)return'bench';if(g.over==2&&g.broke==2&&g.score<112)return'withdrawn';if(g.score>=98)return'acclaim';if(g.score>=52)return'free';if(g.score>=16)return'hung';return'guilty'}
+
+async function play(ci){
+ const my=++run,c=CASES[ci];cancel();document.body.dataset.view='court';$('title').hidden=true;$('dtable').style.display='';$('leave').hidden=false;
+ G={ci,score:30,n:[0,0,0,0],wheeze:0,over:0,broke:0,inBox:false,obj:[...OBJECTIONS].sort(()=>Math.random()-.5).slice(0,2)};window.gooseState=G;
+ S.cs2=c;S.w=null;S.wig=S.wm=S.cm=S.jm=S.cs=0;drawLaw();drawDef();drawWit();drawCrake();drawJudge();drawJury(.2);status();
+ paper.innerHTML=`<div class="head"><h2>${c.title}</h2><p>${c.charge}. Transcript of proceedings, District Court of Little Sedge.<br>Reporter: Miss A. Quill, certified in English and Goose (Legal).</p></div>`;paper.scrollTop=0;
+ ui('go','All rise. That includes the back row.');$('go').hidden=true;
+ try{
+  shot('wide');gavel(3);await dir('All rise for Justice Pemberton. The defendant is already standing. The defendant cannot sit.',my,'wide');await sleep(500);live(my);
+  await say('judge',c.plea.say,my);let r=await beat(c.plea,my);if(r.z>=0){await say('judge',c.plea.r[r.z],my);await warn(r.z,my)}await proceed(my);
+  await say('crake',c.open.say,my);r=await beat(c.open,my);if(r.z>=0){await dir(c.open.r[r.z],my,'wide');await warn(r.z,my)}await proceed(my,'Call the first witness');
+  await witness(c.A,c.a1,c.a2,my);
+  const x=$('exhibit');x.innerHTML=`<svg viewBox="0 0 240 236"><rect x="6" y="6" width="228" height="224" rx="10" fill="#f7b98f"/>${EX[c.ex.art]}<rect x="52" y="200" width="136" height="26" rx="4" fill="#27131b"/><text x="120" y="218" text-anchor="middle" font-family="Courier Prime,monospace" font-weight="700" font-size="16" fill="#fff">Exhibit A</text></svg>`;
+  shot('wide');x.classList.add('on');await say('crake',c.e.say,my,{shot:'wide'});const eb=beat(c.e,my);const off=()=>x.classList.remove('on');btn.addEventListener('pointerdown',off,{once:true});addEventListener('keydown',off,{once:true});r=await eb;off();if(r.z>=0){await dir(c.e.r[r.z],my,'wide');await warn(r.z,my)}await proceed(my,'Call the next witness');
+  await witness(c.B,c.b1,c.b2,my);
+  await say('judge',c.close.say,my);r=await beat(c.close,my);if(r.z>=0){await dir(c.close.r[r.z],my,'wide');await warn(r.z,my)}await proceed(my,'Await the verdict');
+  await dir('The jury retires. The jury can be heard through the door, sniffing. The jury returns.',my,'wide');await sleep(700);
+  await say('judge','Members of the jury, have you reached a verdict?',my);
+  const f=add('',`<b>The foreman of the jury</b><span></span>`);shot('def');await type(f.lastChild,R(FORE),my);await sleep(700);live(my);
+  const k=verdictOf(G),V=VERDICTS[k];G.verdict=k;gavel(3);shot(k=='bench'||k=='acclaim'?'goose':'wide');
+  if(k=='bench'){S.wig=1;drawLaw();drawJudge()}const good=k!='guilty';if(good)burst(2);const fresh=!store.v[k];store.v[k]=1;store.done[c.id]=V.n;save();
+  const box=document.createElement('div');box.className='verdict';box.innerHTML=`<h2>${V.n}</h2>${V.t.map(t=>`<p>${esc(t)}</p>`).join('')}<p>${esc(c[V.k])}</p><p><b>Precedent set:</b> ${esc(V.p)}</p><dl><dt>Honks entered into the record</dt><dd>${G.n.reduce((a,b)=>a+b,0)}</dd>${ZONES.map((z,i)=>G.n[i]?`<dt>${z}</dt><dd>${G.n[i]}</dd>`:'').join('')}${G.wheeze?`<dt>Wheezes</dt><dd>${G.wheeze}</dd>`:''}<dt>Witnesses in pieces</dt><dd>${G.broke} of 2</dd><dt>Objections survived</dt><dd>${G.over} of 2</dd><dt>Verdicts you have obtained</dt><dd>${Object.keys(store.v).filter(q=>VERDICTS[q]).length} of 10${fresh?', one new':''}</dd></dl>`;
+  paper.append(box);ui('after');$('next').textContent=ci<CASES.length-1?'Next case':'Back to the docket';requestAnimationFrame(()=>requestAnimationFrame(()=>{paper.scrollTop=box.offsetTop-paper.offsetTop-10}));
+ }catch(e){if(e!==STOP)throw e}
+}
+function cancel(){const a=pend,b=pgo;pend=pgo=null;hold=null;btn.classList.remove('down');btn.textContent='Hold to honk';S.h=S.c=0;$('exhibit').classList.remove('on');$('exhibit').innerHTML='';if(a)a({v:0});if(b)b();if(skipper)skipper();skip=true}
+function docket(){run++;cancel();G=null;window.gooseState=null;document.body.dataset.view='docket';$('ctl').hidden=true;$('title').hidden=false;$('dtable').style.display='none';$('leave').hidden=true;$('status').hidden=true;S.w=null;S.wig=S.wm=S.cm=S.cs=0;drawJudge();S.cs2=CASES[0];SHOT.title[0]=innerWidth<860?205:285;drawDef();drawWit();drawCrake();drawLaw();drawJury(0);shot('title');
+ const got=Object.keys(VERDICTS).filter(k=>store.v[k]);
+ paper.innerHTML=`<div id="docket"><p class="how">You are counsel for the defence. You are also a goose. Hold the button to raise your voice, and let go to honk. The court reporter will take down what you meant.</p>${CASES.map((c,i)=>`<button class="case" data-i="${i}"><svg viewBox="-150 -235 300 300" aria-hidden="true"><circle cx="0" cy="-85" r="148" fill="#961f36"/>${goose(c.goose)}</svg><span><strong>${c.title}</strong><em>${c.charge}. ${c.blurb}</em>${store.done[c.id]?`<i>Last verdict: ${esc(store.done[c.id])}</i>`:''}</span></button>`).join('')}<div class="found"><h3>Verdicts obtained: ${got.length} of 10</h3>${got.length?`<ul>${Object.keys(VERDICTS).map(k=>store.v[k]?`<li class="y">${VERDICTS[k].n}</li>`:'<li>Sealed</li>').join('')}</ul>`:'<p style="margin:0">None so far. The court has ten ways of ending, and most of them favour the goose.</p>'}</div></div>`;
+ paper.scrollTop=0;paper.querySelectorAll('.case').forEach(b=>b.onclick=()=>play(+b.dataset.i))}
+$('leave').onclick=docket;$('again').onclick=()=>play(G.ci);$('next').onclick=()=>G.ci<CASES.length-1?play(G.ci+1):docket();
+drawJudge();setCam();docket();
+}
+</script>
+</body>
+</html>

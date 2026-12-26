@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://eku279.github.io/silly/do-not-press-the-button/">
+<title>Do Not Press the Button</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Overpass:wght@400;600;800;900&display=swap">
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#fff,#1b1a20);--ink:light-dark(#1d2329,#f4f1ea);--soft:light-dark(#5b6269,#b5b2ac);--line:light-dark(#d9d9d6,#3a3940);--hit:light-dark(#1d2329,#f4b81f);--hitink:light-dark(#fff,#1d1a10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.42 Overpass,"Trebuchet MS",sans-serif;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;touch-action:manipulation;-webkit-user-select:none;user-select:none;cursor:pointer}
+:focus-visible{outline:3px solid #2b7de0;outline-offset:3px}
+
+header{display:flex;align-items:center;gap:12px;padding:6px max(14px,calc(50% - 560px));min-height:56px;background:var(--paper)}
+h1{font-size:18px;font-weight:800;line-height:1.1;margin:0}
+header p{margin:3px 0 0;font-size:14px;line-height:1.2;color:var(--soft)}
+header div{flex:1}
+#mute{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:transparent;display:grid;place-items:center}
+#mute svg{width:26px}
+#mute[aria-pressed=true] .on{display:none}#mute[aria-pressed=false] .off{display:none}
+
+#stage{position:relative;overflow:hidden;background-color:var(--wall);transition:background-color .8s;isolation:isolate}
+#stage::before{content:"";position:absolute;inset:0;background:var(--pat);background-size:var(--ps,auto);z-index:-2}
+#floor{position:absolute;inset:auto 0 0;height:21%;background-color:var(--floor);border-top:max(8px,1.6vh) solid var(--skirt);z-index:-1;transition:background-color .8s,border-color .8s}
+#sign{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:min(86%,430px);min-height:78px;border:0;border-radius:9px;background:#fdfdf8;color:#1d2329;box-shadow:inset 0 0 0 3px #fdfdf8,inset 0 0 0 6px #1d2329,0 7px 0 #0003;padding:15px 26px 11px;font-size:clamp(18px,5vw,25px);font-weight:900;line-height:1.08;text-align:center;z-index:3;transform-origin:50% -30px}
+#sign.swing{animation:swing .9s ease-out}
+#sign::before,#sign::after{content:"";position:absolute;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#9aa0a3;box-shadow:inset -1px -1px 0 #0005}
+#sign::before{left:13px}#sign::after{right:13px}
+#sign i{display:block;font:700 clamp(20px,5.4vw,26px)/1 Caveat,cursive;color:#b3261e;margin-top:4px;transform:rotate(-1.5deg)}
+@keyframes swing{0%{rotate:0deg}20%{rotate:1.8deg}50%{rotate:-1.1deg}75%{rotate:.5deg}100%{rotate:0deg}}
+
+.unit{position:absolute;bottom:4%;left:50%;height:min(80%,480px);aspect-ratio:320/420;transform:translateX(-50%);z-index:2;transition:left .6s}
+.unit svg{width:100%;height:100%;overflow:visible;display:block;pointer-events:none}
+.unit .hit{position:absolute;left:8%;right:8%;top:16%;height:40%;border:0;background:transparent;border-radius:46%;padding:0}
+.pair .unit{height:min(66%,62vw,400px)}
+.pair #ua{left:max(26%,calc(50% - 190px))}.pair #ub{left:min(74%,calc(50% + 190px))}
+#ub{display:none}.pair #ub{display:block}
+.cap{transition:transform .13s cubic-bezier(.3,1.7,.5,1)}
+.down .cap{transform:translateY(40px);transition:transform .04s}
+.lean{transition:rotate .4s;transform-origin:50% 90%}
+.eyes{animation:blink 5.2s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+.wob .unit svg{animation:wob .22s linear 3}
+@keyframes wob{25%{translate:-3px 0}75%{translate:3px 0}}
+
+.prop{position:absolute;border:0;padding:0;background:none;z-index:1;animation:up .5s ease-out both}
+.prop svg{width:100%;height:100%;display:block;overflow:visible}
+.prop.l,.prop.r{bottom:7%;height:min(50%,300px);aspect-ratio:200/300}
+.prop.l{left:max(-24px,calc(50% - 440px))}.prop.r{right:max(-24px,calc(50% - 440px))}
+.prop.wl,.prop.wr{top:22px;height:min(38%,190px);aspect-ratio:1;display:none}
+.prop.wl{left:calc(50% - 440px)}.prop.wr{right:calc(50% - 440px)}
+@media(min-width:900px){.prop.wl,.prop.wr{display:block}}
+@media(min-width:640px) and (max-width:899px){.prop.l{left:4%}.prop.r{right:4%}}
+@keyframes up{from{opacity:0;translate:0 14px}}
+
+#panel{background:var(--paper);padding:14px max(18px,calc(50% - 330px)) max(12px,env(safe-area-inset-bottom));height:212px;display:flex;flex-direction:column}
+#who{margin:0 0 3px;font-size:14px;font-weight:800;color:var(--soft)}
+#say{margin:0;font-size:19px;line-height:1.36;font-weight:600;text-wrap:pretty}
+#say.in,#who.in{animation:in .22s ease-out}
+@keyframes in{from{opacity:0;translate:0 5px}}
+#chips{margin-top:auto;min-height:46px;display:flex;gap:10px}
+.go{min-height:46px;border:0;border-radius:23px;padding:8px 22px 5px;background:var(--hit);color:var(--hitink);font-weight:800;font-size:16px}
+@media(min-width:700px){#panel{height:190px;padding-top:18px}#say{font-size:21px}}
+@media(max-height:560px){#panel{height:170px;padding-top:8px}#say{font-size:17px}#sign{min-height:56px;padding-block:11px 10px;font-size:17px}}
+
+@media(max-height:500px) and (min-width:600px){body{grid-template:auto minmax(0,1fr)/minmax(0,1fr) 330px}header{grid-column:1/3;min-height:48px}#panel{height:auto;overflow-y:auto}#sign{left:12px;transform:none;width:36%;padding-inline:22px}.unit{left:66%}.pair #ua{left:54%}.pair #ub{left:84%}.pair .unit{height:min(62%,20vw)}.prop.l{display:none}}
+
+#end{position:fixed;inset:0;background:var(--paper);overflow-y:auto;z-index:9;display:none}
+#end.show{display:block;animation:in .4s ease-out}
+#art{background:var(--ewall);display:grid;place-items:end center}
+#art svg{display:block;width:min(100%,620px);height:auto;max-height:42vh}
+#end article{max-width:660px;margin:0 auto;padding:22px 18px 40px}
+#end h2{font-size:clamp(32px,9vw,46px);font-weight:900;line-height:1.02;margin:2px 0 10px}
+#et{outline:0}
+#end p{margin:0 0 12px;font-size:18px}
+#no{color:var(--soft);font-weight:800;font-size:15px!important;margin:0!important}
+#stat{color:var(--soft);font-size:16px!important}
+#end h3{font-size:18px;margin:30px 0 4px}
+#list{list-style:none;margin:0;padding:0;font-size:16px}
+#list li{border-top:1px solid var(--line);padding:10px 0 8px;color:var(--soft)}
+#list b{display:block;color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Do Not Press the Button</h1><p id="count">Presses on record: 0</p></div>
+  <button id="mute" aria-pressed="false" aria-label="Mute sound"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v6h4l6 5V5L8 10z" fill="currentColor"/><g class="on"><path d="M18 9.5a5 5 0 0 1 0 7M21 6.5a9 9 0 0 1 0 13"/></g><g class="off"><path d="M18 10l6 6M24 10l-6 6"/></g></svg></button>
+</header>
+<main id="stage">
+  <div id="floor"></div>
+  <div id="props"></div>
+  <button id="sign" data-poke="sign">Please do not press the button.</button>
+  <div class="unit" id="ua"><div class="lean" id="la" style="height:100%"></div><button class="hit" id="b1" aria-label="The button"></button></div>
+  <div class="unit" id="ub"><div class="lean" id="lb" style="height:100%"></div><button class="hit" id="b2" aria-label="The replacement button"></button></div>
+</main>
+<section id="panel"><p id="who">Management</p><p id="say" aria-live="polite">Welcome. This is the button. There is nothing else to do here, and you are asked not to do it.</p><div id="chips"></div></section>
+<section id="end" aria-label="Ending"><div id="art"></div><article><p id="no"></p><h2 id="et" tabindex="-1"></h2><p id="ex"></p><p id="stat"></p><button class="go" id="again">Go back in, against advice</button><h3>Your record so far</h3><ul id="list"></ul></article></section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const N='Management',B='The button',K='The complaints clerk',M='Your mother, by telephone',C='Chair of the panel',F='Group facilitator',H='Personnel',R='The replacement button';
+
+/* ---------- the story: one entry per press ---------- */
+// w who, t text, s sign [main, handwritten note], f face, a accessories, r room, l lean, x sound
+const STORY=[
+{r:0,w:N,t:'Welcome. This is the button. There is nothing else to do here, and you are asked not to do it.',s:['Please do not press the button.'],f:'none',a:[]},
+{w:N,t:'You pressed the button.'},
+{w:N,t:'The sign was directly above it.',s:['Please do not press the button.','(This one.)']},
+{w:B,t:'Hello. I’m the button. I had hoped we would meet some other way.',f:'flat'},
+{w:B,t:'I’m not angry.',f:'side'},
+{w:B,t:'I’m disappointed. I looked them both up, and disappointed is worse.',f:'sad'},
+{w:B,t:'There were three things in this room. A plant, a chair and me. You had options.',f:'flat'},
+{w:B,t:'I was told you were a careful person. I won’t say who told me. It was the plant.',f:'side',s:['Please do not press the button.','The plant is fine. Press the plant.']},
+{w:B,t:'I’ve written that one down. I write them all down. It’s a small notebook, but I have small handwriting.',f:'cross',a:['plaster']},
+
+{r:1,w:K,t:'Form 12: Complaint by a Button. Nature of complaint: pressed. Frequency: see attached. Attached: you, just now.',s:['Complaints. Please take a number.','Yours is 9.'],f:'sad',a:['plaster','badge'],x:'stamp'},
+{w:K,t:'Thank you for your press. It has been stamped, copied and placed in a drawer with the others.',f:'flat',x:'stamp'},
+{w:K,t:'Box 4 asks whether the press was an accident. The button has ticked “No” and gone over the tick twice.',f:'cross'},
+{w:K,t:'You are entitled to make a counter-complaint. The form for that is available from the button.',f:'proud',s:['Complaints. Please do not press the complainant.']},
+{w:B,t:'They asked me to rate the experience out of ten. There wasn’t a number low enough, so I drew one.',f:'flat'},
+{w:K,t:'We have run out of Form 12. We are now using Form 13, which is for geese. Under “wingspan” we have put a finger.',f:'side',x:'stamp'},
+{w:K,t:'Your case has been marked Urgent. That is our second-slowest tray.',s:['Complaints. We aim to reply.'],f:'tired'},
+{w:B,t:'You leave me no choice. I’m going to make a telephone call.',f:'cross',s:['Complaints. We aim to reply.','Back in 5 mins. On the phone.']},
+
+{r:2,w:B,t:'It’s ringing. Please look sorry. She’ll be able to hear it.',s:['Quiet, please. Button on the telephone.'],f:'side',a:['plaster'],x:'ring'},
+{w:B,t:'Hello. Is that the mother? You don’t know me. I’m a button.',f:'sad',x:'ring'},
+{w:B,t:'Yes. Yes. No, with the finger.',f:'tear'},
+{w:M,t:'I didn’t raise anybody to press things. We had a doorbell for years and you never so much as looked at it.',f:'proud',s:['Quiet, please. Button on the telephone.','She’d like a word with you.']},
+{w:M,t:'I’m not taking sides. I’m simply going to sit on the button’s side for a while, because there’s a chair.',f:'proud'},
+{w:B,t:'She’s told me about the school play. And the rope you were asked not to pull. And the curtain.',f:'wide'},
+{w:M,t:'Have you eaten? The button says you press like somebody who hasn’t eaten.',f:'side'},
+{w:B,t:'We’ve agreed to speak on Thursdays. She’s knitted me something. I didn’t ask how she got it here so fast.',f:'happy',a:['plaster','hat'],s:['Quiet, please.','Button is wearing a hat.']},
+
+{r:3,w:C,t:'This hearing is now open. Would the person who just pressed the button please stop, and also rise.',s:['Hearing in progress. Do not press the witness.'],f:'flat',a:['hat','tie'],x:'gavel'},
+{w:C,t:'You pressed it during the opening remarks. The opening remarks were about that.',f:'cross',x:'gavel'},
+{w:C,t:'Exhibit A is the button. Exhibit B is a finger, believed to be yours. Exhibit C is a drawing of both of them, by the plant.',f:'side'},
+{w:C,t:'The plant has taken the stand. It has said nothing for eleven minutes. The panel finds it very convincing.',f:'proud',s:['Hearing in progress. Do not lead the plant.']},
+{w:C,t:'We have considered your defence, which was “it was there”. So was the plant. Nobody pressed the plant.',f:'flat',x:'gavel'},
+{w:B,t:'I’d like it noted that I was in the middle of a sente',f:'wide'},
+{w:K,t:'That has been noted. The note has been noted. We’re asking everybody to stop noting for a moment.',f:'tired',x:'stamp'},
+{w:C,t:'We find that the button was pressed. We recommend that it isn’t. We’re aware that this is also what the sign says.',f:'proud',s:['Hearing concluded. See original sign.'],x:'gavel'},
+
+{r:4,w:F,t:'Welcome to Tuesday Group. This is a room where a button can simply be up. Somebody has already spoiled that.',s:['Tuesday Group. Buttons only.','Biscuits at the back.'],f:'sad',a:['hat','badge'],x:'ding'},
+{w:'A doorbell',t:'I’m a doorbell. People press me, and then somebody comes, and then they look surprised.',f:'flat',x:'ding'},
+{w:'A lift button',t:'I was already lit. They could see I was lit. They looked me in the light and pressed me again.',f:'sad'},
+{w:'A coat button',t:'I’m a coat button. I’ve never been pressed in my life. I’m hanging by a thread, but I’m told that’s different.',f:'side'},
+{w:'A crossing button',t:'I’m from the pedestrian crossing. I’m not connected to anything. I’ve known since spring. Please don’t tell the pedestrians.',f:'wide',s:['Tuesday Group. What is said here stays here.','Especially the crossing one.']},
+{w:B,t:'Today I was able to say, “When you press me, I go down.” Everybody clapped. The doorbell rang.',f:'happy',x:'ding'},
+{w:F,t:'Let’s go round the circle, and each of us will name one nice thing that isn’t shaped like a finger.',f:'tired'},
+{w:B,t:'I’ve decided to take some leave. They’re sending somebody.',f:'flat',s:['Tuesday Group. One chair now available.']},
+
+{r:5,w:H,t:'Meet the replacement button. It has a certificate in being pressed. It would like you to use it, which has worried everybody.',s:['Please press the new button.','(Not the yellow one. It’s on leave.)'],f:'side',a:['hat','case'],x:'ding'},
+{w:B,t:'I’m on leave. You’ve pressed a button on leave. That’s an entirely separate form.',f:'cross'},
+{w:B,t:'There’s a perfectly good one right beside me. It’s shiny. It went to college for this.',f:'sad'},
+{w:B,t:'You had two to choose from and you came back to me. I don’t know what to do with my face.',f:'wide'},
+{w:B,t:'I’ve been reading through the notebook. Every page is you. It’s very nearly a diary.',f:'happy'},
+{w:H,t:'The replacement has asked for a transfer. It says you never really gave it a chance. It’s going into lifts.',f:'side',s:['Please press the new button.','(Too late. It heard.)']},
+
+{r:6,w:B,t:'The panel has met again. They feel the only fair outcome is for me to see things from your side.',s:['This sign is being repainted.'],f:'proud',a:['hat']},
+{w:N,t:'We’re moving a few things round. Please stand roughly where the button is. A bit more to the left. Lovely.',f:'flat',s:['Please do not press','Wet paint'] },
+{w:B,t:'Comfortable? There’s a draught. You stop noticing it after the first year.',f:'side'},
+{w:B,t:'They’ve given me a finger. It’s only on loan. I’ve been practising on the plant.',f:'happy',s:['Please do not press the person.']},
+{w:B,t:'I’ve read the sign. I’ve read it several times. I want you to know that I really did read it.',f:'wide',s:['Please do not press the person.','(This one.)']},
+{end:'swap'}
+];
+const REP=[
+{w:R,t:'Thank you! That was my first one. How was it? Did I go down enough?',g:'happy'},
+{w:R,t:'I felt a lot of commitment in that press. I’m going to write to my tutor about it.',g:'happy'},
+{w:B,t:'No, it’s fine. Carry on. I was packing anyway.',f:'tear',g:'flat'},
+{w:R,t:'I’ve prepared a short presentation about that last press. It’s forty slides. Slide one is a photograph of you.',g:'proud'},
+{w:R,t:'Quick question about the role. When do I go home?',g:'side',f:'tired',s:['Please press the new button.','(It has questions.)']},
+{w:B,t:'I’ve left it my notebook. I’ve also shown it where the draught comes in. It wrote that down. It’ll be all right.',f:'proud',g:'wide'},
+{end:'new'}
+];
+
+/* ---------- not pressing ---------- */
+const NEVER=[
+[7,N,'Good. Thank you. That is exactly what was asked.'],
+[15,N,'Still nothing. You’re remarkably good at this.'],
+[24,N,'Most people have pressed it by now. We don’t discuss those people.','none',['Thank you for not pressing the button.']],
+[33,B,'Hello. I’m the button. I wanted to say thank you. I don’t normally get this far into a conversation.','happy'],
+[43,B,'It’s quiet, isn’t it. I’ve never had this long before. I’ve noticed a crack in the ceiling.','side'],
+[53,B,'You can breathe out near me, if you like. That’s allowed.','flat'],
+[62,B,'I suppose I do wonder whether it’s something about me.','sad'],
+[71,B,'I’m not asking you to. I’m only saying that the spring is very good. It was serviced in March.','side'],
+[80,B,'And the sign is more for other people.','side',['Please do not press the button.','(Other people.)']],
+[89,B,'No. You’re right. Don’t. I respect it enormously. I’m going to look at the wall.','tear'],
+[98,N,'Some people from upstairs have come to look at you. Nobody has got this far, so there isn’t a procedure. They’ve brought a cake.','wide',['Quiet, please. Somebody is not pressing the button.']],
+[109,'never']
+];
+const IDLE=[
+[[B,'You’ve stopped. I’ve noticed. I’m not going to make a thing of it.'],[N,'The plant is relaxing. You can see it in the leaves.'],[B,'This is nice. I believe this is what the sign had in mind.']],
+[[K,'I’ve put my pen down. I’m looking at the pen. It has been a long career.'],[K,'Your silence has been received and filed under Correspondence.'],[K,'If this continues we may be able to close the drawer.']],
+[[M,'It’s gone quiet. Is that you being quiet? It suits you.'],[B,'She’s put the kettle on. We’re both listening to it. It’s a good kettle.'],[M,'I’ll stay on the line. I’m only looking at the wall.']],
+[[C,'Let the record show nothing. It’s showing it beautifully.'],[C,'The panel has poured itself some water. The panel is having a lovely time.'],[C,'A member of the panel has asked whether it’s over. Nobody wants to be the one to say.']],
+[[F,'We’re all just sitting with the silence. The doorbell is finding it difficult.'],[F,'Somebody has opened the biscuits. We’re not going to ask who.'],['A crossing button','Waiting is the whole job, really. You’re a natural.']],
+[[H,'Both buttons are looking at you. One of them is looking harder.'],[R,'I’m ready when you are! I was ready before that, too.'],[B,'I’m not saying choose. I’m saying we can both see your hand.']],
+[[B,'There’s no hurry. I’ve been where you are. You’re about to be where I was.'],[N,'The paint is drying. It’s the most that has happened on that wall in years.'],[B,'I could still not do it. I want you to know that I’ve thought about that.']]
+];
+const LATE=[[B,'That’s nearly a minute. I’ve put the notebook away. I haven’t put the pencil away.'],[B,'I think we might be all right, you and I.']];
+const IDLE_T=[11,23,35,47,58],QUIET=68;
+const BROKE=['We were doing so well. I’d just started telling people.','Ah. There it is.','I had a whole evening planned.','I’d only just let my shoulders down. I had to work out where they were first.'];
+const RAPID=[
+[4,'That was several. They’ve been entered as one, with a note about the handwriting.','wide'],
+[11,'It doesn’t work faster like that. It doesn’t work at all. I’m a button in a room.','cross'],
+[18,'I’ve never been needed this much. I don’t care for it.','side'],
+[25,'The notebook has given up on lines. I’m shading.','cross'],
+[32,'The furniture has asked to be excused.','wide'],
+[39,'Something in me just went “twang”. I don’t have a part that goes “twang”.','wide'],
+[46,'One at a time, please. You’re treating me like a queue.','sad'],
+[53,'My spring has a little left in it. At a normal speed that would be years.','tear'],
+[60,'Final notice. A few more like that and I’m going to see a man about it.','tired'],
+[72,'spring']
+];
+const BACK=['You went away. I kept everything the same, in case.','You’re back. I told the plant you would be. The plant now owes me a leaf.','While you were out I wasn’t pressed once. I mention it purely as information.','You’ve been looking at something else. It’s fine. I’m told it’s very common.'];
+const POKE={
+sign:['That is the sign. It’s not a button. It does say so, if you read it.','You’ve pressed the sign. The sign is only the messenger.','The sign would like it known that it has done everything it can.'],
+plant:['That’s the plant. Nobody minds. The plant minds slightly.','You have pressed the plant. It went in a bit and came back out.','The plant has decided not to take this further.'],
+other:['That isn’t the button. Well done. Do more of that.','You’ve pressed the furniture. There is no sign about the furniture.','Nothing happened, and it happened very politely.','That’s not a button. You seem to be checking.']
+};
+
+/* ---------- side doors: choices ---------- */
+const SEQ={
+phone:{from:20,to:24,chip:'Take the phone',out:'She has rung off. She said she could hear you pressing.',lines:[
+[M,'There you are. I’ve had a very nice talk with your button. It has lovely manners. It waits its turn.','It isn’t my button'],
+[M,'Well, somebody ought to have it. It’s far too thin. Does it get any light?','It’s a button'],
+[M,'So was the one on your good coat, and you lost that.','I was seven'],
+[M,'Sunday, one o’clock. Bring the button. Don’t press it in the car.','All right']],end:'lunch'},
+sorry:{from:28,to:32,chip:'Sign an apology',out:'The offer has been withdrawn. You pressed the button on the dotted line.',lines:[
+[C,'The statement reads: “I, the finger, am sorry.” It was drafted by the button. Please check the spelling of “finger”.','Looks right'],
+[C,'Clause two. In future you will walk past buttons at a respectful speed, looking at something else.','Agreed'],
+[B,'Clause three is about my feelings. It’s eleven pages, so I’ll summarise. Ow.','Sign it']],end:'deal'},
+seat:{from:35,to:40,chip:'Take a seat',out:'You’ve been asked to stand up again. You can’t press somebody from inside the circle.',lines:[
+[F,'We don’t normally take people. But you do seem to be having some trouble with a button.','I press them'],
+[F,'Thank you for telling us that. And what were you hoping would happen?','I don’t know'],
+['A crossing button','When you pressed me, at the crossing. Did you feel that it helped?','Yes'],
+[F,'The crossing button needs a moment. It’s a good moment. Could you pass it a biscuit?','Pass the tin']],end:'group'}
+};
+const BUSY=['Not while people are talking.','You pressed it while you were being spoken to. Everybody saw.'];
+
+const ENDS=[
+['never','Exemplary Conduct','#2c7382','You were asked not to press the button, and you didn’t press the button. A small certificate has been printed. The button would like it known that it was fine either way, and has gone to stand in the corridor for a bit.','Do as the sign says. For longer than is comfortable.'],
+['lunch','Sunday Lunch','#6fb3d6','The button had second helpings. Your mother showed it the photographs. It has been given your old room, and she’d like to know when you’re coming to collect your boxes.','Somebody would like a word with you. Take it.'],
+['deal','An Agreed Statement','#7a4a30','You signed the apology. The button has had it framed and hung where the sign used to be. Visitors are asked not to touch the frame. You have been seen looking at the frame.','At the hearing, say sorry in writing.'],
+['group','Full Member','#8f7fbd','You now attend on Tuesdays. You’re in charge of the biscuits, which is a position of trust. You’ve gone nine days without pressing anything, apart from the lift, which was already lit.','Find a circle of chairs and sit in it.'],
+['new','The Replacement','#8fd0dc','The new button is settling in well. The old one lives by the sea now, beside a window, doing nothing. It has sent you a card. The card says “Wish you were here”, with a “not” added later in a different pen.','Give the new one a proper chance.'],
+['swap','Role Reversal','#e6d9c2','The button stood in front of you and read the sign. It read it properly, all the way to the end. Then it pressed you. It says it finally understands, and that it’s going to do it again.','Press on to the very end, at a civilised speed.'],
+['spring','Worn Spring','#a8475c','The button has gone to see a man with a small screwdriver. He looked at the spring, and then he looked at your hand. It’ll be ready in six weeks. The button has asked him to take eight.','Press it as though it might work faster.'],
+['quiet','A Quiet Understanding','#28425e','You pressed it, and then you stopped, which is the part people remember. The two of you sat there. The button has crossed out one line in the notebook. Only one, but it chose a long one.','Start pressing. Then think better of it, for about a minute.']
+];
+
+/* ---------- drawing ---------- */
+const PAL={y:['#ffd552','#f2b21b','#c98508','#ffe58c','#c98508'],b:['#7fc4f5','#3a93db','#1d66a8','#b5defa','#1d66a8']};
+const eye=(x,y,h=9)=>`<ellipse cx="${x}" cy="${y}" rx="7" ry="${h}" fill="#33230a"/><circle cx="${x+2}" cy="${y-3}" r="2.2" fill="#fff"/>`;
+const big=(x,dx,dy,r=13)=>`<ellipse cx="${x}" cy="146" rx="${r}" ry="${r+2}" fill="#fff"/><circle cx="${x+dx}" cy="${146+dy}" r="6" fill="#33230a"/>`;
+const ln=(d,w=5)=>`<path d="${d}" fill="none" stroke="#33230a" stroke-width="${w}" stroke-linecap="round"/>`;
+const FACE={
+none:()=>'',
+flat:()=>`<g class="eyes">${eye(128,146)}${eye(192,146)}</g>${ln('M148 172H172')}`,
+side:()=>`<g class="eyes">${big(128,6,1)}${big(192,6,1)}</g>${ln('M146 175Q160 171 174 175')}`,
+sad:()=>`<g class="eyes">${eye(128,148)}${eye(192,148)}</g>${ln('M112 134L136 127M208 134L184 127',4)}${ln('M144 178Q160 164 176 178')}`,
+tear:()=>`<g class="eyes">${eye(128,148)}${eye(192,148)}</g><path d="M206 154q9 13 0 18q-9-5 0-18z" fill="#bfe6fb"/>${ln('M112 135L136 126M208 135L184 126',4)}${ln('M144 179Q152 168 160 175T176 176')}`,
+cross:()=>`<g class="eyes">${eye(128,149)}${eye(192,149)}</g>${ln('M112 129L139 137M208 129L181 137')}${ln('M147 176H173')}`,
+proud:()=>`${ln('M116 148Q128 156 140 148M180 148Q192 156 204 148')}${ln('M148 173Q160 178 172 171')}`,
+happy:()=>`<g class="eyes">${eye(128,146)}${eye(192,146)}</g>${ln('M142 168Q160 184 178 168')}<ellipse cx="106" cy="163" rx="10" ry="5" fill="#ea7d4b" opacity=".55"/><ellipse cx="214" cy="163" rx="10" ry="5" fill="#ea7d4b" opacity=".55"/>`,
+tired:c=>`${eye(128,149)}${eye(192,149)}<path d="M116 136h24v12h-24zM180 136h24v12h-24z" fill="${c}"/>${ln('M117 148H139M181 148H203',4)}${ln('M150 176H170')}`,
+wide:()=>`<g class="eyes">${big(128,0,0,15)}${big(192,0,0,15)}</g><ellipse cx="160" cy="177" rx="6" ry="7" fill="#33230a"/>`,
+sleep:()=>`${ln('M116 150Q128 157 140 150M180 150Q192 157 204 150')}<ellipse cx="160" cy="174" rx="5" ry="4" fill="#33230a"/>`
+};
+const ACC={
+plaster:`<g transform="rotate(-24 226 118)"><rect x="203" y="109" width="46" height="18" rx="9" fill="#f3cfae"/><rect x="217" y="109" width="18" height="18" fill="#e2b48c"/></g>`,
+badge:`<g transform="rotate(5 84 176)"><rect x="70" y="150" width="34" height="25" rx="3" fill="#fff"/><rect x="70" y="150" width="34" height="8" rx="3" fill="#d2443b"/><path d="M75 167h24" stroke="#33230a" stroke-width="3"/></g>`,
+hat:`<path d="M84 80C84 10 236 10 236 80Z" fill="#d2443b"/><path d="M99 46Q160 26 221 46L230 62Q160 42 90 62Z" fill="#fff"/><path d="M110 52l8 6 8-9 9 7 9-9 8 7 9-8 9 8 8-7 9 9 9-7 8 9" fill="none" stroke="#d2443b" stroke-width="3"/><path d="M200 34C222 44 234 58 236 80H214C214 62 210 46 200 34Z" fill="#0002"/><path d="M74 78Q160 108 246 78Q250 92 243 100Q160 128 77 100Q70 92 74 78Z" fill="#f4e6d0"/><path d="M96 90v14M118 96v15M140 99v16M162 100v16M184 99v15M206 95v14M226 89v13" stroke="#d8c3a2" stroke-width="3"/><circle cx="160" cy="18" r="19" fill="#f4e6d0"/><path d="M168 2a19 19 0 0 1-2 34a24 24 0 0 0 2-34z" fill="#d8c3a2"/>`,
+sun:`<ellipse cx="160" cy="82" rx="130" ry="30" fill="#e8c98d"/><path d="M98 78C98 22 222 22 222 78Q160 98 98 78Z" fill="#f3dba9"/><path d="M98 78Q160 98 222 78L220 64Q160 84 100 64Z" fill="#d2443b"/>`
+};
+const TIE=`<g><path d="M148 206h24l-5 13h-14z" fill="#1f4f86"/><path d="M153 219h14l10 46-17 18-17-18z" fill="#2a65a8"/><path d="M147 247l27-12 2 9-27 13z" fill="#e8c35a"/></g>`;
+const CASE=`<g><path d="M262 316v-14q0-7 7-7h26q7 0 7 7v14" fill="none" stroke="#4e2c17" stroke-width="7"/><rect x="236" y="314" width="92" height="66" rx="8" fill="#9a5a33"/><path d="M236 340h92v12h-92z" fill="#7c4425"/><path d="M254 314h9v66h-9zM301 314h9v66h-9z" fill="#5f3219"/></g>`;
+const slab=(a,b)=>`<path d="M52 170H268L292 222H28Z" fill="${a}"/><path d="M28 222H292V240H28Z" fill="${b}"/>`;
+const PED={
+plinth:`<ellipse cx="160" cy="380" rx="140" ry="13" fill="#0003"/><path d="M76 240H244V366H76Z" fill="#e4e1da"/><path d="M196 240H244V366H196Z" fill="#c3bfb6"/><path d="M76 240H244V250H76Z" fill="#0002"/><path d="M58 364H262V382H58Z" fill="#d3cfc6"/>${slab('#f6f4ee','#dcd8cf')}<rect x="112" y="282" width="96" height="34" rx="4" fill="#cf9f3d"/><text x="160" y="306" text-anchor="middle" font-family="Overpass,sans-serif" font-weight="800" font-size="19" fill="#3a270a">Button</text>`,
+desk:`<ellipse cx="160" cy="380" rx="150" ry="12" fill="#0003"/><path d="M40 240H112V382H40ZM208 240H280V382H208Z" fill="#a4763f"/><path d="M112 240H208V268H112Z" fill="#7f5829"/><path d="M48 254h56v34H48zM48 296h56v34H48zM48 338h56v36H48zM216 254h56v34h-56zM216 296h56v34h-56zM216 338h56v36h-56z" fill="#bd8c50"/><path d="M68 270h16M68 312h16M68 356h16M236 270h16M236 312h16M236 356h16" stroke="#4d3212" stroke-width="5" stroke-linecap="round"/>${slab('#d3a366','#a4763f')}<path d="M46 214l20-32 34 3-14 32z" fill="#fff"/><path d="M236 180l30 2 14 34-36 1z" fill="#f4f1ea"/>`,
+table:`<ellipse cx="160" cy="380" rx="140" ry="12" fill="#0003"/><path d="M58 300H76V382H58ZM244 300H262V382H244Z" fill="#c98d52"/><path d="M52 170H268L292 222H28Z" fill="#fff"/><path d="M28 222H292V306Q276 322 259 306Q242 322 226 306Q209 322 193 306Q176 322 160 306Q144 322 127 306Q111 322 94 306Q78 322 61 306Q44 322 28 306Z" fill="#fff"/><g fill="#d2443b" opacity=".85"><path d="M28 236H292V250H28ZM28 270H292V284H28Z" opacity=".6"/><path d="M50 222h14v90h-14zM86 222h14v90h-14zM122 222h14v90h-14zM158 222h14v90h-14zM194 222h14v90h-14zM230 222h14v90h-14zM266 222h14v90h-14z" opacity=".6"/></g><path d="M28 222H292V228H28Z" fill="#0002"/>`,
+stand:`<ellipse cx="160" cy="381" rx="156" ry="12" fill="#0004"/><path d="M36 240H284V382H36Z" fill="#8a5432"/><path d="M52 256H148V366H52ZM172 256H268V366H172Z" fill="#6f4025"/><path d="M60 264H148V366H60ZM180 264H268V366H180Z" fill="#9c6440"/>${slab('#b67a50','#6f4025')}`,
+chair:`<ellipse cx="160" cy="380" rx="130" ry="12" fill="#0003"/><path d="M66 240L228 380M254 240L92 380" stroke="#5a6068" stroke-width="12" stroke-linecap="round"/><path d="M66 240L228 380M254 240L92 380" stroke="#8c939b" stroke-width="5" stroke-linecap="round"/>${slab('#4f8f86','#37716a')}`,
+box:`<ellipse cx="160" cy="381" rx="150" ry="12" fill="#0003"/><path d="M44 240H276V382H44Z" fill="#c99a62"/><path d="M214 240H276V382H214Z" fill="#b08250"/><path d="M144 222H176V290H144Z" fill="#e9dcb8"/>${slab('#dcb27c','#bd8d56')}<path d="M144 200H178V240H142Z" fill="#e9dcb8"/><text x="92" y="346" font-family="Caveat,cursive" font-size="34" font-weight="700" fill="#4d3212">Misc.</text>`,
+none:''
+};
+let uid=0;
+function but(o){const id='k'+(++uid),p=PAL[o.c||'y'],a=o.a||[];return `<defs><clipPath id="${id}"><path d="M-40 -120H360V168H264A104 36 0 0 1 56 168H-40Z"/></clipPath><linearGradient id="${id}g"><stop stop-color="${p[0]}"/><stop offset=".35" stop-color="${p[1]}"/><stop offset="1" stop-color="${p[2]}"/></linearGradient><linearGradient id="${id}h"><stop stop-color="#f6dfa0"/><stop offset=".5" stop-color="#cf9f3d"/><stop offset="1" stop-color="#8b6217"/></linearGradient></defs>
+${PED[o.p||'none']}<ellipse cx="160" cy="184" rx="126" ry="46" fill="#0003"/><path d="M38 168V178A122 44 0 0 0 282 178V168Z" fill="#8b6217"/><ellipse cx="160" cy="168" rx="122" ry="44" fill="url(#${id}h)"/><ellipse cx="160" cy="168" rx="106" ry="37" fill="#3a270a"/>
+<g clip-path="url(#${id})"><g class="cap"><path d="M60 84V164A100 34 0 0 0 260 164V84Z" fill="url(#${id}g)"/><ellipse cx="160" cy="84" rx="100" ry="34" fill="${p[1]}"/><ellipse cx="156" cy="80" rx="88" ry="27" fill="${p[0]}"/><ellipse cx="128" cy="72" rx="38" ry="10" fill="${p[3]}"/>${FACE[o.f||'none'](p[1])}${a.map(k=>ACC[k]||'').join('')}</g></g>${a.includes('tie')?TIE:''}${a.includes('case')?CASE:''}`}
+const svg=(v,s)=>`<svg viewBox="${v}" aria-hidden="true">${s}</svg>`;
+
+const POT=`<path d="M52 214h96l-13 82H65z" fill="#d0643f"/><path d="M118 214h30l-13 82h-26z" fill="#a94a2a"/><rect x="44" y="200" width="112" height="22" rx="5" fill="#e07a52"/>`;
+const LEAF=`<g fill="#3e8f4d"><path d="M100 206C90 150 50 130 22 128C26 168 58 196 100 206Z"/><path d="M100 206C112 140 152 116 184 118C178 164 142 196 100 206Z" fill="#2f7540"/><path d="M100 206C70 150 72 88 98 52C128 90 130 150 100 206Z" fill="#54a862"/><path d="M100 206C74 172 34 176 14 192C40 214 76 216 100 206Z" fill="#2f7540"/><path d="M100 206C126 170 166 176 188 194C160 214 124 216 100 206Z"/></g><path d="M100 204V70M100 204C80 164 56 146 34 136M100 204C124 160 148 140 174 128" stroke="#245c32" stroke-width="3" fill="none"/>`;
+const PLANT=LEAF+POT;
+const P={
+plant:PLANT,
+chair:`<path d="M46 60h14v236H46zM140 176h12v120h-12zM60 196h12v84H60z" fill="#7b4a26"/><path d="M46 60h14l6 116H46z" fill="#935c33"/><path d="M40 164h118l10 22H40z" fill="#e58a5b"/><path d="M40 186h128v9H40z" fill="#b8633a"/><path d="M52 66h16l5 84H52z" fill="#e58a5b"/>`,
+cabinet:`<path d="M30 40h140v256H30z" fill="#5c7f8a"/><path d="M140 40h30v256h-30z" fill="#456772"/><g fill="#7299a4"><path d="M40 52h96v52H40zM40 114h96v52H40zM40 238h96v50H40z"/></g><path d="M34 172h112v58H34z" fill="#88b0bb"/><path d="M44 172l6-22h30l5 10h48v12z" fill="#f0d9a0"/><path d="M58 172l3-14h64l4 14z" fill="#fff"/><g fill="#2b444c"><path d="M74 76h28v7H74zM74 138h28v7H74zM74 200h28v7H74zM74 262h28v7H74z"/></g>`,
+papers:`<path d="M20 176h160v12H20zM32 188h12v108H32zM156 188h12v108h-12z" fill="#7b4a26"/><g><path d="M46 162h92v14H46z" fill="#fff"/><path d="M52 148h90v14H52z" fill="#f0e9da"/><path d="M42 134h94v14H42z" fill="#fff"/><path d="M50 120h92v14H50z" fill="#f6d9d2"/><path d="M46 106h90v14H46z" fill="#fff"/><path d="M54 92h88v14H54z" fill="#f0e9da"/><path d="M44 78h92v14H44z" fill="#fff"/><path d="M56 64h84v14H56z" fill="#f6d9d2"/></g><path d="M152 176v-10h22v10zM157 166c-6-20 18-20 12 0z" fill="#2b2b33"/>`,
+kettle:`<path d="M10 176h180v16H10z" fill="#e9dcc6"/><path d="M18 192h164v104H18z" fill="#4f9c8f"/><path d="M28 204h66v84H28zM104 204h68v84h-68z" fill="#62b3a5"/><circle cx="86" cy="246" r="5" fill="#f4e6d0"/><circle cx="112" cy="246" r="5" fill="#f4e6d0"/><path d="M56 104q44-46 88 0" fill="none" stroke="#33333b" stroke-width="9"/><path d="M52 176c-6-40 6-64 48-64s54 24 48 64z" fill="#d2443b"/><path d="M122 116c22 10 30 28 26 60h-22c6-22 6-42-4-60z" fill="#a9302a"/><path d="M52 150L24 124l10-7 26 14z" fill="#d2443b"/><circle cx="100" cy="106" r="8" fill="#33333b"/><path d="M22 108c-10-12 8-16-2-30M34 104c-8-10 6-14 0-26" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>`,
+phone:`<path d="M30 186h140v12H30z" fill="#c98d52"/><path d="M44 198h12v98H44zM144 198h12v98h-12z" fill="#a56d38"/><path d="M56 186l14-52h60l14 52z" fill="#f4e6d0"/><path d="M130 134l14 52h-24l-6-52z" fill="#d8c3a2"/><circle cx="100" cy="160" r="17" fill="#fff"/><circle cx="100" cy="160" r="6" fill="#d2443b"/><g fill="#33333b"><circle cx="100" cy="148" r="2.5"/><circle cx="111" cy="154" r="2.5"/><circle cx="111" cy="166" r="2.5"/><circle cx="100" cy="172" r="2.5"/><circle cx="89" cy="166" r="2.5"/><circle cx="89" cy="154" r="2.5"/></g><path d="M52 122q0-22 22-20l52 0q22-2 22 20l-24 6q-2-12-24-12t-24 12z" fill="#d2443b"/><path d="M58 182c-20 6-10 18-24 20s2 16-10 20 6 16-6 20" stroke="#33333b" stroke-width="4" fill="none"/>`,
+witness:`<g transform="translate(20 -4) scale(.8)">${LEAF}${POT}</g><path d="M24 214h152v82H24z" fill="#8a5432"/><path d="M40 230h54v54H40zM106 230h54v54h-54z" fill="#9c6440"/><path d="M14 202h172v14H14z" fill="#b67a50"/>`,
+jug:`<path d="M10 190h180v14H10z" fill="#b67a50"/><path d="M20 204h160v92H20z" fill="#6f4025"/><path d="M34 216h132v68H34z" fill="#85502f"/><path d="M40 118h48l6 72H34z" fill="#d6eef6" opacity=".85"/><path d="M38 144h52l4 46H34z" fill="#8ecbe4"/><path d="M88 128q26 0 20 24t-18 22" fill="none" stroke="#d6eef6" stroke-width="7"/><path d="M112 178h52v12h-52z" fill="#4e2c17"/><g transform="rotate(-24 140 160)"><rect x="118" y="140" width="44" height="26" rx="5" fill="#a5683d"/><path d="M118 146h44M118 160h44" stroke="#e8c35a" stroke-width="4"/><path d="M162 149h44v8h-44z" fill="#c98d52"/></g>`,
+bell:`<path d="M46 90h14v110H46z" fill="#5a6068"/><path d="M44 92h18v44H44z" fill="#4f8f86"/><path d="M36 200h112l8 18H36z" fill="#4f8f86"/><path d="M46 218L142 296M142 218L46 296" stroke="#5a6068" stroke-width="9" stroke-linecap="round"/><rect x="72" y="120" width="52" height="80" rx="9" fill="#fff"/><path d="M108 120h7a9 9 0 0 1 9 9v62a9 9 0 0 1-9 9h-7z" fill="#d9d4c8"/><circle cx="98" cy="172" r="14" fill="#cf9f3d"/><circle cx="96" cy="170" r="8" fill="#f6dfa0"/><circle cx="88" cy="142" r="4" fill="#33230a"/><circle cx="108" cy="142" r="4" fill="#33230a"/><path d="M92 153q6-4 12 0" stroke="#33230a" stroke-width="3" fill="none"/>`,
+cross:`<path d="M140 90h14v110h-14z" fill="#5a6068"/><path d="M138 92h18v44h-18z" fill="#4f8f86"/><path d="M52 200h112v18H44z" fill="#4f8f86"/><path d="M58 218L154 296M154 218L58 296" stroke="#5a6068" stroke-width="9" stroke-linecap="round"/><rect x="74" y="96" width="56" height="104" rx="7" fill="#f2b21b"/><path d="M116 96h7a7 7 0 0 1 7 7v90a7 7 0 0 1-7 7h-7z" fill="#c98508"/><circle cx="100" cy="172" r="16" fill="#33333b"/><circle cx="100" cy="171" r="11" fill="#c9ced2"/><circle cx="90" cy="122" r="6" fill="#fff"/><circle cx="112" cy="122" r="6" fill="#fff"/><circle cx="90" cy="124" r="3" fill="#33230a"/><circle cx="112" cy="124" r="3" fill="#33230a"/><path d="M93 142h15" stroke="#33230a" stroke-width="3.5" stroke-linecap="round"/>`,
+ladder:`<path d="M58 40L24 296M100 40l36 256M100 40l52 250" stroke="#c98d52" stroke-width="10" stroke-linecap="round"/><path d="M50 98h58M44 146h72M38 194h85M32 242h97" stroke="#a56d38" stroke-width="9"/><path d="M46 34h66v14H46z" fill="#c98d52"/><path d="M62 6h34v28H62z" fill="#2c7382"/><path d="M58 4h42v8H58z" fill="#d6eef6"/>`,
+sheet:`<path d="M38 296C44 200 40 120 70 84C92 56 124 62 138 92C160 140 158 220 168 296Z" fill="#fff"/><path d="M112 70C140 130 128 220 140 296H168C158 220 160 140 138 92C132 78 122 72 112 70Z" fill="#cfcac0"/><path d="M72 120C64 190 72 240 62 296M100 110C96 180 106 240 100 296" stroke="#cfcac0" stroke-width="5" fill="none"/><path d="M22 128C40 128 54 134 62 146C58 162 50 170 44 172C30 160 22 146 22 128Z" fill="#3e8f4d"/>`,
+none:'',
+// wall pieces 200x200
+clock:`<circle cx="100" cy="100" r="66" fill="#33333b"/><circle cx="100" cy="100" r="57" fill="#fff"/><path d="M100 52v9M100 139v9M52 100h9M139 100h9" stroke="#33333b" stroke-width="5"/><path d="M100 100V66M100 100l26 14" stroke="#33333b" stroke-width="6" stroke-linecap="round"/>`,
+vent:`<rect x="34" y="60" width="132" height="84" rx="6" fill="#dcd8cf"/><path d="M48 78h104M48 94h104M48 110h104M48 126h104" stroke="#8f8b82" stroke-width="7"/>`,
+tray:`<rect x="24" y="36" width="152" height="118" fill="#c99a62"/><rect x="32" y="44" width="136" height="102" fill="#e0b985"/><path d="M42 54h46v38H42z" fill="#fff"/><path d="M98 52h40v52H98z" fill="#f6d9d2"/><path d="M52 100h40v36H52z" fill="#d6eef6"/><path d="M112 112h44v26h-44z" fill="#fff"/><path d="M50 64h30M50 74h22M106 64h24M106 74h24M106 84h14M60 112h24M60 122h16M120 122h28" stroke="#8f8b82" stroke-width="3"/>`,
+window:`<path d="M30 20h140v150H30z" fill="#fff"/><path d="M40 30h56v62H40zM104 30h56v62h-56zM40 100h56v60H40zM104 100h56v60h-56z" fill="#fbe7a8"/><path d="M20 168h160v12H20z" fill="#f4e6d0"/><path d="M18 14h40q0 80-32 110zM182 14h-40q0 80 32 110z" fill="#d2443b"/><path d="M10 8h180v9H10z" fill="#a56d38"/>`,
+plates:`<path d="M14 130h172v10H14z" fill="#c98d52"/><circle cx="50" cy="104" r="26" fill="#fff"/><circle cx="50" cy="104" r="16" fill="#8ecbe4"/><circle cx="106" cy="104" r="26" fill="#fff"/><circle cx="106" cy="104" r="16" fill="#f2b21b"/><path d="M140 92h34v38h-34z" fill="#d2443b"/><path d="M174 100q14 2 0 20" stroke="#d2443b" stroke-width="6" fill="none"/>`,
+portrait:`<rect x="38" y="22" width="124" height="150" fill="#cf9f3d"/><rect x="50" y="34" width="100" height="126" fill="#33473f"/><path d="M60 160c0-34 80-34 80 0z" fill="#22222b"/><g transform="translate(60 52) scale(.25)"><path d="M60 84V164A100 34 0 0 0 260 164V84Z" fill="#b9b3a4"/><ellipse cx="160" cy="84" rx="100" ry="34" fill="#d8d3c6"/>${ln('M112 146h30M178 146h30',9)}${ln('M144 178q16-8 32 0',9)}</g>`,
+scales:`<path d="M96 40h8v118h-8zM70 158h60v10H70zM40 54h120v7H40z" fill="#e8c35a"/><path d="M44 58L24 108h40zM156 58l-20 50h40z" fill="none" stroke="#e8c35a" stroke-width="3"/><path d="M20 108h48q-6 20-24 20t-24-20zM132 108h48q-6 20-24 20t-24-20z" fill="#cf9f3d"/><ellipse cx="44" cy="104" rx="13" ry="6" fill="#f2b21b"/>`,
+poster:`<rect x="40" y="20" width="120" height="156" fill="#fff"/><path d="M40 20h120v84H40z" fill="#f2b21b"/><path d="M58 104q42-62 84 0z" fill="#d2443b"/><text x="100" y="132" text-anchor="middle" font-family="Overpass,sans-serif" font-weight="900" font-size="17" fill="#1d2329">It’s all right</text><text x="100" y="154" text-anchor="middle" font-family="Overpass,sans-serif" font-weight="900" font-size="17" fill="#1d2329">to come up</text>`,
+tin:`<path d="M20 126h160v12H20z" fill="#a56d38"/><ellipse cx="100" cy="70" rx="48" ry="13" fill="#a9302a"/><path d="M52 70v56h96V70z" fill="#d2443b"/><ellipse cx="100" cy="70" rx="42" ry="9" fill="#5b1b17"/><circle cx="82" cy="64" r="13" fill="#d9a55c"/><circle cx="106" cy="60" r="14" fill="#e6b974"/><circle cx="124" cy="66" r="11" fill="#c98d52"/><text x="100" y="108" text-anchor="middle" font-family="Overpass,sans-serif" font-weight="800" font-size="17" fill="#fff">Biscuits</text>`,
+bunting:`<path d="M0 40Q100 90 200 40" stroke="#fff" stroke-width="4" fill="none"/><path d="M14 47l28 12-20 24zM56 62l30 6-17 26zM102 66l31-3-14 28zM146 60l28-11-6 30z" fill="#f2b21b"/><path d="M56 62l30 6-17 26zM146 60l28-11-6 30z" fill="#d2443b"/>`
+};
+const ROOMS=[
+{n:'The room',c:['#2c7382','#c08a55','#e9dcc6'],pat:'linear-gradient(#0000 62%,#0002 62%,#0002 63%,#0001 63%)',p:'plinth',q:['plant','chair','clock','vent']},
+{n:'Complaints',c:['#b34f66','#5a3140','#e3c9b4'],pat:'repeating-linear-gradient(90deg,#fff0 0 58px,#ffffff14 58px 62px)',p:'desk',q:['cabinet','papers','clock','tray']},
+{n:'A kitchen, somewhere',c:['#6fb3d6','#e9dcc6','#fff'],pat:'radial-gradient(circle at 12px 12px,#fff9 0 4px,#fff0 4.6px),radial-gradient(circle at 36px 36px,#fff9 0 4px,#fff0 4.6px)',ps:'48px 48px',p:'table',q:['kettle','phone','plates','window']},
+{n:'Hearing room 2',c:['#7a4a30','#7d2430','#5b321d'],pat:'repeating-linear-gradient(90deg,#0000 0 86px,#0003 86px 90px,#ffffff12 90px 93px)',p:'stand',q:['witness','jug','portrait','scales']},
+{n:'Tuesday Group',c:['#8f7fbd','#c79a62','#f4e6d0'],pat:'linear-gradient(#ffffff1c 34%,#0000 34%)',p:'chair',q:['bell','cross','poster','tin']},
+{n:'Handover',c:['#e8836f','#8a4b46','#fbe3d2'],pat:'linear-gradient(#0000 62%,#ffffff22 62%)',p:'box',q:['none','none','bunting','bunting']},
+{n:'The room, again',c:['#d9c9ae','#a98e6c','#fff'],pat:'linear-gradient(94deg,#fff6 0 38%,#0000 38%)',p:'plinth',q:['ladder','sheet','none','none']}
+];
+
+/* ---------- ending pictures ---------- */
+const put=(x,y,s,o,rot=0)=>`<g transform="translate(${x} ${y}) scale(${s}) rotate(${rot} 160 160)">${but(o)}</g>`;
+const at=(k,x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${P[k]}</g>`;
+const person=(x,y,s,j='#d2443b')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M20 150c0-60 80-60 80 0v40H20z" fill="${j}"/><path d="M20 190h80v14H20z" fill="#28425e"/><rect x="50" y="84" width="20" height="24" fill="#d79a6f"/><circle cx="60" cy="62" r="33" fill="#e9b088"/><path d="M26 60c-4-50 72-50 68 0c-10-20-22-24-34-22s-24 4-34 22z" fill="#4e2c17"/><circle cx="48" cy="64" r="4" fill="#33230a"/><circle cx="72" cy="64" r="4" fill="#33230a"/>${ln('M52 80h16',4)}<path d="M22 140q-10 30 6 52M98 140q10 30-6 52" stroke="${j}" stroke-width="13" fill="none" stroke-linecap="round"/></g>`;
+const fl=(c)=>`<path d="M-600 210H1000V260H-600Z" fill="${c}"/>`;
+const ART={
+never:()=>fl('#c08a55')+at('plant',24,64,.56)+put(118,26,.52,{f:'proud',p:'plinth'})+`<g transform="rotate(4 330 100)"><rect x="284" y="36" width="104" height="82" fill="#fff"/><rect x="290" y="42" width="92" height="70" fill="none" stroke="#cf9f3d" stroke-width="3"/><path d="M304 58h64M312 70h48M312 80h48" stroke="#1d2329" stroke-width="4"/><path d="M352 104l-7 20 10-5 8 8 2-22z" fill="#a9302a"/><circle cx="358" cy="100" r="11" fill="#d2443b"/></g>`,
+lunch:()=>`<g transform="translate(20 10) scale(.6)">${P.window}</g>`+fl('#e9dcc6')+person(272,34,.86)+`<path d="M40 128H380L404 158H16Z" fill="#fff"/><path d="M16 158H404V214Q384 226 365 214Q346 226 326 214Q307 226 287 214Q268 226 249 214Q229 226 210 214Q190 226 171 214Q152 226 132 214Q113 226 94 214Q74 226 55 214Q35 226 16 214Z" fill="#f3d9d3"/><path d="M16 176H404V188H16Z" fill="#d2443b" opacity=".6"/><ellipse cx="96" cy="143" rx="36" ry="9" fill="#8ecbe4"/><path d="M66 140q30-36 60 0z" fill="#d9a55c"/><path d="M80 130l5 7M94 124l3 11M108 128l1 9" stroke="#a56d38" stroke-width="3"/><ellipse cx="318" cy="146" rx="28" ry="7" fill="#8ecbe4"/><ellipse cx="318" cy="144" rx="14" ry="4" fill="#d9a55c"/>`+put(124,52,.5,{f:'happy',a:['hat']}),
+deal:()=>fl('#7d2430')+at('witness',14,66,.52)+put(110,34,.5,{f:'proud',a:['tie'],p:'stand'})+`<rect x="272" y="28" width="120" height="100" fill="#cf9f3d"/><rect x="282" y="38" width="100" height="80" fill="#fff"/><text x="332" y="66" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="21" fill="#1d2329">I, the finger,</text><text x="332" y="86" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="21" fill="#1d2329">am sorry.</text><path d="M300 104q10-12 16 0t16-2 24 0" stroke="#28425e" stroke-width="3" fill="none"/>`,
+group:()=>fl('#c79a62')+at('bell',-4,56,.58)+at('cross',300,56,.58)+put(80,34,.48,{f:'happy',a:['badge'],p:'chair'})+person(210,42,.78,'#2c7382')+`<g transform="translate(206 126) scale(.52)"><ellipse cx="100" cy="70" rx="48" ry="13" fill="#a9302a"/><path d="M52 70v56h96V70z" fill="#d2443b"/><circle cx="82" cy="62" r="13" fill="#d9a55c"/><circle cx="106" cy="58" r="14" fill="#e6b974"/><circle cx="124" cy="64" r="11" fill="#c98d52"/></g>`,
+new:()=>`<circle cx="322" cy="54" r="28" fill="#fff3bf"/><path d="M-600 120H1000V260H-600Z" fill="#2f8fb0"/><path d="M40 140h50M120 152h70M250 138h64M330 156h50" stroke="#8fd0dc" stroke-width="5" stroke-linecap="round"/><path d="M270 120l24-46v46zM298 120V84l20 36z" fill="#fff"/><path d="M256 122h74l-10 14h-54z" fill="#d2443b"/><path d="M-600 178Q-200 160 210 176T1000 172V260H-600Z" fill="#f0d9a0"/>`+put(106,48,.58,{f:'happy',a:['sun']})+`<g transform="translate(130 -20) scale(.62)">${CASE}</g>`+`<g transform="rotate(-6 84 196)"><rect x="40" y="172" width="86" height="54" fill="#fff"/><path d="M82 178v42M92 192h26M92 202h26M92 212h16" stroke="#8f8b82" stroke-width="2"/><rect x="104" y="177" width="15" height="11" fill="#d2443b"/><path d="M47 188h26M47 198h22" stroke="#28425e" stroke-width="3"/></g>`,
+swap:()=>fl('#a98e6c')+`<rect x="206" y="14" width="172" height="42" rx="5" fill="#fff" stroke="#1d2329" stroke-width="3"/><text x="292" y="32" text-anchor="middle" font-family="Overpass,sans-serif" font-weight="900" font-size="14" fill="#1d2329">Please do not</text><text x="292" y="48" text-anchor="middle" font-family="Overpass,sans-serif" font-weight="900" font-size="14" fill="#1d2329">press the person.</text>`+`<path d="M242 170H342V236H242Z" fill="#e4e1da"/><path d="M314 170H342V236H314Z" fill="#c3bfb6"/><path d="M232 160H352V174H232Z" fill="#f6f4ee"/>`+person(242,58,.52)+put(18,62,.56,{f:'wide',a:['hat']})+`<path d="M168 134H226" stroke="#e9b088" stroke-width="16" stroke-linecap="round"/><path d="M219 130h9" stroke="#fbe3d2" stroke-width="7" stroke-linecap="round"/><path d="M160 122h16v24h-16z" fill="#1f4f86"/>`,
+spring:()=>fl('#5a3140')+`<path d="M20 172H400V188H20Z" fill="#c98d52"/><path d="M40 188h16v60H40zM364 188h16v60h-16z" fill="#a56d38"/>`+put(66,62,.56,{f:'sleep',a:['plaster']},-9)+`<path d="M270 172c-14-4-14-12 0-14s14-10 0-12-14-10 0-12 14-10 0-12-14-10 0-12 14-10 0-12-6-10 6-16" stroke="#c9ced2" stroke-width="6" fill="none" transform="translate(6 0)"/><g transform="rotate(-14 340 150)"><path d="M300 160h40v6h-40z" fill="#c9ced2"/><rect x="338" y="154" width="46" height="17" rx="7" fill="#f2b21b"/></g>`,
+quiet:()=>`<rect x="270" y="20" width="110" height="112" fill="#dfe6ee"/><rect x="278" y="28" width="94" height="96" fill="#142640"/><circle cx="340" cy="58" r="16" fill="#fdf3cf"/><circle cx="300" cy="48" r="2.5" fill="#fff"/><circle cx="312" cy="92" r="2.5" fill="#fff"/><circle cx="354" cy="102" r="2" fill="#fff"/><path d="M322 28h6v96h-6zM278 74h94v5h-94z" fill="#dfe6ee"/>`+fl('#172a40')+at('plant',20,66,.55)+put(118,28,.52,{f:'sleep',a:['hat'],p:'plinth'})+`<g transform="rotate(5 326 190)"><rect x="286" y="166" width="78" height="54" fill="#fff"/><path d="M286 166h9v54h-9z" fill="#d2443b"/><path d="M302 178h54M302 190h54M302 202h40" stroke="#8f8b82" stroke-width="3"/><path d="M299 191q30-6 60-2" stroke="#d2443b" stroke-width="4" fill="none"/></g>`
+};
+
+/* ---------- sound ---------- */
+let ac=null,muted=false;
+const wake=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume()}catch(e){}};
+for(const e of['pointerup','touchend','click','keydown'])addEventListener(e,wake,{passive:true});
+function tone(f,at,d,type='sine',g=.14,to){if(!ac||muted)return;const t=ac.currentTime+at,o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+d+.02)}
+const SND={
+down(){tone(190,0,.09,'triangle',.28,70)},up(){tone(420,0,.05,'triangle',.1,620)},
+stamp(){tone(120,.12,.14,'square',.09,50)},gavel(){tone(260,.12,.08,'triangle',.3,110);tone(260,.32,.08,'triangle',.3,110)},
+ring(){for(let i=0;i<6;i++)tone(i%2?880:740,.15+i*.055,.07,'sine',.07)},ding(){tone(1040,.1,.7,'sine',.09);tone(830,.32,.8,'sine',.09)},
+twang(){tone(520,0,.35,'sawtooth',.05,140)},end(){[392,494,587,784].forEach((f,i)=>tone(f,.15+i*.16,.6,'triangle',.11))},poke(){tone(300,0,.05,'sine',.08,240)}
+};
+
+/* ---------- state ---------- */
+const KEY='do-not-press-v1';let sv={visits:0,last:0,total:0,ends:[],muted:false};
+try{Object.assign(sv,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+if(!Array.isArray(sv.ends))sv.ends=[];
+const save=()=>{try{sv.last=Date.now();localStorage.setItem(KEY,JSON.stringify(sv))}catch(e){}};
+const fresh=()=>({step:0,presses:0,rep:0,wait:0,idle:0,rapid:0,rm:0,seq:null,sl:0,busy:0,over:null,broke:0,back:0,poke:0,near:0});
+let S=fresh(),lastP=-1e9,room=-1,sayAt=0;
+
+function view(){const v={};for(let i=0;i<=S.step;i++){const e=STORY[i];for(const k of['r','s','f','a'])if(e[k]!==undefined)v[k]=e[k]}return v}
+let shown={},gface='happy';
+function drawButton(f,a,g){const r=ROOMS[room],k=f+a+room;if(shown.k!==k){shown.k=k;$('la').innerHTML=svg('0 -40 320 420',but({f,a,p:r.p}))}
+ if(room===5&&shown.g!==g){shown.g=g;$('lb').innerHTML=svg('0 -40 320 420',but({c:'b',f:g,p:'plinth'}))}}
+function setSign(s){const k=s.join('|');if(shown.s===k)return;const first=!shown.s;shown.s=k;const e=$('sign');e.textContent=s[0];if(s[1]){const i=document.createElement('i');i.textContent=s[1];e.append(i)}if(!first){e.classList.remove('swing');void e.offsetWidth;e.classList.add('swing')}}
+function setRoom(r){if(r===room)return;room=r;shown.k=shown.g=null;const R=ROOMS[r],st=$('stage'),q=R.q;
+ st.style.setProperty('--wall',R.c[0]);st.style.setProperty('--floor',R.c[1]);st.style.setProperty('--skirt',R.c[2]);st.style.setProperty('--pat',R.pat);st.style.setProperty('--ps',R.ps||'auto');
+ st.classList.toggle('pair',r===5);
+ $('props').innerHTML=['l','r','wl','wr'].map((c,i)=>q[i]==='none'?'':`<button class="prop ${c}" tabindex="-1" aria-label="Part of the room" data-poke="${/plant|witness|sheet/.test(q[i])?'plant':'other'}">${svg(i<2?'0 0 200 300':'0 0 200 200',P[q[i]])}</button>`).join('')}
+function say(w,t){sayAt=performance.now();for(const[i,x]of[['who',w],['say',t]]){const e=$(i);e.textContent=x;e.classList.remove('in');void e.offsetWidth;e.classList.add('in')}}
+function count(){$('count').textContent=(room>0?ROOMS[room].n+'. ':'')+'Presses on record: '+S.presses}
+function chips(){const c=$('chips');let l=null,fn;
+ if(S.seq){l=SEQ[S.seq].lines[S.sl][2];fn=seqNext}
+ else for(const k in SEQ)if(!S.over&&S.step>=SEQ[k].from&&S.step<=SEQ[k].to&&!S['no'+k]){l=SEQ[k].chip;fn=()=>{S.seq=k;S.sl=0;S.busy=0;S.wait=0;const x=SEQ[k].lines[0];say(x[0],x[1]);chips()}}
+ if((c.firstChild?.textContent||null)===l)  {if(c.firstChild)c.firstChild.onclick=fn;return}
+ c.textContent='';if(l){const b=document.createElement('button');b.className='go';b.id='choice';b.textContent=l;b.onclick=fn;c.append(b)}}
+function seqNext(){SND.poke();S.wait=0;const q=SEQ[S.seq];if(++S.sl>=q.lines.length)return finish(q.end);const x=q.lines[S.sl];say(x[0],x[1]);chips()}
+function render(o={}){const v=view();setRoom(v.r);drawButton(o.f||v.f,v.a,o.g||gface);setSign(o.s||v.s);count();chips()}
+
+function press(which,el){
+ const now=performance.now(),gap=now-lastP;lastP=now;
+ const u=el.parentNode;u.classList.add('down');clearTimeout(u.t);u.t=setTimeout(()=>{u.classList.remove('down')},130);
+ SND.down();if(S.over)return;
+ const waited=S.wait,near=S.near;S.presses++;sv.total++;S.wait=0;S.idle=0;save();
+ if(S.seq){if(++S.busy>2){const k=S.seq;S.seq=null;S['no'+k]=1;say(N,SEQ[k].out)}else say(SEQ[S.seq].lines[0][0],BUSY[S.busy-1]);count();chips();return}
+ if(gap<360){S.rapid++;SND.twang();const m=RAPID[S.rm];
+  if(S.rapid>=m[0]){if(m.length===2)return finish(m[1]);S.rm++;say(B,m[1]);render({f:m[2]});const st=$('stage');st.classList.remove('wob');void st.offsetWidth;st.classList.add('wob')}else count();return}
+ if(S.presses===1&&waited>24){say(N,Math.round(waited)+' seconds. That was the record. A cake had been discussed.');S.step=1;render({f:near>3?'tear':'none',s:['Please do not press the button.','(We were so close.)']});return}
+ if(waited>34){say(B,BROKE[S.broke++%BROKE.length]);render({f:'sad'});return}
+ if(which===2){const e=REP[S.rep++];if(e.end)return finish(e.end);gface=e.g;say(e.w,e.t);SND.ding();render(e);return}
+ S.step++;const e=STORY[S.step];if(e.end){S.step--;return finish(e.end)}
+ say(e.w,e.t);if(e.x)SND[e.x]();render();
+}
+function lift(){SND.up()}
+function finish(id){
+ S.over=id;S.seq=null;chips();count();const i=ENDS.findIndex(e=>e[0]===id),e=ENDS[i],isNew=!sv.ends.includes(id);if(isNew)sv.ends.push(id);save();
+ $('art').style.setProperty('--ewall',e[2]);$('art').innerHTML=svg('0 0 420 236',ART[id]());
+ $('no').textContent=`Ending ${i+1} of ${ENDS.length}${isNew?', and a new one for your record':', which you have seen before'}`;
+ $('et').textContent=e[1];$('ex').textContent=e[3];
+ const n=S.presses;$('stat').textContent=n?`Presses made: ${n}. Presses requested: 0.`:'Presses made: 0. Presses requested: 0. These have never matched before.';
+ $('again').textContent=n?'Go back in, against advice':'Go back in and risk everything';
+ $('list').innerHTML=ENDS.map(x=>sv.ends.includes(x[0])?`<li><b>${x[1]}</b>Seen.</li>`:`<li><b>Not yet on file</b>Hint: ${x[4]}</li>`).join('');
+ setTimeout(()=>{if(S.over!==id)return;$('end').classList.add('show');$('end').scrollTop=0;$('et').focus({preventScroll:true});SND.end()},n?350:900)}
+function restart(){$('end').classList.remove('show');S=fresh();gface='happy';lastP=-1e9;room=-1;shown={};intro(true)}
+function intro(again){render();const n=sv.ends.length;let t=null;
+ if(again){t=n===ENDS.length?'You have now seen everything I do. I’d still ask you not to press me, but at this point it’s mostly for the look of it.'
+  :sv.ends[n-1]==='never'&&n===1?'You’re the one who didn’t press it. People have asked about you. Please don’t spoil it.'
+  :['We’ve tidied up and put everything back. The button remembers all of it.','Welcome. This is the button. You’ve met.','The button has been told that you’ve changed. Please don’t make us look foolish.','A fresh start. The sign is the same. We felt the sign was fine.'][(n+sv.total)%4]}
+ else if(sv.visits>0&&sv.last){const m=(Date.now()-sv.last)/6e4,d=Math.floor(m/1440);
+  t=n===ENDS.length&&m<1440?'You’ve seen every ending and you’ve come back anyway. The button is trying not to read anything into it.'
+  :m<10?'Back already. The button hadn’t finished telling people about you.':m<1440?'It’s you again. The button had just got its shape back.':d<7?`It has been ${d===1?'a whole day':d+' days'}. The button kept the notebook open.`:`You were gone for ${d} days. The button has grown as a button. Please don’t undo it.`}
+ if(t){say(N,t);if(!again)setSign(['Please do not press the button.','(You again.)'])}}
+
+/* ---------- time ---------- */
+let prev=performance.now(),hid=0;
+const beat=setInterval(()=>{const n=performance.now(),dt=Math.min(1,(n-prev)/1000);prev=n;if(document.hidden||S.over)return;
+ S.wait+=dt;if(n-lastP>700)S.rapid=Math.max(0,S.rapid-dt*3);
+ if(S.seq)return;
+ if(!S.presses){const x=NEVER[S.near];if(x&&S.wait>=x[0]){if(x.length===2)return finish(x[1]);S.near++;say(x[1],x[2]);S.nf=x[3]||S.nf;S.ns=x[4]||S.ns;render({f:S.nf,s:S.ns})}return}
+ if(S.wait>=QUIET)return finish('quiet');
+ if(S.idle<5&&S.wait>=IDLE_T[S.idle]){const x=S.idle<3?IDLE[room][S.idle]:LATE[S.idle-3];S.idle++;say(x[0],x[1]);render({f:['flat','side','proud','happy','happy'][S.idle-1]})}
+},250);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hid=Date.now();save()}else{prev=performance.now();if(hid&&Date.now()-hid>12000&&!S.over&&!S.seq){say(B,BACK[S.back++%BACK.length]);S.wait=S.presses?0:S.wait;S.idle=0}}});
+
+/* ---------- input ---------- */
+for(const[i,w]of[['b1',1],['b2',2]]){const b=$(i);
+ b.addEventListener('pointerdown',e=>{if(e.button)return;b.pt=1;press(w,b)});
+ b.addEventListener('pointerup',lift);
+ b.addEventListener('click',e=>{if(e.detail===0&&!b.pt)press(w,b);b.pt=0});
+ b.addEventListener('contextmenu',e=>e.preventDefault())}
+$('stage').addEventListener('click',e=>{const t=e.target.closest('[data-poke]');if(!t||S.over||S.seq)return;const l=POKE[t.dataset.poke];SND.poke();say(N,l[S.poke++%l.length])});
+$('again').onclick=restart;
+const setMute=m=>{muted=m;$('mute').setAttribute('aria-pressed',m);$('mute').setAttribute('aria-label',m?'Turn sound on':'Mute sound')};
+$('mute').onclick=()=>{setMute(!muted);sv.muted=muted;save()};
+setMute(!!sv.muted);
+
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({S,gface}));
+const start=d=>{if(d?.S&&!d.S.over){S=Object.assign(fresh(),d.S);gface=d.gface||'happy';render();if(S.seq){const x=SEQ[S.seq].lines[S.sl];say(x[0],x[1])}else say(STORY[S.step].w,STORY[S.step].t)}else intro(false);sv.visits++;save()};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>

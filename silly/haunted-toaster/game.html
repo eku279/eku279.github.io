@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://eku279.github.io/silly/haunted-toaster/">
+<title>Haunted Toaster</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--wall:#38182c;--cab:#241019;--ink:#fbeee0;--dim:#d9b9b3;--toast:#f3c58c;--red:#d9472f;--line:#6b3a4c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--cab);color:var(--ink);font:17px/1.45 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+main{min-height:100%;display:grid;grid-template-rows:auto 1fr}
+.scene{position:relative;overflow:hidden;background:var(--wall);display:flex;justify-content:center;align-items:flex-end}
+.scene svg{display:block;width:100%;max-width:430px;overflow:visible;user-select:none;-webkit-user-select:none}
+#crumbs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;background:linear-gradient(#5e2f31,#7a4542 60%,#6b3a3a);transition:opacity .9s}#crumbs.on{opacity:1}@media(max-width:859px){h1{visibility:hidden}.fin #hud{display:none}}
+header{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:6px 8px 0 16px}
+h1{margin:0;font:400 21px/1.05 "IM Fell English",Georgia,serif}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--toast);outline-offset:2px}
+#mute{background:var(--cab);border:1px solid var(--line);border-radius:22px;min-height:44px;padding:0 15px;font-size:15px}
+.panel{padding:10px 16px 14px;display:flex;flex-direction:column;gap:8px;width:100%;max-width:620px;margin:0 auto}
+#hud{display:flex;align-items:center;gap:5px;font-size:15px;color:var(--dim);min-height:22px}
+#hud i{width:17px;height:16px;border-radius:6px 6px 3px 3px;border:1.5px solid var(--line);flex:none}
+#hud span{margin-left:auto}
+#say{min-height:78px}
+#say p{margin:0 0 7px;font:400 20px/1.3 "IM Fell English",Georgia,serif}
+#say p b{display:block;font:700 14px/1.3 "Alegreya Sans",sans-serif;color:var(--toast)}
+#say p.n{color:var(--dim);font-style:italic}
+#say p.k b{color:#a9cfe0}
+#say h2{margin:0 0 6px;font:400 32px/1.05 "IM Fell English",Georgia,serif}
+#acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#acts button{background:#46202f;border:1px solid var(--line);border-radius:10px;padding:8px 11px;min-height:52px;text-align:left;font-size:16px;line-height:1.22}
+#acts button small{display:block;font-size:13px;color:var(--toast)}
+#acts button.go{grid-column:1/-1;background:var(--red);border-color:var(--red);color:#fff;font-weight:700;text-align:center;font-size:18px}
+#acts button.quiet{grid-column:1/-1;background:none;text-align:center;min-height:44px;color:var(--dim)}
+@media(hover:hover){#acts button:hover{border-color:var(--toast)}}
+#ends{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;color:var(--dim)}
+#ends li.got{color:var(--toast)}
+body.title h1{font-size:0}
+body.title #big{opacity:1}
+#big{opacity:0;transition:opacity .8s;font:400 47px "IM Fell English",Georgia,serif;fill:var(--ink);pointer-events:none}
+[role=button],[role=slider]{cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}
+[role=button]:focus,[role=slider]:focus{outline:none}
+[role]:focus-visible .f{stroke:#1d0d15;stroke-width:4}
+.off{pointer-events:none}
+#slice{transform:translateY(190px);transition:transform .55s cubic-bezier(.2,1.25,.4,1)}
+#slice.up{transform:none}
+#lev{transition:transform .25s}#lev.drag{transition:none}
+#nd{transition:transform .2s}
+#tray{transition:transform .45s}#tray.out{transform:translateY(17px)}
+#ket{opacity:0;transform:translateX(150px);transition:transform .9s ease-out,opacity .5s}#ket.in{opacity:1;transform:none}
+#wisp{opacity:0;transition:opacity 1.6s}#wisp.on{opacity:1}
+#wz{transition:transform 1.2s;transform-origin:322px 178px}
+#wf{animation:fl 5s ease-in-out infinite}
+@keyframes fl{50%{transform:translate(-4px,-8px)}}
+#glow{opacity:0;transition:opacity 1.2s}#glow.on{opacity:.85}
+#dark{transition:opacity 2.2s;pointer-events:none}
+#sky,#wal{transition:fill 2s}
+#hint{transition:opacity .5s}
+#mouth path{display:none}#mouth .on{display:block}
+@media(min-width:860px){main{grid-template:1fr/minmax(0,1fr) 440px;height:100%}.scene svg{max-width:min(660px,86vh)}
+.panel{margin:0;max-width:none;padding:28px 28px 32px;justify-content:center;gap:16px;overflow:auto}#say{min-height:150px}#say p{font-size:23px}header{padding:16px 20px}h1{font-size:28px}#say h2{font-size:40px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style></head>
+<body class="title"><main>
+<section class="scene" aria-label="A dark kitchen with a toaster">
+<header><h1>Haunted Toaster</h1><button id="mute" type="button">Sound on</button></header>
+<svg viewBox="0 14 390 382" role="group" aria-label="The toaster">
+<defs>
+<linearGradient id="en" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e4f1ea"/><stop offset="1" stop-color="#a3c4c0"/></linearGradient>
+<linearGradient id="ch" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f4eef0"/><stop offset=".5" stop-color="#a999a6"/><stop offset="1" stop-color="#d9ced6"/></linearGradient>
+<linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fbdcae"/><stop offset="1" stop-color="#efb878"/></linearGradient>
+<linearGradient id="ke" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#d9ebf2"/><stop offset="1" stop-color="#7fa3b5"/></linearGradient>
+<radialGradient id="gl"><stop stop-color="#ff9a55"/><stop offset="1" stop-color="#ff9a55" stop-opacity="0"/></radialGradient>
+<clipPath id="cs"><rect x="-1500" y="-900" width="3400" height="1089"/></clipPath>
+<clipPath id="win"><rect x="236" y="62" width="136" height="164" rx="4"/></clipPath>
+</defs>
+<rect id="wal" x="-1500" y="-900" width="3400" height="1300" fill="#38182c"/>
+<g fill="#442036"><rect x="-1500" y="300" width="3400" height="74"/></g>
+<g stroke="#38182c" stroke-width="3"><path d="M-1500 337H1900"/><path id="tiles" d=""/></g>
+<rect x="226" y="52" width="156" height="184" rx="6" fill="#5b2f45"/>
+<g clip-path="url(#win)"><rect id="sky" x="236" y="62" width="136" height="164" fill="#5d5a94"/><circle id="moon" cx="262" cy="92" r="15" fill="#f8ecd6"/><path d="M236 200q30-26 62-8t74-14v60H236Z" fill="#3c2f5e"/><path d="M236 214q50-18 136 2v20H236Z" fill="#2c2147"/></g>
+<path d="M304 62V226M236 144H372" stroke="#5b2f45" stroke-width="6"/><rect x="218" y="230" width="172" height="10" rx="3" fill="#74415a"/>
+<g fill="none" stroke="#74415a" stroke-width="5" stroke-linecap="round"><path d="M8 78H122"/></g>
+<g fill="#5b2f45"><path d="M28 78v44" stroke="#5b2f45" stroke-width="5"/><circle cx="28" cy="140" r="21"/><path d="M76 78v52" stroke="#5b2f45" stroke-width="4"/><ellipse cx="76" cy="142" rx="11" ry="16"/><path d="M110 78v36" stroke="#5b2f45" stroke-width="4"/><rect x="99" y="112" width="22" height="34" rx="3"/></g>
+<rect x="-1500" y="372" width="3400" height="9" fill="#c98f79"/><rect x="-1500" y="381" width="3400" height="900" fill="#8d5450"/>
+<ellipse cx="162" cy="380" rx="150" ry="6" fill="#4a2230" opacity=".7"/>
+<circle id="glow" cx="152" cy="186" r="105" fill="url(#gl)"/>
+<g clip-path="url(#cs)"><g id="slice"><path id="crust" d="M72 60C56 30 100 22 152 22S248 30 232 60C240 72 230 84 228 92V215H76V92C74 84 64 72 72 60Z" fill="#a8652f"/><path id="crumbf" d="M81 62C70 38 108 31 152 31S234 38 223 62C230 74 221 82 219 92V215H85V92C83 82 74 74 81 62Z" fill="#e8b878"/><text id="msg" text-anchor="middle" font-family="IM Fell English,Georgia,serif" font-size="19" fill="#38160a"></text></g></g>
+<g id="toaster">
+<rect x="40" y="368" width="28" height="11" rx="4" fill="#3a2029"/><rect x="238" y="368" width="28" height="11" rx="4" fill="#3a2029"/>
+<g id="tray" role="button" tabindex="0" aria-label="Crumb tray: pull it out and empty it"><rect x="60" y="334" width="180" height="68" fill="transparent"/><rect class="f" x="74" y="350" width="160" height="20" rx="4" fill="url(#ch)"/><rect x="132" y="357" width="44" height="6" rx="3" fill="#5b4654"/></g>
+<path d="M20 232C20 200 40 184 72 184H234C266 184 286 200 286 232V344Q286 356 274 356H32Q20 356 20 344Z" fill="url(#en)"/>
+<path d="M286 232V344Q286 356 274 356H32Q20 356 20 344V338Q140 352 246 336Q270 330 272 300V206Q286 216 286 232Z" fill="#7fa5a4" opacity=".55"/>
+<path d="M30 226C32 206 46 194 72 193H190" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+<rect x="60" y="180" width="184" height="10" rx="5" fill="url(#ch)"/><rect x="70" y="183" width="164" height="5" rx="2.5" fill="#2b131d"/>
+<g id="dial" role="slider" tabindex="0" aria-label="Browning dial" aria-valuemin="1" aria-valuemax="6" aria-valuenow="4"><circle cx="102" cy="278" r="70" fill="transparent"/><circle class="f" cx="102" cy="278" r="36" fill="url(#ch)" stroke="#6f7f80" stroke-width="1.5"/><circle cx="102" cy="278" r="27" fill="#f6f1ea"/><g id="nums" font-family="Alegreya Sans,sans-serif" font-weight="700" font-size="21" text-anchor="middle" fill="#2b131d"></g><g id="nd"><path d="M102 247L109 272H95Z" fill="#d9472f"/><circle cx="102" cy="278" r="9" fill="#d9472f"/></g></g>
+<g id="bagel" role="button" tabindex="0" aria-label="Bagel button"><rect x="164" y="232" width="56" height="70" fill="transparent"/><circle class="f" cx="192" cy="258" r="17" fill="#f6f1ea" stroke="#6f7f80" stroke-width="1.5"/><circle id="bl" cx="192" cy="258" r="8" fill="none" stroke="#a8652f" stroke-width="6"/><text x="192" y="293" text-anchor="middle" font-family="Alegreya Sans,sans-serif" font-weight="700" font-size="14" fill="#2b131d">Bagel</text></g>
+<rect x="248" y="212" width="8" height="112" rx="4" fill="#2b131d"/>
+<g id="lever" role="button" tabindex="0" aria-label="Push the lever down"><rect x="224" y="196" width="60" height="150" fill="transparent"/><g id="lev"><rect class="f" x="230" y="212" width="44" height="22" rx="8" fill="#d9472f"/><rect x="235" y="215" width="34" height="5" rx="2.5" fill="#f58a70"/></g><path id="hint" d="M252 262v26m-9-9 9 10 9-10" fill="none" stroke="#d9472f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+</g>
+<g id="ket"><ellipse cx="340" cy="378" rx="46" ry="5" fill="#4a2230" opacity=".7"/><path d="M306 296Q288 290 290 312" fill="none" stroke="#7fa3b5" stroke-width="9" stroke-linecap="round"/><path d="M312 282H366L378 366Q378 376 368 376H312Q302 376 302 366Z" fill="url(#ke)"/><path d="M320 282q19-20 38 0Z" fill="#52707f"/><circle cx="339" cy="268" r="5" fill="#241019"/><path d="M368 290q26 8 12 58" fill="none" stroke="#241019" stroke-width="7" stroke-linecap="round"/><g fill="none" stroke="#1f2f38" stroke-width="3" stroke-linecap="round"><path d="M317 318h12M344 318h12"/><path d="M328 340q12 6 22-5"/><path d="M344 309l13-4"/></g></g>
+<g id="wisp"><g id="wz"><g id="wf"><path d="M322 236C306 222 338 214 318 200C284 196 280 162 288 138C294 112 306 124 312 98C326 112 330 92 342 106C364 124 368 162 354 184C346 198 336 200 334 210C332 222 336 228 322 236Z" fill="url(#st)" opacity=".96"/><path d="M296 178C288 158 294 140 302 132" fill="none" stroke="#fff4e0" stroke-width="4" stroke-linecap="round" opacity=".8"/><g fill="none" stroke="#5a2a14" stroke-width="3.4" stroke-linecap="round"><path id="br" d="M303 143l13 4M345 143l-13 4"/><g id="mouth"><path class="on" d="M316 176h16"/><path d="M315 177q9-8 18 0"/><path d="M314 173q10 10 20 0"/></g></g><g id="eyes" fill="#5a2a14"><circle cx="312" cy="156" r="3.6"/><circle cx="336" cy="156" r="3.6"/></g></g></g></g>
+<rect id="dark" x="-1500" y="-900" width="3400" height="2200" fill="#150812" opacity=".45"/>
+<g id="big"><text x="18" y="122">Haunted</text><text x="18" y="168">Toaster</text></g>
+</svg><canvas id="crumbs" aria-hidden="true"></canvas></section>
+<section class="panel" aria-label="Conversation"><div id="hud"></div><div id="say" aria-live="polite"></div><div id="acts"></div><ul id="ends"></ul></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+/* ---------- words ---------- */
+const DIAL={
+1:["Setting 1. You wish the bread to be informed about toast, but not involved.","One. That is a warm room. You could achieve it with a cardigan.","Setting 1 exists for legal reasons.","One again. The bread will come out exactly as it went in, but offended."],
+2:["Setting 2. So close to greatness. You can see it from there.","Two is a rehearsal.","People who choose 2 also stop reading one page before the end.","Two. I respect the caution. I do not respect the 2."],
+3:["You have stopped on 3. Do not move. Do not speak. Just stay there.","Three. I have gone very quiet. You may notice that.","That is setting 3. I had prepared a speech for this and I have forgotten it.","Three again. I am completely calm. Please ignore the rattling."],
+4:["Setting 4. The setting of people who were not asked.","Four is a 3 that would not stop talking.","Everyone uses 4. Everyone also owns one drawer they cannot open. I draw no conclusions.","Four. The factory chose it. The factory does not eat."],
+5:["Setting 5. At 5, the bread begins to lose its train of thought.","Five. Some call it rustic. They are standing by a window when they say it.","You went past 3 to get here. You waved at it.","Five. Butter will not help you. Butter has asked me to say so."],
+6:["Setting 6. I will do it. I will not look.","Six is not a setting. It is an ending with a number on it.","At 6, there is no bread. There is only evidence.","Six. The smoke alarm has been told. It said, \"Again?\""]};
+const DURING={
+1:["It is toasting. In a sense.","I am barely doing anything. This is what you asked for."],
+2:["Nearly. Nearly. And now it will stop. You monster.","The left side is trying its best."],
+3:["Listen. Do you hear that? That is evenness.","Nobody say anything. It is happening.","Golden. Edge to edge. I may need a moment afterwards.","This is what the coils were for."],
+4:["We have passed 3. I pointed it out as we went by.","This is the part where 3 would already be on a plate."],
+5:["It has stopped being golden and started being a warning.","I can smell your decision."],
+6:["I am looking at the wall. Tell me when it is over.","The bread has gone very quiet."]};
+const SLICES={
+1:["This is still bread.","I was not consulted.","See? You can barely read this."],
+2:["One more click. That is all I ask.","Close. Like a cousin of 3.","Unfinished busin"],
+3:["Three. You used three.","Twice. Twice is not an accident.","I have nothing further to add.","I have thought of something further to add.","Also, the crumb tray.","Right. That is everything."],
+4:["Fine. It is fine. I said it is fine.","4 = 3 + regret","The middle of the dial is 3.5. Look it up."],
+5:["Was there a hurry?","I wrote 3 here. It burnt.","Best before: setting 5"],
+6:["(illegible)","You did this.","The message was beautiful. Now it is soot."]};
+const BAGEL=["The bagel button. There is no bagel. There has never been a bagel. But you pressed it, and I felt hope.","You pressed it again. I have warmed one side of nothing.","Do you know what it does? It toasts the cut side only. One side. It is the most considerate button in this kitchen.","At this point the button and I consider you family.","I have told the bread to try being round."];
+const TRAY=["You have emptied the crumb tray. I did not know anyone knew about it.","The tray again. It was clean. You checked anyway. I have to look out of the window for a moment.","Three visits. The tray has never had a regular.","There was one crumb. You came back for one crumb.","The tray would like you to know that it slides better now. In general. As an outlook."];
+const IDLE=["Take your time. The dial has six numbers. One of them is correct.","I am not rushing you. I am breathing warmly in your direction.","The lever goes down. That is the whole of the lever.","You are thinking about 3. I can tell. I am also thinking about 3."];
+/* question tiers: [question,[agree,reaction],[argue,reaction],[subject,reaction],[kettle asks,kettle,reaction]] */
+const Q=[[
+["First question. When you were small, did anyone sit you down and explain browning?",
+ ["\"No. I had to learn it alone.\"","As did we all. This stops with you."],
+ ["\"It is only toast.\"","Only toast. I will write that down. I will write it on toast."],
+ ["\"Lovely curtains in here.\"","They are three shades from ivory. I counted. Three."],
+ ["\"Kettle, did they?\"","I was born knowing how to boil.","It knows one temperature. One. And it is proud."]],
+["Be honest. When you look at the dial, which number looks back?",
+ ["\"Three does. Warmly.\"","I knew it. The 3 has a kind face. The 4 has a forehead."],
+ ["\"Numbers cannot look.\"","Not with that attitude, and not at you."],
+ ["\"Is it Tuesday?\"","It is morning. Mornings have toast. We are back where we started."],
+ ["\"Kettle, which number?\"","I have no numbers. I have an 'on'.","It says that as though it were a personality."]],
+["The box said \"up to 6 settings\". Up to. Does that not trouble you?",
+ ["\"It troubles me now.\"","Good. We are troubled together. That is called a breakfast club."],
+ ["\"It means there are six.\"","It means they were not sure. I am sure. There is one, and five guesses."],
+ ["\"I might repaint the shelf.\"","Golden brown? You were going to say golden brown."],
+ ["\"Kettle, your box?\"","I came in tissue paper.","It came in tissue paper. It mentions this at parties."]]
+],[
+["I have measured it. Setting 3 takes one minute and fifty seconds. What else in your life is that reliable?",
+ ["\"Honestly? Nothing.\"","Then let us not say another word. I will say several, but later."],
+ ["\"My alarm clock.\"","The alarm clock shouts and leaves. I stay. I stay warm."],
+ ["\"How are your screws?\"","Finger-tight, thank you. Nobody ever asks. Three of them, incidentally."],
+ ["\"Kettle, are you reliable?\"","I click when I am finished. People find it reassuring.","I also click. Mine has bread at the end of it."]],
+["People bring me frozen bread and expect me to say nothing. How would you feel?",
+ ["\"Wounded.\"","Wounded. Yes. There is a button for frozen. Nobody presses it. It lives under the bagel button, in the dark."],
+ ["\"There is no frozen button.\"","No. There is not. That is the wound."],
+ ["\"I should buy jam.\"","Jam is what people say when the browning is not discussed."],
+ ["\"Kettle, thoughts?\"","I am given cold water every day. I simply rise above it.","You rise to one hundred. Do not make it a virtue."]],
+["Would you describe the last slice as golden, amber, or an incident?",
+ ["\"Golden. Deeply golden.\"","Say it again, more slowly. No. Do not. The coils are humming."],
+ ["\"I would describe it as toast.\"","And I suppose you would describe the sea as damp."],
+ ["\"What a nice wall.\"","The wall is beige. Beige is setting 2. You have walked into my subject by the back door."],
+ ["\"Kettle, a word for it?\"","Dry.","IT IS TOAST. It is the leading dry thing. I am sorry. I raised my steam."]]
+],[
+["I have drafted a letter to the makers of dials. It says \"3\" eleven hundred times. Will you sign it?",
+ ["\"Where do I sign?\"","At the third line. In crumbs. I have never been so well understood by someone with a coat."],
+ ["\"That is not a letter.\"","It is a letter. It is a NUMBER of letters. I will not be edited in my own kitchen."],
+ ["\"The post is slow today.\"","Then it will arrive when it is ready. Like toast. LIKE TOAST. You see how it all joins up."],
+ ["\"Kettle, would you sign?\"","I only sign cheques.","It has never signed a cheque. It has a spout."]],
+["Suppose I told you the crumb tray slides out. Suppose I told you it has ALWAYS slid out. Where would that leave us?",
+ ["\"Changed. All of us.\"","Yes. There is the time before the tray, and there is the time you are standing in."],
+ ["\"I knew about the tray.\"","You KNEW? You knew, and you let it fill? I need to pop. There is nothing in me. I will pop anyway."],
+ ["\"The fridge is humming.\"","The fridge has a drip tray. It has never told you. Ask yourself what else it is keeping cold."],
+ ["\"Kettle, have you a tray?\"","I have limescale. It is vintage.","It has been telling guests that for years. VINTAGE."]],
+["Last question. If you could say one thing to every person who has ever used setting 4, what would it be?",
+ ["\"Come back. One click.\"","One click. That is going on the good bread."],
+ ["\"Enjoy your breakfast.\"","How dare you. How generous, and how dare you."],
+ ["\"Did I leave a tap on?\"","There is no tap. There is a dial. There has only ever been a dial."],
+ ["\"Kettle, any message?\"","Yes. Have tea instead.","That is an advertisement. You have brought an ADVERTISEMENT into this house."]]
+]];
+const NEXT=["Another slice. I have more to say, and I say it in bread.","Bread in. Hands off. Consider the dial.","Continue. The dial is where you left it. So am I.","We are over halfway through breakfast and only just beginning on browning.","One more slice after this chat. Choose as if someone were watching. I am watching."];
+const ENDS={
+peace:["The toaster is content","Setting 3","Three slices, on setting 3, chosen by a person with a free hand. The rattling stops. The steam settles into the shape of someone who has finished a very long letter. \"That was all,\" says the toaster. \"Thank you.\" It says nothing else for the rest of the morning, and it is the good kind of nothing. The toast is excellent. It was underrated.",2],
+kettle:["The arrangement","We have talked.","You asked the kettle so often that the two of them began speaking directly. There is now a rota. Tea at four minutes past, toast at six minutes past, and mutual contempt at a quarter past. They have never been happier. Your opinion is no longer required, and neither is your thumb.",2],
+six:["The convert","Six is misunderstood","Slice after slice, at 6. Something shifts. \"I have been narrow,\" says the toaster, through a good deal of smoke. \"There is a boldness here. A crunch.\" It will now talk about setting 6 for the rest of its working life. You open a window. You did this.",0],
+tray:["The clean tray","Somebody slid it.","You emptied the crumb tray, and then you emptied it again. The toaster stops in the middle of a sentence about evenness. \"All this time,\" it says, \"I thought I wanted to be right. I wanted to be wiped.\" You wipe it. It hums. It is not a tune, but it is trying.",2],
+bagel:["The bagel question","Get a bagel.","You kept pressing the bagel button. The toaster has made its preparations. The coils on one side are warm. The coils on the other side are politely not. You put on your coat and go to buy a bagel, because at this point it would be rude not to.",2],
+complaint:["The formal complaint","See attached (14 slices)","You argued. The toaster has recorded it in fourteen slices, with an appendix on rye. Paragraph 9 is simply the word \"only\", underlined. The lever will go down again when you have read it all and initialled each crust. The kettle has offered to be a witness, for both sides.",1],
+society:["The society","Chair: You","You agreed with every word and turned the dial wherever you liked. This is exactly what the Society for the Appreciation of Setting 3 looks for in a chairperson. Meetings are on the third, at three. There will be sandwiches. They will not be toasted, and nobody will mention it.",0],
+weather:["Changing the subject","Nice weather.","You steered every conversation away from toast. Late in the morning, the toaster looks out of the window. \"It does look mild,\" it says, with enormous effort. A long pause. \"Mild,\" it adds, \"like a 3.\" You both agree to count this as progress.",0],
+cereal:["Cereal","I see.","You take down the cereal. You pour it. It makes a small, cold sound. The toaster watches you eat with a spoon, like someone at a railway station. \"There is no dial on that,\" it says at last. There is not. You finish the bowl standing up.",1],
+plain:["An ordinary breakfast","To be continued","Six slices, in several shades, eaten in the presence of a strong opinion. Nothing has been settled. You rinse the plate. Behind you, very softly, a lever goes down by itself. \"I am only warming up,\" says the toaster. It is both a threat and a description.",0]};
+/* ---------- state ---------- */
+const COL={1:["#f3dcb0","#c99a62"],2:["#eccb92","#b87f45"],3:["#dfa35a","#9a5a26"],4:["#c5833f","#7d431c"],5:["#93562b","#542a12"],6:["#4f2d1e","#7d5442"]};
+let S,phase="title",used={},idleT,dialT,snd=true,ac,store={};
+try{store=JSON.parse(localStorage.getItem("haunted-toaster")||"{}")||{}}catch(e){}
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const sm=s=>s.replace(/(^|[\s(])"/g,"$1\u201c").replace(/"/g,"\u201d").replace(/(^|\s)'/g,"$1\u2018").replace(/'/g,"\u2019");
+const esc=s=>sm(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const pick=(k,a)=>{let u=used[k]=used[k]||[];if(u.length>=a.length)u.length=0;let i;do i=Math.floor(Math.random()*a.length);while(u.includes(i));u.push(i);return a[i]};
+const inOrder=(k,a)=>{const n=used[k]=used[k]||{n:0};return a[Math.min(n.n++,a.length-1)]};
+const fresh=()=>{used={};S={n:0,dial:4,cnt:{},r:{a:0,g:0,c:0,k:0},bagel:0,tray:0,bd:0,td:0,plate:[],qs:[0,0,1,1,2,2].map((t,i,A)=>{if(i===0)return Q[0][0];if(i===5)return Q[2][2];if(i===1)return Q[0][1+Math.floor(Math.random()*2)];if(i===4)return Q[2][Math.floor(Math.random()*2)];return null})};
+ const m=[0,1,2].sort(()=>Math.random()-.5);S.qs[2]=Q[1][m[0]];S.qs[3]=Q[1][m[1]]};
+/* ---------- sound: quiet, soft attacks ---------- */
+const tone=(f,d,o={})=>{if(!snd||!ac)return;const t=ac.currentTime+(o.at||0),g=ac.createGain(),s=ac.createOscillator();s.type=o.type||"sine";s.frequency.setValueAtTime(f,t);if(o.to)s.frequency.linearRampToValueAtTime(o.to,t+d);const v=o.v||.05;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+(o.a||.02));g.gain.linearRampToValueAtTime(0,t+d);let last=s;if(o.lp){const l=ac.createBiquadFilter();l.type="lowpass";l.frequency.value=o.lp;s.connect(l);last=l}last.connect(g).connect(ac.destination);s.start(t);s.stop(t+d+.05)};
+const sfx={click:()=>tone(520,.06,{v:.03,type:"triangle"}),lever:()=>{tone(150,.16,{to:80,v:.07});tone(300,.05,{at:.1,v:.03,type:"triangle"})},hum:()=>tone(98,2.5,{v:.035,a:.5,type:"triangle"}),pop:()=>{tone(180,.1,{to:320,v:.05});tone(880,.9,{at:.08,v:.035})},creak:()=>tone(95,1.1,{to:150,v:.05,a:.3,type:"sawtooth",lp:420}),kettle:()=>tone(620,.9,{to:760,v:.018,a:.35}),tray:()=>tone(240,.3,{to:190,v:.03,type:"triangle",a:.08}),end:()=>[392,494,587].forEach((f,i)=>tone(f,1.4,{at:i*.22,v:.03,a:.1}))};
+const wake=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume()}catch(e){}};
+$("mute").onclick=()=>{snd=!snd;if(snd)wake();$("mute").textContent=snd?"Sound on":"Sound off"};
+/* ---------- drawing helpers ---------- */
+$("tiles").setAttribute("d",Array.from({length:60},(_,i)=>`M${-1480+i*56} 300v37M${-1452+i*56} 337v37`).join(""));
+$("nums").innerHTML=[1,2,3,4,5,6].map(n=>{const a=(-120+(n-1)*48)*Math.PI/180;return`<text x="${(102+54*Math.sin(a)).toFixed(1)}" y="${(285-54*Math.cos(a)).toFixed(1)}">${n}</text>`}).join("");
+const needle=()=>{$("nd").setAttribute("style",`transform-origin:102px 278px;transform:rotate(${-120+(S.dial-1)*48}deg)`);$("dial").setAttribute("aria-valuenow",S.dial)};
+const say=(...l)=>{$("say").innerHTML=l.map(([w,t])=>w==="n"?`<p class="n">${esc(t)}</p>`:`<p class="${w}"><b>${w==="k"?"The kettle":"The toaster"}</b>${esc(t)}</p>`).join("")};
+const acts=(...b)=>{$("acts").innerHTML="";b.forEach(([t,fn,c,s])=>{const e=document.createElement("button");e.type="button";if(c)e.className=c;if(s){const m=document.createElement("small");m.textContent=s;e.append(m)}e.append(sm(t));e.onclick=()=>{wake();fn()};$("acts").append(e)})};
+const mood=m=>{[...$("mouth").children].forEach((p,i)=>p.classList.toggle("on",i===m));$("br").setAttribute("d",m===1?"M302 141l14 7M346 141l-14 7":m===2?"M303 146q7-6 13-2M345 146q-7-6-13-2":"M303 143l13 4M345 143l-13 4")};
+const hud=()=>{$("hud").innerHTML=phase==="title"||phase==="intro"?"":"Breakfast "+[0,1,2,3,4,5].map(i=>`<i${S.plate[i]?` style="background:${COL[S.plate[i]][0]};border-color:${COL[S.plate[i]][1]}"`:""}></i>`).join("")+`<span>Dial at ${S.dial}</span>`};
+const SK=["#5d5a94","#6a639c","#8370a4","#a47fa6","#c791a0","#e2a596","#f3bd98"],WL=["#38182c","#3c1a2f","#421d32","#482136","#4f253a","#56293e","#5d2d42"];
+const dawn=n=>{$("sky").setAttribute("fill",SK[n]);$("wal").setAttribute("fill",WL[n]);$("moon").setAttribute("opacity",1-n/7);$("wz").style.transform=`scale(${.88+n*.03})`};
+const burn=(t,d)=>{const[f,c]=COL[d];$("crumbf").setAttribute("fill",f);$("crust").setAttribute("fill",d===6?"#2c1710":c);const words=t.split(" "),L=[];let max=13;for(const w of words){const l=L[L.length-1];if(l&&(l+" "+w).length<=max)L[L.length-1]=l+" "+w;else L.push(w)}
+ const fs=L.length>4?18:L.length<3?23:20,y=112-(L.length-1)*fs*.56;const m=$("msg");m.setAttribute("font-size",fs);m.setAttribute("fill",d===6?"#d9a878":d===5?"#1f0b04":d===1?"#b98a55":"#42190a");m.innerHTML=L.map((l,i)=>`<tspan x="152" y="${(y+i*fs*1.12).toFixed(1)}">${esc(l)}</tspan>`).join("");let wid=0;for(const t of m.children)wid=Math.max(wid,t.getComputedTextLength());if(wid>122)m.setAttribute("font-size",(fs*122/wid).toFixed(1))};
+const lock=x=>["dial","lever","bagel","tray"].forEach(i=>{$(i).classList.toggle("off",x);$(i).setAttribute("aria-disabled",x)});
+const after=(ms,fn)=>{const s=S;setTimeout(()=>{if(s===S)fn()},ms)};
+/* crumbs that spell */
+let cr=0;const crumbs=(text,done)=>{const c=$("crumbs"),r=c.getBoundingClientRect(),k=Math.min(2,devicePixelRatio||1),W=r.width,H=r.height;c.width=W*k;c.height=H*k;const x=c.getContext("2d");x.scale(k,k);const o=document.createElement("canvas"),w=Math.min(W-28,620),lines=text.split("|"),fs=w/6.1,h=fs*1.08*lines.length+12;o.width=w;o.height=h;const p=o.getContext("2d");p.font=`${fs}px "IM Fell English",Georgia,serif`;p.textAlign="center";p.textBaseline="top";lines.forEach((l,i)=>p.fillText(l,w/2,4+i*fs*1.08));const d=p.getImageData(0,0,o.width,o.height).data,P=[],g=w<420?2.4:3.6;for(let a=0;a<h;a+=g)for(let b=0;b<w;b+=g)if(d[(Math.floor(a)*o.width+Math.floor(b))*4+3]>110)P.push({x:(W-w)/2+b+Math.random(),y:(H-h)*.44+a+Math.random(),sx:Math.random()*W,sy:Math.random()*H,r:g*.42+Math.random()*g*.28,c:["#f3c58c","#e0a563","#fbdcae"][Math.floor(Math.random()*3)],d:Math.random()*.45});
+ c.classList.add("on");const id=++cr,t0=performance.now(),dur=calm?1:2600;const f=t=>{if(id!==cr)return;const q=Math.min(1,(t-t0)/dur);x.clearRect(0,0,W,H);for(const m of P){let e=Math.max(0,Math.min(1,(q-m.d)/.55));e=e*e*(3-2*e);x.fillStyle=m.c;x.beginPath();x.arc(m.sx+(m.x-m.sx)*e,m.sy+(m.y-m.sy)*e,m.r,0,7);x.fill()}if(q<1)requestAnimationFrame(f)};requestAnimationFrame(f);if(done)after(dur,done)};
+const sweep=()=>{cr++;$("crumbs").classList.remove("on")};
+/* ---------- story ---------- */
+const title=()=>{phase="title";fresh();needle();lock(true);sweep();document.body.className="title";$("dark").setAttribute("opacity",".45");$("wisp").classList.add("on");$("ket").classList.remove("in");$("slice").classList.remove("up");dawn(0);mood(0);hud();list();$("hint").style.opacity=0;
+ say(["n","A short, serious story about a kitchen, a voice, and a browning dial."]);acts(["Go into the kitchen",intro,"go"])};
+const intro=()=>{phase="intro";document.body.className="";$("ends").innerHTML="";$("wisp").classList.remove("on");$("dark").setAttribute("opacity",".78");hud();sfx.creak();
+ say(["n","It is twenty to seven. The kitchen is dark, because you have not turned on the light."],["n","Somewhere close, a floorboard creaks. It is the one you are standing on."]);acts(["Turn on the light",light,"go"])};
+const light=()=>{sfx.click();$("dark").setAttribute("opacity",".12");say(["n","The light comes on. Everything is where you left it. The kettle is away. The bread is out."],["n","Then, on the counter, the crumbs begin to move. You lean in."]);acts();
+ after(900,()=>crumbs("Setting 3 is|underrated.",()=>{sfx.hum();acts(["\"Who is there?\"",()=>hello("Not who. Which. Setting 3. I thought the crumbs were clear.")],["\"Underrated by whom?\"",()=>hello("By everyone. We will go through them one at a time.")],["Wipe the counter",()=>hello("You may wipe the crumbs. You may not wipe the point.")],["\"I only want breakfast.\"",()=>hello("Then we want the same thing, in different amounts of detail.")])}))};
+const hello=t=>{sweep();sfx.kettle();$("wisp").classList.add("on");phase="hello";say(["n","A wisp of steam rises from the slot. It is toast-coloured, and it has been waiting to be asked."],["t",t]);acts(["Make breakfast",()=>ready(),"go"])};
+const ready=()=>{phase="set";S.bd=S.td=0;$("slice").classList.remove("up");$("ket").classList.remove("in");$("lev").style.transform="";$("bl").setAttribute("stroke","#a8652f");$("tray").classList.remove("out");lock(false);mood(0);hud();$("hint").style.opacity=1;
+ if(S.n===0)say(["n","Breakfast is six slices. You do not discuss why it is six."],["t","The dial is on 4. I did not put it there. Turn it, then push the lever."]);else say(["t",NEXT[S.n-1]]);
+ cereal();idle()};
+const cereal=()=>S.n>0?acts(["Give up and have cereal",()=>end("cereal"),"quiet"]):acts();
+const idle=()=>{clearTimeout(idleT);const s=S;idleT=setTimeout(()=>{if(s===S&&phase==="set")say(["t",pick("idle",IDLE)])},16000)};
+const setDial=n=>{if(phase!=="set"||n===S.dial||n<1||n>6)return;S.dial=n;sfx.click();needle();hud();clearTimeout(dialT);const s=S;dialT=setTimeout(()=>{if(s!==S||phase!=="set")return;mood(n===3?2:n>4?1:0);say(["t",S.dial===3?inOrder("d3",DIAL[3]):pick("d"+n,DIAL[n])])},220);idle()};
+const bagel=()=>{if(phase!=="set")return;sfx.click();idle();if(S.bd){say(["t","It is already pressed. It does not press more. I have asked."]);return}S.bd=1;$("bl").setAttribute("stroke","#d9472f");mood(2);say(["t",BAGEL[Math.min(S.bagel++,4)]])};
+const tray=()=>{if(phase!=="set")return;sfx.tray();idle();$("tray").classList.add("out");after(900,()=>$("tray").classList.remove("out"));if(S.td){say(["t","You have done the tray. There is such a thing as too much tray. I am told."]);return}S.td=1;mood(2);say(["t",TRAY[Math.min(S.tray++,4)]])};
+const push=()=>{if(phase!=="set")return;phase="toast";wake();clearTimeout(idleT);clearTimeout(dialT);lock(true);sfx.lever();$("hint").style.opacity=0;$("lev").classList.remove("drag");$("lev").style.transform="translateY(88px)";$("glow").classList.add("on");acts();const d=S.dial;S.cnt[d]=(S.cnt[d]||0)+1;
+ say(["n",S.n===0?"The lever goes down. The coils begin to glow. You wait, in a kitchen, for bread.":"The lever goes down."],["t",pick("u"+d,DURING[d])]);after(350,sfx.hum);after(3000,()=>pop(d))};
+const pop=d=>{phase="talk";$("lev").style.transform="";$("glow").classList.remove("on");burn(d===3?inOrder("s3",SLICES[3]):pick("s"+d,SLICES[d]),d);$("slice").classList.add("up");sfx.pop();S.plate.push(d);mood(d===3?2:d>4?1:0);hud();const q=S.qs[S.n];
+ after(700,()=>{say(["t",q[0]]);const R=(i,k)=>()=>reply(q[i],k);acts([q[1][0],R(1,"a"),"","Agree"],[q[2][0],R(2,"g"),"","Argue"],[q[3][0],R(3,"c"),"","Change the subject"],[q[4][0],R(4,"k"),"","Ask the kettle"])})};
+const reply=(o,k)=>{S.r[k]++;if(k==="k"){$("ket").classList.add("in");sfx.kettle();say(["k",o[1]],["t",o[2]]);mood(1)}else{sfx.click();say(["t",o[1]]);mood(k==="a"?2:k==="g"?1:0)}S.n++;dawn(S.n);const eat=["Eat it and make another","Eat it, thoughtfully","Eat it in silence","Eat it while nodding","Eat it. One slice to go"][S.n-1];acts(S.n<6?[eat,ready,"go"]:["Finish breakfast",()=>end(result()),"go"])};
+const result=()=>{const c=S.cnt,r=S.r;return c[3]>=3?"peace":r.k>=3?"kettle":c[6]>=3?"six":S.tray>=3?"tray":S.bagel>=3?"bagel":r.g>=3?"complaint":r.a>=3?"society":r.c>=3?"weather":"plain"};
+const end=k=>{phase="end";document.body.className="fin";clearTimeout(idleT);clearTimeout(dialT);lock(true);const E=ENDS[k];S.ending=k;$("hint").style.opacity=0;$("ket").classList.toggle("in",k==="kettle"||k==="complaint");burn(E[1],k==="peace"?3:k==="six"?6:k==="plain"?4:2);$("slice").classList.add("up");mood(E[3]);dawn(6);sfx.end();store[k]=1;try{localStorage.setItem("haunted-toaster",JSON.stringify(store))}catch(e){}
+ hud();$("say").innerHTML=`<h2>${esc(E[0])}</h2><p>${esc(E[2])}</p>`;acts(["Make breakfast again",title,"go"]);list();scrollTo(0,0)};
+const list=()=>{const n=Object.keys(ENDS).filter(k=>store[k]).length;$("ends").innerHTML=n?`<li>Endings found: ${n} of ${Object.keys(ENDS).length}.</li>`+Object.keys(ENDS).filter(k=>store[k]).map(k=>`<li class="got">${esc(ENDS[k][0])}</li>`).join(""):""};
+/* ---------- hands ---------- */
+const svg=document.querySelector(".scene svg"),pt=e=>{const m=svg.getScreenCTM().inverse();return new DOMPoint(e.clientX,e.clientY).matrixTransform(m)};
+const turn=e=>{const p=pt(e),x=p.x-102,y=p.y-278;if(Math.hypot(x,y)<16)return;const a=Math.atan2(x,-y)*180/Math.PI;setDial(Math.max(1,Math.min(6,Math.round((a+120)/48)+1)))};
+const D=$("dial"),V=$("lever");let dd=0,ld=null;
+D.addEventListener("pointerdown",e=>{dd=1;try{D.setPointerCapture(e.pointerId)}catch(_){}turn(e)});D.addEventListener("pointermove",e=>dd&&turn(e));
+for(const t of["pointerup","pointercancel"])D.addEventListener(t,()=>dd=0);
+D.addEventListener("keydown",e=>{const v={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(v){e.preventDefault();setDial(S.dial+v)}else if(+e.key>=1&&+e.key<=6)setDial(+e.key)});
+V.addEventListener("pointerdown",e=>{if(phase!=="set")return;ld=pt(e).y;try{V.setPointerCapture(e.pointerId)}catch(_){}$("lev").classList.add("drag")});
+V.addEventListener("pointermove",e=>{if(ld===null)return;const y=Math.max(0,Math.min(88,pt(e).y-ld));$("lev").style.transform=`translateY(${y}px)`;if(y>=84){ld=null;push()}});
+V.addEventListener("pointerup",e=>{if(ld===null)return;const y=pt(e).y-ld;ld=null;$("lev").classList.remove("drag");if(Math.abs(y)<8||y>34)push();else $("lev").style.transform=""});
+V.addEventListener("pointercancel",()=>{ld=null;$("lev").classList.remove("drag");if(phase==="set")$("lev").style.transform=""});
+const key=(el,fn)=>el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();fn()}});
+key(V,push);key($("bagel"),bagel);key($("tray"),tray);$("bagel").onclick=()=>{wake();bagel()};$("tray").onclick=()=>{wake();tray()};
+title();
+}
+</script></body></html>

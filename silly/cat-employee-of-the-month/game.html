@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://eku279.github.io/silly/cat-employee-of-the-month/">
+<title>Cat Employee of the Month</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,75..125,400..900;1,75..125,400..900&display=swap">
+<style>
+:root{color-scheme:light;--dark:#22121d;--white:#fff;--knock:#ff6a45;--sit:#ffd23f;--soft:#e9d9e3}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--dark);color:var(--white);font:17px/1.42 Archivo,"Helvetica Neue",Arial,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#app{height:100%;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:14px;padding:8px 16px;background:var(--dark)}
+header div{flex:1}
+header b{display:block;font-size:18px;font-weight:800;line-height:1.15}
+header span{font-size:14px;color:var(--soft)}
+#money{flex:none;text-align:right;font-variant-numeric:tabular-nums}
+button{font:inherit;font-weight:750;color:var(--dark);border:0;border-radius:8px;min-height:44px;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#mute{flex:none;width:44px;background:#432a3b;color:#fff;display:grid;place-items:center;padding:0}
+#mute svg{width:24px;height:24px}
+#scene{position:relative;flex:1 1 0;min-height:190px;overflow:hidden;background:#cdb98f}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#panel{flex:none;max-height:64%;overflow-y:auto;background:var(--dark);padding:14px 16px max(14px,env(safe-area-inset-bottom,0px))}
+#text{min-height:196px}
+h1{margin:0 0 8px;font-size:clamp(32px,8.6vw,46px);line-height:1.02;font-weight:850;font-stretch:88%;text-wrap:balance}
+h2{margin:0 0 5px;font-size:22px;line-height:1.12;font-weight:800;text-wrap:balance}
+#text p{margin:0 0 8px;max-width:62ch}
+#text blockquote{margin:0;padding:0;max-width:62ch;color:var(--sit);font-weight:550}
+#text cite{display:block;font-style:normal;font-weight:450;font-size:14px;color:var(--soft);margin-top:2px}
+#keys{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+#keys button{text-wrap:balance;min-height:66px;font-size:18px;line-height:1.1;padding:8px 10px;box-shadow:0 5px 0 #0008}
+#keys button:active{transform:translateY(4px);box-shadow:0 1px 0 #0008}
+#keys button:disabled{opacity:.38;cursor:default;transform:none}
+#knock{background:var(--knock)}#sit{background:var(--sit)}
+#go,#other{background:#fff;grid-column:1/-1}
+#other{background:#59394d;color:#fff;min-height:48px!important}
+[hidden]{display:none!important}
+#stats{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px;color:var(--soft);margin:0 0 8px}
+#stats b{color:#fff}
+#text p.note{font-size:15px;color:var(--sit);margin:0;text-wrap:balance}
+#review{position:absolute;inset:0;overflow-y:auto;z-index:2;background:#22121dd9;color:#1d1119;display:grid;padding:10px 14px}
+#app.rev #panel{display:none}
+#app.rev header{display:none}
+.paper{margin:auto;width:100%;max-width:560px;background:#fff;border-radius:3px;padding:16px 18px;box-shadow:8px 8px 0 #0006;animation:up .35s ease-out}
+@keyframes up{from{transform:translateY(60px) rotate(-1.5deg)}}
+.paper h2{font-size:27px;font-stretch:88%;font-weight:850;margin:0}
+.paper .sub{margin:2px 0 8px;font-size:15px;line-height:1.35;color:#5d4a56;border-bottom:3px solid #1d1119;padding-bottom:8px}
+.paper dl{margin:0 0 10px}
+.paper dt{display:flex;justify-content:space-between;gap:14px;font-size:15.5px;margin-top:6px}
+.paper dt b{flex:none}.paper dt span{text-align:right}
+.paper dd{margin:4px 0 0;height:8px;background:#eadfe6}
+.paper dd i{display:block;height:100%;background:#2446d8}
+.paper p{margin:0 0 8px;line-height:1.36}
+.stamp{display:block;width:fit-content;max-width:100%;margin:8px auto 10px;text-wrap:balance;padding:7px 16px;border:4px solid #d63a17;border-radius:6px;color:#d63a17;font-size:23px;line-height:1.1;font-weight:900;font-stretch:88%;text-align:center;transform:rotate(-3deg);animation:st .3s .55s cubic-bezier(.2,1.6,.5,1) backwards}
+@keyframes st{from{transform:rotate(-9deg) scale(2.4);opacity:0}}
+.paper .perk{font-size:15px;color:#5d4a56}
+.paper button{width:100%;min-height:58px;font-size:18px;background:#1d1119;color:#fff}
+.paper button:focus-visible{outline-color:#2446d8}
+@media(min-width:760px){
+ #panel{padding:20px 32px 24px}
+ #in{max-width:1180px;margin:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,430px);gap:36px;align-items:center}
+ #text{min-height:176px}h2{font-size:27px}body{font-size:18px}#keys{margin:0}#keys button{min-height:84px;font-size:20px}#other{min-height:52px!important}
+ header{padding:10px 32px}.paper{padding:30px 34px}h1{font-size:46px}
+}
+@media(max-height:600px) and (max-width:759px){#text{min-height:170px}body{font-size:16px}#keys button{min-height:54px}#scene{min-height:150px}}
+@media(prefers-reduced-motion:reduce){.paper,.stamp{animation:none}}
+</style>
+</head>
+<body>
+<div id="app">
+ <header>
+  <div><b id="rank">Intern</b><span id="floor">Basement 2</span></div>
+  <div id="money"><b id="price">4.10</b><span>Share price</span></div>
+  <button id="mute" aria-label="Mute sound" aria-pressed="false"></button>
+ </header>
+ <section id="scene" aria-label="Clive's office"><canvas id="cv" role="img" aria-label="A grey cat in office wear, sitting on a desk"></canvas>
+  <div id="review" role="dialog" aria-modal="true" aria-label="Performance review" hidden></div></section>
+ <section id="panel"><div id="in">
+  <div id="text" aria-live="polite"><h1>Cat Employee of the Month</h1><p>Clive starts work today. Things will arrive on his desk. He may knock them off it, or sit on them. Management will explain why this was right.</p></div>
+  <div id="keys">
+   <button id="knock" hidden>Knock it off the desk</button><button id="sit" hidden>Sit on it</button>
+   <button id="go">Report for work</button><button id="other" hidden>Start again as an intern</button>
+  </div></div></section>
+</div>
+<script>
+{
+/* ---------- words ---------- */
+const RANKS=[
+ {t:'Intern',f:'Basement 2',wall:'#cbb78c',desk:'#a3a3ab',need:2},
+ {t:'Junior Associate',f:'Floor 3',wall:'#f2b632',desk:'#e0a86c',need:2},
+ {t:'Senior Analyst',f:'Floor 9',wall:'#ef7d57',desk:'#c98a52',need:3},
+ {t:'Team Lead',f:'Floor 17',wall:'#f29ab0',desk:'#a7653a',need:3},
+ {t:'Regional Director',f:'Floor 26',wall:'#45a9b8',desk:'#7d4628',need:3},
+ {t:'Vice President',f:'Floor 38',wall:'#8a559c',desk:'#54301f',need:2},
+ {t:'Chief Executive Cat',f:'Penthouse',wall:'#2848bd',desk:'#efe9e3',need:0}];
+const MG={
+ col:{n:'Colin, Finance',hair:'#6b3f22',skin:'#f1c29b',top:'#5b6472',st:0},
+ mar:{n:'Margaret, Operations',hair:'#e8e4e0',skin:'#e7b08c',top:'#2f7d6b',st:1},
+ pem:{n:'Mr. Pemberton, Strategy',hair:'#3a2a22',skin:'#8d5a3b',top:'#28304f',st:2},
+ ing:{n:'Ingrid, People and Culture',hair:'#d9772f',skin:'#f6cfae',top:'#b8325a',st:3},
+ dee:{n:'Dee, Innovation',hair:'#1f1a24',skin:'#b97a50',top:'#e8a92c',st:1},
+ cha:{n:'The Chairman',hair:'#cfcac6',skin:'#eab896',top:'#1d1119',st:2}};
+/* id, name, brief, break style, knock [what, who, quote], sit [what, who, quote] */
+const TASKS=[
+ ['report','The Henderson report','Forty-one pages, needed by noon. Nobody has asked who Henderson is.','paper',
+  ['The report leaves the desk one page at a time.','col','He has brought the findings down to floor level, where everyone can reach them.'],
+  ['Clive lowers himself onto page one. The other forty pages support him.','pem','He is sitting on the findings until the market is ready. I would have published them, like a fool.']],
+ ['mug','A full mug of coffee','Left here by a colleague, who said she would be one minute.','ceramic',
+  ['The mug travels a short distance, all of it downward.','ing','That mug said World’s Most Average Team. We are no longer that team.'],
+  ['Clive sits on the coffee. The coffee stops steaming.','mar','He is keeping it warm for her. I have managers who would not think of that.']],
+ ['laptop','A video call with nine offices','It could have been an email. Nobody has said so aloud.','metal',
+  ['Nine offices see the ceiling, then the floor, then nothing.','mar','The meeting finished forty minutes early. A man in the northern office wept.'],
+  ['The screen fills with fur. Eight people unmute to agree.','ing','He turned his back on all nine offices, and they have never felt so led.']],
+ ['budget','The quarterly budget','It has to balance by five o’clock.','paper',
+  ['The budget does balance, briefly, on the edge.','col','Costs have fallen. I stood here and I watched them fall.'],
+  ['Clive covers marketing, payroll and most of facilities.','col','Every department feels the same pressure. We have never once managed that.']],
+ ['stapler','A stapler','Borrowed from the third floor in spring. The third floor has not forgotten.','metal',
+  ['It lands open. It will not be closing again.','dee','He has ended our dependence on legacy attachment.'],
+  ['There is a click. Clive does not react, and will never mention it.','ing','He is now formally attached to the company.']],
+ ['client','A visiting client','Mr. Abernathy has come a long way and would like to feel valued.','soft',
+  ['Mr. Abernathy goes over the edge holding his briefcase. From the floor, he asks where to sign.','pem','He brought the client round in under two seconds. I usually need a lunch.'],
+  ['Clive settles on Mr. Abernathy, who stops talking for the first time since the airport.','mar','The client called the meeting warm, heavy and impossible to leave.']],
+ ['phone','A ringing telephone','The caller on line one has been holding since Tuesday.','metal',
+  ['The phone rings once more, from lower down.','mar','Answered at once, and they have not called back. That is a satisfied customer.'],
+  ['The ringing carries on, but as a private matter.','pem','He took a difficult call sitting down. You cannot teach that.']],
+ ['fern','The office fern','Watered by a rota of six people who have never met.','ceramic',
+  ['The fern is repotted into the carpet.','dee','Organic growth, and right across the floor.'],
+  ['The fern bends. It was always a flexible member of the team.','dee','He has moved into the green sector, and the green sector gave way.']],
+ ['chart','The new organisation chart','Eleven layers of management. Kindly find yourself on it.','paper',
+  ['All eleven layers reach the carpet together.','ing','The flattest structure in the industry. Consultants wanted nine million for that.'],
+  ['Clive sits on the top box and then, gradually, on all the others.','pem','Everyone now comes under him. I am only reading what the chart says.']],
+ ['lamp','A desk lamp','Provided so that staff may see what they are doing.','ceramic',
+  ['The light goes all the way down, and then out.','col','He cut the energy bill without calling a meeting about it.'],
+  ['The room goes dark. The bulb is warm. Clive is content.','ing','He was handed the spotlight and he sat on it. I have never met such modesty.']],
+ ['keys','An email to all staff','Written by nine people over two weeks. It only needs to be sent.','metal',
+  ['The keys leave in no particular order. The Q goes first.','dee','He took a nine-person process and removed the process.'],
+  ['The email goes out. It reads “ggggggggggghhhhh”.','mar','Clear guidance from above, at last. My team has printed it and put it on the wall.']],
+ ['cake','A birthday cake','It is Brenda’s birthday. The card is signed by people who do not know Brenda.','splat',
+  ['The cake arrives before the singing does.','ing','Everybody got some. I have some on my sleeve, and I was by the door.'],
+  ['Clive becomes the top layer.','ing','He put himself at the heart of the celebration. Brenda is moved. So is the icing.']],
+ ['contract','A contract worth forty million','Two years of negotiation. It lacks only a signature.','paper',
+  ['The contract slides quietly off the table.','pem','He took forty million off the table, and they have come back with sixty.'],
+  ['Clive sits on the dotted line and leaves hair on every page.','cha','Our lawyers have examined the hair. It is binding.']],
+ ['trophy','The industry award','Best Newcomer, in solid glass. It is the only one we have.','glass',
+  ['The award is now several awards.','cha','We came in this morning with one award. I have counted sixty.'],
+  ['The award comes to a point at the top. Clive adjusts.','pem','Other firms rest on their laurels. He rests on ours, and he looks after them.']],
+ ['water','A glass of water','It is full, and near the edge. Someone put it there who trusts you.','glass',
+  ['The water sets out to explore the carpet tiles.','col','Liquidity has reached every department. I have only ever seen that in books.'],
+  ['Clive sits on the water. He regrets it, and shows nothing.','col','Our liquid assets are completely covered.']],
+ ['calc','A calculator','Finance needs a number by three. Any number would help.','metal',
+  ['It lands on its equals key. The answer is 7.','col','We had been getting 4. We will be going with 7.'],
+  ['Clive enters 88,888,888 and holds it there.','col','That is our forecast. I have checked it twice, and he is still on it.']],
+ ['tray','The in-tray','Three hundred items marked urgent, some of them since the nineties.','paper',
+  ['Three hundred urgent items become one untidy item.','mar','An empty in-tray. I have been to courses about that. I had never seen one.'],
+  ['Nothing more can be put in the tray. The tray is full of Clive.','mar','He is completely on top of his workload.']],
+ ['suggest','The suggestion box','Staff were promised that every suggestion would be read.','wood',
+  ['It bursts open. There are four suggestions, and all of them are “chairs”.','ing','He opened up the conversation. I would have used the little key.'],
+  ['The slot is sealed, from above.','ing','Complaints have stopped completely. Morale must be superb.']],
+ ['ball','A stress ball','Issued by People and Culture in place of the thing you asked for.','bounce',
+  ['It bounces three times. Clive attends all three.','ing','He let the stress go. From Monday, all staff will be given a ball and an edge.'],
+  ['The ball takes on all of Clive’s stress. There is a long squeak.','dee','That much pressure, and only one of them made a noise.']],
+ ['clips','Four hundred paper clips','They are counted weekly. The man who counts them is watching.','clips',
+  ['Four hundred paper clips take up new positions.','dee','Rapid expansion into all areas, and not one new hire.'],
+  ['Several paper clips join Clive permanently.','mar','He is holding this place together. You can see how, from behind.']],
+ ['box','An empty cardboard box','The contents were important and are elsewhere.','soft',
+  ['The box falls softly. Clive watches it go with something like doubt.','dee','He is thinking outside the box. It is over there, and he is not in it.'],
+  ['Clive gets in the box. It is the best thing that has happened to him here.','cha','He never asked for a corner office. He went and found four corners.']],
+ ['clock','The deadline','It is approaching. It has been approaching since Monday.','metal',
+  ['The deadline passes, at speed.','mar','We have been asking to move that deadline for months. He just moved it.'],
+  ['Time continues, but muffled.','pem','Nobody can meet a deadline he is sitting on. We are all late together. It is very fair.']],
+ ['dot','A talk with a laser pointer','The speaker asks everyone to focus on the red dot.','dot',
+  ['Clive strikes the dot. The dot was never there. Clive has questions.','pem','Ninety slides, and he went straight for the key point.'],
+  ['Clive sits on the dot. The dot is now on Clive.','cha','I had been wondering who the key point was. Now I can see him.']],
+ ['globe','The global market','The board would like to be in more of it.','ceramic',
+  ['The world goes off the edge. It turns out to have one.','col','He moved the whole market. Analysts had told me that was impossible.'],
+  ['Clive sits on the northern hemisphere. The south is offered a tail.','cha','No competitor has a presence on every continent at once. Or this much of one.']],
+ ['server','The main server','It holds everything. Please do not breathe near it.','metal',
+  ['The lights go from green to red to the carpet.','dee','Our data was in the cloud. He has put it on solid ground.'],
+  ['It is the warmest thing in the building. Clive has been looking for it for weeks.','dee','Nobody has dared to switch it off since he sat down. Uptime is perfect.']],
+ ['lunch','The working lunch','One tuna sandwich, for a committee of eight.','splat',
+  ['The tuna lands face down. Clive had planned for that.','pem','He has opened a second location for lunch.'],
+  ['Clive sits on the tuna. The committee has no procedure for this.','mar','All eight of them went back to work. That committee has met since August.']],
+ ['hat','The Chairman’s hat','He put it down for a moment and would like it looked after.','soft',
+  ['The hat falls with more dignity than most of us will manage.','cha','I have worn that hat for thirty years. He was right. It was the hat.'],
+  ['The hat becomes a nest.','cha','He fills my hat. If I am honest, he fills it better.']]
+].map(a=>({id:a[0],n:a[1],b:a[2],k:a[3],K:a[4],S:a[5]}));
+const FINALS={
+ printer:{id:'printer',n:'The last printer in the building',b:'It has just finished nine hundred pages and is very warm. The board will follow whatever you do next.',k:'metal',
+  K:['The printer goes over the edge, still printing.','cha','Nobody say anything. Let me look at it. Yes. Yes, I see it now.','paperless'],
+  S:['Clive lies down on the printer. Something in the building relaxes.','cha','He has found his level. Turn the lights down, please, and leave the printer on.','retire']},
+ hq:{id:'hq',n:'The new headquarters, to scale','b':'The architects would like your approval. The real building will match whatever happens to this one.',k:'ceramic',
+  K:['Forty storeys reach the ground floor.','cha','Write that down exactly as it fell. Build that.','clear'],
+  S:['Clive approves the building, from the roof downward.','cha','Measure it with him on it. I do not want them changing a thing.','big']},
+ dog:{id:'offer',n:'A takeover offer from a dog','b':'His name is Buster. He owns fifty-one per cent of something. He would like you to look at the paper.',k:'fetch',
+  K:['The offer falls. Buster brings it straight back.','cha','He has rejected the offer. The dog has rejected his rejection. I have never seen talks move so fast.','dog'],
+  S:['Clive sits on the offer. Buster sits as well. Neither of them blinks.','cha','He is sitting on a very generous offer. The other side has started wagging.','merge']}};
+const NOTHING=[
+ ['Clive considers it for some time and does nothing.','pem','He let the problem solve itself. That takes a kind of nerve I do not have.'],
+ ['Clive looks at the wall beside it.','mar','He has decided not to be involved. I wish I had thought of that in March.'],
+ ['Clive has closed his eyes. The matter has been withdrawn.','cha','Nobody is to wake him. This is the plan now.']];
+const NUDGE=['Clive has not moved. Strategy is taking notes.','Clive is looking at a point above it. Two managers have turned to look as well.','A long silence. Someone at the back has written down “long silence”.'];
+const REVIEWS=[
+ {h:'Two-day review',r:[['Punctuality','Was already on the desk',92],['Communication','None received',100],['Eye contact','Excessive',97]],
+  K:'In two days Clive has removed more from this office than the last restructuring did. We asked for initiative. We accept this amount of it.',
+  S:'In two days Clive has taken a firm position on everything he was given. Most interns do not take a position until their second year.',p:'New benefits: a tie, and a room with a window.'},
+ {h:'Quarterly review',r:[['Analysis','Stares at things',94],['Time at desk','100 per cent, on it',100],['Naps','Eleven, all strategic',88]],
+  K:'We went through Clive’s work and found most of it on the carpet. The panel agrees that this is a finding.',
+  S:'We asked Clive for his analysis. He closed his eyes for some time. The panel has not heard a better one this quarter.',p:'New benefits: reading glasses. He has not been asked whether he reads.'},
+ {h:'Leadership assessment',r:[['Delegation','Total',100],['Listening','One ear at a time',71],['Conflict style','Slow blink',95]],
+  K:'Three colleagues say that Clive pushed their belongings off a desk. All three now describe themselves as lighter. We recommend that he lead them.',
+  S:'Three colleagues say they could not reach their work because Clive was on it. All three went home on time. We recommend that he lead them.',p:'New benefits: a headset. It is not connected to anything.'},
+ {h:'Executive suitability report',r:[['Vision','Excellent in the dark',98],['Risk appetite','Has an appetite',100],['Travel','Will not enter the carrier',6]],
+  K:'An outside firm studied Clive for six weeks and wrote four hundred pages. He pushed the pages off the table while they were presenting them. The firm has asked to stay on.',
+  S:'An outside firm studied Clive for six weeks and wrote four hundred pages. Nobody has read them, as he is on them. The firm has asked to stay on.',p:'New benefits: a jacket, fitted while he slept.'},
+ {h:'Confidential board assessment',r:[['Strategy','Cannot be explained',99],['Succession risk','Nine lives, eight in hand',89],['Integrity','Ignores everyone equally',100]],
+  K:'The board has asked whether things simply fall when Clive is near them. The board has also looked at the share price. The board will not be asking again.',
+  S:'The board has asked whether Clive knows that he works here. The board has also looked at the share price. The board will not be asking again.',p:'New benefits: a medal. It has not been decided what for.'},
+ {h:'Resolution of the board',r:[['Approval','Unanimous, after a long stare',100],['Competence','Assumed',100],['Other candidates','None were on the desk',0]],
+  K:'It is resolved that Clive be made Chief Executive Cat. The outgoing chief executive has been asked to clear his desk. Clive has already done it.',
+  S:'It is resolved that Clive be made Chief Executive Cat. The outgoing chief executive asked for his chair back. Clive did not get up.',p:'New benefits: a gold collar, and the sunny patch, permanently.'}];
+const ENDS={
+ retire:['Retirement on a warm printer','Clive lay down on the printer on a Thursday and was understood to have retired. The company gave him a gold watch, and he sat on that as well. The printer is still left on for him. It prints one blank page an hour, as a mark of respect.'],
+ paperless:['The paperless office','That printer had been jammed since the building opened, and nobody had thought of the floor. Clive is now credited with inventing the paperless office. His method is taught at four universities, each of which has lost a printer.'],
+ clear:['Total clearance','The architects took careful notes, and the real headquarters was built in sixty pieces on the ground. It has no stairs, no upper management and excellent access. Clive visits once a year to check for anything still standing.'],
+ big:['Too big to move','The architects measured the model with Clive on it and built exactly that. The new headquarters is forty storeys tall, covered in fur and warm in the middle. Nobody has found the door. Rents nearby have doubled.'],
+ dog:['Hostile takeover by a dog','Clive knocked the offer down again, and Buster brought it back again. By the sixth round this was legally a negotiation. By the ninth, Buster owned the company. He is a very good boy and an average chairman. Clive kept the desk.'],
+ merge:['The merger','Clive sat on the offer until it expired, and then for five more months. Buster waited beside the desk the whole time, which the lawyers recorded as a merger. The new firm has two chief executives. One is asleep and the other is delighted.'],
+ nap:['Deep work','Clive was given three important matters and did nothing about any of them. All three went away. The company has adopted this as its entire strategy, and staff lower their voices near the desk. He has not been told. He is asleep.']};
+const ENDK=Object.keys(ENDS);
+
+/* ---------- state ---------- */
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const fresh=()=>({rank:0,step:0,k:0,s:0,z:0,price:4.1,deck:shuffle(),fin:null});
+const store=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+function shuffle(){const a=TASKS.map(t=>t.id);for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}
+ const first=['mug','water','report'][Math.random()*3|0];a.splice(a.indexOf(first),1);a.unshift(first);return a}
+const okGame=g=>g&&RANKS[g.rank]&&Array.isArray(g.deck)&&g.deck.length===TASKS.length&&g.deck.every(id=>TASKS.some(t=>t.id===id))&&[g.step,g.k,g.s,g.z,g.price].every(Number.isFinite);
+let G=fresh(),found=(store('cat-eotm-endings')||[]).filter?.(e=>ENDS[e])||[];
+let mode='title',task=null,busy=false,idle=0,nudged=false,muted=!!store('cat-eotm-muted'),fast=1;
+const save=()=>store('cat-eotm-run',mode==='end'||mode==='title'?null:G);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+/* ---------- sound ---------- */
+let ac=null,out=null,nz=null;
+function wake(){if(!ac){try{ac=new(window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=muted?0:.5;out.connect(ac.destination);
+  nz=ac.createBuffer(1,ac.sampleRate,ac.sampleRate);const d=nz.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}catch(e){ac=null}}
+ if(ac&&ac.state!=='running')ac.resume?.().catch?.(()=>{})}
+function tone(f,d,v=.2,type='sine',w=0,f2=f){if(!ac||muted)return;const t=ac.currentTime+w,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f2),t+d);
+ g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(g).connect(out);o.start(t);o.stop(t+d)}
+function hiss(f,d,v=.3,type='bandpass',w=0,q=.8){if(!ac||muted)return;const t=ac.currentTime+w,s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nz;s.loop=true;b.type=type;b.frequency.value=f;b.Q.value=q;
+ g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0008,t+d);s.connect(b).connect(g).connect(out);s.start(t,Math.random()*.5);s.stop(t+d)}
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const SND={tap(){tone(190,.07,.3,'triangle',0,120)},whoosh(){hiss(700,.4,.12)},land(){tone(120,.14,.4,'sine',0,60);hiss(400,.08,.15,'lowpass')},
+ crash(k){tone(95,.2,.6,'sine',0,40);
+  if(k==='ceramic'||k==='glass'){hiss(k==='glass'?6500:3800,.35,.55,'highpass');for(let i=0;i<12;i++)tone(rnd(1800,k==='glass'?6500:4200),rnd(.05,.22),.09,'sine',rnd(.02,.5))}
+  else if(k==='metal'||k==='wood'||k==='clips'){hiss(k==='wood'?900:2200,.25,.5);for(let i=0;i<(k==='clips'?22:8);i++)tone(rnd(k==='clips'?2500:300,k==='clips'?5500:1300),rnd(.04,.16),.08,k==='wood'?'triangle':'square',rnd(.02,k==='clips'?.8:.45))}
+  else if(k==='paper'||k==='fetch'){for(let i=0;i<7;i++)hiss(rnd(1500,3500),.12,.2,'bandpass',i*.07)}
+  else if(k==='splat'){hiss(500,.3,.8,'lowpass');tone(260,.25,.3,'sine',0,70)}
+  else if(k!=='dot')hiss(300,.18,.6,'lowpass')},
+ boing(){tone(180,.18,.3,'sine',0,420)},squash(){hiss(900,.3,.35,'lowpass');tone(140,.25,.4,'sine',0,55);tone(420,.3,.08,'triangle',.08,210)},
+ purr(){for(let i=0;i<16;i++)hiss(130,.05,.5,'lowpass',.3+i*.075)},stamp(){tone(80,.2,.8,'sine',.55,40);hiss(600,.1,.5,'lowpass',.55)},
+ chime(){[392,494,587,784].forEach((f,i)=>tone(f,.7,.13,'triangle',.85+i*.13))},end(){[262,330,392,523,659].forEach((f,i)=>tone(f,1.4,.11,'triangle',i*.22))}};
+function muteUI(){$('mute').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/>${muted?'<path d="M17 9l5 6M22 9l-5 6"/>':'<path d="M16.5 9a4 4 0 010 6M19 6.500a8 8 0 010 11"/>'}</svg>`;
+ $('mute').setAttribute('aria-pressed',muted);$('mute').setAttribute('aria-label',muted?'Turn sound on':'Mute sound')}
+$('mute').onclick=()=>{muted=!muted;wake();if(out)out.gain.value=muted?0:.5;store('cat-eotm-muted',muted);muteUI();if(!muted)SND.tap()};
+
+/* ---------- drawing helpers ---------- */
+const TAU=Math.PI*2,INK='#22121d';
+const R=(g,x,y,w,h,r,f)=>{g.fillStyle=f;g.beginPath();g.roundRect(x,y,w,h,r);g.fill()};
+const E=(g,x,y,a,b,f)=>{g.fillStyle=f;g.beginPath();g.ellipse(x,y,a,b,0,0,TAU);g.fill()};
+const P=(g,pts,f)=>{g.fillStyle=f;g.beginPath();pts.forEach((p,i)=>g[i?'lineTo':'moveTo'](p[0],p[1]));g.closePath();g.fill()};
+const L=(g,pts,c,w)=>{g.strokeStyle=c;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.beginPath();pts.forEach((p,i)=>g[i?'lineTo':'moveTo'](p[0],p[1]));g.stroke()};
+const T=(g,s,x,y,z,f,w=800)=>{g.fillStyle=f;g.font=`${w} ${z}px Archivo,Arial,sans-serif`;g.textAlign='center';g.fillText(s,x,y)};
+const lines=(g,x,y,w,n,d,c='#b9b3c0')=>{for(let i=0;i<n;i++)R(g,x,y+i*d,w*(i%3===2?.6:1),2.6,1,c)};
+
+/* objects: origin is bottom centre */
+const OBJ={
+ report(g){for(let i=5;i>=0;i--)R(g,-40+i*1.5,-14-i*0-i*2-0,80,12,1,i%2?'#e4dfe6':'#fff');P(g,[[-34,-24],[30,-24],[40,-96],[-24,-96]],'#fff');P(g,[[-34,-24],[30,-24],[31,-30],[-33,-30]],'#d8d2dc');P(g,[[-21,-90],[33,-90],[31,-76],[-23,-76]],'#2446d8');for(let i=0;i<5;i++)P(g,[[-25-i*1.300,-68+i*8],[(i===4?6:28)-i*1.300,-68+i*8],[(i===4?6:28)-i*1.300-.4,-65+i*8],[-25.400-i*1.300,-65+i*8]],'#a59eae')},
+ mug(g){g.strokeStyle='#c9401f';g.lineWidth=9;g.beginPath();g.arc(33,-34,15,-1.500,1.500);g.stroke();R(g,-32,-66,64,66,[4,4,14,14],'#ff6a45');R(g,14,-66,18,66,[0,4,14,0],'#d94e2b');E(g,0,-66,32,8,'#ffab93');E(g,0,-65,27,6,'#4a2617');R(g,-20,-46,30,20,3,'#fff');R(g,-15,-41,20,3,1,INK);R(g,-15,-35,14,3,1,INK);
+  g.globalAlpha=.75;L(g,[[-9,-80],[-13,-88],[-7,-96],[-11,-104]],'#fff',4);L(g,[[8,-80],[4,-88],[10,-96],[6,-106]],'#fff',4);g.globalAlpha=1},
+ laptop(g){R(g,-56,-82,112,72,6,'#3b3844');R(g,-50,-76,100,58,2,'#bfe3f2');const c=['#f1c29b','#8d5a3b','#e7b08c','#b97a50','#f6cfae','#d79a72'],h=['#6b3f22','#1f1a24','#e8e4e0','#3a2a22','#d9772f','#5b2b2b'],b=['#ffd23f','#9fd8c8','#f2a9bd','#bfe3f2','#ef7d57','#c6b5ee'];
+  for(let i=0;i<6;i++){const x=-49+(i%3)*33,y=-75+(i/3|0)*29;R(g,x,y,31.500,27,1,b[i]);E(g,x+16,y+26,11,8,INK);g.save();g.beginPath();g.rect(x,y,31.500,27);g.clip();E(g,x+16,y+11,8,8,h[i]);E(g,x+16,y+15,6.500,7,c[i]);g.restore()}
+  R(g,-64,-10,128,10,[2,2,6,6],'#8f8a99');R(g,-18,-10,36,3,1,'#5f5a6a')},
+ budget(g){R(g,-42,-92,84,92,4,'#2f7d6b');R(g,-42,-92,12,92,[4,0,0,4],'#215a4d');R(g,-24,-80,58,56,1,'#fff');[14,22,18,32,40].forEach((h,i)=>R(g,-18+i*10,-30-h,7,h,0,i===4?'#ff6a45':'#2446d8'));T(g,'BUDGET',5,-9,10,'#fff')},
+ stapler(g){R(g,-52,-10,104,10,4,'#2b2230');P(g,[[-50,-22],[-44,-40],[40,-52],[54,-40],[54,-26]],'#d63a17');P(g,[[-50,-22],[54,-26],[54,-33],[-48,-29]],'#9c2609');R(g,-50,-24,100,8,2,'#b9b3c0');E(g,-42,-20,9,12,'#2b2230');R(g,40,-20,10,10,1,'#8f8a99')},
+ client(g){R(g,-28,-54,56,54,[22,22,4,4],'#5b6472');R(g,8,-54,20,54,[0,22,4,0],'#454d59');P(g,[[-9,-54],[9,-54],[0,-26]],'#fff');P(g,[[-4,-52],[4,-52],[5,-32],[0,-26],[-5,-32]],'#ff6a45');E(g,0,-74,20,22,'#f1c29b');R(g,-21,-104,42,17,[8,8,0,0],'#3a2a22');R(g,-29,-89,58,6,3,'#3a2a22');E(g,-7,-76,2.600,3,INK);E(g,7,-76,2.600,3,INK);L(g,[[-9,-66],[-4,-68],[0,-66],[4,-68],[9,-66]],'#6b3f22',4);R(g,14,-30,42,30,4,'#8a5a30');R(g,14,-18,42,3,0,'#5f3b1c');L(g,[[28,-30],[28,-36],[42,-36],[42,-30]],'#5f3b1c',4)},
+ phone(g){P(g,[[-50,0],[50,0],[36,-42],[-36,-42]],'#f2ede2');P(g,[[50,0],[36,-42],[22,-42],[30,0]],'#d5cdbd');R(g,-54,-62,108,18,9,'#d63a17');R(g,-54,-62,28,30,8,'#d63a17');R(g,26,-62,28,30,8,'#b02e10');for(let i=0;i<9;i++)R(g,-17+(i%3)*12,-34+(i/3|0)*10,9,7,2,'#4c4452');L(g,[[-46,-76],[-56,-86]],INK,4);L(g,[[46,-76],[56,-86]],INK,4);L(g,[[0,-72],[0,-86]],INK,4)},
+ fern(g){for(let i=0;i<9;i++){const a=-2.9+i*.33,x=Math.cos(a)*52,y=-44+Math.sin(a)*56;g.strokeStyle=i%2?'#2f8a4a':'#47a85c';g.lineWidth=9;g.lineCap='round';g.beginPath();g.moveTo(0,-38);g.quadraticCurveTo(x*.4,y-14,x,y);g.stroke()}
+  P(g,[[-26,0],[26,0],[34,-42],[-34,-42]],'#d9713f');P(g,[[26,0],[34,-42],[14,-42],[10,0]],'#b45428');R(g,-38,-48,76,11,2,'#e98a58')},
+ chart(g){L(g,[[-30,0],[-10,-90]],'#8a5a30',6);L(g,[[30,0],[10,-90]],'#8a5a30',6);R(g,-52,-106,104,84,2,'#fff');R(g,-52,-26,104,4,0,'#c8c1ce');const b=(x,y,c)=>R(g,x-10,y,20,10,2,c);L(g,[[0,-92],[0,-78],[-30,-78],[-30,-66],[-30,-78],[30,-78],[30,-66]],INK,2);[-36,-22,-6,8,24,38].forEach(x=>L(g,[[x<-10?-30:x>15?30:0,-60],[x,-42]],INK,1.500));b(0,-100,'#ff6a45');b(-30,-68,'#2446d8');b(0,-68,'#2446d8');b(30,-68,'#2446d8');[-38,-22,-7,8,23,38].forEach(x=>R(g,x-6,-44,12,9,1,'#ffd23f'))},
+ lamp(g){E(g,0,-5,28,7,'#22363f');L(g,[[0,-6],[-20,-46],[10,-84]],'#2f7d8b',6);E(g,-20,-46,5,5,'#22363f');g.save();g.globalAlpha=.35;P(g,[[16,-84],[46,-70],[58,-6],[-2,-6]],'#fff3b0');g.restore();P(g,[[2,-98],[20,-100],[50,-72],[14,-62]],'#ff6a45');E(g,32,-67,12,7,'#fff3b0')},
+ keys(g){R(g,-60,-60,120,60,6,'#4c4452');R(g,-60,-8,120,8,[0,0,6,6],'#332d39');for(let r=0;r<4;r++)for(let c=0;c<9;c++){if(r===3&&c>1&&c<7)continue;R(g,-54+c*12.200,-54+r*11.500,10,9,2,r===0&&c===8?'#ff6a45':'#f2ede8')}R(g,-29.600,-19.500,59,9,2,'#f2ede8');T(g,'Q',-49,-46.500,7,INK)},
+ cake(g){R(g,-54,-6,108,6,3,'#e4dfe6');R(g,-44,-50,88,45,4,'#f7b7c6');R(g,20,-50,24,45,[0,4,4,0],'#e493a7');R(g,-44,-30,88,7,0,'#fff');R(g,-46,-58,92,16,8,'#fff');for(let i=0;i<6;i++)R(g,-44+i*16,-50,10,10+(i%3)*5,5,'#fff');[-24,0,24].forEach((x,i)=>{R(g,x-3,-80,6,24,1,['#2446d8','#ff6a45','#ffd23f'][i]);E(g,x,-87,4,7,'#ffb52e')});T(g,'BRENDA',-4,-13,12,'#a83253')},
+ contract(g){P(g,[[-46,-4],[34,-4],[46,-88],[-34,-88]],'#fffaf0');P(g,[[-46,-4],[34,-4],[35,0],[-45,0]],'#cfc6b4');T(g,'CONTRACT',7,-72,11,INK);lines(g,-32,-62,60,5,7);L(g,[[-34,-16],[8,-16]],INK,1.500);E(g,26,-18,9,9,'#d63a17');E(g,26,-18,5,5,'#ff8a6b');L(g,[[16,-46],[50,-100]],'#2446d8',7);L(g,[[16,-46],[11,-38]],'#c9a227',4)},
+ trophy(g){R(g,-28,-14,56,14,2,'#2b2230');R(g,-18,-10,36,6,1,'#d9b23c');P(g,[[-20,-14],[20,-14],[28,-72],[0,-108],[-28,-72]],'#a9dcf0');P(g,[[0,-14],[20,-14],[28,-72],[0,-108]],'#7ec1de');P(g,[[-12,-22],[-4,-22],[-6,-84],[-20,-68]],'#def4fc');T(g,'No. 1',0,-46,15,'#1b5674')},
+ water(g){P(g,[[-22,0],[22,0],[30,-82],[-30,-82]],'#cfeaf5');P(g,[[-21,-4],[21,-4],[28,-66],[-28,-66]],'#5bb4dd');P(g,[[4,-4],[21,-4],[28,-66],[10,-66]],'#3f97c4');E(g,0,-66,28,6,'#9bd7f0');P(g,[[-17,-10],[-12,-10],[-16,-74],[-24,-74]],'#eefaff');g.strokeStyle='#eefaff';g.lineWidth=3;g.beginPath();g.ellipse(0,-82,30,6,0,0,TAU);g.stroke()},
+ calc(g){R(g,-34,-96,68,96,7,'#3b3844');R(g,24,-96,10,96,[0,7,7,0],'#28252f');R(g,-26,-88,48,20,2,'#cfe3b0');T(g,'4',14,-72,17,'#2c3a1c');for(let i=0;i<16;i++)R(g,-26+(i%4)*12.500,-60+(i/4|0)*14,10,10,2,i===15?'#ff6a45':i%4===3?'#ffd23f':'#f2ede8')},
+ tray(g){for(let i=0;i<14;i++)R(g,-44+((i*7)%9)-4,-14-i*6,86,6,1,['#fff','#e9e4ec','#fff','#ffe9a8'][i%4]);T(g,'URGENT',4,-101,12,'#d63a17');P(g,[[-56,0],[56,0],[60,-24],[-60,-24]],'#7b8494');P(g,[[-56,0],[56,0],[57,-6],[-57,-6]],'#59616f')},
+ suggest(g){R(g,-44,-72,88,72,3,'#b9783f');R(g,22,-72,22,72,[0,3,3,0],'#935a2a');P(g,[[-48,-72],[48,-72],[40,-84],[-40,-84]],'#d69a5f');R(g,-20,-80,40,5,2,INK);R(g,-34,-52,60,26,2,'#fff');T(g,'IDEAS',-4,-34,16,INK);E(g,0,-14,4,4,'#ffd23f')},
+ ball(g){E(g,0,-34,34,34,'#ffd23f');g.save();g.beginPath();g.ellipse(0,-34,34,34,0,0,TAU);g.clip();E(g,16,-26,34,40,'#eeb31e');E(g,-2,-38,30,31,'#ffd23f');g.restore();E(g,-10,-40,3.500,5,INK);E(g,12,-40,3.500,5,INK);L(g,[[-12,-22],[14,-22]],INK,4)},
+ clips(g){R(g,-42,-46,84,46,3,'#2446d8');R(g,22,-46,20,46,[0,3,3,0],'#1a36a8');R(g,-30,-34,48,20,2,'#fff');T(g,'400',-6,-18.500,15,INK);for(let i=0;i<16;i++){g.save();g.translate(-34+i*4.600,-50-(i*5%9));g.rotate(i*1.300);clip(g);g.restore()}},
+ box(g){P(g,[[-50,-62],[-66,-80],[-20,-80],[-8,-62]],'#d9a86c');P(g,[[50,-62],[66,-80],[20,-80],[8,-62]],'#c28f52');R(g,-50,-62,100,62,1,'#cf9a5c');R(g,24,-62,26,62,1,'#b27f43');R(g,-6,-62,12,62,0,'#e6c79a');T(g,'EMPTY',-27,-14,10,'#7a5226')},
+ clock(g){E(g,-22,-78,15,12,'#d9b23c');E(g,22,-78,15,12,'#d9b23c');L(g,[[-22,-8],[-30,0]],'#9c2609',8);L(g,[[22,-8],[30,0]],'#9c2609',8);E(g,0,-40,38,38,'#d63a17');E(g,0,-40,30,30,'#fff');L(g,[[0,-40],[0,-62]],INK,5);L(g,[[0,-40],[-10,-52]],INK,5);for(let i=0;i<12;i++){const a=i*TAU/12;E(g,Math.cos(a)*25,-40+Math.sin(a)*25,1.800,1.800,INK)}R(g,-5,-94,10,12,3,'#9c2609')},
+ dot(g){g.globalAlpha=.35;E(g,0,-6,20,8,'#ff2a2a');g.globalAlpha=1;E(g,0,-6,10,4.500,'#ff2a2a');E(g,0,-6,5,2.200,'#ffd0d0')},
+ globe(g){E(g,0,-5,30,7,'#6e3b22');R(g,-5,-18,10,14,1,'#8a5a30');g.strokeStyle='#d9b23c';g.lineWidth=5;g.beginPath();g.arc(0,-56,42,-.9,2.300);g.stroke();E(g,0,-56,36,36,'#3f97c4');g.save();g.beginPath();g.ellipse(0,-56,36,36,0,0,TAU);g.clip();P(g,[[-34,-80],[-8,-90],[0,-74],[-12,-62],[-18,-50],[-34,-58]],'#7fc07a');P(g,[[-14,-48],[4,-44],[0,-26],[-8,-18]],'#7fc07a');P(g,[[10,-84],[36,-80],[38,-50],[24,-40],[14,-54],[8,-68]],'#7fc07a');g.globalAlpha=.18;E(g,26,-46,30,46,'#0a2a44');g.restore()},
+ server(g){R(g,-40,-104,80,104,4,'#34303c');R(g,24,-104,16,104,[0,4,4,0],'#221f29');for(let i=0;i<5;i++){R(g,-34,-98+i*19,54,15,2,'#4c4656');L(g,[[-28,-90.500+i*19],[-6,-90.500+i*19]],'#8f8a99',2.500);E(g,6,-90.500+i*19,2.800,2.800,'#5fe08a');E(g,14,-90.500+i*19,2.800,2.800,i===2?'#ffb52e':'#5fe08a')}},
+ lunch(g){E(g,0,-5,56,8,'#e4dfe6');E(g,0,-8,42,5,'#c8c1ce');P(g,[[-42,-10],[42,-10],[36,-24],[-36,-24]],'#e6b873');R(g,-42,-32,84,9,4,'#7fc07a');R(g,-40,-42,80,12,5,'#f3cdb8');E(g,-20,-36,5,3,'#e0a48a');E(g,14,-37,5,3,'#e0a48a');P(g,[[-42,-42],[42,-42],[32,-62],[-32,-62]],'#f0ca8c');P(g,[[-32,-62],[32,-62],[30,-68],[-30,-68]],'#c98a45');L(g,[[0,-60],[0,-96]],'#c9a227',3);E(g,0,-70,6,6,'#6d8a35')},
+ hat(g){E(g,0,-7,58,9,'#1d1119');P(g,[[-34,-10],[34,-10],[38,-84],[-38,-84]],'#2b2230');P(g,[[12,-10],[34,-10],[38,-84],[16,-84]],'#1d1119');E(g,0,-84,38,8,'#443a4c');P(g,[[-34.500,-14],[34.500,-14],[35.500,-30],[-35.500,-30]],'#d63a17')},
+ printer(g){R(g,-34,-108,68,40,2,'#fff');lines(g,-26,-101,50,4,7);R(g,-60,-74,120,62,8,'#e9e4ec');R(g,34,-74,26,62,[0,8,8,0],'#cbc3d1');R(g,-60,-12,120,12,[0,0,4,4],'#6b6475');R(g,-44,-40,72,7,3,INK);R(g,-40,-36,64,24,1,'#fff');R(g,38,-64,16,10,2,'#5fe08a');E(g,46,-44,4,4,'#ff6a45');g.globalAlpha=.7;L(g,[[-50,-84],[-54,-92],[-48,-100]],'#fff',4);L(g,[[50,-84],[46,-92],[52,-100]],'#fff',4);g.globalAlpha=1},
+ hq(g){R(g,-60,-8,120,8,2,'#4f9a5b');R(g,-52,-50,30,42,1,'#d5dff0');R(g,22,-66,32,58,1,'#c2cfe6');R(g,-24,-112,48,104,2,'#f4f7fc');R(g,8,-112,16,104,[0,2,0,0],'#d5dff0');for(let r=0;r<9;r++)for(let c=0;c<4;c++)R(g,-19+c*10.500,-105+r*10.500,6.500,6,0,'#2446d8');for(let r=0;r<4;r++)for(let c=0;c<3;c++){R(g,-48+c*8,-45+r*9,5,5,0,'#6f8bd6');R(g,27+c*8,-60+r*11,5,6,0,'#6f8bd6')}E(g,-54,-14,6,8,'#2f7d3c');E(g,56,-14,6,8,'#2f7d3c')},
+ offer(g){P(g,[[-46,-4],[34,-4],[46,-88],[-34,-88]],'#fffaf0');P(g,[[-46,-4],[34,-4],[35,0],[-45,0]],'#cfc6b4');T(g,'OFFER',7,-70,16,INK);lines(g,-32,-60,60,4,7);E(g,14,-20,8,6.500,'#8a5a30');[[4,-28],[11,-31],[18,-31],[25,-28]].forEach(p=>E(g,p[0],p[1],3.200,3.800,'#8a5a30'))}
+};
+function clip(g){g.strokeStyle='#c3cbd6';g.lineWidth=2;g.beginPath();g.roundRect(-8,-3,16,6,3);g.moveTo(-4,0);g.lineTo(5,0);g.stroke()}
+
+/* ---------- world ---------- */
+const DY=345,CX=205,OX=352,EDGE=440,FLOOR=488;
+const cv=$('cv'),cx=cv.getContext('2d');let vw=1,vh=1,S=1,ox=0,oy=0,dpr=1,time=0,shake=0,viewL=0,viewR=600,viewT=0;
+const cat={x:CX,y:DY,sx:1,sy:1,look:.2,up:0,paw:null,lid:.42,sleep:0,air:0,dot:0},ob={on:false,id:'mug',x:OX,y:DY,a:0,sx:1,sy:1,al:1};
+const mgr={who:'col',x:-120,nod:0,write:0},dog={x:760,paper:false,wag:0};
+let bits=[],tweens=[],puffs=[];
+const wait=d=>tween(d,()=>{});
+function tween(d,f,ease=t=>t){return new Promise(r=>tweens.push({t:0,d,f,ease,r}))}
+const io=t=>t<.5?2*t*t:1-(2-2*t)*(2-2*t)/2,inn=t=>t*t,outt=t=>1-(1-t)*(1-t);
+
+function sprite(id){const c=document.createElement('canvas');c.width=360;c.height=300;const g=c.getContext('2d');g.scale(2,2);g.translate(90,140);OBJ[id](g);return c}
+function shatter(id,x,y,a,kind){
+ const src=sprite(id),d=src.getContext('2d').getImageData(0,0,360,300).data,n={ceramic:7,glass:8,metal:5,paper:4,wood:5,splat:7}[kind]||5,w=360/n,h=300/n;
+ const pt=[];for(let r=0;r<=n;r++){pt[r]=[];for(let c=0;c<=n;c++)pt[r][c]=[c*w+(c&&c<n?rnd(-.32,.32)*w:0),r*h+(r&&r<n?rnd(-.32,.32)*h:0)]}
+ for(let r=0;r<n;r++)for(let c=0;c<n;c++)for(const tri of kind==='paper'?[[[0,0],[0,1],[1,1],[1,0]]]:[[[0,0],[0,1],[1,1]],[[0,0],[1,1],[1,0]]]){
+  const q=tri.map(([i,j])=>pt[r+i][c+j]);const xs=q.map(p=>p[0]),ys=q.map(p=>p[1]),x0=Math.min(...xs),y0=Math.min(...ys),ww=Math.ceil(Math.max(...xs)-x0),hh=Math.ceil(Math.max(...ys)-y0);
+  const mx=xs.reduce((a,b)=>a+b)/q.length,my=ys.reduce((a,b)=>a+b)/q.length;let hit=0;
+  for(let s=0;s<12;s++){const e=q[s%q.length],k=(s%4)/4;const px=(mx+(e[0]-mx)*k)|0,py=(my+(e[1]-my)*k)|0;if(d[(py*360+px)*4+3]>120)hit++}
+  if(hit<3)continue;
+  const s=document.createElement('canvas');s.width=ww;s.height=hh;const g=s.getContext('2d');g.beginPath();q.forEach((p,i)=>g[i?'lineTo':'moveTo'](p[0]-x0,p[1]-y0));g.closePath();g.clip();g.drawImage(src,-x0,-y0);
+  const lx=(x0+ww/2)/2-90,ly=(y0+hh/2)/2-140+50,co=Math.cos(a),si=Math.sin(a),gx=x+lx*co-ly*si,gy=y+lx*si+ly*co-22;
+  const out=(gx-x)/50,fl=kind==='paper';
+  bits.push({c:s,w:ww/2,h:hh/2,x:gx,y:Math.min(gy,FLOOR-4),vx:out*rnd(60,190)+rnd(-70,90),vy:fl?rnd(-260,-60):-rnd(60,kind==='splat'?210:430),a,va:rnd(-9,9),f:FLOOR+rnd(-16,18),b:kind==='splat'?.05:fl?.05:.36,fl,still:false})}
+ extra(id,x,kind)}
+function bit(col,x,w,h,v=1,round=false,b=.3){const s=document.createElement('canvas');s.width=w*2;s.height=h*2;const g=s.getContext('2d');g.scale(2,2);if(col==='clip'){g.translate(w/2,h/2);clip(g)}else if(round)E(g,w/2,h/2,w/2,h/2,col);else R(g,0,0,w,h,1,col);
+ bits.push({c:s,w,h,x:x+rnd(-18,18),y:FLOOR-rnd(4,30),vx:rnd(-200,200)*v,vy:-rnd(80,460)*v,a:rnd(0,6),va:rnd(-10,10),f:FLOOR+rnd(-16,18),b,fl:false,still:false})}
+function extra(id,x,kind){
+ if(id==='clips')for(let i=0;i<60;i++)bit('clip',x,18,8,1.150);
+ if(id==='mug')for(let i=0;i<14;i++)bit('#4a2617',x,rnd(5,12),rnd(3,6),.7,true,0);
+ if(id==='water')for(let i=0;i<22;i++)bit('#5bb4dd',x,rnd(5,14),rnd(3,6),.8,true,0);
+ if(id==='fern')for(let i=0;i<18;i++)bit('#4a2f1f',x,rnd(3,8),rnd(3,6),.7,true,.1);
+ if(id==='suggest')for(let i=0;i<4;i++)bit('#fff',x,20,13,.8);
+ if(id==='printer')for(let i=0;i<9;i++)bit('#fff',x,24,17,1);
+ if(kind==='metal')for(let i=0;i<6;i++)bit('#b9b3c0',x,5,5,1,true,.5)}
+function thump(n){if(!calm)shake=n}
+function puff(x,y,n=8){for(let i=0;i<n;i++)puffs.push({x:x+rnd(-40,40),y:y-rnd(0,6),vx:rnd(-60,60),vy:rnd(-40,-5),r:rnd(6,15),t:0})}
+
+function step(dt){
+ time+=dt;for(const t of tweens.slice()){t.t+=dt*1000;const k=Math.min(1,t.t/t.d);t.f(t.ease(k));if(k>=1){tweens.splice(tweens.indexOf(t),1);t.r()}}
+ for(const b of bits){if(b.still)continue;b.vy+=(b.fl?520:1500)*dt;if(b.fl){b.vx*=1-1.300*dt;b.vy=Math.min(b.vy,130);b.a+=Math.sin(time*7+b.f)*dt*3}else b.a+=b.va*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;
+  if(b.x>viewR-8&&b.vx>0||b.x<viewL+8&&b.vx<0)b.vx*=-.5;
+  if(b.y>b.f&&b.vy>0){b.y=b.f;if(b.vy<70||b.b<.06){b.still=true}else{b.vy*=-b.b;b.vx*=.55;b.va*=.5}}}
+ if(bits.length>330)bits.splice(0,bits.length-330);
+ for(const p of puffs){p.t+=dt;p.x+=p.vx*dt;p.y+=p.vy*dt}puffs=puffs.filter(p=>p.t<.6);
+ shake=Math.max(0,shake-dt*34)}
+
+/* ---------- characters ---------- */
+const FUR='#4b4856',FURD='#383542',FURL='#64606f';
+function drawCat(g){const c=cat,r=G.rank;g.save();g.translate(c.x,c.y);
+ if(!c.air)E(g,0,1,74,7,'#0003');g.scale(c.sx,c.sy);
+ const br=Math.sin(time*2)*1.2,sw=Math.sin(time*(c.sleep?.9:1.7))*14;
+ g.lineCap='round';g.strokeStyle=FURD;g.lineWidth=19;g.beginPath();g.moveTo(-48,-14);g.bezierCurveTo(-88,-4,-100,20,-90+sw*.4,52);g.quadraticCurveTo(-84+sw*.7,72,-68+sw,66);g.stroke();
+ g.strokeStyle='#fff';g.lineWidth=14;g.beginPath();g.moveTo(-76+sw*.85,69);g.lineTo(-68+sw,66);g.stroke();
+ const body=()=>{g.beginPath();g.moveTo(-60,0);g.bezierCurveTo(-84,-62,-52,-128-br,0,-128-br);g.bezierCurveTo(52,-128-br,84,-62,60,0);g.closePath()};
+ const hs=c.sleep;g.save();g.scale(1+hs*.22,1-hs*.27);
+ g.fillStyle=FUR;body();g.fill();g.save();body();g.clip();E(g,64,-50,34,90,FURD);E(g,0,-50,31,58,'#fff');E(g,12,-46,22,56,'#e9e6ee');E(g,-4,-52,27,56,'#fff');
+ if(r>=4){const jk=r>=6?'#1d1119':'#28304f';g.fillStyle=jk;g.beginPath();g.moveTo(-90,10);g.lineTo(-90,-130);g.lineTo(-20,-130);g.lineTo(-10,-52);g.lineTo(-14,10);g.fill();g.beginPath();g.moveTo(90,10);g.lineTo(90,-130);g.lineTo(20,-130);g.lineTo(10,-52);g.lineTo(14,10);g.fill();
+  P(g,[[-34,-118],[-16,-118],[-9,-54],[-34,-84],[-26,-92]],r>=6?'#3b2a37':'#3d486f');P(g,[[34,-118],[16,-118],[9,-54],[34,-84],[26,-92]],r>=6?'#3b2a37':'#3d486f');E(g,-19,-30,3,3,'#d9b23c');E(g,-19,-46,3,3,'#d9b23c');P(g,[[30,-76],[46,-79],[44,-66],[31,-64]],'#ffd23f')}
+ g.restore();
+ /* paws */
+ E(g,-24,-6,19,10,'#fff');L(g,[[-29,-3],[-29,-7]],'#b9b3c0',2);L(g,[[-20,-3],[-20,-7]],'#b9b3c0',2);
+ if(!c.paw){E(g,24,-6,19,10,'#f4f2f6');L(g,[[20,-3],[20,-7]],'#b9b3c0',2);L(g,[[29,-3],[29,-7]],'#b9b3c0',2)}
+ /* neckwear */
+ if(r>=1){P(g,[[-9,-116],[9,-116],[6,-104],[-6,-104]],'#1a36a8');P(g,[[-6,-104],[6,-104],[12,-60],[0,-46],[-12,-60]],'#2446d8');P(g,[[-9,-84],[9,-92],[10,-85],[-10,-77]],'#ffd23f')}
+ else{L(g,[[-24,-118],[-2,-66],[2,-66],[24,-118]],'#ff6a45',4);R(g,-15,-68,30,38,3,'#fff');g.strokeStyle='#b9b3c0';g.lineWidth=1.500;g.strokeRect(-14.500,-67.500,29,37);E(g,0,-54,7,6,FUR);P(g,[[-6,-56],[-6,-63],[-1,-59]],FUR);P(g,[[6,-56],[6,-63],[1,-59]],FUR);R(g,-10,-42,20,3,1,INK);R(g,-7,-37,14,2.500,1,'#a59eae')}
+ if(r>=6){g.strokeStyle='#ffd23f';g.lineWidth=9;g.beginPath();g.ellipse(0,-119,34,9,0,.15,Math.PI-.15);g.stroke()}
+ if(r===5||r===6){P(g,[[-44,-86],[-30,-86],[-33,-68],[-41,-68]],'#ff6a45');E(g,-37,-61,10,10,'#ffd23f');E(g,-37,-61,6,6,'#e0a91a')}
+ g.restore();
+ /* head */
+ const lk=c.look*7,hy=-158-br+c.up*-6+hs*34;g.translate(lk*.8+hs*10,hy);g.rotate(c.look*.035+hs*.12);
+ const ear=(m)=>{g.save();g.scale(m,1);g.fillStyle=m>0?FURD:FUR;g.beginPath();g.moveTo(16,-36);g.quadraticCurveTo(34,-66,51,-70);g.quadraticCurveTo(62,-40,57,-10);g.closePath();g.fill();P(g,[[28,-38],[46,-58],[51,-26]],'#e9a3a9');g.restore()};ear(-1);ear(1);
+ E(g,0,0,64,49,FUR);g.save();g.beginPath();g.ellipse(0,0,64,49,0,0,TAU);g.clip();E(g,58,10,30,60,FURD);R(g,-4,-50,8,20,4,FURD);R(g,-20,-48,7,15,3,FURD);R(g,13,-48,7,15,3,FURD);
+ g.fillStyle='#fff';g.beginPath();g.moveTo(lk*.4,-20);g.quadraticCurveTo(12+lk*.4,4,36,18);g.quadraticCurveTo(26,56,0,56);g.quadraticCurveTo(-26,56,-36,18);g.quadraticCurveTo(-12+lk*.4,4,lk*.4,-20);g.fill();g.restore();
+ /* eyes */
+ const blink=(time%4.300)<.13&&!c.paw,lid=c.sleep>.5||blink?1:c.lid;
+ for(const m of[-1,1]){g.save();g.translate(m*27+lk*.7,-3);if(lid>=1){g.strokeStyle=INK;g.lineWidth=4;g.beginPath();g.arc(0,-5,13,.35,Math.PI-.35);g.stroke()}
+  else{g.beginPath();g.ellipse(0,0,16.500,14.500,0,0,TAU);g.fillStyle='#e6e86f';g.fill();g.save();g.clip();E(g,c.look*7.500,1.500,c.up?7:5,12,INK);E(g,c.look*7.500-2.500,-1+lid*7,1.900,2.200,'#fff');g.fillStyle=FURL;g.fillRect(-20,-16,40,29*lid);g.restore();L(g,[[-16.500,-14.500+29*lid],[16.500,-14.500+29*lid]],INK,3.500)}g.restore()}
+ /* nose and mouth */
+ P(g,[[-7+lk*.7,12],[7+lk*.7,12],[lk*.7,20]],'#e58a93');L(g,[[lk*.7,20],[lk*.7,26],[-9+lk*.7,30]],INK,2.500);L(g,[[lk*.7,26],[9+lk*.7,30]],INK,2.500);
+ for(const m of[-1,1]){L(g,[[m*34,19],[m*78,13]],'#fff',1.800);L(g,[[m*34,25],[m*77,27]],'#fff',1.800)}
+ if(r>=2){g.strokeStyle=INK;g.lineWidth=4;for(const m of[-1,1]){g.beginPath();g.roundRect(m*27+lk*.7-21,-19,42,33,12);g.stroke()}L(g,[[-6+lk*.7,-5],[6+lk*.7,-5]],INK,4)}
+ if(r===3||r===4){g.strokeStyle='#1d1119';g.lineWidth=7;g.beginPath();g.arc(0,0,66,-2.700,-.44);g.stroke();E(g,-62,2,10,15,'#1d1119');L(g,[[-62,14],[-46,38],[-22,38]],'#1d1119',4);E(g,-20,38,6,4.500,'#ff6a45')}
+ g.restore();
+ if(c.dot){E(g,c.x+22,c.y-70,9,9,'#ff2a2a66');E(g,c.x+22,c.y-70,5,5,'#ff2a2a')}
+ if(c.sleep>.9)for(let i=0;i<3;i++){const p=(time*.35+i/3)%1;g.globalAlpha=1-p;T(g,'z',c.x+80+p*40+Math.sin(p*7)*6,c.y-110-p*80,18+p*18,'#fff');g.globalAlpha=1}}
+function drawPaw(g){const c=cat;if(!c.paw)return;const x0=c.x+40,y0=c.y-66;g.strokeStyle=G.rank>=6?'#1d1119':G.rank>=4?'#28304f':FURD;g.lineWidth=25;g.lineCap='round';g.beginPath();g.moveTo(x0,y0);g.quadraticCurveTo((x0+c.paw[0])/2,Math.min(y0,c.paw[1])-20,c.paw[0]-16,c.paw[1]);g.stroke();E(g,c.paw[0]-6,c.paw[1],17,14,'#fff');L(g,[[c.paw[0]+3,c.paw[1]-4],[c.paw[0]+8,c.paw[1]-4]],'#b9b3c0',2);L(g,[[c.paw[0]+3,c.paw[1]+4],[c.paw[0]+8,c.paw[1]+4]],'#b9b3c0',2)}
+function drawMgr(g){const m=MG[mgr.who];if(mgr.x<-110)return;g.save();g.translate(mgr.x,DY+20);const n=Math.sin(time*9)*4*mgr.nod;
+ R(g,-46,-132,92,150,[34,34,0,0],m.top);g.save();g.beginPath();g.roundRect(-46,-132,92,150,[34,34,0,0]);g.clip();g.fillStyle='#0002';g.fillRect(16,-132,40,160);g.restore();P(g,[[-14,-132],[14,-132],[0,-96]],'#fff');if(m.st!==1&&m.st!==3)P(g,[[-5,-130],[5,-130],[6,-104],[0,-94],[-6,-104]],'#ffd23f');
+ g.translate(0,-164+n);g.rotate(n*.01);
+ if(m.st===1){E(g,0,-4,40,42,m.hair);R(g,-40,-6,80,42,12,m.hair)}if(m.st===3){E(g,0,-46,18,16,m.hair)}
+ R(g,-10,20,20,18,2,m.skin);E(g,0,0,31,35,m.skin);
+ g.save();g.beginPath();g.ellipse(0,0,31.500,35.500,0,0,TAU);g.clip();if(m.st===0){R(g,-34,-40,68,20,0,m.hair)}else if(m.st===2){R(g,-34,-40,68,12,0,m.hair);R(g,-34,-30,8,30,0,m.hair);R(g,26,-30,8,30,0,m.hair)}else{E(g,-14,-32,36,19,m.hair)}g.restore();
+ E(g,4,-2,3.200,4,INK);E(g,22,-2,3.200,4,INK);L(g,[[-2,-13],[8,-14]],INK,3);L(g,[[18,-14],[27,-12]],INK,3);if(m.st!==0)L(g,[[6,17],[18,17]],'#7a3b32',3);else L(g,[[3,12],[12,9],[21,12]],m.hair,6);
+ if(mgr.nod>.1&&m.st!==0)E(g,13,17,5,2+Math.abs(Math.sin(time*11))*3,'#7a3b32');
+ g.restore();
+ g.save();g.translate(mgr.x+22,DY-52);g.rotate(-.12);R(g,-24,-32,50,64,3,'#8a5a30');R(g,-20,-26,42,54,1,'#fff');lines(g,-15,-18,32,5,8);R(g,-9,-37,20,9,2,'#b9b3c0');E(g,-20,26,11,9,m.skin);const w=mgr.write?Math.sin(time*22)*6:0;L(g,[[14+w,4],[30+w,-14]],'#2446d8',4);E(g,30+w,-12,9,9,m.skin);g.restore()}
+function drawDog(g){if(dog.x>740)return;g.save();g.translate(dog.x,DY+100);const b=Math.abs(Math.sin(time*7))*4*dog.wag;
+ g.strokeStyle='#b06f32';g.lineWidth=13;g.lineCap='round';g.beginPath();g.moveTo(36,-20);g.quadraticCurveTo(66,-40,62+Math.sin(time*13)*14*(dog.wag+.3),-72);g.stroke();
+ R(g,-40,-110,84,170,[36,36,0,0],'#d28f49');R(g,18,-104,26,164,[0,30,0,0],'#b06f32');R(g,-22,-86,38,146,[18,18,0,0],'#fbe9cf');P(g,[[-10,-88],[8,-88],[6,-76],[-8,-76]],'#9c2609');P(g,[[-8,-76],[6,-76],[10,-40],[-1,-28],[-12,-40]],'#d63a17');
+ g.translate(-4,-140-b);E(g,0,0,46,42,'#d28f49');E(g,-46,2,15,36,'#7a4720');E(g,46,2,15,36,'#7a4720');E(g,-4,-4,14,38,'#fbe9cf');E(g,-10,16,30,21,'#fbe9cf');E(g,-14,6,11,8,INK);E(g,-26,-12,5,6.500,INK);E(g,12,-12,5,6.500,INK);E(g,-27.500,-14,1.800,1.800,'#fff');E(g,10.500,-14,1.800,1.800,'#fff');
+ if(dog.paper){g.save();g.translate(-22,34);g.rotate(-.12);R(g,-44,-14,76,48,2,'#fffaf0');T(g,'OFFER',-6,10,15,INK);g.restore();R(g,-34,14,46,9,5,'#fbe9cf')}else{L(g,[[-14,14],[-14,21],[-28,25]],INK,3);L(g,[[-14,21],[0,25]],INK,3);if(dog.wag)R(g,-20,24,14,20,[0,0,7,7],'#f2849a')}
+ g.restore()}
+function windowAt(g,x,y,w,h,r){R(g,x-9,y-9,w+18,h+18,3,r>=5?'#e4c25a':'#fff');g.save();g.beginPath();g.rect(x,y,w,h);g.clip();const night=r>=6,sk=g.createLinearGradient(0,y,0,y+h);sk.addColorStop(0,night?'#141a4a':'#7fcbe8');sk.addColorStop(1,night?'#5a3f8f':'#d9f0f2');g.fillStyle=sk;g.fillRect(x,y,w,h);
+ if(night){E(g,x+w*.72,y+34,20,20,'#fff3c4');for(let i=0;i<14;i++)E(g,x+(i*53)%w,y+(i*37)%(h*.6),1.500,1.500,'#fff')}else for(let i=0;i<2;i++){const c=x+((time*5+i*130)%(w+100))-50,yy=y+34+i*34+r*4;E(g,c,yy,30,9,'#fff');E(g,c+12,yy-8,16,11,'#fff')}
+ const base=y+h+r*13-14;for(let l=0;l<2;l++)for(let i=0;i<14;i++){const bw=26+(i*13%17),bh=(l?46:86)+((i*47+l*31)%64),bx=x-40+i*32+l*13;R(g,bx,base-bh,bw,bh+200,0,night?(l?'#0d1035':'#232a66'):(l?'#5f86a8':'#9cc3d6'));if(l)for(let q=0;q<6;q++)R(g,bx+5+(q%2)*10,base-bh+8+(q/2|0)*13,5,7,0,night?((i+q)%3?'#ffd23f':'#1c2157'):'#a9cbdc')}
+ g.restore();R(g,x+w/2-3,y,6,h,0,r>=5?'#e4c25a':'#fff');R(g,x-15,y+h+8,w+30,9,2,r>=5?'#c9a227':'#e9e4ec')}
+function frameAt(g,x,y,i,s=1){g.save();g.translate(x,y);g.scale(s,s);R(g,3,4,46,56,2,'#0003');R(g,0,0,46,56,2,i%2?'#d9b23c':'#6e3b22');R(g,5,5,36,46,0,['#ffd23f','#bfe3f2','#f7b7c6','#9fd8c8','#ff9d80','#c6b5ee'][i%6]);P(g,[[11,24],[13,11],[21,18]],FUR);P(g,[[35,24],[33,11],[25,18]],FUR);E(g,23,26,14,11,FUR);E(g,23,31,7,6,'#fff');L(g,[[15,25],[19,25]],'#e6e86f',2.500);L(g,[[27,25],[31,25]],'#e6e86f',2.500);R(g,8,42,30,6,0,'#fff');R(g,12,44,22,2,0,INK);g.restore()}
+function draw(){const g=cx,rk=RANKS[G.rank],r=G.rank;g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle=rk.wall;g.fillRect(0,0,vw,vh);
+ g.translate(ox+(shake?Math.sin(time*70)*shake:0),oy+(shake?Math.cos(time*83)*shake*.7:0));g.scale(S,S);
+ /* light plane on the wall */
+ g.save();g.globalAlpha=.1;P(g,[[viewL-20,viewT-20],[viewL+(viewR-viewL)*.55,viewT-20],[viewL+(viewR-viewL)*.3,460],[viewL-20,460]],'#fff');g.restore();
+ if(r===0){R(g,viewL-20,28,viewR-viewL+40,15,0,'#a3906a');R(g,viewL-20,28,viewR-viewL+40,5,0,'#b8a57c');R(g,470,28,15,440,0,'#a3906a');R(g,464,150,27,12,2,'#8a7853');R(g,335,72,96,112,2,'#fffaf0');T(g,'WINDOW',383,122,17,INK);T(g,'(coming soon)',383,142,11,'#6b5d43',500);for(const X of[-330,760])if(X+150>viewL&&X<viewR){for(let k=0;k<4;k++)R(g,X,240+k*56,130,52,3,k%2?'#8f8a99':'#a09bab'),R(g,X+48,256+k*56,34,7,3,'#5f5a6a')}}
+ else{windowAt(g,330,40,190,170,r);if(viewL<-150)windowAt(g,-330,40,230,190,r);if(viewR>760)windowAt(g,740,40,230,190,r)}
+ const fy=Math.max(16,viewT+12);for(let i=0;i<r;i++)frameAt(g,66+i*41,Math.min(fy,20),i,.76);
+ /* floor */
+ R(g,viewL-20,440,viewR-viewL+40,120,0,r>=5?'#4a2338':r>=3?'#59496b':'#6b7285');g.fillStyle='#0002';g.fillRect(viewL-20,440,viewR-viewL+40,9);R(g,viewL-20,428,viewR-viewL+40,13,0,r>=5?'#e4c25a':'#fff9');
+ if(viewR>720){const X=690;R(g,X,300,96,150,3,r>=5?'#3b2418':'#7b8494');for(let k=0;k<3;k++){R(g,X+7,308+k*45,82,39,2,r>=5?'#54301f':'#8f98a8');R(g,X+36,322+k*45,24,6,3,'#22121d')}E(g,X+48,290,26,12,'#d9713f');for(let k=0;k<7;k++)L(g,[[X+48,286],[X+48+(k-3)*15,250-(3-Math.abs(k-3))*10]],k%2?'#2f8a4a':'#47a85c',8)}
+ if(viewL<-90){const X=-190;R(g,X,320,66,130,4,'#e9e4ec');R(g,X+44,320,22,130,[0,4,4,0],'#cbc3d1');R(g,X+6,236,54,86,[16,16,6,6],'#9bd7f0');R(g,X+40,240,20,80,[0,14,4,0],'#7ec1de');R(g,X+14,346,14,9,1,'#d63a17')}
+ drawMgr(g);
+ /* desk */
+ const dk=rk.desk,m=r===6;E(g,250,FLOOR-10,235,14,'#0003');R(g,58,DY+14,382,128,2,dk);g.fillStyle='#0000002e';g.fillRect(58,DY+14,382,128);g.fillStyle='#0002';g.fillRect(58,DY+14,382,14);
+ if(r===0){R(g,82,DY+14,334,130,0,'#565c6b');R(g,82,DY+14,334,60,0,'#3f4452');R(g,58,DY+14,12,130,0,'#7b7b85');R(g,428,DY+14,12,130,0,'#7b7b85')}else{g.strokeStyle=m||r===5?'#d9b23c':'#0003';g.lineWidth=3;g.strokeRect(74,DY+40,88,88);g.strokeRect(336,DY+40,88,88)}
+ R(g,48,DY,402,16,3,dk);R(g,48,DY,402,5,[3,3,0,0],'#fff5');if(m)for(let i=0;i<6;i++)L(g,[[80+i*62,DY+4],[100+i*62,DY+11]],'#cbc3d1',1.500);
+ const tw=rk.t.length*8.600+34;R(g,250-tw/2,DY+50,tw,38,3,r>=4?'#d9b23c':'#fff');T(g,'CLIVE',250,DY+66,13,INK);T(g,rk.t,250,DY+81,13,INK,600);
+ /* object, cat, dog */
+ const oDraw=()=>{if(!ob.on)return;g.save();g.translate(ob.x,ob.y);if(ob.a){g.translate(0,-30);g.rotate(ob.a);g.translate(0,30)}g.scale(ob.sx,ob.sy);if(!ob.a&&ob.y===DY)E(g,0,0,50,6,'#0003');OBJ[ob.id](g);g.restore()};
+ if(cat.x>CX+30&&!cat.inbox){oDraw();drawCat(g)}else{drawCat(g);oDraw()}
+ for(const p of puffs){g.globalAlpha=.6*(1-p.t/.6);E(g,p.x,p.y,p.r*(1+p.t*2),p.r*(.7+p.t),'#fff');g.globalAlpha=1}
+ for(const b of bits){g.save();g.translate(b.x,b.y);g.rotate(b.a);if(b.still&&b.fl)g.scale(1,.7);g.drawImage(b.c,-b.w/2,-b.h/2,b.w,b.h);g.restore()}
+ drawPaw(g);drawDog(g)}
+function size(){const b=$('scene').getBoundingClientRect();vw=Math.max(1,b.width);vh=Math.max(1,b.height);dpr=Math.min(2,devicePixelRatio||1);cv.width=vw*dpr;cv.height=vh*dpr;S=Math.min(vw/600,vh/525);if(vh/S>620)S=Math.min(vw/548,vh/525);ox=(vw-548*S)/2-(S*548>=vw-1?8*S:(-2*S));oy=vh-525*S;viewL=-ox/S;viewR=(vw-ox)/S;viewT=-oy/S;draw()}
+const ro=new ResizeObserver(size);ro.observe($('scene'));
+let last=0;function loop(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;if(!document.hidden){for(let i=0;i<fast;i++)step(dt);idleTick(dt);draw()}requestAnimationFrame(loop)}
+
+/* ---------- acting ---------- */
+async function arrive(id){Object.assign(ob,{on:true,id,x:OX,y:DY-330,a:0,sx:1,sy:1});await tween(calm?120:330,t=>ob.y=DY-330*(1-t),inn);ob.y=DY;SND.land();if(id!=='dot')puff(OX,DY,5);cat.look=1;await tween(130,t=>ob.sy=1-.12*Math.sin(t*Math.PI))}
+async function doKnock(k,id){const y=id==='dot'?DY-8:DY-30,hw={water:26,trophy:26,mug:32,calc:34,ball:34,client:30,lamp:26,dot:12,printer:60,keys:60,laptop:62}[id]||44,reach=()=>[ob.x-hw,y];
+ cat.look=1;cat.paw=[cat.x+60,y];const p0=cat.paw[0];await tween(260,t=>{cat.paw=[p0+(ob.x-hw-p0)*t,y-Math.sin(t*Math.PI)*24]},outt);SND.tap();
+ await tween(110,t=>{ob.x=OX+13*t;cat.paw=reach()});cat.look=0;cat.up=1;cat.lid=.3;await wait(430);SND.tap();
+ await tween(110,t=>{ob.x=OX+13+17*t;cat.paw=reach()});await wait(380);SND.whoosh();
+ const x1=ob.x;await tween(190,t=>{ob.x=x1+(EDGE-x1)*t;cat.paw=[Math.min(ob.x-hw,cat.x+205),y]},inn);
+ cat.look=1;await tween(210,t=>{ob.a=.42*t;ob.x=EDGE+16*t},outt);
+ const px=cat.paw[0];tween(240,t=>cat.paw=t>=1?null:[px+(cat.x+60-px)*t,y]);
+ const a0=ob.a,x2=ob.x,s=k==='dot'?0:1;await tween(400,t=>{ob.x=x2+52*t;ob.y=DY+(FLOOR-DY)*t*t;ob.a=a0+t*1.500*s});
+ cat.up=0;cat.lid=.42;SND.crash(k);
+ if(k==='dot'){ob.on=false}
+ else if(k==='soft'||k==='bounce'||k==='fetch'){thump(k==='soft'?5:3);puff(ob.x,FLOOR,8);if(k==='soft'){const a1=ob.a,xa=ob.x,xb=Math.min(xa,viewR-92);await tween(260,t=>{ob.x=xa+(xb-xa)*t;ob.y=FLOOR+4-Math.sin(t*Math.PI)*26;ob.a=a1+(1.570-a1)*t})}else if(k==='bounce'){for(const h of[90,54,24]){SND.boing();const xx=ob.x;await tween(230+h,t=>{ob.y=FLOOR-Math.sin(t*Math.PI)*h;ob.x=xx+(viewR<620?-14:16)*t;ob.a+=.05})}ob.a=0}
+  else{ob.on=false;SND.boing();await tween(300,t=>dog.x=505+Math.sin(t*Math.PI)*24);dog.paper=true;dog.wag=1}
+  }
+ else{thump(k==='paper'?3:9);puff(ob.x,FLOOR,10);shatter(id,ob.x,FLOOR-10,ob.a,k);ob.on=false}
+ await wait(350);cat.look=.1}
+async function doSit(k,id){cat.look=1;await tween(170,t=>{cat.sy=1-.14*t;cat.sx=1+.07*t},outt);cat.air=1;const x0=cat.x,h={dot:0,box:16,contract:18,offer:18,report:22,keys:16,lunch:17,printer:46,hq:42}[id]??25,y1=DY-h;
+ await tween(400,t=>{cat.x=x0+(OX-x0)*t;cat.y=DY+(y1-DY)*t-Math.sin(t*Math.PI)*105;cat.sy=1+.08*Math.sin(t*Math.PI);cat.sx=1-.04*Math.sin(t*Math.PI)});
+ cat.air=0;SND.squash();thump(4);puff(OX,DY,10);cat.look=0;const q=id==='dot'?1:id==='box'?.72:id==='printer'?.62:id==='hq'?.48:.34,wide=id==='box'?.1:.4;cat.inbox=id==='box';if(id==='dot'){ob.on=false;cat.dot=1}
+ await tween(240,t=>{const e=1-Math.pow(1-t,3)+Math.sin(t*9)*.08*(1-t);ob.sy=1+(q-1)*e;ob.sx=1+wide*e;cat.sy=1-.17*Math.sin(t*Math.PI);cat.sx=1+.1*Math.sin(t*Math.PI)});cat.sx=cat.sy=1;
+ if(id==='box')await tween(240,t=>cat.y=y1+(DY-y1)*t);
+ cat.lid=.62;SND.purr();await wait(320)}
+async function goHome(){cat.lid=.42;cat.dot=0;if(cat.x!==CX){const x0=cat.x,y0=cat.y;cat.air=1;const was=ob.on;await tween(300,t=>{cat.x=x0+(CX-x0)*t;cat.y=y0+(DY-y0)*t-Math.sin(t*Math.PI)*60;if(was){ob.y=DY+t*t*180;ob.al=1-t}});cat.air=0;SND.tap()}cat.inbox=false;cat.x=CX;cat.y=DY;ob.on=false}
+const enter=who=>{mgr.who=who;return tween(320,t=>mgr.x=-120+(viewL<-60?142:viewL>0?166:148)*t,outt)};
+const leave=()=>{const x=mgr.x;mgr.nod=mgr.write=0;return x<-110?wait(1):tween(200,t=>mgr.x=x+(-130-x)*t,inn)};
+
+/* ---------- flow ---------- */
+const hud=()=>{const r=RANKS[G.rank];$('rank').textContent=r.t;$('floor').textContent=r.f+(mode==='title'||mode==='end'||G.end||!r.need?'':`, ${r.need-G.step<1?'review is due':r.need-G.step===1?'review in 1 task':'review in '+(r.need-G.step)+' tasks'}`);$('price').textContent=G.price.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})};
+const keys=m=>{$('knock').hidden=$('sit').hidden=m!=='choose'&&m!=='act';$('knock').disabled=$('sit').disabled=m!=='choose';$('go').hidden=m==='choose'||m==='act';$('other').hidden=true};
+const say=h=>{$('text').innerHTML=h;$('panel').scrollTop=0};
+const getTask=()=>G.rank===6?FINALS[G.fin||(G.fin=G.k+G.s===0?'printer':G.k/(G.k+G.s)>=.6?'hq':G.k/(G.k+G.s)<=.4?'printer':'dog')]:TASKS.find(t=>t.id===G.deck[G.at??(G.at=0)]);
+async function nextTask(){busy=true;mode='play';task=getTask();hud();save();keys('act');say(`<h2>${esc(task.n)}</h2><p>${esc(task.b)}</p>`);
+ await Promise.all([leave(),goHome()]);if(G.rank===6&&G.fin==='dog'&&dog.x>740)await tween(500,t=>dog.x=760-255*t,outt);await arrive(task.id);idle=0;nudged=false;keys('choose');busy=false}
+async function act(w){if(busy||mode!=='play')return;busy=true;keys('act');wake();const r=w==='Z'?NOTHING[Math.min(2,G.z)]:task[w];
+ if(w==='K'){G.k++;await doKnock(task.k,task.id)}else if(w==='S'){G.s++;await doSit(task.k,task.id)}else{G.z++;cat.look=0;await tween(300,t=>cat.lid=.42+.4*t);await wait(500)}
+ if(w==='S'&&task.id==='offer')dog.wag=1;
+ G.price*=rnd(1.18,1.62);await enter(r[1]);mgr.nod=1;mgr.write=1;hud();$('price').animate?.([{color:'#7df0a8',transform:'scale(1.25)'},{color:'#fff',transform:'none'}],calm?1:600);
+ say(`<h2>${esc(task.n)}</h2><p>${esc(r[0])}</p><blockquote>“${esc(r[2])}”<cite>${esc(MG[r[1]].n)}</cite></blockquote>`);
+ mode='result';G.end=r[3]||(G.z>=3?'nap':null);if(!G.end){G.step++;G.at++}save();hud();fast=1;
+ $('go').textContent=G.end?'Read the announcement':G.step>=RANKS[G.rank].need?'Attend performance review':'Carry on';keys('go');focusGo();busy=false;setTimeout(()=>{mgr.write=0;mgr.nod=0},2600)}
+const focusGo=()=>{if(matchMedia('(hover:hover)').matches)$('go').focus({preventScroll:true})};
+function review(){mode='review';const v=REVIEWS[G.rank],to=RANKS[G.rank+1],k=G.k>=G.s;
+ $('review').innerHTML=`<div class="paper"><h2>${v.h}</h2><p class="sub">Employee: Clive. Position: ${RANKS[G.rank].t}.<br>Items knocked off: ${G.k}. Items sat on: ${G.s}.</p><dl>${v.r.map(([a,b,n])=>`<dt><b>${a}</b><span>${b}</span></dt><dd><i style="width:${n}%"></i></dd>`).join('')}</dl><p>${k?v.K:v.S}</p><div class="stamp">Promoted to ${to.t}</div><p class="perk">${v.p}</p><button id="accept">${G.rank===5?'Take the penthouse':'Accept without comment'}</button></div>`;
+ $('review').hidden=false;$('app').classList.add('rev');$('review').scrollTop=0;SND.stamp();SND.chime();
+ $('accept').onclick=()=>{if(mode!=='review')return;SND.tap();G.rank++;G.step=0;bits=[];ob.on=false;cat.x=CX;cat.y=DY;cat.dot=0;cat.inbox=false;mgr.x=-130;$('review').hidden=true;$('app').classList.remove('rev');nextTask()};if(matchMedia('(hover:hover)').matches)$('accept').focus({preventScroll:true})}
+const HINT={retire:'Nobody has yet sat on nearly everything and seen it through.',paperless:'Somebody who sits all day could still knock one last thing down.',clear:'Nobody has yet cleared every desk, right to the end.',big:'Somebody who knocks everything over could still sit down once.',dog:'A cat who does a little of both may be visited by a dog.',merge:'It is possible to sit on a dog’s paperwork.',nap:'Nobody has yet tried doing nothing at all.'};
+const fileList=()=>{const left=ENDK.filter(e=>!found.includes(e));return `<p class="note">Announcements on file: ${found.length} of ${ENDK.length}. ${left.length?HINT[left[Math.random()*left.length|0]]:'There is nothing further. Clive is satisfied.'}</p>`};
+async function ending(){mode='end';busy=true;const e=ENDS[G.end];if(!found.includes(G.end)){found.push(G.end);store('cat-eotm-endings',found)}save();hud();keys('go');SND.end();leave();
+ say(`<h2>${e[0]}</h2><p>${e[1]}</p><p id="stats"><span>Final title <b>${RANKS[G.rank].t}</b></span><span>Knocked off <b>${G.k}</b></span><span>Sat on <b>${G.s}</b></span>${G.z?`<span>Ignored <b>${G.z}</b></span>`:''}</p>${fileList()}`);
+ $('go').textContent='Hire Clive again';
+ if(['retire','big','merge','nap'].includes(G.end)){if(G.end==='nap')ob.on=false;await tween(900,t=>{cat.sleep=t;cat.lid=.6},io)}busy=false}
+function start(g){wake();G=g;bits=[];Object.assign(cat,{x:CX,y:DY,sleep:0,dot:0,paw:null,lid:.42,look:.2,inbox:false});Object.assign(dog,{x:760,paper:false,wag:0});ob.on=false;
+ if(G.end){mode='result';ending();return}if(G.rank<6&&G.step>=RANKS[G.rank].need){hud();review();return}nextTask()}
+$('go').onclick=()=>{if(busy)return;if(mode==='title'){start(resume||fresh())}else if(mode==='end')start(fresh());else if(mode==='result'){SND.tap();if(G.end)ending();else if(G.step>=RANKS[G.rank].need)review();else nextTask()}};
+$('other').onclick=()=>{if(!busy&&mode==='title')start(fresh())};
+$('knock').onclick=()=>act('K');$('sit').onclick=()=>act('S');
+$('scene').addEventListener('pointerdown',()=>{if(busy)fast=3});for(const ev of['pointerup','pointercancel'])addEventListener(ev,()=>fast=1);
+addEventListener('keydown',e=>{if(e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;if(mode==='play'&&!busy){if(e.key==='ArrowLeft'||e.key==='k'||e.key==='K')act('K');if(e.key==='ArrowRight'||e.key==='s'||e.key==='S')act('S')}});
+function idleTick(dt){if(mode!=='play'||busy)return;idle+=dt;if(idle>9&&!nudged){nudged=true;$('text').insertAdjacentHTML('beforeend',`<blockquote>${NUDGE[G.at%3||0]}</blockquote>`)}if(idle>25&&G.rank<6)act('Z')}
+
+/* ---------- open ---------- */
+let resume=null;
+function open(d){const hot=okGame(d?.G)?d.G:null,s=hot||store('cat-eotm-run');resume=okGame(s)&&(s.rank||s.step)?s:null;
+ if(resume){G=resume;$('go').textContent='Return to work';$('other').hidden=false}
+ if(found.length)$('text').insertAdjacentHTML('beforeend',`<p>Announcements on file: ${found.length} of ${ENDK.length}.</p>`);
+ hud();muteUI();Object.assign(ob,{on:true,id:'mug',x:OX,y:DY});size();requestAnimationFrame(loop);titleLoop()}
+/* on the title screen Clive tests the mug, without committing */
+async function titleLoop(){while(mode==='title'){await wait(1500);if(mode!=='title')break;cat.look=1;await wait(500);if(mode!=='title')break;cat.paw=[cat.x+60,DY-30];await tween(260,t=>{if(mode==='title')cat.paw=[265+(ob.x-32-265)*t,DY-30]});SND.tap();const x=ob.x,n=x>OX+40?OX:x+14;if(mode!=='title')break;await tween(140,t=>{if(mode==='title'){ob.x=x+(n-x)*t;cat.paw=[ob.x-32,DY-30]}});cat.look=0;await wait(1300);if(mode==='title')cat.paw=null}if(mode!=='result')cat.paw=busy?null:cat.paw}
+try{document.fonts?.ready.then(()=>draw())}catch(e){}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({G:mode==='end'||mode==='title'?null:G}));
+hot?.ready?hot.ready(open):open(hot?.data??{});
+}
+</script>
+</body>
+</html>

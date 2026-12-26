@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://eku279.github.io/silly/is-it-soup/">
+<title>Is It Soup?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Figtree:wght@400;500;600;700;800&family=UnifrakturCook:wght@700&display=swap">
+<style>
+:root{color-scheme:light;--red:#c9301f;--deep:#8f1a14;--ink:#2a0d10;--wood:#4b1d1a;--wood2:#6a2c22;--butter:#ffcf3f;--sea:#0f5a73;--paper:#fff;--soft:#6b4347}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--red);color:var(--ink);font:500 17px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+button{font:700 17px/1.15 Figtree,system-ui,sans-serif;color:var(--ink);border:0;border-radius:14px;min-height:54px;padding:12px 18px;cursor:pointer;background:#f3e4e1;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:active{transform:translateY(2px)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+h1,h2{font-family:Caprasimo,"Cooper Black",Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+#app{min-height:100%;display:grid;grid-template-rows:auto 1fr}
+#stage{position:relative;height:clamp(250px,44vh,390px);overflow:hidden;background:var(--red)}
+#scene{display:block;width:100%;height:100%;overflow:visible}
+#bar{position:absolute;inset:10px 12px auto;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;z-index:3}
+#bar button{pointer-events:auto;min-height:44px;min-width:44px;padding:8px 14px;font-size:15px;background:var(--deep);color:#fff;border-radius:12px}
+#bar button:focus-visible{outline-color:#fff}
+#panel{background:var(--paper);display:flex;flex-direction:column;padding:20px 20px 0}
+#body{display:grid;gap:12px;align-content:start;max-width:620px;width:100%;margin-inline:auto}
+#act{position:sticky;bottom:0;background:var(--paper);padding:14px 0 max(16px,env(safe-area-inset-bottom));display:grid;gap:10px;max-width:620px;width:100%;margin:auto auto 0;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#act .w{grid-column:1/-1}
+h1{font-size:clamp(46px,13vw,72px)}
+h2{font-size:clamp(30px,8.4vw,44px)}
+.meta{font-size:15px;color:var(--soft);font-weight:600}
+.dots{display:flex;gap:5px}
+.dots i{height:7px;flex:1;border-radius:9px;background:#eed9d5}
+.dots .s{background:var(--butter)}.dots .n{background:var(--sea)}.dots .now{background:var(--ink)}
+.say{font-size:19px;line-height:1.42}
+.out{font-weight:700}
+.note{color:var(--soft);font-size:16px}
+.law{background:var(--butter);padding:11px 14px;border-radius:12px;font-weight:600;font-size:16px;line-height:1.35}
+.fine{background:#fbe3de;padding:11px 14px;border-radius:12px;font-weight:600;font-size:16px;line-height:1.35}
+.soup{background:var(--butter);color:var(--ink)}
+.not{background:var(--sea);color:#fff}
+.big{font:400 25px/1.05 Caprasimo,"Cooper Black",Georgia,serif;min-height:72px}
+.dark{background:var(--ink);color:#fff}
+.obj{background:var(--red);color:#fff}
+button[disabled]{background:#eee3e1;color:#7d6265;cursor:default;transform:none}
+/* group mode */
+.G #body,.G #act{max-width:860px}
+.G h2{font-size:clamp(31px,4.6vw,60px)}
+.G #stage,.L #stage{height:clamp(200px,29vh,330px)}
+.G #body{gap:10px}
+.G .say{font-size:clamp(22px,3vw,36px);line-height:1.3;font-weight:600}
+.G .do{font-size:clamp(18px,2.3vw,27px);line-height:1.35}
+.G .meta,.G .note{font-size:clamp(17px,1.6vw,20px)}
+.G .law,.G .fine{font-size:clamp(18px,2.1vw,26px)}
+.G #act button{font-size:clamp(18px,1.8vw,23px);min-height:60px}
+.G #act .big{font-size:clamp(23px,2.8vw,36px);min-height:72px}
+.vote #act{grid-template-columns:4fr 4fr 3fr}.vote #act button{padding-inline:8px}
+.fr{display:grid;gap:8px}
+.fr p{padding:12px 16px;border-radius:14px;font-size:clamp(22px,2.5vw,32px);font-weight:700;line-height:1.25}
+u{text-decoration-thickness:3px;text-underline-offset:4px}
+#clock{font:400 clamp(34px,5vw,56px)/1 Caprasimo,Georgia,serif}
+/* certificate */
+.cert-on #stage{display:none}
+.cert-on #app{grid-template:1fr/1fr}
+.cert-on #panel{background:var(--red);padding:18px 14px 0}
+.cert-on #body{max-width:760px}
+.cert-on #act{background:var(--red);max-width:760px}
+.cert{background:#fff;padding:9px;box-shadow:0 10px 0 var(--deep)}
+.cert>div{border:3px double var(--deep);outline:1.5px solid var(--deep);outline-offset:3px;padding:24px clamp(14px,4vw,44px) 26px;text-align:center;display:grid;gap:14px;justify-items:center}
+.cert .bl{font:700 clamp(29px,8vw,48px)/1.05 UnifrakturCook,"Old English Text MT",Georgia,serif;color:var(--deep)}
+.cert h2{font-size:clamp(31px,8.4vw,52px)}
+.cert ul{margin:0;padding:0;list-style:none;display:grid;gap:5px;width:100%;text-align:left}
+.cert li{padding:7px 0;border-bottom:1px solid #ecd5d0;font-size:16px;line-height:1.35}
+.G .cert li{font-size:clamp(18px,2vw,23px)}
+.cert h3{margin:6px 0 0;font:700 17px/1.2 Figtree,sans-serif;text-align:left;width:100%}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+.tri div{font-size:14px;line-height:1.25;color:var(--soft)}
+.tri b{display:block;font:400 34px/1 Caprasimo,Georgia,serif;color:var(--ink)}
+.sig{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;text-align:left;font-size:14px;line-height:1.35}
+.sig svg{flex:none}
+@media(min-width:800px){
+ #app{grid-template:100vh/minmax(0,46fr) minmax(0,54fr)}
+ #stage,.G #stage,.L #stage{height:100vh;position:sticky;top:0}
+ #panel{min-height:100vh;padding:32px clamp(28px,4vw,72px) 0}
+ #body{margin-block:auto 0}#act{margin-block:12px auto}
+ .G #app{grid-template-columns:minmax(0,38fr) minmax(0,62fr)}
+ .cert-on #app{grid-template:auto/1fr}
+ .cert-on #panel{padding:30px 24px 0}.cert-on #body{margin-block:0}
+ .say{font-size:22px}
+}
+/* judge motion */
+#brow,#gavel,#face,#stamp,#lids,#mouth{transition:transform .25s}
+#gavel{transform-box:view-box;transform-origin:352px 236px;transform:rotate(28deg)}
+.hit #gavel{animation:hit .5s ease-in}
+@keyframes hit{0%{transform:rotate(28deg)}45%{transform:rotate(48deg)}75%{transform:rotate(-14deg)}100%{transform:rotate(28deg)}}
+.cross #brow{transform:translateY(7px)}
+.cross #blush{opacity:.55}
+.think #brow{transform:translateY(-6px)}
+.think #pupils{transform:translate(0,5px)}
+#pupils{transition:transform .3s}
+#blush{opacity:.12;transition:opacity .4s}
+.think #book{transform:none}
+#book{transform:translateY(120px);transition:transform .35s}
+#stamp{opacity:0;transform-box:fill-box;transform-origin:center;transform:rotate(-9deg) scale(1.7)}
+#stamp.on{opacity:1;transform:rotate(-9deg) scale(1);transition:transform .18s ease-in,opacity .08s}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app">
+ <section id="stage" aria-label="Courtroom">
+  <div id="bar"><button id="home">Leave court</button><button id="mute" aria-pressed="false">Sound off</button></div>
+  <svg id="scene" viewBox="0 34 400 390" role="img" aria-label="A judge in a long white wig sits at a high wooden bench. An exhibit is on display below him."></svg>
+ </section>
+ <section id="panel" aria-live="polite"><div id="body"></div><div id="act"></div></section>
+</main>
+<script>
+{
+/* ---------- drawing helpers. Every exhibit is 200 x 140, standing on y = 126 ---------- */
+const E=(x,y,a,b,f,o='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${o}/>`,
+R=(x,y,w,h,f,r=0,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${o}/>`,
+P=(d,f,o='')=>`<path d="${d}" fill="${f}" ${o}/>`,
+L=(d,c,w=4,o='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${o}/>`,
+sh=(w=70)=>E(100,127,w,7,'#d9a93a'),
+steam=(x=100,y=36)=>L(`M${x-18} ${y}q-8-9 0-17t0-17M${x} ${y-3}q-8-9 0-17t0-17M${x+18} ${y}q-8-9 0-17t0-17`,'#fff',5),
+bowl=(liq,top='',c='#fff',d='#dcd3d3')=>sh(52)+P('M32 62C34 104 66 124 100 124S166 104 168 62Z',c)+P('M118 122C150 114 166 92 168 62H150C148 92 138 112 118 122Z',d)+R(76,120,48,7,d,3)+E(100,62,68,17,c)+E(100,63,60,12.5,liq)+top,
+mug=(liq,c,d,top='')=>sh(48)+L('M140 62q28-2 26 20t-32 20',d,10)+P('M56 48H144V104Q144 124 124 124H76Q56 124 56 104Z',c)+P('M124 48H144V104Q144 124 124 124H112Q126 120 126 100Z',d)+E(100,48,44,10,c)+E(100,49,38,7.5,liq)+top,
+wave=(y,c,h=8)=>P(`M0 ${y}q12.5-${h} 25 0t25 0t25 0t25 0t25 0t25 0t25 0t25 0V140H0Z`,c),
+fish=(x,y,c,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${P('M-14 0Q0-13 16 0Q0 13-14 0Z',c)+P('M-11 0L-23-8V8Z',c)+E(8,-2,2,2,'#2a0d10')}</g>`,
+frame=x=>`<clipPath id="fr"><rect x="8" y="6" width="184" height="126" rx="10"/></clipPath><g clip-path="url(#fr)">${x}</g>`,
+face=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})">${E(-8,0,2.6,2.6,'#2a0d10')+E(8,0,2.6,2.6,'#2a0d10')+L('M-5 9H5','#2a0d10',2.4)}</g>`,
+person=(x,y,c,h)=>E(x,y+24,17,14,c)+E(x,y,11,12,c)+P(`M${x-12} ${y-1}q0-13 12-13t12 13q-12-7-24 0Z`,h);
+
+const ART={
+cereal:()=>bowl('#fffaf0',[[66,60],[82,66],[96,58],[112,66],[128,59],[142,64],[88,70],[118,72]].map(p=>E(...p,8,4.5,'#d98a2b')+E(...p,3,1.6,'#fffaf0')).join('')+L('M150 56L178 18','#8d9aa3',6)),
+sea:()=>frame(R(0,0,200,140,'#bfe6ee')+E(156,34,14,14,'#ffcf3f')+wave(62,'#2f93ad')+wave(80,'#1c7590')+wave(102,'#0f5a73')+fish(60,96,'#ff8a5c')+fish(132,118,'#ffcf3f',.8)+P('M96 58h40l-8 10h-24Z','#8f1a14')+P('M114 54V26l18 26Z','#fff')),
+sandwich:()=>sh(74)+P('M30 108Q100 92 170 108L164 122H36Z','#e8c48e')+P('M26 100Q60 112 84 102T132 104T176 98L172 90H28Z','#ffcf3f')+P('M24 90Q36 82 60 86T120 82T178 88L170 100Q140 94 110 98T30 100Z','#6faa45')+P('M22 88Q20 58 62 60Q98 74 138 58Q182 56 178 86Q140 76 100 86Q60 78 22 88Z','#f0d3a2')+L('M46 26l-6 16M84 16l-6 16M122 24l-6 16M160 14l-6 16M66 46l-4 10M142 44l-4 10','#2f93ad',5)+E(150,125,26,4,'#8fcbd8'),
+tea:()=>mug('#b5651d','#fff','#dcd3d3',L('M80 50q-8 22-2 32','#8d9aa3',2)+R(66,80,24,20,'#ffcf3f',3))+steam(),
+bath:()=>sh(78)+R(34,112,12,14,'#8d9aa3',3)+R(154,112,12,14,'#8d9aa3',3)+E(66,52,15,16,'#f2b69b')+P('M50 50q0-18 16-18t17 18q-16-8-33 0Z','#6a2c22')+face(67,52,.7)+E(138,58,14,8,'#f2b69b')+P('M14 62H186Q184 116 148 116H52Q16 116 14 62Z','#fff')+P('M150 62H186Q184 116 148 116H130Q154 106 150 62Z','#dcd3d3')+R(8,56,184,11,'#fff',5)+[52,72,90,150,166].map((x,i)=>E(x,56-(i%2)*4,11,8,'#e8f6fa')).join('')+E(112,50,12,8,'#ffcf3f')+E(120,41,7,7,'#ffcf3f')+P('M126 40l8 2-8 3Z','#e0602b')+E(121,40,1.4,1.4,'#2a0d10'),
+puddle:()=>E(100,112,86,20,'#8a6a5a')+E(98,109,78,16,'#6db7ca')+E(86,105,50,8,'#a8dbe6')+P('M82 104Q96 82 132 92Q122 114 82 104Z','#c9601f')+L('M74 107L122 95','#7a3212',2.5)+L('M40 30l-5 16M78 20l-5 16M120 32l-5 16M160 18l-5 16M58 58l-5 16M146 56l-5 16','#2f93ad',5),
+icecream:()=>E(100,116,82,12,'#f7a9b8')+E(88,112,48,7,'#ffd3dc')+P('M118 108L176 74L166 116Q140 120 118 108Z','#d98a2b')+L('M132 104l26 10M146 94l22 12M136 112l28-22','#a9601a',2.5)+P('M60 112Q58 78 88 78T122 108Q100 118 60 112Z','#f7a9b8')+E(84,72,8,8,'#c9301f')+L('M84 65q2-12 12-14','#4b1d1a',2.5)+face(88,96),
+coffee:()=>mug('#3b1a10','#0f5a73','#0a4357')+steam()+L('M80 48q20-6 40 2','#a86a3d',2),
+noodles:()=>sh(50)+P('M44 44H156L142 126H58Z','#c9301f')+P('M136 44H156L142 126H122Z','#8f1a14')+R(52,74,96,22,'#fff',0,'transform="skewX(0)"')+P('M50 74H152L148 96H54Z','#ffcf3f')+L('M70 85q8-8 15 0t15 0t15 0t15 0','#c9301f',4)+E(100,44,58,12,'#fff')+E(100,45,50,8.5,'#e9a83c')+L('M62 44q10-9 20 0t20 0t20 0t18 0','#fff0b8',4)+L('M120 42L172 4M128 44L184 12','#6a2c22',5),
+aquarium:()=>sh(80)+R(20,30,160,94,'#bfe6ee',6)+R(26,42,148,76,'#4db3cb')+R(26,108,148,12,'#e8c48e')+P('M118 110V70h8v7h8v-7h8v7h8v-7h8v40Z','#d85f86')+P('M133 110V96q6-9 11 0v14Z','#8f2c4c')+fish(62,62,'#ff8a5c')+fish(96,82,'#ffcf3f',.9)+fish(54,92,'#fff',.8)+`<g transform="matrix(-1 0 0 1 206 0)">${fish(52,56,'#c9301f',.8)}</g>`+L('M38 110q8-14 0-26t2-24M172 110q-6-10 0-20','#2d7d46',4)+R(16,24,168,9,'#2a0d10',4),
+choc:()=>mug('#5b2a17','#ffcf3f','#dba61e',[[78,46],[96,42],[112,48],[126,43],[90,51]].map(p=>R(p[0]-8,p[1]-7,15,12,'#fff',4)+R(p[0]-8,p[1]+1,15,4,'#ead9d9',2)).join(''))+steam(100,30),
+jelly:()=>sh(66)+E(100,122,74,8,'#fff')+P('M40 118Q46 44 66 38Q76 30 88 38Q100 28 112 38Q124 30 134 38Q154 44 160 118Q100 130 40 118Z','#e23b52')+P('M134 38Q154 44 160 118Q146 122 128 123Q136 70 122 35Z','#b41f3a')+L('M66 48Q56 74 54 104M88 46V112','#ff8b99',5)+face(98,80,1.2),
+snowman:()=>sh(56)+E(100,100,38,27,'#fff')+P('M116 124Q142 116 138 94Q134 78 124 78Q134 108 100 127Z','#d5e3ea')+E(100,54,25,24,'#fff')+R(72,30,56,7,'#2a0d10',2)+R(80,4,40,28,'#2a0d10',3)+R(80,22,40,7,'#c9301f')+E(91,48,3,3,'#2a0d10')+E(108,48,3,3,'#2a0d10')+P('M98 54L132 60L99 62Z','#f07a1f')+L('M92 70H106','#2a0d10',2.5)+E(100,88,3,3,'#2a0d10')+E(100,102,3,3,'#2a0d10')+L('M64 92L34 70M40 74l-2-12M136 92L166 72','#6a2c22',4.5),
+cloud:()=>frame(R(0,0,200,140,'#7cc4dc')+P('M40 100Q14 98 18 76Q22 58 44 60Q50 30 84 34Q104 14 130 32Q152 34 152 56Q182 56 182 78Q180 100 156 100Z','#fff')+P('M40 100Q24 99 19 86Q60 96 100 88T181 82Q178 100 156 100Z','#cfe2ea')+face(100,66,1.3)+L('M70 112v10M100 116v10M130 112v10','#fff',4)),
+empty:()=>bowl('#f0e7e7',L('M70 64q14 6 30 4','#d99a86',4)+L('M104 58q14 2 20 4','#d99a86',3)+L('M136 58L174 20','#8d9aa3',6)+E(132,61,12,5,'#8d9aa3')),
+sock:()=>E(100,122,70,9,'#8fcbd8')+P('M72 12H118V72Q120 82 142 90Q170 100 160 116Q152 126 122 120L84 106Q68 98 70 80Z','#8a7bb0')+P('M70 12H120V32H70Z','#fff')+R(71,42,48,8,'#ffcf3f')+R(70,58,50,8,'#ffcf3f')+P('M162 104Q164 126 140 123Q136 106 150 94Q160 98 162 104Z','#fff')+L('M54 60v8M48 84v8M144 60v8M152 74v6','#2f93ad',5),
+dishes:()=>sh(80)+R(140,8,10,44,'#8d9aa3')+L('M145 12H112V26','#8d9aa3',10)+P('M16 54H184L172 124H28Z','#8d9aa3')+P('M150 54H184L172 124H148Z','#6d7a84')+R(10,48,180,10,'#b9c3c9',4)+E(70,46,26,26,'#fff')+E(70,46,17,17,'#e7dfdf')+L('M116 48V18M108 18V30q8 6 16 0V18','#5b6770',4)+[34,52,72,92,108,130,150,168].map((x,i)=>E(x,50-(i%3)*3,13,10,i%2?'#fff':'#e1f3f8')).join(''),
+ketchup:()=>sh(34)+P('M84 28H116V40Q134 50 134 66V118Q134 126 126 126H74Q66 126 66 118V66Q66 50 84 40Z','#c9301f')+P('M116 40Q134 50 134 66V118Q134 126 126 126H114Q120 120 120 66Q120 50 108 40Z','#8f1a14')+R(82,10,36,20,'#fff',4)+R(66,70,68,34,'#fff')+E(100,87,13,12,'#c9301f')+L('M100 76v-4M94 77l6 2 6-2','#2d7d46',3),
+smoothie:()=>sh(36)+L('M108 50L130 4','#c9301f',7)+P('M62 44H138L126 126H74Z','#f49ab6')+P('M120 44H138L126 126H112Z','#db7396')+E(100,44,38,8,'#ffc7d8')+E(136,42,17,17,'#ffcf3f')+E(136,42,12,12,'#fff3b8')+L('M136 31V53M126 37l20 10M126 47l20-10','#ffcf3f',2.5)+face(94,82,1.2),
+fog:()=>frame(R(0,0,200,140,'#c8ccce')+P('M20 140V60H50V140M66 140V36H100V140M150 140V70H184V140','#aab0b4')+L('M126 126V62','#8d9499',5)+E(126,56,11,11,'#fff0b0')+R(-10,58,150,15,'#e1e4e5',8)+R(70,82,150,17,'#eceeee',8)+R(-10,104,170,18,'#e4e7e8',9)+R(110,34,110,12,'#dcdfe0',6)+R(90,124,140,16,'#f3f4f4',8)),
+porridge:()=>bowl('#d8cbb8',P('M50 62Q56 48 80 52Q100 42 122 50Q146 48 150 62Q130 74 100 74T50 62Z','#e6dccb')+face(98,59,.8)+L('M130 54V4','#a9601a',7),'#7a8b99','#5f7080'),
+paint:()=>sh(56)+L('M48 48Q100-14 152 48','#8d9aa3',4)+R(46,48,108,76,'#c4ccd1',5)+R(132,48,22,76,'#9aa6ad',5)+R(46,70,108,34,'#fff')+R(58,78,84,8,'#e8792b',4)+R(70,91,60,5,'#d6c9c9',2)+E(100,48,54,12,'#e4e9ec')+E(100,49,46,8.5,'#e8792b')+P('M62 54H76V78Q69 88 64 78Z','#e8792b')+P('M112 56H122V92Q117 100 112 92Z','#e8792b'),
+salad:()=>bowl('#d7c94a',P('M52 60Q46 40 66 42Q74 28 88 42Q100 30 110 44Q124 32 130 46Q152 42 146 60Q120 54 100 60T52 60Z','#6faa45')+L('M66 56q0-8 4-10M92 56q0-10 2-12M124 54q0-6 6-8','#3f7f2c',3)+E(110,62,10,6,'#c9301f')+E(78,65,9,4,'#a8d57c'),'#a9601a','#7a3f10')+L('M178 24q-12 8-12 24','#d7c94a',6),
+hottub:()=>sh(84)+person(56,40,'#c98a62','#2a0d10')+person(100,30,'#f2b69b','#ffcf3f')+person(144,40,'#8a5636','#4b1d1a')+R(128,27,32,5,'#c9301f',2)+R(134,14,20,15,'#c9301f',4)+E(100,64,84,18,'#6a2c22')+E(100,66,76,13,'#6fc6da')+[40,58,78,96,118,138,160].map((x,i)=>E(x,64+(i%2)*6,7,5,'#fff')).join('')+P('M16 64Q18 124 40 124H160Q182 124 184 64Q180 84 100 84T16 64Z','#8b3f2a')+L('M46 82V120M74 86V122M100 86V122M126 86V122M154 82V120','#6a2c22',3)+steam(24,40)+steam(182,40),
+icecube:()=>E(100,121,66,8,'#8fcbd8')+P('M52 48L100 30L150 48V100L102 122L52 100Z','#bfe6ee')+P('M52 48L102 66V122L52 100Z','#9fd6e3')+P('M102 66L150 48V100L102 122Z','#74bdd0')+P('M52 48L100 30L150 48L102 66Z','#e8f8fb')+L('M62 64V88M70 68V78','#fff',4),
+fondue:()=>sh(50)+E(100,110,12,14,'#ffcf3f')+E(100,114,6,9,'#e0602b')+L('M56 124L64 90M144 124L136 90','#2a0d10',6)+P('M34 52H166Q162 98 128 98H72Q38 98 34 52Z','#c9301f')+P('M146 52H166Q162 98 128 98H114Q144 88 146 52Z','#8f1a14')+E(100,52,66,14,'#8f1a14')+E(100,53,58,10,'#ffd95c')+L('M84 52L48 4M124 52L160 2','#6a2c22',4)+R(74,40,18,16,'#e8c48e',3)+R(116,40,18,16,'#e8c48e',3)+P('M60 58H72V80Q66 88 60 80Z','#ffd95c'),
+gravy:()=>sh(56)+E(100,120,46,7,'#dcd3d3')+R(84,100,32,18,'#fff')+P('M22 40Q40 50 60 48H148Q152 104 100 106Q52 104 44 66Q36 56 22 40Z','#fff')+P('M126 48H148Q152 104 100 106Q130 92 126 48Z','#dcd3d3')+L('M148 58q30-10 28 12t-34 20','#dcd3d3',8)+P('M30 44Q46 50 62 49H146Q144 58 100 60T30 44Z','#6d3515')+P('M96 38V6L126 34Z','#fff')+L('M96 48V4','#6a2c22',4)+P('M96 4h14l-14 9Z','#c9301f'),
+pickles:()=>sh(48)+R(54,28,92,98,'#d6ecc2',14)+R(60,48,80,72,'#b7d98c',10)+[[74,84],[98,80],[124,86]].map(p=>E(p[0],p[1],11,30,'#4f8a35')+L(`M${p[0]-3} ${p[1]-16}v2M${p[0]+3} ${p[1]}v2M${p[0]-3} ${p[1]+12}v2`,'#a8d57c',3)).join('')+R(50,12,100,20,'#c9301f',5)+L('M62 16V28M76 16V28M90 16V28M104 16V28M118 16V28M132 16V28','#8f1a14',3)+L('M62 52V108','#f2fae9',5),
+umbrella:()=>sh(30)+L('M100 70V8Q100-2 110 2T116 14','#6a2c22',6)+E(100,58,82,12,'#6db7ca')+P('M18 58Q34 124 100 124T182 58Q168 68 154 66Q142 76 127 68Q114 78 100 69Q86 78 73 68Q58 76 46 66Q32 68 18 58Z','#2a0d10')+P('M127 68Q142 76 154 66Q168 68 182 58Q166 124 100 124Q126 104 127 68Z','#4a2a30')+L('M60 40v8M140 34v8M36 26v8M164 20v8','#2f93ad',5),
+bottle:()=>sh(46)+R(86,6,28,20,'#2a0d10',4)+P('M80 26H120Q122 36 140 40Q152 44 152 60V112Q152 126 138 126H62Q48 126 48 112V60Q48 44 60 40Q78 36 80 26Z','#d85f86')+P('M140 40Q152 44 152 60V112Q152 126 138 126H122Q134 118 132 60Q130 46 120 36Z','#b0406a')+L('M64 60H116M64 74H116M64 88H116M64 102H116','#b0406a',4)+E(100,74,24,20,'#d85f86')+face(100,72,1.2),
+moon:()=>frame(R(0,0,200,140,'#241437')+[[24,24],[50,100],[172,30],[180,104],[30,66],[150,122],[74,16]].map(p=>E(...p,2,2,'#fff')).join('')+E(104,70,50,50,'#e6e0d2')+P('M126 26A50 50 0 0 1 104 120A62 62 0 0 0 126 26Z','#bdb5a4')+E(84,54,10,9,'#cbc3b2')+E(110,84,14,12,'#cbc3b2')+E(80,90,6,6,'#cbc3b2')+E(116,46,6,5,'#cbc3b2')),
+cactus:()=>sh(40)+L('M100 96V34','#3f8a4a',34)+L('M100 72H64V46','#3f8a4a',18)+L('M100 80H138V56','#347540',18)+L('M94 30V86M106 30V86','#2f6b3a',3)+L('M80 40l-8-4M80 56l-8 0M120 38l8-4M120 54l8 0M58 40l-8-5M144 50l9-4M100 14V6','#2a0d10',2.5)+E(100,17,9,7,'#ff8fa8')+P('M66 92H134L126 126H74Z','#c9601f')+R(62,86,76,12,'#e07a35',3),
+glass:()=>sh(34)+P('M64 18H136L128 126H72Z','#eaf7fa')+P('M67 46H133L127 121H73Z','#a8dbe6')+E(100,46,33,6,'#cdeef4')+L('M76 28L80 108','#fff',5),
+pool:()=>frame(R(0,0,200,140,'#e8c48e')+P('M20 46H180L200 140H0Z','#fff')+P('M30 54H170L188 140H12Z','#3fb2d0')+L('M72 54L58 140M128 54L142 140','#c9301f',4,'stroke-dasharray="9 9"')+L('M36 74q8-6 16 0t16 0M110 96q8-6 16 0t16 0','#bfe6ee',4)+L('M150 64V34q0-10 10-8M168 64V34q0-10 10-8M150 46h18','#8d9aa3',5)+E(96,104,20,8,'#ffcf3f')+E(96,103,10,4,'#3fb2d0')+R(18,14,54,24,'#fff',3)+L('M26 22H62M26 30H50','#c9301f',3)),
+crouton:()=>sh(34)+P('M66 66L104 52L140 66V104L102 122L66 104Z','#e3a14e')+P('M66 66L102 80V122L66 104Z','#d08a35')+P('M102 80L140 66V104L102 122Z','#b06f22')+P('M66 66L104 52L140 66L102 80Z','#f4cf8d')+E(96,64,4,2,'#e3a14e')+E(114,68,4,2,'#e3a14e')+face(84,92,.8)+E(100,24,5,5,'#ffcf3f')+L('M100 34v2','#ffcf3f',1),
+dog:()=>E(100,122,76,9,'#8fcbd8')+P('M58 122Q48 70 84 66H120Q156 74 146 122Z','#a9693a')+L('M146 104q26-4 22-28','#a9693a',11)+E(92,46,30,28,'#a9693a')+P('M64 32Q44 36 50 68Q64 70 68 46Z','#6d3f1e')+P('M118 32Q138 36 134 68Q120 70 116 46Z','#6d3f1e')+E(92,58,17,13,'#ecd0b0')+E(92,51,6,4.5,'#2a0d10')+E(82,40,3,3,'#2a0d10')+E(102,40,3,3,'#2a0d10')+P('M88 64h9v8q-4 6-9 0Z','#e2607a')+R(74,120,14,7,'#ecd0b0',3)+R(106,120,14,7,'#ecd0b0',3)+L('M40 30l-8-6M34 50h-9M148 32l8-7M154 50h9M92 12V4','#2f93ad',5),
+soup:()=>bowl('#e2421f',L('M76 62q12-7 26 0t24-1','#ffe9d0',4)+P('M108 58q8-10 18-5q-4 10-18 5Z','#4f8a35'))+steam(100,38),
+you:()=>sh(56)+P('M38 126Q38 88 78 84H122Q162 88 162 126Z','#0f5a73')+R(88,68,24,24,'#d99a76')+E(100,48,28,32,'#f2b69b')+P('M70 48Q68 12 100 12T130 48Q124 32 100 32T70 48Z','#4b1d1a')+`<text x="100" y="62" text-anchor="middle" font-family="Caprasimo,Georgia,serif" font-size="34" fill="#2a0d10">?</text>`,
+lunch:()=>sh(50)+P('M46 58H154L148 126H52Z','#8d9aa3')+P('M130 58H154L148 126H126Z','#6d7a84')+R(40,44,120,17,'#b9c3c9',6)+R(84,34,32,12,'#6d7a84',5)+R(64,78,72,28,'#fff',3)+`<text x="100" y="98" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="800" font-size="15" fill="#2a0d10">PRIVATE</text>`+P('M150 60q10 10 6 22q-8 4-10-6Z','#e2421f')+L('M20 60q-6-7 0-14M180 40q-6-7 0-14','#fff',5)
+};
+
+/* ---------- the docket. v:1 soup, 0 not soup. f facts, r reason, w after an objection, c new law,
+   g/gr/gw the same three in simple English for groups, k word help, x the objection reverses the ruling ---------- */
+const D=[
+{i:'cereal',n:'cereal',v:0,f:'Grain, floating in cold milk. A spoon was found at the scene.',r:'Soup must arrive wet. Cereal arrives dry and is made wet at the table by an amateur. The court does not recognise home wetting.',w:'The court has looked at the cereal again. It has gone soft while you were talking. That is damage to an exhibit.',c:'must arrive already wet',g:'Cereal is dry food in cold milk. You eat it with a spoon.',gr:'It is not soup, because you add the milk yourself. Real soup is wet before you meet it.',gw:'Look at the cereal now. It is soft and sad, because you talked for too long.'},
+{i:'sea',n:'the sea',v:1,f:'Salted water with fish and greens. Served cold. No bowl has been located.',r:'It is salted. It contains fish and vegetables. It has been left out for some time, but a late soup is still a soup.',w:'Since you feel so strongly about the sea, the court orders you to finish it.',c:'may have fish and a tide',g:'The sea has water, salt, fish and green plants. It is very big.',gr:'It is soup, because it has salt, fish and vegetables. That is a recipe.',gw:'Now you must finish the sea, because it is rude to leave soup.'},
+{i:'sandwich',n:'a wet sandwich',v:0,f:'A cheese sandwich, left in the rain for one hour. It has not recovered.',r:'Rain is not a cooking method. This is a sandwich having a bad day, and the court will not judge a lunch by its worst day.',w:'The sandwich was invited to speak in its own defence. It could not. The court holds you responsible for the silence.',c:'cannot be made by rain alone',g:'This cheese sandwich was in the rain for one hour. Now it is very wet.',gr:'It is not soup, because rain is not a cook. It is only a sandwich with a bad day.',gw:'The sandwich heard you. Now it feels worse, because nobody asked how it was.'},
+{i:'tea',n:'tea',v:1,f:'Leaves, boiled in water, then removed. Drunk by people who say they are fine.',r:'It is a hot broth made from a plant. The cup is a disguise, and the court was not fooled by the cup.',w:'Very well. If you want to argue, all soup is now tea. Restaurants have been informed. They are upset, and they have your name.',c:'may hide in a cup',g:'Tea is hot water with leaves. People drink it from a cup.',gr:'It is soup, because it is hot water with a plant in it. The cup is a trick.',gw:'Now all soup is tea. The restaurants are angry with you, because you started this.',k:['leaves','the green parts of a plant']},
+{i:'bath',n:'a bath',v:0,x:1,f:'Hot water. One adult, slowly softening. A rubber duck, uncooked.',r:'An ingredient may not get out and answer the telephone. If the meat can leave, it is a room.',w:'The court accepts that some bathers never leave. After forty minutes, a bath is soup. Kindly check your towel for paperwork.',c:'contains nobody who can get out',g:'A bath has hot water. A person sits in it for a long time. There is a yellow duck.',gr:'It is not soup, because the person can get out. A carrot cannot get out.',gw:'The judge has a new rule. After forty minutes a bath IS soup, because the person is now soft.'},
+{i:'puddle',n:'a puddle with a leaf in it',v:1,f:'Rainwater, two centimetres deep. A leaf has been placed on top, possibly by the wind.',r:'There is a garnish. Nobody garnishes a thing that is not food. The leaf shows intent.',w:'The court has now sent a waiter to stand beside the puddle. It is raining. His name is Colin, and this is your doing.',c:'needs a leaf on top',g:'A puddle is rain water on the ground. This puddle has one leaf on top.',gr:'It is soup, because it has a leaf on top. Only a good cook puts a leaf on top.',gw:'Now a waiter must stand next to the puddle. He is wet and cold, because you did not agree.',k:['puddle','a little water on the ground after rain']},
+{i:'icecream',n:'melted ice cream',v:0,f:'It was solid at two o’clock. Nobody came.',r:'This is not soup. This is an ice cream that was let down. The court finds the whole room guilty.',w:'The court has frozen it again out of pity. It is now flat and has a shoe print in it. Nobody has won today.',c:'was never cold and full of hope',g:'This was ice cream. Nobody ate it. Now it is a pink liquid on the floor.',gr:'It is not soup, because it is sad. Somebody promised to eat it, and nobody came.',gw:'The judge put it in the freezer again. Now it is flat, because you waited too long.',k:['melted','it was hard and cold, but now it is liquid']},
+{i:'coffee',n:'coffee',v:0,f:'A hot broth made from a bean. Drunk by people who say they are not fine yet.',r:'The court had one this morning and has no memory of eating soup. The court’s memory is the highest authority in the building.',w:'The court is now having a second cup to be certain. It will be awake all night, and it will be thinking about you.',c:'is not what the judge had this morning',g:'Coffee is hot, brown water from a bean. People drink it in the morning.',gr:'It is not soup, because the judge drank it this morning, and he did not need a spoon.',gw:'Now the judge drinks more coffee. He will not sleep tonight, because of you.'},
+{i:'noodles',n:'instant noodles',q:'Are instant noodles soup?',v:1,f:'They arrive dry. Hot water is added at the table by an amateur.',r:'Adding the water yourself shows commitment. The court admires a citizen who finishes the factory’s work.',w:'The packet says three minutes. You have been objecting for four. The noodles are ruined and have been added to your bill.',c:'must be finished at home by you',g:'These noodles are dry. You add hot water and wait three minutes.',gr:'They are soup, because you add the water yourself. That is real cooking.',gw:'The noodles needed three minutes. Now they are terrible, because you talked for four.'},
+{i:'aquarium',n:'an aquarium',v:0,f:'Water, plants, four fish and a small plastic castle.',r:'No soup has ever owned property. These fish have a castle. This is housing.',w:'The fish have been told what you said. One of them has turned to face the wall.',c:'may not own a castle',g:'An aquarium is a glass box with water, plants and fish. There is a small castle inside.',gr:'It is not soup, because the fish have a castle. It is their house.',gw:'The fish heard you. One fish is looking at the wall now, because you hurt its feelings.'},
+{i:'choc',n:'hot chocolate with marshmallows',v:1,f:'Hot, thick and brown. White dumplings on the surface.',r:'Those are dumplings. The court knows a dumpling when it sees one float. A hot liquid with dumplings is soup in every country with a winter.',w:'The court has counted the marshmallows again. There are fewer than before you spoke. The court will take no questions about that.',c:'may have sugar dumplings',g:'This is a hot chocolate drink. Small, soft, white sweets swim on top.',gr:'It is soup, because the white things are dumplings. Hot liquid with dumplings is soup.',gw:'Some of the white sweets are gone now. Do not ask the judge why, because his mouth is full.',k:['dumplings','small, soft balls of dough in hot soup']},
+{i:'jelly',n:'jelly',v:1,f:'A liquid that has stopped.',r:'It is soup holding its breath. The court is patient and can wait.',w:'The court touched it. It moved. The court touched it again. The court asks that this part be removed from the record.',c:'may stand very still',g:'Jelly is sweet, red and soft. It moves when you touch it.',gr:'It is soup, because it is a liquid that is resting. We must be quiet and let it sleep.',gw:'The jelly moved. The judge is a little afraid now, because you made it angry.'},
+{i:'snowman',n:'a snowman',v:1,f:'Frozen water, one carrot, some buttons. Wears a hat.',r:'Water and a carrot. This is a vegetable soup that nobody has started yet.',w:'To settle the matter, the court has moved him next to the heater. You may keep the hat.',c:'needs one carrot, even as a nose',g:'A snowman is made of snow. He has a carrot for a nose and a black hat.',gr:'It is soup, because it is water and a carrot. The cook has not started yet.',gw:'The judge moved the snowman next to the heater. Goodbye, snowman. This happened because you objected.'},
+{i:'cloud',n:'a cloud',v:0,f:'Water, held up by nothing. Served above the customer.',r:'There is no bowl under it. If it falls into a bowl, come back and we will talk.',w:'The court has put out a bowl. Everyone will now stay in this room until it rains.',c:'must have a bowl under it',g:'A cloud is water in the sky. It is white and soft.',gr:'It is not soup, because there is no bowl under it.',gw:'The judge put a bowl outside. Now we must all wait for rain, because you wanted to argue.'},
+{i:'empty',n:'an empty bowl',v:1,f:'One bowl. One spoon. Nothing in it since lunch.',r:'There was soup in it. The court believes in loyalty.',w:'The court now finds that the bowl is full, and that there is something wrong with your eyes.',c:'may already be gone',g:'This is a bowl with a spoon. There is nothing in it.',gr:'It is soup, because there was soup in it yesterday. We must not forget old friends.',gw:'The judge says the bowl is full now. You cannot see the soup, because you do not believe.'},
+{i:'sock',n:'a wet sock',v:0,f:'One wool sock, soaked through. Still warm from use.',r:'It is a dumpling at best. The court asks that nobody describe it again.',w:'You have made the court think about the sock again. The sock is now yours by law.',c:'was not on a foot today',g:'This is one wet sock. It is still warm.',gr:'It is not soup, because a foot was in it. The judge does not want to say more.',gw:'Now the sock is yours. You must take it home, because you talked about it again.'},
+{i:'dishes',n:'dirty dishwater',v:1,f:'Hot water, bubbles, one fork and small amounts of eleven different meals.',r:'It contains more real food than most soups in this city. The bubbles are the chef’s own idea.',w:'The court has tasted it, to be fair to you. The court will now sit quietly for a moment and think about your future.',c:'must remember other meals',g:'You washed the plates. Now the water is brown, with bubbles and small bits of food.',gr:'It is soup, because it has a little food from eleven different meals.',gw:'The judge tasted it. He is very quiet now, because it was a mistake.',k:['dishwater','the water after you wash the plates']},
+{i:'ketchup',n:'ketchup',v:0,f:'Tomatoes in liquid form. Kept in a bottle.',r:'Soup does not need to be hit on the bottom before it will come out.',w:'The court hit the bottle to prove the point. The mark on the ceiling will carry your name.',c:'must come out without being hit',g:'Ketchup is a red tomato sauce in a bottle. People put it on chips.',gr:'It is not soup, because you must hit the bottle. Nobody hits soup.',gw:'The judge hit the bottle. Now there is ketchup on the ceiling, because you were not happy.'},
+{i:'smoothie',n:'a smoothie',v:0,f:'Cold, blended fruit. It costs more than the soup next door.',r:'Soup does not tell people about its morning routine.',w:'The smoothie has hired a lawyer. The lawyer is also a smoothie. This will now take years.',c:'does not talk about its health',g:'A smoothie is cold fruit in a glass. It is thick, and it costs a lot.',gr:'It is not soup, because it is too proud. Soup is never proud.',gw:'The smoothie has a lawyer now. The lawyer is also a smoothie. This is difficult, because they both talk a lot.'},
+{i:'fog',n:'fog',v:1,f:'Damp, grey and everywhere. Three witnesses called it “thick”.',r:'It is thick, it is grey, and it is served to the whole town at once. The court calls that catering.',w:'The court can no longer see you. The court finds that this helps.',c:'may be driven through slowly',g:'Fog is a cloud on the ground. It is grey and wet, and you cannot see well.',gr:'It is soup, because it is thick and grey, and everybody in the town gets some.',gw:'The judge cannot see you now. He is happy, because this is better.'},
+{i:'porridge',n:'porridge',v:1,f:'Oats and water. Grey. Nobody’s first choice.',r:'It is a soup that gave up half-way. Giving up is not a crime in this court. The court does it most afternoons.',w:'The porridge has gone hard during your speech. It can no longer be moved. It lives here now.',c:'may give up half-way',g:'Porridge is hot, thick and grey. Many children eat it for breakfast.',gr:'It is soup, because it wanted to be soup, but it got tired.',gw:'The porridge is hard now. We cannot move it. It will live here, because you talked for so long.'},
+{i:'paint',n:'a tin of orange paint',v:0,f:'One litre of “Harvest Pumpkin”. Smooth. The label says do not eat.',r:'It is orange, it is smooth and it is named after a vegetable, like all good soup. But it goes on walls, and no wall has ever said thank you.',w:'The court has painted one chair in this room to test your theory. Please stand up slowly.',c:'goes on bread before it goes on a wall',g:'This paint is orange. Its name is “Harvest Pumpkin”. You put it on a wall.',gr:'It is not soup, because a wall eats it, and a wall never says thank you.',gw:'The judge painted one chair in this room. Please stand up slowly, because it could be yours.',k:['pumpkin','a big orange vegetable']},
+{i:'salad',n:'a salad with too much dressing',v:1,f:'Lettuce, mostly below the surface.',r:'The lettuce has drowned. Below the waterline, a salad becomes cold soup.',w:'The court has sent a diver down. He reports one tomato, and he would rather not go back.',c:'has lettuce below the waterline',g:'This is a salad, but there is too much oil. The green leaves are under the oil.',gr:'It is soup, because the leaves are swimming.',gw:'The judge sent a man into the salad. He found one tomato. He is crying, because it was dark.',k:['dressing','oil or sauce that you put on a salad']},
+{i:'hottub',n:'a hot tub',v:1,f:'A large round pot of bubbling water. Three people in it, one in a hat.',r:'It is round, it bubbles, and somebody nearby controls the heat. The court knows a saucepan when it has been invited into one.',w:'The court has considered your objection. It now recommends twenty more minutes and a little salt.',c:'bubbles, and has a person in a hat',g:'A hot tub is a big, round bath with bubbles. Three friends sit in it.',gr:'It is soup, because it is round and hot, and it makes bubbles. It is a pot with people.',gw:'The judge says: twenty more minutes and a little salt. Do not tell the people in the pot, because they look happy.',k:['bubbles','small balls of air in water']},
+{i:'icecube',n:'an ice cube',v:0,x:1,f:'Water, square, holding firm.',r:'Soup may not have corners. This has eight. The court counted them twice, because the first time it got nine.',w:'The court waited for you to finish speaking. It has no corners now. It is soup, and you have made a liar of the court.',c:'has no corners',g:'An ice cube is very cold water. It is hard and square.',gr:'It is not soup, because it has corners. You cannot eat a corner with a spoon.',gw:'You talked for a long time and the ice is now water. Now it IS soup, because it has no corners.',k:['corner','the sharp point of a square']},
+{i:'fondue',n:'cheese fondue',v:0,f:'Hot liquid cheese. Eaten in a group, with long forks and some tension.',r:'If it needs a team, a small fire and long forks, it is an event. You do not eat an event.',w:'Somebody dropped their bread during your speech. The court has decided that it was you.',c:'does not need a team',g:'Fondue is hot, liquid cheese. Friends put bread in it with long forks.',gr:'It is not soup, because you need fire, long forks and friends. That is a party.',gw:'Somebody lost their bread in the cheese. The judge says it was you, because you look worried.'},
+{i:'gravy',n:'gravy',v:1,f:'Thick, brown and hot. Travels in a small boat.',r:'It has its own boat. Nothing arrives by boat unless it is important. The court rules it soup, first class.',w:'The boat has now left without you. It will not be turning round.',c:'may travel by boat',g:'Gravy is a hot, brown meat sauce. It comes to the table in a small dish like a boat.',gr:'It is soup, because it has its own boat. Only an important soup has a boat.',gw:'The boat left. You are not on it, because you were busy talking.',k:['gravy','brown sauce from cooked meat']},
+{i:'pickles',n:'a jar of pickles',v:0,f:'Cucumbers in salted water. The lid is closed. It has always been closed.',r:'Soup is not kept behind a lid that only one person in the family can open.',w:'The court has been trying to open it since you spoke. The court has loosened it for the next judge.',c:'can be opened by anybody',g:'These are small cucumbers in salt water, in a jar. The jar is closed.',gr:'It is not soup, because nobody can open it. Only one uncle can open it, and he is not here.',gw:'The judge cannot open the jar. His hand hurts now, because you wanted proof.',k:['jar','a glass pot with a lid']},
+{i:'umbrella',n:'an upside-down umbrella',v:1,f:'Black. Holding about two litres of rain. Comes with a handle.',r:'Turned over, an umbrella is a bowl with a very long handle. The court congratulates the umbrella on its new career.',w:'The court turned it the right way up to check. The front row has now been served.',c:'may be served in an umbrella',g:'This umbrella is open and upside down. It is full of rain.',gr:'It is soup, because it is now a bowl. It is a bowl with a very long handle.',gw:'The judge turned the umbrella over. Now the first row is wet, because you asked for more.',k:['upside down','the top is at the bottom']},
+{i:'bottle',n:'a hot water bottle',v:1,f:'Hot liquid inside a soft pink case. Taken to bed.',r:'Hot liquid, closed in a soft skin. That is one large dumpling, and dumplings are the court’s weakness.',w:'The court held it to be sure. The court is not giving it back.',c:'can be hugged',g:'This is a soft pink bag with hot water in it. You take it to bed when you are cold.',gr:'It is soup, because it is warm and it makes you feel better. That is what soup does.',gw:'The judge is hugging it now. You cannot have it back, because he had a hard week.'},
+{i:'moon',n:'the moon',v:0,f:'Dry, grey and 384,000 kilometres away.',r:'People have gone there at great expense, and not one of them packed a spoon. That tells the court everything.',w:'The court has ordered a longer spoon. You are paying for it by the kilometre.',c:'must be close enough for a spoon',g:'The moon is round, grey and dry. It is very far away.',gr:'It is not soup, because people went there and nobody took a spoon.',gw:'The judge ordered a very long spoon. You must pay for it, because it was your idea.'},
+{i:'cactus',n:'a cactus',v:1,f:'Green, closed and full of water. Does not want visitors.',r:'It is a green vegetable soup in a strict container.',w:'The court shook its hand to apologise for you. The court now needs tweezers and a minute alone.',c:'may have spikes for privacy',g:'A cactus is a green plant. It has water inside and sharp points outside.',gr:'It is soup, because it is green and it has water inside. It only wants to be left alone.',gw:'The judge shook hands with the cactus to say sorry. Now he is crying, because it was a cactus.',k:['cactus','a desert plant with sharp points']},
+{i:'glass',n:'a glass of water',v:0,x:1,f:'Water. Clear. Nothing in it. The clerk checked twice.',r:'It is the right idea, but nobody has made an effort.',w:'The court has dropped a carrot in the glass to teach you a lesson. The lesson is now soup.',c:'must show some effort',g:'This is a glass of cold water. There is nothing in it.',gr:'It is not soup, because nobody tried. Soup needs a little work.',gw:'The judge put a carrot in the water. Now it IS soup, because somebody finally did something.'},
+{i:'pool',n:'a swimming pool',v:0,f:'Blue water. A sign that says “No running”.',r:'No soup has ever needed a lifeguard. Some could have used one.',w:'The lifeguard has blown his whistle at your objection. Please sit on the side for ten minutes.',c:'does not need a lifeguard',g:'A swimming pool has a lot of blue water. A sign says “No running”.',gr:'It is not soup, because there is a lifeguard. Nobody has to save you from soup.',gw:'The lifeguard is angry. Please sit down for ten minutes, because you were running with your words.',k:['lifeguard','a person who helps swimmers in danger']},
+{i:'crouton',n:'one crouton',v:1,f:'A small cube of dry bread. No liquid is present.',r:'Where there is a crouton, there was a soup. This crouton knows where it went. It will be treated as soup until it talks.',w:'The crouton was about to talk. You interrupted. Now it has asked for a biscuit to represent it.',c:'may be completely dry',g:'A crouton is a small piece of dry bread. People put it in soup. But here there is no soup.',gr:'It is soup, because it knows where the soup is. It is not telling us.',gw:'The crouton wanted to tell us everything. Now it is silent, because you were loud.',k:['crouton','a small, hard piece of dry bread']},
+{i:'dog',n:'a wet dog',v:1,f:'Warm, wet and very pleased. Has been in something.',r:'It is warm, it is wet and it will soon be all over your clothes. The court has convicted on less.',w:'The dog has shaken itself. The written record of this trial is gone. Please try to remember it.',c:'comes when you call it',g:'This dog was in a lake. Now it is warm, wet and very happy.',gr:'It is soup, because it is warm and wet, and it will soon be on your clothes.',gw:'The dog shook itself. Now we are all wet, because you made it excited.'}
+],
+/* last case of every round, in turn */
+F=[
+{i:'soup',n:'tomato soup',v:0,f:'Tomatoes, onions and stock, served hot in a bowl with bread. The menu says “soup”. The chef says “soup”.',r:'It is much too obvious. Somebody has put this here to test the court, and the court will not be tested. Not soup.',w:'The chef has been called. She says it is soup. She has made it for thirty years. She has been thanked and removed.',c:'never calls itself soup',g:'This is hot tomato soup. It is in a bowl. On the menu, its name is “soup”.',gr:'It is not soup, because it is too easy. The judge thinks somebody is playing a trick on him.',gw:'The cook came to help. She said, “It is soup.” Now she must leave, because she was right.'},
+{i:'you',n:'you',q:'Is the person on your left soup?',t:'In the matter of you',v:1,f:'About sixty per cent water. Kept at 37 degrees. Contains salt.',r:'Warm, salted and mostly liquid. The court has suspected this since you came in.',w:'You object, and yet you are still warm. The court asks you to remain in a bowl until sentencing.',c:'may be reading this',g:'Look at the person on your left. They are warm. They are about 60% water. They have some salt.',gr:'They are soup, because they are warm, salty and full of water. Please be kind to them.',gw:'The judge looked at everybody again. Now you are ALL soup, because you are all in one warm room.'},
+{i:'lunch',n:'the judge’s own lunch',v:0,f:'A hot metal flask marked “Private”. It is dripping something red. It smells of basil.',r:'It is not soup. It is a private matter. The court has never seen this flask, and it would like it back while it is hot.',w:'The court will answer one question about its lunch. The answer is no. The question was not yours.',c:'is not in the judge’s bag',g:'This is the judge’s lunch. It is hot and red. It is in a bottle, and the bottle says “PRIVATE”.',gr:'It is not soup, because it is private. The judge says you did not see it.',gw:'The judge will not answer. He is leaving with his lunch, because it is getting cold.'}
+],
+ALL=[...D,...F],BY=Object.fromEntries(ALL.map(o=>[o.i,o])),
+PAIRS=[['bath','hottub','The clerk points out that a bath and a hot tub got opposite rulings. The judge says the difference is the hat.'],
+['tea','coffee','The clerk points out that tea and coffee got opposite rulings. The judge says tea started it.'],
+['cereal','noodles','The clerk reads out both rulings on adding liquid at the table. They do not agree. The judge has taken away the clerk’s chair.'],
+['cloud','fog','The clerk points out that fog is a cloud. The judge says it is not what you are, it is how low you go.'],
+['glass','empty','The clerk points out that a full glass is not soup, but an empty bowl is. The judge says he does not see a question there.'],
+['icecube','jelly','The clerk asks why a wobbling solid is soup and a firm one is not. The judge says the jelly was more open about it.'],
+['pool','sea','The clerk points out that the pool and the sea are both large and wet. The judge says the sea never told anybody not to run.'],
+['sandwich','puddle','The clerk points out that rain is a chef in one ruling and not a chef in the other. The judge says it depends who is on shift.'],
+['ketchup','gravy','The clerk asks why gravy is soup and ketchup is not. The judge asks the clerk how many boats ketchup has.'],
+['aquarium','sea','The clerk points out that both of these have fish. The judge says only one of them has a mortgage.']];
+
+const THINK=['The judge opens a very large book. It is a cookbook.','The judge closes his eyes. The clerk checks that he is well.','The judge is writing something down. It is a drawing of a spoon.','The judge asks for silence. There was silence.','The judge weighs the evidence. It weighs 400 grams.','The judge smells the exhibit from a legal distance.','The judge is consulting the Soup Act, which is damp.','The judge looks at the exhibit. The exhibit looks away.','The judge asks the clerk what day it is, for the record.','The judge remembers a similar case. It did not end well.','The judge polishes a ladle and says nothing.','The judge turns the page. The page is blank. He nods.'],
+GTHINK=['The judge is thinking. Please be quiet.','The judge opens a big book. It is a cookbook.','The judge closes his eyes. Is he sleeping? No.','The judge smells it. He writes something down.','The judge looks at you. He looks at the soup. He looks at you again.'],
+OK=['You agreed with the court. The court is not sure it likes that.','Correct. Do not let it change you.','You were right. A small note has been made, in pencil.','Correct. The clerk is quietly pleased and will deny it.','You and the court are of one mind. The court will be keeping its half.','Correct. No further praise is available at this time.','You were right, although the court suspects a lucky guess.','Correct. You may stand slightly taller.'],
+NO=['You were wrong. The court is not angry. It is taking notes.','Incorrect. The exhibit is disappointed in you, too.','You were wrong, and in front of the clerk.','Incorrect. The court has seen this kind of thinking at buffets.','You were wrong. This happens to people like you.','Incorrect. Please sit down. If you are sitting down, please sit lower.','You were wrong. The court admires your confidence and nothing else.','Incorrect. Your answer has been folded and put under a table leg.'],
+OPP=[p=>`The clerk points out that ${p.n} got the opposite ruling, for almost the same reason. The judge has asked the clerk to stop pointing.`,p=>`This ruling does not affect ${p.n}, which was decided the other way. The two cases must never be read together.`,p=>`The clerk has found a contradiction with ${p.n}. It has been filed under “weather”.`,p=>`Anyone who compares this with ${p.n} will be asked to leave the building.`,p=>`The judge accepts that he said the reverse about ${p.n}. He was a younger man then.`,p=>`The ruling on ${p.n} still stands. It is standing with its back to this one.`],
+SAME=[p=>`This matches the ruling on ${p.n}. The judge would like everyone to notice.`,p=>`The clerk notes that this agrees with ${p.n}. The judge says that was not on purpose.`,p=>`With ${p.n}, that makes two rulings that agree. The court is worried.`],
+GROUNDS=[
+['Because it is wet.','The court is also wet, on rainy days. Nobody eats the court.'],
+['Because I would not eat it.','The court has seen what you eat.'],
+['Because my grandmother said so.','Your grandmother was contacted. She sides with the court. She also says to call her.'],
+['Because you said the opposite before.','That was a different time. There were fewer facts.'],
+['Because there is a spoon.','A spoon is a visitor. It proves nothing about the house.'],
+['Because of common sense.','Common sense is not admitted here. It has to wait outside with the bicycles.'],
+['Because look at it.','The court looked at it. The court would like to stop.'],
+['Because the dictionary says so.','The dictionary also has the word “spork”. The court does not take advice from it.'],
+['Because I have rights.','You have two. You have now used both.'],
+['Because I am hungry.','That is a motive, not an argument.'],
+['Because everybody knows that.','The court asked everybody. He was out.'],
+['Because of science.','Science sent a letter. It says “please leave us out of this”.'],
+['Because I feel it.','Your feelings have been passed to the kitchen.'],
+['Because the clerk agrees with me.','The clerk has never seen you before. The clerk is looking at the floor.'],
+['Because it has a lid.','Many things have a lid. The court’s patience had one.'],
+['Because of the temperature.','The court put a finger in to check. That is all it will say.']],
+FINES=['You owe the court one ladle, payable by Friday.','You must apologise to a spoon, in person.','You may no longer say “broth” in public.','Your surname has been changed to Crouton until further notice.','You are banned from all buffets north of here.','You will wash the wig. It is hand-wash only. It is longer than it looks.','One potato has been removed from your future.','You must describe a carrot to a police horse.','Your kitchen has been moved two metres to the left.','You are now responsible for a duck.','You have been fined eleven peas. They must be the same size.','A man will come on Tuesday to look at your bowls.','You must eat only with a fork until the moon changes.','Your objection has been laminated and shown to children.','You must say “good evening” to all soups, including lunchtime ones.','You have been appointed treasurer of the Soup Museum, which is on fire.'],
+WORSE=['The court thanks you for objecting twice. Most people learn.','The court has stopped listening and started a list.','The court has read your second objection aloud to its family. Nobody laughed.','The court will now speak more slowly, for your benefit and its own pleasure.'],
+GPEN=['Everybody must say “sorry” to a spoon.','Say “soup” together, very slowly.','Everybody must stand up, turn around once and sit down.','The loudest person must describe a carrot. Do not use the word “orange”.','Two people must shake hands and say, “It was not soup’s fault.”','Say “Good evening, Your Honour” together. Say it again, but better.','One person must say three foods that are NOT soup. The judge is listening.','Everybody must eat invisible soup for ten seconds.','Nobody can say “yes” before the next case.','The tallest person must say something kind to a potato.'],
+TASK=['Use the word “spoon” in your answer.','Use the word “dangerous” in your answer.','Start with: “I understand you, but…”','Speak like a very serious lawyer.','Say one thing that you can SEE and one thing that you can SMELL.','Give two reasons. The second reason can be terrible.','Use the word “mother” in your answer.','Start with: “In my family, we always say…”','Compare it with real soup. Use “hotter”, “bigger” or “wetter”.','Say what happens if we eat it. Start with: “If we eat it, …”'],
+RECESS=[e=>['A short recess',`Exhibit ${e.l}, ${e.o.n}, is missing. The judge has a napkin and does not wish to discuss it.`,'You may use this time to think about what you have done.'],
+e=>['A short recess',`The judge has gone to lie down. He took Exhibit ${e.l}, ${e.o.n}, with him. Nobody asked how.`,'The clerk would like to say something, but it is not his turn.'],
+e=>['A letter has arrived',`It is from the lawyers of ${e.o.n}. It says, “Our client is hurt by today’s ruling and would like to be stirred.”`,'The court has read the letter and used it as a coaster.'],
+e=>['The jury has left',`There was never a jury. Twelve chairs have been removed, and a better seat has been given to ${e.o.n}.`,'The remaining cases will be decided faster and with less care.']],
+GREC=[e=>['A short break',`Exhibit ${e.l} (${e.o.n}) is not here! It was here before. The judge is cleaning his mouth. We have questions.`,'Ask the person next to you: “What is your favourite soup? Why?”'],
+e=>['A short break',`The judge is tired. He is sleeping next to ${e.o.n}. Please speak quietly.`,'Ask the person next to you: “When did you last eat soup? Was it really soup?”']],
+LET='ABCDEFGHIJ';
+
+/* ---------- small tools ---------- */
+const $=i=>document.getElementById(i),cap=s=>s[0].toUpperCase()+s.slice(1),
+sh2=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},
+bags={},draw=(k,arr)=>{if(!bags[k]||!bags[k].length)bags[k]=sh2(arr.map((_,i)=>i));return arr[bags[k].pop()]};
+let mem={games:0,seen:[],certs:0};
+try{mem={...mem,...JSON.parse(localStorage.getItem('isitsoup1')||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem('isitsoup1',JSON.stringify(mem))}catch(e){}};
+
+/* ---------- sound ---------- */
+let ac=null,muted=true,touched=false;
+const tone=(f,t,d,type='sine',v=.2,to)=>{if(muted||!ac)return;const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,s);if(to)o.frequency.exponentialRampToValueAtTime(to,s+d);g.gain.setValueAtTime(.0001,s);g.gain.exponentialRampToValueAtTime(v,s+.012);g.gain.exponentialRampToValueAtTime(.0001,s+d);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+d+.03)},
+noise=(t,d,f,v)=>{if(muted||!ac)return;const n=ac.sampleRate*d|0,b=ac.createBuffer(1,n,ac.sampleRate),c=b.getChannelData(0);for(let i=0;i<n;i++)c[i]=(Math.random()*2-1)*(1-i/n)**3;const s=ac.createBufferSource(),q=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;q.type='bandpass';q.frequency.value=f;g.gain.value=v;s.connect(q).connect(g).connect(ac.destination);s.start(ac.currentTime+t)},
+SND={tap:()=>tone(420,0,.06,'triangle',.1),
+gavel:()=>[0,.2].forEach(t=>{tone(190,t,.14,'triangle',.5,80);noise(t,.07,1500,.7)}),
+sad:()=>[330,311,294,277].forEach((f,i)=>tone(f,i*.17,i==3?.6:.17,'sawtooth',.07,f*.97)),
+hum:()=>[98,104,98].forEach((f,i)=>tone(f,i*.32,.3,'triangle',.16)),
+bell:()=>{tone(880,0,.9,'sine',.2);tone(1320,0,.6,'sine',.08)},
+fan:()=>[[392,0],[392,.16],[392,.3],[523,.44],[494,.7],[510,.98]].forEach(([f,t],i)=>tone(f,t,i>3?.3:.13,'sawtooth',.08))},
+setMute=m=>{muted=m;$('mute').textContent=m?'Sound off':'Sound on';$('mute').setAttribute('aria-pressed',String(!m))},
+wake=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume().catch(()=>{})}catch(e){}};
+
+/* ---------- courtroom ---------- */
+const curls=[[136,96],[130,120],[128,146],[126,172],[126,198],[264,96],[270,120],[272,146],[274,172],[274,198],[148,74],[252,74],[166,58],[234,58],[187,50],[213,50]];
+$('scene').innerHTML=
+ R(-900,-900,2200,1240,'#c9301f')+[-3,-2,-1,0,1,2,3,4,5,6].map(i=>R(i*130-55,-880,110,1070,'#b52818',4)+R(i*130-45,-870,90,1050,'#c02c1c',3)).join('')
++`<g transform="translate(26 104)">${R(-4,-4,72,84,'#8f1a14',2)+R(0,0,64,76,'#ffcf3f',2)+R(7,7,50,62,'#ffeebb')+P('M14 34H50Q48 56 32 56T14 34Z','#c9301f')+E(32,34,18,4,'#fff')}</g>`
++`<g transform="translate(310 104)">${R(-4,-4,72,84,'#8f1a14',2)+R(0,0,64,76,'#ffcf3f',2)+R(7,7,50,62,'#ffeebb')+E(32,23,9,12,'#8d9aa3')+L('M32 34V62','#8d9aa3',5)}</g>`
++P('M92 250Q96 196 150 184H250Q304 196 308 250Z','#1d1015')+P('M250 184Q304 196 308 250H262Q268 210 250 184Z','#0f070a')+P('M150 184L166 250H186L172 180ZM250 184L234 250H214L228 180Z','#c9301f')
++P('M140 100Q140 46 200 46T260 100V196H140Z','#ece6e0')+curls.map(([x,y],i)=>E(x,y,16,15,i%2?'#fff':'#f7f3ef')+L(`M${x-7} ${y+2}a7 7 0 1 1 8 6`,'#d3c8c4',2.4)).join('')
++R(182,160,36,30,'#d99a7c')+`<g id="face">`+E(200,122,46,55,'#f5bfa4')+P('M222 74Q246 92 246 122Q244 172 200 177Q236 160 232 118Q231 90 222 74Z','#e0a084')
++`<g id="blush">${E(168,140,15,11,'#c9301f')+E(232,140,15,11,'#c9301f')}</g>`
++E(180,116,9,7,'#fff')+E(220,116,9,7,'#fff')+`<g id="pupils">${E(180,117,4,4.4,'#2a0d10')+E(220,117,4,4.4,'#2a0d10')}</g>`+P('M170 112Q180 104 190 112V106H170ZM210 112Q220 104 230 112V106H210Z','#e0a084')
++`<g id="brow">${L('M165 101Q178 93 192 101','#fff',9)+L('M208 101Q222 93 235 101','#fff',9)}</g>`
++L('M164 126Q166 142 180 142T196 126ZM204 126Q206 142 220 142T236 126ZM196 127H204','#b98a1a',3)
++P('M198 116Q190 146 187 150Q190 159 201 158Q213 158 213 150Q207 142 204 116Z','#eca98d')+L('M184 168Q200 163 216 168','#7a2a22',4)+`</g>`
++P('M148 90Q152 60 200 58T252 90Q236 72 200 72T148 90Z','#fff')+P('M182 184H218L228 238Q200 252 172 238Z','#fff')+L('M192 190L188 238M208 190L212 238M200 190V242','#ddd3cf',3)+E(200,186,13,7,'#ece6e0')
++`<clipPath id="bk"><rect x="80" y="100" width="240" height="140"/></clipPath><g clip-path="url(#bk)"><g id="book">${P('M118 192Q160 178 200 194Q240 178 282 192V262H118Z','#0f5a73')+P('M200 194Q240 178 282 192V262H200Z','#0a4357')+`<text x="159" y="226" text-anchor="middle" font-family="Caprasimo,Georgia,serif" font-size="15" fill="#fff">SOUP</text><text x="241" y="226" text-anchor="middle" font-family="Caprasimo,Georgia,serif" font-size="15" fill="#fff">LAW</text>`}</g></g>`
++R(-900,252,2200,900,'#4b1d1a')+R(-900,236,2200,20,'#7d3829')+R(-900,254,2200,6,'#34110f')
++[-4,-3,-2,3,4,5,6].map(i=>R(i*120-34,280,92,132,'#5d261f',4)).join('')+R(-900,424,2200,8,'#34110f')
++R(318,226,56,11,'#2a0d10',4)+`<g id="gavel">${R(292,216,62,8,'#a9601a',4)+R(278,198,28,44,'#8b4513',5)+R(278,204,28,5,'#ffcf3f')+R(278,231,28,5,'#ffcf3f')}</g>`
++L('M44 236V206','#8d9aa3',5)+E(44,200,17,9,'#8d9aa3')+E(44,198,12,5,'#5b6770')+R(32,226,24,11,'#2a0d10',3)
++R(76,264,248,166,'#34110f',10)+R(82,270,236,150,'#ffe08a',7)+R(82,396,236,24,'#f2c14a',7)
++`<g id="ex" transform="translate(100 272)"></g><g id="tag"></g><g id="stamp"></g>`;
+
+const exhibit=(id,letter)=>{$('ex').innerHTML=ART[id]();$('tag').innerHTML=letter?R(88,276,78,24,'#fff',4)+`<text x="127" y="293" text-anchor="middle" font-family="Figtree,sans-serif" font-weight="800" font-size="14" fill="#2a0d10">Exhibit ${letter}</text>`:''},
+mood=m=>{$('scene').setAttribute('class',m||'')},
+stamp=(v,again)=>{const s=$('stamp');if(v==null){s.setAttribute('class','');s.innerHTML='';return}
+ const w=v?140:206,c=v?'#c9301f':'#0f5a73';
+ s.innerHTML=R(200-w/2,350,w,52,'#fff',8,`stroke="${c}" stroke-width="6"`)+`<text x="200" y="${v?390:388}" text-anchor="middle" font-family="Caprasimo,Georgia,serif" font-size="${v?38:34}" fill="${c}">${v?'SOUP':'NOT SOUP'}</text>`;
+ if(again){s.getBoundingClientRect();requestAnimationFrame(()=>s.setAttribute('class','on'))}else s.setAttribute('class','on')},
+bang=()=>{const s=$('scene');s.classList.remove('hit');s.getBoundingClientRect();s.classList.add('hit');SND.gavel()};
+
+/* ---------- state ---------- */
+const fresh=()=>({at:'home',grp:false});
+let S=fresh(),timer=0,tick=0;
+const cur=()=>BY[S.deck[S.k]],
+exLetter=()=>LET[S.k],
+deal=(n,grp)=>{const pair=sh2(PAIRS)[0].slice(0,2),fin=F[mem.games%F.length].i,
+ rest=sh2(D.map(d=>d.i).filter(i=>!pair.includes(i))).sort((a,b)=>mem.seen.includes(a)-mem.seen.includes(b));
+ const deck=sh2([...pair,...rest.slice(0,n-3)]);deck.push(fin);
+ mem.seen=[...new Set([...mem.seen,...deck])];if(mem.seen.length>D.length-8)mem.seen=deck;mem.games++;save();
+ return{at:'case',grp,deck,k:0,log:[],obj:0,fines:[],soupy:false,recess:false}},
+start=(n,grp)=>{S=deal(n,grp);go()},
+rule=pick=>{const o=cur();S.pick=pick;S.lv=0;S.v=o.v;S.think=draw(S.grp?'gt':'t',S.grp?GTHINK:THINK);S.at='think';go()},
+finishThink=()=>{const o=cur(),ok=S.pick===o.v;S.at='ruling';S.ok=ok;S.text=S.grp?o.gr:o.r;S.out=S.grp?'':draw(ok?'ok':'no',ok?OK:NO);S.clerk=clerk(o);S.fine='';
+ S.log.push({i:o.i,v:o.v,ok});go(1);bang()},
+clerk=o=>{const past=S.log.map(l=>({...BY[l.i],v:l.v}));if(!past.length)return'';
+ const opp=past.filter(p=>p.v!==o.v),pr=PAIRS.find(p=>p.includes(o.i)&&opp.some(q=>p.includes(q.i)&&q.i!==o.i));
+ if(S.grp){const q=pr?opp.find(p=>pr.includes(p.i)):opp[opp.length-1];return q&&(pr||S.k%2)?`But before, the judge said ${q.n} ${q.i=='noodles'?'are':'is'} ${q.v?'SOUP':'NOT SOUP'}! Why? He does not want to talk about it.`:''}
+ if(pr)return pr[2];
+ if(opp.length&&Math.random()<.7)return draw('opp',OPP)(opp[Math.random()*opp.length|0]);
+ const sm=past.filter(p=>p.v===o.v);return sm.length&&Math.random()<.4?draw('same',SAME)(sm[sm.length-1]):''},
+object=(g)=>{const o=cur(),l=S.log[S.log.length-1];S.lv++;S.obj++;l.obj=S.lv;
+ const was=l.ok;l.ok=false;
+ if(S.grp){S.text=o.gw;S.fine=draw('gp',GPEN);if(o.x){S.v=l.v=1-o.v}S.clerk='';S.at='ruling';go(1);bang();SND.sad();return}
+ S.lead=GROUNDS[g][1];S.clerk='';
+ if(S.lv===1){S.text=o.w;if(o.x)S.v=l.v=1-o.v;
+  S.out=was?(o.x?'You were correct until you objected. The ruling has moved, and you are now wrong.':'You were correct. As you were not satisfied, your correct answer has been withdrawn.'):(o.x?'Your first answer would now be correct. It has been removed from the record.':'You were wrong before. You are now wrong with an audience.')}
+ else if(S.lv===2){S.text=draw('worse',WORSE);S.out='Two objections in one case. The clerk has put on a helmet.'}
+ else{S.text='The court has heard enough and will now rule on you. You are warm, you are mostly water and you will not settle. You are soup.';S.soupy=true;S.out='This ruling is final. Please try not to spill.'}
+ S.fine=draw('fine',FINES);S.fines.push(S.fine);S.at='ruling';go(1);bang();SND.sad()},
+next=()=>{S.k++;
+ if(S.k>=S.deck.length){S.at='cert';mem.certs++;save();S.no=mem.certs;S.cert=certify();go();SND.fan();return}
+ if(S.k===5&&S.deck.length>5&&!S.recess){S.recess=true;S.at='recess';let j=Math.random()*5|0;if(S.deck[j]==='dog')j=(j+1)%5;const e={l:LET[j],o:BY[S.deck[j]]};S.rec=draw(S.grp?'gr':'r',S.grp?GREC:RECESS)(e);S.recId=e.o.i;go();return}
+ S.at='case';go()},
+certify=()=>{const n=S.deck.length,ok=S.log.filter(l=>l.ok).length,o=S.obj;let t,s;
+ if(S.grp){t=ok>=n*.6?'Licensed Soup Inspectors, Provisional':ok>=n*.3?'Soup Inspectors, Under Supervision':'People Who Must Not Be Near Soup';
+  s=o>=n*.6?'You objected very often. The judge will remember your faces.':o?'You objected, and it did not help. It never helps.':'You did not object at all. The judge is worried about you.'}
+ else if(S.soupy){t='Soup, Grade B';s='The holder came to inspect soup and is leaving as soup. Keep upright.'}
+ else if(o>=n){t='Inspector of Nothing, Permanently';s='The holder objected so often that the court has changed its telephone number.'}
+ else if(ok===n){t='Chief Soup Inspector, Suspiciously Accurate';s='The holder agreed with every ruling. The court is having the holder followed.'}
+ else if(ok>=7){t='Licensed Soup Inspector, Provisional';s='The holder may look at soup and may nod. The holder may not touch it.'}
+ else if(ok>=5){t='Assistant to a Soup Inspector’s Assistant';s='The holder may carry one spoon. It must not be used in anger.'}
+ else if(o>=4){t='Unlicensed Soup Person';s='The holder was wrong, said so loudly, and was then more wrong.'}
+ else if(ok>=2){t='Trainee Soup Witness, Seated';s='The holder may be in the same room as soup, but not the same mood.'}
+ else{t='Person Who Must Not Be Left with Soup';s='The holder disagreed with the law of soup in nearly every way it can be disagreed with.'}
+ return{t,s,ok,o,valid:draw('val',['Valid until it cools.','Valid on weekdays, indoors, in dry weather.','Not valid near the sea.','Expires if stirred.','Valid in one kitchen. The court will not say which.'])}};
+
+/* ---------- views ---------- */
+const dots=()=>`<div class="dots" aria-label="Case ${S.k+1} of ${S.deck.length}">${S.deck.map((_,j)=>`<i class="${j<S.log.length?(S.log[j].v?'s':'n'):j===S.k?'now':''}"></i>`).join('')}</div>`,
+B=(id,t,c='')=>`<button data-a="${id}" class="${c}">${t}</button>`,
+because=t=>t.replace(/\bbecause\b/g,'<u>because</u>'),
+ask=o=>o.q||`Is ${o.n} soup?`,
+word=o=>o.k?`<p class="note"><b>${cap(o.k[0])}:</b> ${o.k[1]}.</p>`:'';
+const V={
+home:()=>[`<h1>Is It Soup?</h1><p class="say">Ten things will be brought before the court. For each one, you will rule: soup, or not soup. The judge will then explain why you are mistaken.</p><p class="note">Presiding: the Honourable Justice Barnaby Tureen, who has not eaten.${mem.certs?` You have been issued ${mem.certs} licence${mem.certs>1?'s':''}. All of them have been cancelled.`:''}</p>`,
+ B('solo','Enter the court','dark w')+B('group','Group mode, for reading aloud','soup w')],
+setup:()=>[`<h2>Group mode</h2><p class="do">One person reads. Everybody else is the jury.</p><p class="do">1. Look at the thing and vote with your hands.<br>2. Say why. You must use the word <u>because</u>.<br>3. The judge tells you the answer. The judge is always sure and often wrong.</p><p class="note">The text is large and the English is simple. Five cases take about 10 to 15 minutes if people argue well.</p>`,
+ B('g5','5 cases','soup big')+B('g10','10 cases','not big')],
+case:()=>{const o=cur();if(S.grp)return[dots()+`<p class="meta">Case ${S.k+1} of ${S.deck.length}</p><h2>${ask(o)}</h2><p class="say">${o.g}</p>${word(o)}<p class="do">Think for ten seconds. Then vote with your hands. <b>Which side has more hands?</b></p>`,
+  B('1','Soup','soup big')+B('0','Not soup','not big')+B('2','It is a tie')];
+ return[dots()+`<p class="meta">Case ${S.k+1} of ${S.deck.length}, Exhibit ${exLetter()}</p><h2>${o.t||'In the matter of '+o.n}</h2><p class="say">${o.f}</p>`,B('1','Soup','soup big')+B('0','Not soup','not big')]},
+talk:()=>{const t=S.pick===2?'It is a tie. Both sides must speak.':`More people say <b>${S.pick?'SOUP':'NOT SOUP'}</b>. The smaller side speaks first.`,pl=cur().i==='noodles',a=pl?'They are':cur().i==='you'?'This person is':'It is';
+ return[dots()+`<h2>Now argue</h2><p class="do">${t} One person from each side stands up and says:</p><div class="fr"><p class="soup">“${a} soup <u>because</u> …”</p><p class="not">“${a} not soup <u>because</u> …”</p></div><p class="do"><b>Extra rule:</b> ${S.task}</p><p id="clock" hidden></p>`,B('clock','Start 30 seconds')+B('judge','Call the judge','dark')]},
+think:()=>[dots()+`<h2>${S.grp?'Quiet, please':'The court will consider it'}</h2><p class="say">${S.think}</p>`,B('hurry',S.grp?'We are ready':'Cough politely','w')],
+ruling:()=>{const o=cur(),last=S.k===S.deck.length-1,nx=last?'Collect the certificate':'Next case';
+ if(S.grp){const r=S.lv?'':S.pick===2?'You had a tie. The judge does not like ties.':S.ok?'Most of you were RIGHT. The judge is surprised.':'Most of you were WRONG. The judge is not surprised.';
+  return[dots()+`<h2>${S.lv?'Objection!':'The judge says: '+(S.v?'soup':'not soup')}</h2><p class="say">${because(S.text)}</p>${r?`<p class="do out">${r}</p>`:''}${S.clerk?`<p class="fine">${S.clerk}</p>`:''}${S.fine?`<p class="fine"><b>Your punishment:</b> ${S.fine}</p>`:`<p class="law"><b>New law:</b> Soup ${o.c}.</p>`}`,
+  (S.lv?'':B('gobj','We object!','obj'))+B('next',nx,'dark '+(S.lv?'w':''))]}
+ return[dots()+`<p class="meta">${S.lv?`Objection ${S.lv}, denied`:'The ruling'}</p><h2>${S.lv>2?'You are soup':(o.i==='you'?'You are ':cap(o.n)+(o.i==='noodles'?' are ':' is '))+(S.v?'soup':'not soup')}</h2>${S.lv?`<p class="say">${S.lead}</p>`:''}<p class="say">${S.text}</p><p class="out">${S.out}</p>${S.clerk?`<p class="note">${S.clerk}</p>`:''}${S.fine?`<p class="fine"><b>Added to your sentence:</b> ${S.fine}</p>`:`<p class="law"><b>Now law:</b> soup ${o.c}.</p>`}`,
+  (S.lv>2?'<button disabled>Objections closed</button>':B('object',S.lv?'Object again':'Object','obj'))+B('next',nx,'dark')]},
+ground:()=>[`<p class="meta">You have the right to object</p><h2>On what grounds?</h2><p class="note">Choose carefully. It will not matter.</p>`,S.gr.map(g=>B('gr'+g,GROUNDS[g][0],'w')).join('')+B('back','Withdraw, with dignity','dark w')],
+gobj:()=>[`<h2>You want to object?</h2><p class="do">Stand up, everybody. Say together:</p><div class="fr"><p class="soup">“Your Honour, we object <u>because</u> …”</p></div><p class="do">One brave person must finish the sentence. Speak clearly. The judge is old.</p>`,B('gsaid','We said it','obj')+B('back','We are afraid')],
+recess:()=>[`<h2>${S.rec[0]}</h2><p class="say">${S.rec[1]}</p><p class="${S.grp?'do':'note'}">${S.rec[2]}</p>`,B('resume',S.grp?'Go back to court':'All rise','dark w')],
+cert:()=>{const c=S.cert,laws=S.log.map(l=>`<li>Soup ${BY[l.i].c}.</li>`).join(''),n=S.deck.length,sc=S.log.filter(l=>l.v).length;
+ return[`<article class="cert"><div><p class="bl">The High Court of Soup</p><p>${S.grp?'The judge gives this paper to everybody in this room. You are now':'hereby names the person holding this device, against advice,'}</p><h2>${c.t}</h2><p>${c.s}</p>
+ <div class="tri"><div><b>${c.ok}/${n}</b>${S.grp?'times you agreed with the judge':'rulings the court shared'}</div><div><b>${c.o}</b>${S.grp?'objections':'objections, none useful'}</div><div><b>${sc}</b>${S.grp?'things are now soup':'new soups recognised'}</div></div>
+ <h3>${S.grp?'The new law of soup. Read it aloud, one person for each line.':'The law of soup, as it now stands'}</h3><ul>${laws}</ul>
+ ${S.grp?`<h3>Talk about it</h3><ul><li>Which ruling was the worst? Why?</li><li>What is soup? Explain it in one sentence.</li><li>Find something in this room that is soup. Use <u>because</u>.</li></ul>`:S.fines.length?`<h3>The holder still owes</h3><ul>${S.fines.map(f=>`<li>${f}</li>`).join('')}</ul>`:'<p>The holder made no objection at any time. The court found this unsettling.</p>'}
+ <div class="sig"><span>Licence no. ${String(400+S.no*7)}-B<br>${c.valid}<br><b>B. Tureen, J.</b><br>Signed in stock</span><svg width="96" height="104" viewBox="0 0 96 104" aria-hidden="true">${P('M30 66L22 102L38 92L48 102V66ZM66 66L74 102L58 92L48 102V66Z','#8f1a14')+Array.from({length:14},(_,i)=>E(48+34*Math.cos(i*Math.PI/7),42+34*Math.sin(i*Math.PI/7),8,8,'#c9301f')).join('')+E(48,42,34,34,'#c9301f')+E(48,42,27,27,'none','stroke="#ffcf3f" stroke-width="2.5"')+P('M30 42H66Q64 58 48 58T30 42Z','#ffcf3f')+L('M42 34q-4-5 0-9M54 34q-4-5 0-9','#ffcf3f',3)}</svg></div></div></article>`,
+ B(S.grp?'gagain':'solo',S.grp?'Another round':'Return to court','dark')+B('home','Leave the building')]}
+};
+
+function go(newStamp){
+ clearTimeout(timer);clearInterval(tick);
+ const a=S.at,d=document.body;d.className=(a==='cert'?'cert-on ':'')+(S.grp||a==='setup'?'G ':'')+(S.grp&&a==='case'?'vote ':'')+(a==='ruling'?'L':'');
+ const[b,c]=V[a]();$('body').innerHTML=b;$('act').innerHTML=c;
+ $('home').style.visibility=a==='home'?'hidden':'visible';
+ if(a==='home'||a==='setup'){exhibit('soup');stamp();mood()}
+ else if(a==='recess'){exhibit(S.recId);if(/missing|not here!/.test(S.rec[1]))$('ex').innerHTML=E(84,127,5,3,'#c98a1f')+E(110,125,3,2,'#c98a1f')+E(124,129,4,2.5,'#c98a1f');stamp();mood('think')}
+ else if(a!=='cert'){exhibit(cur().i,exLetter());
+  if(a==='ruling')stamp(S.lv>2?1:S.v,newStamp);else if(a==='ground'||a==='gobj')stamp(S.v);else stamp();
+  mood(a==='think'?'think':S.lv&&a==='ruling'||a==='ground'||a==='gobj'?'cross':'')}
+ if(a==='think'){SND.hum();timer=setTimeout(finishThink,S.grp?2600:1700)}
+ scrollTo(0,0);
+}
+const act=a=>{
+ if(a==='solo')start(10,false);
+ else if(a==='group'||a==='gagain'){S={at:'setup',grp:true};go()}
+ else if(a==='g5')start(5,true);
+ else if(a==='g10')start(10,true);
+ else if(a==='home'){S=fresh();go()}
+ else if(S.at==='case'&&/^[012]$/.test(a)){if(S.grp){S.pick=+a;S.task=draw('task',TASK);S.at='talk';go()}else rule(+a)}
+ else if(a==='judge')rule(S.pick);
+ else if(a==='hurry')finishThink();
+ else if(a==='object'){S.gr=[draw('g',GROUNDS.map((_,i)=>i)),draw('g',GROUNDS.map((_,i)=>i)),draw('g',GROUNDS.map((_,i)=>i))];if(new Set(S.gr).size<3)S.gr=sh2(GROUNDS.map((_,i)=>i)).slice(0,3);S.at='ground';go()}
+ else if(a==='gobj'){S.at='gobj';go()}
+ else if(a==='back'){S.at='ruling';go()}
+ else if(a==='gsaid')object();
+ else if(a.startsWith('gr'))object(+a.slice(2));
+ else if(a==='next')next();
+ else if(a==='resume'){S.at='case';go()}
+ else if(a==='clock'){let n=30;const c=$('clock');clearInterval(tick);c.hidden=false;c.textContent=n+' seconds';tick=setInterval(()=>{n--;c.textContent=n>0?n+' seconds':'Time. Sit down, please.';if(n<=0){clearInterval(tick);SND.bell()}},1000)}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;
+ if(b.id==='mute'){wake();touched=true;setMute(!muted);SND.tap();return}
+ if(!touched){touched=true;wake();setMute(false)}
+ SND.tap();act(b.id==='home'?'home':b.dataset.a);if(e.detail===0){const f=document.querySelector('#act button:not([disabled])');f&&f.focus()}});
+addEventListener('keydown',e=>{if(S.at==='case'&&!e.metaKey&&!e.ctrlKey){if(e.key==='ArrowLeft')act('1');if(e.key==='ArrowRight')act('0')}});
+const h=window.claude&&window.claude.hot;
+const boot=d=>{if(d&&d.S&&V[d.S.at])S=d.S;try{go()}catch(e){S=fresh();go()}};
+if(h&&h.snapshot)h.snapshot(()=>({S}));
+boot();
+if(h&&h.ready)h.ready(d=>{if(d&&d.S)boot(d)});else if(h&&h.data)boot(h.data);
+window.__soup={ALL,ART,get S(){return S}};
+}
+</script>
+</body>
+</html>

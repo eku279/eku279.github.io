@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://eku279.github.io/silly/escape-the-unlocked-room/">
+<title>Escape the Unlocked Room</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600&family=Young+Serif&display=swap">
+<style>
+:root{color-scheme:dark;--wall:#b9412f;--deep:#2a0f17;--mid:#47202a;--ink:#ffece1;--soft:#e3b9ab;--sky:#a5e0f7;--dark:#1b0a10;--brass:#e0ab4b;--paper:#fff6ea}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--deep);color:var(--ink);font:16px/1.45 "Instrument Sans",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+button{font:600 16px/1.2 "Instrument Sans",system-ui,sans-serif;color:var(--ink);background:var(--mid);border:0;border-radius:10px;min-height:46px;padding:8px 12px;cursor:pointer;touch-action:manipulation}
+button:hover{background:#5a2b37}
+button.go{background:var(--sky);color:var(--dark)}
+button.go:hover{background:#c4ecfb}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+#app{height:100%;height:100dvh;display:flex;flex-direction:column}
+#stage{flex:1 1 0;position:relative;overflow:hidden;background:var(--wall)}
+#stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:block}
+#bar{position:absolute;z-index:2;top:8px;right:10px;display:flex;gap:8px}
+#bar button{min-height:44px;background:var(--deep);font-size:14px}
+#panel{flex:none;min-height:clamp(268px,43dvh,350px);max-height:62dvh;padding:12px 16px max(14px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;overflow-y:auto;background:var(--deep)}
+#panel.big{max-height:66dvh}
+#hud{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+#hud b{color:var(--ink);font-weight:600}
+#say{flex:1 0 auto;margin:0;font-size:17px;line-height:1.42;max-width:62ch}
+#say .rest{opacity:0}
+#title{font-size:clamp(30px,8.4vw,42px)}
+#lede{color:var(--soft);margin:0}
+#acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#acts button:only-child,#acts button.wide{grid-column:1/-1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0}
+.stats div{background:var(--mid);border-radius:10px;padding:8px 10px}
+.stats dt{font-size:13px;color:var(--soft);line-height:1.2}.stats dd{margin:2px 0 0;font:400 22px/1.1 "Young Serif",Georgia,serif}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[hidden]{display:none!important}
+.hot{cursor:pointer;outline:none}
+.hot:focus-visible .hit{stroke:var(--sky);stroke-width:3}
+.hit{fill:transparent}
+.dot{fill:#fff3d6;animation:pulse 2.4s ease-in-out infinite}
+.seen .dot{display:none}
+@keyframes pulse{50%{opacity:.25}}
+#me,#ger,#nar,#rug{transition:transform .75s cubic-bezier(.4,0,.3,1),opacity .4s}
+#me.walk #body{animation:bob .25s ease-in-out 3}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.pop{animation:pop .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{from{transform:translateY(-40px);opacity:0}}
+.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#brows g{transition:transform .4s;transform-box:fill-box;transform-origin:center}
+dialog{border:0;padding:0;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--paper);color:var(--dark);border-radius:14px;overflow-y:auto}
+dialog::backdrop{background:rgba(20,6,11,.72)}
+.sheet{padding:18px 16px 16px;display:grid;gap:12px}
+.sheet h2{font-size:26px}.sheet p{margin:0}
+.sheet button{background:#f0d9c8;color:var(--dark)}.sheet button:hover{background:#e6c8b3}
+.sheet button.go{background:var(--deep);color:var(--ink)}
+.sheet svg{width:100%;height:auto;display:block}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#code{font:400 34px/1 "Young Serif",Georgia,serif;letter-spacing:.3em;text-indent:.3em;text-align:center;background:var(--dark);color:var(--sky);border-radius:10px;padding:14px;margin:0}
+.locks{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.locks button{display:grid;grid-template-columns:46px 1fr;align-items:center;gap:8px;text-align:left;font-size:14px;padding:6px 8px;min-height:60px}
+.locks button[aria-pressed=true]{background:#cfe9c9}
+.locks svg{width:46px;height:46px}
+ol.ends{margin:0;padding:0;list-style:none;display:grid;gap:2px}
+.ends li{padding:9px 0;border-top:1px solid #e3c9b7}
+.ends b{display:block;font:400 18px/1.2 "Young Serif",Georgia,serif}
+.ends span{font-size:14px;color:#6b4a44}
+.ends .yes{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.ends .no b{color:#8c6a62}
+.bar{display:grid;grid-template-columns:92px 1fr auto;gap:8px;align-items:center;font-size:14px}
+.bar i{height:16px;background:#b9412f;border-radius:3px;min-width:2px}
+@media(min-width:900px){#app{flex-direction:row}#panel,#panel.big{width:420px;height:100%;max-height:none;padding:32px 28px;gap:18px;order:2;justify-content:center}#say{flex:none;font-size:20px;min-height:9.5em}#title{font-size:46px}#bar{top:16px;right:16px}#hud{font-size:14px}.big #say{min-height:0}}
+@media(max-width:899px){.ended #bar{top:auto;bottom:8px}.ended #bend{display:none}}
+@media(max-height:620px) and (max-width:899px){#panel{min-height:248px}#say{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app">
+<section id="stage" aria-label="The room">
+<svg viewBox="0 0 400 420" preserveAspectRatio="xMidYMid meet" id="room">
+<defs>
+<linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fcdf0"/><stop offset="1" stop-color="#e6f8ff"/></linearGradient>
+<linearGradient id="gray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".75"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient>
+<linearGradient id="gbr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#b87c26"/></linearGradient>
+<pattern id="pat" width="40" height="48" patternUnits="userSpaceOnUse"><path d="M20 6c7 7 7 13 0 20c-7-7-7-13 0-20zM20 26v9M12 30q8 0 8 8q0-8 8-8M0 30c4 4 4 8 0 12M40 30c-4 4-4 8 0 12" fill="none" stroke="#a23325" stroke-width="2.4"/></pattern>
+<pattern id="wood" width="120" height="26" patternUnits="userSpaceOnUse"><rect width="120" height="26" fill="#6d3530"/><path d="M0 0H120M40 0V13M0 13H120M95 13V26" stroke="#53252a" stroke-width="2"/></pattern>
+<clipPath id="cdoor"><path d="M268 112H362V300H268z"/></clipPath>
+<clipPath id="cwin"><path d="M22 72H84V148H22z"/></clipPath>
+<g id="lk"><path d="M-6 0v-7a6 6 0 0 1 12 0v7" fill="none" stroke="#d8d2cc" stroke-width="3.4"/><rect x="-10" y="-1" width="20" height="17" rx="3" fill="url(#gbr)"/><path d="M3-1h7v14a3 3 0 0 1-3 3h-4z" fill="#8a5a17" opacity=".45"/><circle cy="6" r="2.4" fill="#2a0f17"/><path d="M-1 6h2v6h-2z" fill="#2a0f17"/></g>
+</defs>
+<!-- shell -->
+<rect x="-900" y="-900" width="2200" height="1200" fill="#b9412f"/><rect x="-900" y="-900" width="2200" height="1120" fill="url(#pat)"/>
+<rect x="-900" y="214" width="2200" height="86" fill="#8c2a2b"/><path d="M-900 214H1300" stroke="#d8644b" stroke-width="5"/>
+<path d="M-900 292H1300" stroke="#fff3e6" stroke-width="16"/><path d="M-900 299H1300" stroke="#d9bfae" stroke-width="3"/>
+<rect x="-900" y="300" width="2200" height="1200" fill="url(#wood)"/><rect x="-900" y="300" width="2200" height="14" fill="#2a0f17" opacity=".25"/>
+<!-- doorway -->
+<g class="hot" data-k="door" tabindex="0" role="button" aria-label="The open door">
+<rect x="258" y="102" width="114" height="198" fill="#fff3e6"/>
+<g clip-path="url(#cdoor)"><rect x="260" y="100" width="110" height="205" fill="url(#gsky)"/><circle cx="340" cy="142" r="15" fill="#fff2b3"/>
+<path d="M270 160q8-11 17-3q9-6 13 5h-33z" fill="#fff"/>
+<path d="M255 238q35-36 62-14q24-18 56 6v80h-120z" fill="#8fc78a"/><path d="M255 262q45-26 115-6v60h-115z" fill="#5fa95a"/>
+<path d="M303 305q-6-24 10-34q12-8 4-24l5 0q9 17-3 28q-10 10 6 30z" fill="#f3dfb0"/>
+<path d="M280 262v-20" stroke="#6b4630" stroke-width="4"/><circle cx="280" cy="232" r="14" fill="#3f8a48"/><circle cx="275" cy="227" r="7" fill="#64ab5c"/>
+<g fill="#fff"><circle cx="345" cy="280" r="2.5"/><circle cx="352" cy="288" r="2.5"/><circle cx="336" cy="292" r="2.5"/><circle cx="286" cy="286" r="2.5"/></g></g>
+<g id="leaf"><path d="M362 112L398 96V330L362 300z" fill="#2f6f8f"/><path d="M368 126l24-10v70l-24 2zM368 204l24-2v84l-24-14z" fill="#245a76"/><circle cx="391" cy="211" r="4.5" fill="url(#gbr)"/></g>
+<path d="M268 300H362L300 440H120z" fill="url(#gray)"/>
+<rect class="hit" x="258" y="60" width="140" height="244"/><circle class="dot" cx="315" cy="205" r="6"/>
+</g>
+<g id="shut" hidden><rect x="268" y="112" width="94" height="188" fill="#2f6f8f"/><path d="M280 124h70v70h-70zM280 208h70v80h-70z" fill="#245a76"/><circle cx="278" cy="202" r="5" fill="url(#gbr)"/></g>
+<g id="sign"><rect x="262" y="66" width="106" height="28" rx="4" fill="#fff6ea"/><text id="signt" x="315" y="86" text-anchor="middle" font-family="Instrument Sans,system-ui,sans-serif" font-weight="600" font-size="15" fill="#1b0a10">EXIT</text></g>
+<g id="notes" hidden font-family="Instrument Sans,sans-serif" font-size="8.500" font-weight="600" text-anchor="middle"><g transform="translate(378 148) rotate(9)"><rect x="-17" y="-13" width="34" height="26" fill="#ffe27a"/><text y="3" fill="#1b0a10">please</text></g><g transform="translate(380 252) rotate(-6)"><rect x="-17" y="-13" width="34" height="26" fill="#ffe27a"/><text y="3" fill="#1b0a10">please?</text></g><g transform="translate(300 106) rotate(-5)"><rect x="-17" y="-13" width="34" height="26" fill="#ffe27a"/><text y="3" fill="#1b0a10">please</text></g></g>
+<!-- window -->
+<g class="hot" data-k="window" tabindex="0" role="button" aria-label="The window">
+<rect x="15" y="64" width="76" height="92" fill="#fff3e6"/><g clip-path="url(#cwin)"><rect x="20" y="70" width="70" height="80" fill="url(#gsky)"/><path d="M15 130q30-22 75-6v30h-75z" fill="#5fa95a"/></g>
+<path id="sash" d="M53 72V148M22 110H84" stroke="#fff3e6" stroke-width="5"/>
+<path d="M6 58q18 50-2 106h20q14-60 6-106zM100 58q-18 50 2 106h-18q-14-60-6-106z" fill="#e8a13c"/><path d="M18 58q12 50 2 106h4q14-60 6-106zM78 58q-8 46 6 106h5q-14-60-3-106z" fill="#b87422"/><path d="M2 58H104" stroke="#5a2a12" stroke-width="5" stroke-linecap="round"/>
+<rect class="hit" x="4" y="54" width="98" height="114"/><circle class="dot" cx="53" cy="110" r="5"/></g>
+<!-- painting -->
+<g class="hot" data-k="painting" tabindex="0" role="button" aria-label="The painting">
+<rect x="112" y="64" width="60" height="56" fill="#2a0f17" opacity=".3" transform="translate(4 5)"/><rect x="112" y="64" width="60" height="56" fill="url(#gbr)"/><rect x="119" y="71" width="46" height="42" fill="#cfe3e2"/>
+<path d="M119 98h46v15h-46z" fill="#5b8d9d"/><path d="M128 100q12-9 26 0q-4 8-13 8t-13-8zM150 101q6-6 2-14q-2-6-7-3l-3 2 5 1q3 6-1 13z" fill="#fff"/>
+<rect class="hit" x="108" y="58" width="68" height="68"/><circle class="dot" cx="142" cy="80" r="5"/></g>
+<!-- map -->
+<g class="hot" data-k="map" tabindex="0" role="button" aria-label="The map"><path d="M112 140l20 4 20-4 20 4v52l-20-4-20 4-20-4z" fill="#f6e2bd"/><path d="M132 144v52M152 140v52" stroke="#d3b27c" stroke-width="1.5"/><path d="M118 184l10-12 14 6 16-18" fill="none" stroke="#b9412f" stroke-width="2.5" stroke-dasharray="4 3"/><path d="M156 154l8 8m0-8l-8 8" stroke="#b9412f" stroke-width="3"/>
+<rect class="hit" x="108" y="134" width="68" height="66"/><circle class="dot" cx="124" cy="157" r="5"/></g>
+<!-- clock -->
+<g class="hot" data-k="clock" tabindex="0" role="button" aria-label="The countdown clock"><rect x="184" y="56" width="66" height="34" rx="5" fill="#1b0a10"/><rect x="188" y="60" width="58" height="26" rx="3" fill="#33141d"/><text id="ck" x="217" y="80" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-weight="700" font-size="17" fill="#ffb199">60:00</text><rect class="hit" x="180" y="50" width="74" height="46"/></g>
+<!-- bracket + narrator -->
+<path d="M206 118h22v46h-22z" fill="#5a2a12"/><circle cx="217" cy="126" r="3" fill="#e0ab4b"/><circle cx="217" cy="157" r="3" fill="#e0ab4b"/>
+<!-- desk -->
+<g class="hot" data-k="desk" tabindex="0" role="button" aria-label="The desk with a key on it"><path d="M104 246h76v54h-9v-32h-58v32h-9z" fill="#4a2018"/><rect x="98" y="238" width="88" height="10" rx="2" fill="#8a4a2c"/><rect x="124" y="250" width="36" height="14" fill="#6a3322"/><circle cx="142" cy="257" r="2.5" fill="#e0ab4b"/>
+<g fill="none" stroke="#ffd98a" stroke-width="3.6"><circle cx="130" cy="229" r="6"/><path d="M136 229h20M150 229v6M155 229v5"/></g>
+<rect class="hit" x="96" y="212" width="92" height="90"/><circle class="dot" cx="170" cy="226" r="5"/></g>
+<!-- safe -->
+<g class="hot" data-k="safe" tabindex="0" role="button" aria-label="The safe"><rect x="20" y="230" width="66" height="66" rx="5" fill="#3b4a55"/><rect x="26" y="236" width="54" height="54" rx="3" fill="#53656f"/><rect x="26" y="236" width="54" height="8" fill="#6d818c"/><circle cx="46" cy="266" r="11" fill="#2b363e"/><path d="M46 258v16M38 266h16" stroke="#c9d6dc" stroke-width="3"/><path d="M62 248h15v20h-15z" fill="#ffe27a"/><path d="M65 253h9M65 257h9M65 261h6" stroke="#1b0a10" stroke-width="1.4"/><path d="M26 296h8v6h-8zM72 296h8v6h-8z" fill="#2b363e"/>
+<rect class="hit" x="16" y="222" width="74" height="82"/><circle class="dot" cx="34" cy="250" r="5"/></g>
+<!-- fern -->
+<g class="hot" data-k="fern" tabindex="0" role="button" aria-label="The fern"><g fill="none" stroke="#3f8a48" stroke-width="6" stroke-linecap="round"><path d="M214 272q-2-34-20-40M214 272q2-40 22-42M214 272q-8-20-26-18M214 272q8-22 28-16M214 272V222"/></g><g fill="none" stroke="#7cc06f" stroke-width="2.4" stroke-linecap="round"><path d="M213 270q-3-32-18-37M215 270q3-36 20-39M214 270V225"/></g><path d="M198 270h32l-5 30h-22z" fill="#e8a13c"/><path d="M218 270h12l-5 30h-9z" fill="#b87422"/><rect x="195" y="266" width="38" height="8" rx="2" fill="#f3bb62"/>
+<rect class="hit" x="190" y="216" width="50" height="88"/><circle class="dot" cx="214" cy="246" r="5"/></g>
+<!-- chair -->
+<g class="hot" data-k="chair" tabindex="0" role="button" aria-label="The armchair"><ellipse cx="58" cy="402" rx="50" ry="9" fill="#2a0f17" opacity=".4"/><path d="M22 322q0-14 14-14h42q14 0 14 14v44h-70z" fill="#1f6473"/><path d="M12 346q0-10 10-10t10 10v46h-20zM84 346q0-10 10-10t10 10v46h-20z" fill="#2f8597"/><path d="M30 358h56v34h-56z" fill="#276f80"/><rect x="28" y="352" width="60" height="16" rx="7" fill="#49a3b4"/><path d="M18 392h6v10h-6zM92 392h6v10h-6z" fill="#2a0f17"/><path d="M96 362l12 6-4 12-10-5z" fill="#fff6ea"/>
+<rect class="hit" x="8" y="306" width="104" height="100"/><circle class="dot" cx="58" cy="332" r="5"/></g>
+<!-- props added by the narrator -->
+<g id="rug" hidden class="hot" data-k="rug" tabindex="0" role="button" aria-label="The carpet"><path d="M242 322H352L372 382H212z" fill="#5b2a86"/><path d="M249 328H346L360 375H226z" fill="none" stroke="#f3bb62" stroke-width="4"/><path d="M296 334l24 17-26 18-26-18z" fill="#f3bb62"/><path d="M296 342l13 9-14 9-14-9z" fill="#b9412f"/><path d="M212 382h160v7h-160z" fill="none"/><path d="M214 383v6M224 383v6M234 383v6M244 383v6M254 383v6M264 383v6M274 383v6M284 383v6M294 383v6M304 383v6M314 383v6M324 383v6M334 383v6M344 383v6M354 383v6M364 383v6" stroke="#f6e2bd" stroke-width="2"/><rect class="hit" x="212" y="318" width="162" height="72"/></g>
+<g id="lock1" hidden><path d="M252-900V194" stroke="#f6e2bd" stroke-width="2"/><use href="#lk" transform="translate(252 206) scale(1.35)"/></g>
+<g id="lock7" hidden><use href="#lk" x="0" y="0" transform="translate(252 240)"/><use href="#lk" transform="translate(214 282)"/><use href="#lk" transform="translate(26 372)"/><use href="#lk" transform="translate(142 124)"/><use href="#lk" transform="translate(53 158)"/><use href="#lk" transform="translate(378 402)"/><path d="M106 62q5-10 0-20" stroke="#f6e2bd" stroke-width="1.6" fill="none"/><ellipse cx="106" cy="25" rx="15" ry="18" fill="#a5e0f7"/><ellipse cx="101" cy="19" rx="4" ry="6" fill="#fff" opacity=".7"/><use href="#lk" transform="translate(106 72)"/></g>
+<g id="ger" hidden class="hot" data-k="ger" tabindex="0" role="button" aria-label="Gerald, Keeper of the Threshold"><g id="gerb"><path d="M315 250v52" stroke="#c99a5b" stroke-width="6"/><path d="M288 256q-20 28-14 52h82q6-24-14-52z" fill="#5b2a86"/><path d="M315 256v52h-41q-6-24 14-52z" fill="#7440a5"/><path d="M296 312q19 10 38 0l4 14h-46z" fill="#e8c67d"/><rect x="280" y="196" width="70" height="60" fill="#d2a06a"/><path d="M336 196h14v60h-14z" fill="#a97842"/><path d="M280 196l-12-13h70l12 13z" fill="#e5bb86"/><path d="M311 183v24" stroke="#f6e2bd" stroke-width="7" opacity=".7"/><g stroke="#1b0a10" stroke-width="4" stroke-linecap="round" fill="none"><path id="gbrow" d="M288 210l14 7M342 210l-14 7"/></g><circle cx="297" cy="223" r="4" fill="#1b0a10"/><circle cx="332" cy="223" r="4" fill="#1b0a10"/><path id="gmouth" d="M290 238h50l-5 10-5-10-5 10-5-10-5 10-5-10-5 10-5-10-5 10z" fill="#fff" stroke="#1b0a10" stroke-width="1.5"/><path id="gsmile" d="M298 236q17 14 34 0" stroke="#1b0a10" stroke-width="3.5" fill="none" stroke-linecap="round" hidden/></g><rect class="hit" x="268" y="184" width="90" height="140"/></g>
+<!-- narrator -->
+<g id="nar" class="hot" data-k="nar" tabindex="0" role="button" aria-label="The narrator, a brass speaker on the wall"><ellipse cx="221" cy="146" rx="31" ry="31" fill="#2a0f17" opacity=".3"/><circle cx="217" cy="141" r="31" fill="url(#gbr)"/><circle cx="217" cy="141" r="24" fill="#c98e35"/><path id="mouth" d="M203 151q14 10 28 0" stroke="#2a0f17" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="207" cy="137" r="6" fill="#fff6ea"/><circle cx="227" cy="137" r="6" fill="#fff6ea"/><circle id="e1" cx="207" cy="138" r="2.8" fill="#1b0a10"/><circle id="e2" cx="227" cy="138" r="2.8" fill="#1b0a10"/><g id="brows" stroke="#5a2a12" stroke-width="4" stroke-linecap="round"><g><path d="M200 126h13"/></g><g><path d="M221 126h13"/></g></g><g id="sweat" fill="#a5e0f7" hidden><path d="M243 118q7 9 0 13q-7-4 0-13zM190 122q6 8 0 11q-6-3 0-11z"/></g><rect class="hit" x="184" y="106" width="62" height="68"/></g>
+<!-- player -->
+<g id="me"><ellipse cx="0" cy="0" rx="24" ry="6" fill="#2a0f17" opacity=".45"/><g id="body"><path d="M-9-26v24M9-26v24" stroke="#2a3550" stroke-width="10" stroke-linecap="round"/><path d="M-13-1h9M5-1h9" stroke="#1b0a10" stroke-width="6" stroke-linecap="round"/><path d="M-19-68q0-10 11-10h16q11 0 11 10l5 46h-48z" fill="#f6c945"/><path d="M6-78h2q11 0 11 10l5 46h-14z" fill="#d49a1f"/><path d="M-18-64q-9 14-7 30M18-64q9 14 7 30" stroke="#f6c945" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="-25" cy="-31" r="5" fill="#e9b08c"/><circle cx="25" cy="-31" r="5" fill="#e9b08c"/><circle cx="0" cy="-92" r="15" fill="#e9b08c"/><path d="M-16-90q-2-20 16-20t16 20q-2 10-6 11h-20q-4-1-6-11z" fill="#4a2018"/><path d="M-10-78q10 7 20 0v6q-10 6-20 0z" fill="#fff6ea"/><g id="roll" hidden><rect x="-34" y="-56" width="68" height="15" rx="7" fill="#5b2a86"/><circle cx="30" cy="-48.500" r="7.500" fill="#f3bb62"/><circle cx="30" cy="-48.500" r="3" fill="#5b2a86"/></g></g></g>
+</svg>
+<div id="bar"><button id="bend">Endings 0/9</button><button id="bsnd" aria-pressed="false">Sound on</button></div>
+</section>
+<section id="panel" aria-label="Narrator">
+<div id="hud" hidden><span>Keys held <b id="hk">0</b></span><span>Locks on door <b>0</b></span><span>Composure <b id="hc">100%</b></span></div>
+<h1 id="title">Escape the Unlocked Room</h1>
+<p id="lede">Difficulty: extreme. Average completion time: four seconds. Management would like to discuss that figure.</p>
+<p id="say" aria-hidden="true" hidden></p><div class="sr" id="live" aria-live="polite"></div>
+<div id="extra" hidden></div>
+<div id="acts"><button class="go wide" id="enter">Enter the room</button></div>
+</section>
+</main>
+<dialog id="dlg" aria-labelledby="dt"><div class="sheet" id="sheet"></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),show=(i,on=true)=>{const e=$(i);on?e.removeAttribute('hidden'):e.setAttribute('hidden','')};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,KEY='unlocked-room-1';
+const fresh=()=>({on:false,mode:'title',t0:0,wound:0,attempts:0,stage:0,keys:0,locks:0,praise:0,pos:0,v:{},f:{}});
+let said=0,S=fresh(),found={},mute=false,typing=0,idle=0;
+try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');found=d.found||{};mute=!!d.mute}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({found,mute}))}catch(e){}};
+
+/* ---------- sound ---------- */
+let ac=null;
+const audio=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume().catch(()=>{})}catch(e){ac=null}};
+const tone=(f,t=0,d=.12,type='sine',v=.07,to)=>{if(mute||!ac)return;try{const o=ac.createOscillator(),g=ac.createGain(),a=ac.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,a);if(to)o.frequency.exponentialRampToValueAtTime(to,a+d);g.gain.setValueAtTime(0.0001,a);g.gain.exponentialRampToValueAtTime(v,a+.012);g.gain.exponentialRampToValueAtTime(0.0001,a+d);o.connect(g).connect(ac.destination);o.start(a);o.stop(a+d+.03)}catch(e){}};
+const sfx={step(){[0,.22,.44].forEach((t,i)=>tone(i%2?95:110,t,.08,'triangle',.12))},key(){tone(1320,0,.09,'triangle');tone(1760,.08,.18,'triangle')},click(){tone(420,0,.04,'square',.04);tone(240,.07,.06,'square',.04)},thud(){tone(120,0,.25,'triangle',.16,55)},boss(){[98,98,98,78].forEach((f,i)=>tone(f,i*.17,i>2?.7:.13,'sawtooth',.05))},sad(){[330,311,294,262].forEach((f,i)=>tone(f,i*.26,i>2?.8:.22,'triangle',.08))},win(){[392,523,659,784].forEach((f,i)=>tone(f,i*.13,i>2?.6:.14,'triangle',.08))},no(){tone(180,0,.18,'square',.035);tone(140,.16,.25,'square',.035)},talk(){tone(170+Math.random()*50,0,.045,'triangle',.03)}};
+
+/* ---------- drawing ---------- */
+const POS=[[142,396,1],[186,384,.96],[208,376,.93],[222,370,.91],[230,366,.89],[238,362,.87],[248,358,.86]];
+const place=(x,y,s)=>{$('me').style.transform=`translate(${x}px,${y}px) scale(${s})`};
+const go=n=>{S.pos=n;S.sit=0;$('me').classList.remove('walk');void $('me').getBoundingClientRect();$('me').classList.add('walk');place(...POS[n]);sfx.step()};
+const SIGN=['EXIT','EXIT (NO)','NOT AN EXIT','CUPBOARD','JUST A WALL','DRAGONS','EXIT, FINE'];
+const COMP=[100,91,74,58,33,12,3];
+const pop=i=>{show(i);const e=$(i);if(i==='ger'){$('gerb').classList.add('pop')}else e.classList.add('pop')};
+function draw(){
+ const s=S.stage;$('signt').textContent=S.f.sign||SIGN[s];$('hk').textContent=S.keys;$('hc').textContent=COMP[s]+'%';
+ show('lock1',s>=1&&!!S.f.lock1);show('rug',!!S.f.rug);show('lock7',!!S.f.lock7);show('notes',s>=4&&!!S.f.guilt);show('ger',!!S.f.ger);show('sweat',s>=3);
+ show('gsmile',!!S.f.friend);show('gmouth',!S.f.friend);show('gbrow',!S.f.friend);
+ const b=$('brows').children,a=s<1?0:Math.min(26,6+s*4);b[0].style.transform=`rotate(${-a}deg)`;b[1].style.transform=`rotate(${a}deg)`;
+ $('mouth').setAttribute('d',s<1?'M203 151q14 10 28 0':s<3?'M204 154h26':s<6?'M203 157q14-10 28 0':'M206 154q11 6 22 0');
+ document.querySelectorAll('.hot').forEach(h=>h.classList.toggle('seen',!!S.v[h.dataset.k]||S.mode==='title'||S.mode==='end'));
+}
+const clock=()=>{let r=3600;if(S.on)r=Math.max(0,3600-Math.floor((Date.now()-S.t0)/1000)-S.wound*1200);$('ck').textContent=String(Math.floor(r/60)).padStart(2,'0')+':'+String(r%60).padStart(2,'0')};
+setInterval(()=>{if(S.on&&S.mode!=='end')clock();if(S.mode==='room'&&!$('dlg').open&&++idle===30){idle=0;say(next('idle',IDLE),roomActs())}},1000);
+
+/* ---------- talking ---------- */
+function say(t,acts){
+ said=Date.now(); clearInterval(typing);const p=$('say');$('live').textContent=t;show('say');
+ if(calm)p.textContent=t;else{const a=document.createElement('span'),b=document.createElement('span');b.className='rest';p.replaceChildren(a,b);let n=0;b.textContent=t;
+  typing=setInterval(()=>{n+=2;a.textContent=t.slice(0,n);b.textContent=t.slice(n);if(n%6===0&&/\w/.test(t[n]||''))sfx.talk();if(n>=t.length)clearInterval(typing)},24)}
+ $('acts').replaceChildren(...acts.map(([l,f,c],i)=>{const b=document.createElement('button');b.textContent=l;if(c||i===0&&acts.length<2)b.classList.add('go');if(acts.length%2&&i===0)b.classList.add('wide');b.onclick=()=>{idle=0;f()};return b}));
+ $('panel').scrollTop=0;draw();
+}
+$('say').onclick=()=>{clearInterval(typing);$('say').textContent=$('live').textContent};
+const next=(k,a)=>{const n=S.v['_'+k]||0;S.v['_'+k]=n+1;return a[n%a.length]};
+const visit=k=>S.v[k]=(S.v[k]||0)+1;
+const keys=n=>{S.keys+=n;sfx.key()};
+const roomActs=()=>[['Walk to the door',attempt,1]];
+const room=t=>{S.mode='room';if(S.pos)go(0);say(t,roomActs())};
+const ask=(t,a)=>{S.mode='ask';say(t,a)};
+const stay=['Back away',()=>room(next('ok',['Of course. Take your time. Take all of it.','Good. Slow and thorough. That is how rooms are escaped.','Sensible. Let us not rush into anything, or out of it.']))];
+
+const IDLE=['No hurry. Most of the things in here can be tapped. The door can also be tapped, but it has asked not to be.','You are standing very well. I say this as someone who has watched people stand.','If you are stuck, remember that you are not. But please do not remember it too clearly.','I can hear a bird outside. I am going to talk over it. Have you seen the desk?','A hint, then: try the safe. A second hint: do not turn right.'];
+const BACK=['Thank you. That was very decent of you. Here is a key.','You came back. I had a whole speech ready and now I do not need it. Here are two keys.','Wonderful. I have used the time to improve the door area. Do not go and look.','Good. Have a key. Have several. I bought them by weight.','You are kind to an old wall. Please enjoy the desk.','He will be glad you came back. So am I, obviously, but he is new.','You do not have to stay on my account. Although it is, entirely, my account.'];
+const back=()=>{const n=S.stage<2?1:S.stage<3?2:3;keys(n);if(S.stage<6)S.stage++;S.mode='room';go(0);say(BACK[Math.min(S.stage-1,6)],roomActs())};
+const BK=['Go back',back];
+
+/* ---------- heading for the door ---------- */
+const intro=[
+()=>{ask('Ah. No. Sorry, that is the door. The puzzles are on this side of it. If you keep walking you will simply be outside, and I will have laminated everything for nothing.',[['Keep walking',()=>end('direct'),1],['Go back, to be polite',back]])},
+()=>{S.f.lock1=1;pop('lock1');sfx.thud();ask('Stop there. The door is now locked. That is the lock. It hangs from the ceiling, on a string, beside the door, but I think we both understand what it means.',[['Walk past the lock',()=>past('You walked past it. It is still swinging. That is the lock doing its best.'),1],['Unlock the lock',()=>{S.locks++;sfx.click();past('Click. It opens. Beautiful work. Nothing else has changed, so I suggest we both stay in this moment for as long as we can.')}],BK])},
+()=>{S.f.rug=1;pop('rug');sfx.thud();rug('Careful. You are about to step on the carpet. It is new. I chose it myself from a selection of two. People usually say something at this point.')},
+()=>{S.f.lock7=1;pop('lock7');sfx.click();ask('Seven more locks. This is now the most secure door in the building. I would only ask that you do not look too closely at what they are attached to.',[['Open all seven',locks],['Walk past them',()=>past('Straight past seven locks. Do you know how long it takes to padlock a balloon? You have one attempt per balloon.'),1],BK])},
+()=>{S.f.guilt=1;pop('notes');ask('I was not going to show you this. I have prepared a short slideshow about how I feel. There are only three slides. One of them has a chart.',[['Watch the slideshow',slides],['Decline the slideshow',()=>past('No, that is fine. I will watch it later, by myself, as I did last night to check the timings.'),1],BK])},
+()=>{S.f.ger=1;pop('ger');sfx.boss();boss('Then you leave me no choice. Behold Gerald, Keeper of the Threshold, last of his kind. Do not lean on him. The glue is still wet.')},
+()=>door(next('plea',['All right. No more tricks. The door was open when you arrived. I propped it open to let the paint dry, and then I was too proud to bring it up. You may go.','Here again. It is still open. I checked during the night.','The door. Yes. I have stopped pretending it is a cupboard. It was hurting both of us.','You keep coming to the door and then not using it. I recognise that. I do the same with the garden.']))
+];
+function attempt(){S.attempts++;visit('door');S.mode='ask';go(Math.max(1,S.stage));intro[S.stage]()}
+function past(t){ask(t,[['Keep going',()=>{S.stage++;S.attempts++;go(S.stage);intro[S.stage]()},1],BK])}
+const PRAISE=[['The pile is magnificent',['Thank you. It is the pile I am proudest of. I have asked other people about the pile and they said, what pile.','It is, is it not. I vacuum it in one direction only. The other direction is for special occasions.']],['Is that wool?',['It is mostly wool. The label says "mostly". I found that honest and bought it at once.','You asked about the wool again. I am going to need a moment. I have a moment. Thank you.']],['It ties the room together',['It does. Before the carpet, the room was held together only by the walls.','Say that once more. No, do not, it would wear off. Just stand there having said it.']]];
+function rug(t){const cs=PRAISE.map(([l,r])=>[l,()=>{S.praise++;sfx.key();if(S.praise===3){S.f.gift=1;rugd('That is three compliments. Nobody has ever reached three. The carpet is yours. If you do leave, and I am not suggesting it, take it with you.')}else rug(next('p'+l,r))}]);
+ ask(t,S.pos?[...cs,['Step over it',()=>past('You stepped over it. Over it. As if it were a puddle.'),1],BK]:[...cs,stay])}
+const rugd=t=>ask(t,S.pos?[['Keep going',()=>{S.stage++;S.attempts++;go(S.stage);intro[S.stage]()},1],BK]:[stay]);
+let hp=9999;
+function boss(t){const at=S.pos>0;ask(t,[['Attack Gerald',()=>{sfx.thud();const g=$('gerb');g.classList.remove('pop','shake');void g.getBoundingClientRect();g.classList.add('shake');
+  if(hp===9999){hp=9998;boss('You do 1 damage. Gerald has 9,998 health remaining. He does not attack. He is saving it.')}
+  else if(hp===9998){hp=9994;boss('A critical hit. 4 damage. A corner of Gerald has gone soft. He is looking at me. I am looking at the floor.')}
+  else{hp=0;S.f.beat=1;bossd('9,994 damage. The tape has given way. Gerald is defeated. He asks me to tell you there are no hard feelings and only two hard edges.')}}],
+ ['Say hello to Gerald',()=>{S.f.friend=1;sfx.win();bossd('Nobody has ever said hello to Gerald. He was not built for it. He is, I think, smiling. I drew the other face on in pen, so this is all him.')}],
+ [at?'Walk around him':'Leave him be',()=>at?past('You walked around the final boss. There was a gap. There was always going to be a gap. He is a box.'):room('Gerald nods. It might have been the draught from the door.'),1],...(at?[BK]:[])])}
+const bossd=t=>S.pos?past(t):ask(t,[stay]);
+function door(t){const a=[['Walk out',()=>end('long'),1]];
+ if(S.f.gift)a.push(['Leave with the carpet',()=>end('carpet')]);
+ if(S.f.friend)a.push(['Leave with Gerald',()=>end('gerald')]);
+ if(S.f.outside)a.push(['Ask the narrator along',()=>end('both')]);
+ if(S.f.grand)a.push(['Use the Grand Key',()=>end('key')]);
+ a.push(['Go back',()=>{keys(3);room(next('b6',['You do not have to stay on my account. Although it is, entirely, my account.','Back again. I will put the kettle on. I do not have a kettle. I will put a key on.','Very well. The room is at your disposal. It always was. That is the trouble with it.']))}]);ask(t,a)}
+
+/* ---------- things in the room ---------- */
+const DO={
+door:attempt,
+desk(){const n=visit('desk'),L=[[1,'You found a key. Excellent. It fits something. I would rather not say what, because that raises the subject of locks, and how many there are.'],[1,'Another key, directly beneath the first key. In the trade we call this depth.'],[3,'Three more keys. One is a spoon. I would ask you to treat it as a key.'],[2,'Two keys and a note reading "well done". The note is in my handwriting. I am mounted to a wall. Do not think about it.'],[5,'Five keys. You are now carrying more keys than there are doors in this town.'],[1,'A key to the drawer you found it in. The drawer was open.'],[4,'Four more. I could do this all day. I would like to do this all day.']],l=L[(n-1)%L.length];keys(l[0]);room(l[1])},
+map(){visit('map');sfx.click();S.f.map=1;open(`<h2 id="dt">Map of the room</h2><svg viewBox="0 0 320 210" role="img" aria-label="A map showing the room, with the door labelled ignore"><rect width="320" height="210" fill="#f6e2bd"/><path d="M20 20H300V76M300 134V190H20V20" fill="none" stroke="#1b0a10" stroke-width="6"/><path d="M106 118Q180 60 288 105" fill="none" stroke="#b9412f" stroke-width="4" stroke-dasharray="8 6"/><path d="M280 94l14 13-18 8" fill="none" stroke="#b9412f" stroke-width="4"/><circle cx="98" cy="122" r="9" fill="#2f6f8f"/><g font-family="Instrument Sans,sans-serif" font-size="14" font-weight="600" fill="#1b0a10"><text x="66" y="152">You are here</text><text x="146" y="62">Not this way</text><text x="212" y="140">Door (ignore)</text><text x="34" y="46">Fern</text><text x="34" y="180">Important corner</text></g></svg><p>Scale: one to one. The rest of it is folded up behind the wall.</p><button class="go" data-x>Fold the map</button>`,()=>room(next('map',['You now have the map. I should have cropped it. I see that now.','The red line is historical. It shows where previous visitors went. All of them.','Yes, the map again. The important corner is important because it is the furthest from the door.'])))},
+painting(){visit('painting');if(S.f.riddle)return room(next('pt',['The swan regards you. It has given you its answer and has nothing further.','An original. I know because I watched me paint it. I had no arms then either.','If you look at the swan for long enough, you will have been here longer.']));
+ ask('A riddle is engraved on the frame. "I have two hinges and one handle, and I am at present ajar. What am I?" Take as long as you need. Take longer.',[['A door',()=>ans('Incorrect. The answer is a swan. I will accept "door" on this occasion, but please stop looking at it.')],['A swan',()=>ans('Correct. A swan. You have no idea how long I have waited to hear somebody say that.')],['A jar',()=>ans('A jar. Ajar. That is better than my answer and I am going to have the frame engraved again.')],['Must I?',()=>ans('No. That is the awful thing about this room. You must not anything.')]])},
+safe(){visit('safe');if(S.f.grand)return room(next('sf',['The safe is empty now. It feels lighter. It is telling everyone.','You already hold the Grand Key. It is for the door. I realise I have undermined myself.']));safe()},
+fern(){visit('fern');sfx.click();room(next('fern',['This is the fern. It knows nothing. I would stop there.','You have checked the fern again. It still knows nothing, but it has started to feel guilty about it.','The fern once won a regional prize. It will not say what for. I mention it because you seem to like the fern and I would like you to stay.','You have searched the soil and found soil. I am adding it to your notes.','I have begun to suspect the fern does know something. We were happier before you asked.']))},
+clock(){visit('clock');sfx.click();ask(S.wound?'The clock has 20 minutes on it, because of you. I can see it from here. I can see everything from here except the clock, and yet I know.':'You have sixty minutes to escape. The average visitor uses four seconds. I would take it as a personal favour if you used some of the others.',[['Wind it forward 20 minutes',()=>{S.wound++;sfx.no();clock();if(S.wound>=3)return end('time');room(S.wound===1?'You have thrown away 20 minutes that I had plans for. There are 40 left. I was going to show you the skirting board.':'Another 20 gone. Please stop. When it reaches zero the door opens automatically, and I have not worked out how it will do that.')}],stay])},
+window(){visit('window');ask(next('win',['That is the window. It is painted shut. It was painted open, and then I painted it shut. You have an open door and you are looking at the window. I am very moved.','The window again. It is one metre from the ground and opens onto the same garden as the door. It is, in every way, worse.']),[['Climb out of the window',()=>end('window')],stay])},
+chair(){const n=visit('chair');S.mode='ask';sfx.thud();place(58,398,.9);S.pos=1;S.sit=1;
+ const t=['You sat down. You actually sat down. I bought that chair for whoever stayed. The tag is still on it. Please do not feel any pressure to sit there until spring.','Still sitting. This is wonderful. I have run out of things to say, as nobody has ever needed the second page.','It has been lovely having you. Truly. I do have a thing at six. I am not saying go. I am just saying that there is a door, and it is open.'][Math.min(n-1,2)];
+ say(t,[[n<3?'Stay seated':'Stay seated regardless',()=>n<3?DO.chair():end('tenant'),1],['Stand up',()=>room(n<3?'Standing. All right. The chair will hold your shape for about an hour. So will I.':'Oh, are you going? No? You are just standing. Fine. Good. Six is flexible.')]])},
+rug(){visit('rug');rug(S.f.gift?'Your carpet. Our carpet. No, yours. I am practising.':'You came back to the carpet. I hoped you might. I have been keeping the light on it.')},
+ger(){visit('ger');S.f.friend?room(next('gf',['Gerald is pleased to see you. He has been practising a wave. He has no arms, so it is mostly intent.','Gerald asks what the bright thing outside is. I told him it was a lamp.'])):S.f.beat?ask('Gerald is defeated. He is taking it well. He is mostly upright.',[['Say hello to Gerald',()=>{S.f.friend=1;sfx.win();bossd('You beat him, and then you said hello. He has never had a rival. He is thrilled. Look at his little pen face.')}],stay]):boss('Gerald, Keeper of the Threshold. 9,999 health. Lives here. Does not know what a threshold is and I have not had the heart.')},
+nar(){visit('nar');sfx.talk();ask(next('nar',['Hello. Yes, I am the narrator. I also did the grouting. Most people do not address me directly. They address the outside, by going there.','You wanted to talk? I have cleared my afternoon. I have cleared most afternoons.','Me again. It is always me. That is the arrangement.']),[
+ ['What is outside?',()=>{S.f.outside=1;room('I could not say. I am screwed to the wall. I am told there is weather. I have never been asked along, so it has not come up.')}],
+ ['Why is the door open?',()=>room(next('why',['What door?','It sticks. If I shut it, it sticks. Then people would be trapped in here, and I would feel terrible.']))],
+ ['Is there a solution?',()=>room('There is an official solution. The safe holds a Grand Key. The Grand Key fits the door. I have never seen what happens next. Nobody has got that far, for the reason you can see.')],stay])}
+};
+function ans(t){S.f.riddle=1;sfx.win();S.keys++;room(t+' Have a key.')}
+
+/* ---------- dialogs ---------- */
+let onclose=null;
+function open(html,done){onclose=done||null;$('sheet').innerHTML=html;const d=$('dlg');if(!d.open){if(d.showModal)d.showModal();else d.setAttribute('open','')}d.scrollTop=0;d.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>shut())}
+function shut(){const d=$('dlg');if(d.close)d.close();else{d.removeAttribute('open');closed()}}
+function closed(){const f=onclose;onclose=null;idle=0;if(f)f()}
+$('dlg').addEventListener('close',closed);
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))shut()});
+
+function safe(){let c='',tries=0;
+ open(`<h2 id="dt">The safe</h2><p>A note is stuck to it, explaining the code:</p><p><b>1st</b> how many locks are on the door<br><b>2nd</b> how many doors are open<br><b>3rd</b> how many people are keeping you here<br><b>4th</b> how many ferns there are</p><p id="code" aria-live="polite">____</p><p id="smsg">Four digits. The safe is listening.</p><div class="pad" id="pad"></div><button data-x>Leave the safe alone</button>`,()=>room(next('sfx',['You left the safe alone. It prefers that. I prefer the opposite.','The safe is still here if you need it. So is everything.'])));
+ $('pad').innerHTML=['1','2','3','4','5','6','7','8','9','Clear','0','Hint'].map(k=>`<button data-n="${k}">${k}</button>`).join('');
+ const upd=()=>$('code').textContent=c.padEnd(4,'_');
+ $('pad').onclick=e=>{const n=e.target.dataset.n;if(!n)return;
+  if(n==='Clear'){c='';upd();return}
+  if(n==='Hint'){$('smsg').textContent='The door has no locks, and it is the only door, and it is open. I hated writing this hint.';return}
+  if(c.length>3)c='';c+=n;tone(500+n*40,0,.07,'square',.03);upd();if(c.length<4)return;
+  if(c==='0101'||++tries>2){sfx.win();S.f.grand=1;S.keys++;const kind=c!=='0101';onclose=()=>room('You hold the Grand Key. It opens the door. The door is open. I have just heard myself say that. Perhaps have another look at the fern.');
+   open(`<h2 id="dt">The Grand Key</h2><svg viewBox="0 0 320 130" aria-hidden="true"><rect width="320" height="130" rx="10" fill="#5b2a86"/><g fill="none" stroke="#ffd98a" stroke-width="12"><circle cx="86" cy="65" r="28"/><path d="M114 65H246M204 65v28M234 65v22"/></g><circle cx="86" cy="65" r="9" fill="#a5e0f7"/></svg><p>${kind?'That was not the code. The safe has decided to be kind.':'0101. The correct code. No locks, one open door, nobody keeping you here, one fern.'}</p><p>Inside is the Grand Key, on a velvet cushion. A tag reads: "For the door. Use only in case of door."</p><button class="go" data-x>Take the Grand Key</button>`,onclose)}
+  else{sfx.no();$('smsg').textContent=tries===1?'Not quite. The safe would like you to look at the door, briefly, and then never again.':'Also not that. The safe is starting to feel responsible.'}}
+}
+const I={chair:'<path d="M14 8v34M14 26h18v16" stroke="#1f6473" stroke-width="5" fill="none"/>',balloon:'<ellipse cx="22" cy="16" rx="11" ry="13" fill="#b9412f"/><path d="M22 29q3 6 0 14" stroke="#1b0a10" fill="none"/>',lock:'<use href="#lk" transform="translate(17 20)"/>',sand:'<path d="M6 30l17-20 17 20z" fill="#f3dfb0" stroke="#b87422" stroke-width="2"/><path d="M6 32h34" stroke="#5fa95a" stroke-width="4"/>',fern:'<path d="M22 32q-2-18-12-20M22 32q2-20 14-20M22 32V8" stroke="#3f8a48" stroke-width="4" fill="none"/><path d="M15 32h14l-2 10h-10z" fill="#e8a13c"/>',feel:'<path d="M23 38Q4 24 12 14q7-6 11 3q4-9 11-3q8 10-11 24z" fill="#b9412f"/>',none:'<circle cx="22" cy="24" r="15" fill="none" stroke="#8c6a62" stroke-width="2" stroke-dasharray="4 4"/>'};
+const SEVEN=[['chair','A chair leg','The chair is free. It has nowhere to go. We should all think about that.'],['balloon','A balloon','The balloon thanks you by not doing anything.'],['lock','Another lock','You unlocked a lock from a lock. Now there are two locks, and they are single.'],['sand','A sandwich','That was my security sandwich. Now anyone could have it.'],['fern','The fern','The fern was not a flight risk. I panicked.'],['feel','My feelings','That one was mine. You were very gentle. It did not help.'],['none','Nothing at all','Open. You have unlocked nothing at all. It feels exactly the same.']];
+function locks(){let n=0;open(`<h2 id="dt">Seven locks</h2><p>Each one has been fastened securely to something.</p><div class="locks">${SEVEN.map((s,i)=>`<button data-i="${i}" aria-pressed="false"><svg viewBox="0 0 46 46" aria-hidden="true">${I[s[0]]}<use href="#lk" transform="translate(34 30) scale(.7)"/></svg><span>${s[1]}</span></button>`).join('')}</div><p id="lmsg" aria-live="polite">Tap a lock to open it.</p><button id="ldone" data-x>Give up on the locks</button>`,()=>past(n>6?'All seven open. A flawless performance. The door has been informed, and says it was open anyway.':'You left some of them locked. The sandwich, if you care, is safe.'));
+ $('sheet').querySelector('.locks').onclick=e=>{const b=e.target.closest('button');if(!b||b.getAttribute('aria-pressed')==='true')return;b.setAttribute('aria-pressed','true');n++;S.locks++;sfx.click();$('lmsg').textContent=SEVEN[b.dataset.i][2];if(n>6){sfx.win();$('ldone').textContent='Done. All seven.';$('ldone').className='go'}}}
+function slides(){const P=[`<h2 id="dt">Slide 1: The skirting board</h2><svg viewBox="0 0 320 120" aria-hidden="true"><rect width="320" height="120" fill="#b9412f"/><rect y="70" width="320" height="34" fill="#fff"/><rect y="104" width="320" height="16" fill="#6d3530"/><path d="M0 74h320" stroke="#d9bfae" stroke-width="3"/></svg><p>I painted this twice. The first white was too white. Nobody has ever mentioned it, so I have made it slide one.</p>`,
+`<h2 id="dt">Slide 2: Visitors who stayed</h2>${[['Monday',0,'0'],['Tuesday',0,'0'],['Wednesday',0,'0'],['Thursday',88,'1, a moth'],['Friday',0,'0']].map(r=>`<div class="bar"><span>${r[0]}</span><i style="width:${r[1]}%"></i><span>${r[2]}</span></div>`).join('')}<p>As you can see, Thursday was a good day. The moth left on Friday.</p>`,
+`<h2 id="dt">Slide 3: Questions</h2><p>This slide is for your questions about how I feel. I have allowed forty minutes.</p>`];
+ let i=0;onclose=null;const last=t=>{onclose=()=>past(t);shut()};
+ const pg=()=>{open(P[i]+(i<2?`<button class="go" id="nx">Next slide</button>`:`<button id="q1">It is a very good skirting board</button><button id="q2">Who invited the moth?</button><button id="q3">No questions</button>`),()=>past('You left during the slideshow. I will email you the rest. I do not have your email. I will think it at you.'));sfx.click();
+  if(i<2)$('nx').onclick=()=>{i++;pg()};else{$('q1').onclick=()=>last('Thank you. I am going to be unbearable about this for weeks. The wall and I are both very moved, and one of us is load-bearing.');$('q2').onclick=()=>last('Nobody. He simply came in, because the door was open. I see where this is going and I withdraw the slide.');$('q3').onclick=()=>last('No questions. That leaves us with thirty-nine minutes. We could sit in them.')}};pg()}
+
+/* ---------- endings ---------- */
+const E={
+direct:['The Direct Approach','Try the first thing you thought of.',()=>`You left through the open door. It took ${secs()}. This equals the record, which is held jointly by everyone. You will never learn what the fern won its prize for.`],
+long:['The Long Way Out','Meet everything. Then leave anyway.',()=>`You overcame a lock on a string, a carpet, seven more locks, a slideshow and a box, then left by the door that was open when you came in. The narrator has marked this as a victory for both sides.`],
+carpet:['The Carpet Comes Too','Be nice about the floor. Three times.',()=>'You left with the carpet under your arm. The narrator watched it go and told the fern it was dust in his eye. There was no dust. It was a very clean carpet. The room is no longer tied together, and has started to drift.'],
+gerald:['Gerald Sees the Sun','Nobody has said hello to the final boss.',()=>'Gerald, Keeper of the Threshold, crossed it. He is told it may rain, and that he is cardboard. He says he will take that up with the rain.'],
+both:['Both of Us','Ask the wall what it knows about the garden. Then ask again at the door.',()=>'It took two screws. All those years, two screws. The narrator is on the grass now, describing it. He says it is mostly green and that nothing in it needs a key.'],
+key:['Locked, at Last','Finish the official puzzle, correctly, at the door.',()=>'You put the Grand Key in the open door, closed it so the key would turn, and locked it. You are now in a real escape room. The narrator is beside himself. The key has gone stiff and will not turn back. He says this is the best day of his life.'],
+window:['The Window, For Some Reason','There is a worse way out.',()=>'You climbed out of a window, two metres from an open door, and tore your sleeve. The narrator has called it the finest piece of escaping he has ever seen. He is having the window framed. It was framed.'],
+tenant:['The New Tenant','Sit down. Keep sitting.',()=>'You stayed. You live here now. The narrator wanted this for years and has discovered that you hum. On Sunday he will leave a note near the door, pointing at it.'],
+time:['Out of Time','Take the clock at its word.',()=>'The clock reached zero. A bell rang. As promised, the door was released automatically and swung from open to open. You have failed to escape. You are free to go.']
+};
+const secs=()=>{const s=Math.max(1,Math.round((Date.now()-S.t0)/1000));return s<60?s+(s>1?' seconds':' second'):Math.floor(s/60)+' min '+s%60+' s'};
+const count=()=>Object.keys(E).filter(k=>found[k]).length;
+const badge=()=>$('bend').textContent=`Endings ${count()}/9`;
+function end(k){
+ const isNew=!found[k];found[k]=1;save();badge();S.mode='end';clearInterval(typing);
+ const [t,,f]=E[k],txt=f();
+ const out=[300,296,.5];
+ if(k==='window')place(53,150,.62);else if(k==='tenant')place(58,398,.9);else if(k==='key'){place(...POS[6]);show('shut');show('leaf',false);S.f.guilt=0;S.f.sign='WALL, NOW'}else if(k==='time'){place(...POS[0]);$('ck').textContent='00:00'}else place(...out);
+ $('ger').style.transform=k==='tenant'?'':'translate(-175px,88px)';$('app').classList.add('ended');
+ if(k==='carpet'){S.f.rug=0;show('roll')}
+ if(k==='gerald')$('ger').style.transform='translate(172px,144px) scale(.5)';
+ if(k==='both')$('nar').style.transform='translate(216px,206px) scale(.5)';
+ k==='tenant'||k==='time'||k==='direct'?sfx.sad():sfx.win();
+ const all=count()===9&&isNew;
+ $('panel').classList.add('big');show('hud',false);show('title');$('title').textContent=t;show('lede');$('lede').textContent=`Ending ${count()} of 9${isNew?', newly found':', found again'}`;
+ show('extra');$('extra').innerHTML=`<dl class="stats"><div><dt>Time inside</dt><dd>${secs().replace(/ seconds?/,' s')}</dd></div><div><dt>Keys held</dt><dd>${S.keys}</dd></div><div><dt>Keys needed</dt><dd>0</dd></div></dl>`;
+ say(txt+(all?' You have now found every way out of a room that was never shut. The narrator has nothing left to hide, and has asked if you would like a key.':''),[['Go back in',start,1],['Endings found',list]]);
+}
+function list(){open(`<h2 id="dt">Endings found: ${count()} of 9</h2><ol class="ends">${Object.keys(E).map(k=>found[k]?`<li class="yes"><b>${E[k][0]}</b><span>Found</span></li>`:`<li class="no"><b>Not found yet</b><span>${E[k][1]}</span></li>`).join('')}</ol><button class="go" data-x>Close the list</button>${count()?'<button id="wipe">Forget all endings</button>':''}`,onclose&&$('dlg').open?onclose:null);
+ if($('wipe'))$('wipe').onclick=()=>{if($('wipe').textContent!=='Tap again to forget'){$('wipe').textContent='Tap again to forget';return}found={};save();badge();list()}}
+
+/* ---------- start ---------- */
+const HI=['Welcome. You are trapped in a room from which nobody has ever escaped slowly. Examine everything. The keys, the map, the safe. If you notice a door, that is normal. Do not dwell on it.','You are back. I have changed nothing, except the difficulty, which I have described differently. Please examine the room, and not the large bright rectangle.','Welcome, stranger. I say stranger. You were here a moment ago. Let us both pretend. The desk is very good today.','Ah, a visitor. The door behind the light is decorative. The light is decorative. Outside is decorative. Shall we begin with the desk?'];
+let runs=0;
+function look(){show('title',false);show('lede',false);show('extra',false);show('hud');show('shut',false);show('leaf');$('app').classList.remove('ended');show('roll',false);$('panel').classList.remove('big');$('ger').style.transform='';$('nar').style.transform='';['lock1','rug','lock7','notes'].forEach(i=>$(i).classList.remove('pop'))}
+function start(){audio();S=fresh();hp=9999;S.on=true;S.t0=Date.now();S.mode='room';look();place(...POS[0]);clock();say(HI[runs++%HI.length],roomActs());sfx.thud()}
+$('enter').onclick=start;$('bend').onclick=()=>{const m=S.mode;list();if(m==='room')idle=0};
+const snd=()=>{$('bsnd').textContent=mute?'Sound off':'Sound on';$('bsnd').setAttribute('aria-pressed',String(!mute))};
+$('bsnd').onclick=()=>{mute=!mute;audio();save();snd();sfx.key()};
+const tap=g=>{if(S.mode==='title')return $('enter').click();if(S.mode==='end')return;idle=0;const k=g.dataset.k;if(k!=='door'&&S.pos&&k!=='chair'){S.pos=0;go(0)}if(k==='door'&&S.pos&&!S.sit&&S.mode==='ask'){const b=$('acts').querySelector('.go');if(b&&Date.now()-said>900)b.click();return}DO[k]()};
+$('room').addEventListener('click',e=>{const g=e.target.closest('.hot');if(g)tap(g)});
+$('room').addEventListener('keydown',e=>{const g=e.target.closest('.hot');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tap(g)}});
+const boot=d=>{badge();snd();place(...POS[0]);draw();if(d&&d.S&&d.S.on&&d.S.mode!=='end'){S=d.S;look();S.pos=0;S.mode='room';clock();say('You blinked, and the room was rebuilt around you. It is the same room. The door is, I am sorry to say, the same door.',roomActs())}};
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>({S}));
+if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
+}
+</script>
+</body>
+</html>
