@@ -16,6 +16,7 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 | `arminianism` | Непомітні небезпеки армініанства у служінні / The subtle dangers of Arminianism in ministry: seven dangers, the Arminian answers, faults of the Reformed, questions for a team (draft). Not linked from any page and marked `noindex` until Edison decides otherwise; then take the `robots` line out, add doors, and run `tools/sitemap.py`. Quotes NASB 1995 and Ohienko: keep the notice |
 | `istoria` | Моя історія / My story: a tool for writing a short testimony. It must never save or send what people write (draft) |
 | `workbook` | Як читати уривок Біблії, a workbook that teaches the six study steps of `growing` on three passages, with a blank sheet and a print version |
+| `line` | Залишайся на лінії / Stay on the line: a trainer in the eight Bible study skills of the Charles Simeon Trust’s First Principles course, in Ukrainian and English (draft). Each skill has an idea, an example, exercises and a passage to try alone; `#whole` uses all eight on Luke 18:9–14, `#group` is a plan for eight meetings. All the words are in `data.js`. The exercises are our own: never copy the Trust’s course material here. Answers and notes stay in the reader’s own browser |
 | `english` | English course for Ukrainian speakers |
 | `chinese` | Chinese course in Ukrainian and English (draft; more levels are being added) |
 | `level` | Level check in English and Chinese, about 5 minutes, with a result to send to a teacher. `#english` and `#chinese` open one test. The questions come from the two courses: run `tools/level.py` after changing them |
@@ -53,7 +54,7 @@ After every change GitHub also runs the tests of `dokazy` and `dopomoha` (`.gith
 ## Bible texts and pictures
 
 - `today`, `chapters` and `sections` go through whole books of the Bible, so their English verses are from the Berean Standard Bible (public domain; the text is in `interpreter/bible`). The NASB may not be used there: its publisher allows up to 1,000 verses, but not a whole book.
-- `growing`, `rodyna`, `nedilia`, `udvoh`, `istoria`, `workbook`, `pytannia` and `books` quote single passages from the NASB 1995. Keep the notice with the link to www.Lockman.org on those pages.
+- `growing`, `rodyna`, `nedilia`, `udvoh`, `istoria`, `workbook`, `line`, `pytannia` and `books` quote single passages from the NASB 1995. Keep the notice with the link to www.Lockman.org on those pages.
 - `counsel` quotes the Berean Standard Bible in English and Biblica's Open New Ukrainian Translation in Ukrainian (CC BY-SA 4.0: keep the notice in its footer). That translation counts most psalms one lower.
 - `games/bible` quotes single verses: NASB 1995 in English (keep the notice on its start page), Огієнко in Ukrainian. It never pictures God, Jesus or an angel: the Shepherd in John 10 is only heard, and only in words from that chapter.
 - `games/holy-war` quotes seven single verses: Berean Standard Bible in English, Огієнко in Ukrainian. It never pictures Emmanuel, only his banners and people around him: keep it that way.

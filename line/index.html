@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><title>Залишайся на лінії · Stay on the line</title>
+<meta name="description" content="Тренажер із вивчення Біблії для нових вірян: вісім навичок, короткі вправи й відповідь одразу. Безкоштовно. · A free Bible study trainer for new believers: eight skills, short exercises, answers at once.">
+<link rel="canonical" href="https://eku279.github.io/line/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://eku279.github.io/line/">
+<meta property="og:title" content="Залишайся на лінії · Stay on the line"><meta property="og:description" content="Навчися вивчати Біблію: вісім навичок із вправами. · Learn to study the Bible: eight skills with exercises.">
+<meta property="og:image" content="https://eku279.github.io/line/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f4c4a'/%3E%3Cpath d='M2 10q14 5 28 0' stroke='%23fff' stroke-width='2' fill='none'/%3E%3Cpath d='M9 12h14v13H9z' fill='%23fff'/%3E%3Cpath d='M12 8v6M20 8v6' stroke='%23f2a285' stroke-width='3'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+/* An Odesa courtyard: plaster wall, green shutters, white washing on a line. */
+:root{color-scheme:light dark;--wall:light-dark(#f2a78b,#3b2434);--shut:light-dark(#0f4c4a,#0b3533);--bg:light-dark(#fff,#1c1520);--ink:light-dark(#20302f,#f4ece8);--soft:light-dark(#566766,#bfb0b8);--cloth:light-dark(#fff,#2b2130);--rim:light-dark(#c9d3d1,#5a4a58);--act:light-dark(#0f4c4a,#8fd3c6);--on:light-dark(#fff,#10201f);--ok:light-dark(#dcefe6,#16423b);--no:light-dark(#fbe4d9,#57302a);--rope:light-dark(#7a5a45,#cdb5a0);--peg:light-dark(#8a4b2c,#e0a27f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.12;margin:0;text-wrap:balance}p{margin:0}
+button,textarea{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--act);text-underline-offset:4px}
+[hidden]{display:none!important}:focus-visible{outline:3px solid var(--act);outline-offset:3px}
+.in{max-width:1080px;margin:auto;padding-inline:max(18px,4vw)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:8px 26px;border:0;border-radius:12px;background:var(--act);color:var(--on);font-weight:700;text-decoration:none}
+button.btn:disabled{opacity:.45;cursor:default}
+.link{background:none;border:0;padding:0;min-height:44px;text-decoration:underline;text-underline-offset:4px;text-align:start;color:var(--act)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.top{background:var(--shut);color:#fff}.top a{color:#fff;font-weight:500;display:inline-flex;align-items:center;min-height:44px}.top :focus-visible{outline-color:#fff}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:8px}
+.lang{display:flex;border:2px solid #fff;border-radius:12px;overflow:hidden;flex:none}
+.lang button{border:0;background:none;color:#fff;min-height:42px;padding:0 13px;font-size:15px}.lang button[aria-pressed=true]{background:#fff;color:#0f4c4a;font-weight:700}
+</style></head><body>
+<div class="top"><div class="in bar"><a href="/growing/#lessons" id="up">Рости у Христі</a><div class="lang" role="group" aria-label="Мова / Language"><button type="button" id="l-uk" lang="uk">Українська</button><button type="button" id="l-en" lang="en">English</button></div></div></div>
+<style>
+.hero{background:var(--wall);overflow:hidden}.hero .in{display:grid;gap:8px;padding-block:28px 0}
+.hero h1{font-size:clamp(38px,10vw,68px)}.hero .txt{display:grid;gap:18px;justify-items:start}.hero p{max-width:40ch;font-size:19px}
+.hero svg{display:block;width:100%;height:auto}.hero svg text{font:700 21px Rubik,sans-serif;fill:#20302f;text-anchor:middle}
+@media(min-width:820px){.hero .in{grid-template-columns:1fr 1.15fr;gap:40px;align-items:center;padding-block:36px 24px}}
+.home{padding-block:44px 64px;display:grid;gap:60px}.home h2{font-size:clamp(27px,5.8vw,38px)}.lead{color:var(--soft);max-width:60ch;margin-top:8px}
+/* the eight skills hang on lines */
+.wash{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 0}
+@media(min-width:760px){.wash{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.wash li{border-top:3px solid var(--rope);padding:0 8px;display:flex}
+.wash button{position:relative;width:100%;margin-top:-2px;border:1px solid var(--rim);border-top:0;background:var(--cloth);padding:30px 14px 18px;text-align:start;display:flex;flex-direction:column;gap:8px}
+.wash button::before,.wash button::after{content:"";position:absolute;top:-10px;width:8px;height:26px;border-radius:3px;background:var(--peg)}.wash button::before{left:16px}.wash button::after{right:16px}
+.wash strong{font-size:clamp(18px,4.7vw,22px);line-height:1.18;font-weight:800;overflow-wrap:break-word}.wash span{font-size:16px;line-height:1.4;color:var(--soft)}.wash em{font-style:normal;font-weight:700;font-size:16px;color:var(--act);margin-top:auto}
+.wash .done{background:var(--ok)}
+.two{display:grid;gap:44px}@media(min-width:820px){.two{grid-template-columns:1fr 1fr;gap:56px}}
+.acts{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin-top:18px}.note{font-size:16px;color:var(--soft);max-width:62ch}
+</style>
+<main id="app"></main>
+<style>
+/* one skill */
+.sk{background:var(--wall)}.sk .in{max-width:760px;padding-block:26px 30px;display:grid;gap:10px}.sk h1{font-size:clamp(33px,8.4vw,52px)}.sk p{font-size:20px}
+.body{max-width:760px;margin:auto;padding:30px max(18px,4vw) 64px;display:grid;gap:46px}.body section{display:grid;gap:16px}.body h2{font-size:clamp(25px,5.4vw,32px)}
+blockquote{margin:0;padding:16px 18px;background:var(--cloth);border:1px solid var(--rim);border-top:3px solid var(--rope);line-height:1.6}blockquote cite{display:block;font-style:normal;font-size:16px;margin-top:6px}
+.vs{display:grid;gap:12px}
+.drill{border:2px solid var(--act);border-radius:16px;padding:20px 18px;display:grid;gap:16px;outline:0}.drill h3{font-size:22px;line-height:1.25}
+.count{font-size:16px;color:var(--soft);font-weight:500}
+.say{font-size:20px;line-height:1.45;font-weight:500}.say b{background:var(--wall);padding:.05em .25em;border-radius:4px}
+.opts{display:grid;gap:10px}.opts button{min-height:54px;padding:12px 16px;text-align:start;border:2px solid var(--rim);border-radius:12px;background:var(--cloth);line-height:1.35}
+.opts button:not(:disabled):hover{border-color:var(--act)}.opts button:disabled{cursor:default;opacity:.62}.opts .right{background:var(--ok);border-color:var(--act);opacity:1!important;font-weight:700}.opts .wrong{background:var(--no);opacity:1!important}
+.opts .tag{display:block;font-size:15px;font-weight:700}
+/* the line itself: above, on, below */
+.line{gap:0;position:relative}.line button{border-radius:0;min-height:68px;font-weight:500}.line button:first-child{border-radius:12px 12px 0 0;border-bottom:0}.line button:last-child{border-radius:0 0 12px 12px;border-top:0}
+.line button:nth-child(2){border-block:4px solid var(--rope);font-weight:700}
+.out{display:grid;gap:12px;outline:0}.out b{font-size:20px}.out:empty{display:none}
+.cut{border:1px solid var(--rim);background:var(--cloth);border-top:3px solid var(--rope)}.cut p{padding:10px 16px}.cut sup{font-size:14px;font-weight:700;color:var(--soft);margin-inline-end:6px}
+.cut button{display:block;width:100%;min-height:44px;border:0;border-block:2px dashed transparent;background:none;color:var(--soft);font-size:15px}.cut button:not(:disabled):hover{border-color:var(--rim)}
+.cut button[aria-pressed=true]{background:var(--act);color:var(--on);font-weight:700}.cut .miss{background:var(--no);color:var(--ink);border-color:var(--act)}
+.path{margin:0;padding-inline-start:28px;display:grid;gap:6px;font-weight:500}.path:empty{display:none}
+label{display:grid;gap:10px;font-weight:500}textarea{width:100%;min-height:150px;font-size:18px;line-height:1.5;background:var(--cloth);border:2px solid var(--rim);border-radius:12px;padding:12px 14px;resize:vertical}
+.nav{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;border-top:3px solid var(--rope);padding-top:22px}
+.meet{list-style:none;margin:0;padding:0;display:grid}.meet li{border-top:1px solid var(--rim);padding:18px 0;display:grid;gap:6px}.meet h3{font-size:21px}
+.time{margin:0;padding:0;list-style:none;display:grid;gap:4px}.time li{display:grid;grid-template-columns:84px 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--rim)}.time b{font-variant-numeric:tabular-nums}
+.tips{margin:0;padding-inline-start:22px;display:grid;gap:8px}
+footer{background:var(--shut);color:#fff}footer .in{padding-block:32px 42px;display:grid;gap:12px;font-size:16px}footer a{color:#fff}footer h2{font-size:21px}footer p{max-width:74ch}
+#print{display:none}
+@media print{body{background:#fff;color:#000;font:11pt/1.35 Rubik,sans-serif}body>*:not(#print){display:none!important}#print{display:block}#print h1{font-size:20pt}#print p{margin:3pt 0}#print .i{margin-top:9pt;break-inside:avoid}#print .l{height:21pt;border-bottom:.6pt solid #777}}
+</style>
+<footer><div class="in" id="foot"></div></footer>
+<div id="print"></div>
+<script src="data.js"></script>
+<script>
+{
+const T = {
+en: { up: 'Growing in Christ', h1: 'Stay on the line', p: 'Learn to study the Bible for yourself. Eight skills, each with an example, exercises that answer you at once, and a passage to try alone.', go: 'Start with skill 1', on: 'Go on', pic: ['adds', 'on the line', 'takes away'],
+  all: 'Eight skills', allp: 'Take one at a time, about 15 minutes each. You don’t have to know the Bible well. Keep one open beside you.', st: 'Start', re: 'Practice again', skill: 'Skill', of: 'of',
+  whole: 'The whole passage', wholep: 'One story from Luke and eight questions, one for each skill. At the end you see which skills to practice more.', whole1: 'Try the whole passage',
+  group: 'For a group', groupp: 'A plan for eight meetings of 45 minutes, with a question for each one.', group1: 'Open the group plan',
+  card: 'A card for your Bible', cardp: 'The eight questions on one sheet, with lines to write on.', card1: 'Print the card', cardn: 'If nothing happens, open this page in Chrome or Safari and try again.',
+  save: 'What you write stays on this device. Anyone who uses it can read it.', del: 'Delete my answers', del2: 'Tap again to delete them', deld: 'Your answers are deleted.',
+  idea: 'The idea', ex: 'An example', prac: 'Practice', own: 'Now on your own', ownp: 'Your notes', show: 'Show what you wrote to a pastor or a mature believer, and ask what they would change.', read: 'Read',
+  yes: 'Yes, that’s it.', no: 'Not quite.', right: 'Right answer', yours: 'Your answer', next: 'Next', more: 'Explanation', got: 'You got', again: 'Do it again', full: 'You know this one well.', some: 'The ones you missed are worth a second look.',
+  first: 'What would you say after reading only this verse?', near: 'Now read its neighbors.', nearq: 'Would you still say the same?', kept: 'You kept your first answer.', chg: 'You changed your answer after reading the neighbors.',
+  cut: 'Cut here', isc: 'You cut here', chk: 'Check', cuts: 'Make two cuts.', miss: 'The change is here', ordno: 'Something else comes before that. Try again.',
+  nx: 'Next skill', home: 'All skills', fin: 'Your result', finp: 'These skills are worth practicing again:', finall: 'You answered every question correctly. Now take the skills to a passage of your own.', blank: 'Open a blank worksheet', last: 'See the result',
+  g1: 'Each meeting', g: [['5 min', 'Pray. Ask what people remember from last time.'], ['10 min', 'Open the skill on a big screen or on your phones. Read the idea and the example aloud.'], ['15 min', 'Do the exercise together. Everyone votes with their fingers before you tap: 1, 2 or 3.'], ['10 min', 'In pairs, try the skill on the passage below.'], ['5 min', 'Each person says one thing to do this week. Pray for one another.']],
+  g2: 'When you lead', gt: ['Ask the question and wait. Ten seconds of silence is fine.', 'When someone is wrong, ask: “Where do you see that in the text?” Let the passage do the correcting.', 'Nobody has to read aloud or pray aloud. Say this at the start.', '“I don’t know, I’ll find out” is a good answer from a leader.'],
+  g3: 'Eight meetings', talk: 'Talk about it', pairs: 'In pairs', g4: 'After the eighth meeting, do “The whole passage” together. Then let the group choose a short book and use the same skills every week.',
+  ctitle: 'Eight questions for any passage', cpass: 'Passage',
+  foot: ['About this page', 'The eight skills follow the First Principles course of the <a href="https://simeontrust.org/courses/first-principles/" target="_blank" rel="noopener">Charles Simeon Trust</a>, which trains Bible teachers. The explanations, examples and exercises are not from the course, and the Trust didn’t write or check them. AI helped to write this page.', 'This is a draft.', 'English verses: NASB 1995. Ukrainian verses: Огієнко. Links open in Bible Gateway.', 'Scripture quotations taken from the (NASB®) New American Standard Bible®, Copyright © 1960, 1971, 1977, 1995 by The Lockman Foundation. Used by permission. All rights reserved. <a href="https://www.lockman.org" target="_blank" rel="noopener">www.Lockman.org</a>', 'If you are under 18, tell a parent or guardian before you write to us.', '<a href="/#en">All my free pages</a>'] },
+uk: { up: 'Рости у Христі', h1: 'Залишайся на лінії', p: 'Навчися самостійно вивчати Біблію. Вісім навичок: у кожній є приклад, вправи з відповіддю одразу й уривок для самостійної спроби.', go: 'Почати з навички 1', on: 'Продовжити', pic: ['додає', 'на лінії', 'забирає'],
+  all: 'Вісім навичок', allp: 'Проходь по одній, приблизно по 15 хвилин. Добре знати Біблію не обов’язково. Тримай її поруч відкритою.', st: 'Почати', re: 'Повторити', skill: 'Навичка', of: 'із',
+  whole: 'Увесь уривок', wholep: 'Одна історія з Луки й вісім запитань, по одному на кожну навичку. Наприкінці видно, які навички варто повторити.', whole1: 'Розібрати весь уривок',
+  group: 'Для групи', groupp: 'План восьми зустрічей по 45 хвилин, із запитанням для кожної.', group1: 'Відкрити план для групи',
+  card: 'Картка до твоєї Біблії', cardp: 'Вісім запитань на одному аркуші, з лініями для нотаток.', card1: 'Роздрукувати картку', cardn: 'Якщо нічого не відбувається, відкрий цю сторінку в Chrome або Safari і спробуй ще раз.',
+  save: 'Твої записи лишаються на цьому пристрої. Їх може прочитати кожен, хто ним користується.', del: 'Видалити мої відповіді', del2: 'Натисни ще раз, щоб видалити їх', deld: 'Твої відповіді видалено.',
+  idea: 'Суть', ex: 'Приклад', prac: 'Вправа', own: 'Тепер самостійно', ownp: 'Твої нотатки', show: 'Покажи свої записи пасторові або зрілому вірянинові й запитай, що там варто змінити.', read: 'Прочитай',
+  yes: 'Так, саме це.', no: 'Не зовсім.', right: 'Правильна відповідь', yours: 'Твоя відповідь', next: 'Далі', more: 'Пояснення', got: 'Правильно:', again: 'Пройти ще раз', full: 'Цю вправу ти знаєш добре.', some: 'До тих, що не вдалися, варто повернутися.',
+  first: 'Якою буде твоя відповідь, якщо прочитати тільки цей вірш?', near: 'А тепер прочитай його сусідів.', nearq: 'Відповідь та сама?', kept: 'Твоя перша відповідь не змінилася.', chg: 'Після сусідніх віршів твоя відповідь змінилася.',
+  cut: 'Поділити тут', isc: 'Тут поділ', chk: 'Перевірити', cuts: 'Зроби два поділи.', miss: 'Зміна відбувається тут', ordno: 'Перед цим має бути щось інше. Спробуй ще раз.',
+  nx: 'Наступна навичка', home: 'Усі навички', fin: 'Твій результат', finp: 'Ці навички варто повторити:', finall: 'Усі відповіді правильні. Тепер застосуй ці навички до уривка, який вибереш.', blank: 'Відкрити порожній аркуш', last: 'Побачити результат',
+  g1: 'Кожна зустріч', g: [['5 хв', 'Помоліться. Запитай, що люди пам’ятають із минулого разу.'], ['10 хв', 'Відкрийте навичку на великому екрані або на телефонах. Прочитайте вголос суть і приклад.'], ['15 хв', 'Зробіть вправу разом. Перш ніж натиснути, усі голосують на пальцях: 1, 2 чи 3.'], ['10 хв', 'У парах спробуйте цю навичку на уривку, поданому нижче.'], ['5 хв', 'Кожен називає одну справу на цей тиждень. Помоліться одне за одного.']],
+  g2: 'Якщо ти ведеш групу', gt: ['Постав запитання й зачекай. Десять секунд тиші — це нормально.', 'Коли хтось помиляється, запитай: «Де ти бачиш це в тексті?» Нехай виправляє сам уривок.', 'Ніхто не мусить читати чи молитися вголос. Скажи про це на початку.', '«Не знаю, я з’ясую» — добра відповідь ведучого.'],
+  g3: 'Вісім зустрічей', talk: 'Поговоріть', pairs: 'У парах', g4: 'Після восьмої зустрічі пройдіть разом «Увесь уривок». Потім нехай група вибере коротку книгу Біблії і щотижня застосовує ті самі навички.',
+  ctitle: 'Вісім запитань до будь-якого уривка', cpass: 'Уривок',
+  foot: ['Про цю сторінку', 'Вісім навичок ідуть за курсом First Principles організації <a href="https://simeontrust.org/courses/first-principles/" target="_blank" rel="noopener">Charles Simeon Trust</a>, яка навчає викладати Біблію. Пояснення, приклади й вправи не з курсу: організація їх не писала і не перевіряла. Сторінку створено за допомогою ШІ.', 'Це чернетка.', 'Українські вірші: переклад Огієнка. Англійські: NASB 1995. Посилання ведуть на сайт Bible Gateway.', '<span lang="en">Scripture quotations taken from the (NASB®) New American Standard Bible®, Copyright © 1960, 1971, 1977, 1995 by The Lockman Foundation. Used by permission. All rights reserved. <a href="https://www.lockman.org" target="_blank" rel="noopener">www.Lockman.org</a></span>', 'Якщо тобі немає 18, перш ніж писати нам, скажи про це батькам або опікунам.', '<a href="/">Усі мої безкоштовні сторінки</a>'] } };
+const $ = s => document.querySelector(s), app = $('#app'), R = document.documentElement, KEY = 'line1';
+let st = { best: {}, own: {}, last: '' }, L = '';
+try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch {}
+try { L = localStorage.getItem('site-lang') || ''; } catch {}
+if (!L) L = /^(uk|ru)/i.test(navigator.language || '') ? 'uk' : 'en'; if (L != 'uk') L = 'en';
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch {} };
+const t = () => T[L], x = a => a[L == 'uk' ? 1 : 0];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const bg = (q, label) => `<a href="https://www.biblegateway.com/passage/?search=${encodeURIComponent(q)}&version=${L == 'uk' ? 'UKR' : 'NASB1995'}" target="_blank" rel="noopener">${label}</a>`;
+const verse = id => { const v = V[id], s = v[L == 'uk' ? 4 : 3], open = L == 'uk' ? '«' + s + '»' : /^“/.test(s) ? s : '“' + s.replace(/“/g, '‘').replace(/”(?=.)/g, '’').replace(/”$/, '’') + '”'; return `<blockquote>${open}<cite>${bg(v[2], x(v))}</cite></blockquote>`; };
+const verses = a => a && a.length ? `<div class="vs">${a.map(verse).join('')}</div>` : '';
+const ps = a => a.map(y => `<p>${x(y)}</p>`).join('');
+const mix = n => { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const size = d => d.k == 'sort' ? d.it.length : d.k == 'order' ? d.it.length : 1;
+const doneSkill = s => s.d.every((_, i) => st.best[s.id + i] !== undefined);
+
+/* Hero: three cloths. One floats above the line, one hangs on it, one has dropped. */
+const art = () => `<svg viewBox="0 0 600 400" role="img" aria-label="${t().pic.join(', ')}">
+<g fill="#0f4c4a"><path d="M66 20h36v104H66zM162 20h36v104h-36zM400 20h36v104h-36zM496 20h36v104h-36z"/></g><g stroke="#fff" stroke-opacity=".35" stroke-width="3"><path d="M70 36h28M70 52h28M70 68h28M70 84h28M70 100h28M166 36h28M166 52h28M166 68h28M166 84h28M166 100h28M404 36h28M404 52h28M404 68h28M404 84h28M404 100h28M500 36h28M500 52h28M500 68h28M500 84h28M500 100h28"/></g>
+<g fill="#20302f"><path d="M102 20h60v104h-60zM436 20h60v104h-60z"/></g><g stroke="#fff" stroke-width="5" fill="none"><path d="M132 20v104M102 66h60M466 20v104M436 66h60"/></g><path d="M58 124h148v10H58zM392 124h148v10H392z" fill="#fff"/>
+<path d="M0 196Q300 236 600 196" fill="none" stroke="#7a5a45" stroke-width="5"/>
+<g><path d="M34 88q68-12 138 2l-6 78q-64-10-128 0z" fill="#fff"/><path d="M50 74v24M156 76v24" stroke="#8a4b2c" stroke-width="9" stroke-linecap="round"/><text x="103" y="136">${t().pic[0]}</text></g>
+<g><path d="M212 211q88 6 178 0l6 132q-94 10-190 0z" fill="#fff"/><path d="M232 196v32M370 196v32" stroke="#8a4b2c" stroke-width="9" stroke-linecap="round"/><text x="301" y="284" style="font-size:27px;font-weight:800">${t().pic[1]}</text></g>
+<g><path d="M428 324q70-26 136-6l10 66q-76 8-154 0z" fill="#fff"/><path d="M590 372l-20 10M424 300l14-12" stroke="#8a4b2c" stroke-width="9" stroke-linecap="round"/><text x="497" y="360">${t().pic[2]}</text></g></svg>`;
+
+function home() {
+  const next = S.find(s => s.id == st.last && !doneSkill(s)) || (Object.keys(st.best).length ? S.find(s => !doneSkill(s)) : null);
+  app.innerHTML = `<section class="hero"><div class="in"><div class="txt"><h1 tabindex="-1">${t().h1}</h1><p>${t().p}</p><button class="btn" data-h="${next ? next.id : 'line'}">${next ? t().on + ': ' + x(next.n) : t().go}</button></div>${art()}</div></section>
+<div class="in home"><section><h2>${t().all}</h2><p class="lead">${t().allp}</p><ol class="wash">${S.map(s => `<li><button class="${doneSkill(s) ? 'done' : ''}" data-h="${s.id}"><strong>${x(s.n)}</strong><span>${x(s.ask)}</span><em>${doneSkill(s) ? '✓ ' + t().re : t().st}</em></button></li>`).join('')}</ol></section>
+<div class="two"><section><h2>${t().whole}</h2><p class="lead">${t().wholep}</p><div class="acts"><button class="btn" data-h="whole">${t().whole1}</button></div></section>
+<section><h2>${t().group}</h2><p class="lead">${t().groupp}</p><div class="acts"><button class="btn" data-h="group">${t().group1}</button></div></section></div>
+<section><h2>${t().card}</h2><p class="lead">${t().cardp}</p><div class="acts"><button class="btn" data-a="print">${t().card1}</button></div><p class="note" style="margin-top:12px">${t().cardn}</p></section>
+<section><p class="note">${t().save}</p><button class="link" data-a="del">${t().del}</button><p class="note" id="deld" aria-live="polite"></p></section></div>`;
+}
+function skill(s) {
+  const i = S.indexOf(s), n = S[i + 1], [q, ref, lab] = s.own; st.last = s.id; save();
+  app.innerHTML = `<section class="sk"><div class="in"><p class="count" style="color:inherit;font-size:17px">${t().skill} ${i + 1} ${t().of} 8</p><h1 tabindex="-1">${x(s.n)}</h1><p>${x(s.ask)}</p></div></section>
+<div class="body"><section><h2>${t().idea}</h2>${ps(s.p)}${verses(s.v)}</section>
+${s.ex ? `<section><h2>${t().ex}</h2>${verses(s.ex.v)}${ps(s.ex.p)}</section>` : ''}
+<section><h2>${t().prac}</h2>${s.d.map((_, j) => `<div class="drill" id="d${j}" tabindex="-1"></div>`).join('')}</section>
+<section><h2>${t().own}</h2><label for="own">${x(q)}</label>${ref ? `<p>${bg(ref, t().read + ': ' + x(lab))}</p>` : ''}<textarea id="own" maxlength="3000" placeholder="${t().ownp}">${esc(st.own[s.id] || '')}</textarea><p class="note">${t().save} ${t().show}</p></section>
+<div class="nav"><button class="btn" data-h="${n ? n.id : 'whole'}">${n ? t().nx + ': ' + x(n.n) : t().whole1}</button><button class="link" data-h="">${t().home}</button></div></div>`;
+  s.d.forEach((d, j) => run($('#d' + j), d, s.id + j));
+  $('#own').addEventListener('input', e => { st.own[s.id] = e.target.value; save(); });
+}
+
+/* The exercises. Each one draws itself inside its box. */
+const judge = ok => `<b>${ok ? t().yes : t().no}</b>`;
+const focus = el => el && el.focus({ preventScroll: true });
+function end(box, d, key, score) {
+  const n = size(d); if (!(st.best[key] >= score)) st.best[key] = score; save();
+  box.innerHTML = `<h3>${t().got} ${score} ${t().of} ${n}</h3><p>${score == n ? t().full : t().some}</p><p><button class="link">${t().again}</button></p>`;
+  box.querySelector('button').onclick = () => { run(box, d, key); focus(box); }; focus(box); box.scrollIntoView({ block: 'nearest' });
+}
+function choices(d, ord) { return `<div class="opts">${ord.map(i => `<button data-i="${i}">${x(d.o[i])}</button>`).join('')}</div>`; }
+function mark(box, sel, right, mine) {
+  box.querySelectorAll(sel + ' button').forEach(b => { b.disabled = true; const i = +b.dataset.i;
+    if (i == right) { b.classList.add('right'); b.insertAdjacentHTML('beforeend', `<span class="tag">${t().right}</span>`); }
+    else if (i == mine) { b.classList.add('wrong'); b.insertAdjacentHTML('beforeend', `<span class="tag">${t().yours}</span>`); } });
+}
+function run(box, d, key) {
+  const K = {
+    sort() {
+      const ord = mix(d.it.length); let at = 0, score = 0;
+      const draw = () => { const it = d.it[ord[at]];
+        box.innerHTML = `${d.v ? verse(d.v) : ''}<h3>${x(d.q)}</h3><p class="count">${at + 1} ${t().of} ${ord.length}</p><p class="say">${x(it[0])}</p><div class="opts ${d.line ? 'line' : ''}">${d.bins.map((b, i) => `<button data-i="${i}">${x(b)}</button>`).join('')}</div><div class="out" aria-live="polite" tabindex="-1"></div>`;
+        box.querySelector('.opts').onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; const ok = +b.dataset.i == it[1]; if (ok) score++; mark(box, '.opts', it[1], +b.dataset.i);
+          const o = box.querySelector('.out'); o.innerHTML = `${judge(ok)}<p>${x(it[2])}</p><p><button class="btn">${t().next}</button></p>`; focus(o); o.scrollIntoView({ block: 'nearest' });
+          o.querySelector('button').onclick = () => { if (++at < ord.length) { draw(); focus(box); box.querySelector('.say').scrollIntoView({ block: 'center' }); } else end(box, d, key, score); }; }; };
+      draw(); },
+    order() {
+      const ord = mix(d.it.length); let at = 0, score = 0, slip = false;
+      box.innerHTML = `<h3>${x(d.q)}</h3><ol class="path"></ol><div class="opts">${ord.map(i => `<button data-i="${i}">${x(d.it[i])}</button>`).join('')}</div><div class="out" aria-live="polite" tabindex="-1"></div>`;
+      const o = box.querySelector('.out');
+      box.querySelector('.opts').onclick = e => { const b = e.target.closest('button'); if (!b) return;
+        if (+b.dataset.i != at) { slip = true; o.innerHTML = `<p>${t().ordno}</p>`; return; }
+        if (!slip) score++; slip = false; box.querySelector('.path').insertAdjacentHTML('beforeend', `<li>${x(d.it[at])}</li>`); b.remove(); o.innerHTML = '';
+        if (++at == d.it.length) { o.innerHTML = `<p>${x(d.f)}</p><p><button class="btn">${t().next}</button></p>`; o.querySelector('button').onclick = () => end(box, d, key, score); focus(o); } else focus(box.querySelector('.opts button')); }; },
+    cut() {
+      const on = new Set(), off = L == 'uk' ? 2 : 1;
+      box.innerHTML = `<h3>${x(d.q)}</h3><p class="count">${t().cuts} ${bg(d.bg, x(d.ref))}</p><div class="cut">${d.it.map((v, i) => `<p><sup>${i + off}</sup>${x(v)}</p>${i < d.it.length - 1 ? `<button data-i="${i + 1}" aria-pressed="false">${t().cut}</button>` : ''}`).join('')}</div><p><button class="btn" data-c disabled>${t().chk}</button></p><div class="out" aria-live="polite" tabindex="-1"></div>`;
+      const c = box.querySelector('[data-c]');
+      box.querySelector('.cut').onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; const i = +b.dataset.i;
+        if (on.has(i)) on.delete(i); else if (on.size < 2) on.add(i); else return; const p = on.has(i); b.setAttribute('aria-pressed', p); b.textContent = p ? '✂ ' + t().isc : t().cut; c.disabled = on.size != 2; };
+      c.onclick = () => { const ok = d.cuts.every(i => on.has(i)); c.remove(); box.querySelectorAll('.cut button').forEach(b => { b.disabled = true; if (d.cuts.includes(+b.dataset.i) && !on.has(+b.dataset.i)) { b.classList.add('miss'); b.textContent = t().miss; } else if (!on.has(+b.dataset.i)) b.textContent = ''; });
+        const o = box.querySelector('.out'); o.innerHTML = `${judge(ok)}<p>${x(d.f)}</p><p><button class="btn">${t().next}</button></p>`; o.querySelector('button').onclick = () => end(box, d, key, ok ? 1 : 0); focus(o); o.scrollIntoView({ block: 'nearest' }); }; },
+    ctx() {
+      const ord = mix(d.o.length); let one = -1;
+      box.innerHTML = `${verse(d.v)}<h3>${x(d.q)}</h3><p>${t().first}</p>${choices(d, ord)}<div class="out" tabindex="-1"></div>`;
+      const o = box.querySelector('.out');
+      box.querySelector('.opts').onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; one = +b.dataset.i; box.querySelector('.opts').remove(); box.querySelector('h3 + p').remove();
+        o.innerHTML = `<b>${t().near}</b>${verse(d.near)}<p>${t().nearq} ${x(d.q)}</p>${choices(d, ord)}<div class="out" aria-live="polite" tabindex="-1"></div>`; focus(o); o.scrollIntoView({ block: 'nearest' });
+        o.querySelector('.opts').onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; const i = +b.dataset.i, ok = i == d.a; mark(o, '.opts', d.a, i);
+          const p = o.querySelector('.out'); p.innerHTML = `${judge(ok)}<p>${i == one ? t().kept : t().chg}</p><p>${x(d.f)}</p><p><button class="btn">${t().next}</button></p>`; p.querySelector('button').onclick = () => end(box, d, key, ok ? 1 : 0); focus(p); p.scrollIntoView({ block: 'nearest' }); }; }; },
+    pick() {
+      box.innerHTML = `${verses(d.cl)}<h3>${x(d.q)}</h3>${choices(d, mix(d.o.length))}<div class="out" aria-live="polite" tabindex="-1"></div>`;
+      box.querySelector('.opts').onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; const i = +b.dataset.i, ok = i == d.a; mark(box, '.opts', d.a, i);
+        const o = box.querySelector('.out'); o.innerHTML = `${judge(ok)}<p>${x(d.f)}</p><p><button class="btn">${t().next}</button></p>`; o.querySelector('button').onclick = () => end(box, d, key, ok ? 1 : 0); focus(o); o.scrollIntoView({ block: 'nearest' }); }; } };
+  K[d.k]();
+}
+function whole() {
+  let at = 0; const bad = [];
+  app.innerHTML = `<section class="sk"><div class="in"><h1 tabindex="-1">${t().whole}</h1><p>${t().wholep}</p></div></section><div class="body">${verse('lk18')}<div class="drill" id="w" tabindex="-1"></div><div class="nav"><button class="link" data-h="">${t().home}</button></div></div>`;
+  const box = $('#w');
+  const draw = () => { const f = F[at]; box.innerHTML = `<p class="count">${at + 1} ${t().of} 8. ${x(S[at].n)}</p>${f.v ? verse(f.v) : ''}<h3>${x(f.q)}</h3>${choices(f, mix(3))}<div class="out" aria-live="polite" tabindex="-1"></div>`;
+    box.querySelector('.opts').onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; const i = +b.dataset.i, ok = i == f.a; if (!ok) bad.push(at); mark(box, '.opts', f.a, i);
+      const o = box.querySelector('.out'); o.innerHTML = `${judge(ok)}<p>${x(f.f)}</p><p><button class="btn">${at == 7 ? t().last : t().next}</button></p>`; focus(o); o.scrollIntoView({ block: 'nearest' });
+      o.querySelector('button').onclick = () => { if (++at < 8) { draw(); focus(box); box.scrollIntoView({ block: 'start' }); } else fin(); }; }; };
+  const fin = () => { box.innerHTML = `<h2>${t().fin}: ${8 - bad.length} ${t().of} 8</h2><p>${bad.length ? t().finp : t().finall}</p>${bad.length ? bad.map(i => `<button class="link" data-h="${S[i].id}">${x(S[i].n)}</button>`).join('') : ''}<div class="acts" style="margin:0"><a class="btn" href="/workbook/#blank-start">${t().blank}</a><button class="link" id="ag">${t().again}</button></div>`; $('#ag').onclick = () => { whole(); scrollTo(0, 0); }; focus(box); box.scrollIntoView({ block: 'start' }); };
+  draw();
+}
+function group() {
+  app.innerHTML = `<section class="sk"><div class="in"><h1 tabindex="-1">${t().group}</h1><p>${t().groupp}</p></div></section><div class="body"><section><h2>${t().g1}</h2><ul class="time">${t().g.map(g => `<li><b>${g[0]}</b><span>${g[1]}</span></li>`).join('')}</ul></section>
+<section><h2>${t().g2}</h2><ul class="tips">${t().gt.map(g => `<li>${g}</li>`).join('')}</ul></section>
+<section><h2>${t().g3}</h2><ol class="meet">${S.map((s, i) => `<li><h3>${i + 1}. <a href="#${s.id}">${x(s.n)}</a></h3><p><b>${t().talk}:</b> ${x(s.g)}</p><p><b>${t().pairs}:</b> ${x(s.own[0])}</p></li>`).join('')}</ol><p>${t().g4}</p></section><div class="nav"><button class="btn" data-h="line">${t().go}</button><button class="link" data-h="">${t().home}</button></div></div>`;
+}
+const card = () => `<h1>${t().ctitle}</h1><p>${t().cpass}: ______________________________</p>${S.map((s, i) => `<div class="i"><b>${i + 1}. ${x(s.n)}</b><p>${x(s.ask)}</p><div class="l"></div><div class="l"></div></div>`).join('')}<p style="font-size:9pt;margin-top:12pt">eku279.github.io/line</p>`;
+function draw(move) {
+  R.lang = L; document.title = L == 'uk' ? 'Залишайся на лінії · Рости у Христі' : 'Stay on the line · Growing in Christ'; $('#up').textContent = t().up;
+  for (const l of ['uk', 'en']) $('#l-' + l).setAttribute('aria-pressed', l == L);
+  $('#foot').innerHTML = `<h2>${t().foot[0]}</h2>` + t().foot.slice(1).map(p => `<p>${p}</p>`).join('');
+  const h = location.hash.slice(1), s = S.find(s => s.id == h);
+  s ? skill(s) : h == 'whole' ? whole() : h == 'group' ? group() : home();
+  if (move) { scrollTo(0, 0); focus(app.querySelector('h1')); }
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-h],[data-a],.lang button'); if (!b) return;
+  if (b.id && b.id.startsWith('l-')) { L = b.id.slice(2); try { localStorage.setItem('site-lang', L); } catch {} draw(); return; }
+  if (b.dataset.a == 'print') { $('#print').innerHTML = card(); window.print(); return; }
+  if (b.dataset.a == 'del') { if (!b.dataset.sure) { b.dataset.sure = 1; b.textContent = t().del2; return; } st = { best: {}, own: {}, last: '' }; save(); home(); $('#deld').textContent = t().deld; return; }
+  if (b.dataset.h !== undefined) { if (location.hash.slice(1) == b.dataset.h) draw(1); else if (b.dataset.h) location.hash = b.dataset.h; else { history.pushState(null, '', location.pathname); draw(1); } }
+});
+addEventListener('hashchange', () => draw(1)); addEventListener('popstate', () => { if (!location.hash) draw(1); });
+draw();
+}
+</script>
+<script src="/report.js" defer></script>
+<script src="/next.js" data-page="line" defer></script>
+</body></html>
