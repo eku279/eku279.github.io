@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Який у мене рівень?</title>
+<meta name="claude:search" content="A five-minute level check for people learning English or Chinese, with instructions in Ukrainian and English. Questions get easier or harder with each answer, and the result from A0 to C2 can be shown to a teacher or sent as a message. Yellow wall with a white doorframe and pencil height marks. Also: placement test, language level quiz.">
+<meta name="description" content="Перевір свій рівень англійської чи китайської приблизно за 5 хвилин. Безкоштовно, без реєстрації. · Check your English or Chinese level in about 5 minutes.">
+<link rel="canonical" href="https://eku279.github.io/level/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://eku279.github.io/level/"><meta property="og:title" content="Який у мене рівень? · What’s my level?"><meta property="og:description" content="Англійська або китайська, приблизно 5 хвилин. English or Chinese, about 5 minutes."><meta property="og:image" content="https://eku279.github.io/level/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f6c945'/%3E%3Cpath d='M9 3h14v29H9z' fill='%23fff'/%3E%3Cpath d='M9 9h6M9 15h9M9 21h6M9 27h6' stroke='%2317333f' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Literata:opsz,wght@7..72,500&family=Noto+Sans+SC:wght@500&family=Onest:wght@400;600;700&family=Yeseva+One&display=swap">
+<style>
+/* A doorframe where a family marks how tall everyone has grown: yellow wall, white wood, pencil lines */
+:root{color-scheme:light;--wall:#f6c945;--shade:#e3b22c;--wood:#fffdf6;--ink:#17333f;--soft:#4a626b;--red:#b8412a;--room:#1f5f7a;--line:#d5dedd}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}h1{font-size:clamp(34px,7vw,52px)}h2{font-size:27px}p{margin:0;max-width:62ch}
+a{color:#0b5a78;text-underline-offset:3px}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px;border-radius:6px}h1:focus,.ask:focus{outline:0}
+[lang=en].big,.opts [lang=en]{font-family:Literata,Georgia,serif}[lang=zh]{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif}
+.in{max-width:980px;margin:auto;padding-inline:max(18px,4vw)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 24px;border:2px solid var(--ink);border-radius:999px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none}.btn.two{background:none;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.wall{background:var(--wall);min-height:min(100svh,760px)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:10px;font-weight:600}.bar a{color:inherit;text-decoration:none;display:flex;align-items:center;min-height:44px}
+.lang{display:flex;gap:4px}.lang button{background:none;border:0;border-radius:999px;min-height:44px;padding:0 14px}.lang [aria-pressed=true]{background:#ffffffb8}
+#app{display:grid;grid-template-columns:clamp(104px,29vw,300px) minmax(0,1fr);gap:clamp(18px,5vw,64px);align-items:stretch}
+#frame{display:block;width:100%;height:100%;min-height:clamp(430px,78svh,680px);max-height:900px}
+#step{padding-block:clamp(14px,4vw,44px) 40px;display:grid;gap:16px;align-content:start}
+.opts{display:grid;gap:10px;margin-top:4px}
+.opts button,.pick button{text-align:left;background:var(--wood);border:2px solid transparent;border-radius:14px;min-height:54px;padding:12px 18px;line-height:1.35;box-shadow:0 3px 0 var(--shade)}
+@media(hover:hover){.opts button:hover,.pick button:hover{border-color:var(--ink)}}.opts button:active{transform:translateY(2px);box-shadow:0 1px 0 var(--shade)}
+.opts b{display:block;font-size:22px}.opts .word{font-size:21px}.opts .idk{background:none;box-shadow:none;border-color:#17333f55;color:var(--ink)}
+.ask{font-size:clamp(23px,4.6vw,32px);line-height:1.4}.gap{display:inline-block;width:2.3em;border-bottom:3px solid var(--red);margin-inline:.12em;height:1em;vertical-align:-.1em}
+.count{display:flex;justify-content:space-between;align-items:center;gap:12px;font-weight:600}.link{background:none;border:0;padding:0 4px;min-height:44px;text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.pick{display:flex;flex-wrap:wrap;gap:10px}.pick button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
+.lv{font:400 clamp(76px,20vw,150px)/.9 "Yeseva One",Georgia,serif;margin:0}
+.send{display:grid;gap:12px;margin-top:10px}.send h2{font-size:24px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:640px){#app.q{grid-template-columns:44px minmax(0,1fr);gap:16px}#app.start{gap:18px}}
+@media(max-width:520px){.acts .btn{flex:1 1 100%}.opts button,.pick button{padding-inline:14px}}
+</style>
+<div class="wall"><div class="in"><div class="bar"><a href="https://eku279.github.io/" id="home"></a><div class="lang" role="group" aria-label="Мова / Language"><button type="button" data-s="uk" lang="uk">Укр</button><button type="button" data-s="en" lang="en">Eng</button></div></div>
+<main id="app"><svg id="frame" aria-hidden="true"></svg><div id="step" aria-live="polite"><h1>Який у мене рівень?</h1></div></main></div></div>
+<style>
+.more{padding-block:clamp(26px,5vw,48px)}.more:empty{display:none}.more .link{justify-self:start}.more .in{display:grid;gap:clamp(24px,5vw,44px)}.more section{display:grid;gap:10px;justify-items:start}
+.msg{background:var(--wood);border-radius:14px;padding:16px 20px;font-size:18px;overflow-wrap:anywhere;user-select:all;width:100%}
+.log{list-style:none;margin:0;padding:0;width:100%}.log li{border-top:1px solid var(--line);padding:12px 0;display:grid;gap:2px}.log b{font-weight:700}.log small{font-size:15px;color:var(--soft)}.log .no{color:var(--red)}
+details{width:100%}summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:600}summary::before{content:"+";font-size:24px;width:28px}[open]>summary::before{content:"–"}
+footer{padding-block:28px 48px;font-size:15px;color:var(--soft);border-top:1px solid var(--line)}footer .in{display:grid;gap:12px}
+</style>
+<div class="more" id="more"></div>
+<footer><div class="in" id="foot"></div></footer>
+<script>
+{
+const LV = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'], R = document.documentElement, $ = s => document.querySelector(s), HOME = 'https://eku279.github.io/';
+const T = {
+  uk: {
+    home: 'Едісон Ву, Одеса', title: 'Який у мене рівень?', lead: 'Кілька запитань про граматику й слова. Вони стають легшими або складнішими залежно від твоїх відповідей. Тест триває приблизно 5 хвилин.', which: 'Яку мову перевіримо?',
+    name: { english: 'Англійська', chinese: 'Китайська' }, sub: { english: 'English', chinese: '中文' },
+    now: { english: 'Що ти вже вмієш англійською?', chinese: 'Що ти вже вмієш китайською?' },
+    start: ['Поки нічого, починаю з нуля', 'Знаю окремі слова й фрази', 'Можу розповісти про себе й поставити просте запитання', 'Розмовляю на щоденні теми, хоч і з помилками', 'Вільно читаю, дивлюся відео й розмовляю'], noread: 'Розмовляю, але не читаю ієрогліфів',
+    n: k => `Запитання ${k}`, idk: 'Не знаю', back: 'Назад', none: 'без артикля',
+    want: 'Що хочеш практикувати найбільше?', wantSub: 'Можна вибрати кілька.', wants: { talk: ['Розмову', 'розмову'], hear: ['Слухання', 'слухання'], read: ['Читання', 'читання'], write: ['Письмо', 'письмо'], hanzi: ['Ієрогліфи', 'ієрогліфи'], gram: ['Граматику й слова', 'граматику й слова'] }, show: 'Показати результат',
+    your: { english: 'Твій рівень англійської', chinese: 'Твій рівень китайської' },
+    can: ['Перші слова й фрази.', 'Прості речення про себе й свій день.', 'Щоденні справи, плани й досвід.', 'Розмова на знайомі теми, власна думка.', 'Вільна розмова, статті й фільми.', 'Складні тексти й відтінки значень.', 'Майже все, навіть гра слів.'],
+    why: (a, b) => `Завдання рівня ${a} тобі вдалися. Далі вчися на рівні ${b}.`, top: 'Тобі вдалися завдання всіх рівнів, навіть C2.', low: 'Починаєш із самого початку. Перші уроки саме для тебе.',
+    speaks: 'Ти вже розмовляєш', speaksWhy: 'Ці завдання написані ієрогліфами, тож твого рівня вони не покажуть. Краще запиши голосове повідомлення: так учитель почує, як ти говориш.',
+    send: 'Надішли результат учителю', sendSub: 'Або просто покажи цей екран.', share: 'Поділитися', tg: 'Telegram', copy: 'Скопіювати', copied: 'Скопійовано', hold: 'Виділи й скопіюй текст',
+    msg: { english: 'Мій рівень англійської', chinese: 'Мій рівень китайської' }, zero: 'з нуля', mspeaks: 'розмовляю, але не читаю ієрогліфів', mwant: 'Хочу практикувати: ',
+    voice: 'Додай голосове повідомлення', voiceSub: { english: 'Тест не чує, як ти говориш. Запиши 30 секунд англійською, без підготовки:', chinese: 'Тест не чує, як ти говориш. Запиши 30 секунд китайською, без підготовки:' },
+    say: ['Привітайся. Якщо можеш, скажи, як тебе звати.', 'Розкажи про свою родину або свій день.', 'Розкажи про свої минулі вихідні.', 'Розкажи про фільм чи книжку, які тобі подобаються, і поясни чому.', 'Де краще жити: у великому місті чи в маленькому? Поясни свою думку.', 'Як змінилося життя студентів за останні десять років?', 'Розкажи коротку історію, яка змусить слухача засміятися або замислитися.'],
+    learn: 'Учися далі безкоштовно', learnSub: l => `Якщо перші уроки рівня ${l} будуть залегкі або заважкі, перейди на сусідній рівень.`, go: l => `Уроки рівня ${l}`,
+    log: (r, n) => `Мої відповіді: правильно ${r} із ${n}`, was: 'Твоя відповідь: ', wasIdk: 'Твоя відповідь: не знаю', again: 'Пройти ще раз',
+    foot: ['Це приблизна оцінка: запитання перевіряють граматику й слова, а не вимову, слухання чи розмову.', 'Відповіді залишаються в цьому браузері. Учитель побачить лише те, що ти надішлеш.', 'Запитання створено за допомогою ШІ, тож помилки можливі. Якщо помітиш, напиши в <a href="https://www.instagram.com/edi2730/">Instagram @edi2730</a>.'], err: 'Не вдалося завантажити запитання. Перевір інтернет і спробуй ще раз.', retry: 'Спробувати ще раз',
+  },
+  en: {
+    home: 'Edison Wu, Odesa', title: 'What’s my level?', lead: 'A few questions about grammar and words. They get easier or harder depending on your answers. It takes about 5 minutes.', which: 'Which language shall we check?',
+    name: { english: 'English', chinese: 'Chinese' }, sub: { english: 'Англійська', chinese: '中文' },
+    now: { english: 'What can you already do in English?', chinese: 'What can you already do in Chinese?' },
+    start: ['Nothing yet, I’m starting from zero', 'I know some words and phrases', 'I can talk about myself and ask a simple question', 'I can talk about everyday things, with some mistakes', 'I read, watch videos, and speak with ease'], noread: 'I speak it, but I don’t read characters',
+    n: k => `Question ${k}`, idk: 'I don’t know', back: 'Back', none: 'no article',
+    want: 'What do you want to practice most?', wantSub: 'You can choose more than one.', wants: { talk: ['Speaking', 'speaking'], hear: ['Listening', 'listening'], read: ['Reading', 'reading'], write: ['Writing', 'writing'], hanzi: ['Characters', 'characters'], gram: ['Grammar and words', 'grammar and words'] }, show: 'Show my result',
+    your: { english: 'Your English level', chinese: 'Your Chinese level' },
+    can: ['First words and phrases.', 'Simple sentences about yourself and your day.', 'Everyday life, plans, and experiences.', 'Conversation on familiar topics, your own opinion.', 'Fluent conversation, articles and movies.', 'Difficult texts and shades of meaning.', 'Almost everything, even wordplay.'],
+    why: (a, b) => `You did well on the ${a} questions. ${b} is the level to study now.`, top: 'You did well at every level, even C2.', low: 'You are starting from the very beginning. The first lessons are for you.',
+    speaks: 'You already speak it', speaksWhy: 'These questions are written in characters, so they can’t show your level. Record a voice message instead, so your teacher can hear you speak.',
+    send: 'Send your teacher the result', sendSub: 'Or just show this screen.', share: 'Share', tg: 'Telegram', copy: 'Copy', copied: 'Copied', hold: 'Select the text and copy it',
+    msg: { english: 'My English level', chinese: 'My Chinese level' }, zero: 'from zero', mspeaks: 'I speak it but don’t read characters', mwant: 'I want to practice: ',
+    voice: 'Add a voice message', voiceSub: { english: 'This check can’t hear you speak. Record 30 seconds in English, without preparing:', chinese: 'This check can’t hear you speak. Record 30 seconds in Chinese, without preparing:' },
+    say: ['Say hello. If you can, say your name.', 'Talk about your family or your day.', 'Talk about your last weekend.', 'Talk about a movie or book you like, and say why.', 'Is it better to live in a big city or a small town? Explain your opinion.', 'How has student life changed in the last ten years?', 'Tell a short story that makes the listener laugh or think.'],
+    learn: 'Keep learning for free', learnSub: l => `If the first ${l} lessons are too easy or too hard, try the level next to it.`, go: l => `${l} lessons`, ukonly: ' The English course is explained in Ukrainian.',
+    log: (r, n) => `My answers: ${r} of ${n} correct`, was: 'Your answer: ', wasIdk: 'Your answer: I don’t know', again: 'Start again',
+    foot: ['This is a rough estimate: the questions test grammar and words, not pronunciation, listening, or conversation.', 'Your answers stay in this browser. Your teacher sees only what you send.', 'The questions were made with the help of AI, so there may be mistakes. If you find one, write to <a href="https://www.instagram.com/edi2730/">@edi2730 on Instagram</a>.'], err: 'The questions didn’t load. Check your internet connection and try again.', retry: 'Try again',
+  },
+};
+const esc = s => String(s).replace(/[&<>"']/g, c => `&#${c.charCodeAt()};`);
+const shuffle = n => { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ---------- the run ---------- */
+// S.lang language checked, S.start first level (-1 from zero, -2 speaks but doesn't read), S.order the question order of each level,
+// S.ans answers given (0 is the right one, -1 "I don't know"), S.want wishes, S.end result shown
+let l = 'uk', S = {}, Q;
+try { const s = localStorage.getItem('site-lang'); if (s) l = s === 'uk' ? 'uk' : 'en'; S = JSON.parse(sessionStorage.getItem('level-run')) || {}; } catch {}
+const keep = () => { try { sessionStorage.setItem('level-run', JSON.stringify(S)); } catch {} };
+// Up to five questions a level: four right answers lead a level up, two wrong ones a level down.
+// The result is the lowest level that was not passed. The same rule as in the two courses.
+const replay = (start, ans) => {
+  let lo = -1, hi = 7, cur = start, r = 0, w = 0; const log = [];
+  for (const k of ans) {
+    log.push([cur, r + w, k]);
+    if (k === 0) r++; else w++;
+    if (r === 4) { lo = cur++; r = w = 0; } else if (w === 2) { hi = cur--; r = w = 0; }
+  }
+  return { lo, hi, cur, i: r + w, log, done: hi - lo === 1, level: Math.min(hi, 6), right: ans.filter(k => k === 0).length };
+};
+
+/* ---------- the doorframe ---------- */
+const frame = mark => {
+  const el = $('#frame'), W = el.clientWidth || 200, H = el.clientHeight || 600, slim = W < 80, p = slim ? W : Math.min(W * .5, 120), y = i => H - 46 - i * (H - 150) / 6;
+  el.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  const top = slim ? '' : `<path d="M${p} 0H${W}V${H}H${p}z" fill="#1f5f7a"/><path d="M${p} ${H * .74}H${W}V${H}H${p}z" fill="#174a60"/><path d="M${p} ${H * .74}L${W} ${H * .6}V${H}H${p}z" fill="#c98a4b"/><path d="M${p} ${H * .74}L${W} ${H * .6}V${H * .575}L${p} ${H * .715}z" fill="#fffdf6"/><path d="M${p + (W - p) * .34} ${H * .16}H${W}V${H * .4}H${p + (W - p) * .34}z" fill="#fffdf6"/><path d="M${p + (W - p) * .42} ${H * .175}H${W}V${H * .385}H${p + (W - p) * .42}z" fill="#ffe08a"/><path d="M0 0H${W}V26H0z" fill="#fffdf6"/><path d="M${p} 26H${W}v9H${p}z" fill="#0f3646"/>`;
+  const marks = LV.map((n, i) => {
+    const on = i === mark, dim = mark != null && mark > -1 && i > mark;
+    return `<path d="M${slim ? 0 : 8} ${y(i)}h${slim ? 14 : on ? p - 16 : 24 + (i * 7) % 11}" stroke="${on ? '#b8412a' : '#17333f'}" stroke-width="${on ? 5 : 2.5}" stroke-linecap="round" opacity="${dim ? .4 : 1}"/><text x="${slim ? 18 : 12}" y="${y(i) - (slim ? -6 : 8)}" font-family="Caveat,cursive" font-weight="600" font-size="${slim ? 19 : on ? Math.min(40, p * .6) : Math.min(28, p * .5)}" fill="${on ? '#b8412a' : '#17333f'}" opacity="${dim ? .45 : 1}">${n}</text>`;
+  }).join('');
+  el.innerHTML = top + `<path d="M0 0H${p}V${H}H0z" fill="#fffdf6"/><path d="M${p - (slim ? 3 : 7)} ${slim ? 0 : 26}H${p}V${H}h-${slim ? 3 : 7}z" fill="#d9d3c0"/>` + marks;
+};
+let mark = null; const seen = new ResizeObserver(() => frame(mark)); seen.observe($('#frame'));
+
+/* ---------- screens ---------- */
+const view = (cls, html, more = '') => { $('#app').className = cls; $('#step').innerHTML = html; $('#more').innerHTML = more; frame(mark); };
+const on = (s, f) => document.querySelectorAll(s).forEach(b => b.onclick = () => f(b));
+const top = () => { const h = $('#step h1, #step .ask'); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } scrollTo(0, 0); };
+const move = f => { f(); keep(); draw(); top(); };
+const blank = s => esc(s).split('___').map((x, i) => (i ? '<span class="gap"></span>' : '') + x).join('');
+const code = q => S.lang === 'chinese' ? 'zh' : /[а-яіїєґ]/i.test(q) ? 'uk' : 'en';
+const word = o => o === '–' ? T[l].none : o;
+const draw = () => {
+  const t = T[l], ix = l === 'uk' ? 0 : 1; mark = null;
+  R.lang = l; document.title = t.title; $('#home').textContent = t.home; document.querySelectorAll('[data-s]').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === l));
+  $('#foot').innerHTML = t.foot.map(x => `<p>${x}</p>`).join('');
+  if (!S.lang) {
+    view('start', `<h1>${t.title}</h1><p>${t.lead}</p><p><b>${t.which}</b></p><div class="opts">${['english', 'chinese'].map(k => `<button type="button" data-k="${k}"><b>${t.name[k]}</b><span lang="${k === 'chinese' ? 'zh' : l === 'uk' ? 'en' : 'uk'}">${t.sub[k]}</span></button>`).join('')}</div>`);
+    return on('[data-k]', b => move(() => S = { lang: b.dataset.k }));
+  }
+  if (S.start == null) {
+    const list = t.start.map((x, i) => [x, [-1, 0, 1, 2, 4][i]]); if (S.lang === 'chinese') list.push([t.noread, -2]);
+    view('start', `<div class="count"><span>${t.name[S.lang]}</span><button type="button" class="link" id="back">${t.back}</button></div><h1>${t.now[S.lang]}</h1><div class="opts">${list.map(x => `<button type="button" data-k="${x[1]}">${x[0]}</button>`).join('')}</div>`);
+    on('#back', () => move(() => S = {}));
+    return on('[data-k]', b => move(() => { S.start = +b.dataset.k; S.ans = []; S.want = []; S.order = Q[S.lang].map(q => shuffle(q.length)); S.mix = LV.map(() => [0, 1, 2, 3, 4].map(() => shuffle(3))); }));
+  }
+  const run = replay(Math.max(S.start, 0), S.ans), asked = S.start >= 0;
+  if (asked && !run.done) {
+    const q = Q[S.lang][run.cur][S.order[run.cur][run.i]], n = S.ans.length + 1, c = code(q.q[ix]);
+    view('q', `<div class="count"><span>${t.n(n)}</span><button type="button" class="link" id="back">${t.back}</button></div><p class="ask big" lang="${c}">${blank(q.q[ix])}</p><div class="opts">${S.mix[run.cur][run.i].map(k => `<button type="button" class="word" data-k="${k}" lang="${S.lang === 'chinese' ? 'zh' : q.o[k] === '–' ? l : 'en'}">${esc(word(q.o[k]))}</button>`).join('')}<button type="button" class="idk" data-k="-1">${t.idk}</button></div>`);
+    on('#back', () => move(() => { if (S.ans.length) S.ans.pop(); else S.start = null; }));
+    return on('[data-k]', b => move(() => S.ans.push(+b.dataset.k)));
+  }
+  const ways = Object.keys(t.wants).filter(k => k !== (S.lang === 'chinese' ? 'write' : 'hanzi'));
+  if (!S.end) {
+    view('start', `<div class="count"><span>${t.name[S.lang]}</span><button type="button" class="link" id="back">${t.back}</button></div><h1>${t.want}</h1><p>${t.wantSub}</p><div class="pick">${ways.map(k => `<button type="button" data-k="${k}" aria-pressed="${S.want.includes(k)}">${t.wants[k][0]}</button>`).join('')}</div><p><button type="button" class="btn" id="show">${t.show}</button></p>`);
+    on('#back', () => move(() => { if (S.ans.length) S.ans.pop(); else S.start = null; }));
+    on('[data-k]', b => { const k = b.dataset.k, i = S.want.indexOf(k); if (i < 0) S.want.push(k); else S.want.splice(i, 1); keep(); b.setAttribute('aria-pressed', i < 0); });
+    return on('#show', () => move(() => S.end = true));
+  }
+  // the result
+  const talks = S.start === -2, lv = asked ? run.level : 0, L = LV[lv], n = S.ans.length;
+  const why = talks ? t.speaksWhy : !asked || run.lo < 0 ? t.low : run.hi === 7 ? t.top : t.why(LV[run.lo], L);
+  const wish = ways.filter(k => S.want.includes(k)).map(k => t.wants[k][1]).join(', ');
+  const url = HOME + 'level/', msg = `${t.msg[S.lang]}: ${talks ? t.mspeaks : L + (asked ? '' : `, ${t.zero}`)}.${wish ? ` ${t.mwant}${wish}.` : ''}`;
+  const course = S.lang === 'english' ? `${HOME}english/${L.toLowerCase()}.html` : `${HOME}chinese/#${L.toLowerCase()}-01`;
+  mark = talks ? null : lv;
+  view('start', `<p><b>${t.your[S.lang]}</b></p><h1 class="${talks ? '' : 'lv'}">${talks ? t.speaks : L}</h1>${talks ? '' : `<p><b>${t.can[lv]}</b></p>`}<p>${why}</p><section class="send"><h2>${t.send}</h2><p>${t.sendSub}</p><p class="msg" id="msg">${esc(msg)}</p><div class="acts">${navigator.share ? `<button type="button" class="btn" id="share">${t.share}</button>` : ''}<a class="btn${navigator.share ? ' two' : ''}" target="_blank" rel="noopener" href="https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(msg)}">${t.tg}</a><button type="button" class="btn two" id="copy">${t.copy}</button></div></section>`,
+    `<div class="in"><section><h2>${t.voice}</h2><p>${t.voiceSub[S.lang]}</p><p><b>${t.say[talks ? 1 : lv]}</b></p></section>
+    <section><h2>${t.learn}</h2><p>${t.learnSub(L)}${S.lang === 'english' && t.ukonly || ''}</p><a class="btn two" href="${course}">${t.go(L)}</a></section>
+    ${n && asked ? `<details><summary>${t.log(run.right, n)}</summary><ol class="log">${run.log.map(([c, i, k]) => { const q = Q[S.lang][c][S.order[c][i]], x = q.q[ix]; return `<li><span lang="${code(x)}">${esc(x)}</span><b lang="${S.lang === 'chinese' ? 'zh' : 'en'}">${esc(word(q.o[0]))}</b>${k ? `<span class="no">${k < 0 ? t.wasIdk : t.was + esc(word(q.o[k]))}</span>` : ''}${q.t ? `<small>${esc(q.t[ix])}</small>` : ''}</li>`; }).join('')}</ol></details>` : ''}<button type="button" class="link" id="again">${t.again}</button></div>`);
+  on('#again', () => move(() => S = {}));
+  on('#share', () => navigator.share({ text: msg, url }).catch(e => { if (e.name !== 'AbortError') $('#copy').click(); }));
+  on('#copy', b => { const say = x => { b.textContent = x; setTimeout(() => b.textContent = t.copy, 2500); }; try { navigator.clipboard.writeText(msg).then(() => say(t.copied), () => say(t.hold)); } catch { say(t.hold); } });
+};
+document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { l = b.dataset.s; draw(); });
+// /level/#english and /level/#chinese open one test at once, for a club's own link
+const link = () => { const h = location.hash.slice(1); if (/^(english|chinese)$/.test(h) && S.lang !== h) { S = { lang: h }; keep(); } };
+const load = () => fetch('questions.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => { Q = d; draw(); }, () => { S = {}; view('start', `<h1>${T[l].title}</h1><p>${T[l].err}</p><p><button type="button" class="btn" id="retry">${T[l].retry}</button></p>`); on('#retry', load); });
+addEventListener('hashchange', () => { link(); if (Q) draw(); });
+link(); load(); window.levelTest = { replay };
+document.fonts?.ready.then(() => frame(mark));
+}
+</script>
+<script src="/next.js" data-page="level" defer></script>
+</body></html>

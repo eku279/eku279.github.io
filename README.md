@@ -10,6 +10,7 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 | `workbook` | Як читати уривок Біблії, a workbook that teaches the six study steps of `growing` on three passages, with a blank sheet and a print version |
 | `english` | English course for Ukrainian speakers |
 | `chinese` | Chinese course in Ukrainian and English (draft; more levels are being added) |
+| `level` | Level check in English and Chinese, about 5 minutes, with a result to send to a teacher. `#english` and `#chinese` open one test. The questions come from the two courses: run `tools/level.py` after changing them |
 | `koly` | Коли болить, help for grief and hard times |
 | `catechism` | Two Reformed catechisms in Ukrainian, as open data |
 | `glossary` | Church glossary in English, Ukrainian and Chinese |

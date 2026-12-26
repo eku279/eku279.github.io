@@ -24,6 +24,7 @@ const NAME = {
   interpreter: ['/interpreter/', 'Помічник перекладача проповіді', 'Sermon interpreter’s helper', '讲道翻译助手'],
   english: ['/english/', 'Англійська з нуля', 'English from zero'],
   chinese: ['/chinese/', 'Китайська з нуля', 'Chinese from zero'],
+  level: ['/level/', 'Який у мене рівень?', 'What’s my level?'],
   rezume: ['/rezume/', 'Резюме разом', 'A résumé, together'],
   dokazy: ['/dokazy/', 'Папка доказів', 'Evidence folder'],
   dopomoha: ['/dopomoha/', 'Яка допомога мені належить?', 'What help am I entitled to?'],
@@ -50,6 +51,7 @@ const NEXT = {
   library: [['bible', ...FIND], ['growing', '12 коротких уроків для тих, хто щойно повірив', '12 short lessons for new believers'], ['today', ...JOHN], ['pytannia', ...ASK]],
   books: [['today', ...JOHN], ['english', '', 'A free English course for Ukrainian speakers']],
   english: [['today', 'Короткий уривок з Біблії на кожен день українською та англійською', ''], ['chinese', 'Безкоштовний курс китайської з поясненнями українською', ''], ['rezume', 'Допоможе скласти резюме й підготуватися до співбесіди', ''], ['dorosle', 'Гроші, житло й перша робота: інструкція для студентів', ''], ['napriam', 'Студентам: які завдання бере на себе ШІ й куди рухатися далі', '']],
+  level: [['english', 'Безкоштовний курс англійської від A0 до C2', 'A free English course, explained in Ukrainian'], ['chinese', 'Безкоштовний курс китайської від A0 до C2', 'A free Chinese course from A0 to C2']],
   chinese: [['english', 'Безкоштовний курс англійської від A0 до C2', 'A free English course, explained in Ukrainian'], ['glossary', '400 церковних слів українською, англійською та китайською', '400 church words in English, Ukrainian and Chinese'], ['today', ...JOHN]],
 };
 const HEAD = { uk: 'Куди далі', en: 'Where to go next', zh: '接下来' }, AT = { uk: 0, en: 1, zh: 2 };

@@ -21,6 +21,8 @@ jobs:
         run: python3 tools/connect.py
       - name: Refresh the Bible passage page
         run: python3 tools/passages.py
+      - name: Refresh the level check from the two courses
+        run: python3 tools/level.py
       - name: Refresh the page list for Google
         run: python3 tools/sitemap.py
       - name: Save them
@@ -28,7 +30,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add catechism/videos.json today/videos.json bible/chapters.json bible/passages.json sitemap.xml
+          git add catechism/videos.json today/videos.json bible/chapters.json bible/passages.json level/questions.json sitemap.xml
           git diff --cached --quiet || (git commit -m "Refresh the video links ($(date -u +%F))" && git pull --rebase && git push)
       - name: Compare the word lists with the glossary
         run: python3 tools/words.py --check
