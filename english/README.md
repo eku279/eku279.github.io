@@ -1,0 +1,54 @@
+# Англійська A0–C2
+
+Безкоштовний курс англійської для тих, хто говорить українською: граматика, слова, вимова, діалоги, читання, письмо й тести.
+Сайт: https://eku279.github.io/english/
+
+*A free English course for Ukrainian speakers, from the alphabet to C2. Explanations in Ukrainian, American English with British notes.*
+
+| Level | Lessons | Status |
+|---|---|---|
+| A0 | 10 | ready |
+| A1 | 28 | ready |
+| A2, B1, B2, C1, C2 | 144 | planned, see `course/map.txt` |
+
+The lessons were written with AI help, so mistakes are possible. Corrections are welcome: open an issue, or edit the text files below.
+
+## How it is built
+
+Everything is plain text and static pages. No accounts, no tracking; progress stays in the learner's browser.
+
+- `course/a0.txt`, `course/a1.txt`: the lessons
+- `course/map.txt`: the plan for A2 to C2
+- `course/build.py`: checks the lessons and writes the pages. Don't edit the `.html` files by hand
+- `course/fetch.py`: looks up transcriptions and Bible verses
+- `assets/`: styles, exercises, flashcards
+
+After a change:
+
+    python3 course/build.py
+
+After adding new words or a new verse, run `fetch.py` first (its first lines say which files it needs).
+
+## Lesson format
+
+    == English title | Українська назва
+    goal: що людина зможе після уроку
+    # Підзаголовок
+    Пояснення. *English words* і **важливе**.
+    | table | cells |
+    + English example | переклад
+    x wrong | right | чому
+    say: порада з вимови
+    v: word | переклад | Example sentence.
+    d: Speaker | English line | переклад
+    mc: Question ___ | right* | wrong // пояснення
+    gap: I ___ here. (підказка) | work / live
+    ord: Put these words in order | Український переклад
+    lis: spoken text | spoken text* | other text
+
+Each unit ends with `--- wrap`: a Bible story in simple English, a verse, a writing task, idioms and a culture note. The build stops if a lesson has fewer than 7 exercises, no typical mistake, or a question without exactly one right answer.
+
+## Sources
+
+- English Bible text: Berean Standard Bible (public domain). Ukrainian: Ivan Ohienko's translation. Both copied from [bible_databases](https://github.com/scrollmapper/bible_databases)
+- American transcriptions: [ipa-dict](https://github.com/open-dict-data/ipa-dict), adjusted in `course/ipa-fixes.json`
