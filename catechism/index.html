@@ -60,6 +60,7 @@ details summary{cursor:pointer;min-height:40px;display:flex;align-items:center;c
 <p>Під багатьма запитаннями є відео з каналу «Реформований пояснювач». Їх озвучує ШІ, і вони не завжди відповідають так само, як катехизис.</p>
 <p>Помітили помилку? Напишіть в <a href="https://www.instagram.com/edi2730/" target="_blank" rel="noopener">Instagram @edi2730</a>.</p>
 <p>Уклав Едісон Ву, Одеса. Англійський текст і вірші-докази: <a href="https://symbolics.dev/" target="_blank" rel="noopener">symbolics.dev</a> (CC0).</p>
+<div data-next></div>
 <h2>Дивись також</h2>
 <p><a href="https://eku279.github.io/growing/">Рости у Христі: 12 уроків</a><br><a href="https://eku279.github.io/reformed-library/#lang=uk">Реформатська бібліотека: усі відео</a><br><a href="https://eku279.github.io/glossary/">Церковний словник</a><br><a href="https://eku279.github.io/">Усі безкоштовні сторінки</a></p>
 </div></section>
@@ -317,4 +318,5 @@ draw();pad();
 const go=()=>{const m=location.hash.match(/^#([wb])(\d+)$/);if(m&&D[m[1]][m[2]-1]){if(s.c!=m[1]){s.c=m[1];draw()}$(m[1]+m[2]).scrollIntoView()}};addEventListener('hashchange',go);go();
 fetch('videos.json').then(r=>r.ok?r.json():null).then(j=>{if(!j)return;V=j;const y=scrollY;draw();y&&!location.hash?scrollTo(0,y):go()}).catch(()=>{});
 }
-</script></body></html>
+</script><script src="/next.js" data-page="catechism" defer></script>
+</body></html>

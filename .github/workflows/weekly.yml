@@ -23,7 +23,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add catechism/videos.json today/videos.json
+          git add catechism/videos.json today/videos.json bible/chapters.json
           git diff --cached --quiet || (git commit -m "Refresh the video links ($(date -u +%F))" && git pull --rebase && git push)
+      - name: Compare the word lists with the glossary
+        run: python3 tools/words.py --check
       - name: Look for broken links
+        if: always()
         run: python3 tools/check_links.py

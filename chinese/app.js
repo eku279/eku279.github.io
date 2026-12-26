@@ -41,6 +41,7 @@ const LV = [['A0', 'HSK 1', 0], ['A1', 'HSK 1', 300], ['A2', 'HSK 2–3', 1000],
 const KEY = 'chinese-course';
 let S = { lang: 'uk', py: 1, tr: 1, done: {}, srs: {} };
 try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+try { const s = localStorage.getItem('site-lang'); if (s) S.lang = s === 'uk' ? 'uk' : 'en'; } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 let L = [], PLAN = [], STROKES = {}, D = {}, CH = [], WL = [];
 const BODY = {}; // lesson bodies by level
@@ -173,7 +174,7 @@ const P = {
       <section class="soft"><div class="in"><h2>${t().chars}</h2><div class="two2">${l.c.map((c, j) => `<div class="ch"><div><div class="grid" id="c${j}" data-c="${c[0]}"></div></div><div><h3><span lang="zh">${c[0]}</span> ${esc(c[1])}</h3><p style="margin:0">${rich(c[2 + i])}</p><p style="margin:4px 0 0">${rich(c[4 + i])}</p><div class="row"><button class="lnk" data-anim="c${j}">${t().show}</button><button class="lnk" data-quiz="c${j}">${t().write}</button></div></div></div>`).join('')}</div></div></section>
       <div class="in two2 k"><div><h2>${esc(l.k[i])}</h2><p>${rich(l.k[2 + i])}</p></div>
       <div><h2>${t().say}</h2><div class="zh" lang="zh" style="line-height:1.4">${esc(l.s[0])} ${say(l.s[0])}</div><p style="margin:0;color:var(--quiet)">${esc(l.s[1])}</p><p style="margin:8px 0 4px"><b>${t().lit}:</b> ${rich(l.s[2 + i])}</p><p>${rich(l.s[4 + i])}</p></div></div>
-      <section class="red"><div class="in"><h2>${t().verse}</h2><div class="big" lang="zh" style="line-height:1.4">${esc(l.b.z)} ${say(l.b.z)}</div><p style="margin:4px 0 10px;color:#ffdcd6">${esc(l.b.p)}</p><p style="margin:0;font-size:19px">${esc(l.b[S.lang])}</p><p style="margin:4px 0 0">${esc(i ? l.b.re : l.b.ru)} · <span lang="zh">${esc(l.b.rz)}</span></p></div></section>
+      <section class="red"><div class="in"><h2>${t().verse}</h2><div class="big" lang="zh" style="line-height:1.4">${esc(l.b.z)} ${say(l.b.z)}</div><p style="margin:4px 0 10px;color:#ffdcd6">${esc(l.b.p)}</p><p style="margin:0;font-size:19px">${esc(l.b[S.lang])}</p><p style="margin:4px 0 0">${esc(i ? l.b.re : l.b.ru)} · <span lang="zh">${esc(l.b.rz)}</span></p><p data-verse="${esc(l.b.re)}" style="margin:12px 0 0" hidden></p></div></section>
       <div class="in"><h2>${t().prac}</h2><div id="qz"></div><p style="margin-top:14px"><button class="btn two" id="moreq">${t().more}</button></p></div>
       <div class="in pn">${pv ? `<a class="btn two" href="#${pv.id}">${t().prev}</a>` : '<span></span>'}<button class="btn${S.done[l.id] ? ' two' : ''}" id="done">${S.done[l.id] ? t().finished : t().finish}</button><a class="btn two" href="#${nx && nx.lv === l.lv ? nx.id : 'test-' + l.lv.toLowerCase()}">${t().next}</a></div>`;
     $$('.ch .grid').forEach(g => writer(g, g.dataset.c, false));
@@ -242,9 +243,9 @@ function route() {
   document.body.classList.toggle('nopy', !S.py); document.body.classList.toggle('notr', !S.tr);
   const pg = l ? 'home' : h.startsWith('test') ? 'home' : P[h] ? h : 'home';
   $('#nav').innerHTML = Object.entries(t().nav).map(([k, v]) => `<a href="#${k}"${k === pg ? ' aria-current="page"' : ''}>${v}</a>`).join('');
-  $('#foot').innerHTML = `<p>${t().draft}</p><p>© 2026 Edison Wu · MIT · <a href="#about">${t().nav.about}</a></p>`;
+  $('#foot').innerHTML = `<p>${t().draft}</p><p>© 2026 Edison Wu · MIT · <a href="#about">${t().nav.about}</a> · <a href="/">${S.lang === 'uk' ? 'Усі безкоштовні сторінки' : 'All free pages'}</a></p>`;
   const bad = () => { app.innerHTML = `<div class="in"><p>${t().err}</p></div>`; };
-  if (l) P.lesson(l).catch(bad); else if (h.startsWith('test-') && levels().includes(h.slice(5).toUpperCase())) P.test(h.slice(5).toUpperCase()).catch(bad); else P[pg]();
+  if (l) P.lesson(l).then(() => window.siteVideos?.()).catch(bad); else if (h.startsWith('test-') && levels().includes(h.slice(5).toUpperCase())) P.test(h.slice(5).toUpperCase()).catch(bad); else P[pg]();
 }
 addEventListener('hashchange', () => { route(); scrollTo(0, 0); });
 $('#lang').onclick = () => { S.lang = S.lang === 'uk' ? 'en' : 'uk'; save(); route(); };

@@ -151,6 +151,8 @@ def page(path, title, desc, body, level="", data=None):
     up = "../" * path.count("/")
     canon = URL + ("" if path == "index.html" else path)
     d = f'<script type="application/json" id="data">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>' if data else ""
+    # Links to the other free pages and to videos on the unit's Bible chapter; a single lesson stays free of them.
+    nxt = "" if re.search(r"/\d+\.html$", path) else '<script src="/next.js" data-page="english" defer></script>'
     doc = f"""<!DOCTYPE html>
 <html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{html.escape(desc)}">
@@ -167,7 +169,7 @@ def page(path, title, desc, body, level="", data=None):
 <main id="main">{body}</main>
 <footer class="foot"><p>Безкоштовний відкритий курс Едісона Ву. <a href="https://eku279.github.io/">Інші безкоштовні сторінки</a>. <a href="https://github.com/eku279/eku279.github.io/tree/main/english">Код і тексти на GitHub</a></p>
 <p>Уроки написано за допомогою ШІ, тож помилки можливі. Якщо помітиш, напиши в <a href="https://www.instagram.com/edi2730/">Instagram @edi2730</a>.</p></footer>
-{d}<script src="{up}assets/app.js"></script></body></html>
+{d}<script src="{up}assets/app.js"></script>{nxt}</body></html>
 """
     f = OUT / path; f.parent.mkdir(exist_ok=True); f.write_text(doc, encoding="utf-8")
 
@@ -258,7 +260,7 @@ def main():
 <section><h2>Читання: <span lang="en">{esc(w['read'][0])}</span></h2><p class="note">Біблійна історія «{esc(w['read'][1])}», переказана {'простою ' if lv in ('a0', 'a1', 'a2', 'b1') else ''}англійською. Спершу переглянь нові слова.</p>
 {vocab(w['v'], ipa)}<div class="reading" lang="en">{text}</div><button type="button" class="btn ghost" data-read>Послухати текст</button>
 <figure class="verse"><blockquote lang="en">{esc(v['en'])}</blockquote><figcaption>{esc(v['en_ref'])}, BSB</figcaption>
-<blockquote>{esc(v['uk'])}</blockquote><figcaption>{esc(v['uk_ref'])}, переклад Івана Огієнка</figcaption></figure></section>
+<blockquote>{esc(v['uk'])}</blockquote><figcaption>{esc(v['uk_ref'])}, переклад Івана Огієнка</figcaption></figure><p class="note" data-verse="{html.escape(v['en_ref'])}" hidden></p></section>
 <section><h2>Чи все зрозуміло?</h2><div class="quiz" data-id="{lv}-u{u['n']}"></div></section>
 <section><h2>Письмо</h2><p>{esc(w['write'])}</p><textarea lang="en" rows="7" data-draft="{lv}-u{u['n']}" aria-label="Твій текст" placeholder="Write here…"></textarea>
 <p class="note">Текст зберігається лише в цьому браузері.</p><details><summary>Показати приклад</summary><p lang="en">{rich(w['model'])}</p></details></section>

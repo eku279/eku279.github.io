@@ -1,0 +1,100 @@
+/* Shared by every page of the site: <script src="/next.js" data-page="today" defer></script>
+   1. Adds "Where to go next" to the top of the footer. To change a page's links, edit NEXT below.
+   2. Remembers the language the reader picked on one page (localStorage "site-lang": uk, en or zh), so the next page opens in it.
+      Each page reads that key itself, before it draws.
+   3. Fills <p data-verse="John 3:16" hidden></p> with links to videos on that chapter. bible/chapters.json is written by tools/connect.py.
+   Not on /rezume/ and /dokazy/: they promise to store nothing, so their links are in their own HTML and their language comes in the address (?l=en). */
+{
+const LIB = '/reformed-library/#lang=', lib = q => l => LIB + (l === 'uk' ? 'uk' : 'en') + '&' + q;
+const JOHN = ['Невеликий уривок з Євангелія від Івана й молитви на кожен день', 'A short passage from the Gospel of John and prayers for each day'];
+const SERMON = ['Вірші двома мовами, церковні слова й ідіоми поруч із планом проповіді', 'Verses in two languages, church words and idioms beside a sermon outline', '帮助翻译讲道：经文、教会用词和习语（英文、乌克兰文）'];
+const ASK = ['12 чесних запитань про Бога, війну та церкву', '12 honest questions about God, war and the church', '十二个关于信仰的真实问题'];
+const NAME = {
+  today: ['/today/', 'Слово на сьогодні', 'Today’s reading'],
+  growing: ['/growing/', 'Рости у Христі', 'Growing in Christ'],
+  pytannia: ['/pytannia/', 'Розмова на кухні', 'Kitchen Talk', '餐桌上的真心话'],
+  koly: ['/koly/', 'Коли болить', 'When it hurts'],
+  library: ['', 'Реформатська бібліотека', 'Reformed Library'],
+  catechism: ['/catechism/', 'Катехизиси українською', 'Catechisms in Ukrainian'],
+  church: ['/church/', 'ШІ-помічник для церкви', 'AI helper for your church'],
+  glossary: ['/glossary/', 'Церковний словник', 'Church glossary', '教会词汇表'],
+  interpreter: ['/interpreter/', 'Помічник перекладача проповіді', 'Sermon interpreter’s helper', '讲道翻译助手'],
+  english: ['/english/', 'Англійська з нуля', 'English from zero'],
+  chinese: ['/chinese/', 'Китайська з нуля', 'Chinese from zero'],
+  rezume: ['/rezume/', 'Резюме разом', 'A résumé, together'],
+  dokazy: ['/dokazy/', 'Папка доказів', 'Evidence folder'],
+  students: ['/odesa/', '', '', '敖德萨音乐留学生指南'],
+};
+/* page: [where, Ukrainian, English, Chinese, another address]. A line shows only in the languages it has. */
+const NEXT = {
+  today: [['pytannia', ...ASK], ['library', 'Усі відео на Євангеліє від Івана', 'All videos and episodes on the Gospel of John', '', lib('book=43')], ['koly', 'Якщо зараз важко: прості поради й слова, які можна сказати Богові', 'If life is hard right now: simple advice and words to pray, in Ukrainian']],
+  growing: [['today', ...JOHN], ['koly', 'Якщо зараз важко: прості поради й слова, які можна сказати Богові', 'If life is hard right now: simple advice and words to pray, in Ukrainian'], ['church', 'Готові запити до ШІ, якщо ти ведеш групу або навчаєш інших', 'Ready-made AI prompts if you lead a group or teach others']],
+  pytannia: [['library', 'Відео про те, хто такий Ісус', 'Videos on who Jesus is', '', lib('topic=christ')], ['catechism', 'Короткі відповіді про основи віри', 'Short answers about the basics of the faith'], ['students', '', '', '签证、住房、安全和学习'], ['glossary', '', '', '四百个教会常用词，中文、英文、乌克兰文对照']],
+  koly: [ // Ukrainian only
+    ['pytannia', 'Якщо Бог є, чому йде війна? Ще 11 чесних запитань', '', '', '/pytannia/#war'], ['library', 'Відео про страждання', '', '', lib('topic=suffering')], ['dokazy', 'Якщо війна пошкодила чи забрала дім', 'If the war damaged or took your home'], ['rezume', 'Якщо потрібна робота', 'If you need work']],
+  catechism: [['today', ...JOHN], ['church', 'Готові запити до ШІ для уроку, вікторини чи оголошення', 'Ready-made AI prompts for a lesson, a quiz or an announcement']],
+  church: [['interpreter', ...SERMON], ['growing', '12 коротких уроків для тих, хто щойно повірив', '12 short lessons for new believers'], ['rezume', 'Для людей у вашій церкві, які шукають роботу', 'For people in your church who are looking for work']],
+  glossary: [['interpreter', ...SERMON], ['growing', 'Короткі уроки, де пояснено 42 із цих слів', '42 of these words, explained inside short lessons', '', '/growing/#words'], ['chinese', 'Безкоштовний курс китайської', 'A free Chinese course'], ['pytannia', '', '', ASK[2]]],
+  interpreter: [['library', 'Відео на будь-який уривок Біблії українською та англійською', 'Videos on any Bible passage, in Ukrainian and English', '', lib('')], ['catechism', 'Основи віри українською та англійською', 'The basics of the faith in Ukrainian and English'], ['church', 'Готові запити до ШІ для уроку, вікторини чи оголошення', 'Ready-made AI prompts for a lesson, a quiz or an announcement']],
+  library: [['growing', '12 коротких уроків для тих, хто щойно повірив', '12 short lessons for new believers'], ['today', ...JOHN], ['pytannia', ...ASK]],
+  books: [['today', ...JOHN], ['english', '', 'A free English course for Ukrainian speakers']],
+  english: [['today', 'Короткий уривок з Біблії на кожен день українською та англійською', ''], ['chinese', 'Безкоштовний курс китайської з поясненнями українською', ''], ['rezume', 'Допоможе скласти резюме й підготуватися до співбесіди', '']],
+  chinese: [['english', 'Безкоштовний курс англійської від A0 до C2', 'A free English course, explained in Ukrainian'], ['glossary', '400 церковних слів українською, англійською та китайською', '400 church words in English, Ukrainian and Chinese'], ['today', ...JOHN]],
+};
+const HEAD = { uk: 'Куди далі', en: 'Where to go next', zh: '接下来' }, AT = { uk: 0, en: 1, zh: 2 };
+const ONE = ['english', 'koly', 'catechism', 'books'];   // pages in one language say nothing about the reader's choice
+const page = document.currentScript.dataset.page, R = document.documentElement;
+const lang = () => (/^zh/.test(R.lang) ? 'zh' : R.lang === 'uk' ? 'uk' : 'en');
+const keep = l => { try { localStorage.setItem('site-lang', l); } catch {} };
+
+/* ---------- language ---------- */
+if (!ONE.includes(page)) {
+  let before;
+  document.addEventListener('click', e => {
+    before = lang();
+    const a = e.target.closest?.('a[href]');
+    if (a && a.origin === location.origin && /^\/(rezume|dokazy)\/$/.test(a.pathname)) a.search = before === 'uk' ? '' : '?l=en';
+    // Leaving for another page: take the language along. Ukrainian is the default, so it only counts if the browser is Ukrainian too.
+    if (a && a.origin === location.origin && a.pathname !== location.pathname && (before !== 'uk' || /^(uk|ru)/i.test(navigator.language))) keep(before);
+  }, true);
+  document.addEventListener('click', () => setTimeout(() => { if (lang() !== before) keep(lang()); }));
+}
+
+/* ---------- where to go next ---------- */
+const foot = document.querySelector('footer') || document.querySelector('[data-next]');
+if (NEXT[page] && foot) {
+  const css = document.createElement('style');
+  css.textContent = '.nextstep{margin-bottom:30px}.nextstep h2{margin:0 0 6px}.nextstep ul{list-style:none!important;margin:0!important;padding:0!important;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:4px 32px}.nextstep li{margin:0!important;padding:8px 0!important;max-width:none}.nextstep a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px;display:inline-block;padding:4px 0}.nextstep span{display:block}@media print{.nextstep{display:none}}';
+  document.head.append(css);
+  const nav = document.createElement('nav'), box = ['in', 'wrap'].find(c => foot.querySelector(':scope>.' + c));
+  const draw = () => {
+    const l = lang(), i = AT[l];
+    nav.setAttribute('aria-label', HEAD[l]);
+    nav.innerHTML = `<div class="${box || ''}" style="display:block"><h2>${HEAD[l]}</h2><ul>` + NEXT[page].filter(x => x[1 + i]).map(x => {
+      const n = NAME[x[0]], to = typeof x[4] === 'function' ? x[4](l) : x[4] || n[0];
+      return `<li><a href="${to.replace(/&$/, '')}">${n[1 + i] || n[2]}</a><span>${x[1 + i]}</span></li>`;
+    }).join('') + '</ul></div>';
+  };
+  nav.className = 'nextstep';
+  draw();
+  foot.prepend(nav);
+  new MutationObserver(draw).observe(R, { attributes: true, attributeFilter: ['lang'] });
+}
+
+/* ---------- videos on a Bible chapter ---------- */
+const BOOKS = 'Genesis,Exodus,Leviticus,Numbers,Deuteronomy,Joshua,Judges,Ruth,1 Samuel,2 Samuel,1 Kings,2 Kings,1 Chronicles,2 Chronicles,Ezra,Nehemiah,Esther,Job,Psalm,Proverbs,Ecclesiastes,Song of Solomon,Isaiah,Jeremiah,Lamentations,Ezekiel,Daniel,Hosea,Joel,Amos,Obadiah,Jonah,Micah,Nahum,Habakkuk,Zephaniah,Haggai,Zechariah,Malachi,Matthew,Mark,Luke,John,Acts,Romans,1 Corinthians,2 Corinthians,Galatians,Ephesians,Philippians,Colossians,1 Thessalonians,2 Thessalonians,1 Timothy,2 Timothy,Titus,Philemon,Hebrews,James,1 Peter,2 Peter,1 John,2 John,3 John,Jude,Revelation'.split(',');
+let chapters;
+window.siteVideos = async () => {
+  const all = [...document.querySelectorAll('[data-verse]:empty')];
+  if (!all.length) return;
+  try { chapters ||= await fetch('/bible/chapters.json').then(r => (r.ok ? r.json() : {})); } catch { return; }
+  for (const el of all) {
+    const m = el.dataset.verse.match(/^(.+) (\d+):/), b = m ? BOOKS.indexOf(m[1].replace('Psalms', 'Psalm').replace('Song of Songs', 'Song of Solomon')) + 1 : 0, n = b && chapters[b + '.' + m[2]];
+    if (!n || el.firstChild) continue;
+    const uk = lang() === 'uk', link = (l, k, t) => (n[k] ? [`<a href="${LIB}${l}&book=${b}&ch=${m[2]}" style="color:inherit">${t}</a> (${n[k]})`] : []);
+    el.innerHTML = (uk ? 'Відео й подкасти про цей розділ Біблії: ' : 'Videos and podcasts on this Bible chapter: ') + [...link('uk', 0, uk ? 'українською' : 'in Ukrainian'), ...link('en', 1, uk ? 'англійською' : 'in English')].join(', ');
+    el.hidden = false;
+  }
+};
+window.siteVideos();
+}

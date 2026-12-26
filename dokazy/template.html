@@ -69,9 +69,11 @@ footer{background:var(--desk2);color:var(--dink)}footer a{color:inherit}
 <main class="folder band"><div class="in"><div class="sheet" id="sheet" tabindex="-1"></div></div></main>
 
 <footer class="band"><div class="in">
+<nav style="margin-bottom:26px"><h2><u-a>Куди далі</u-a><e-n>Where to go next</e-n></h2><p><a href="/odesa/?g=ua"><u-a>Новоприбулим в Одесі</u-a><e-n>New in Odesa</e-n></a>: <u-a>перші дні, статус ВПО, виплати, житло, лікар і школа.</u-a><e-n>first days, displaced person status, payments, housing, doctors and schools.</e-n></p><p><a href="/rezume/"><u-a>Резюме разом</u-a><e-n>A résumé, together</e-n></a>: <u-a>якщо потрібна робота.</u-a><e-n>if you need work.</e-n></p></nav>
 <p><u-a>Це неофіційна волонтерська сторінка. Вона не пов'язана з Реєстром збитків чи Дією і не є юридичною консультацією. Правила звірено з офіційними формами 26 грудня 2026 року; якщо вони відрізняються, правильні ті, що на порталі.</u-a><e-n>This is an unofficial volunteer page. It isn't connected with the Register of Damage or Diia and isn't legal advice. The rules were checked against the official forms on 26 December 2026; if they differ, go by the portal.</e-n></p>
 <p id="src"></p>
 <p><u-a>Відкритий код, ліцензія MIT, © 2026 Edison Wu.</u-a><e-n>Open source, MIT licence, © 2026 Edison Wu.</e-n> <a href="https://github.com/eku279/eku279.github.io/tree/main/dokazy" target="_blank" rel="noopener noreferrer"><u-a>Код і правила</u-a><e-n>Code and rules</e-n></a> · <a href="https://github.com/eku279/eku279.github.io/issues" target="_blank" rel="noopener noreferrer"><u-a>Повідомити про помилку</u-a><e-n>Report a mistake</e-n></a> <u-a>(повідомлення бачать усі, не пишіть там особистих даних)</u-a><e-n>(everyone can see reports, so leave out personal details)</e-n></p>
+<p><a href="https://eku279.github.io/"><u-a>Усі безкоштовні сторінки</u-a><e-n>All free pages</e-n></a></p>
 </div></footer>
 <div id="print"></div>
 
@@ -158,6 +160,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.print){$('print').innerHTML=PR[d.print]();return window.print()}
  if(d.q){if(d.m){const a=S.q[d.q],i=a.indexOf(d.v);i<0?a.push(d.v):a.splice(i,1)}else S.q[d.q]=d.v;const s=`[data-q="${d.q}"][data-v="${d.v}"]`;render();document.querySelector(s)?.focus({preventScroll:true})}});
 document.addEventListener('change',e=>{const k=e.target.dataset.t;if(k)S.have[k]=e.target.checked});
+if(/[?&]l=en\b/.test(location.search))document.documentElement.dataset.lang=document.documentElement.lang='en';
 render();
 }
 </script>

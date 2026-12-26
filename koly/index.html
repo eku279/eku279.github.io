@@ -497,4 +497,5 @@ for(const b of document.querySelectorAll('.copy'))b.addEventListener('click',asy
  try{await navigator.clipboard.writeText(full);o.textContent=l=='uk'?'Скопійовано. Тепер встав у повідомлення.':'Copied. Now paste it into a message.'}
  catch{getSelection().selectAllChildren(s.querySelector('.msg[lang='+l+']'));o.textContent=l=='uk'?'Не вдалося скопіювати. Текст виділено, скопіюй його вручну.':'Copying didn’t work. The text is selected, so copy it by hand.'}});
 }</script>
+<script src="/next.js" data-page="koly" defer></script>
 </body></html>

@@ -508,9 +508,10 @@ if(a&&!has(a,l)){const w=twin(h,l);if(w&&l=='zh'&&first){history.replaceState(nu
 document.querySelectorAll('.talk').forEach(x=>x.classList.toggle('on',x==a));
 R.classList.toggle('inside',!!a);name();
 if(a){scrollTo(0,0);if(!first)a.querySelector('h2').focus({preventScroll:true})}else if(h=='news')$('news').scrollIntoView();else if(h=='table'||(!first&&h!=''))$('slips').scrollIntoView();else if(!first)scrollTo(0,0);first=false}
-try{l=localStorage.getItem('kitchen-lang')||(/^zh/i.test(navigator.language||'')?'zh':'uk')}catch{}if(!T[l])l='uk';
+try{l=localStorage.getItem('site-lang')||localStorage.getItem('kitchen-lang')||(/^zh/i.test(navigator.language||'')?'zh':'uk')}catch{}if(!T[l])l='uk';
 B.forEach(b=>b.onclick=()=>{const a=cur(),x=b.dataset.s;if(!a)return set(x);const w=twin(a.id,x);set(x);if(w!=a.id)location.hash=w||'table'});
 set(l);show();addEventListener('hashchange',show);
 document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const o=b.parentNode.querySelector('.ok'),s=b.dataset[l];
 try{await navigator.clipboard.writeText(s);o.textContent={uk:'Скопійовано. Тепер відкрий Instagram і встав.',en:'Copied. Now open Instagram and paste it.',zh:'已复制。现在打开 Instagram，粘贴进去。'}[l]}catch{o.textContent=s}})}
-</script></body></html>
+</script><script src="/next.js" data-page="pytannia" defer></script>
+</body></html>

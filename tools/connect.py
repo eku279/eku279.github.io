@@ -1,8 +1,9 @@
-"""Link the catechism and the daily reading to videos in the Reformed Library.
+"""Link the catechism, the daily reading and the two courses to videos in the Reformed Library.
 
-Reads the library's public list and writes two small files the pages load:
+Reads the library's public list and writes three small files the pages load:
   catechism/videos.json  the hand-picked videos for each question (from videos-map.json)
   today/videos.json      every video on a passage in John, so each new day finds its own
+  bible/chapters.json    how many videos each Bible chapter has: [Ukrainian, English with the podcast]
 A video that has left the library drops out here, so no page links to a dead video.
 
     python3 tools/connect.py [path to a local library.json]
@@ -51,7 +52,17 @@ def john(items):
     return out
 
 
+def chapters(items):
+    """{"43.3": [2, 9]}: book 43 is John, chapter 3."""
+    out = {}
+    for i in items:
+        for key in {(r[0], c) for r in i.get("r", []) if len(r) > 1 for c in ([r[1]] if r[1] else [])}:
+            out.setdefault(key, [0, 0])[0 if i["s"] == 1 else 1] += 1
+    return {f"{b}.{c}": n for (b, c), n in sorted(out.items())}
+
+
 def save(path, data):
+    path.parent.mkdir(exist_ok=True)
     path.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
 
 
@@ -63,6 +74,9 @@ def main():
     save(ROOT / "catechism/videos.json", cat)
     day = john(items)
     save(ROOT / "today/videos.json", day)
+    by_chapter = chapters(items)
+    save(ROOT / "bible/chapters.json", by_chapter)
+    print(f"{len(by_chapter)} Bible chapters have videos")
     print(f"catechism: {len(cat['w'])} + {len(cat['b'])} questions, {len(cat['v'])} videos; John: {len(day['ua'])} Ukrainian, {len(day['en'])} English")
     if gone:
         print("No longer in the library, left out:", ", ".join(gone))

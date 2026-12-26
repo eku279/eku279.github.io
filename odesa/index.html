@@ -9,7 +9,7 @@
 <meta property="og:title" content="敖德萨音乐留学生指南">
 <meta property="og:description" content="写给来敖德萨学音乐的中国学生：安全、签证、居留证、住处、停电、上课和日常生活。">
 <meta property="og:url" content="https://eku279.github.io/odesa/">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' https://eku279.github.io/next.js; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#14172b);--ink:light-dark(#1b1f3b,#e9ebf7);--quiet:light-dark(#565b7a,#aab0d0);--line:light-dark(#d5d8e8,#363b5e);--soft:light-dark(#f0f2fa,#1f2340);--link:light-dark(#2c3fa8,#aebbff);--red:light-dark(#b3261e,#ff9d92);--redbg:light-dark(#fdeceA,#421a1c);--mark:light-dark(#ffe27a,#6b5310);--deep:#1f2559}
@@ -166,7 +166,7 @@ footer{padding:34px 0 60px}
 <script>
 const R=document.documentElement,st={get(k){try{return localStorage.getItem('odesa.'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('odesa.'+k,v)}catch(e){}}};
 const all=(s,f)=>document.querySelectorAll(s).forEach(f),ti=document.title,qs=new URLSearchParams(location.search);
-let L=[qs.get('l'),st.get('l')].find(x=>['zh','en','uk'].includes(x))||'zh',G='s';
+let L=[qs.get('l'),(()=>{try{return localStorage.getItem('site-lang')}catch(e){}})(),st.get('l')].find(x=>['zh','en','uk'].includes(x))||'zh',G='s';
 // Two guides on one page: s = Chinese students, u = Ukrainians from other regions (Ukrainian and English only)
 function show(){const l=G=='u'&&L=='zh'?'uk':L;R.dataset.g=G;R.dataset.l=l;R.lang=l=='zh'?'zh-CN':l;
 document.title=G=='u'?(l=='en'?'New in Odesa: a guide for Ukrainians from other regions':'Новоприбулим в Одесі: довідник для українців з інших регіонів'):ti;
@@ -179,5 +179,6 @@ document.querySelectorAll('[data-k]').forEach(c=>{c.checked=st.get(c.dataset.k)=
 document.querySelectorAll('[data-f]').forEach(i=>{i.value=st.get('f.'+i.dataset.f)||'';i.oninput=()=>st.set('f.'+i.dataset.f,i.value)});
 all('.pr',b=>b.onclick=()=>print());
 </script>
+<script src="/next.js" data-page="odesa" defer></script>
 </body>
 </html>

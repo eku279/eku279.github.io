@@ -49,6 +49,12 @@ def main():
             target = ROOT / link.lstrip("/") if link.startswith("/") else page.parent / link
             if not (target.is_file() or (target / "index.html").is_file()):
                 bad.append(f"{name}: {link}")
+    for link in re.findall(r"""'(/[a-z][^'\s]*)'""", (ROOT / "next.js").read_text(encoding="utf-8")):
+        path = re.split(r"[?#]", link)[0]
+        if path.startswith(OTHER_REPOS):
+            outside.setdefault(HOME + path, "next.js")
+        elif not ((ROOT / path.lstrip("/")).is_file() or (ROOT / path.lstrip("/") / "index.html").is_file()):
+            bad.append(f"next.js: {link}")
     if "--here" not in sys.argv:
         with ThreadPoolExecutor(8) as pool:
             for (link, name), ok in zip(outside.items(), pool.map(found, outside)):

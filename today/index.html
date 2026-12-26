@@ -128,7 +128,7 @@ foot:['<b>Need help right now?</b> If you are in danger, call your local emergen
 const $=i=>document.getElementById(i);
 // Keeps a Bible reference such as «Ефесян 2:8–9» on one line.
 const keep=h=>h.replace(/ (?=\d+:\d)/g,'&nbsp;').replace(/\d+:\d+(?:[–-]\d+(?::\d+)?)?[).,;]*/g,'<span class="nb">$&</span>');
-let L='ua';try{L=localStorage.getItem('today-lang')=='en'?'en':'ua'}catch{}
+let L='ua';try{const s=localStorage.getItem('site-lang');L=(s?s!='uk':localStorage.getItem('today-lang')=='en')?'en':'ua'}catch{}
 const last=DAYS[DAYS.length-1],hash=()=>location.hash.match(/^#(?:day-(\d+)|pray)(-pray)?$/)||[];
 const pick=()=>DAYS.find(d=>d.n==hash()[1])||last;
 const draw=()=>{const D=pick(),d=D[L],t=T[L],i=DAYS.indexOf(D),a=DAYS[i-1],b=DAYS[i+1],many=DAYS.length>1,out=(u,x)=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${x}</a>`,cur=x=>x==D?' aria-current="page"':'';
@@ -156,4 +156,5 @@ const land=()=>{if(/pray$/.test(location.hash)&&hash()[0])$('others').scrollInto
 for(const k of['ua','en'])$('l-'+k).onclick=()=>{const o=$('app').querySelector('.more details').open;L=k;try{localStorage.setItem('today-lang',k)}catch{}draw();$('app').querySelector('.more details').open=o};
 addEventListener('hashchange',()=>{draw();land()});draw();if(location.hash)land();document.fonts?.ready.then(()=>{if(/pray$/.test(location.hash)&&scrollY)land()});
 }
-</script></body></html>
+</script><script src="/next.js" data-page="today" defer></script>
+</body></html>
