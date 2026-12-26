@@ -204,7 +204,7 @@
      ]
     ],
     "ask": [
-     "На котру з трьох груп ти зараз найбільше схожий чи схожа?",
+     "Котра з трьох груп зараз найбільше схожа на тебе?",
      "Що ти знаєш про Ісуса, але воно ще нічого не змінило у твоїх вчинках?"
     ],
     "v": [
@@ -277,7 +277,7 @@
      ]
     ],
     "ask": [
-     "Де Бог уберіг тебе в місці, якого ти ніколи не вибирав би чи не вибирала б?",
+     "Де Бог уберіг тебе в місці, яке тобі й на думку не спало б вибрати?",
      "Як тобі чекати, коли не знаєш, скільки ще?"
     ],
     "v": [
@@ -420,7 +420,7 @@
     ],
     "ask": [
      "Яке «каміння» довелося б прибрати з дороги, якби Цар прийшов цього тижня?",
-     "З чого інші побачили б, що ти справді передумав чи передумала?"
+     "З чого інші побачили б, що твоя думка справді змінилася?"
     ],
     "v": [
      [
@@ -776,7 +776,7 @@
      ]
     ],
     "ask": [
-     "Кого ти привів би чи привела б до Ісуса, якби Він цього тижня прийшов у твоє місто?",
+     "Кого тобі хотілося б привести до Ісуса, якби Він цього тижня прийшов у твоє місто?",
      "Що для тебе найважче, коли на молитву про зцілення немає відповіді?"
     ],
     "v": [
@@ -1319,7 +1319,7 @@
      ],
      [
       "Пси та свині?",
-      "Звучить грубо. У тому світі це були напівдикі, небезпечні тварини, а Ісус говорить про людей, які розривають усе святе. Ти не зобов’язаний і не зобов’язана знову й знову пояснювати віру тому, хто хоче лише глузувати чи завдати болю. Можна замовкнути, можна й піти."
+      "Звучить грубо. У тому світі це були напівдикі, небезпечні тварини, а Ісус говорить про людей, які розривають усе святе. Ти не мусиш знову й знову пояснювати віру тому, хто хоче лише глузувати чи завдати болю. Можна замовкнути, можна й піти."
      ]
     ],
     "ask": [
@@ -2288,7 +2288,7 @@
      ],
      [
       "І нам воскрешати мертвих?",
-      "Цю силу дано апостолам для цього доручення. Вона була їхнім посвідченням, доказом, що послав їх Цар. Ми такого завдання не маємо. Але слова «дармо дістали, дармо й давайте» і тепер добре допомагають перевіряти: будь обережним чи обережною, коли за зцілення або благословення хтось просить гроші."
+      "Цю силу дано апостолам для цього доручення. Вона була їхнім посвідченням, доказом, що послав їх Цар. Ми такого завдання не маємо. Але слова «дармо дістали, дармо й давайте» і тепер добре допомагають перевіряти: стережися, коли за зцілення або благословення хтось просить гроші."
      ]
     ],
     "ask": [
@@ -3359,7 +3359,7 @@
     "points": [
      [
       "A strange farmer",
-      "He lets seed fall on the path, on rock and among thorns. In those days, people say, the field was often ploughed only after sowing, so he couldn’t always see what lay beneath. Jesus Himself spoke to everyone on that shore, also to those who were only curious. Nobody was judged in advance not to be worth it."
+      "His seed falls on the path, on rock and among thorns. A careful accountant would have stopped him. Jesus Himself spoke to everyone on that shore, also to those who were only curious. Nobody was judged in advance not to be worth it."
      ],
      [
       "What do I do with failure?",
@@ -3395,7 +3395,7 @@
     "points": [
      [
       "Дивний хлібороб",
-      "Він кидає зерно і край дороги, і на каміння, і між терня. Кажуть, тоді поле часто орали вже після сівби, тож він не завжди бачив, що там під землею. Ісус і Сам говорив до всіх на тому березі, навіть до просто цікавих. Нікого Він наперед не визнав негідним."
+      "Зерно в нього падає і край дороги, і на каміння, і між терня. Ощадливий бухгалтер його спинив би. Ісус і Сам говорив до всіх на тому березі, навіть до просто цікавих. Нікого Він наперед не визнав негідним."
      ],
      [
       "Що робити з невдачею?",
@@ -3719,8 +3719,8 @@
     "prayer": "Father, knead Your kingdom into all my days, not only the pious ones. When I see nothing, help me to wait without giving up. Amen.",
     "points": [
      [
-      "Enough for a hundred people",
-      "Three measures of flour is an enormous amount, bread for a crowd. The woman puts in something small and then does the least spectacular thing in the world: she waits. Not every change in you will be visible this week. Bread that is rising makes no noise."
+      "Enough for a crowd",
+      "Three measures of flour is a great deal, far more than one family eats. The woman puts in something small and then does the least spectacular thing in the world: she waits. Not every change in you will be visible this week. Bread that is rising makes no noise."
      ],
      [
       "Isn’t leaven a bad sign in the Bible?",
@@ -3742,13 +3742,13 @@
     "title": "Заховано в тісті",
     "story": "Жінка вимішує трохи розчини, тобто закваски, у великій кількості борошна, і вкисає все тісто. Матвій додає, що про Ісусів спосіб навчати притчами здавна було сказано в псалмі.",
     "main": "Боже Царство діє зсередини. Закваску, коли її вимішано, вже не видно, але ніщо не лишається таким, як було. Отже, якщо я не бачу, як Бог працює, це не значить, що Він нічого не робить.",
-    "gospel": "У цьому Царстві людину наскрізь проймає новина про Христа, Який віддав життя за грішників і живе. Вона торкається не лише неділі. Вона доходить до грошей, до ліжка, до роботи, до вдачі. А починається все тоді, коли ти впускаєш Його: відвертаєшся від того, що, як сам знаєш чи сама знаєш, є злом, і довіряєш Йому все тісто.",
+    "gospel": "У цьому Царстві людину наскрізь проймає новина про Христа, Який віддав життя за грішників і живе. Вона торкається не лише неділі. Вона доходить до грошей, до ліжка, до роботи, до вдачі. А починається все тоді, коли ти впускаєш Його: відвертаєшся від того, що совість називає злом, і довіряєш Йому все тісто.",
     "step": "Спечи, купи або розділи з кимось хліб. Тримаючи його, подякуй Богові за одну повільну зміну в собі.",
     "prayer": "Отче, вмішай Своє Царство в усі мої дні, а не лише в побожні. Коли я нічого не бачу, допоможи мені чекати й не здаватися. Амінь.",
     "points": [
      [
-      "Вистачить на сотню людей",
-      "Три міри муки — це величезна кількість, хліб на цілий натовп. Жінка кладе щось мале, а потім робить найнепомітніше у світі: чекає. Не кожну зміну в тобі буде видно вже цього тижня. Хліб, який підходить, не шумить."
+      "Вистачить на цілий натовп",
+      "Три міри муки — це дуже багато, значно більше, ніж з’їсть одна родина. Жінка кладе щось мале, а потім робить найнепомітніше у світі: чекає. Не кожну зміну в тобі буде видно вже цього тижня. Хліб, який підходить, не шумить."
      ],
      [
       "Хіба закваска в Біблії не поганий знак?",
@@ -3811,7 +3811,7 @@
     "title": "Пояснення вдома",
     "story": "Удома учні питають, що означає притча про кукіль. Ісус пояснює її крок за кроком: поле, насіння, ворога, жнива й женців.",
     "main": "Історія йде до дня, коли Ісус розділить те, що тепер перемішане. З Його Царства заберуть усе, що губить людей, і всіх, хто тримається зла. А ті, хто належить Богові, засяють.",
-    "gospel": "«Праведники, немов сонце, засяють». А хто може назвати себе праведним? Урешті це ті, кого виправдав перед Богом Христос: Він помер замість них і воскрес, а вони навернулися й довірилися Йому. Він наперед розповів тобі кінець історії, щоб ти прийшов чи прийшла до Нього раніше, ніж він настане.",
+    "gospel": "«Праведники, немов сонце, засяють». А хто може назвати себе праведним? Урешті це ті, кого виправдав перед Богом Христос: Він помер замість них і воскрес, а вони навернулися й довірилися Йому. Він наперед розповів тобі кінець історії, щоб можна було прийти до Нього раніше, ніж він настане.",
     "step": "Помолися на ім’я за одну людину, яка, наскільки ти бачиш, живе далеко від Бога.",
     "prayer": "Сину Людський, поле Твоє. Поклади край тому, що губить людей. Я тремчу перед Твоїм судом і втікаю до Тебе, а не від Тебе. Нехай і я засяю тоді в Царстві мого Отця. Амінь.",
     "points": [
@@ -3946,7 +3946,7 @@
     "story": "Купець мандрує й шукає гарні перли. Знайшовши одну дуже дорогу, він продає все й купує її.",
     "main": "На відміну від чоловіка з полем, цей шукав довго і знався на справі. Він тримав у руках багато добрих перлин. А коли побачив цю, пошуки скінчилися.",
     "gospel": "Є тут і ще одне. Бог не мусив нас шукати, а Його Син віддав Себе за людей, які аж ніяк не були перлинами, і воскрес із мертвих. Звідси й наша вартість. Закінчи свої пошуки в Нього: відклади те, що було для тебе найвищим, і довір Йому життя.",
-    "step": "Склади короткий список того, що, як тобі здавалося, зробить тебе щасливою людиною. Постав біля кожного знак питання й поговори про цей список із Богом.",
+    "step": "Склади короткий список того, що, як тобі здавалося, дасть тобі щастя. Постав біля кожного знак питання й поговори про цей список із Богом.",
     "prayer": "Господи Ісусе, мої пошуки були в багатьох місцях. Дещо було гарне, але нічого з цього не було Тобою. Дай мені знайти Тебе, і нехай моє серце заспокоїться. Амінь.",
     "points": [
      [
@@ -4110,7 +4110,7 @@
     ],
     "ask": [
      "Що, як тобі здається, ти вже знаєш про Ісуса, і звідки?",
-     "Хто бачить тебе лише таким чи такою, як колись, і кого так бачиш ти?"
+     "Хто досі бачить у тобі лише колишню людину, і в кому її бачиш ти?"
     ],
     "v": [
      [
@@ -4124,6 +4124,890 @@
      [
       58,
       "І Він не вчинив тут чуд багатьох через їхню невіру."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "14-1",
+   "r": "14:1–12",
+   "ru": "14:1–12",
+   "en": {
+    "title": "A birthday party and an honest man",
+    "story": "Herod, the ruler of Galilee, has put John the Baptist in prison, because John told him that he had no right to his brother’s wife. At a birthday party a rash promise costs John his life. His friends bury him and go to tell Jesus.",
+    "main": "Matthew sets two men side by side. One has a palace, guests and an army, and he can’t say no. The other sits in a cell and has said the truth aloud. The weaker one of the two is the one who gives the orders.",
+    "gospel": "Herod thought that John had come back from the dead, and his conscience gave him no rest. Someone else would really come back. Jesus too was killed by a ruler who knew better, and He bore the guilt of people who give way out of cowardice. He rose. Bring Him what you have done, turn from it, and trust Him; He can quiet a conscience.",
+    "step": "Is there a promise you should never have made? Take it back today, or decide how you will do it.",
+    "prayer": "Lord Jesus, You were told of a friend’s death too. I bring You the names I can’t forget. Give me the courage to say no when people are looking. And be the judge of what no one on earth has judged. Amen.",
+    "points": [
+     [
+      "How a crime is made",
+      "Herod was grieved, says Matthew, and gave the order anyway. He had sworn an oath, and people were watching. A promise to do evil doesn’t bind anyone. It would have been embarrassing to take it back, and he preferred a murder to an embarrassment. Many wrongs begin with the fear of losing face."
+     ],
+     [
+      "Why did God not stop it?",
+      "Matthew gives no answer. No angel comes to this cell. John had served God faithfully, and he died because of a party trick. So if someone good has been taken from you senselessly, it doesn’t prove that God had turned away from that person. John’s friends knew where to go: “they went and informed Jesus.”"
+     ]
+    ],
+    "ask": [
+     "When did you go along with something wrong because others were watching?",
+     "To whom do you go first with terrible news?"
+    ],
+    "v": [
+     [
+      3,
+      "Now Herod had arrested John and bound him and put him in prison on account of Herodias, his brother Philip’s wife,"
+     ],
+     [
+      4,
+      "because John had been telling him, “It is not lawful for you to have her.”"
+     ],
+     [
+      12,
+      "Then John’s disciples came and took his body and buried it. And they went and informed Jesus."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "День народження й чесна людина",
+    "story": "Ірод, правитель Галілеї, кинув Івана Христителя до в’язниці, бо Іван сказав йому, що він не має права на братову дружину. На святі необдумана обіцянка коштує Іванові життя. Друзі ховають його та йдуть сповістити Ісуса.",
+    "main": "Матвій ставить поруч двох чоловіків. Один має палац, гостей і військо та не може сказати «ні». Другий сидить у камері, і він сказав правду вголос. Слабший із них той, хто віддає накази.",
+    "gospel": "Ірод думав, що це Іван повернувся з мертвих, і сумління не давало йому спокою. Але справді повернеться Інший. Ісуса теж убив правитель, який знав, що це неправильно, і Він поніс вину тих, хто поступається з боягузтва. Він воскрес. Принеси Йому те, що лежить на твоїй совісті, відвернися від цього й довірся Йому: Він може дати сумлінню спокій.",
+    "step": "Чи є обіцянка, якої не слід було давати? Забери її сьогодні назад або виріши, як це зробиш.",
+    "prayer": "Господи Ісусе, Тобі теж принесли звістку про смерть друга. Приношу Тобі імена, яких не можу забути. Дай відвагу сказати «ні», коли дивляться люди. І будь Суддею тому, чого ніхто на землі не осудив. Амінь.",
+    "points": [
+     [
+      "Як робиться злочин",
+      "Ірод засмутився, каже Матвій, і все-таки віддав наказ. Він поклявся, а люди дивилися. Обіцянка зробити зло нікого не зв’язує. Забрати її було б соромно, і він волів убивство, ніж сором. Багато кривди починається зі страху осоромитися."
+     ],
+     [
+      "Чому Бог цього не зупинив?",
+      "Матвій відповіді не дає. До цієї камери ангел не приходить. Іван вірно служив Богові й загинув через розвагу на бенкеті. Тож якщо в тебе безглуздо забрали добру людину, це не доказ, що Бог від неї відвернувся. Іванові друзі знали, куди йти: вони «прийшли й сповістили Ісуса»."
+     ]
+    ],
+    "ask": [
+     "Коли ти погоджуєшся на погане, бо дивляться інші?",
+     "До кого ти йдеш найперше зі страшною новиною?"
+    ],
+    "v": [
+     [
+      3,
+      "Бо Ірод схопив був Івана, і зв’язав його, і посадив у в’язницю через Іродіяду, дружину брата свого Пилипа."
+     ],
+     [
+      4,
+      "Бо до нього Іван говорив: Не годиться тобі її мати!"
+     ],
+     [
+      12,
+      "А учні його прибули, взяли тіло, і поховали його, та прийшли й сповістили Ісуса."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "14-13",
+   "r": "14:13–21",
+   "ru": "14:13–21",
+   "en": {
+    "title": "“We have only…”",
+    "story": "Jesus wants to be alone after John’s death, but the crowd follows Him. He heals their sick until evening. Then He feeds five thousand men, and women and children besides, with five loaves and two fish.",
+    "main": "The disciples count what they have, and it is too little. Jesus doesn’t dispute their figures. He says, “Bring them here to Me.” In His hands what is not enough becomes more than enough.",
+    "gospel": "A full stomach lasts until the next morning. Later Jesus gave more than bread: He gave Himself. His body was broken for sinners, and He rose. Whoever leaves the old life and trusts Him lives from Him, and there isn’t too little of Him for anyone who comes.",
+    "step": "Share a meal today with someone, or give away part of your food, even if it is simple.",
+    "prayer": "Lord Jesus, I bring You the little I have today: my time, my strength, my bread. Bless it and break it, and give it to those who need it. Feed the hungry in our land. Amen.",
+    "points": [
+     [
+      "Send them away",
+      "The suggestion was sensible: it is late, there are no shops here, let them look after themselves. Jesus answers, “You give them something to eat.” He involves His friends in something that is beyond them. They don’t work the miracle. They bring, carry and hand out, and in the end each of them has a full basket on his arm."
+     ],
+     [
+      "Did they only share their lunch?",
+      "Some people explain it like that: everybody took out what they had brought. Matthew tells it differently. All they had was five loaves and two fish, and afterwards more was left over than there had been at the start. He tells of One who once gave Israel bread in the desert and is now sitting on the grass with them."
+     ]
+    ],
+    "ask": [
+     "What do you have “only” a little of?",
+     "Whom would you like to send away because you have no strength left?"
+    ],
+    "v": [
+     [
+      16,
+      "“They do not need to go away,” Jesus replied. “You give them something to eat.”"
+     ],
+     [
+      18,
+      "“Bring them here to Me,” Jesus said."
+     ],
+     [
+      20,
+      "They all ate and were satisfied, and the disciples picked up twelve basketfuls of broken pieces that were left over."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "«Не маємо чим, тільки…»",
+    "story": "Після смерті Івана Ісус хоче побути на самоті, але натовп іде за Ним. До вечора Він зцілює їхніх хворих. А потім п’ятьма хлібами й двома рибами годує п’ять тисяч чоловіків, крім жінок і дітей.",
+    "main": "Учні рахують, що мають, і цього замало. Ісус не сперечається з їхніми цифрами. Він каже: «Принесіть Мені їх сюди». У Його руках те, чого не вистачає, стає більшим, ніж треба.",
+    "gospel": "Ситості вистачає до ранку. Згодом Ісус дав більше, ніж хліб: Він дав Себе. Його тіло було зламане за грішників, і Він воскрес. Хто залишає старе життя й довіряється Йому, той живе Ним, і нікому, хто приходить, Його не забракне.",
+    "step": "Поділися сьогодні з кимось обідом або віддай частину своєї їжі, навіть найпростішої.",
+    "prayer": "Господи Ісусе, приношу Тобі ту дещицю, яку маю сьогодні: час, сили, хліб. Поблагослови, розломи й дай тим, кому потрібно. Нагодуй голодних у нашій землі. Амінь.",
+    "points": [
+     [
+      "Відпусти їх",
+      "Порада була розумна: пізно, крамниць тут немає, хай подбають про себе самі. Ісус відповідає: «Нагодуйте їх ви!» Він залучає друзів до того, що понад їхні сили. Чудо творять не вони. Вони приносять, носять і роздають, а наприкінці в кожного на руці повний кіш."
+     ],
+     [
+      "Може, вони просто поділилися обідом?",
+      "Дехто пояснює так: кожен дістав те, що взяв із собою. Матвій розповідає інакше. Було тільки п’ять хлібів і дві риби, а потім лишилося більше, ніж було спочатку. Він розповідає про Того, Хто колись давав Ізраїлеві хліб у пустині, а тепер сидить із ними на траві."
+     ]
+    ],
+    "ask": [
+     "Чого в тебе «тільки трошки»?",
+     "Кого тобі хочеться відіслати, бо сил уже нема?"
+    ],
+    "v": [
+     [
+      16,
+      "А Ісус їм сказав: Непотрібно відходити їм, нагодуйте їх ви!"
+     ],
+     [
+      18,
+      "А Він відказав: Принесіть Мені їх сюди."
+     ],
+     [
+      20,
+      "І всі їли й наситились, а з кусків позосталих назбирали дванадцятеро повних кошів..."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "14-22",
+   "r": "14:22–36",
+   "ru": "14:22–36",
+   "en": {
+    "title": "Rowing against the wind until dawn",
+    "story": "Jesus sends the disciples across the lake and stays behind to pray. In the night the wind is against them. Towards morning He comes to them over the water. Peter tries to walk to Him, sinks, and is held.",
+    "main": "They were in this trouble because they had obeyed: Jesus had made them get into the boat. A headwind doesn’t mean that I have taken a wrong turning. And while they were rowing, He was praying.",
+    "gospel": "That morning in the boat they said, “Truly You are the Son of God!” He is, and He went further down than any water: into death for our sins, and up again. He speaks to His Father for all who come to God through Him (Hebrews 7:25). Take hold of Him, turn from trusting in your own rowing, and let Him into the boat.",
+    "step": "If you wake up tonight, don’t reach for your phone. Say verse 27 three times slowly.",
+    "prayer": "Lord, it is the fourth watch, and my arms are tired. You see the boat. Say to me, “It is I.” And until the wind drops, pray for me. Amen.",
+    "points": [
+     [
+      "The fourth watch",
+      "That is the last part of the night, between about three o’clock and six. He didn’t come at the first wave. Matthew doesn’t explain the long wait, and those who have sat awake at that hour know how long it can be. He came, and He was not lost Himself in the dark that had swallowed them."
+     ],
+     [
+      "“It is I”",
+      "They took Him for a ghost. Fear can turn even help into a threat. Jesus answers at once and gives them His voice before He gives them calm weather. In Greek His words are literally “I am”, and that is how God once made Himself known to Moses. Who else walks on the sea?"
+     ]
+    ],
+    "ask": [
+     "What wind are you rowing against, and how long have you been at it?",
+     "When has fear made you take help for a danger?"
+    ],
+    "v": [
+     [
+      23,
+      "After He had sent them away, He went up on the mountain by Himself to pray. When evening came, He was there alone,"
+     ],
+     [
+      24,
+      "but the boat was already far from land, buffeted by the waves because the wind was against it."
+     ],
+     [
+      27,
+      "But Jesus spoke up at once: “Take courage! It is I. Do not be afraid.”"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Веслувати проти вітру до світанку",
+    "story": "Ісус відсилає учнів на другий бік озера, а Сам лишається молитися. Уночі вітер дме їм назустріч. Під ранок Він приходить до них по воді. Петро пробує йти до Нього, тоне, і Він його підхоплює.",
+    "main": "У цю біду вони потрапили тому, що послухалися: Ісус Сам звелів їм сідати в човен. Зустрічний вітер не означає, що я звернув не туди. А поки вони веслували, Він молився.",
+    "gospel": "Того ранку в човні сказали: «Ти справді Син Божий!» Так і є, і Він зійшов глибше за будь-яку воду: у смерть за наші гріхи, і вийшов звідти. Перед Отцем Він заступається за всіх, хто через Нього приходить до Бога (Євреїв 7:25). Ухопися за Нього, не покладайся більше на власні весла й упусти Його в човен.",
+    "step": "Якщо прокинешся цієї ночі, не бери телефона. Повільно тричі промов 27-й вірш.",
+    "prayer": "Господи, четверта сторожа, і руки втомилися. Ти бачиш човен. Скажи мені: «Це Я». І поки вітер не вщух, молися за мене. Амінь.",
+    "points": [
+     [
+      "Четверта сторожа",
+      "Це остання частина ночі, десь від третьої до шостої. Він не прийшов із першою хвилею. Матвій не пояснює довгого чекання, а хто не спав у таку годину, той знає, яка вона довга. Він прийшов, і темрява, що поглинула їх, не змогла заховати їх від Нього."
+     ],
+     [
+      "«Це Я»",
+      "Вони прийняли Його за привида. Страх може навіть допомогу обернути на загрозу. Ісус озивається одразу й дає їм Свій голос раніше, ніж тиху погоду. Грецькою Його слова дослівно звучать «Я є», а саме так Бог колись відкрився Мойсеєві. Хто ще ходить по морю?"
+     ]
+    ],
+    "ask": [
+     "Проти якого вітру ти веслуєш, і як довго?",
+     "Коли через страх допомога здалася тобі небезпекою?"
+    ],
+    "v": [
+     [
+      23,
+      "Відпустивши ж народ, Він на гору пішов помолитися насамоті; і як вечір настав, був там Сам."
+     ],
+     [
+      24,
+      "А човен вже був на середині моря, і кидали хвилі його, бо вітер зірвавсь супротивний."
+     ],
+     [
+      27,
+      "А Ісус до них зараз озвався й сказав: Заспокойтесь, це Я, не лякайтесь!"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "15-1",
+   "r": "15:1–14",
+   "ru": "15:1–14",
+   "en": {
+    "title": "Older than the rules",
+    "story": "Religious leaders come all the way from Jerusalem to complain that Jesus’ disciples don’t wash their hands in the prescribed way before eating. Jesus asks why they set aside God’s own command for the sake of their tradition.",
+    "main": "Customs can be good servants. They become dangerous when they are given the same weight as God’s word, and then a little more. Jesus tests every religious rule with one question: does it come from God, or has it been put in His place?",
+    "gospel": "Lips can be close to God while the heart is far away; everybody who has prayed knows it. Rules can’t bring a heart back. Jesus went the whole distance for people with distant hearts, to the cross and out of the grave. Turn round to Him with this heart as it is and trust Him, and don’t offer Him a custom instead of yourself.",
+    "step": "Take one religious custom that you keep and find out today what the Bible says about it.",
+    "prayer": "Lord, I don’t want to honour You only with my lips. Fetch my heart back from far away. Show me which rules are Yours and which ones I have made up. Amen.",
+    "points": [
+     [
+      "This isn’t about germs",
+      "Washing your hands before a meal is sensible, so do go on. The leaders were speaking of a ceremony that was supposed to make a person clean before God. The Old Testament didn’t command it for everyone. Jesus isn’t against water. He objects when people are measured by a rule God never gave."
+     ],
+     [
+      "Is all tradition bad?",
+      "No. Christian songs, feast days and prayers handed down by our grandparents can help us. But ask from time to time: where is this in the Bible? What happens to people who don’t do it? If someone is treated as unclean because of a custom, something has gone wrong."
+     ]
+    ],
+    "ask": [
+     "Which religious rule did you grow up with, and where does it come from?",
+     "When do your lips and your heart say different things?"
+    ],
+    "v": [
+     [
+      3,
+      "Jesus replied, “And why do you break the command of God for the sake of your tradition?"
+     ],
+     [
+      8,
+      "‘These people honor Me with their lips, but their hearts are far from Me."
+     ],
+     [
+      9,
+      "They worship Me in vain; they teach as doctrine the precepts of men.’”"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Старше за правила",
+    "story": "Релігійні провідники приходять аж з Єрусалима поскаржитися, що Ісусові учні не миють рук перед їжею так, як заведено. Ісус питає, чому вони ради свого передання порушують Божу заповідь.",
+    "main": "Звичаї можуть бути добрими слугами. Небезпечними вони стають, коли важать стільки ж, як Боже слово, а потім трохи більше. Кожне релігійне правило Ісус перевіряє одним питанням: воно від Бога чи його поставили на Боже місце?",
+    "gospel": "Уста можуть бути близько до Бога, коли серце далеко; це знає кожен, хто молився. Правила серця не повернуть. Ісус пройшов усю відстань заради людей із далеким серцем, до хреста й далі, вийшовши з гробу. Обернися до Нього з цим серцем, яке воно є, і довірся Йому, а не давай звичай замість себе.",
+    "step": "Візьми один релігійний звичай, якого тримаєшся, і дізнайся сьогодні, що каже про нього Біблія.",
+    "prayer": "Господи, не хочу шанувати Тебе лише устами. Поверни моє серце здалеку. Покажи, які правила Твої, а які вигадую я. Амінь.",
+    "points": [
+     [
+      "Ідеться не про мікробів",
+      "Мити руки перед їжею розумно, тож роби це й далі. Провідники говорили про обряд, який нібито робить людину чистою перед Богом. Старий Заповіт не наказував його всім. Ісус не проти води. Він проти того, щоб людей міряли правилом, якого Бог не давав."
+     ],
+     [
+      "То всі традиції погані?",
+      "Ні. Християнські пісні, свята й молитви від наших бабусь можуть допомагати. Але час від часу питай: де це в Біблії? Що буває з тими, хто так не робить? Якщо через звичай людину вважають нечистою, щось пішло не так."
+     ]
+    ],
+    "ask": [
+     "З яким релігійним правилом минуло твоє дитинство, і звідки воно?",
+     "Коли твої уста й серце кажуть різне?"
+    ],
+    "v": [
+     [
+      3,
+      "А Він відповів і промовив до них: А чого й ви порушуєте Божу заповідь ради передання вашого?"
+     ],
+     [
+      8,
+      "Оці люди устами шанують Мене, серце ж їхнє далеко від Мене!"
+     ],
+     [
+      9,
+      "Та однак надаремне шанують Мене, бо навчають наук людських заповідей..."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "15-15",
+   "r": "15:15–20",
+   "ru": "15:15–20",
+   "en": {
+    "title": "Where it comes from",
+    "story": "Peter asks what Jesus meant when He said that food doesn’t make a person unclean. Jesus explains: food goes into the stomach and out again. What makes a person unclean comes out of the heart.",
+    "main": "We like to look for evil outside: in the wrong company, in the times we live in, in what somebody did to us. Jesus says that the source lies deeper and nearer. My heart doesn’t only suffer evil; it also produces it.",
+    "gospel": "No water reaches the heart, and no diet does. Long before, God had promised to give a new heart (Ezekiel 36:26). To cleanse people who had only unclean things to bring, Jesus shed His blood and rose from the dead. Tell Him what comes out of yours, stop defending it, and trust Him to make you clean.",
+    "step": "Notice today the moment when an ugly thought knocks. Say to it, “You aren’t going to be fed,” and tell God about it.",
+    "prayer": "God, You see the spring and not only the river. Create a clean heart in me. Take from me the shame that belongs to others, and forgive the guilt that is mine. Amen.",
+    "points": [
+     [
+      "The list begins with thoughts",
+      "“Evil thoughts, murder, adultery…” The first link in the chain is something nobody sees. Every deed on this list was once a thought that somebody fed. That is bad news, and it is useful, because you can notice a thought long before it becomes a deed."
+     ],
+     [
+      "Does this mean I am dirty?",
+      "If someone has abused you, listen carefully: what was done to you from outside didn’t make you unclean before God. Jesus says so here. The guilt belongs to the one whose heart it came from. He speaks about what we do, not about what we had to suffer."
+     ]
+    ],
+    "ask": [
+     "Which thought have you been feeding lately?",
+     "Whose guilt are you carrying although it doesn’t belong to you?"
+    ],
+    "v": [
+     [
+      18,
+      "But the things that come out of the mouth come from the heart, and these things defile a man."
+     ],
+     [
+      19,
+      "For out of the heart come evil thoughts, murder, adultery, sexual immorality, theft, false testimony, and slander."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Звідки воно береться",
+    "story": "Петро питає, що мав на увазі Ісус, коли казав, що їжа не робить людину нечистою. Ісус пояснює: їжа потрапляє в живіт і виходить. А нечистою людину робить те, що виходить із серця.",
+    "main": "Ми любимо шукати зло зовні: у поганому товаристві, у нашому часі, у тому, що нам хтось зробив. Ісус каже, що джерело глибше й ближче. Моє серце не лише терпить зло, воно й саме його творить.",
+    "gospel": "До серця не дістане ні вода, ні дієта. Бог давно обіцяв дати нове серце (Єзекіїля 36:26). Щоб очистити тих, хто міг принести лише нечисте, Ісус пролив Свою кров і встав із мертвих. Скажи Йому, що виходить із твого серця, перестань це виправдовувати й довірся Йому, щоб Він тебе очистив.",
+    "step": "Поміть сьогодні мить, коли постукає гидка думка. Скажи їй: «Годувати тебе не буду» — і розкажи про неї Богові.",
+    "prayer": "Боже, Ти бачиш джерело, а не лише річку. Створи в мені чисте серце. Забери сором, який належить іншим, і прости провину, яка належить мені. Амінь.",
+    "points": [
+     [
+      "Перелік починається з думок",
+      "«Лихі думки, душогубства, перелюби…» Першої ланки цього ланцюга ніхто не бачить. Кожен учинок із переліку колись був думкою, яку хтось підгодовував. Новина погана, але корисна: думку можна помітити задовго до того, як вона стане вчинком."
+     ],
+     [
+      "Це означає, що я брудна людина?",
+      "Якщо хтось скривдив тебе насильством, слухай уважно: те, що зробили з тобою ззовні, не зробило тебе нечистим чи нечистою перед Богом. Саме це тут каже Ісус. Вина на тому, з чийого серця це вийшло. Він говорить про те, що робимо ми, а не про те, що нам довелося витерпіти."
+     ]
+    ],
+    "ask": [
+     "Яку думку ти останнім часом підгодовуєш?",
+     "Чию провину ти несеш, хоч вона не твоя?"
+    ],
+    "v": [
+     [
+      18,
+      "Що ж виходить із уст, те походить із серця, і воно опоганює людину."
+     ],
+     [
+      19,
+      "Бо з серця виходять лихі думки, душогубства, перелюби, розпуста, крадіж, неправдиві засвідчення, богозневаги."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "15-21",
+   "r": "15:21–28",
+   "ru": "15:21–28",
+   "en": {
+    "title": "A mother argues for her daughter",
+    "story": "Jesus goes abroad, to the area of Tyre and Sidon. A Canaanite woman, from a people who had been Israel’s old enemies, begs Him to free her daughter from a demon. The conversation is hard, and it ends with great praise and a healthy child.",
+    "main": "She agrees with everything Jesus says about Israel’s place, and still she doesn’t go home. She takes His own picture of the children’s table and finds a place for herself beneath it. Faith here is this: knowing that one has no claim, and counting on Him all the same.",
+    "gospel": "She called Him “Son of David”, Israel’s King, and she was right to come to Him. He died for sinners from Israel and from the nations, and He lives to hear those who call. You needn’t prove that you deserve a seat. Agree with Him about what you are, turn to Him and trust Him. His crumbs are more than the feasts of others.",
+    "step": "Pray today for the child of someone else, by name, as stubbornly as if it were yours.",
+    "prayer": "Lord, Son of David, have mercy on me, and on the children for whom I ask. I have no right to insist, and I am staying. Even a crumb from You is enough. Amen.",
+    "points": [
+     [
+      "Was He being racist?",
+      "The sentence about the dogs hurts, and we shouldn’t polish it. The word Jesus uses is the one for little dogs in the house. He states the order: God’s promises first belong to Israel. But He says it in a conversation that He doesn’t break off, He refuses to send her away as His disciples ask, and in the end no one in Israel’s neighbourhood is praised as she is."
+     ],
+     [
+      "Crying after someone",
+      "The disciples find her embarrassing. She shouts, she runs behind, and she is alone. Parents of sick children know that part of the road where you stop caring what others think. Jesus isn’t embarrassed by her. If you are at that point, go on calling, and let people with good doctors help you too."
+     ]
+    ],
+    "ask": [
+     "For whom do you go on asking although others are tired of hearing it?",
+     "How do you react when God’s answer sounds like a “no”?"
+    ],
+    "v": [
+     [
+      25,
+      "The woman came and knelt before Him. “Lord, help me!” she said."
+     ],
+     [
+      27,
+      "“Yes, Lord,” she said, “even the dogs eat the crumbs that fall from their master’s table.”"
+     ],
+     [
+      28,
+      "“O woman,” Jesus answered, “your faith is great! Let it be done for you as you desire.” And her daughter was healed from that very hour."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Мати сперечається за дочку",
+    "story": "Ісус іде за кордон, у землі Тиру й Сидону. Хананеянка, жінка з народу давніх ворогів Ізраїлю, благає Його звільнити дочку від демона. Розмова важка, а закінчується великою похвалою і здоровою дитиною.",
+    "main": "Вона погоджується з усім, що Ісус каже про місце Ізраїлю, і все-таки не йде додому. Вона бере Його власний образ дитячого столу й знаходить під ним місце для себе. Ось яка тут віра: знати, що не маєш права, і все одно розраховувати на Нього.",
+    "gospel": "Вона назвала Його Сином Давидовим, Царем Ізраїлю, і правильно зробила, що прийшла до Нього. Він помер за грішників і з Ізраїлю, і з інших народів, і живе, щоб чути тих, хто кличе. Не треба доводити, що ти заслуговуєш на місце за столом. Погодься з Ним щодо того, хто ти, навернися й довірся Йому. Його кришки більші за чужі бенкети.",
+    "step": "Помолися сьогодні за чужу дитину, на ім’я, так уперто, ніби вона твоя.",
+    "prayer": "Господи, Сину Давидів, змилуйся наді мною й над дітьми, за яких я прошу. Права наполягати я не маю, і я нікуди не йду. Мені вистачить і кришки від Тебе. Амінь.",
+    "points": [
+     [
+      "Невже Він зневажав чужинців?",
+      "Речення про щенят болить, і прикрашати його не треба. Ісус уживає слово, яким називали домашніх песиків. Він говорить про порядок: Божі обітниці належать найперше Ізраїлеві. Але каже це в розмові, якої не обриває, не відсилає її, як просять учні, а наприкінці хвалить так, як мало кого хвалив."
+     ],
+     [
+      "Кричати вслід",
+      "Учням за неї ніяково. Вона голосить, біжить за ними, і вона сама. Батьки хворих дітей знають той відтинок дороги, де вже байдуже, що подумають люди. Ісусові за неї не ніяково. Якщо ти саме там, клич далі, і нехай тобі допомагають і люди, і добрі лікарі."
+     ]
+    ],
+    "ask": [
+     "За кого ти просиш і далі, хоч інші втомилися це чути?",
+     "Що ти робиш, коли Божа відповідь звучить як «ні»?"
+    ],
+    "v": [
+     [
+      25,
+      "А вона, підійшовши, уклонилась Йому та й сказала: Господи, допоможи мені!"
+     ],
+     [
+      27,
+      "Вона ж відказала: Так, Господи! Але ж і щенята їдять ті кришки, що спадають зо столу їхніх панів."
+     ],
+     [
+      28,
+      "Тоді відповів і сказав їй Ісус: О жінко, твоя віра велика, нехай буде тобі, як ти хочеш! І тієї години дочка її видужала."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "15-29",
+   "r": "15:29–31",
+   "ru": "15:29–31",
+   "en": {
+    "title": "Laid at His feet",
+    "story": "Jesus sits down on a mountain by the lake. People come with those who can’t walk, see or speak, and lay them at His feet. He heals them, and the crowd praises the God of Israel.",
+    "main": "The sick people in this scene don’t come alone. Somebody has carried them up a hill. And Jesus sits there and has time. In His kingdom those who are usually in the last row are at the front.",
+    "gospel": "Isaiah had said that when God came to save, the lame would leap and the tongue of the mute would shout for joy (Isaiah 35:4–6). He came, and the last healing He won by His own death and rising: sin forgiven, and one day new bodies. We are laid at His feet too. Ask Him for mercy, turn to Him, and trust Him there.",
+    "step": "Offer half an hour of rest to someone who looks after a sick or disabled person.",
+    "prayer": "Lord Jesus, today I lay at Your feet those whom I can’t heal. You see the tired arms of the people who carry them. Give them strength and rest. And one day let us all leap. Amen.",
+    "points": [
+     [
+      "Those who carry",
+      "Matthew doesn’t name one of the helpers. Pushing a wheelchair, holding an arm, waiting in a corridor: this work has no applause. But without it the healed people in this story would have stayed in the valley. If you are carrying someone just now, you are part of this picture."
+     ],
+     [
+      "“The God of Israel”",
+      "This is how foreigners would speak. Probably many in this crowd weren’t Jews, and they thank Israel’s God, whom they hadn’t known. That is what was promised: Israel’s Messiah becomes a blessing for the nations, and Israel keeps its God."
+     ]
+    ],
+    "ask": [
+     "Who has carried you when you couldn’t go on?",
+     "Whom could you carry part of the way without breaking down yourself?"
+    ],
+    "v": [
+     [
+      30,
+      "Large crowds came to Him, bringing the lame, the blind, the crippled, the mute, and many others, and laid them at His feet, and He healed them."
+     ],
+     [
+      31,
+      "The crowd was amazed when they saw the mute speaking, the crippled restored, the lame walking, and the blind seeing. And they glorified the God of Israel."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Покладені до Його ніг",
+    "story": "Ісус сідає на горі біля озера. Люди приходять із тими, хто не може ходити, бачити чи говорити, і кладуть їх до Його ніг. Він зцілює їх, і натовп славить Бога Ізраїлевого.",
+    "main": "Хворі в цій сцені не приходять самі. Хтось виніс їх на гору. А Ісус сидить і має час. У Його Царстві ті, хто зазвичай в останньому ряду, опиняються попереду.",
+    "gospel": "Ісая казав: коли Бог прийде спасати, кривий скакатиме, а язик німого заспіває (Ісаї 35:4–6). Він прийшов, а останнє зцілення здобув власною смертю й воскресінням: прощений гріх, а колись і нові тіла. Нас теж покладено до Його ніг. Проси Його милості, навернися й довірся Йому просто там.",
+    "step": "Запропонуй пів години відпочинку тому, хто доглядає хвору людину або людину з інвалідністю.",
+    "prayer": "Господи Ісусе, кладу сьогодні до Твоїх ніг тих, кого я не можу зцілити. Ти бачиш утомлені руки людей, які їх несуть. Дай їм сили й спочинок. І нехай колись усі ми заскачемо з радості. Амінь.",
+    "points": [
+     [
+      "Ті, хто носить",
+      "Матвій не називає на ім’я жодного з помічників. Штовхати візок, тримати під руку, чекати в коридорі: за таке не аплодують. Але без цієї праці зцілені з цієї розповіді лишилися б у долині. Якщо ти саме когось несеш, ти теж на цій картині."
+     ],
+     [
+      "«Бога Ізраїлевого»",
+      "Так казали б чужинці. Мабуть, багато хто в цьому натовпі не був юдеєм, і вони дякують Богові Ізраїлю, Якого доти не знали. Так і було обіцяно: Месія Ізраїлю стає благословенням для народів, а Ізраїль не втрачає свого Бога."
+     ]
+    ],
+    "ask": [
+     "Хто ніс тебе, коли не було сил іти?",
+     "Кого ти можеш понести частину дороги й не зламатися?"
+    ],
+    "v": [
+     [
+      30,
+      "І приступило до Нього багато народу, що мали з собою кривих, калік, сліпих, німих і інших багато, і клали їх до Ісусових ніг. І Він уздоровлював їх."
+     ],
+     [
+      31,
+      "А народ не виходив із дива, бо бачив, що говорять німі, каліки стають здорові, криві ходять, і бачать сліпі, і славив він Бога Ізраїлевого!"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "15-32",
+   "r": "15:32–39",
+   "ru": "15:32–39",
+   "en": {
+    "title": "He noticed they would faint on the way",
+    "story": "The crowd has been with Jesus for three days, and the food is finished. Jesus doesn’t want to send them home hungry. With seven loaves and a few fish He feeds four thousand men, besides women and children.",
+    "main": "This time nobody brings the problem to Jesus; He raises it Himself. He knows how long they have been there, how far they have to go and what might happen to them on the way. His compassion does sums.",
+    "gospel": "He gave thanks and broke the bread. Hunger of another kind goes deeper: to be separated from God. For that He gave His life for sinners, and He was raised. He doesn’t want you to collapse on the way. Come to Him with your emptiness, leave what only seemed to fill you, and trust Him for the whole road.",
+    "step": "Write down three occasions when you received what you needed. Keep the list where you usually put your bills.",
+    "prayer": "Lord, You know how far I still have to go and how little I have eaten. Forgive my short memory. Take my seven loaves. Look after those who will collapse if no one stops them today. Amen.",
+    "points": [
+     [
+      "Hadn’t they learned anything?",
+      "Not long before He had fed five thousand, and the disciples ask once more where the bread is to come from. We do the same. God has helped me ten times, and at the eleventh bill I am sure that it is over. Jesus doesn’t make a speech about it. He asks, “How many loaves do you have?”"
+     ],
+     [
+      "Is this the same story twice?",
+      "The numbers, the place and the baskets are different, and later Jesus Himself speaks of two separate meals (Matthew 16:9–10). This one probably took place where many non-Jews lived. The bread is enough for them as well; the woman had asked for a crumb, and here come seven baskets."
+     ]
+    ],
+    "ask": [
+     "Which help from God have you already forgotten?",
+     "Who near you is about to “faint on the way”?"
+    ],
+    "v": [
+     [
+      32,
+      "Then Jesus called His disciples to Him and said, “I have compassion for this crowd, because they have already been with Me three days and have nothing to eat. I do not want to send them away hungry, or they may faint along the way.”"
+     ],
+     [
+      36,
+      "Taking the seven loaves and the fish, He gave thanks and broke them. Then He gave them to the disciples, and the disciples gave them to the people."
+     ],
+     [
+      37,
+      "They all ate and were satisfied, and the disciples picked up seven basketfuls of broken pieces that were left over."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Він помітив, що вони ослабнуть у дорозі",
+    "story": "Люди з Ісусом уже три дні, і їжа скінчилася. Ісус не хоче відпускати їх голодними. Сімома хлібами й кількома рибками Він годує чотири тисячі чоловіків, крім жінок і дітей.",
+    "main": "Цього разу ніхто не приходить до Ісуса з проблемою, Він починає розмову Сам. Він знає, скільки вони тут, як далеко їм іти і що може з ними статися дорогою. Його жаль уміє рахувати.",
+    "gospel": "Він подякував і поламав хліб. Є голод глибший: бути відділеним від Бога. Заради цього Він віддав життя за грішників і воскрес. Він не хоче, щоб тебе покинули сили в дорозі. Прийди до Нього зі своєю порожнечею, залиш те, що лише здавалося ситним, і довірся Йому на всю дорогу.",
+    "step": "Запиши три випадки, коли в тебе з’явилося те, що було потрібно. Поклади список туди, де лежать рахунки.",
+    "prayer": "Господи, Ти знаєш, скільки мені ще йти і як мало в мені сил. Прости мою коротку пам’ять. Візьми мої сім хлібів. Подбай про тих, хто впаде, якщо сьогодні їх ніхто не спинить. Амінь.",
+    "points": [
+     [
+      "Невже вони нічого не навчилися?",
+      "Недавно Він нагодував п’ять тисяч, а учні знов питають, звідки взяти хліба. Ми робимо так само. Бог допоміг мені десять разів, а над одинадцятим рахунком я певен, що це кінець. Ісус не виголошує промови. Він питає: «Скільки маєте хліба?»"
+     ],
+     [
+      "Це та сама історія двічі?",
+      "Числа, місце й кошики різні, та й Сам Ісус потім говорить про два окремі випадки (Матвія 16:9–10). Цей, мабуть, стався там, де жило багато неюдеїв. Хліба вистачає і їм: жінка просила кришку, а тут сім повних кошиків."
+     ]
+    ],
+    "ask": [
+     "Про яку Божу допомогу ти вже й не згадуєш?",
+     "Хто поруч із тобою ось-ось «ослабне в дорозі»?"
+    ],
+    "v": [
+     [
+      32,
+      "А Ісус Своїх учнів покликав і сказав: Жаль Мені цих людей, що вже три дні зо Мною знаходяться, але їсти не мають чого; відпустити їх без їжі не хочу, щоб вони не ослабли в дорозі."
+     ],
+     [
+      36,
+      "І, взявши сім хлібів і риби, віддавши Богу подяку, поламав і дав учням Своїм, а учні народові."
+     ],
+     [
+      37,
+      "І всі їли й наситилися, а з позосталих кусків назбирали сім кошиків повних..."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "16-1",
+   "r": "16:1–12",
+   "ru": "16:1–12",
+   "en": {
+    "title": "Red sky, blind eyes",
+    "story": "Pharisees and Sadducees, who normally can’t stand each other, join forces and demand a sign from heaven. Jesus says that they can read the weather but not what is happening before them. In the boat He warns His disciples against their “leaven”.",
+    "main": "They look at the sky and know whether to take a coat. They look at Jesus, who opens blind eyes and feeds thousands, and see nothing. The problem isn’t missing information. A teaching like that spreads as quietly as yeast, and it can get into disciples too.",
+    "gospel": "There is one sign He leaves them, the sign of Jonah: three days in the deep, and then life. Christ died for our sins and was raised. Whoever is waiting for something more convincing may wait for ever. Stop asking for another sky. Turn to Him and trust Him.",
+    "step": "Go through what you listened to or watched this week, and choose one voice you will switch off.",
+    "prayer": "Lord, I can read my screen and the weather, and so often I don’t see You. Guard me from what goes sour slowly. Remind me of the bread You have already given. Amen.",
+    "points": [
+     [
+      "What is this leaven?",
+      "Matthew tells us himself: the teaching of those groups. One added rules to God’s word, the other took away from it, for the Sadducees didn’t believe in the resurrection (Matthew 22:23). Both had made God’s word smaller. A little of either is enough, and after a time the whole lump tastes of it."
+     ],
+     [
+      "“We didn’t bring any bread”",
+      "Jesus speaks about teaching, and His friends hear only their shopping list. It is a comfort to see it in the Bible. He asks them whether they don’t remember. Their trouble was a bad memory, for the One who had made bread for thousands was sitting in the boat."
+     ]
+    ],
+    "ask": [
+     "Which teaching has crept into you without your checking it?",
+     "What are you so busy with that you don’t hear what Jesus means?"
+    ],
+    "v": [
+     [
+      3,
+      "and in the morning, ‘Today it will be stormy, for the sky is red and overcast.’ You know how to interpret the appearance of the sky, but not the signs of the times."
+     ],
+     [
+      6,
+      "“Watch out!” Jesus told them. “Beware of the leaven of the Pharisees and Sadducees.”"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Червоне небо, сліпі очі",
+    "story": "Фарисеї та саддукеї, які зазвичай терпіти не можуть одні одних, об’єднуються й вимагають ознаки з неба. Ісус каже, що погоду вони розпізнають, а того, що діється перед ними, ні. У дорозі Він застерігає учнів від їхньої «розчини», тобто закваски.",
+    "main": "Вони дивляться на небо й знають, чи брати плаща. Дивляться на Ісуса, Який відкриває очі сліпим і годує тисячі, і не бачать нічого. Річ не в браку інформації. Така наука поширюється тихо, як закваска, і може потрапити й до учнів.",
+    "gospel": "Одну ознаку Він їм лишає, ознаку Йони: три дні в глибині, а потім життя. Христос помер за наші гріхи й воскрес. Хто чекає на щось переконливіше, може чекати вічно. Не проси іншого неба. Навернися до Нього й довірся Йому.",
+    "step": "Перебери, що ти слухаєш і дивишся цього тижня, і вибери один голос, який вимкнеш.",
+    "prayer": "Господи, я вмію читати екран і погоду, а Тебе так часто не бачу. Бережи мене від того, що скисає поволі. Нагадай мені про хліб, який Ти вже дав. Амінь.",
+    "points": [
+     [
+      "Що це за закваска?",
+      "Матвій каже сам: наука цих людей. Одні додавали до Божого слова правила, а другі від нього відбирали, бо саддукеї не вірили у воскресіння (Матвія 22:23). І ті, і ті зменшили Боже слово. Досить трошки одного чи другого, і з часом тим смаком візьметься все тісто."
+     ],
+     [
+      "«Ми ж хлібів не взяли»",
+      "Ісус говорить про науку, а Його друзі чують лише свій список покупок. Утішно бачити таке в Біблії. Він питає, чи вони не пам’ятають. Їхньою бідою була коротка пам’ять, бо поруч був Той, Хто зробив хліб для тисяч."
+     ]
+    ],
+    "ask": [
+     "Яка наука закралася в тебе без перевірки?",
+     "Чим ти зараз так зайнятий чи зайнята, що не чуєш, про що каже Ісус?"
+    ],
+    "v": [
+     [
+      3,
+      "А ранком: Сьогодні негода, червоніє бо небо похмуре. Розпізнати небесне обличчя ви вмієте, ознак часу ж не можете!"
+     ],
+     [
+      6,
+      "Ісус же промовив до них: Стережіться уважливо фарисейської та саддукейської розчини!"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "16-13",
+   "r": "16:13–20",
+   "ru": "16:13–20",
+   "en": {
+    "title": "A question under foreign temples",
+    "story": "Near Caesarea Philippi, a city known for the worship of other gods, Jesus asks His disciples who people think He is. Then He asks them directly. Peter answers, and Jesus speaks for the first time of His church.",
+    "main": "Opinions about Jesus were plentiful and friendly: a prophet, a great man returned. He isn’t satisfied with them. Everything depends on whether He is “the Christ, the Son of the living God”, and each person has to answer for himself.",
+    "gospel": "The gates of the grave closed on Jesus after He had died for the sins of His people, and they couldn’t hold Him. That is why they won’t hold His church. The way in is an open confession with the heart behind it: You are the Christ. Turn from your other lords and trust Him.",
+    "step": "Finish this sentence in writing: “For me, Jesus is…” Be honest, even if it is only a question.",
+    "prayer": "Father in heaven, flesh and blood can’t show me this. Show me who Jesus is. Give me an answer that is my own and that is true. And keep Your church, which no grave can hold. Amen.",
+    "points": [
+     [
+      "The second question",
+      "“Who do people say?” is easy; one can answer it from books or from the news. “Who do you say?” leaves no room to hide. Peter’s answer isn’t a result of his cleverness. God had shown it to him. You may ask God for the same light."
+     ],
+     [
+      "What are the keys?",
+      "Whoever holds the keys can open a door. Peter later opened it by preaching Christ, first to Jews and then to Gentiles (Acts 2:38–41; 10:43–48). In chapter 18 the binding and loosing is given to the others as well. The keys work by the gospel. They aren’t in any person’s pocket for shutting out those he dislikes."
+     ]
+    ],
+    "ask": [
+     "What do people around you say about Jesus?",
+     "What would you answer if He asked you today in front of others?"
+    ],
+    "v": [
+     [
+      15,
+      "“But what about you?” Jesus asked. “Who do you say I am?”"
+     ],
+     [
+      16,
+      "Simon Peter answered, “You are the Christ, the Son of the living God.”"
+     ],
+     [
+      18,
+      "And I tell you that you are Peter, and on this rock I will build My church, and the gates of Hades will not prevail against it."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Питання серед чужих храмів",
+    "story": "Біля Кесарії Пилипової, міста, відомого поклонінням іншим богам, Ісус питає учнів, за кого Його мають люди. Потім питає прямо їх. Петро відповідає, і Ісус уперше говорить про Свою Церкву.",
+    "main": "Думок про Ісуса було багато, і всі приязні: пророк, великий муж, що повернувся. Йому цього замало. Усе залежить від того, чи Він «Христос, Син Бога Живого», і відповісти кожен мусить за себе.",
+    "gospel": "Ворота гробу зачинилися за Ісусом, коли Він помер за гріхи Своїх людей, і не змогли Його втримати. Тому не втримають вони і Його Церкви. Увійти можна з відвертим визнанням, за яким стоїть серце: Ти Христос. Відвернися від інших панів і довірся Йому.",
+    "step": "Допиши речення: «Для мене Ісус…» Пиши чесно, навіть якщо це поки лише запитання.",
+    "prayer": "Отче Небесний, тіло і кров мені цього не виявлять. Покажи мені, хто такий Ісус. Дай відповідь, яка буде моєю і правдивою. І бережи Свою Церкву, якої не втримає жоден гріб. Амінь.",
+    "points": [
+     [
+      "Друге питання",
+      "«За кого народ уважає?» — це легко, відповісти можна з книжок чи з новин. «А ви за кого Мене маєте?» — тут уже не сховаєшся. Петрова відповідь не здобуток його розуму. Її відкрив йому Бог. Того самого світла можна просити й тобі."
+     ],
+     [
+      "Що це за ключі?",
+      "Хто має ключі, той може відчинити двері. Петро згодом їх відчинив, коли проповідував Христа, спершу юдеям, а потім і поганам (Дії 2:38–41; 10:43–48). У 18-му розділі зв’язувати й розв’язувати доручено й іншим. Ключі діють через Євангелію, добру звістку. Вони не лежать у чиїйсь кишені, щоб не впускати тих, хто не подобається."
+     ]
+    ],
+    "ask": [
+     "Що кажуть про Ісуса люди довкола тебе?",
+     "Що ти скажеш, якщо Він спитає тебе сьогодні при всіх?"
+    ],
+    "v": [
+     [
+      15,
+      "Він каже до них: А ви за кого Мене маєте?"
+     ],
+     [
+      16,
+      "А Симон Петро відповів і сказав: Ти Христос, Син Бога Живого!"
+     ],
+     [
+      18,
+      "І кажу Я тобі, що ти скеля, і на скелі оцій побудую Я Церкву Свою, і сили адові не переможуть її."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "16-21",
+   "r": "16:21–23",
+   "ru": "16:21–23",
+   "en": {
+    "title": "“This shall never happen to You!”",
+    "story": "Now Jesus begins to tell His disciples openly what is waiting for Him in Jerusalem: suffering, death, and resurrection on the third day. Peter takes Him aside and contradicts Him. Jesus rejects it sharply.",
+    "main": "Jesus says “must”. His death was no accident and no defeat of a good man; it was the way God had laid down for saving people. Whoever wants to spare Him this wants, without knowing it, that nobody is saved.",
+    "gospel": "Suppose Jesus had listened to Peter. There would be no cross, no forgiveness and no empty tomb. He went, for Peter as well. To have “the things of God” in mind begins here: I admit that I needed Him to die for my sins, I turn from them, and I trust Him who was raised.",
+    "step": "Read verse 21 aloud today with the stress on “must” and on “raised to life”.",
+    "prayer": "Lord Jesus, I like Your crown and shy away from Your cross. Thank You for not listening to Peter, or to me. Teach me to hear You out to the end. Amen.",
+    "points": [
+     [
+      "He heard only half",
+      "Peter reacts to “killed” and doesn’t take in “raised to life”. That is how we listen when we are afraid. The bad word is so loud that the second half of God’s sentence goes past us. It is worth asking at bad news: what else did He say?"
+     ],
+     [
+      "Isn’t it love to spare someone pain?",
+      "Usually yes, and Peter meant it well. But there are times when the kindest wish for a person stands in the way of what they have to do. Here the devil’s old offer came from a friend’s mouth. Jesus doesn’t end the friendship. He puts the thought back in its place, behind Him."
+     ]
+    ],
+    "ask": [
+     "Which half of God’s message do you usually miss, the serious one or the hopeful one?",
+     "When have you wanted to protect someone and stood in their way?"
+    ],
+    "v": [
+     [
+      21,
+      "From that time on Jesus began to show His disciples that He must go to Jerusalem and suffer many things at the hands of the elders, chief priests, and scribes, and that He must be killed and on the third day be raised to life."
+     ],
+     [
+      23,
+      "But Jesus turned and said to Peter, “Get behind Me, Satan! You are a stumbling block to Me. For you do not have in mind the things of God, but the things of men.”"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "«Такого Тобі хай не буде!»",
+    "story": "Тепер Ісус починає відкрито казати учням, що чекає на Нього в Єрусалимі: страждання, смерть і воскресіння третього дня. Петро відводить Його набік і заперечує. Ісус різко це відкидає.",
+    "main": "Ісус каже «мусить». Його смерть не була ні нещасним випадком, ні поразкою доброї людини; це була дорога, якою Бог постановив спасти людей. Хто хоче вберегти Його від цього, той, сам не знаючи, хоче, щоб ніхто не спасся.",
+    "gospel": "Уяви, що Ісус послухався б Петра. Не було б ні хреста, ні прощення, ні порожнього гробу. Він пішов, і за Петра теж. Думати «про Боже» починають саме тут: я визнаю, що Він мав померти за мої гріхи, відвертаюся від них і довіряюся Тому, Хто воскрес.",
+    "step": "Прочитай сьогодні вголос 21-й вірш із наголосом на словах «мусить» і «воскреснути».",
+    "prayer": "Господи Ісусе, вінець Твій мені до вподоби, а від хреста я відсахуюся. Дякую, що Ти не послухався ні Петра, ні мене. Навчи мене вислуховувати Тебе до кінця. Амінь.",
+    "points": [
+     [
+      "Він почув лише половину",
+      "Петро реагує на слово «вбитому», а «воскреснути» повз нього проходить. Так ми слухаємо, коли боїмося. Погане слово таке гучне, що друга половина Божого речення губиться. Коли приходить лиха звістка, варто питати: а що ще Він сказав?"
+     ],
+     [
+      "Хіба не любов берегти когось від болю?",
+      "Зазвичай так, і Петро хотів добра. Але буває, що найласкавіше побажання стає людині на дорозі до того, що вона має зробити. Тут давня пропозиція диявола пролунала з уст друга. Дружби Ісус не розриває. Він ставить цю думку на її місце, позад Себе."
+     ]
+    ],
+    "ask": [
+     "Котру половину Божої звістки ти зазвичай не дочуваєш, серйозну чи обнадійливу?",
+     "Коли твоє бажання вберегти когось ставало цій людині на заваді?"
+    ],
+    "v": [
+     [
+      21,
+      "Із того часу Ісус став виказувати Своїм учням, що Він мусить іти до Єрусалиму, і постраждати багато від старших, і первосвящеників, і книжників, і вбитому бути, і воскреснути третього дня."
+     ],
+     [
+      23,
+      "А Він обернувся й промовив Петрові: Відступися від Мене, сатано, ти спокуса Мені, бо думаєш не про Боже, а про людське!"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "16-24",
+   "r": "16:24–28",
+   "ru": "16:24–28",
+   "en": {
+    "title": "What would you take for your soul?",
+    "story": "Jesus tells His disciples what it means to go His way: to say no to oneself, to take up one’s cross and follow Him. He asks what the whole world would be worth if a person lost himself in getting it. And He speaks of His coming in glory.",
+    "main": "Jesus reckons like a merchant. On one side of the scales He lays the world, on the other a single soul, and the soul is heavier. So the person who holds on to his life at any price makes the worse bargain.",
+    "gospel": "“What can a man give in exchange for his soul?” Nothing. Therefore He gave something: Himself, on the cross, for sinners, and He was raised. A soul for which such a price was paid shouldn’t be sold cheaply. Give up the rule over your life to Him, repent, and trust Him with it.",
+    "step": "Say no today to one of your own wishes for the sake of someone else, and don’t announce it.",
+    "prayer": "Lord, I would like to follow You and keep the steering wheel. Take my hands off it. You paid for my soul; don’t let me give it away for something that is over tomorrow. Amen.",
+    "points": [
+     [
+      "Does “deny himself” mean self-hatred?",
+      "No. Nor does it mean staying silent while somebody mistreats you; an abuser isn’t the cross Jesus speaks of. It means that I am no longer the one who has the last word in my life. He has it. The cross stands for the price that faith in Him may cost, whatever that turns out to be."
+     ],
+     [
+      "“Some who are standing here”",
+      "Did Jesus expect the end of the world in that generation? Six days later Peter, James and John saw Him in His glory on a mountain, and Matthew tells it in the very next sentence. Many readers therefore understand it as a glimpse of the coming King. Christians have proposed other answers too. His return itself is still ahead, and He gave no date."
+     ]
+    ],
+    "ask": [
+     "For what have you already sold a piece of yourself?",
+     "Where does following Jesus cost you something at the moment?"
+    ],
+    "v": [
+     [
+      24,
+      "Then Jesus told His disciples, “If anyone wants to come after Me, he must deny himself and take up his cross and follow Me."
+     ],
+     [
+      26,
+      "What will it profit a man if he gains the whole world, yet forfeits his soul? Or what can a man give in exchange for his soul?"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Що ти візьмеш за свою душу?",
+    "story": "Ісус пояснює учням, що означає йти Його дорогою: зректися себе, взяти свого хреста й піти за Ним. Він питає, чого вартий був би весь світ, якби людина, здобувши його, втратила душу. І говорить про Свій прихід у славі.",
+    "main": "Ісус рахує, як купець. На одну шальку Він кладе цілий світ, на другу одну душу, і душа переважує. Тож хто тримається за своє життя за всяку ціну, той укладає гіршу угоду.",
+    "gospel": "«Що дасть людина взамін за душу свою?» Нічого. Тому дав Він: Себе, на хресті, за грішників, і воскрес. Душу, за яку заплачено таку ціну, не варто продавати за безцінь. Віддай Йому владу над своїм життям, покайся й довір Йому душу.",
+    "step": "Відмовся сьогодні від одного свого бажання заради когось іншого й не оголошуй про це.",
+    "prayer": "Господи, мені хотілося б іти за Тобою й не випускати керма. Зніми з нього мої руки. Ти заплатив за мою душу, тож не дай віддати її за те, що завтра минеться. Амінь.",
+    "points": [
+     [
+      "«Зректися себе» — це ненавидіти себе?",
+      "Ні. І не мовчати, коли з тебе знущаються: кривдник не той хрест, про який каже Ісус. Це означає, що останнє слово в моєму житті вже не за мною. Воно за Ним. А хрест означає ціну, яку може коштувати віра в Нього, хоч би якою вона виявилася."
+     ],
+     [
+      "«Деякі з тут-о приявних»",
+      "Невже Ісус чекав кінця світу за того покоління? Через шість днів Петро, Яків та Іван побачили Його у славі на горі, і Матвій розповідає про це просто в наступному реченні. Тому багато хто розуміє ці слова як проблиск прийдешнього Царя. Християни пропонують і інші пояснення. Саме Його повернення ще попереду, і дати Він не назвав."
+     ]
+    ],
+    "ask": [
+     "За що ти вже продаєш частинку себе?",
+     "Де зараз іти за Ісусом коштує тобі чогось?"
+    ],
+    "v": [
+     [
+      24,
+      "Промовив тоді Ісус учням Своїм: Коли хоче хто йти вслід за Мною, хай зречеться самого себе, і хай візьме свого хреста, та й іде вслід за Мною."
+     ],
+     [
+      26,
+      "Яка ж користь людині, що здобуде ввесь світ, але душу свою занапастить? Або що дасть людина взамін за душу свою?"
      ]
     ]
    }
