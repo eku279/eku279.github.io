@@ -28,7 +28,7 @@ say: *I’m HOPing you can help* лагідніше за *I HOPE you can help*. 
 v: remoteness | віддаленість | The past tense expresses remoteness.
 v: vividness | яскравість, живість | The present tense adds vividness.
 v: exhibition | виставка | The exhibition closes on Sunday.
-v: by now | дотепер, на цей час | They’ll have landed by now.
+v: by now | уже, на цей час | They’ll have landed by now.
 v: deliberate | свідомий, навмисний | It was a deliberate choice.
 v: distinction between | відмінність між | The distinction between them is subtle.
 v: narrative | оповідь; оповідний | The narrative moves quickly.
@@ -52,7 +52,7 @@ gap: In the final scene the hero ___ (die). (аналіз тексту) | dies
 gap: How many pages ___ you want to print, sir? (чемне минуле) | did
 gap: She ___ have landed by now; it’s six o’clock. (певно) | will / ’ll / must / should
 ord: I was hoping you could give me some advice | Я сподівалася, що ви мені дещо порадите
-ord: You will have heard the news by now | Ти, мабуть, уже чув новину
+ord: You will have heard the news by now / By now you will have heard the news | Ти, мабуть, уже чув новину
 
 == Articles: exceptions and style | Артиклі: винятки й стиль
 goal: Володітимеш артиклем там, де підручники мовчать.
@@ -103,7 +103,7 @@ mc: “It’s A solution, not THE solution” means ___. | it’s one of several
 gap: My grandfather went to ___ at sixteen and became a captain. (стати моряком) | sea
 gap: This is not ___ Odesa I remember. | the
 gap: There was ___ certain sadness in her voice. | a
-ord: They stood face to face without speaking | Вони мовчки стояли віч-на-віч
+ord: They stood face to face without speaking / Without speaking they stood face to face | Вони мовчки стояли віч-на-віч
 ord: This is not the city I remember | Це не те місто, яке я пам’ятаю
 
 == Rare and formal structures: lest, albeit | Рідкісні й офіційні конструкції: lest, albeit
@@ -153,10 +153,10 @@ mc: It was a success, ___ a modest one. | albeit* | although it | lest
 mc: He can’t afford a bike, ___ a car. | let alone* | leave alone | much less than
 mc: ___ as I respect him, I must disagree. | Much* | Many | Far
 gap: She grew up in Lviv, ___ her love of coffee. (звідси) | hence
-gap: Try as he ___, he could not remember the name. | might
-gap: The church was empty ___ for one old woman. (крім) | save / except
+gap: Try as he ___, he could not remember the name. | might / would
+gap: The church was empty ___ for one old woman. (крім) | save / except / but
 ord: Far be it from me to give you advice | Не мені давати тобі поради
-ord: Try as she might she could not sleep | Хоч як вона старалася, заснути не могла
+ord: Try as she might she could not sleep / She could not sleep try as she might | Хоч як вона старалася, заснути не могла
 
 == Ambiguity and how to avoid it | Двозначність і як її уникнути
 goal: Помітиш речення з двома змістами й залишиш лише один (або залюбки обидва).
@@ -203,7 +203,7 @@ mc: “I saw the girl with binoculars” is ambiguous because ___. | either pers
 mc: Однозначно: | I ate almost all the cake.* | Visiting relatives can be boring. | Olia told Ira that she was late.
 mc: “Being hungry, the pizza looked great” sounds as if ___. | the pizza was hungry* | I was hungry | the pizza was cold
 mc: “Only Anna read the letter” means ___. | nobody else read it* | she read nothing else | she just read it, without answering
-gap: Let me ___ that: I meant Ira, not Olia. (переформулювати) | rephrase
+gap: Let me ___ that: I meant Ira, not Olia. (переформулювати) | rephrase / reword / restate
 gap: The sentence has two possible ___. (тлумачення) | interpretations / readings / meanings
 gap: “Old men and women” is an ___ phrase. (двозначний) | ambiguous
 ord: The sentence can be read in two ways | Це речення можна прочитати двома способами
@@ -212,11 +212,13 @@ ord: Place the word next to what it describes | Став слово поруч �
 --- wrap
 read: In the beginning was | На початку було
 r: The most consequential verb in the New Testament may well be one that few readers notice. “In the beginning was the Word.” It is the plainest of verbs, and yet John could so easily have chosen another.
-r: From the third verse of Genesis onward, things begin to become: light, land, stars. John knows that verb too, and uses it from his own third verse: “Through him all things came into being.” Everything that is not God has a moment at which it started. Of the Word, however, he says no such thing. The Greek imperfect describes a state already in progress. Go back to the beginning, John implies, back as far as thought can go, and you will not find the Word arriving. You will find him there.
+r: From the third verse of Genesis onward, things begin to become: light, land, stars. John knows that verb too, and uses it from his own third verse: “Through him all things came into being,” as the Greek literally has it. Everything that is not God has a moment at which it started. Of the Word, however, he says no such thing. The Greek imperfect describes a state already in progress. Go back to the beginning, John implies, back as far as thought can go, and you will not find the Word arriving. You will find him there.
 r: He then sets three short clauses side by side, each turning on the same quiet verb. “The Word was”: he is eternal. “The Word was with God”: he is not simply another name for the Father. “The Word was God”: nor is he anything less. Two of the great ancient misreadings are ruled out in seventeen Greek words, without so much as a raised voice.
 r: Not until verse fourteen does the other verb take the Word himself as its subject, and the effect is that of a door blown open: “The Word became flesh.” He who was, became. What had never begun entered the world of beginnings, of births and Tuesdays and tired feet, “and made his dwelling among us.”
 r: Tense and aspect, one might say, are matters for grammarians. John would probably have disagreed. For him the gospel hangs on the distance between two verbs, and on the love that crossed it.
 v: consequential | вагомий за наслідками | It was a consequential decision.
+v: grammarian | граматист, знавець граматики | A grammarian would notice the difference.
+v: the imperfect | імперфект (минулий час тривалої дії в грецькій) | The Greek imperfect describes a state in progress.
 v: eternal | вічний | God is eternal.
 v: come into being | постати, виникнути | How did the universe come into being?
 v: misreading | хибне прочитання | It’s a common misreading.
@@ -231,10 +233,10 @@ mc: How is “came into being” used in John 1? | of everything that was made* 
 mc: What is compared to “a door blown open”? | the change of verb in verse 14* | the creation of light | John’s raised voice
 mc: “Births and Tuesdays and tired feet” stands for ___. | ordinary human life* | the Jewish calendar | the disciples’ journeys
 write: Візьми один абзац з улюбленої книжки (англійською або в перекладі) і напиши короткий аналіз однієї граматичної деталі: часу, артикля, порядку слів. Що вона додає? Що зміниться, якщо її замінити? 230–260 слів.
-model: “Last night I dreamt I went to Manderley again.” The opening of Daphne du Maurier’s novel Rebecca is remembered for its music, but what keeps us reading, I would argue, is the smallest word at the end of it. Take away “again” and the sentence is merely pretty: a woman has had a dream about a house. Put it back, and a whole life falls into place behind her. She has been there before. She has dreamt this before. Something is unfinished. The grammar cooperates. “I dreamt I went” sets two past simples side by side, with no conjunction to separate the dreaming from the going, so that for a moment we cannot tell where one stops and the other begins. Compare a more careful version: “Last night I dreamt that I had gone back to Manderley.” Nothing is wrong with it. It is, if anything, more accurate. But “that” puts up a fence between the sleeper and the dream, “had gone” files the journey away as completed, and “back” explains what “again” only lets slip. Notice, too, what is missing. We are not told what Manderley is. A more anxious novelist would have written “the old house called Manderley.” Du Maurier uses the bare name, as one does with a person whom everybody in the room has known, and lost. We are treated as though we remembered. By the end of the line, oddly enough, we do. That is an extraordinary amount of work for nine words, and most of it is done by what a grammar book would list under “minor details.”
+model: “Last night I dreamt I went to Manderley again.” The opening of Daphne du Maurier’s novel Rebecca is remembered for its music, but what keeps us reading, I would argue, is the small word at the end of it. Take away “again” and the sentence is merely pretty: a woman has had a dream about a house. Put it back, and a whole life falls into place behind her. She has been there before. She has dreamt this before. Something is unfinished. The grammar cooperates. “I dreamt I went” sets two past simples side by side, with no conjunction to separate the dreaming from the going, so that for a moment we cannot tell where one stops and the other begins. Compare a more careful version: “Last night I dreamt that I had gone back to Manderley.” It is, if anything, more accurate. But “that” puts up a fence between the sleeper and the dream, “had gone” files the journey away as completed, and “back” explains what “again” only lets slip. Notice, too, what is missing. We are not told what Manderley is. A more anxious novelist would have written “the old house called Manderley.” Du Maurier uses the bare name, as one does with a person whom everybody in the room has known, and lost. We are treated as though we remembered. By the end of the line, we do. That is an extraordinary amount of work for nine words, and most of it is done by what a grammar book would list under “minor details.”
 culture: The Queen’s English | Норму британської вимови й письма називали *the Queen’s English*, а після 2022 року знову *the King’s English*. Офіційної академії, яка б вирішувала, що правильно, англійська не має: норму творять словники, редактори, учителі й самі мовці.
 idiom: to split hairs | чіплятися до дрібниць | It may sound like splitting hairs, but the difference matters.
-idiom: the exception that proves the rule | виняток, що підтверджує правило | He’s quiet and Italian: the exception that proves the rule.
+idiom: the exception that proves the rule | виняток, що підтверджує правило | Everyone in our family sings. My brother is the exception that proves the rule.
 
 === 2 | Register and voice | Регістр і голос
 
@@ -252,7 +254,7 @@ goal: Перейдеш від вуличної розмови до урочис�
 # Навмисний злам
 Письменники й промовці змішують регістри, щоб здивувати: *The committee deliberated for six hours, consulted three experts, and **chickened out**.* Високе, високе й раптом низьке: сміх. Навпаки, просте слово серед урочистих дає щирість: *We mourn a statesman, a scholar, a **dad**.*
 # Ризики
-Книжне слово серед друзів відгороджує, сленг на похороні ранить. Зважай на трьох: до кого, про що, де.
+Книжне слово серед друзів відгороджує, сленг на похороні ранить. Зважай на три речі: до кого говориш, про що й де.
 + With regret, I must decline. / Sorry, no can do. | З жалем мушу відмовитися. / Вибач, ніяк.
 x Yo, Your Honor! | Your Honor, | У суді застигла формула.
 x I am desirous of a sandwich. (серед друзів) | I could murder a sandwich. | Дружнє перебільшення (брит.), а не канцелярит.
@@ -280,15 +282,15 @@ d: Best man | Precisely, Your Honor. | Саме так, Ваша честь.
 mc: Найофіційніше: | Please be seated.* | Grab a chair. | Take a load off.
 mc: “The board reviewed the evidence and freaked out” is funny because ___. | the register suddenly drops* | the grammar is wrong | it is too long
 mc: Синонім start для офіційної церемонії: | commence* | kick off | get going
-mc: Другові, запрошуючи поїсти: | Wanna grab a bite?* | Would you care to partake of a meal? | You are invited to dine.
-gap: With regret, I must ___ your kind invitation. (відхилити) | decline
-gap: At the last minute he ___ out and didn’t jump. (злякався, розм.) | chickened / backed
+mc: Кличеш друга поїсти: | Wanna grab a bite?* | Would you care to partake of a meal? | You are invited to dine.
+gap: With regret, I must ___ your kind invitation. (чемно відхилити) | decline
+gap: At the last minute he ___ out and didn’t jump. (злякався, розм.) | chickened / backed / wimped
 gap: To ___ it may concern: (офіційне звертання) | whom
 ord: It is my solemn duty to inform you of this | Мій урочистий обов’язок повідомити вам про це
 ord: He changes register at will | Він вільно змінює регістр
 
 == Legal and official English | Юридична й офіційна англійська
-goal: Прочитаєш договір, довідку чи закон і знатимеш, на що підписуєшся.
+goal: Прочитаєш договір, довідку чи закон і знатимеш, що саме підписуєш.
 # Чому це так звучить
 Після 1066 року в англійських судах панували французька й латина. Юристи ставили поруч два слова, щоб зрозуміли всі: *will and testament, goods and chattels, breaking and entering*. Згодом пари стали звичкою: *null and void, terms and conditions, cease and desist*.
 # Слова-ключі
@@ -341,7 +343,7 @@ mc: He was charged ___ fraud. | with* | of | for
 gap: I ___ declare that the information is true. (цим) | hereby
 gap: Payment is due within ten days unless ___ agreed. | otherwise
 gap: In the ___ of rain, the ceremony will be held indoors. | event
-ord: Either party may terminate this agreement at any time | Кожна зі сторін може розірвати цю угоду будь-коли
+ord: Either party may terminate this agreement at any time / At any time either party may terminate this agreement / Either party may at any time terminate this agreement | Кожна зі сторін може розірвати цю угоду будь-коли
 ord: You are liable for any damage you cause | Ви відповідаєте за будь-яку заподіяну вами шкоду
 
 == Journalism and headlines | Журналістика й заголовки
@@ -397,7 +399,7 @@ mc: До вироку суду пишемо: | the alleged thief* | the thief | 
 mc: The first sentence of a news story is called the ___. | lead* | tail | cover
 gap: He ___ to comment on the rumors. (відмовився) | declined / refused
 gap: He is suspected ___ fraud. | of
-gap: The report could not be independently ___. (підтверджено) | verified / confirmed
+gap: The report could not be independently ___. (підтверджено) | verified / confirmed / corroborated
 ord: The mayor declined to comment on the matter | Мер відмовився коментувати цю справу
 ord: The cause of the fire is still under investigation | Причину пожежі ще з’ясовують
 
@@ -445,18 +447,20 @@ mc: Канцеляризм: | utilize* | use | need
 mc: To make writing more concrete, change “bird” to ___. | sparrow* | animal | creature
 mc: Конрад і Набоков — приклад того, що ___. | писати можна й не рідною мовою* | акцент заважає | треба забути рідну мову
 gap: “In today’s fast-paced world” is a ___. (заяложений вислів) | cliché / cliche
-gap: She told the story in her own inimitable ___. | way / style / voice
+gap: She told the story in her own inimitable ___. | way / style / voice / manner / fashion
 gap: Growing up with two languages, he became ___. | bilingual
-ord: The strongest sentence is often the simplest | Найсильніше речення часто найпростіше
+ord: The strongest sentence is often the simplest / Often the strongest sentence is the simplest | Найсильніше речення часто найпростіше
 ord: Say it in your own words | Скажи це своїми словами
 
 --- wrap
 read: A letter between friends | Лист між друзями
-r: The shortest of Paul’s surviving letters, a single sheet of papyrus addressed to a certain Philemon, is also the one in which his voice is most distinctly his own. The matter was delicate. Philemon’s slave, Onesimus, had run off, perhaps with some of his master’s money. In Rome he had met Paul, and through Paul, Christ. Now he was on his way home, carrying the letter in his own hand. Under Roman law his owner could have had him branded, or worse.
-r: Watch how the registers shift. Paul could have opened with his title; he does so elsewhere. Here he calls himself “a prisoner.” He could command, he observes, and at once lays the right aside: “I prefer to appeal to you on the basis of love, being such as I am, Paul, an old man.” He makes a pun: Onesimus means “useful.” “Formerly he was useless to you, but now he has become useful both to you and to me.” He borrows the language of the account book: “If he owes you anything, charge it to me.” He even seizes the pen from his secretary: “I, Paul, write this with my own hand. I will repay it.” And then, with an affectionate nudge: “not to mention that you owe me your very self.”
+r: The shortest of Paul’s surviving letters, a single sheet of papyrus addressed to a certain Philemon, is also the one in which his voice is most distinctly his own. The matter was delicate. Philemon’s slave, Onesimus, had run off, perhaps with some of his master’s money. In Rome, as tradition has it, he had met Paul, and through Paul, Christ. Now he was on his way home, very likely with the letter in his own hand. Under Roman law his owner could have had him branded, or worse.
+r: Watch how the registers shift. Paul could have opened with his title; he does so elsewhere. Here he calls himself “a prisoner.” He could command, he observes, and at once lays the right aside: “I prefer to appeal on the basis of love. For I, Paul, am now aged.” He makes a pun: Onesimus means “useful.” “Formerly he was useless to you, but now he has become useful both to you and to me.” He borrows the language of the account book: “If he has wronged you in any way or owes you anything, charge it to my account.” He even seizes the pen from his secretary: “I, Paul, write this with my own hand. I will repay it.” And then, with an affectionate nudge: “not to mention that you owe me your very self.”
 r: Beneath the charm there is dynamite. He is sending Onesimus back “no longer as a slave, but better than a slave, as a beloved brother.” There is no essay here on the evils of slavery. There is something harder to ignore: a man standing at the door, and a sentence that made it impossible to look at him in the old way again.
-r: Nor is the pattern accidental. “Charge it to me” is how Paul had himself been treated. He had learned his accent, one might say, from Another.
+r: Nor is the pattern accidental. “Charge it to my account”: that is how Paul had himself been treated. He had learned his accent, one might say, from Another.
 v: papyrus | папірус | The letter was written on papyrus.
+v: nudge | легкий поштовх (ліктем), натяк | She gave me a friendly nudge.
+v: lay aside | відкласти, відмовитися від | He laid his plans aside.
 v: delicate | делікатний, тонкий | It’s a delicate matter.
 v: appeal to | звертатися до, апелювати | I appeal to your sense of justice.
 v: pun | гра слів | It’s a clever pun.
@@ -472,7 +476,7 @@ mc: What is the pun in the letter based on? | the meaning of the name Onesimus* 
 mc: “Beneath the charm there is dynamite” means ___. | the friendly letter has a revolutionary point* | the letter is dangerous to touch | Paul was angry
 mc: Whom does “Another” in the last sentence refer to? | Christ* | Philemon | the secretary
 write: Напиши той самий зміст трьома регістрами (по 50–100 слів): хтось позичив у тебе дорогу річ і не повертає. 1) повідомлення другові, 2) лист юриста, 3) лист, у якому чути твій власний голос.
-model: 1) Hey Den, quick one: my drill. The orange one. You borrowed it “for the weekend” in, like, March? I’ve got a shelf leaning on the wall giving me looks. Any chance I could swing by tomorrow and rescue it? I’ll bring those pickles you like. No drama, promise. 2) Dear Mr. Shulha, I write on behalf of my client, Ms. O. Rudenko. On or about March 4, you took possession of one (1) electric drill, the property of my client, on the understanding that it would be returned within three days. Notwithstanding repeated requests, the said item has not been returned. Unless it is delivered to the above address within fourteen days of the date hereof, my client reserves the right to pursue all remedies available to her. 3) Denys, I’m writing by hand, so you’ll know I’m serious, or old. The drill was my father’s. I should have told you that when you carried it off, but you were in a hurry, and I like being the kind of person who lends things. He never lent it to anyone. He used to wrap the cord eight times, always eight, and say good night to it. I don’t need the shelf. I find that I’d like to say good night to it myself. Come on Sunday. There’ll be soup.
+model: 1) Hey Den, quick one: my drill. The orange one. You borrowed it “for the weekend” in, like, March? I’ve got a shelf leaning on the wall giving me looks. Any chance I could swing by tomorrow and rescue it? I’ll bring those pickles you like so much. No drama, I promise. 2) Dear Mr. Shulha, I write on behalf of my client, Ms. O. Rudenko. On or about March 4, you took possession of one (1) electric drill, the property of my client, on the understanding that it would be returned within three days. Notwithstanding repeated requests, the said item has not been returned. Unless it is delivered to the above address within fourteen days of the date hereof, my client reserves the right to pursue all remedies available to her. 3) Denys, I’m writing by hand, so you’ll know I’m serious, or old. The drill was my father’s. I should have told you that when you carried it off, but you were in a hurry, and I like being the kind of person who lends things. He never lent it to anyone. He used to wrap the cord eight times, always eight, and say good night to it. I don’t need the shelf. I find that I’d like to say good night to it myself. Come on Sunday. There’ll be soup.
 culture: Your Honor | До судді в США звертаються *Your Honor*, до посла *Your Excellency*, до короля спершу *Your Majesty*, далі *Sir*. До пастора кажуть *Pastor Mark* або *Pastor Hill*, до католицького священника *Father John*. Не певен? Запитай: *How should I address you?*
 idiom: to call the shots | керувати, ухвалювати рішення | In this house, Grandma calls the shots.
 idiom: the fine print | дрібний шрифт (у договорі) | Always read the fine print.
@@ -496,7 +500,7 @@ goal: Збудуєш фразу, яку запам’ятають після о�
 + It is not the years in your life that count, but the life in your years. | Важать не роки в житті, а життя в роках.
 x He is brave, honest, and has courage. | He is brave, honest, and kind. | Однакові частини мови, різні думки.
 x She likes to swim, reading, and music. | She likes swimming, reading, and singing. | Паралельна форма.
-x Not only he sings but also dances. | He not only sings but also dances. | Після обох частин та сама форма.
+x Not only he sings but also dances. | He not only sings but also dances. / Not only does he sing, he also dances. | Після обох частин та сама форма.
 say: Паралельні частини вимовляй з однаковою мелодією й паузами, а останню трохи повільніше й нижче: *to LISten, | to LEARN, | and to SERVE.*
 v: parallelism | паралелізм | Parallelism gives a sentence balance.
 v: antithesis | антитеза | The line is built on antithesis.
@@ -523,7 +527,7 @@ mc: Repeating the same words at the start of sentences is ___. | anaphora* | chi
 mc: “He came, saw, wept” has no conjunctions: it’s ___. | asyndeton* | polysyndeton | epistrophe
 gap: She likes hiking, swimming, and ___ (dance). (паралельна форма) | dancing
 gap: The Sabbath was made for man, not man for the ___. | Sabbath
-gap: Many are called, ___ few are chosen. | but
+gap: Many are called, ___ few are chosen. (Матвія 22:14) | but
 ord: He not only sings but also dances | Він не лише співає, а й танцює
 ord: We waited and we prayed and we hoped | Ми чекали, і молилися, і сподівалися
 
@@ -573,7 +577,7 @@ mc: “He is a lion” is a ___. | metaphor* | simile | metonymy
 mc: “Spend time, waste time, save time” rests on the image ___. | time is money* | time is a river | time is a thief
 mc: “The White House denied the report” is an example of ___. | metonymy* | simile | anaphora
 mc: Мішана метафора: | We’ll burn that bridge when we come to it.* | She has a heart of gold. | He reached a dead end.
-gap: Her idea wasn’t thought through; it was half-___. | baked
+gap: Her idea wasn’t thought through; it was half-___. (дослівно: недопечена) | baked
 gap: After the good news we were all in high ___. | spirits
 gap: I’m at a ___: I don’t know which way to go. (роздоріжжя) | crossroads
 ord: Her voice was a hand on my shoulder | Її голос був рукою на моєму плечі
@@ -621,10 +625,10 @@ mc: Найсильніший кінець: | Nobody had come.* | Nobody had come
 mc: Many stressed syllables in a row make a sentence ___. | slower* | faster | longer
 mc: Repeating the same first sound is called ___. | alliteration* | hesitation | illustration
 gap: Vary the ___ of your sentences: some short, some long. | length
-gap: The last word of a sentence ___ longest. (бринить) | lingers
+gap: The last word of a sentence ___ longest. (бринить) | lingers / resonates
 gap: Read your text ___: your tongue will find the mistakes. (уголос) | aloud / out loud
-ord: Slowly she closed the door behind her / She closed the door behind her slowly / She slowly closed the door behind her | Вона повільно зачинила за собою двері
-ord: The old man sat alone in the dark | Старий сидів сам у темряві
+ord: Slowly she closed the door behind her / She closed the door behind her slowly / She slowly closed the door behind her / She closed the door slowly behind her | Вона повільно зачинила за собою двері
+ord: The old man sat alone in the dark / The old man sat in the dark alone / In the dark the old man sat alone | Старий сидів сам у темряві
 
 == Great speeches | Великі промови
 goal: Розбереш, чому деякі промови пам’ятають століттями, і позичиш їхні прийоми.
@@ -635,7 +639,7 @@ goal: Розбереш, чому деякі промови пам’ятають
 | Наростальне заперечення | *we can not dedicate, we can not consecrate, we can not hallow this ground* |
 | Потрійна епіфора | *of the people, by the people, for the people* |
 # Соджорнер Трут, 1851
-Колишня рабиня, неписьменна, говорила на з’їзді за права жінок в Огайо просто й конкретно: про роботу, яку робила нарівні з чоловіками. Її сила в доказі з власного життя. Промову записували інші, тому знаної фрази *Ain’t I a woman?* вона, можливо, так і не казала: ранніший запис її не має.
+Колишня рабиня, неписьменна, говорила на з’їзді за права жінок в Огайо просто й конкретно: про роботу, яку робила нарівні з чоловіками. Її сила в доказі з власного життя. Промову записували інші, тому знаної фрази *Ain’t I a woman?* вона, можливо, так і не казала: у ранішому записі її немає.
 # Фредерік Дуглас, 1852
 Запрошений говорити на День незалежності, він запитав: *What, to the American slave, is your 4th of July?* Одне слово *your* замість *our* змінило все свято.
 # Що спільного
@@ -644,8 +648,8 @@ goal: Розбереш, чому деякі промови пам’ятають
 Гачок (образ або запитання) → «чому це стосується вас» → одна думка, тричі по-різному → заклик → останнє речення, яке знаєш напам’ять.
 + The world will little note what we say here. | Світ мало зважить на те, що ми тут кажемо.
 x Good evening, my name is…, and I will speak about… | (почни з образу) | Перші десять секунд слухають найуважніше.
-x In conclusion, that’s all I wanted to say. | (останнє речення напам’ять) | Не кінчай вибаченням.
-x читати з аркуша | говорити з трьох ключових слів | Очі важливіші за текст.
+x In conclusion, that’s all I wanted to say. | (останнє речення напам’ять) | Не закінчуй вибаченням.
+x читати з аркуша | говорити, маючи перед очима три ключові слова | Очі важливіші за текст.
 say: Прочитай уголос початок: *FOUR score and SEVen years aGO*. Чотири удари, широкий крок. А тепер *Eighty-seven years ago*: те саме число, і жодної урочистості.
 v: orator | оратор | He was a gifted orator.
 v: score | двадцять (старе); рахунок | Four score is eighty.
@@ -675,15 +679,17 @@ gap: government of the people, ___ the people, for the people | by
 gap: Slavery was ___ in the United States in 1865. (скасовано) | abolished
 gap: The speech lasted less ___ three minutes. | than
 ord: The world will little note what we say here | Світ мало зважить на те, що ми тут кажемо
-ord: His words are still remembered today | Його слова пам’ятають і досі
+ord: His words are still remembered today / Today his words are still remembered | Його слова пам’ятають і досі
 
 --- wrap
 read: If I have not love | Коли я не маю любови
 r: The church in Corinth adored a good speaker. It had fan clubs: “I follow Paul,” “I follow Apollos.” Its members collected spiritual gifts as other people collect medals, and those with the more spectacular ones looked down on the rest. It is to this audience, and in the middle of an argument with it, that Paul writes the lines now read at so many weddings.
-r: Seen from there, the chapter has teeth. It opens with three hypotheses, each larger than the last: if I speak in the tongues of men and of angels; if I fathom all mysteries and have faith to move mountains; if I give away all I own, even my own body. And three times the sentence, having climbed so high, falls off a cliff: “but have not love, I am a ringing gong… I am nothing… I gain nothing.”
+r: Seen from there, the chapter has teeth. It opens with three hypotheses, each larger than the last: if I speak in the tongues of men and of angels; if I fathom all mysteries and have faith to move mountains; if I give away all I own, even my own body. And three times the sentence, having climbed so high, falls off a cliff: “but have not love, I am only a ringing gong… I am nothing… I gain nothing.”
 r: Then the long sentences stop. In their place come fifteen short verbs, for in Greek these are all verbs, not adjectives. Love waits patiently. Love acts kindly. And after that, eight times over, comes what love does *not* do: it does not envy, does not boast, is not puffed up… Any Corinthian could have recognized himself in the list. What they were, love is not.
 r: The rhythm lifts again: “It bears all things, believes all things, hopes all things, endures all things.” Four beats, no conjunctions, no exceptions. “Love never fails.”
-r: Try putting your own name in place of the word “love,” and the passage becomes uncomfortable by the second line. Put in the name of Jesus, and it reads as plain biography. That, surely, is where Paul learned it. “And now these three remain: faith, hope and love; but the greatest of these is love.” Not the loudest. The greatest.
+r: Try putting your own name in place of the word “love,” and the passage becomes uncomfortable by the second line. Put in the name of Jesus, and it reads as plain biography. That, surely, is where Paul learned it. “And now these three remain: faith, hope, and love; but the greatest of these is love.” Not the loudest. The greatest.
+v: hypothesis | припущення, гіпотеза | It’s only a hypothesis.
+v: spiritual gifts | духовні дари | The church had many spiritual gifts.
 v: spectacular | видовищний, приголомшливий | The view was spectacular.
 v: fathom | збагнути | I can’t fathom why he left.
 v: mystery | таємниця | It’s a mystery to me.
@@ -756,7 +762,7 @@ mc: “Beef” came into English from ___. | French* | Old Norse | Greek
 mc: “Bene-” in “benefit” means ___. | good* | bad | before
 mc: The word “they” comes from the ___. | Vikings* | Romans | Normans
 gap: The animal is a pig; the meat is ___. | pork
-gap: Something you can believe is ___; something you can’t is incredible. | credible
+gap: Something you can believe is ___; something you can’t is incredible. | credible / believable
 gap: Many scientific words ___ from Greek. (походять) | derive / come / originate / stem
 ord: English borrowed thousands of words from French | Англійська запозичила тисячі слів із французької
 ord: The word derives from Latin | Це слово походить з латини
@@ -764,7 +770,7 @@ ord: The word derives from Latin | Це слово походить з лати�
 == Expressions from the King James Bible | Вислови з Біблії короля Якова
 goal: Упізнаєш біблійні вислови, якими англійською говорять навіть ті, хто Біблії не читав.
 # Книга, яка навчила англійську говорити
-Переклад 1611 року спирався на працю Вільяма Тіндейла, якого 1536 року стратили за те, що він перекладав Писання народною мовою. Від Тіндейла лишилися *the salt of the earth, the powers that be, a law unto themselves*. Деякі вислови з часом змінилися: у 1611 році було *go with him twain*, а тепер кажуть *go the extra mile*.
+Переклад 1611 року спирався на працю Вільяма Тіндейла, якого 1536 року стратили як єретика: він перекладав Писання народною мовою. Від Тіндейла лишилися *the salt of the earth, the powers that be, a law unto themselves*. Деякі вислови з часом змінилися: у 1611 році було *go with him twain*, а тепер кажуть *go the extra mile*.
 | Вислів | Де | Сьогодні |
 | *the salt of the earth* | Матвія 5:13 | щира, добра людина |
 | *go the extra mile* | Матвія 5:41 | зробити більше, ніж треба |
@@ -780,9 +786,9 @@ goal: Упізнаєш біблійні вислови, якими англій�
 # Форми, яких уже не вживають
 *thou* ти (підмет), *thee* тебе, *thy / thine* твій, *ye* ви; *-eth* замість *-s*: *he maketh*; *-est* після *thou*: *thou knowest*. Парадокс: *thou* було **близьким** «ти», а тепер звучить урочисто.
 + The Lord is my shepherd; I shall not want. | Господь — то мій Пастир, тому в недостатку не буду. (Псалом 23; у перекладі Огієнка 22)
-Тут *want* означає «бракувати», а не «хотіти».
+Тут *want* означає «мати нестачу», а не «хотіти».
 x by the skin on my teeth | by the skin of my teeth | Of.
-x a drop in the ocean = помилка? | a drop in the ocean / a drop in the bucket | Обидва правильні, у США частіше bucket.
+x the drop in the bucket | a drop in the bucket | Одна крапля, тож артикль a. У Британії частіше кажуть a drop in the ocean.
 x thou are | thou art | До thou своя форма: art, hast, wilt.
 say: Закінчення *-eth* вимовляємо окремим складом: *maketh* /ˈmeɪkəθ/, *leadeth* /ˈliːdəθ/. Саме ці слабкі склади дають перекладу його хвилястий ритм.
 v: salt of the earth | сіль землі | Her parents are the salt of the earth.
@@ -864,7 +870,7 @@ mc: “Wherefore art thou Romeo?” asks ___. | why he is Romeo* | where he is |
 mc: “A wild-goose chase” is a search that ___. | leads nowhere* | is very fast | needs a dog
 mc: “The green-eyed monster” is ___. | jealousy* | envy of nature | a cat
 mc: The rhythm “But SOFT, what LIGHT…” has ___ beats per line. | five* | four | seven
-gap: To break the ___, he told a funny story. | ice
+gap: To break the ___, he told a funny story. (зламати кригу) | ice
 gap: All’s well that ___ well. | ends
 gap: She learned the whole poem by ___. | heart
 ord: He wears his heart on his sleeve | Він не приховує своїх почуттів
@@ -940,9 +946,12 @@ ord: More people speak English as a second language than as a first | Англі
 read: The man who gave us “scapegoat” | Чоловік, який подарував англійцям Біблію
 r: In 1522 or thereabouts, at a dinner table in Gloucestershire, a learned clergyman told a young tutor that people would be better off without God’s law than without the pope’s. The tutor, William Tyndale, is reported to have answered: “If God spare my life, ere many years I will cause a boy that driveth the plough shall know more of the Scripture than thou dost.”
 r: It was an almost absurd ambition. English was the language of kitchens and barns; serious matters were discussed in Latin. To translate the Bible without permission was a crime punishable by death. Refused help in London, Tyndale sailed for Germany in 1524 and never saw his country again.
-r: What he smuggled back, sheet by sheet, in bales of cloth, was more than a book. He had a plowboy’s ear and a scholar’s Greek and Hebrew, and where English lacked a word, he made one: “Passover,” “scapegoat,” “atonement” (at-one-ment) in the sense we know. He trusted short words to carry great weight. “Let there be light, and there was light.” “Ask, and it shall be given you; seek, and ye shall find.” When some fifty scholars met under King James some eighty years later, they kept the greater part of his New Testament, in places almost word for word.
+r: What he smuggled back, sheet by sheet, in bales of cloth, was more than a book. He had a plowboy’s ear and a scholar’s Greek and Hebrew, and where English lacked a word, he made one: “Passover,” “scapegoat,” “atonement” (at-one-ment) in the sense we know. He trusted short words to carry great weight. “Let there be light, and there was light.” “Ask, and it shall be given you; seek, and ye shall find.” When some fifty scholars met under King James about eighty years later, they kept the greater part of his New Testament, in places almost word for word.
 r: Tyndale did not live to know it. Betrayed by a man he had fed at his own table, he was strangled and burned near Brussels in October 1536. His last words, according to the traditional account, were a prayer: “Lord, open the King of England’s eyes.” Within three years an English Bible, much of it his, lay open in every parish church by order of that same king. The plowboy could go in and read.
 v: clergyman | священнослужитель | The clergyman read a psalm.
+v: ere | перш ніж (давнє) | He left ere the sun rose.
+v: bale | тюк | A bale of cloth fell off the cart.
+v: strangle | задушити | He was strangled before the fire was lit.
 v: plow | плуг; орати (брит. plough) | The horse pulled the plow.
 v: smuggle | перевозити контрабандою | They smuggled the books in.
 v: scapegoat | цап-відбувайло | They made him the scapegoat.
@@ -959,8 +968,8 @@ mc: Which words does the text credit to him? | Passover, scapegoat* | kitchen, b
 mc: What is ironic about the ending? | The king who had opposed him put his work in every church.* | The plowboy couldn’t read. | The book was lost.
 write: Простеж історію одного слова або вислову (англійського чи українського): звідки взявся, як змінював значення, де його чуєш тепер. Перевір факти щонайменше у двох джерелах і назви їх. 240–280 слів.
 model: The word “goodbye” is a prayer in disguise. According to the Oxford English Dictionary, it began as “God be with ye,” and the letters written between the 1570s and 1700s show it shrinking almost before our eyes: *God be wy you, God b’w’y, godbwye*. What nobody planned was the change from “God” to “good.” It probably happened by analogy with “good day” and “good evening,” which stood next to it in every doorway. The blessing did not so much disappear as put on ordinary clothes. I find this comforting. English speakers who have not prayed for years do so several times a day, on the phone to the bank. It isn’t the only language with such a secret. Spanish *adiós* and French *adieu* both mean “to God,” and wear their meaning openly. Ukrainian took another road. Our *proshchavai* is related to forgiveness: the one who leaves asks to be pardoned, in case there is no second chance. Compare the two and you have two ideas of what matters at a door. One says: may you not be alone. The other says: let nothing stand between us. In March 2022 I heard both on the same platform. A volunteer from Leeds was helping an old woman up the steps of a train. “Goodbye, love,” he said, and I don’t suppose that he was thinking of etymology. She held his sleeve for a moment. “Proshchavai, synku,” she answered. Neither understood a word of what the other had said. Each of them, if the dictionaries are to be trusted, had said exactly the right thing. (Sources: OED, “goodbye”; Etymological Dictionary of the Ukrainian Language, vol. 4.)
-culture: Scapegoat | «Цап-відбувайло» і *scapegoat* мають одне джерело: обряд Дня викуплення з книги Левит (розділ 16), коли на козла символічно клали гріхи народу й відпускали в пустелю. Тіндейл склав слово з *escape* і *goat*. Для християн це образ Христа, який поніс чужу провину.
-idiom: to be set in stone | висічене в камені, незмінне | The date isn’t set in stone.
+culture: Scapegoat | «Цап-відбувайло» і *scapegoat* мають одне джерело: обряд Дня Очищення (Йом-Кіпур) з книги Левит (розділ 16), коли на козла символічно клали гріхи народу й відпускали в пустелю. Тіндейл склав слово з *escape* і *goat*. Для християн це образ Христа, який поніс чужу провину.
+idiom: to be set in stone | бути остаточним, незмінним (дослівно: висіченим у камені) | The date isn’t set in stone.
 idiom: to eat, drink and be merry | їсти, пити й веселитися (Екклезіяста 8:15) | On holidays we eat, drink and are merry.
 === 5 | Literature | Література
 
@@ -1011,10 +1020,10 @@ mc: The voice in a poem is called the ___. | speaker* | author | actor
 mc: When a sentence runs on into the next line, it is ___. | enjambment* | a stanza | a volta
 mc: Why might Dickinson say “the thing with feathers” instead of “a bird”? | It keeps the image open and tentative.* | She didn’t know the word “bird.” | It rhymes with “soul.”
 mc: Найкраще речення для розбору: | The repeated “and” gives the poem its steady, stubborn pace.* | The poem is very nice. | The poet wants to say that hope is good.
-gap: A group of lines in a poem is a ___. | stanza
-gap: The poem has an ABAB rhyme ___. | scheme
-gap: The image ___ that hope is light but persistent. (наводить на думку) | suggests / implies
-ord: The rhyme scheme changes in the last stanza | В останній строфі схема рим змінюється
+gap: A group of lines in a poem is a ___. | stanza / verse
+gap: The poem has an ABAB rhyme ___. | scheme / pattern
+gap: The image ___ that hope is light but persistent. (наводить на думку) | suggests / implies / hints
+ord: The rhyme scheme changes in the last stanza / In the last stanza the rhyme scheme changes | В останній строфі схема рим змінюється
 ord: Read the poem aloud before you analyze it / Before you analyze it read the poem aloud | Прочитай вірш уголос, перш ніж аналізувати
 
 == Narrator and point of view | Оповідач і точка зору
@@ -1062,9 +1071,9 @@ mc: Знає думки всіх героїв ___ оповідач. | всеві
 mc: From my ___ of view, it’s a masterpiece. | point* | angle | side
 gap: The story is told in the first ___. | person
 gap: The main character of a story is the ___. | protagonist / hero / heroine
-gap: There is a ___ between what he says and what he does. (розрив) | gap
+gap: There is a ___ between what he says and what he does. (розрив) | gap / gulf / disconnect
 ord: The story is told from the point of view of a child | Історію розказано очима дитини
-ord: Never confuse the narrator with the author | Ніколи не плутай оповідача з автором
+ord: Never confuse the narrator with the author / Never confuse the author with the narrator | Ніколи не плутай оповідача з автором
 
 == Humor and wordplay | Гумор і гра слів
 goal: Зрозумієш каламбур, пародію й абсурд, а кілька жартів створиш.
@@ -1111,7 +1120,7 @@ mc: “I used to be a baker, but I couldn’t make enough dough.” The pun is o
 mc: “She left in tears and a taxi” is an example of ___. | zeugma* | a homophone | hyperbole
 mc: Homophones: | flour, flower* | flower, plant | lead, metal
 mc: Why are puns hard to translate? | The double meaning rarely exists in another language.* | They are too long. | They are always rude.
-gap: I’ve told you a ___ times not to exaggerate! | million / thousand
+gap: I’ve told you a ___ times not to exaggerate! | million / thousand / hundred / billion
 gap: “Week” and “___” are homophones. (слабкий) | weak
 gap: It’s so gripping that I can’t put it ___. | down
 ord: The title has a double meaning | Назва має подвійне значення
@@ -1140,7 +1149,7 @@ x I feel sympathy for him = він мені симпатичний | I feel sorr
 x Take your time! = Візьми свій час! | Не поспішай! | Думку, а не слова.
 say: Перекладене читай уголос без оригіналу перед очима. Де голос спотикається, там ще видно шви.
 v: fidelity | вірність | Fidelity isn’t the same as literalness.
-v: fluency | вільність, плинність мови | Fluency comes with practice.
+v: fluency | вільне володіння мовою; плинність | Fluency comes with practice.
 v: accurate | точний | The map is accurate.
 v: false friend | фальшивий друг перекладача | “Magazine” is a false friend.
 v: magazine | журнал | She reads a science magazine.
@@ -1162,18 +1171,20 @@ mc: “Accurate” means ___. | точний* | акуратний | обере�
 mc: “Take your time!” найкраще перекласти: | Не поспішай!* | Візьми свій час! | Бери час!
 mc: Фальшивий друг: | magazine — магазин* | hotel — готель | tomato — томат
 mc: Translating a pun, a good translator usually ___. | finds a different pun with the same effect* | explains it in parentheses | leaves it out silently
-gap: You have my deepest ___. (співчуття) | sympathy / condolences
+gap: You have my deepest ___. (співчуття) | sympathy / condolences / sympathies
 gap: This is only a first ___. (чернетка) | draft
 gap: Не можу дочекатися = I can’t ___. | wait
 ord: Translate the thought and not the words | Перекладай думку, а не слова
-ord: He came out of the blue | Він з’явився як грім серед ясного неба
+ord: He came out of the blue / Out of the blue he came | Він з’явився як грім серед ясного неба
 
 --- wrap
 read: A story told by its details | Історія, розказана подробицями
 r: Most ancient writers tell us what their characters felt. The author of the book of Ruth hardly ever does. We are given weather, distances, barley; who bowed, who ate, what was left over. The reader has to do the rest, and is trusted to do it.
-r: Take the scene in the field. Boaz, the owner, arrives from Bethlehem and greets his workers with a blessing. Then he asks a question, and it is the wrong one, or at least an interesting one: not “Who is that?” but “Whose young woman is that?” He is told that she is a foreigner, that she asked permission, that she has been on her feet since morning. At lunch he offers her bread and roasted grain, more than she can finish. Nothing is said about his heart. But when she has gone back to work, he gives his men an odd order: pull out some stalks from the bundles, and leave them for her to pick up. And do not scold her.
-r: A lesser storyteller would have stopped to admire him. This one simply weighs the barley: about an ephah, some thirteen kilograms, an absurd amount for one day’s gleaning. Naomi, who can do the math, looks at the sack and understands at once that somebody has been kind on purpose. “Where did you work today?” she asks. “Blessed be the man who noticed you.” For the first time since chapter one, there is something other than bitterness in her voice.
+r: Take the scene in the field. Boaz, the owner, arrives from Bethlehem and greets his workers with a blessing. Then he asks a question, and it is the wrong one, or at least an interesting one: not “Who is this?” but “Whose young woman is this?” He is told that she is a foreigner, that she asked permission, that she has been on her feet since morning. At lunch he offers her bread and roasted grain, more than she can finish. Nothing is said about his heart. But when she has gone back to work, he gives his men an odd order: pull out some stalks from the bundles, and leave them for her to pick up. And do not scold her.
+r: A lesser storyteller would have stopped to admire him. This one simply weighs the barley: about an ephah, some thirteen kilograms, an absurd amount for one day’s gleaning. Naomi, who can do the math, looks at the sack and understands at once that somebody has been kind on purpose. “Where did you glean today, and where did you work?” she asks. “Blessed be the man who noticed you.” For the first time since chapter one, there is something other than bitterness in her voice.
 r: And God? The narrator mentions him directly as acting only twice in the entire book: once giving bread, once giving a child. In between we read that Ruth “happened” to come to the part of the field that belonged to Boaz. It is the most tongue-in-cheek verb in the Bible. The storyteller knows very well who was at work in that field, and leaves the stalk where we can find it.
+v: roasted grain | підсмажене зерно | They ate roasted grain at noon.
+v: ephah | ефа (давня міра зерна) | An ephah was about 22 liters.
 v: barley | ячмінь | They harvested the barley.
 v: stalk | стебло | He picked up a stalk of wheat.
 v: bundle | сніп, в’язка | She carried a bundle of sticks.
@@ -1189,7 +1200,7 @@ mc: How does the narrator show Boaz’s kindness? | through his actions and orde
 mc: What tells Naomi that someone has been kind? | the amount of barley* | a letter from Boaz | Ruth’s new clothes
 mc: Why is “happened” called tongue-in-cheek? | The narrator believes God was guiding events.* | The narrator made a mistake. | Ruth had planned it.
 mc: “Leaves the stalk where we can find it” means that the storyteller ___. | lets the reader discover the meaning* | describes a harvest | forgot to finish
-write: Переклади англійською абзац української прози (8–10 речень) на свій вибір, а потім поясни два складні рішення: що втрачено, що здобуто й чому. Разом 250–290 слів.
+write: Переклади англійською абзац української прози (6–10 речень) на свій вибір, а потім поясни два складні рішення: що втрачено, що здобуто й чому. Разом 250–290 слів.
 model: From my grandmother’s notebook, translated: “In the morning I went out for water, and the well had frozen. I stood there a little. The bucket stood too. Then Mykhailo came out in one shirt, the fool, and broke the ice with a crowbar, and we didn’t say anything, because what is there to say. He carried the water in. That was all our wedding anniversary.” Two decisions cost me an evening each. The first was “the fool.” My grandmother wrote *durnenkyi*, which a dictionary will tell you means “silly.” But the ending *-enkyi* is a hand laid on somebody’s cheek. “The silly man” sounded like a schoolteacher, “my silly darling” like a greeting card. English has no such ending; it has to put its tenderness somewhere else, and I found that a bare, exasperated “the fool,” dropped in after a comma, comes closer than any sweeter word. The reader will hear that she is worried about the cold. The second was the last line. The original says, literally, “Here is to you the whole anniversary,” with a dative that English lost centuries ago: something is being handed over, half in complaint, half as a gift. I couldn’t save it. “That was our wedding anniversary” was correct and quite dead. In the end I kept a small roughness, “That was all our wedding anniversary,” which a careful editor will want to mend. I hope that nobody does. One can read it as “that was all there was” or as “that was the whole of it, and it was enough,” and my grandmother, who never explained a joke in her life, would have let you choose.
 culture: Lost in translation | Роберту Фросту приписують думку, що поезія — це те, що губиться в перекладі. Перекладачі відповідають: поезія — це те, що **вижило** після перекладу. Біблію цілком перекладено понад 700 мовами, і щороку їх більшає.
 idiom: to get lost in translation | загубитися в перекладі | The joke got lost in translation.
@@ -1232,7 +1243,7 @@ v: jargon-free | без жаргону | Keep it jargon-free.
 v: break it down | розкласти по кроках | Let me break it down for you.
 d: Doctor | Tell her she has hypertension and must reduce her sodium intake. | Скажіть, що в неї гіпертензія і треба зменшити споживання натрію.
 d: Oksana | Grandma, your blood pressure is high. Less salt. | Бабусю, у вас високий тиск. Менше солі.
-d: Grandma | And bacon? | А сало?
+d: Grandma | And salo? | А сало?
 d: Oksana | “What about salted pork fat?” | «А солоне сало можна?»
 d: Doctor | Absolutely not. | У жодному разі.
 d: Oksana | “Absolutely not.” | «У жодному разі».
@@ -1241,12 +1252,12 @@ d: Oksana | …“Thank you for your time.” No, sorry. “Your mother should h
 mc: Interpreting for a patient, you say: | “My stomach hurts.”* | “She says her stomach hurts.” | “Her stomach hurts, I guess.”
 mc: Найкраще перевірити, чи людина зрозуміла: | Could you tell me what you’ll do first?* | Do you understand? | It’s clear, isn’t it?
 mc: “In layman’s terms” means ___. | in simple words* | in legal words | in secret
-mc: Чого не робить чесний перекладач: | прикрашає сказане* | перепитує | говорить від першої особи
-gap: I didn’t catch every word, but I got the ___. (суть) | gist
-gap: Let me break it ___ into three steps. | down
+mc: Чесний перекладач ніколи не ___. | прикрашає сказане* | перепитує | говорить від першої особи
+gap: I didn’t catch every word, but I got the ___. (суть) | gist / point / essence
+gap: Let me break it ___ into three steps. | down / up
 gap: Think ___ it as a map. | of
 ord: Let me try to explain it another way | Спробую пояснити інакше
-ord: Could you tell me in your own words what we agreed on | Скажіть своїми словами, про що ми домовилися
+ord: Could you tell me in your own words what we agreed on / In your own words could you tell me what we agreed on | Скажіть своїми словами, про що ми домовилися
 
 == Editing and proofreading | Редагуємо й вичитуємо
 goal: Доведеш свій текст до ладу в чотири проходи, від цілого до коми.
@@ -1292,14 +1303,14 @@ mc: Which should you do first? | check whether every paragraph is needed* | corr
 mc: “Due to the fact that” = | because* | although | so that
 mc: The list of guests ___ on the table. | is* | are | were
 mc: Яку помилку не помітить перевірка правопису? | Their coming tomorrow.* | Thay are coming. | They are comming.
-gap: There’s a ___ in the title: “Untied States.” (одрук) | typo
+gap: There’s a ___ in the title: “Untied States.” (одрук) | typo / misprint
 gap: “In order to” can usually be shortened to “___.” | to
 gap: Each of these books ___ a story. (мати) | has
 ord: Read your text aloud before you send it / Before you send it read your text aloud | Прочитай текст уголос, перш ніж надсилати
 ord: Cut every word that does not work | Викресли кожне слово, яке не працює
 
 == Speaking without preparation | Говоримо без підготовки
-goal: Устанеш і дві хвилини говоритимеш складно, хоча тему почув щойно.
+goal: Устанеш і дві хвилини говоритимеш зв’язно, хоча тему почув щойно.
 # Три рятівні каркаси
 | Каркас | Коли | Схема |
 | PREP | думка | *Point – Reason – Example – Point* |
@@ -1344,7 +1355,7 @@ mc: Збився з думки: | Let me put that differently.* | I finish. | Er
 gap: I’ve lost my ___ of thought. What was I saying? | train
 gap: A good teacher can think on her ___. | feet
 gap: I’d like to propose a ___ to the bride and groom. | toast
-ord: The first thing that comes to mind is my school | Перше, що спадає на думку, це моя школа
+ord: The first thing that comes to mind is my school / My school is the first thing that comes to mind | Перше, що спадає на думку, це моя школа
 ord: Let me put that differently | Скажу інакше
 
 == Teaching what you know | Вчимо інших
@@ -1393,18 +1404,19 @@ mc: – I goed home. – … (луна) | Oh, you went home! And then?* | Wrong!
 mc: Найкраще перевірити розуміння: | How would you ask for tea?* | Do you understand? | Is it easy?
 mc: She learned the language ___ scratch. | from* | by | with
 gap: Could you explain this rule ___ me? | to
-gap: What you have received, ___ on. (передай) | pass
+gap: What you have received, ___ on. (передай) | pass / hand
 gap: Learning is a ___ journey. (на все життя) | lifelong / life-long
-ord: I learned it best when I had to teach it | Найкраще я це вивчив, коли мусив навчати
+ord: I learned it best when I had to teach it / When I had to teach it I learned it best | Найкраще я це вивчив, коли мусив навчати
 ord: Every teacher is also a learner | Кожен учитель теж учень
 
 --- wrap
 read: So that everyone could understand | Щоб кожен міг зрозуміти
-r: The wall of Jerusalem had been finished for a week when the people gathered, “as one man,” in the square before the Water Gate and asked Ezra the scribe to bring the Book. Notice who asked. It was not a teacher in search of an audience but an audience in search of a teacher.
-r: He read from daybreak until noon, facing men, women, “and all who could understand,” children presumably included. They had built him a wooden platform so that he could be seen. When he opened the scroll, everyone stood up.
-r: There was, however, a difficulty. A whole generation had grown up in Babylon. Many of them spoke Aramaic, and the Hebrew of Moses had become, at best, half familiar. So thirteen Levites, whose names are carefully listed as if they mattered, which they did, moved about among the crowd. “They read from the Book of the Law of God, making it clear and giving the meaning, so that the people could understand what was being read.” It is the earliest description we have of what an interpreter does, or a teacher, or a friend: read, make clear, give the sense.
+r: The wall of Jerusalem had been finished for less than a week when all the people gathered together in the square before the Water Gate and asked Ezra the scribe to bring the Book. Notice who asked. It was not a teacher in search of an audience but an audience in search of a teacher.
+r: He read from daybreak until noon, facing men, women, “and all who could listen and understand,” children presumably included. They had built him a wooden platform so that he could be seen. When he opened the scroll, everyone stood up.
+r: There was, however, a difficulty. Whole generations had grown up in Babylon. Many of them spoke Aramaic, and the Hebrew of Moses had become, at best, half familiar. So thirteen Levites, whose names are carefully listed as if they mattered, which they did, instructed the crowd where it stood. “They read from the Book of the Law of God, explaining it and giving insight, so that the people could understand what was being read.” It is one of the earliest descriptions we have of what an interpreter does, or a teacher, or a friend: read, explain, give insight.
 r: And when they understood, they wept. It is a sound that every teacher should hear once. They had realized how far they had wandered. But they were not left there. “Do not grieve,” Nehemiah told them, “for the joy of the Lord is your strength.” Go home, eat something good, and send a portion to anyone who has nothing ready.
-r: So they did, “with great rejoicing, because they now understood the words that had been made known to them.” That is as fine a description as any of why one learns a language, and of what to do when one has learned it. Eat, give thanks, and carry a plate next door.
+r: So they did, and rejoiced greatly, “because they understood the words that had been made known to them.” That is as fine a description as any of why one learns a language, and of what to do when one has learned it. Eat, give thanks, and carry a plate next door.
+v: insight | розуміння, проникливість | The book gave me insight into his life.
 v: scribe | книжник, писар | Ezra was a scribe.
 v: scroll | сувій; гортати | He opened the scroll.
 v: daybreak | світанок | They left at daybreak.
@@ -1418,7 +1430,7 @@ v: make known | сповістити, відкрити | He made his plan known.
 verse: Nehemiah 8:8 | 8:8
 mc: Who asked for the Book to be read? | the people* | Ezra | Nehemiah
 mc: Why did the Levites have to explain it? | Many people no longer understood Hebrew well.* | The scroll was damaged. | Ezra read too quietly.
-mc: What three things did the interpreters do? | read, make clear, give the meaning* | read, sing, eat | build, stand, weep
+mc: What three things did the interpreters do? | read, explain, give insight* | read, sing, eat | build, stand, weep
 mc: What does “carry a plate next door” suggest at the end? | Share what you have learned.* | Move to a new house. | Cook more often.
 write: Останнє письмо курсу. Напиши листа собі в той день, коли перед тобою був лише перший урок: що змінилося, що було найважче, що ти порадиш і кого навчатимеш тепер. 260–300 слів. Не поспішай.
 model: Dear beginner, You are sitting at the kitchen table with a cold cup of tea, looking at the word “the,” and wondering what it is for. I have news. I still wonder sometimes. But we have become friends, “the” and I, as one does with a neighbor whose habits one stops trying to explain. You will want to know whether it gets easier. It doesn’t, exactly. It gets wider. There will be a day, around lesson forty, when you’ll laugh at a joke before you have translated it, and you will look around the bus to see whether anyone noticed. There will be a winter when you give up, twice, once with some dignity. There will be a phone call in which you say “I am agree” to a very important person, and nothing whatsoever will happen. The world will go on. I wish I had known that. The hardest part was not the conditionals, whatever you may have heard. It was sounding, for years, like a much simpler person than I am. Be patient with her. She made friends I would have been too clever to make. If I may give you some advice: read aloud, even badly; learn whole sentences, not words; keep your accent, it’s your passport; and write down what your grandmother says, for one day you’ll want to translate it. As for me, I’ve started teaching Mrs. Liuba from the third floor. She is seventy-four. Yesterday she pointed at the page and asked me what “the” was for. I put the kettle on. I said, “Well, sit down.” I have been looking forward to this for years. Turn the page. With love, and in much better handwriting, Me
