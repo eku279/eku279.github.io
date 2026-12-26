@@ -1,0 +1,1628 @@
+{
+ "id": "1-samuel",
+ "n": 9,
+ "en": "1 Samuel",
+ "uk": "1 Самуїла",
+ "titleEn": "1 Samuel",
+ "titleUk": "1 Самуїла",
+ "introEn": "Israel asks for a king like the other nations, and God looks for a heart. The story of Samuel, Saul and David.",
+ "introUk": "Ізраїль просить царя, як в інших народів, а Бог дивиться на серце. Історія Самуїла, Саула й Давида.",
+ "ch": [
+  {
+   "c": 1,
+   "en": {
+    "title": "Hannah pours out her soul",
+    "story": "Hannah has no children, and her husband’s other wife mocks her for it year after year. At the feast she can’t eat. She goes to God’s house, weeps and prays without a sound. The priest Eli thinks that she is drunk. She explains, and he blesses her. She has a son, Samuel. When he is weaned she brings him to God’s house, as she promised, to serve there.",
+    "main": "Everyone around Hannah gets something wrong: one mocks, her husband tries to talk her out of it, the priest scolds. God hears the prayer that nobody else could hear.",
+    "gospel": "Samuel would lead Israel for many years. But God’s greatest answer to people in tears was another Son, given by the Father Himself. Jesus knows grief from inside, and He lets us come. If you trust in Him, you may pour out your soul before God as His child, and He won’t mistake you for a drunk.",
+    "step": "Find a quiet place today and tell God about one grief, moving only your lips.",
+    "prayer": "Lord, see my distress and don’t forget me. I have no beautiful words, only this. Be close to women who long for a child, and to those who have lost one. Give me peace while I wait. For Jesus’ sake. Amen.",
+    "points": [
+     [
+      "Clumsy comforters",
+      "“Am I not better to you than ten sons?” Elkanah means it kindly, and it doesn’t help. If people have said such things to you, you may be tired of them. Hannah gets up and goes where she needs to explain nothing. God didn’t need her prayer to be loud or tidy."
+     ],
+     [
+      "Calm before the answer",
+      "After praying she eats, and her face is different, and she isn’t pregnant yet. That doesn’t mean that every woman who prays like this will have a child. Many have prayed with the same tears and were not given one, and God doesn’t love them less. What the chapter shows us of God is this: He looks on a person others laugh at."
+     ]
+    ],
+    "ask": [
+     "What do people say to you that is kindly meant and hurts?",
+     "What would you pour out before God if nobody could hear it?"
+    ],
+    "v": [
+     [
+      10,
+      "In her bitter distress, Hannah prayed to the LORD and wept with many tears."
+     ],
+     [
+      15,
+      "“No, my lord,” Hannah replied. “I am a woman oppressed in spirit. I have not had any wine or strong drink, but I have poured out my soul before the LORD."
+     ],
+     [
+      27,
+      "I prayed for this boy, and since the LORD has granted me what I asked of Him,"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Анна виливає свою душу",
+    "story": "Анна не має дітей, і друга дружина її чоловіка з року в рік дражнить її за це. На святі вона не може їсти. Вона йде до Божого дому, плаче й молиться без голосу. Священник Ілій думає, що вона п’яна. Анна пояснює, і він її благословляє. У неї народжується син, Самуїл. Коли він підростає, вона приводить його служити в Божому домі, як обіцяла.",
+    "main": "Усі довкола Анни в чомусь помиляються: одна дражнить, чоловік намагається відмовити від сліз, священник сварить. А Бог чує молитву, якої не чув більше ніхто.",
+    "gospel": "Самуїл багато років провадитиме Ізраїля. Але найбільшою Божою відповіддю людям у сльозах став інший Син, Якого дав Сам Отець. Ісус знає горе зсередини і дозволяє нам приходити. Якщо ти довіряєшся Йому, то можеш виливати душу перед Богом як Його дитина, і Він не сплутає твоїх сліз із п’яними.",
+    "step": "Знайди сьогодні тихе місце і розкажи Богові про одне горе, ворушачи тільки губами.",
+    "prayer": "Господи, споглянь на мою біду й не забудь мене. Гарних слів я не маю, маю тільки це. Будь поруч із жінками, які тужать за дитиною, і з тими, хто її втратив. Дай мені спокій, поки я чекаю. Заради Ісуса. Амінь.",
+    "points": [
+     [
+      "Незграбні втішителі",
+      "«Чи я тобі не ліпший за десятьох синів?» — питає її Елкана. Він каже це з любов’ю, але воно не допомагає. Якщо тобі таке кажуть, ти, може, вже втомлюєшся від цього. Анна встає і йде туди, де нічого не треба пояснювати. Богові не потрібно було, щоб її молитва звучала голосно чи гладко."
+     ],
+     [
+      "Спокій ще до відповіді",
+      "Після молитви вона їсть, і обличчя в неї інше, а дитини ще немає. Це не означає, що кожна жінка, яка так молиться, матиме дитину. Багато хто молився з такими самими слізьми й не отримав, і Бог любить їх не менше. А от що розділ показує про Бога: Він дивиться на людину, з якої інші сміються."
+     ]
+    ],
+    "ask": [
+     "Що тобі кажуть із добрими намірами, а воно ранить?",
+     "Що б вилилося з твоєї душі перед Богом, якби ніхто не чув?"
+    ],
+    "v": [
+     [
+      10,
+      "А вона була скорбна духом, і молилася до Господа та плакала гірко."
+     ],
+     [
+      15,
+      "А Анна відповіла та й сказала: Ні, пане мій, я жінка скорбна духом, а вина та п’янкого напою не пила я. І я вилила душу свою перед Господнім лицем."
+     ],
+     [
+      27,
+      "Я молилася за дитину цю, і Господь дав мені жадання моє, що я просила від Нього."
+     ]
+    ]
+   }
+  },
+  {
+   "c": 2,
+   "en": {
+    "title": "A song, and two sons who took what they wanted",
+    "story": "Hannah thanks God in a song: He breaks the bows of the strong and lifts the poor from the dust. Meanwhile Eli’s two sons, who are priests, take meat from the sacrifices by force and sleep with women who serve at the entrance of God’s tent. Eli scolds them and changes nothing. A messenger from God announces the end of their family’s service. And in the same house a boy grows up in a little coat his mother sews him every year.",
+    "main": "The song says how God acts, and the rest of the chapter shows it beginning. Those who make themselves big with holy things go down. A child whom nobody notices goes up.",
+    "gospel": "Eli asks, “If a man sins against the LORD, who can intercede for him?” It is the hardest question in the chapter. The answer came much later: there is one mediator between God and men, Christ Jesus, who gave Himself as a ransom (1 Timothy 2:5–6). To despise Him leaves no one else. But whoever comes to Him, even with great sins, has Someone who speaks for him.",
+    "step": "Do something small for someone far away today: a parcel, a photo, a message to a child.",
+    "prayer": "Lord, You lift the needy from the ash heap. Clean Your house of people who misuse Your name, and heal those they have hurt. Watch over children far from their mothers. Jesus, speak for me. Amen.",
+    "points": [
+     [
+      "When priests abuse their place",
+      "People brought God their best, and His servants stole it. They used women who had come to serve God. The Bible calls this wickedness and a very great sin. If a man of the church has harmed you, God was not on his side. He sent a messenger against the men who did it and the father who let it go on."
+     ],
+     [
+      "A coat every year",
+      "Hannah sees her son once a year. She has to guess how much he has grown. Many mothers sew, knit and send parcels to children who are far away. The writer thought this little coat worth mentioning, between the great song and the great guilt."
+     ]
+    ],
+    "ask": [
+     "Which line of Hannah’s song do you find hard to believe at the moment?",
+     "Where do you scold and change nothing?"
+    ],
+    "v": [
+     [
+      8,
+      "He raises the poor from the dust and lifts the needy from the ash heap. He seats them among princes and bestows on them a throne of honor. For the foundations of the earth are the LORD’s, and upon them He has set the world."
+     ],
+     [
+      30,
+      "Therefore, the LORD, the God of Israel, declares: ‘I did indeed say that your house and the house of your father would walk before Me forever. But now the LORD declares: Far be it from Me! For I will honor those who honor Me, but those who despise Me will be disdained."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Пісня і двоє синів, які брали силоміць",
+    "story": "Анна дякує Богові піснею: Він ламає лук сильних і підносить бідного з пороху. А тим часом двоє синів Ілія, священники, силою забирають м’ясо від жертв і сплять із жінками, які служать при вході до Божого намету. Ілій докоряє їм і нічого не змінює. Божий посланець оголошує кінець служінню їхньої родини. А в тому самому домі росте хлопчик у маленькому верхньому вбранні, яке мама щороку шиє йому.",
+    "main": "Пісня каже, як діє Бог, а решта розділу показує, як це починається. Ті, хто робить себе великими за рахунок святого, падають. Дитина, якої ніхто не помічає, підноситься.",
+    "gospel": "Ілій питає: «А якщо людина згрішить супроти Господа, хто заступиться за неї?» Це найважче запитання розділу. Відповідь прийшла набагато пізніше: є один Посередник між Богом і людьми, Христос Ісус, Який віддав Себе на викуп (1 Тимофія 2:5–6). Хто Його зневажає, для того іншого немає. А хто приходить до Нього, навіть із великими гріхами, має Того, Хто за нього заступиться.",
+    "step": "Зроби сьогодні щось маленьке для когось, хто далеко: надішли посилку, фото чи повідомлення дитині.",
+    "prayer": "Господи, Ти підіймаєш нужденного з пороху. Очисть Свій дім від тих, хто зловживає Твоїм ім’ям, і зціли поранених ними. Бережи дітей, які далеко від мам. Ісусе, заступися за мене. Амінь.",
+    "points": [
+     [
+      "Коли священники зловживають",
+      "Люди приносили Богові найкраще, а Його слуги це крали. Вони використовували жінок, які прийшли служити Богові. Біблія називає це безбожністю і дуже великим гріхом. Якщо тобі зробив зло хтось із церковних людей, Бог був не на його боці. Він послав вісника проти тих, хто це чинив, і проти батька, який це дозволяв."
+     ],
+     [
+      "Нове вбрання щороку",
+      "Анна бачить сина раз на рік. Їй доводиться вгадувати, наскільки він виріс. Багато мам шиють, в’яжуть і шлють посилки дітям, які далеко. Біблія вважає це маленьке вбрання вартим згадки, між великою піснею і великою виною."
+     ]
+    ],
+    "ask": [
+     "Якому рядкові Анниної пісні тобі зараз важко повірити?",
+     "Де ти докоряєш, але нічого не змінюєш?"
+    ],
+    "v": [
+     [
+      8,
+      "Підіймає нужденного з пороху, підносить убогого зо смітників, щоб посадити з вельможами й престол слави їм дать на спадщину, бо Господні основи землі, і на них Він поставив вселенну."
+     ],
+     [
+      30,
+      "Тому то слово Господа, Бога Ізраїлевого, таке: Говорячи, сказав Я: Дім твій та дім батька твого будуть ходити перед Моїм лицем аж навіки. А тепер слово Господнє: Не буде в Мене такого, бо Я шаную тих, хто шанує Мене, а ті, хто зневажає Мене, будуть зневажені!"
+     ]
+    ]
+   }
+  },
+  {
+   "c": 3,
+   "en": {
+    "title": "A voice in the night",
+    "story": "The boy Samuel sleeps in God’s house. Somebody calls him by name. Three times he runs to old Eli, who hasn’t called. Then Eli understands who it is and tells him what to answer. God speaks to Samuel about the end of Eli’s family. In the morning the boy is afraid to say it, but he tells everything. Samuel grows up, and all Israel knows that he is a true prophet.",
+    "main": "“In those days the word of the LORD was rare.” God breaks a long silence, and He doesn’t speak first to the priest. He speaks to a child who thinks that an old man needs him.",
+    "gospel": "We don’t have to lie awake and wait for a voice. God has spoken to us in His Son (Hebrews 1:1–2), and His word is written down so that we can read it. There He calls us by name, so to speak: come, turn from your sin, trust in Jesus. If you have heard this three times and thought it was only somebody from church, answer Him today.",
+    "step": "Before you read one chapter of the Bible, say aloud, “Speak, LORD, for Your servant is listening.” Then read slowly.",
+    "prayer": "Speak, Lord. I am slow and run in the wrong direction. Call me again through Your word. Give me courage to hear also what I don’t like. Thank You that You have spoken to us in Jesus. Amen.",
+    "points": [
+     [
+      "God calls four times",
+      "Samuel makes a mistake three times, and God simply calls again. He doesn’t give up on somebody who doesn’t recognise Him yet. Eli, nearly blind and himself guilty, gives him the right words. God can use the help of people who have failed."
+     ],
+     [
+      "Hard news in the morning",
+      "Samuel’s first message is a terrible one, for the man who brought him up. He doesn’t enjoy it. He doesn’t make it softer either. Eli answers, “He is the LORD.” Truth between two people who love each other can sound like this, quiet and without triumph."
+     ]
+    ],
+    "ask": [
+     "What have you taken for a human voice, though it might have been God’s word reaching you?",
+     "What hard truth do you owe someone, and how could you say it with love?"
+    ],
+    "v": [
+     [
+      9,
+      "“Go and lie down,” he said to Samuel, “and if He calls you, say, ‘Speak, LORD, for Your servant is listening.’” So Samuel went and lay down in his place."
+     ],
+     [
+      10,
+      "Then the LORD came and stood there, calling as before, “Samuel! Samuel!” And Samuel answered, “Speak, for Your servant is listening.”"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Голос серед ночі",
+    "story": "Хлопець Самуїл спить у Божому домі. Хтось кличе його на ім’я. Тричі він біжить до старого Ілія, а той не кликав. Тоді Ілій розуміє, Хто це, і каже, що відповісти. Бог говорить Самуїлові про кінець Ілієвої родини. Уранці хлопець боїться це сказати, але розповідає все. Самуїл виростає, і весь Ізраїль знає, що він справжній пророк.",
+    "main": "«А Господнє слово було рідке за тих днів». Бог перериває довгу тишу і говорить спершу не до священника. Він говорить до дитини, яка думає, що її потребує старий чоловік.",
+    "gospel": "Нам не треба лежати вночі й чекати на голос. Бог промовив до нас у Своєму Сині (Євреїв 1:1–2), і слово Його записане, щоб ми могли читати. Там Він ніби кличе нас на ім’я: прийди, відвернися від гріха, довірся Ісусові. Якщо ти чуєш це вже втретє і думаєш, що то просто хтось із церкви, дай Йому відповідь сьогодні.",
+    "step": "Перш ніж читати один розділ Біблії, скажи вголос: «Говори, Господи, бо раб Твій слухає Тебе!» Потім читай повільно.",
+    "prayer": "Говори, Господи. Я повільно розумію і біжу не туди. Поклич мене ще раз через Своє слово. Дай сміливість слухати й те, що мені не до вподоби. Дякую, що Ти промовив до нас в Ісусі. Амінь.",
+    "points": [
+     [
+      "Бог кличе чотири рази",
+      "Тричі Самуїл помиляється, а Бог просто кличе знову. Він не махає рукою на того, хто ще не впізнає Його. Ілій, майже сліпий і сам винний, підказує йому правильні слова. Бог може скористатися допомогою людей, які схибили."
+     ],
+     [
+      "Важка новина вранці",
+      "Перша звістка Самуїла страшна, та ще й для людини, яка його виростила. Він їй не радіє. Але й не пом’якшує. Ілій відповідає: «Він Господь». Отак, тихо і без переможного тону, може звучати правда між двома людьми, які люблять одне одного."
+     ]
+    ],
+    "ask": [
+     "Що здавалося тобі людським голосом, хоча це могло бути Боже слово?",
+     "Яку важку правду ти маєш комусь сказати, і як зробити це з любов’ю?"
+    ],
+    "v": [
+     [
+      9,
+      "І сказав Ілій до Самуїла: Іди, лягай. І якщо знову покличе тебе, то скажеш: Говори, Господи, бо раб Твій слухає Тебе! І пішов Самуїл, та й ліг на своє місце."
+     ],
+     [
+      10,
+      "І ввійшов Господь, і став, і покликав, як перед тим: Самуїле, Самуїле! А Самуїл відказав: Говори, Господи, бо раб Твій слухає!"
+     ]
+    ]
+   }
+  },
+  {
+   "c": 4,
+   "en": {
+    "title": "The day the glory was gone",
+    "story": "Israel loses a battle against the Philistines. The elders ask why, but don’t wait for an answer. They send for the ark, the golden chest that stands for God’s presence, as if it would win the war for them. The defeat is far worse. The ark is captured, and Eli’s two sons, Hophni and Phinehas, die. Old Eli falls from his chair at the news and dies. His daughter-in-law dies giving birth and calls the child Ichabod: “no glory”.",
+    "main": "They wanted God’s box, and they didn’t ask God Himself. The LORD allows even the holiest thing to be carried off, so that nobody will mistake it for Him.",
+    "gospel": "Her word wasn’t the last one. God came back, and we will read how. Many centuries later the glory of God lived among us in Jesus (John 1:14). On the cross it looked again as if everything holy had been captured by the enemy. On the third day He rose. Glory isn’t in our hands to hold on to. It is in Him, for all who trust in Him.",
+    "step": "If you know a family that received such news, write to them today. Don’t explain anything.",
+    "prayer": "Lord, bad news came, and I have no answer. Be with those who wait by the road and with those who gave birth in days of grief. Don’t let me use You like a lucky charm. Let me have You Yourself, in Jesus. Amen.",
+    "points": [
+     [
+      "“It will save us”",
+      "A great shout goes up when the ark arrives. It looks like faith. Hophni and Phinehas are walking beside it, and nobody finds that strange. We know such things from a soldier’s pocket or from over a door. People hold on to them, and that is easy to understand. But a thing can’t save anyone. God can."
+     ],
+     [
+      "Bad news on one day",
+      "An old man sits by the road and waits. A young woman receives three terrible messages at once. This is how families in war hear it. The women say to her, “Do not be afraid”, and she can’t answer. The Bible doesn’t correct her. It lets her say that the glory has gone."
+     ]
+    ],
+    "ask": [
+     "What do you carry with you as if it would protect you?",
+     "Of what have you said, “The glory is gone”?"
+    ],
+    "v": [
+     [
+      3,
+      "When the troops returned to the camp, the elders of Israel asked, “Why has the LORD brought defeat on us before the Philistines today? Let us bring the ark of the covenant of the LORD from Shiloh, so that it may go with us to save us from the hand of our enemies.”"
+     ],
+     [
+      22,
+      "“The glory has departed from Israel,” she said, “for the ark of God has been captured.”"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "День, коли відійшла слава",
+    "story": "Ізраїль програє битву з филистимлянами. Старші питають чому, але відповіді не чекають. Вони посилають по ковчег, золоту скриню, знак Божої присутності, ніби вона виграє для них війну. Поразка виявляється набагато страшнішою. Ковчег захоплено, двоє синів Ілія, Хофні й Пінхас, загинули. Від цієї звістки старий Ілій падає з крісла й помирає. Його невістка помирає в пологах і називає дитину Іхавод, тобто «немає слави».",
+    "main": "Вони хотіли Божу скриню, а Самого Бога не спитали. Господь дозволяє, щоб забрали навіть найсвятіше, аби ніхто не плутав його з Ним.",
+    "gospel": "Її слово було не останнім. Бог повернувся, і далі ми прочитаємо як. Через багато століть Божа слава оселилася серед нас в Ісусі (Івана 1:14). На хресті знову здавалося, що все святе в руках ворога. Третього дня Він воскрес. Слава не в наших руках, щоб її втримати. Вона в Ньому, для всіх, хто Йому довіряється.",
+    "step": "Якщо знаєш родину, яка отримала таку звістку, напиши їм сьогодні. Нічого не пояснюй.",
+    "prayer": "Господи, прийшла лиха звістка, і в мене немає відповіді. Будь із тими, хто чекає при дорозі, і з тими, хто народжував у дні жалоби. Не дай мені ставитися до Тебе, як до талісмана. Дай мені Тебе Самого, в Ісусі. Амінь.",
+    "points": [
+     [
+      "«Нехай спасе нас»",
+      "Коли приносять ковчег, здіймається гучний крик. Це схоже на віру. Поруч ідуть Хофні й Пінхас, і ніхто не дивується. Такі речі ми бачимо в кишені солдата чи над дверима. Люди за них тримаються, і це можна зрозуміти. Але річ не може спасти нікого. Бог може."
+     ],
+     [
+      "Лихі звістки одного дня",
+      "Старий чоловік сидить при дорозі й чекає. Молода жінка отримує три страшні новини відразу. Так це чують родини під час війни. Жінки кажуть їй: «Не бійся», а вона не може відповісти. Біблія її не поправляє. Вона дає їй сказати, що слава відійшла."
+     ]
+    ],
+    "ask": [
+     "Що ти носиш при собі так, ніби воно тебе захистить?",
+     "Про що тобі довелося сказати: «Слава відійшла»?"
+    ],
+    "v": [
+     [
+      3,
+      "І прийшов народ до табору, а Ізраїлеві старші сказали: Чому вдарив нас Господь сьогодні перед филистимлянами? Візьмімо собі з Шіло ковчега Господнього заповіту, і нехай ввійде поміж нас, і нехай спасе нас із рук наших ворогів."
+     ],
+     [
+      22,
+      "та й сказала: Відійшла слава від Ізраїля, бо взятий Божий ковчег."
+     ]
+    ]
+   }
+  },
+  {
+   "c": 5,
+   "en": {
+    "title": "The idol on the floor",
+    "story": "The Philistines put the captured ark in the temple of their god Dagon, next to his statue. In the morning Dagon lies on his face before it. They set him up again. The next morning he lies there without head and hands. Illness breaks out in the city. They send the ark to the next city, and the next, and everywhere the same happens. Finally people shout: send it away!",
+    "main": "Israel had lost, and God had not. He needs no army to defend Him. In a foreign temple, at night, without any human help, He shows that nobody is His equal.",
+    "gospel": "God let His ark be captured, and that was how His power was seen. Later He let His Son be captured. On the cross Jesus disarmed the powers that stood against us (Colossians 2:15). Before Him every knee will bow one day. It is better to do it now, and gladly, than like Dagon. Whoever kneels before Him in faith is lifted up.",
+    "step": "Name one false support that has let you down. Leave it on the floor today: don’t check it, call it or pay for it.",
+    "prayer": "Living God, nobody has to carry You or prop You up. What I put next to You falls. Let it lie there. Have mercy on sick people. I kneel before Jesus, and I am glad to do it. Amen.",
+    "points": [
+     [
+      "A god who has to be picked up",
+      "“They took Dagon and returned him to his place.” One can laugh at that. But we too pick up our fallen gods again: a leader who has lied, a way of earning money that has let us down, a love that destroys us. We dust them off and hope for tomorrow."
+     ],
+     [
+      "A heavy hand",
+      "The people of Ashdod drew a sensible conclusion: this God is stronger than ours. And then they sent Him away. It would also have been possible to ask Him for mercy. Many people who have felt God’s hand want only that it stops. This doesn’t mean that every illness is a punishment. The chapter speaks about what God did then, to those cities."
+     ]
+    ],
+    "ask": [
+     "What god do you keep setting up again after it has fallen?",
+     "Do you want God Himself, or only that the trouble stops?"
+    ],
+    "v": [
+     [
+      3,
+      "When the people of Ashdod got up early the next morning, there was Dagon, fallen on his face before the ark of the LORD. So they took Dagon and returned him to his place."
+     ],
+     [
+      7,
+      "And when the men of Ashdod saw what was happening, they said, “The ark of the God of Israel must not stay here with us, because His hand is heavy upon us and upon our god Dagon.”"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Ідол долілиць на підлозі",
+    "story": "Филистимляни ставлять захоплений ковчег у храмі свого бога Даґона, поруч із його статуєю. Уранці Даґон лежить перед ковчегом ниць. Його ставлять на місце. Наступного ранку він лежить без голови й рук. У місті спалахує хвороба. Ковчег везуть до другого міста, потім до третього, і всюди те саме. Врешті люди кричать: відішліть його!",
+    "main": "Програв Ізраїль, а не Бог. Йому не потрібне військо, щоб Його захищати. У чужому храмі, вночі, без жодної людської допомоги Він показує, що рівного Йому немає.",
+    "gospel": "Бог дозволив захопити Свій ковчег, і саме так стало видно Його силу. Пізніше Він дозволив схопити Свого Сина. На хресті Ісус обеззброїв сили, що стояли проти нас (Колосян 2:15). Одного дня перед Ним схилиться кожне коліно. Краще зробити це тепер і з радістю, ніж так, як Даґон. Хто стає перед Ним на коліна з вірою, того Він піднімає.",
+    "step": "Назви одну фальшиву опору, яка тебе підвела. Сьогодні лиши її на підлозі: не перевіряй, не дзвони, не плати за неї.",
+    "prayer": "Боже Живий, Тебе не треба ні носити, ні підпирати. Те, що я ставлю поруч із Тобою, падає. Нехай так і лежить. Змилуйся над хворими. Схиляюся перед Ісусом, і роблю це з радістю. Амінь.",
+    "points": [
+     [
+      "Бог, якого треба піднімати",
+      "«І взяли вони Даґона, і поставили його на його місце». Можна посміятися. Але й ми піднімаємо своїх повалених богів: провідника, який збрехав, заробіток, який підвів, кохання, яке нас нищить. Обтрушуємо від пилу й сподіваємося на завтра."
+     ],
+     [
+      "Тяжка рука",
+      "Люди Ашдоду зробили слушний висновок: цей Бог сильніший за нашого. І відіслали Його геть. А можна було попросити в Нього милості. Багато хто, відчувши Божу руку, хоче тільки, щоб це припинилося. Це не означає, що кожна хвороба є карою. Розділ говорить про те, що Бог зробив тоді, з тими містами."
+     ]
+    ],
+    "ask": [
+     "Якого бога ти знову й знову ставиш на місце, коли він падає?",
+     "Чого ти хочеш: Самого Бога чи лише щоб минула біда?"
+    ],
+    "v": [
+     [
+      3,
+      "А другого дня вранці повставали ашдодяни, аж ось Даґон лежить ницьма на землі перед Господнім ковчегом! І взяли вони Даґона, і поставили його на його місце."
+     ],
+     [
+      7,
+      "І побачили ашдодяни, що так, та й сказали: Нехай не зостається з нами ковчег Ізраїлевого Бога, бо стала тяжкою Його рука на нас та на Даґона, бога нашого!"
+     ]
+    ]
+   }
+  },
+  {
+   "c": 6,
+   "en": {
+    "title": "Two cows on a straight road",
+    "story": "After seven months the Philistines want to be rid of the ark. They put it on a new cart, with gifts of gold, and hitch up two cows whose calves have been left behind. If the cows still go to Israel, they will know that it was God’s hand. The cows go straight there, lowing all the way. The people of Beth-shemesh are harvesting wheat, and they are overjoyed. But some look into the ark and die.",
+    "main": "The ark comes home without anybody fetching it. God returns by Himself to a people that had used Him badly. And then they find out that He is not harmless.",
+    "gospel": "The chapter leaves the question open. The gospel answers it. We can’t stand before God because of curiosity or good intentions. We can stand in Jesus: through His blood, that is, His death for us, we may come near with confidence and with a clean heart, if we trust in Him (Hebrews 10:19–22). The holy God hasn’t become less holy. He has opened the way Himself.",
+    "step": "Kneel down today, if your knees allow it, and be silent for one minute before you say anything to God.",
+    "prayer": "Holy God, who can stand before You? I treat You too lightly. Forgive me. Thank You that You came back to people who had misused You. I come through the blood of Jesus and not because I am good. Let me be near You. Amen.",
+    "points": [
+     [
+      "The road nobody expected",
+      "Two animals pulled against their nature and didn’t turn to right or left. The Philistines followed behind and saw it. God had told His enemies clearly enough who He is. He could bring His ark home in a way that nobody would have planned."
+     ],
+     [
+      "Joy, and then fear",
+      "From joy to mourning in one day. It sounds harsh to us. God had said that nobody may look inside, and they treated it as something to be curious about. The question they ask is a good one: “Who can stand in the presence of the LORD, this holy God?” Sadly, they only want the ark to go somewhere else."
+     ]
+    ],
+    "ask": [
+     "Is God for you more like a friendly thought or like Someone to be feared, and what does this chapter add?",
+     "What has God brought back to you in an unexpected way?"
+    ],
+    "v": [
+     [
+      13,
+      "Now the people of Beth-shemesh were harvesting wheat in the valley, and when they looked up and saw the ark, they were overjoyed at the sight."
+     ],
+     [
+      20,
+      "The men of Beth-shemesh asked, “Who can stand in the presence of the LORD, this holy God? To whom should the ark go up from here?”"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Дві корови на прямій дорозі",
+    "story": "Через сім місяців филистимляни хочуть позбутися ковчега. Вони ставлять його на новий віз разом із золотими дарами і запрягають двох корів, у яких лишили вдома телят. Якщо корови все одно підуть до Ізраїля, то це була Божа рука. Корови йдуть просто туди й дорогою ревуть. Люди Бет-Шемешу жнуть пшеницю і дуже радіють. Але дехто заглядає в ковчег і гине.",
+    "main": "Ковчег повертається додому, хоча ніхто по нього не ходив. Бог Сам повертається до народу, який погано з Ним повівся. І тут вони розуміють, що з Ним не жартують.",
+    "gospel": "Розділ лишає запитання відкритим. Добра новина на нього відповідає. Ми не можемо встояти перед Богом завдяки цікавості чи добрим намірам. Можемо в Ісусі: через Його кров, тобто Його смерть за нас, ми сміливо наближаємося з очищеним серцем, якщо довіряємося Йому (Євреїв 10:19–22). Святий Бог не став менш святим. Він Сам відкрив дорогу.",
+    "step": "Стань сьогодні на коліна, якщо можеш, і помовч хвилину, перш ніж щось сказати Богові.",
+    "prayer": "Боже Святий, хто зможе стати перед Тобою? Я ставлюся до Тебе надто легковажно. Прости. Дякую, що Ти повернувся до людей, які погано повелися з Тобою. Приходжу через кров Ісуса, а не тому, що я добра людина. Дозволь бути близько до Тебе. Амінь.",
+    "points": [
+     [
+      "Дорога, якої ніхто не чекав",
+      "Дві тварини йшли всупереч своїй природі й не звернули ні праворуч, ні ліворуч. Филистимляни йшли позаду й бачили це. Бог досить ясно показав Своїм ворогам, Хто Він. Він повернув Свій ковчег так, як ніхто б не спланував."
+     ],
+     [
+      "Радість, а потім страх",
+      "Від радості до жалоби за один день. Для нас це звучить суворо. Бог сказав, що заглядати всередину не можна, а вони поставилися до цього, як до цікавинки. Запитання вони ставлять добре: «Хто зможе стати перед лицем Господа, Того Бога Святого?» Шкода лише, що хочуть вони тільки одного: щоб ковчег пішов деінде."
+     ]
+    ],
+    "ask": [
+     "Бог для тебе більше приємна думка чи Той, Кого слід боятися, і що додає цей розділ?",
+     "Що Бог несподівано повернув тобі?"
+    ],
+    "v": [
+     [
+      13,
+      "А люди Бет-Шемешу жали пшеницю в долині. І звели вони очі свої та й побачили ковчега, і зраділи, що побачили!"
+     ],
+     [
+      20,
+      "І сказали люди Бет-Шемешу: Хто зможе стати перед лицем Господа, Того Бога Святого? І до кого Він піде від нас?"
+     ]
+    ]
+   }
+  },
+  {
+   "c": 7,
+   "en": {
+    "title": "Thus far the LORD has helped us",
+    "story": "Twenty years have passed since the ark came home, and Israel mourns and longs for God. Samuel tells them: if you are coming back with all your heart, throw out the other gods. They do it, fast and say, “We have sinned.” Just then the Philistines attack. The people ask Samuel to go on praying. He offers a lamb, God answers with thunder, and the enemy runs. Samuel sets up a stone and calls it Ebenezer, “stone of help”.",
+    "main": "At a place with the same name Israel had once carried the ark into battle and lost everything. This time they bring no holy box. They bring an honest “we have sinned”, and that is when help comes.",
+    "gospel": "While Samuel was offering the lamb, God answered. Many years later John pointed to Jesus and said, “Look, the Lamb of God, who takes away the sin of the world!” (John 1:29). Because of Him God listens to people who come back. You don’t have to become clean first. Turn around, say what you have done, trust in the Lamb.",
+    "step": "Find a small stone. Write today’s date on it and put it where you will see it.",
+    "prayer": "Thus far You have helped me, Lord. I have sinned, and I want to come back. Don’t stop hearing us when the next attack comes. Thank You for the Lamb. Help me for the next piece of road. Amen.",
+    "points": [
+     [
+      "The enemy comes while they pray",
+      "You begin to put your life in order with God, and just then the next blow comes. It confuses many people. God wasn’t punishing them for praying. They were afraid and said so, and they asked for someone to pray for them. More was not needed."
+     ],
+     [
+      "A stone that says “thus far”",
+      "Samuel doesn’t say, “Now everything will always go well.” He says: up to here. The stone carries the name of a place where they had once been beaten. You may look at a year or a night and say: we have come thus far, and it wasn’t by ourselves. For the next piece of road we will ask again."
+     ]
+    ],
+    "ask": [
+     "What would have to be thrown out if you came back “with all your heart”?",
+     "Where in your life could a stone stand that says “thus far”?"
+    ],
+    "v": [
+     [
+      3,
+      "Then Samuel said to all the house of Israel, “If you are returning to the LORD with all your hearts, then rid yourselves of the foreign gods and Ashtoreths among you, prepare your hearts for the LORD, and serve Him only. And He will deliver you from the hand of the Philistines.”"
+     ],
+     [
+      12,
+      "Afterward, Samuel took a stone and set it up between Mizpah and Shen. He named it Ebenezer, saying, “Thus far the LORD has helped us.”"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Аж доти допоміг нам Господь",
+    "story": "Минуло двадцять років, відколи повернувся ковчег, і Ізраїль сумує й тужить за Богом. Самуїл каже: якщо повертаєтеся всім серцем, викиньте інших богів. Вони роблять це, постять і кажуть: «Ми згрішили». Саме тоді нападають филистимляни. Люди просять Самуїла не переставати молитися. Він приносить у жертву ягня, Бог відповідає громом, і вороги тікають. Самуїл ставить камінь і називає його Евен-Єзер, «камінь допомоги».",
+    "main": "Колись, біля місця з такою самою назвою, Ізраїль поніс у битву ковчег і втратив усе. Цього разу в них немає святої скрині. Є чесне «ми згрішили», і саме тоді приходить допомога.",
+    "gospel": "Поки Самуїл приносив у жертву ягня, Бог відповів. Через багато років Іван показав на Ісуса й назвав Його Агнцем Божим, Який бере на Себе гріх світу (Івана 1:29). Заради Нього Бог слухає тих, хто повертається. Не треба спершу очистити себе. Повернися, скажи, у чому твоя вина, і довірся Агнцеві.",
+    "step": "Знайди маленький камінець. Напиши на ньому сьогоднішню дату і поклади там, де бачитимеш.",
+    "prayer": "Аж доти допоміг мені Ти, Господи. Визнаю свій гріх і хочу повернутися. Не переставай чути нас, коли прийде наступний напад. Дякую за Агнця. Допоможи і на дальшій дорозі. Амінь.",
+    "points": [
+     [
+      "Ворог приходить під час молитви",
+      "Починаєш давати лад своєму життю з Богом, і саме тоді новий удар. Багатьох це збиває з пантелику. Бог не карав їх за молитву. Вони боялися, сказали про це і попросили, щоб хтось молився за них. Більше нічого не було потрібно."
+     ],
+     [
+      "Камінь, який каже «аж доти»",
+      "Самуїл не каже: «Тепер усе завжди буде добре». Він каже: до цього місця. Камінь носить назву місця, де їх колись розбили. Можна озирнутися на рік чи на одну ніч і сказати: ми дійшли аж доти, і не самотужки. А про наступний відтинок дороги проситимемо знову."
+     ]
+    ],
+    "ask": [
+     "Що довелося б викинути, якщо повертатися «цілим серцем»?",
+     "Де у твоєму житті міг би стояти камінь «аж доти»?"
+    ],
+    "v": [
+     [
+      3,
+      "І сказав Самуїл до всього Ізраїлевого дому, говорячи: Якщо ви цілим вашим серцем вертаєтеся до Господа, повикидайте з-поміж себе чужих богів та Астарт, і міцно прихиліть свої серця до Господа, і служіть Самому Йому, і Він спасе вас із руки филистимлян."
+     ],
+     [
+      12,
+      "І взяв Самуїл одного каменя, і поклав між Міцпою та між Шенам, та й назвав ім’я йому: Евен-Єзер. І він сказав: Аж доти допоміг нам Господь."
+     ]
+    ]
+   }
+  },
+  {
+   "c": 8,
+   "en": {
+    "title": "“We must have a king”",
+    "story": "Samuel is old, and his sons take bribes. The elders ask for a king, as other nations have. Samuel is hurt and prays. God tells him: they have rejected Me and not you. Warn them. Samuel lists what a king will take: sons, daughters, fields, a tenth of everything. The people don’t listen. “We must have a king over us.” God lets them have one.",
+    "main": "A king as such wasn’t the sin. God’s law had already spoken of one. What was wrong was the reason: they wanted to be like everybody else and to have somebody they could see to fight for them.",
+    "gospel": "Kings take. Then came the King who gave: “The Son of Man did not come to be served, but to serve, and to give His life as a ransom for many” (Mark 10:45). People rejected Him too and called for another ruler (John 19:15). He still receives those who come to Him. Give up looking for a saviour like other people have, and trust this King.",
+    "step": "Read or watch news about politicians today with one question: what am I hoping for from this person?",
+    "prayer": "Lord, You are King, and I look for one I can see. Forgive me. Protect the sons who have to run before chariots. Give us honest leaders and keep me from worshipping them. Jesus, You gave everything. Rule over me. Amen.",
+    "points": [
+     [
+      "He will take",
+      "The same word comes back again and again: take, take, take. Samuel isn’t against order in a state. He warns people who hope that one strong man will solve everything. Your sons will run in front of his chariot, he says. We read such a line differently in a time of war."
+     ],
+     [
+      "God says, “Listen to them”",
+      "It is a frightening sentence. God sometimes gives us what we insist on. He warned them, and He didn’t leave them. For Samuel He had comfort: this isn’t about you. If your work has been thrown aside, or your children go other ways, you may bring it to God as he did."
+     ]
+    ],
+    "ask": [
+     "From whom do you expect today what only God can give?",
+     "What do you want simply because others have it?"
+    ],
+    "v": [
+     [
+      7,
+      "And the LORD said to Samuel, “Listen to the voice of the people in all that they say to you. For it is not you they have rejected, but they have rejected Me as their king."
+     ],
+     [
+      19,
+      "Nevertheless, the people refused to listen to Samuel. “No!” they said. “We must have a king over us."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "«Нехай тільки цар буде над нами!»",
+    "story": "Самуїл старий, а його сини беруть хабарі. Старші просять царя, як в інших народів. Самуїлові боляче, і він молиться. Бог каже йому: вони відкинули не тебе, а Мене. Застережи їх. Самуїл перелічує, що забере цар: синів, дочок, поля, десятину від усього. Народ не слухає і вимагає царя. Бог дозволяє.",
+    "main": "Сам по собі цар гріхом не був. Божий Закон уже згадував про нього. Неправильною була причина: вони хотіли бути, як усі, і мати когось видимого, хто за них воюватиме.",
+    "gospel": "Царі забирають. А потім прийшов Цар, Який віддавав: Він прийшов не для того, щоб Йому служили, а щоб служити й віддати Своє життя на викуп за багатьох (Марка 10:45). Його теж відкинули й кричали, що хочуть іншого володаря (Івана 19:15). Та Він і досі приймає тих, хто до Нього приходить. Перестань шукати спасителя, «як у всіх», і довірся цьому Цареві.",
+    "step": "Читаючи чи дивлячись сьогодні новини про політиків, постав собі одне запитання: чого я чекаю від цієї людини?",
+    "prayer": "Господи, Ти Цар, а я шукаю такого, якого видно. Прости. Захисти синів, які мусять бігти перед колісницями. Дай нам чесних провідників і не дай мені їм поклонятися. Ісусе, Ти віддав усе. Царюй наді мною. Амінь.",
+    "points": [
+     [
+      "Він забере",
+      "Раз по раз повторюється одне: візьме, забере, братиме. Самуїл не проти порядку в державі. Він застерігає людей, які сподіваються, що одна сильна людина все вирішить. Ваші сини бігатимуть перед його колісницею, каже він. Під час війни такий рядок читається інакше."
+     ],
+     [
+      "Бог каже: «Послухай їх»",
+      "Це моторошне речення. Іноді Бог дає нам те, на чому ми наполягаємо. Він їх застеріг і не покинув. А Самуїла втішив: річ не в тобі. Якщо твою працю відкинули або діти йдуть іншою дорогою, ти можеш принести це Богові, як приніс він."
+     ]
+    ],
+    "ask": [
+     "Від кого ти сьогодні чекаєш того, що може дати тільки Бог?",
+     "Чого тобі хочеться лише тому, що це мають інші?"
+    ],
+    "v": [
+     [
+      7,
+      "І сказав Господь до Самуїла: Послухай голосу того народу щодо всього, про що він сказав тобі, бо не тобою вони погордували, але Мною погордували, щоб Я не царював над ними."
+     ],
+     [
+      19,
+      "Та народ відмовився слухати Самуїлового голосу, та й сказав: Ні, нехай тільки цар буде над нами!"
+     ]
+    ]
+   }
+  },
+  {
+   "c": 9,
+   "en": {
+    "title": "He was only looking for donkeys",
+    "story": "Kish has lost his donkeys and sends his son Saul to look for them. Saul is tall and handsome. He walks for three days and finds nothing. His servant suggests asking the man of God in the next town. On the evening before, God has told Samuel that the future king is on his way. Samuel gives Saul the best piece of meat and tells him that the donkeys have been found.",
+    "main": "Saul thinks that he is on a useless errand. God says, “I will send you a man.” Both are true at the same time. Lost animals, tired feet and a small silver coin belong to God’s plan, and nobody on the road can see it.",
+    "gospel": "Saul looked for donkeys and didn’t find them. Jesus told of a shepherd who goes after one lost sheep until he finds it (Luke 15:4–7). He came to seek people who had walked away from God. Perhaps you came to this page for quite another reason. He may be nearer than you thought. Turn to Him; He knows what is on your heart.",
+    "step": "When something delays you today, use the time for one short prayer: “Lord, what do You want here?”",
+    "prayer": "Lord, I am tired of walking and finding nothing. You see the whole road. Thank You that our cry reaches You. Lead me through ordinary things to You. Thank You for Jesus, who looks for the lost. Amen.",
+    "points": [
+     [
+      "Days that seem wasted",
+      "Three days of walking and no donkeys. We have such weeks too, with queues, offices and closed doors. The chapter doesn’t promise that a crown is waiting behind each of them. But it lets us see that God isn’t absent from ordinary, annoying roads."
+     ],
+     [
+      "God heard the cry",
+      "Israel had asked for a king for poor reasons. Still God says, “Their cry has come to Me.” He gives them a man to save them from the Philistines. He knows our mixed motives, and He hears the distress underneath."
+     ]
+    ],
+    "ask": [
+     "What detour in your life later turned out to be important?",
+     "What are you looking for at the moment, and what might God be looking for in you?"
+    ],
+    "v": [
+     [
+      16,
+      "“At this time tomorrow I will send you a man from the land of Benjamin, and you are to anoint him leader over My people Israel; he will save them from the hand of the Philistines. For I have looked upon My people, because their cry has come to Me.”"
+     ],
+     [
+      20,
+      "As for the donkeys you lost three days ago, do not worry about them, for they have been found. And upon whom is all the desire of Israel, if not upon you and all your father’s house?”"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Він лише шукав ослиць",
+    "story": "У Кіша пропали ослиці, і він посилає на пошуки сина Саула. Саул високий і гарний. Три дні він ходить і нічого не знаходить. Слуга радить запитати Божого чоловіка в найближчому місті. А напередодні Бог сказав Самуїлові, що майбутній цар уже йде до нього. Самуїл подає Саулові найкращий шматок м’яса і каже, що ослиці знайшлися.",
+    "main": "Саул думає, що ходить даремно. Бог каже: «Пошлю до тебе чоловіка». І те, і те правда водночас. Загублена худоба, втомлені ноги й маленька срібна монета входять у Божий план, хоча ніхто на дорозі цього не бачить.",
+    "gospel": "Саул шукав ослиць і не знайшов. Ісус розповідав про пастуха, який іде по одну загублену вівцю, аж поки не знайде (Луки 15:4–7). Він прийшов шукати людей, які пішли від Бога. Може, ти на цій сторінці зовсім з іншої причини. А Він, можливо, ближче, ніж здається. Звернися до Нього, Він знає, що в тебе на серці.",
+    "step": "Коли сьогодні щось тебе затримає, використай цей час на коротку молитву: «Господи, чого Ти хочеш тут?»",
+    "prayer": "Господи, я ходжу й нічого не знаходжу, і вже немає сил. Ти бачиш усю дорогу. Дякую, що наше голосіння доходить до Тебе. Веди мене через буденне до Себе. Дякую за Ісуса, Який шукає загублених. Амінь.",
+    "points": [
+     [
+      "Дні, які здаються змарнованими",
+      "Три дні ходіння і жодної ослиці. У нас теж бувають такі тижні: черги, установи, зачинені двері. Розділ не обіцяє, що за кожними чекає корона. Але він дає побачити, що Бог є і на буденних, прикрих дорогах."
+     ],
+     [
+      "Бог почув голосіння",
+      "Ізраїль просив царя з не найкращих причин. А Бог каже: «Голосіння його дійшло до Мене». І дає чоловіка, який рятуватиме їх від филистимлян. Він знає, як перемішані наші мотиви, і чує біду під ними."
+     ]
+    ],
+    "ask": [
+     "Який гак на твоїй дорозі згодом виявився важливим?",
+     "Що ти зараз шукаєш, і чого, можливо, шукає в тобі Бог?"
+    ],
+    "v": [
+     [
+      16,
+      "Цього часу взавтра пошлю до тебе чоловіка з Веніяминового краю, і ти помажеш його на володаря над Моїм Ізраїлевим народом, і він спасе народ Мій від руки филистимлян. Я бо зглянувся на народ Мій, бо голосіння його дійшло до Мене!"
+     ],
+     [
+      20,
+      "А щодо ослиць, що пропали тобі, сьогодні вже три дні, не журися за них, бо знайшлися вони. Та для кого все пожадане в Ізраїлі? Хіба ж не для тебе та для всього дому батька твого?"
+     ]
+    ]
+   }
+  },
+  {
+   "c": 10,
+   "en": {
+    "title": "The king behind the luggage",
+    "story": "Samuel pours oil on Saul’s head: that is how a king was appointed. God gives Saul three signs on the road and another heart. Later all Israel comes together, and the lot falls on Saul. But nobody can find him. God tells them where he is: hidden among the baggage. They fetch him, and the people shout, “Long live the king!” Some despise him. He says nothing.",
+    "main": "Saul has God’s promise, the signs and the Spirit’s power for his work. And still he hides. His first public act as king is to crouch behind the bags. We can smile, because we know the place.",
+    "gospel": "Saul hid from a crown. Jesus knew what was coming for Him, and He stepped forward (John 18:4). His crown was made of thorns. Through Him God gives more than courage for a task. He promises a new heart, one that turns to Him and trusts Him (Ezekiel 36:26). Ask for it. You can ask from behind the luggage too.",
+    "step": "Come out from behind one “bag” today: answer the message, make the call, say yes or no.",
+    "prayer": "Lord, You know where I am hiding. Call me out. I don’t want only a strong evening. Give me a heart that stays with You. When people despise me, keep me from paying them back. In Jesus’ name, amen.",
+    "points": [
+     [
+      "Not a word to his uncle",
+      "At home he is asked what Samuel said. Saul tells about the donkeys and leaves out the kingdom. Perhaps it is modesty, perhaps fear. Sometimes we tell people about everything except what God has done."
+     ],
+     [
+      "Another heart for a task",
+      "“God changed Saul’s heart.” God made him able to lead. Later we will see that gifts and even strong experiences don’t yet make a person obedient to God. We shouldn’t measure our faith by a moving evening among prophets."
+     ]
+    ],
+    "ask": [
+     "What do you hide behind when God or people need you?",
+     "What has God done for you that you haven’t told anyone?"
+    ],
+    "v": [
+     [
+      6,
+      "Then the Spirit of the LORD will rush upon you, and you will prophesy with them; and you will be transformed into a different person."
+     ],
+     [
+      9,
+      "As Saul turned to leave Samuel, God changed Saul’s heart, and all the signs came to pass that day."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Цар, який заховався за речами",
+    "story": "Самуїл виливає олію на голову Саула: так ставили на царя. Бог дає Саулові в дорозі три знаки і змінює йому серце. Згодом збирається весь Ізраїль, і жереб падає на Саула. Але його не можуть знайти. Бог каже, де він: заховався між речами. Його приводять, і народ кричить: «Хай живе цар!» Дехто гордує ним. Він мовчить.",
+    "main": "Саул має Божу обіцянку, знаки і силу Духа для своєї справи. І все одно ховається. Перше, що він робить прилюдно як цар, — сидить за клунками. Можна всміхнутися, бо це місце нам знайоме.",
+    "gospel": "Саул ховався від корони. Ісус знав, що на Нього чекає, і вийшов наперед (Івана 18:4). Його корона була з терну. Через Нього Бог дає більше, ніж сміливість для справи. Він обіцяє нове серце, яке навертається до Нього й довіряється Йому (Єзекіїля 36:26). Проси про це. Просити можна й з-за клунків.",
+    "step": "Вийди сьогодні з-за одного «клунка»: дай відповідь на повідомлення, подзвони, скажи «так» або «ні».",
+    "prayer": "Господи, Ти знаєш, де я ховаюся. Виклич мене звідти. Мені потрібен не лише сильний вечір. Дай серце, яке лишиться з Тобою. Коли мною гордуватимуть, вбережи мене від помсти. В ім’я Ісуса, амінь.",
+    "points": [
+     [
+      "Дядькові ні слова",
+      "Удома питають, що сказав Самуїл. Саул розповідає про ослиць і мовчить про царство. Може, то скромність, а може, страх. Іноді ми розповідаємо людям про все, крім того, що зробив Бог."
+     ],
+     [
+      "Інше серце для справи",
+      "«Бог змінив йому серце на інше». Бог зробив його здатним провадити людей. Далі ми побачимо, що дари й навіть сильні переживання ще не роблять людину слухняною Богові. Не варто міряти віру одним зворушливим вечором серед пророків."
+     ]
+    ],
+    "ask": [
+     "За чим ти ховаєшся, коли ти потрібен або потрібна Богові чи людям?",
+     "Що Бог зробив для тебе, а ти досі нікому не кажеш?"
+    ],
+    "v": [
+     [
+      6,
+      "І злине на тебе Дух Господній, і ти будеш з ними пророкувати, і станеш іншою людиною."
+     ],
+     [
+      9,
+      "І сталося, як повернувся він, щоб іти від Самуїла, то Бог змінив йому серце на інше, а всі ті ознаки прийшли того дня."
+     ]
+    ]
+   }
+  },
+  {
+   "c": 11,
+   "en": {
+    "title": "Nobody will be put to death today",
+    "story": "Nahash, king of Ammon, surrounds the town of Jabesh. He will make peace only if he may put out everybody’s right eye. The town asks for seven days. Messengers reach Saul as he comes in from ploughing. God’s Spirit comes on him, he calls up the whole nation, and they save the town. The people want to kill those who had despised Saul. He says no.",
+    "main": "This is Saul at his best. He hears people weeping and asks why. He uses his strength for a town that can do nothing for him. And on the day of victory he gives the honour to God and lets his critics live.",
+    "gospel": "On the day of His greatest victory, the resurrection, Jesus didn’t send for those who had mocked and left Him to punish them. He sent word of peace, and forgiveness was preached first in the very city that had killed Him (Luke 24:47). That offer still stands. Whoever comes to Him, even from the side of His enemies, will not be put to death.",
+    "step": "Don’t say “I told you so” today. Do something kind for the person instead.",
+    "prayer": "Lord, hear towns that are surrounded. Awaken helpers for them. Stop those who enjoy humiliating others. And when I have won, keep me from revenge. You spared me through Jesus. Amen.",
+    "points": [
+     [
+      "The cruelty was the message",
+      "Nahash didn’t only want to win. He wanted a whole people to be ashamed. Those who treat prisoners and towns like this today are using an old method. The Bible looks at it plainly, and it says that God’s anger was awake in the one who came to help."
+     ],
+     [
+      "When you could take revenge",
+      "His opponents had just been proved wrong, and the crowd offered to kill them. Few of us can resist such a moment, even if it is only about words. Saul remembers who had really saved them. If the LORD has worked salvation today, I don’t need a private victory as well."
+     ]
+    ],
+    "ask": [
+     "Whose weeping do you hear, and have you asked why?",
+     "Whom could you spare though you have been proved right?"
+    ],
+    "v": [
+     [
+      11,
+      "The next day Saul organized the troops into three divisions, and during the morning watch they invaded the camp of the Ammonites and slaughtered them, until the hottest part of the day. And the survivors were so scattered that no two of them were left together."
+     ],
+     [
+      13,
+      "But Saul ordered, “No one shall be put to death this day, for today the LORD has worked salvation in Israel.”"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Ніхто не буде забитий цього дня",
+    "story": "Аммонітський цар Нахаш оточує місто Явеш. Мир він дасть лише за умови, що вибере кожному праве око. Місто просить сім днів. Посланці приходять до Саула, коли він вертається з поля за волами. На нього сходить Божий Дух, він підіймає весь народ, і місто врятовано. Люди хочуть убити тих, хто гордував Саулом. Він каже ні.",
+    "main": "Це Саул у свої найкращі дні. Він чує плач і питає чому. Він вживає силу заради міста, яке нічим йому не віддячить. А в день перемоги віддає честь Богові й лишає критиків живими.",
+    "gospel": "У день Своєї найбільшої перемоги, у день воскресіння, Ісус не послав покарати тих, хто глузував з Нього і покинув Його. Він послав мир, і прощення почали проповідувати саме з того міста, яке Його вбило (Луки 24:47). Ця пропозиція чинна й досі. Хто приходить до Нього, навіть із боку Його ворогів, той не загине.",
+    "step": "Не кажи сьогодні «я ж казав» чи «я ж казала». Натомість зроби цій людині щось добре.",
+    "prayer": "Господи, почуй оточені міста. Підійми для них помічників. Зупини тих, кому подобається принижувати. А коли перемога моя, вбережи мене від помсти. Ти помилував мене через Ісуса. Амінь.",
+    "points": [
+     [
+      "Жорстокість і була посланням",
+      "Нахашеві мало було перемогти. Він хотів, щоб соромно стало цілому народові. Ті, хто так поводиться з полоненими й містами сьогодні, користуються старим методом. Біблія дивиться на це прямо і каже, що гнів у того, хто прийшов на допомогу, запалив Божий Дух."
+     ],
+     [
+      "Коли можна помститися",
+      "Противники щойно осоромилися, і натовп пропонує їх убити. Мало хто встоїть у таку хвилину, навіть якщо йдеться тільки про слова. Саул пам’ятає, хто насправді врятував. Якщо спасіння сьогодні зробив Господь, то особиста перемога мені вже не потрібна."
+     ]
+    ],
+    "ask": [
+     "Чий плач ти чуєш, і чи питаєш ти чому?",
+     "Кого ти можеш помилувати, хоча правда на твоєму боці?"
+    ],
+    "v": [
+     [
+      11,
+      "І сталося назавтра, і склав Саул із народу три відділи, і вони пройшли в середину табору за ранньої сторожі, та й били Аммона аж до спекоти дня. І сталося, позосталі розбіглися, і не позосталося між ними двох разом."
+     ],
+     [
+      13,
+      "Та Саул сказав: Ніхто не буде забитий цього дня, бо Господь сьогодні зробив спасіння серед Ізраїля."
+     ]
+    ]
+   }
+  },
+  {
+   "c": 12,
+   "en": {
+    "title": "An old man says goodbye",
+    "story": "Samuel hands over the leadership. He asks everybody: have I stolen from you, cheated you, taken a bribe? No one can name anything. Then he tells them once more how often God has saved them. He calls on God, and in the dry harvest season there is thunder and rain. The people are frightened and see that it was wrong to demand a king. Samuel tells them not to be afraid and promises to go on praying for them.",
+    "main": "They have done wrong, and the king can’t be undone. What now? Samuel’s answer is for everybody who has made a decision that can’t be taken back: don’t run from God now. Follow Him from here.",
+    "gospel": "“The LORD will not abandon His people”, says Samuel, and he gives the reason: for the sake of His own name. God’s promise to Israel stands on who He is, and so does the safety of everyone who trusts in Jesus. He always lives to pray for those who come to God through Him (Romans 8:34). Even your wrong decision doesn’t end His prayer. Turn back to Him today.",
+    "step": "Choose one person you had given up on. Pray for them by name today, and again tomorrow.",
+    "prayer": "Lord, for Your great name’s sake, don’t leave us. What I decided wrongly I can’t undo. Lead me from here. Give our country people with clean hands. Jesus, thank You for praying for me. Amen.",
+    "points": [
+     [
+      "Clean hands",
+      "How many people in power could ask such a question in public? Samuel had made mistakes as a father. But he had not taken an ox from anyone. An honest life is a quiet gift to a nation, and it can be begun in a small office."
+     ],
+     [
+      "“Far be it from me to stop praying”",
+      "They have dismissed him, more or less. He could be offended. He says that to stop praying for them would be a sin. There are people we can no longer lead or change: grown children, a former friend, a country. We can still pray for them."
+     ]
+    ],
+    "ask": [
+     "Which decision can’t be undone, and what would it mean to follow God from here?",
+     "For whom have you stopped praying?"
+    ],
+    "v": [
+     [
+      22,
+      "Indeed, for the sake of His great name, the LORD will not abandon His people, because He was pleased to make you His own."
+     ],
+     [
+      23,
+      "As for me, far be it from me that I should sin against the LORD by ceasing to pray for you. And I will continue to teach you the good and right way."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Старий чоловік прощається",
+    "story": "Самуїл передає провід. Він питає всіх: чи я щось украв, когось скривдив, узяв хабар? Ніхто нічого не може назвати. Потім він ще раз нагадує, скільки разів Бог їх рятував. Він кличе до Бога, і в суху пору жнив гримить грім і йде дощ. Люди лякаються й розуміють, що неправильно було вимагати царя. Самуїл каже не боятися і обіцяє молитися за них далі.",
+    "main": "Вони вчинили зло, а царя вже не скасуєш. Що тепер? Відповідь Самуїла для кожного, хто прийняв рішення, якого не повернути: не тікай тепер від Бога. Іди за Ним звідси.",
+    "gospel": "Самуїл каже, що Господь не полишить Свого народу, і називає причину: заради Свого Імені. Божа обіцянка Ізраїлеві тримається на тому, Хто Він є, і на тому самому тримається безпека кожного, хто довіряється Ісусові. Він живе й заступається за тих, хто через Нього приходить до Бога (Римлян 8:34). Навіть твоє хибне рішення не обриває Його молитви. Повернися до Нього сьогодні.",
+    "step": "Вибери одну людину, на яку вже махнули рукою. Помолися за неї сьогодні, назвавши її ім’я, і завтра знову.",
+    "prayer": "Господи, заради Свого великого Імені не полишай нас. Хибного рішення я не можу повернути. Веди мене звідси. Дай нашій країні людей із чистими руками. Ісусе, дякую, що Ти молишся за мене. Амінь.",
+    "points": [
+     [
+      "Чисті руки",
+      "Скільки людей при владі могли б прилюдно поставити таке запитання? Як батько Самуїл помилявся. Але чужого вола він не взяв ні в кого. Чесне життя — тихий подарунок народові, і почати його можна в маленькому кабінеті."
+     ],
+     [
+      "«Не дай, Боже, щоб перестав я молитися»",
+      "Його, по суті, звільнили. Він міг би образитися. А він каже, що перестати молитися за них було б гріхом. Є люди, яких ми вже не можемо ні провадити, ні змінити: дорослі діти, колишній друг, країна. Молитися за них ми ще можемо."
+     ]
+    ],
+    "ask": [
+     "Якого рішення вже не змінити, і що означало б іти за Богом звідси?",
+     "За кого ти вже не молишся?"
+    ],
+    "v": [
+     [
+      22,
+      "Бо Господь не полишить народу Свого ради Свого великого Ймення, бо зволив Господь зробити вас народом Своїм."
+     ],
+     [
+      23,
+      "Також я, не дай мені, Боже, грішити проти Господа, щоб перестав я молитися за вас! І я буду наставляти вас на дорогу добру та просту."
+     ]
+    ]
+   }
+  },
+  {
+   "c": 13,
+   "en": {
+    "title": "He couldn’t wait any longer",
+    "story": "The Philistines come with chariots and soldiers like sand on the shore. Israel’s men hide in caves and holes. Samuel has told Saul to wait seven days for him, and then he would offer the sacrifice. The army is melting away. On the seventh day Saul does it himself. He has hardly finished when Samuel arrives and tells him that his kingdom will not last. God has looked for another man.",
+    "main": "To us it seems a small thing: a few hours, a religious ceremony. But Saul had a clear word from God, and under pressure he put his own judgment in its place. It wasn’t impatience only. He wanted God’s help without God’s say.",
+    "gospel": "God looked for “a man after His own heart”. David was such a man, and he failed too, as we will read. One came who waited and obeyed to the end, under a pressure we can’t imagine. In Gethsemane, the garden where He was arrested, Jesus said, “Yet not My will, but Yours be done” (Luke 22:42). Whoever trusts in Him is accepted because of His obedience and not because of their own strong nerves.",
+    "step": "Put off one decision you were about to make out of fear until tomorrow morning. Pray about it once before you sleep.",
+    "prayer": "Lord, waiting is hard, and my reasons are good. Hold me back when I want to run ahead of You. Be near to people hiding in cellars today. Thank You for Jesus, who obeyed for me. Amen.",
+    "points": [
+     [
+      "“I felt compelled”",
+      "Saul has three reasons, and every one is true: the men were leaving, Samuel was late, the enemy was near. Fear is good at giving us true reasons for a wrong step. When you hear yourself say, “I had no choice”, stop for a moment and look again."
+     ],
+     [
+      "No blacksmith in the land",
+      "The Philistines had made sure that Israel had no weapons. Farmers had to pay the enemy to sharpen their ploughs. It was a hopeless position, and the Bible says so. God didn’t blame the men in the caves for being afraid. He asked the king to trust Him."
+     ]
+    ],
+    "ask": [
+     "What are you waiting for that is already late?",
+     "Which “I had no choice” would you like to look at again?"
+    ],
+    "v": [
+     [
+      11,
+      "“What have you done?” Samuel asked. And Saul replied, “When I saw that the troops were deserting me, and that you did not come at the appointed time and the Philistines were gathering at Michmash,"
+     ],
+     [
+      14,
+      "But now your kingdom will not endure; the LORD has sought a man after His own heart and appointed him ruler over His people, because you have not kept the command of the LORD.”"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Чекати далі він не зміг",
+    "story": "Филистимляни приходять із колісницями й військом, як пісок над морем. Ізраїльські воїни ховаються в печерах і ямах. Самуїл велів Саулові чекати на нього сім днів, і тоді він принесе жертву. Військо розбігається. Сьомого дня Саул робить це сам. Ледве він закінчив, приходить Самуїл і каже, що його царство не встоїть. Бог знайшов Собі іншого.",
+    "main": "Нам це здається дрібницею: кілька годин, релігійний обряд. Але Саул мав ясне Боже слово і під тиском поставив на його місце власну думку. Це була не тільки нетерплячка. Він хотів Божої допомоги, але без Божого голосу.",
+    "gospel": "Бог шукав «мужа за серцем Своїм». Таким був Давид, але й він схибив, як ми ще прочитаємо. А один прийшов, чекав і слухався до кінця, під тиском, якого ми не можемо уявити. У Гефсиманії, саду, де Його заарештували, Ісус сказав: «Та проте не Моя, а Твоя нехай станеться воля» (Луки 22:42). Кожного, хто Йому довіряється, приймають за Його послух, а не за власні міцні нерви.",
+    "step": "Одне рішення, яке хочеться прийняти зі страху, відклади до завтрашнього ранку. Раз помолися про нього перед сном.",
+    "prayer": "Господи, чекати важко, а причини в мене поважні. Стримай мене, коли я хочу забігти наперед Тебе. Будь поруч із тими, хто сьогодні ховається в підвалах. Дякую за Ісуса, Який був слухняний замість мене. Амінь.",
+    "points": [
+     [
+      "«І я вирішив»",
+      "Саул має три причини, і кожна правдива: люди розбігалися, Самуїл не приходив, ворог був близько. Страх уміє давати нам правдиві причини для хибного кроку. Коли чуєш від себе: «У мене не було вибору», зупинися на хвилину і поглянь ще раз."
+     ],
+     [
+      "Жодного коваля в країні",
+      "Филистимляни подбали, щоб Ізраїль не мав зброї. Селяни мусили платити ворогові, щоб нагострити плуг. Становище було безнадійне, і Біблія так і каже. Бог не дорікав людям у печерах за страх. Від царя Він хотів довіри."
+     ]
+    ],
+    "ask": [
+     "На що ти чекаєш, а воно вже запізнюється?",
+     "На яке своє «не було вибору» варто поглянути ще раз?"
+    ],
+    "v": [
+     [
+      11,
+      "І сказав Самуїл: Що ти зробив? А Саул відказав: Бо я бачив, що народ розбігається від мене, а ти не прийшов на умовлений час тих днів. А филистимляни зібралися в Міхмаші."
+     ],
+     [
+      14,
+      "А тепер царство твоє не буде стояти, Господь пошукав Собі мужа за серцем Своїм, і Господь наказав йому бути володарем над народом Своїм, бо ти не виконав, що наказав був тобі Господь."
+     ]
+    ]
+   }
+  },
+  {
+   "c": 14,
+   "en": {
+    "title": "Two men on a cliff, and a little honey",
+    "story": "Jonathan, Saul’s son, climbs a cliff with one companion and attacks a Philistine post. God sends panic into the enemy camp, and Israel wins. But Saul has cursed every man who eats before evening. Jonathan hasn’t heard this and tastes some honey in the forest. Saul wants to put him to death for it. The soldiers refuse: he has saved Israel with God’s help. Jonathan lives.",
+    "main": "Two kinds of religion meet in one family. The son says, “Perhaps the LORD will work on our behalf”, and climbs. The father thinks up strict rules to force God’s help, and his men almost faint.",
+    "gospel": "Jonathan came near to death for breaking a rule he hadn’t known. We have broken God’s real commands, and we did know. No crowd could buy us free. God did it Himself, through Jesus (Galatians 3:13). For those who trust in Him there is no curse left, neither from God nor from strict people who like to speak in His name.",
+    "step": "Eat something sweet today and thank God for it aloud. If you can, share it with somebody tired.",
+    "prayer": "Lord, nothing can hinder You, with many or with few. Give me a friend like Jonathan’s, and make me one. Free me from rules You never made. Thank You that Jesus took the curse away. Amen.",
+    "points": [
+     [
+      "“Perhaps” is not doubt",
+      "Jonathan is sure of what God can do. He doesn’t claim to know what God will do. This is a good way to begin something frightening. And there was a friend beside him who said, “I am with you heart and soul.” Not everyone has to lead. Some give courage by coming along."
+     ],
+     [
+      "Rules that God didn’t make",
+      "Honey lay on the ground on a day when everyone was exhausted, and nobody dared to touch it. Religious people sometimes forbid what God gives. If you grew up under such commands and with threats, look at the end of this chapter. The people stood up and said: not a hair of his head will fall."
+     ]
+    ],
+    "ask": [
+     "Which rule in your life comes from people and not from God?",
+     "Whom could you tell today, “I am with you”?"
+    ],
+    "v": [
+     [
+      6,
+      "Jonathan said to the young man bearing his armor, “Come, let us cross over to the outpost of these uncircumcised men. Perhaps the LORD will work on our behalf. Nothing can hinder the LORD from saving, whether by many or by few.”"
+     ],
+     [
+      29,
+      "“My father has brought trouble to the land,” Jonathan replied. “Just look at how my eyes have brightened because I tasted a little of this honey."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Двоє на скелі і трохи меду",
+    "story": "Йонатан, Саулів син, з одним товаришем видирається на скелю і нападає на филистимську сторожу. Бог посилає у ворожий табір паніку, і Ізраїль перемагає. Але Саул прокляв кожного, хто щось з’їсть до вечора. Йонатан цього не чув і скуштував у лісі меду. Саул хоче його за це стратити. Воїни не дають: він урятував Ізраїля з Божою допомогою. Йонатан лишається живий.",
+    "main": "В одній родині зустрічаються дві релігії. Син каже: «Може Господь зробить поміч для нас», — і лізе на скелю. Батько вигадує суворі правила, щоб змусити Бога допомогти, і його люди мало не падають з ніг.",
+    "gospel": "Йонатан мало не загинув за порушення правила, якого не знав. Ми порушили справжні Божі заповіді, і ми про них знали. Жоден натовп не міг нас викупити. Бог зробив це Сам, через Ісуса (Галатів 3:13). Для тих, хто Йому довіряється, прокляття вже немає, ні від Бога, ні від суворих людей, які люблять говорити від Його імені.",
+    "step": "З’їж сьогодні щось солодке і вголос подякуй за нього Богові. Якщо можеш, поділися з кимось утомленим.",
+    "prayer": "Господи, Тобі нема перешкоди спасати через багатьох чи через небагатьох. Дай мені такого друга, як у Йонатана, і зроби таким другом мене. Звільни від правил, яких Ти не давав. Дякую, що Ісус забрав прокляття. Амінь.",
+    "points": [
+     [
+      "«Може» — це не сумнів",
+      "Йонатан певен у тому, що Бог може. Він не вдає, ніби знає, що Бог зробить. Так добре починати щось страшне. А поруч був друг, який сказав: «Ось я з тобою, куди хоче серце твоє». Не всім треба вести. Хтось додає сміливості тим, що йде поруч."
+     ],
+     [
+      "Правила, яких Бог не давав",
+      "У день, коли всі знесилені, на землі лежав мед, і ніхто не смів його торкнутися. Релігійні люди часом забороняють те, що дає Бог. Якщо твоє дитинство минуло під такими наказами й погрозами, поглянь на кінець розділу. Народ устав і сказав: не спаде волосина з голови його."
+     ]
+    ],
+    "ask": [
+     "Яке правило у твоєму житті від людей, а не від Бога?",
+     "Кому ти сьогодні можеш сказати: «Я з тобою»?"
+    ],
+    "v": [
+     [
+      6,
+      "І сказав Йонатан до слуги, свого зброєноші: Ходім, і перейдімо до сторожі тих необрізаних, може Господь зробить поміч для нас, бо Господеві нема перешкоди спасати через багатьох чи через небагатьох."
+     ],
+     [
+      29,
+      "І сказав Йонатан: Знещасливив мій батько цю землю! Подивіться но, як роз’яснилися очі мої, коли я скуштував трохи цього меду."
+     ]
+    ]
+   }
+  },
+  {
+   "c": 15,
+   "en": {
+    "title": "What is this bleating that I hear?",
+    "story": "God sends Saul against the Amalekites, a people that had attacked Israel’s weakest on the way out of Egypt and gone on killing for generations. It is to be a complete judgment. Saul carries out the part that suits him. He keeps the king alive and the best animals, and sets up a monument to himself. To Samuel he says that he has obeyed. Samuel hears the sheep. God takes the kingdom from Saul.",
+    "main": "Saul doesn’t refuse God. He edits Him. What he likes he leaves out, and then he calls it a sacrifice. Samuel says that God would rather have a listening heart than the fat of rams.",
+    "gospel": "“Obedience is better than sacrifice.” Only one Person has brought God both. Jesus said, “I have come to do Your will”, and offered Himself (Hebrews 10:7–10). Bring Him no edited report, but the bleating and all. Whoever admits the sin and trusts in Him is made clean by His sacrifice and not by a good excuse.",
+    "step": "Apologise today for one thing without a single “but”.",
+    "prayer": "God, You hear the bleating behind my pious words. I have done what suited me and called it obedience. Forgive me through Jesus, who really obeyed. Give me a listening heart. Amen.",
+    "points": [
+     [
+      "The hardest command",
+      "It included families, and we are right to be shaken. The Bible calls it God’s judgment after a very long wait. He gave it once, through a prophet, about this one people, and He is the Judge of every life. Nobody has received such an order since. Whoever claims it for his own war is lying about God."
+     ],
+     [
+      "“I have sinned, but honour me”",
+      "Saul blames the troops, then the fear of people, and at last he says, “I have sinned.” In the next breath he asks Samuel to come along so that he won’t lose face. We know this kind of apology. It worries about being seen. God isn’t fooled by it, but He is near to one who really means it."
+     ]
+    ],
+    "ask": [
+     "Which part of God’s will do you quietly leave out?",
+     "When you say sorry, what are you most afraid of losing?"
+    ],
+    "v": [
+     [
+      22,
+      "But Samuel declared: “Does the LORD delight in burnt offerings and sacrifices as much as in obedience to His voice? Behold, obedience is better than sacrifice, and attentiveness is better than the fat of rams."
+     ],
+     [
+      24,
+      "Then Saul said to Samuel, “I have sinned; I have transgressed the LORD’s commandment and your instructions, because I feared the people and obeyed their voice."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "А що це за мекання я чую?",
+    "story": "Бог посилає Саула проти амаликитян. Цей народ нападав на найслабших, коли Ізраїль виходив з Єгипту, і вбивав далі з покоління в покоління. Суд має бути повним. Саул виконує те, що йому підходить. Він лишає живим царя і найкращу худобу, а собі ставить пам’ятник. Самуїлові каже, що послухався. Самуїл чує овець. Бог забирає в Саула царство.",
+    "main": "Саул Богові не відмовляє. Він Його редагує. Що подобається, те залишає собі, а потім називає це жертвою. Самуїл каже, що Богові миліше серце, яке слухає, ніж баранячий лій.",
+    "gospel": "«Послух ліпший від жертви». Тільки одна Людина принесла Богові і те, і друге. Ісус прийшов виконати волю Отця і віддав у жертву Себе (Євреїв 10:7–10). Не неси Йому відредагованого звіту, неси все, разом із меканням. Хто визнає гріх і довіряється Йому, того очищає Його жертва, а не гарне пояснення.",
+    "step": "Попроси сьогодні пробачення за одну річ без жодного «але».",
+    "prayer": "Боже, Ти чуєш мекання за моїми побожними словами. Я роблю те, що мені зручно, і називаю це послухом. Прости мені через Ісуса, Який справді був слухняний. Дай мені серце, яке слухає. Амінь.",
+    "points": [
+     [
+      "Найважчий наказ",
+      "Він стосувався й родин, і не дивно, що нас це вражає. Біблія називає це Божим судом після дуже довгого чекання. Він дав його один раз, через пророка, про один цей народ, і Він Суддя кожного життя. Відтоді такого наказу не отримував ніхто. Хто приписує його своїй війні, той говорить про Бога неправду."
+     ],
+     [
+      "«Прогрішився я! Але вшануй мене»",
+      "Саул звинувачує військо, потім страх перед людьми і нарешті каже: «Прогрішився я». А тоді просить Самуїла піти з ним, щоб не втратити обличчя. Такі вибачення нам знайомі. Їх турбує, як це виглядає. Бога цим не обманеш, але Він близько до того, хто говорить щиро."
+     ]
+    ],
+    "ask": [
+     "Яку частину Божої волі ти тихенько оминаєш?",
+     "Що ти найбільше боїшся втратити, коли просиш пробачення?"
+    ],
+    "v": [
+     [
+      22,
+      "І сказав Самуїл: Чи жадання Господа цілопалень та жертов таке, як послух Господньому голосу? Таж послух ліпший від жертви, покірливість краща від баранячого лою!"
+     ],
+     [
+      24,
+      "І сказав Саул до Самуїла: Прогрішився я, бо переступив накази Господні та слова твої, бо я боявся народу, та послухався його голосу."
+     ]
+    ]
+   }
+  },
+  {
+   "c": 16,
+   "en": {
+    "title": "The one nobody had called in",
+    "story": "God sends Samuel to Jesse in Bethlehem to anoint a new king. The oldest son looks like one, tall and strong. God says no. Seven sons go past, and each time it is no. There is one more, the youngest, and he is with the sheep. They fetch David, and Samuel anoints him. Later Saul is tormented by a dark spirit, and David is brought to play the harp for him.",
+    "main": "God chooses the boy whom his own father forgot to mention. “Man sees the outward appearance, but the LORD sees the heart.” Even Samuel, an experienced prophet, would have got it wrong.",
+    "gospel": "From this family, from this village, came Jesus, the Son of David. He too was passed over: “He had no beauty that we should desire Him” (Isaiah 53:2). God raised Him and made Him Lord. He looks into your heart today, and He sees also what you hide. Bring it to Him and trust in Him. He doesn’t only look at hearts, He makes them new.",
+    "step": "Notice one person today whom others overlook. Say their name and ask them something.",
+    "prayer": "Lord, You see my heart, and it isn’t only beautiful. Make it new. Thank You that You call people whom nobody mentions. Help those whose minds are dark, and send them someone who stays. In Jesus’ name, amen.",
+    "points": [
+     [
+      "God’s way of looking",
+      "For anyone who is always left out, this is a comfort. For anyone who looks better than he is, it is a warning. We take photos, filter them and count the hearts. He looks at the real one. He sees what is there, and He isn’t looking away."
+     ],
+     [
+      "Music beside a dark bed",
+      "Saul’s suffering came as a judgment for him, the text says. We must not turn this around and say that of someone who is depressed. Illness needs a doctor and people who stay. But see how God lets Saul be helped: by a young man who comes, sits down and plays. Sometimes that is the whole service."
+     ]
+    ],
+    "ask": [
+     "Where have you been passed over, and what does it mean to you that God sees you?",
+     "Whom are you judging by appearance?"
+    ],
+    "v": [
+     [
+      7,
+      "But the LORD said to Samuel, “Do not consider his appearance or height, for I have rejected him; the LORD does not see as man does. For man sees the outward appearance, but the LORD sees the heart.”"
+     ],
+     [
+      12,
+      "So Jesse sent for his youngest son and brought him in. He was ruddy, with beautiful eyes and a handsome appearance. And the LORD said, “Rise and anoint him, for he is the one.”"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Той, кого не покликали",
+    "story": "Бог посилає Самуїла до Єссея у Віфлеєм помазати нового царя. Найстарший син схожий на царя, високий і сильний. Бог каже ні. Повз проходять семеро синів, і щоразу ні. Є ще один, наймолодший, він пасе овець. Приводять Давида, і Самуїл його помазує. Згодом Саула мучить темний дух, і Давида кличуть грати йому на гуслах.",
+    "main": "Бог вибирає хлопця, про якого рідний батько забув згадати. «Чоловік бо дивиться на лице, а Господь дивиться на серце». Навіть Самуїл, досвідчений пророк, помилився б.",
+    "gospel": "Із цієї родини, з цього містечка вийшов Ісус, Син Давидів. Його теж оминали: про Нього написано, що в Ньому не було вигляду, який би вабив (Ісаї 53:2). Бог воскресив Його і зробив Господом. Він сьогодні дивиться в твоє серце і бачить також те, що ти ховаєш. Принеси це Йому й довірся. Він не лише дивиться на серця, Він робить їх новими.",
+    "step": "Поміть сьогодні одну людину, яку інші не помічають. Звернися до неї на ім’я і щось запитай.",
+    "prayer": "Господи, Ти бачиш моє серце, і воно не тільки гарне. Зроби його новим. Дякую, що Ти кличеш тих, про кого ніхто не згадує. Допоможи людям, у яких темно на душі, і пошли їм когось, хто лишиться поруч. В ім’я Ісуса, амінь.",
+    "points": [
+     [
+      "Як дивиться Бог",
+      "Для того, кого завжди оминають, це втіха. Для того, хто має кращий вигляд, ніж суть, це застереження. Ми робимо фото, накладаємо фільтр і рахуємо сердечка. Він дивиться на справжнє серце. Він бачить, що там є, і не відводить очей."
+     ],
+     [
+      "Музика біля темного ліжка",
+      "Саулове страждання прийшло до нього як суд, так каже розділ. Ми не маємо права перевертати це й казати таке про людину в депресії. Хворобі потрібен лікар і люди, які лишаються поруч. Але поглянь, як Бог дозволяє допомогти Саулові: приходить юнак, сідає і грає. Іноді в цьому й полягає вся допомога."
+     ]
+    ],
+    "ask": [
+     "Де тебе оминали, і що для тебе означає, що Бог тебе бачить?",
+     "Кого ти судиш за виглядом?"
+    ],
+    "v": [
+     [
+      7,
+      "Та Господь сказав Самуїлові: Не дивись на обличчя його та на високість зросту його, бо Я відкинув його Собі! Бо Бог бачить не те, що бачить людина: чоловік бо дивиться на лице, а Господь дивиться на серце."
+     ],
+     [
+      12,
+      "І послав він, і привів його, а він рум’яний, із гарними очима та хорошого стану. А Господь сказав Самуїлові: Устань, помаж його, бо це він!"
+     ]
+    ]
+   }
+  },
+  {
+   "c": 17,
+   "en": {
+    "title": "Armour that didn’t fit",
+    "story": "For forty days the giant Goliath mocks Israel’s army, and nobody dares to fight him. David brings bread and cheese to his brothers at the front and hears the insults against God. His oldest brother scolds him. Saul offers his own armour, and David takes it off again. With a sling and one stone he strikes the giant down in God’s name.",
+    "main": "This is not first of all a story about small people who believe in themselves. David says it himself: “The battle is the LORD’s.” He is the king God has chosen, and he fights alone for a people that is trembling.",
+    "gospel": "In this story we stand less in David’s place than among the frightened soldiers on the hill. Someone had to go down for us. Jesus went down alone to meet sin and death, which we couldn’t beat. He looked weak, and He won. His victory counts for everyone who trusts in Him. Then we too can run forward, as Israel did after the giant fell.",
+    "step": "Write down one “lion or bear” from which God has saved you. Read it when fear speaks today.",
+    "prayer": "LORD of hosts, the voice down there is loud. I am one of those on the hill. Thank You that Jesus went down for me. Remind me of what You have already done. Protect those who stand at the front today. Amen.",
+    "points": [
+     [
+      "What he had learned among the sheep",
+      "Nobody had seen David with the lion and the bear. God had been with him there. Now he thinks: He who helped me then will help me today. You may look back in the same way. What has God already brought you through?"
+     ],
+     [
+      "Not in Saul’s armour",
+      "The king’s equipment was the best in the country, and David couldn’t walk in it. People often mean well and hang their own way of being strong on us. You may say politely, “I’m not used to it.” God can use the staff and the bag you really have."
+     ]
+    ],
+    "ask": [
+     "What are you hearing every morning and evening that frightens you?",
+     "Whose armour are you trying to wear?"
+    ],
+    "v": [
+     [
+      37,
+      "David added, “The LORD, who delivered me from the claws of the lion and the bear, will deliver me from the hand of this Philistine.” “Go,” said Saul, “and may the LORD be with you.”"
+     ],
+     [
+      45,
+      "But David said to the Philistine, “You come against me with sword and spear and javelin, but I come against you in the name of the LORD of Hosts, the God of the armies of Israel, whom you have defied."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Обладунок, у якому не підеш",
+    "story": "Сорок днів велетень Ґоліят глузує з Ізраїлевого війська, і ніхто не наважується з ним битися. Давид приносить братам на фронт хліб і сир і чує образи на Бога. Найстарший брат сварить його. Саул дає йому свій обладунок, але Давид його знімає. Пращею й одним каменем він в ім’я Бога валить велетня.",
+    "main": "Це насамперед не історія про маленьких людей, які повірили в себе. Давид каже сам: «Це війна Господа». Він цар, якого вибрав Бог, і він один виходить битися за народ, який тремтить.",
+    "gospel": "У цій історії наше місце радше не на місці Давида, а серед наляканих воїнів на горі. Хтось мав зійти вниз замість нас. Ісус Сам вийшов проти гріха і смерті, яких ми подолати не могли. Він здавався слабким і переміг. Його перемога зараховується кожному, хто Йому довіряється. Тоді й ми можемо бігти вперед, як Ізраїль після падіння велетня.",
+    "step": "Запиши одного «лева чи ведмедя», від якого Бог тебе врятував. Прочитай це, коли сьогодні заговорить страх.",
+    "prayer": "Господи Саваоте, голос там унизу гучний. Я серед тих, хто стоїть на горі. Дякую, що Ісус зійшов униз заради мене. Нагадуй, що Ти вже зробив. Бережи тих, хто сьогодні на фронті. Амінь.",
+    "points": [
+     [
+      "Чого він навчився біля овець",
+      "Давида з левом і ведмедем ніхто не бачив. Бог був там із ним. Тепер він думає: Хто допоміг тоді, допоможе й сьогодні. Ти теж можеш так озирнутися. Через що Бог тебе вже провів?"
+     ],
+     [
+      "Не в Сауловому обладунку",
+      "Царське спорядження було найкраще в країні, але ходити в ньому Давид не міг. Люди часто мають добрі наміри і надягають на нас свій спосіб бути сильними. Можна ввічливо сказати: «Я до такого не звик» або «Не звикла». Бог може використати ту палицю й ту торбу, які в тебе справді є."
+     ]
+    ],
+    "ask": [
+     "Що ти чуєш щоранку і щовечора, і воно тебе лякає?",
+     "Чий обладунок ти намагаєшся носити?"
+    ],
+    "v": [
+     [
+      37,
+      "І сказав Давид: Господь, що врятував мене з лапи лева та з лапи ведмедя, Він урятує мене з руки цього филистимлянина. І сказав Саул: Іди, і нехай Господь буде з тобою!"
+     ],
+     [
+      45,
+      "І сказав Давид до филистимлянина: Ти йдеш на мене з мечем і списом та ратищем, а я йду на тебе в Ім’я Господа Саваота, Бога військ Ізраїлевих, які ти зневажив."
+     ]
+    ]
+   }
+  },
+  {
+   "c": 18,
+   "en": {
+    "title": "A friend’s robe and a king’s envy",
+    "story": "Jonathan, the king’s son, loves David as himself. He gives him his robe, his sword and his bow. Women sing that Saul has killed thousands and David tens of thousands. Saul can’t forget the song. Twice he throws a spear at David. Then he tries it more cleverly and uses his daughters to send him into danger. Michal, his younger daughter, loves David, and they marry.",
+    "main": "Two people see the same gifted young man. One takes off his own robe for him. The other keeps an eye on him from that day on. Jonathan had more to lose than Saul, for he was heir to the throne.",
+    "gospel": "Jonathan gave the robe of a prince to a shepherd, because he knew whom God had chosen. Jesus did more. He gave up His glory and took our place, and those who trust in Him are clothed in His righteousness (2 Corinthians 5:21). Someone who has received that no longer needs to count the songs. You can lay down envy before the true King and be glad that He is greater.",
+    "step": "Say one honest good word today about a person you envy.",
+    "prayer": "Lord, I count what others receive. Take the spear out of my hand. Make me a friend like Jonathan. Heal those who were used by their families. Jesus, You are greater, and that makes me glad. Amen.",
+    "points": [
+     [
+      "Counting",
+      "Tens of thousands for David, and only thousands for Saul. He had won and couldn’t enjoy it, because somebody else was praised more. Envy begins with sums. It can happen between colleagues, sisters or churches. It rarely stays with sums."
+     ],
+     [
+      "Daughters as bait",
+      "Saul uses Merab and Michal as means to an end. The Bible tells it so that we see it. Even a loving father can’t be made out of a king who thinks only of his throne. If you were used by your own family, God doesn’t call that normal."
+     ]
+    ],
+    "ask": [
+     "Whose success is hard for you to bear?",
+     "Who has given you something of their own without fear of losing it?"
+    ],
+    "v": [
+     [
+      3,
+      "Then Jonathan made a covenant with David because he loved him as himself."
+     ],
+     [
+      8,
+      "And Saul was furious and resented this song. “They have ascribed tens of thousands to David,” he said, “but only thousands to me. What more can he have but the kingdom?”"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Плащ від друга і заздрість царя",
+    "story": "Йонатан, царський син, любить Давида, як душу свою. Він віддає йому свій плащ, меча й лука. Жінки співають, що Саул побив тисячі, а Давид десятки тисяч. Саул не може забути цієї пісні. Двічі він кидає в Давида списом. Потім діє хитріше: через дочок посилає його в небезпеку. Молодша, Мелхола, любить Давида, і вони одружуються.",
+    "main": "Двоє бачать того самого обдарованого юнака. Один знімає для нього власний плащ. Другий від того дня стежить за ним заздрісним оком. Йонатан міг втратити більше за Саула, бо престол мав успадкувати він.",
+    "gospel": "Йонатан віддав плащ царевича пастухові, бо знав, кого вибрав Бог. Ісус зробив більше. Він залишив Свою славу і став на наше місце, а тих, хто Йому довіряється, Бог одягає в Його праведність (2 Коринтян 5:21). Хто це отримав, тому вже не треба рахувати пісень. Можна скласти заздрість перед справжнім Царем і радіти, що Він більший.",
+    "step": "Скажи сьогодні одне чесне добре слово про людину, якій заздриш.",
+    "prayer": "Господи, я рахую, що отримують інші. Забери списа з моєї руки. Навчи мене бути таким другом, як Йонатан. Зціли тих, кого використала родина. Ісусе, Ти більший, і я цьому радію. Амінь.",
+    "points": [
+     [
+      "Лічба",
+      "«Давидові дали десятки тисяч, а мені дали тисячі». Саул переміг і не міг цьому радіти, бо когось іншого хвалили більше. Заздрість починається з арифметики. Так буває між колегами, сестрами, церквами. Арифметикою вона рідко закінчується."
+     ],
+     [
+      "Дочки як принада",
+      "Саул використовує Мерав і Мелхолу для своєї мети. Біблія розповідає про це, щоб ми побачили. Цар, який думає лише про престол, не може бути люблячим батьком. Якщо тебе використала власна родина, Бог не називає це нормальним."
+     ]
+    ],
+    "ask": [
+     "Чий успіх тобі важко терпіти?",
+     "Хто віддав тобі щось своє, не боячись це втратити?"
+    ],
+    "v": [
+     [
+      3,
+      "І склав Йонатан із Давидом умову, бо полюбив його, як душу свою."
+     ],
+     [
+      8,
+      "І дуже запалився Саулів гнів, і та річ була неприємна йому, і він сказав: Давидові дали десятки тисяч, а мені дали тисячі, йому бракує ще тільки царювання!"
+     ]
+    ]
+   }
+  },
+  {
+   "c": 19,
+   "en": {
+    "title": "Out of the window at night",
+    "story": "Saul orders his people to kill David. Jonathan talks to his father, and Saul swears that David will live. Soon the spear flies again. Michal lets her husband down from a window and puts a household idol in his bed. He flees to Samuel. Saul’s men come after him three times, then Saul himself, and each time God’s Spirit comes on them, and they can only prophesy.",
+    "main": "David is saved four times in one chapter, and each time in a different way: by a good word, by a quick step aside, by a brave wife, by God Himself. God uses all of it.",
+    "gospel": "Saul came to arrest David and lay on the ground, stripped of his royal robe. No one can stop what God has promised. Others came one night to arrest Jesus. They fell to the ground as well, and then He let Himself be taken (John 18:6). David escaped, so that the King could be born from his family. Jesus didn’t escape, so that all who trust in Him could.",
+    "step": "Save the number of one person or service you or a friend could call at night if home becomes dangerous.",
+    "prayer": "Lord, You saved David by a window. Be with people who must flee tonight. Give them open doors. Give me Jonathan’s courage to speak. Thank You that Jesus stayed for me. Amen.",
+    "points": [
+     [
+      "Good words in a dangerous house",
+      "Jonathan dares to contradict his father, politely and with facts. For a while it helps. It isn’t his fault that Saul breaks his oath. You can speak well for somebody and see it come to nothing. It was still right."
+     ],
+     [
+      "Leaving is allowed",
+      "David doesn’t stay to be hit by the third spear. He runs away at night, and the Bible doesn’t call him a coward. If somebody in your home is violent, apologises, swears that it is over and begins again, you may go. Find people who will hide you. Your safety matters to God."
+     ]
+    ],
+    "ask": [
+     "For whom should you say a good word?",
+     "From what are you still not running, though you ought to?"
+    ],
+    "v": [
+     [
+      4,
+      "Then Jonathan spoke well of David to his father Saul and said to him, “The king should not sin against his servant David; he has not sinned against you. In fact, his actions have been highly beneficial to you."
+     ],
+     [
+      10,
+      "Saul tried to pin him to the wall with his spear. But the spear struck the wall and David eluded him, ran away, and escaped that night."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Уночі через вікно",
+    "story": "Саул наказує вбити Давида. Йонатан говорить із батьком, і Саул присягає, що Давид житиме. Невдовзі спис летить знову. Мелхола спускає чоловіка через вікно, а в ліжко кладе домашнього ідола. Він тікає до Самуїла. Тричі приходять Саулові люди, потім сам Саул, і щоразу на них сходить Божий Дух, і вони можуть лише пророкувати.",
+    "main": "В одному розділі Давида врятовано чотири рази, і щоразу інакше: добрим словом, швидким кроком убік, сміливістю дружини, Самим Богом. Бог використовує все це.",
+    "gospel": "Саул прийшов схопити Давида, а лежав на землі без царських шат. Те, що пообіцяв Бог, ніхто не зупинить. Однієї ночі прийшли схопити Ісуса. Ті люди теж попадали на землю, а потім Він дозволив Себе взяти (Івана 18:6). Давид утік, і так Цар зміг народитися з його роду. Ісус не втік, щоб могли врятуватися всі, хто Йому довіряється.",
+    "step": "Збережи номер однієї людини чи служби, куди ти або хтось із друзів зможе подзвонити вночі, якщо вдома стане небезпечно.",
+    "prayer": "Господи, Ти врятував Давида через вікно. Будь із тими, хто мусить тікати цієї ночі. Відчини їм двері. Дай мені Йонатанову сміливість говорити. Дякую, що Ісус лишився заради мене. Амінь.",
+    "points": [
+     [
+      "Добрі слова в небезпечному домі",
+      "Йонатан наважується заперечити батькові, чемно і з фактами. На якийсь час це допомагає. Не його вина, що Саул ламає присягу. Можна добре заступитися за когось і побачити, що воно нічого не дало. Однаково це було правильно."
+     ],
+     [
+      "Піти дозволено",
+      "Давид не чекає на третій спис. Він тікає вночі, і Біблія не називає його боягузом. Якщо хтось удома б’є, просить вибачення, присягається, що це востаннє, і починає знову, тобі можна піти. Знайди людей, які тебе сховають. Твоя безпека важлива для Бога."
+     ]
+    ],
+    "ask": [
+     "За кого тобі варто замовити добре слово?",
+     "Від чого ти ще не тікаєш, хоча треба?"
+    ],
+    "v": [
+     [
+      4,
+      "І говорив Йонатан своєму батькові Саулові добре про Давида, і сказав йому: Нехай не згрішить цар проти раба свого, проти Давида, бо не згрішив він проти тебе, а вчинки його дуже добрі для тебе."
+     ],
+     [
+      10,
+      "А Саул хотів ударити списом у Давида, прибити його до стіни, та відхилився той перед Саулом, і він увігнав списа в стіну, а Давид утік, і був урятований тієї ночі."
+     ]
+    ]
+   }
+  },
+  {
+   "c": 20,
+   "en": {
+    "title": "Three arrows in a field",
+    "story": "David asks Jonathan what he has done wrong. Jonathan can’t believe that his father really wants murder. They agree on a sign: Jonathan will shoot arrows, and his words to a boy will tell David whether he must flee. At table Saul shouts at his son and throws the spear at him too. The next morning the arrow flies far. The two friends weep and part.",
+    "main": "“There is but a step between me and death,” says David. In this narrow place he has one person who answers, “Whatever you desire, I will do for you.” The friendship costs Jonathan his father’s favour and, in the end, his own future as king.",
+    "gospel": "Jesus told His friends, “Greater love has no one than this, that he lay down his life for his friends” (John 15:13). He did it the next day, for people who were not faithful friends to Him. He makes a covenant that holds beyond death, and whoever trusts in Him has a place at His table. No arrow drives them out.",
+    "step": "Write to one friend who is far away. Tell them that nothing between you has changed.",
+    "prayer": "Lord, there are so many goodbyes. Hold those who weep in a field or at a station. Thank You for friends. Make me loyal when it costs something. Jesus, best of friends, keep my place at Your table. Amen.",
+    "points": [
+     [
+      "The empty chair",
+      "On the second day the king asks why David’s place is empty. Many tables today have an empty chair, because somebody had to flee, is at the front or won’t come back. Jonathan got up and ate nothing. He grieved, and nobody could make it right that day."
+     ],
+     [
+      "A promise for the children too",
+      "They ask God to stand between them and between their children for ever. Years later, David will look for Jonathan’s disabled son and give him a place at his table. Loyalty is more than a feeling at a goodbye. It still counts when nobody would notice."
+     ]
+    ],
+    "ask": [
+     "To whom could you say, “Whatever you need”?",
+     "Whose empty chair hurts you?"
+    ],
+    "v": [
+     [
+      4,
+      "Then Jonathan said to David, “Whatever you desire, I will do for you.”"
+     ],
+     [
+      42,
+      "And Jonathan said to David, “Go in peace, for the two of us have sworn in the name of the LORD, saying, ‘May the LORD be a witness between you and me, and between your descendants and mine forever.’” Then David got up and departed, and Jonathan went back into the city."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Три стріли в полі",
+    "story": "Давид питає Йонатана, що він зробив не так. Йонатан не може повірити, що батько справді хоче вбити. Вони домовляються про знак: Йонатан стрілятиме з лука, а з його слів до хлопця Давид зрозуміє, чи треба тікати. За столом Саул кричить на сина і кидає списом і в нього. Наступного ранку стріла летить далеко. Друзі плачуть і розходяться.",
+    "main": "Давид каже, що між ним і смертю не більше кроку. У цьому вузькому місці в нього є одна людина, яка відповідає: «Що підкаже душа твоя, те зроблю тобі!» Ця дружба коштує Йонатанові батькової ласки, а врешті і власного майбутнього на престолі.",
+    "gospel": "Ісус сказав друзям, що немає більшої любові, ніж віддати життя за друзів (Івана 15:13). Наступного дня Він зробив це для людей, які не були Йому вірними друзями. Він укладає заповіт, який тримає й за межею смерті, і кожен, хто Йому довіряється, має місце за Його столом. Жодна стріла не прожене його звідти.",
+    "step": "Напиши другові чи подрузі, які далеко. Скажи, що між вами нічого не змінилося.",
+    "prayer": "Господи, так багато прощань. Тримай тих, хто плаче в полі чи на вокзалі. Дякую за друзів. Навчи мене бути вірною людиною, коли це чогось коштує. Ісусе, найкращий Друже, бережи моє місце за Твоїм столом. Амінь.",
+    "points": [
+     [
+      "Порожнє місце за столом",
+      "На другий день цар питає, чому місце Давида порожнє. Сьогодні за багатьма столами є порожнє місце, бо хтось мусив тікати, хтось на фронті, хтось уже не прийде. Йонатан устав і нічого не їв. Він сумував, і того дня ніхто не міг цього виправити."
+     ],
+     [
+      "Обіцянка й для дітей",
+      "Вони просять Бога бути свідком між ними і між їхніми дітьми навіки. Через багато років Давид розшукає Йонатанового сина з інвалідністю і дасть йому місце за своїм столом. Вірність — це більше, ніж почуття під час прощання. Вона важить і тоді, коли ніхто б не помітив."
+     ]
+    ],
+    "ask": [
+     "Кому ти можеш сказати: «Зроблю, що тобі треба»?",
+     "Чиє порожнє місце тобі болить?"
+    ],
+    "v": [
+     [
+      4,
+      "І сказав Йонатан до Давида: Що підкаже душа твоя, те зроблю тобі!"
+     ],
+     [
+      42,
+      "І сказав Йонатан до Давида: Іди з миром! А що присягнули ми двоє в Господнє Ім’я, говорячи: Господь нехай буде свідком між мною та між тобою, і між насінням моїм та насінням твоїм, нехай буде аж навіки! (21-1) І встав Давид і пішов, а Йонатан пішов до міста."
+     ]
+    ]
+   }
+  },
+  {
+   "c": 21,
+   "en": {
+    "title": "Holy bread for a hungry man",
+    "story": "David comes to the priest Ahimelech alone and without anything. He says that he is on a secret mission for the king, which isn’t true. The priest has only the bread from God’s table, and he gives it to him, and Goliath’s sword as well. One of Saul’s men, Doeg, is watching. David flees to the Philistines. When they recognise him, he pretends to be mad and scratches at the gate.",
+    "main": "The hero of the giant has become a refugee who lies out of fear and lets spit run down his beard. The Bible isn’t ashamed to show him like this. And in the middle of it he gets bread.",
+    "gospel": "David wasn’t saved because he behaved well here. God had promised him something and held on to him. David later wrote a psalm about this time: “This poor man called out, and the LORD heard him” (Psalm 34:6). Jesus is the Bread that God puts into the hands of people who have no right to it (John 6:35). Come hungry, tell the truth, and take Him by faith.",
+    "step": "Give someone food today, or money for it, without asking whether they deserve it.",
+    "prayer": "Lord, I am hungry, and not everything I have said was true. Forgive me. Thank You for the bread. Be with refugees who must pretend in order to live. Feed me with Jesus. Amen.",
+    "points": [
+     [
+      "The bread mattered less than the man",
+      "Only priests were meant to eat this bread. Ahimelech saw somebody hungry. Centuries later Jesus reminded strict people of this scene (Mark 2:25–26). God didn’t make His rules so that a hungry person would go away empty."
+     ],
+     [
+      "A lie that seemed necessary",
+      "We understand David’s fear. But the priest didn’t know what he was getting into, and Doeg stood there listening. The next chapter shows what followed. A lie told to save ourselves can become a danger for someone who meant well."
+     ]
+    ],
+    "ask": [
+     "What have fear and flight brought out in you that you are ashamed of?",
+     "Who near you is hungry and needs bread more than rules?"
+    ],
+    "v": [
+     [
+      3,
+      "Now then, what do you have on hand? Give me five loaves of bread, or whatever can be found.”"
+     ],
+     [
+      6,
+      "So the priest gave him the consecrated bread, since there was no bread there but the Bread of the Presence, which had been removed from before the LORD and replaced with hot bread on the day it was taken away."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Святий хліб для голодного",
+    "story": "Давид приходить до священника Ахімелеха сам-один і з порожніми руками. Він каже, що має таємне доручення царя, а це неправда. У священника є лише хліб з Божого столу. Він віддає його, а ще меч Ґоліята. За цим спостерігає Доеґ, Саулів чоловік. Давид тікає до филистимлян. Коли його впізнають, він прикидається божевільним і дряпає браму.",
+    "main": "Переможець велетня став утікачем, який бреше зі страху і пускає слину на бороду. Біблія не соромиться показати його таким. І посеред усього цього він отримує хліб.",
+    "gospel": "Давида врятовано не тому, що він тут добре поводився. Бог дав йому обіцянку і тримав його. Пізніше Давид написав про цей час псалом: бідний кликав, і Господь його почув (Псалом 33:7). Ісус — це Хліб, який Бог кладе в руки людям, що не мають на нього права (Івана 6:35). Прийди з голодом, скажи правду і прийми Його вірою.",
+    "step": "Дай сьогодні комусь їжу або гроші на неї, не питаючи, чи він на це заслужив.",
+    "prayer": "Господи, я голодую, і не все, що я кажу, правда. Прости мені. Дякую за хліб. Будь із біженцями, які мусять прикидатися, щоб вижити. Насити мене Ісусом. Амінь.",
+    "points": [
+     [
+      "Людина важливіша за правило",
+      "Цей хліб мали їсти тільки священники. Ахімелех побачив голодного. Через століття Ісус нагадав про це суворим людям (Марка 2:25–26). Бог не для того давав правила, щоб голодний пішов із порожніми руками."
+     ],
+     [
+      "Брехня, яка здавалася потрібною",
+      "Давидів страх зрозумілий. Але священник не знав, у що вплутується, а Доеґ стояв і слухав. Наступний розділ покаже, що з цього вийшло. Брехня, якою ми рятуємо себе, може стати небезпекою для того, хто хотів добра."
+     ]
+    ],
+    "ask": [
+     "Що страх і втеча виявили в тобі такого, чого ти соромишся?",
+     "Хто поруч голодний і потребує хліба більше, ніж правил?"
+    ],
+    "v": [
+     [
+      4,
+      "А тепер, що є в тебе під рукою? П’ять хлібів дай у мою руку, або що знайдеться."
+     ],
+     [
+      7,
+      "І дав йому священик святе, бо не було там іншого хліба, крім хлібів показних, що були зняті з-перед Господнього лиця, щоб покласти теплий хліб того дня, коли його забирають."
+     ]
+    ]
+   }
+  },
+  {
+   "c": 22,
+   "en": {
+    "title": "A cave full of tired people",
+    "story": "David hides in the cave of Adullam. His family comes to him, and then all kinds of people in trouble, about four hundred of them. He brings his parents to safety in another country. Meanwhile Saul hears from Doeg that the priest Ahimelech helped David. Saul has the priests and their town killed. His own soldiers refuse, and Doeg does it. One son, Abiathar, escapes to David.",
+    "main": "Two gatherings stand side by side. Around Saul are men with offices, a spear and suspicion. Around David are people who have debts, grief and bitter hearts. The chosen king sits in the cave.",
+    "gospel": "Tired people in debt found a captain in a cave. Jesus says, “Come to Me, all you who are weary and burdened, and I will give you rest” (Matthew 11:28). The one who seeks our life sought His first, and He gave it up and took it again. With Him you are safe. Your debts with God are paid if you come to Him in faith. You don’t need a tidy past.",
+    "step": "Take in someone today, if only for a cup of tea: someone who has lost much.",
+    "prayer": "Lord, I come with what I have: worries, debts, a bitter heart. Be my captain. Comfort those who alone survived. Give soldiers the courage to refuse an evil order. Keep me safe in Jesus. Amen.",
+    "points": [
+     [
+      "Soldiers who said no",
+      "“The king’s servants would not lift a hand to strike the priests.” It was dangerous to refuse. They could not stop the murder, and their no is written down all the same. An order doesn’t take away your conscience."
+     ],
+     [
+      "“I am responsible”",
+      "David learns what his lie has helped to set off. Saul and Doeg are guilty of the deaths. Still David doesn’t hide behind that. He says what is his, and he takes in the one who is left: stay with me, don’t be afraid. If you live on after such a thing, you may need somebody to say exactly this to you."
+     ]
+    ],
+    "ask": [
+     "What would you bring with you into the cave: distress, debt or bitterness?",
+     "To what order or wish would you have to say no?"
+    ],
+    "v": [
+     [
+      2,
+      "And all who were distressed or indebted or discontented rallied around him, and he became their leader. About four hundred men were with him."
+     ],
+     [
+      23,
+      "Stay with me; do not be afraid, for he who seeks your life is seeking mine as well. You will be safe with me.”"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Печера, повна втомлених людей",
+    "story": "Давид ховається в печері Адуллам. До нього приходить родина, а потім різні люди в біді, близько чотирьохсот. Батьків він відводить у безпечне місце в іншій країні. Тим часом Саул дізнається від Доеґа, що Давидові допоміг священник Ахімелех. Саул велить убити священників і все їхнє місто. Його воїни відмовляються, і це робить Доеґ. Один син, Евіятар, утікає до Давида.",
+    "main": "Поруч стоять два збори. Біля Саула люди з посадами, спис і підозри. Біля Давида люди з боргами, горем і гіркотою в душі. А вибраний цар сидить у печері.",
+    "gospel": "Втомлені люди з боргами знайшли собі в печері провідника. Ісус кличе до Себе всіх утомлених і обтяжених і обіцяє дати їм спокій (Матвія 11:28). Той, хто шукає нашої душі, спершу шукав Його душі, і Він її віддав і знову взяв. З Ним ти в безпеці. Твої борги перед Богом сплачено, якщо ти приходиш до Нього з вірою. Охайного минулого для цього не треба.",
+    "step": "Прийми сьогодні когось, хоча б на чашку чаю: того, хто багато втратив.",
+    "prayer": "Господи, приходжу з тим, що маю: з турботами, боргами, гіркотою в душі. Будь моїм Провідником. Потіш тих, хто вижив сам-один. Дай воїнам мужність відмовитися від злого наказу. Бережи мене в Ісусі. Амінь.",
+    "points": [
+     [
+      "Воїни, які сказали «ні»",
+      "Царські слуги не схотіли підняти руку на священників. Відмовлятися було небезпечно. Зупинити вбивство вони не змогли, а їхнє «ні» все одно записано. Наказ не забирає в тебе сумління."
+     ],
+     [
+      "«Я став причиною»",
+      "Давид дізнається, до чого призвела його брехня. Винні в цих смертях Саул і Доеґ. Але Давид за це не ховається. Він називає своє і приймає того, хто лишився: зостанься зо мною, не бійся. Якщо ти живеш далі після чогось такого, може, тобі потрібно, щоб хтось сказав саме ці слова."
+     ]
+    ],
+    "ask": [
+     "З чим ти прийдеш до цієї печери: з бідою, боргом чи гіркотою?",
+     "Якому наказу або бажанню треба сказати «ні»?"
+    ],
+    "v": [
+     [
+      2,
+      "І позбиралися до нього кожен пригноблений, і кожен, хто був задовжений, і кожен огірчений в душі, і він став над ними провідником. І було їх із ним близько чотирьох сотень люда."
+     ],
+     [
+      23,
+      "Зостанься ж зо мною, не бійся, бо той, хто шукатиме моєї душі, шукатиме й душі твоєї, та ти будеш стережений у мене."
+     ]
+    ]
+   }
+  },
+  {
+   "c": 23,
+   "en": {
+    "title": "God didn’t give him into his hand",
+    "story": "David, himself on the run, saves the town of Keilah from robbers. He asks God whether its people will hand him over to Saul. Yes, says God. So he leaves with his six hundred men. Others betray him too. Jonathan comes to him in the desert and strengthens him. In the end Saul is on one side of a mountain and David on the other. At the last moment a messenger calls Saul away.",
+    "main": "“Day after day Saul searched for him, but God would not deliver David into his hand.” That sentence stands over the whole chapter. David doesn’t see it. He sees rocks, informers and dust on the road.",
+    "gospel": "God didn’t give David into Saul’s hand. His own Son He did give into the hands of men, “for us all” (Romans 8:32). Because of that, nobody who trusts in Jesus is ever finally given up, not even when friends hand them over. In your life the messenger may not come at the last minute. But He who holds you will not let go.",
+    "step": "Send one Bible verse to someone who is tired. Add one sentence of your own.",
+    "prayer": "God, I see only the rock and hear the steps on the other side. Hold me. Warn me in time, as You warned David. Send me a Jonathan, or make me one for someone. I trust in Jesus, whom You gave for me. Amen.",
+    "points": [
+     [
+      "Helping, and no thanks for it",
+      "The people he had just rescued would have given him up. They were afraid for their town. God told him so in time, and he didn’t burn Keilah down. It hurts to help and to be left alone afterwards. The help was right, and God had asked for it."
+     ],
+     [
+      "“Strengthened his hand in God”",
+      "Jonathan can’t end the hunt. He brings no soldiers and no money, as far as we know. He reminds David of what God has said: do not be afraid, you will be king. As far as we know it was their last meeting. To strengthen someone in God is the best that a visitor can bring."
+     ]
+    ],
+    "ask": [
+     "Who has disappointed you though you helped them?",
+     "Whose hand could you strengthen, and with which word of God?"
+    ],
+    "v": [
+     [
+      14,
+      "And David stayed in the wilderness strongholds and in the hill country of the Wilderness of Ziph. Day after day Saul searched for him, but God would not deliver David into his hand."
+     ],
+     [
+      16,
+      "And Saul’s son Jonathan came to David in Horesh and strengthened his hand in God,"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Бог не дав його в руку йому",
+    "story": "Давид сам утікач, але рятує місто Кеїлу від грабіжників. Він питає Бога, чи видадуть його ці люди Саулові. Видадуть, каже Бог. Тож він іде звідти зі своїми шістьмастами. Його зраджують і інші. Йонатан приходить до нього в пустиню й підбадьорює. Нарешті Саул із одного боку гори, а Давид із другого. В останню мить посланець відкликає Саула.",
+    "main": "«А Саул шукав його повсякденно, та Бог не дав його в руку йому». Це речення стоїть над усім розділом. Давид його не бачить. Він бачить скелі, донощиків і куряву на дорозі.",
+    "gospel": "Бог не дав Давида в руку Саулові. А Свого Сина Він віддав у руки людей, за всіх нас (Римлян 8:32). Тому нікого, хто довіряється Ісусові, не покинуто остаточно, навіть якщо його видали друзі. У твоєму житті посланець може й не прийти в останню хвилину. Але Той, Хто тебе тримає, не відпустить.",
+    "step": "Надішли комусь утомленому один вірш із Біблії. Додай одне своє речення.",
+    "prayer": "Боже, я бачу лише скелю і чую кроки з другого боку. Тримай мене. Попередь мене вчасно, як Давида. Пошли мені такого друга, як Йонатан, або зроби ним мене для когось. Довіряюся Ісусові, Якого Ти віддав за мене. Амінь.",
+    "points": [
+     [
+      "Допомога без подяки",
+      "Ті, кого він щойно врятував, видали б його. Вони боялися за своє місто. Бог вчасно його попередив, і Кеїли він не спалив. Боляче допомагати, а потім лишатися самому. Але допомога була правильною, і просив про неї Бог."
+     ],
+     [
+      "«Зміцнив його на дусі в Бозі»",
+      "Йонатан не може спинити погоні. Він не приносить, наскільки відомо, ні війська, ні грошей. Він нагадує Давидові, що сказав Бог: не бійся, ти будеш царювати. Наскільки ми знаємо, це була їхня остання зустріч. Зміцнити когось у Бозі — найкраще, що може принести гість."
+     ]
+    ],
+    "ask": [
+     "Хто тебе розчарував, хоча отримав від тебе допомогу?",
+     "Чию руку ти можеш зміцнити, і яким Божим словом?"
+    ],
+    "v": [
+     [
+      14,
+      "І осівся Давид у пустині в твердинях, і осівся на горі в пустині Зіф. А Саул шукав його повсякденно, та Бог не дав його в руку йому."
+     ],
+     [
+      16,
+      "І встав Йонатан, Саулів син, і пішов до Давида до Хорешу, і зміцнив його на дусі в Бозі,"
+     ]
+    ]
+   }
+  },
+  {
+   "c": 24,
+   "en": {
+    "title": "The enemy in the same cave",
+    "story": "Saul hunts David with three thousand men. He goes into a cave to relieve himself, and David and his men are sitting in the back of it. The men whisper that God has given him his enemy. David only cuts off a corner of Saul’s robe, and even that troubles his conscience. Afterwards he calls to Saul from a distance and shows him the cloth. Saul weeps and says that David is the better man.",
+    "main": "Everything looks as if God had arranged it. His friends even have a pious sentence ready. But David knows that God has forbidden him to do this. An opportunity is not yet a command.",
+    "gospel": "“You have rewarded me with good, though I have rewarded you with evil.” What Saul says to David, we have to say to Jesus. When He was insulted, He didn’t pay it back. He handed everything over to the One who judges justly and bore our sins on the cross (1 Peter 2:23–24). Bring Him the evil you have done and the evil done to you. If you trust Him with both, you can leave the knife in its sheath.",
+    "step": "Delete one sentence today, or don’t send it, that would only have paid somebody back.",
+    "prayer": "Lord, judge between me and the one who hurts me. I give You the right to repay. Keep my conscience awake, even over a corner of cloth. Protect me from the spear. Thank You for Jesus, who repaid me with good. Amen.",
+    "points": [
+     [
+      "A corner of cloth",
+      "It would have been over in a moment: the running, the hunger, the fear. David chooses to stay a refugee rather than become a murderer. He doesn’t say that Saul is right. He says it to his face from a distance: the LORD may judge between us, but my hand will never be against you."
+     ],
+     [
+      "Distance is allowed",
+      "Saul weeps, and still David doesn’t go home with him. He goes back up to the stronghold. Forgiving, or giving up revenge, doesn’t mean going back within reach of the spear. This also isn’t a rule against courts or against defending people who are attacked. It is about my own revenge."
+     ]
+    ],
+    "ask": [
+     "Whom could you hurt just now, because you know their weak place?",
+     "What would you like to hand over to God’s judgment?"
+    ],
+    "v": [
+     [
+      6,
+      "So he said to his men, “The LORD forbid that I should do such a thing to my master, the LORD’s anointed. May I never lift my hand against him, since he is the LORD’s anointed.”"
+     ],
+     [
+      12,
+      "May the LORD judge between you and me, and may the LORD take vengeance on you, but my hand will never be against you."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Ворог у тій самій печері",
+    "story": "Саул полює на Давида з трьома тисячами людей. Він заходить у печеру за потребою, а в глибині сидять Давид і його люди. Вони шепочуть, що це Бог віддав йому ворога. Давид лише відрізає край Саулового плаща, і навіть це мучить його сумління. Потім він здалеку гукає Саула і показує йому тканину. Саул плаче і каже, що Давид кращий за нього.",
+    "main": "Усе виглядає так, ніби це влаштував Бог. Друзі вже мають напоготові побожне речення. Але Давид знає, що Бог цього не дозволив. Нагода — ще не наказ.",
+    "gospel": "Саул визнає, що Давид віддав йому добром за зло. Те, що Саул каже Давидові, ми мусимо сказати Ісусові. Коли Його ображали, Він не відплачував. Він передав усе Тому, Хто судить справедливо, і поніс наші гріхи на хрест (1 Петра 2:23–24). Принеси Йому зло, яке робиш ти, і зло, яке зробили тобі. Якщо довірити Йому і те, і друге, ніж може лишитися в піхвах.",
+    "step": "Витри сьогодні або не надсилай одне речення, яке було б тільки відплатою.",
+    "prayer": "Господи, розсуди між мною і тим, хто мене ранить. Право відплати віддаю Тобі. Нехай моє сумління не спить, навіть коли йдеться про шматок тканини. Захисти мене від списа. Дякую за Ісуса, Який віддав мені добром за зло. Амінь.",
+    "points": [
+     [
+      "Шматок тканини",
+      "За мить усе скінчилося б: утеча, голод, страх. Давид воліє лишитися втікачем, ніж стати вбивцею. Він не каже, що Саул має рацію. Він здалеку каже йому в обличчя: нехай розсудить Господь, а моя рука на тебе не підніметься."
+     ],
+     [
+      "Відстань дозволено",
+      "Саул плаче, але Давид не йде з ним додому. Він повертається у твердиню. Простити чи відмовитися від помсти не означає повернутися туди, куди долетить спис. Це й не правило проти суду чи проти захисту тих, на кого напали. Тут мова про мою особисту помсту."
+     ]
+    ],
+    "ask": [
+     "Кому ти зараз можеш зробити боляче, бо знаєш його слабке місце?",
+     "Що тобі хочеться віддати на Божий суд?"
+    ],
+    "v": [
+     [
+      7,
+      "І сказав він до своїх людей: Борони мене, Господи, щоб зробити ту річ моєму панові, Господньому помазанцеві, щоб простягнути руку свою на нього, бо він помазанець Господній!"
+     ],
+     [
+      13,
+      "Нехай розсудить Господь між мною та між тобою, і нехай пімститься Господь тобі за мене, а моя рука не буде на тобі!"
+     ]
+    ]
+   }
+  }
+ ]
+}
