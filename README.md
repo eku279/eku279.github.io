@@ -101,6 +101,8 @@ See `LICENSE`: the code is MIT, folders with their own license file follow that 
 
 Every draft page loads `/report.js`. It adds one line with a link to Instagram and one to a new GitHub issue; a tap on Instagram copies a first line that names the page. `<p data-report></p>` decides where the line goes; without it, it goes to the end of the footer. `dokazy` and `dopomoha` may not load scripts, so their links are written in `template.html`. When a page is no longer a draft, the line can stay.
 
+A report sent on GitHub wakes an AI agent, which prepares a correction for Edison to approve. It never publishes anything by itself. How it works and how to switch it off: `.github/agent/README.md`.
+
 ## Motion
 
 The home page (doors, ivy, cat), `pytannia` (tea), `koly` (stars, smoke, lit windows), `pilgrim` (stage pictures) and `growing` (four lessons) have small animations, written in CSS, SVG and canvas inside each page: no video files, no libraries. Keep three rules: nothing flashes or blinks, nothing moves behind or over text that people read, and everything stands still for people who set their device to reduce motion.

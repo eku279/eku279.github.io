@@ -1,0 +1,1 @@
+{"type":"object","additionalProperties":false,"required":["verdict","language","title","note"],"properties":{"verdict":{"type":"string","enum":["fixed","needs_edison","nothing_wrong","not_a_report"]},"language":{"type":"string","enum":["uk","en","zh"]},"title":{"type":"string"},"note":{"type":"string"}}}
