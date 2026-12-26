@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://eku279.github.io/silly/staring-contest-with-a-fish/">
+<title>Staring Contest With a Fish</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Libre+Franklin:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light;--water:#0a4a55;--deep:#062f38;--pink:#ffb59a;--ink:#0b2b32;--lemon:#ffe14d;--plum:#6b2747}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--pink);color:var(--ink);font:17px/1.5 "Libre Franklin",system-ui,sans-serif;overflow:hidden}
+#app{height:100%;display:grid;grid-template-rows:minmax(0,40%) minmax(0,1fr)}
+#stage{position:relative;overflow:hidden;background:var(--deep)}
+#view{position:absolute;inset:0;width:100%;height:100%;display:block}
+#panel{overflow-y:auto;overscroll-behavior:contain;padding:20px max(18px,4vw) 32px;outline:0}
+#panel>*{max-width:620px;margin-inline:auto}
+h1,h2{font-family:"Alfa Slab One",Rockwell,serif;font-weight:400;line-height:1.05;margin:0 auto 12px;text-wrap:balance;outline:0}
+h1{font-size:clamp(32px,6.4vw,46px)}h2{font-size:clamp(25px,4.6vw,36px)}
+p{margin:0 auto 12px}
+.kick{font-weight:800;margin-bottom:6px}
+button{font:600 17px/1.3 "Libre Franklin",system-ui,sans-serif;color:var(--ink);cursor:pointer;border:0;border-radius:10px;touch-action:manipulation}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#stage button:focus-visible{outline-color:#fff}
+.btns{display:grid;gap:10px;margin-top:16px}
+.b{min-height:52px;padding:12px 16px;text-align:left;background:#fff}
+.b small{display:block;font-weight:400;font-size:15px;line-height:1.4;margin-top:2px}
+.b.go{background:var(--water);color:#fff;text-align:center;font-size:18px}
+.b:disabled{background:#ffd2c0;color:#5d4a45;cursor:default}
+.b:active:not(:disabled){transform:translateY(2px)}
+.row{display:flex;flex-wrap:wrap;gap:6px 20px;font-weight:600;border-block:2px solid var(--ink);padding:8px 0;margin-bottom:14px}
+.paper{background:#fff;padding:18px 18px 8px;box-shadow:0 5px 0 #0b2b3233;margin-bottom:16px}
+.paper .mast{font:400 17px/1 "Alfa Slab One",Rockwell,serif;border-bottom:3px double var(--ink);padding-bottom:9px;margin-bottom:12px;text-align:center}
+.score{display:grid;gap:7px;margin:0 auto 14px}
+.score div{display:grid;grid-template-columns:84px 1fr 48px;gap:10px;align-items:center;font-weight:600;font-size:15px}
+.score i{height:14px;background:#0b2b3224;display:block}.score i b{display:block;height:100%;background:var(--plum)}
+.score span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+details{margin-top:18px}summary{font-weight:800;min-height:44px;display:flex;align-items:center;cursor:pointer}
+ul{list-style:none;padding:0;margin:0 auto}li{padding:9px 0;border-top:1px solid #0b2b3244;font-size:16px}li b{display:block}
+.no{color:#5b2c22}
+/* match */
+body.match #app{grid-template-rows:minmax(0,1fr);grid-template-columns:1fr}
+body.match #panel{display:none}
+body.match,body.match *,.hold{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.match #stage,.hold{touch-action:none}
+#hud{position:absolute;inset:0;display:none;color:#fff;flex-direction:column;padding:14px 16px 20px;pointer-events:none}
+body.match #hud{display:flex}
+#clock{font:400 44px/1 "Alfa Slab One",Rockwell,serif;font-variant-numeric:tabular-nums}
+#where{font-weight:600;font-size:15px;padding-right:60px;margin-bottom:4px;text-shadow:0 1px 3px #000a}
+#clock{text-shadow:0 2px 4px #0008}
+#wet{width:min(230px,60%);margin-top:8px;font-size:14px;font-weight:600;text-shadow:0 1px 3px #000a}
+#wet i{display:block;height:12px;background:#021a20b0;border-radius:6px;overflow:hidden;margin-top:3px}
+#wet b{display:block;height:100%;width:100%;background:#8fe9f2;border-radius:6px}
+#hint{align-self:center;margin-top:16px;background:var(--lemon);color:var(--ink);font-weight:600;padding:10px 14px;border-radius:8px;max-width:440px;text-align:center;line-height:1.35}
+#cap{align-self:center;margin-top:auto;background:#04252df0;padding:11px 15px;border-radius:8px;max-width:520px;text-align:center;line-height:1.4;min-height:48px}
+#cap b{display:block;font-size:14px;color:var(--pink)}
+#hint:empty,#cap:empty{visibility:hidden}
+#ctl{display:flex;gap:10px;margin:14px auto 0;width:min(520px,100%);pointer-events:auto}
+.hold{background:var(--lemon);color:var(--ink);min-height:84px;font-size:19px;text-align:center;flex:1;box-shadow:0 5px 0 #a98f0b;width:100%}
+.hold.on{transform:translateY(4px);box-shadow:0 1px 0 #a98f0b}
+#away{width:92px;background:#04252d;color:#fff;font-size:16px;border:2px solid #ffffff70}
+#mute{position:absolute;right:10px;top:10px;z-index:5;width:48px;height:48px;background:#04252dd0;display:grid;place-items:center;border-radius:50%}
+#mute svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#card{position:absolute;inset:0;display:none;place-items:center;padding:20px;z-index:4}
+#card.on{display:grid}
+#card>div{background:var(--pink);color:var(--ink);padding:22px 20px;max-width:440px;width:100%;border-radius:12px;box-shadow:0 8px 0 #02181d80;max-height:94%;overflow:auto}
+#card h2{font-size:28px}
+@media(min-width:800px){
+ #app{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+ #panel{padding:44px 36px;display:flex;flex-direction:column}#panel>*{width:100%;flex:none}#panel>:first-child{margin-top:auto}#panel>:last-child{margin-bottom:auto}
+ #clock{font-size:64px}
+}
+@media(max-height:560px){#hint{margin-top:4px}.hold{min-height:60px}#clock{font-size:32px}}
+</style>
+</head>
+<body>
+<div id="app">
+ <div id="stage">
+  <canvas id="view" role="img" aria-label="Bernard, a fish"></canvas>
+  <div id="hud">
+   <div id="where"></div><div id="clock">0.0</div>
+   <div id="wet">Moisture<i><b></b></i></div>
+   <div id="hint" role="status"></div>
+   <div id="cap"></div>
+   <div id="ctl"><button class="hold" id="hold" type="button">Hold to keep your eyes open</button><button id="away" type="button">Look away</button></div>
+  </div>
+  <div id="card"><div></div></div>
+  <button id="mute" type="button" aria-label="Turn sound off" aria-pressed="false"></button>
+ </div>
+ <main id="panel" tabindex="-1"></main>
+</div>
+<script>
+{
+const $=q=>document.querySelector(q), R=Math.random, pick=a=>a[Math.floor(R()*a.length)], clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- words ---------- */
+const VENUE=['Back room, Pellworth Pet and Garden','Pellworth Leisure Centre, Hall B','The Regional Conference Suite','The Grand Municipal Aquarium'];
+const ROUND=['First match','The rematch','The third meeting','The final'];
+
+const COACH={
+ chair:{name:'A folding chair',cost:0,T:0,w:0,bio:'Included with the venue. Has never lost its temper.',
+  drift:['The fish moves slightly. The chair does not, which is reassuring.','The chair has seen this before, or has seen nothing.','No advice from the corner.'],
+  low:['Your corner creaks.','The chair is with you. It is behind you, and it is with you.'],
+  talk:['There is nobody in your corner. There is a chair.','A towel is hanging on the chair. It was there already.','Somebody has come to borrow the chair. They have been asked to wait.','The chair is facing the wrong way.']},
+ tibor:{name:'Uncle Tibor',cost:30,T:5,w:.3,bio:'Forty years an angler. Knows fish well, though usually from the other side.',
+  drift:['He went left. In my day they all went left.','See that? He gave you two centimetres. Nobody gives two centimetres for free.','He is drifting. That is the oldest trick in the lake.','He is trying to look like a fish who is not trying.','Down a little. Now up a little. He is spelling something.'],
+  low:['Think of rain! Not too much rain!','Your eyes are like toast. I say it with love.','I have seen drier eyes. They were on a potato.'],
+  talk:['Stay on the eye. The other eye is on the other side, forget it.','Do not look at the castle. The castle is there to be looked at.','I brought sandwiches. Do not think about the sandwiches.','You are doing well. He is doing the same as he was.','I had a cousin who could stare. We do not see him now, he is always staring.']},
+ mirna:{name:'Mirna Plock',cost:70,T:10,w:.6,bio:'Once took a goldfish to extra time in a regional semi-final. Does not discuss it.',
+  drift:['There. Four degrees of drift. He has changed the whole match.','He is retreating in order to have somewhere to come back from.','That is the Lisbon Hover. I have only read about it.','He wants you to think that was the current. It was the current. That is how good he is.','He has moved away from the filter. Remember this. I do not know why yet.'],
+  low:['Your eyes are dry because you are winning the argument they are having.','Pain is only light that has stayed too long.','Dip the lids. A dip is not a blink. It is a comma.'],
+  talk:['Breathe through your nose. He does not even have that option.','Look at him as though he owes you a small amount of money.','Do not admire him. You may admire him on Thursday.','He has shown you everything he has. It is the one thing, and he is still showing it.','The first minute belongs to the eyes. The second belongs to the family.']},
+ quill:{name:'Dr Ansel Quill',cost:120,T:16,w:.9,bio:'Doctor of looking. Has published eleven papers on Bernard and one apology.',
+  drift:['A lateral adjustment of nine millimetres. My life’s work is now out of date.','He has rotated toward the thermometer. The literature is silent on this.','Statistically, that was a decision.','I have a graph of this. It is flat, but it is a very confident flat.','Note the pectoral fin. Now stop noting it. He saw you.'],
+  low:['Your tear film is now mostly a memory. That is a technical term.','The cornea is a proud organ. Do not let it speak to you.','You have entered what we call the crisp phase.'],
+  talk:['We have found no evidence that he is under any pressure.','In trials, nine out of ten fish did this. The tenth was a leaf.','His heart rate is steady. So is the heater’s. We may have been measuring the heater.','You are now in the top half of all people who have done this. There are two.','I must ask you not to win. The grant would end.']}
+};
+const REF=['Referee: “Legal. The lids did not meet.”','Referee: “I saw daylight. Play on.”','Referee: “That was a dip. I have measured it with a card.”'];
+const CROWD=['Someone in the crowd blinks and is quietly asked to leave.','A man in row two has been watching the heater by mistake.','The commentator has said “still” nineteen times. Each time it was correct.','The filter hums. It is the only thing in the building with any momentum.','Bernard opens his mouth, then closes it. The analysts write this down.','The interval juice is announced and then withdrawn out of respect.'];
+
+const DRILL=[
+ ['Eyelid presses','You lie on a bench and raise a very small barbell with your upper lids. Keep the lids inside the marked band.','Your eyelids are now stronger than your opinions.'],
+ ['Watching paint dry','The paint is “Calm Oatmeal”. Your trainer says the paint is not the enemy, but it is not a friend.','The paint dried first. You are told this counts.'],
+ ['Fan work','A desk fan is pointed at your face. It is set to two. Nobody has gone to three and kept their fringe.','You have made peace with the fan. It turned away first, though it does oscillate.'],
+ ['Sparring with a photograph','You stare at a framed photograph of Bernard. It is a good likeness and has a similar work rate.','You held out for a full minute. The photograph has asked for a rematch.'],
+ ['The onion','An onion is placed on a stool. Nothing is said. Both of you know why it is there.','You did not cry. The onion was sent home with a small envelope.'],
+ ['Roadwork','You run four miles at dawn with your eyes open. This is how everyone runs, but today you mean it.','You ran past the pet shop twice. He was in the window. He was already awake, or looked it.'],
+ ['Altitude','You stare from the top of a stepladder. The air is no thinner, but you can see the top of the fridge.','You come down changed, and holding a dish that had been up there since spring.'],
+ ['Sparring with a spoon','The spoon gives nothing back except you, upside down.','You beat yourself on points.'],
+ ['Total rest','You are told to do nothing for a whole day. It is the most like Bernard you have ever felt.','You have learned something. You could not say what, and nor could he.']];
+
+const TAPES=[
+ {t:'Tape 1: the early years',d:'Eleven hours of footage from a home aquarium. Bernard is small. He faces left. At hour six he is still facing left.',o:[['He is hiding a weakness on the right.','You write “RIGHT SIDE??” and underline it. There is a plant on the right side.'],['He simply prefers left.','Too simple. You put a small question mark beside it and then a larger one.'],['The tape is paused.','The tape was not paused. You let it run again from the beginning to be fair to him.']]},
+ {t:'Tape 2: the close-up',d:'A slow zoom into the left eye. You watch it nine times. On the ninth you notice there is no eyelid. There has never been an eyelid.',o:[['Start a file on this.','You put a photograph in a folder and write ANATOMY on it. The folder is thin but it changes the weight of the room.','file'],['Say nothing. It would sound like an excuse.','You close the cupboard on it. It is a gentleman’s cupboard.','respect'],['Look closer. He may have very fast ones.','You watch at quarter speed. If he has them, they are extremely fast.']]},
+ {t:'Tape 3: night footage',d:'Taken at two in the morning with the lamp off. He hangs in the same spot, eyes wide, for seven hours. He does this every night.',o:[['He trains at night.','Of course he does. While you were asleep he was out there, not blinking. You feel sick.'],['He never rests.','You write “never rests” on a card and pin it above the bed, where it stops you resting.'],['Is he all right?','A fair question. You ring the shop. They say he is fine, that is just what he does at night.','respect']]},
+ {t:'Tape 4: Bernard against a heron',d:'The heron stood at the window for forty minutes. Then the heron left. It is not known whether the heron was aware of a contest.',o:[['He broke a heron.','You watch the heron walk away. You know that walk. You have done that walk.'],['The heron had somewhere to be.','That is what they all say afterwards.'],['Study the heron’s mistakes.','Its main mistake was having legs. It gave it options.']]},
+ {t:'Tape 5: your own first match',d:'It is hard to watch. You look nervous. He looks exactly as he does in the other four tapes.',o:[['I was a different person then.','You were wearing the same jumper, but yes.'],['I would like to apologise to my family.','They have not seen it. You post them the tape by accident.'],['He was better on the day.','You say it out loud to an empty room. It is the first time it has not hurt.','respect']]}];
+
+const DROPS=[['Ordinary drops',25,'From a chemist. Tastes of nothing, though you were told not to check.'],['Reserve drops',60,'Pressed from a single raincloud on the north side of a hill.'],['Vintage drops, wet year',110,'Laid down before you had any interest in fish. Comes with a small certificate and a cork.']];
+
+const PRESS=[
+ [['You have never done this before, and he has never lost. How do you feel?',[['Confident. I have had eyes all my life.','CHALLENGER CITES “LIFETIME OF EYES”','steel'],['Honoured. He is a serious fish.','“A SERIOUS FISH,” SAYS HUMAN','respect'],['Is the tank always this close?','CHALLENGER ALARMED BY DISTANCE OF TANK','odd']]]],
+ [['Last time you blinked. Can you explain what happened?',[['My eyes closed and then opened.','BLINK CONFIRMED BY PERSON WHO DID IT','steel'],['He was the better starer. I have no complaints.','LOSER GRACIOUS, FISH INDIFFERENT','respect'],['I would describe it as a long look at my own eyelids.','CHALLENGER “WAS STILL LOOKING, TECHNICALLY”','odd']]],
+  ['Your opponent declined to answer any questions today. Is he in your head?',[['There is no room. It is full of drops.','HEAD FULL OF DROPS, CAMP CONFIRMS','steel'],['He speaks through his work.','“HE SPEAKS THROUGH HIS WORK”: A TRIBUTE','respect'],['He has been in my bathroom mirror since Tuesday.','FISH ALLEGEDLY IN MIRROR','odd']]],
+  ['Critics say this contest is pointless.',[['So is the North Pole, until you are standing on it.','CHALLENGER COMPARES FISH TO NORTH POLE','steel'],['They may be right. But he turned up, and so shall I.','BOTH PARTIES EXPECTED TO TURN UP','respect'],['Which critics? Point at them. I will look at them.','THREE CRITICS LOOKED AT','odd']]]],
+ [['You have now lost twice. What keeps you going?',[['The third one.','“THE THIRD ONE,” SAYS PERSON ON WAY TO THIRD ONE','steel'],['I think he has things to teach me, and he is not in a hurry.','STUDENT PRAISES PATIENCE OF FISH','respect'],['I left my coat at the last venue.','COAT REMAINS KEY MOTIVATION','odd']]],
+  ['Will you change anything about your approach?',[['Fewer blinks. Ideally none.','NEW TACTIC: “NONE”','steel'],['I shall thank him first this time.','FISH TO BE THANKED','respect'],['I will be wearing the other jumper.','JUMPER CHANGE STUNS CAMP','odd']]],
+  ['Your family were seen leaving the leisure centre early.',[['They were beating the traffic.','TRAFFIC BEATEN; FISH NOT','steel'],['They left a card for Bernard. It was a nice card.','FAMILY SENDS CARD TO RIVAL','respect'],['Those were not my family. Mine are still in there.','FAMILY POSSIBLY STILL IN HALL B','odd']]]],
+ [['This is the last match. Win or lose, what will you remember?',[['The left eye.','“THE LEFT EYE”: A CAREER IN THREE WORDS','steel'],['The quiet. He gives you a great deal of quiet.','CHALLENGER THANKS FISH FOR QUIET','respect'],['Which bus I came on. It is the 14.','IT IS THE 14','odd']]],
+  ['If he could understand you, what would you say to him?',[['Blink.','ONE-WORD MESSAGE TO FISH: “BLINK”','steel'],['Thank you for having me.','“THANK YOU FOR HAVING ME”: SCENES','respect'],['Is it cold in there? I have always wondered.','WATER TEMPERATURE QUERY GOES UNANSWERED','odd']]],
+  ['The bookmakers have stopped taking bets. Does that bother you?',[['I only need one person to believe in me, and I have put them on the guest list.','GUEST LIST CONTAINS ONE NAME','steel'],['They know him. I know him too.','“I KNOW HIM TOO”: RIVALRY TURNS TENDER','respect'],['I had two pounds on the heater.','HEATER BACKED AT LONG ODDS','odd']]]]];
+
+const HEAD=['Local person blinks','Challenger blinks again, but later','Defeat described as “handsome”'];
+const LEAD=['A contest between a person and a fish ended last night in the usual way. The fish, Bernard, has now been undefeated since hatching.','The rematch had been called unnecessary by everyone who was asked. Those who came saw something else: the same thing, but for longer.','Hall staff turned off the vacuum cleaner to watch. By the end, two strangers were holding hands, and neither could say who had started it.'];
+const TAIL=['Asked for a comment, Bernard moved slightly toward the thermometer.','A spokesman for the fish said the fish has no spokesman.','“You could see it in the shoulders,” said a caretaker. “That was a person losing properly.”'];
+const CAUSE={
+ dry:['The end came when the challenger’s eyes, by then fully dry, closed with a faint click.','Officials confirmed there was no moisture left to compete with.','The eyes gave everything they had, which by the final seconds was nothing.'],
+ lids:['The lids dipped for a rest and met in the middle. The referee held up the card.','It was a tactical dip that went on slightly too long, as many careers do.','A dip became a blink. The line between them is thin, and it is made of eyelashes.'],
+ sneeze:['A sneeze decided it. The challenger was only half open when it arrived.','Medical staff described the sneeze as “fairly good”. It could not be survived.','The sneeze came from the left. The challenger apologised to the front row by name.'],
+ fly:['A fly sat on the challenger’s nose during the closing stages and has declined to give evidence.','The fly was still in place at the end and may be entitled to a share of the title.','The challenger refused to brush off the fly, and was undone by good manners.'],
+ away:['The challenger looked away, at a wall. Asked about the wall, they said it was a nice change.','The challenger turned aside of their own will. The wall is said to be flattered.','The challenger looked away with great calm, like someone leaving a party at the right time.']};
+const RATE=['Dignity: poor. You asked if it could be done again straight away.','Dignity: fair, with moments. You shook hands with the tank.','Dignity: considerable. You bowed, and the bow was the right length.','Dignity: remarkable.'];
+const CAMP=['You go home and look at yourself in the kettle. Then you clear the garage. This is how comebacks begin, and also how garages get cleared.','People have started nodding to you in shops. Not many people, and it is mostly the pet shop.','One more match. Somebody has painted a mural of you on the side of the chemist. The eyes are closed, but it was done from a photograph.'];
+
+const END={
+ asleep:{t:'He was asleep',hint:'In the final, stop looking.',s:'asleep',p:['You look away. It is easier than you expected. Beside the tank there is a small card on the wall. It has been beside the tank at every venue, and in four matches you have never once read it.','“Quiet please. Bernard sleeps from 6 in the evening. Fish sleep with their eyes open.”','Every match began at half past seven. Your coach reads the card twice, takes off their cap, and folds the notes into a smaller and smaller square. “Well,” they say. “He was very good at it.”','You turn the big lamp down on your way out. In the morning he will wake up as champion, and nobody will be able to tell him why.']},
+ long:{t:'The long defeat',hint:'Last almost the whole way in the final.',s:'statue',p:['You last longer than anyone has lasted against a fish who has not noticed them. When your eyes finally close, they do it slowly and together, like a shop with a good reputation.','There is no cheering. People stand. A child asks who won, and the whole row says “the fish”, kindly.','Bernard drifts two centimetres to the left. Those who know him say it was a bow. Those who know fish say nothing, and are thanked for it.','The town puts up a statue of you with your eyes open. Within a year a bird has nested on it and you are, for the first time, undefeated.']},
+ kitchen:{t:'A place by the window',hint:'Speak well of him to the press, then lose the final.',s:'kitchen',p:['You lose. Before the lights go up you walk round to his side of the glass, which is the same as your side, and tell him he deserved it.','The aquarium manager has read your interviews. She says Bernard has nobody at weekends. She says it in the voice of someone holding a form.','He lives in your kitchen now, by the window, with a view of the bins. You have breakfast with him. Each morning you look up from the toast and he is already looking.','Your record stands at 0 and 411. You have stopped counting it as a record and started counting it as breakfast.']},
+ plain:{t:'You blinked',hint:'Lose the final in the ordinary way.',s:'shop',p:['You blink. It takes a third of a second. You have done it about four hundred million times and this is the only one with a crowd.','Afterwards you find that you do not mind. The room comes back into focus. It has a nice ceiling. You had no idea.','You open a small shop selling eye drops to people with plans. When they ask whether it can be done, you say no, and then you show them the reserve bottle.','Bernard’s picture hangs over the till. He is looking at every customer, and not one of them has ever won.']},
+ sneeze:{t:'The Pellworth Amendment',hint:'Be caught by a sneeze in the final.',s:'book',p:['The sneeze arrives without warning, apart from the warning. It is described in the official report as “total”.','The federation meets for three days. In the end a new rule is written: a contestant who sneezes shall lose, but the room shall say “bless you” before the result is read out.','The rule carries your name. It is on page 40, between Spectacles and Soup.','Bernard has never sneezed. The amendment notes this, and wishes him well.']},
+ fly:{t:'The third contestant',hint:'In the final, let the fly stay to the end.',s:'fly',p:['You blink. Bernard does not. But the judges are not looking at either of you. They are looking at the fly.','It sat on the end of your nose without moving and without taking its eyes off anything, having several thousand of them. It was never registered. It had simply come in for the fruit.','After a recount the fly is placed second. You are third, in a contest for two.','There is a medal for third. It is quite small, and the fly is looking at it.']},
+ inquiry:{t:'The eyelid inquiry',hint:'Study the tapes, keep a file, and submit it before the final.',s:'inquiry',p:['You place the folder on the table. The room goes quiet. A man with a badge opens it, looks at the photograph for some time, and asks for water. Bernard, across the room, already has water.','The inquiry sits for eleven weeks. It finds that the fish has no eyelids, has never had eyelids, and did not declare this on the form. The form does not ask.','You are awarded a moral draw. On the official website a moral draw is entered as a loss, because the box only takes one letter.','The form now asks. Everyone who enters must tick “Yes, I have eyelids”. You were the first to tick it, and you did it with a steady hand.']},
+ retire:{t:'Weekends',hint:'Announce your retirement before the final.',s:'bench',p:['You say it into nine microphones, and then again into the one that was working. You will not be taking part in the final. The record will show that Bernard waited for you, though he would have been there anyway.','It counts as a defeat. It is the first one you have been able to schedule.','On Saturdays you go down to the aquarium when it opens and stand by the tank for a few minutes with your hands in your pockets. Sometimes you blink. You do it quite openly.','The girl at the desk asks if you used to be somebody. You say no, but you were once looked at for a very long time.']}
+};
+
+/* ---------- state ---------- */
+const KEY='staring-fish-1';
+let mem={found:[],run:null,best:0};
+try{mem=Object.assign(mem,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+if(!Array.isArray(mem.found))mem.found=[];
+mem.found=mem.found.filter(k=>END[k]);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(mem))}catch(e){}};
+const fresh=()=>({round:0,purse:0,train:0,drops:0,coach:'chair',tapes:0,respect:0,file:false,days:3,drill:0,log:[]});
+let S=fresh(), finalCopy=null, scene='tank', speed=1;
+const checkpoint=()=>{mem.run=JSON.parse(JSON.stringify(S));save()};
+
+/* ---------- sound ---------- */
+let ac=null,out=null,mute=false,buzz=null;
+function wake(){
+ if(ac){if(ac.state==='suspended')ac.resume().catch(()=>{});return}
+ try{
+  ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=mute?0:1;out.connect(ac.destination);
+  const n=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate),d=n.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){l+=(R()*2-1-l)*.02;d[i]=l*4*Math.min(1,i/4e3,(d.length-i)/4e3)}
+  const s=ac.createBufferSource();s.buffer=n;s.loop=true;const g=ac.createGain();g.gain.value=.05;s.connect(g).connect(out);s.start();
+ }catch(e){ac=null}
+}
+function tone(f,dur,vol=.08,type='sine',to=f,at=0){
+ if(!ac||mute)return;try{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,to),t+dur);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(out);o.start(t);o.stop(t+dur+.05)}catch(e){}
+}
+const sfx={tap:()=>tone(330,.09,.05,'triangle',260),bell:()=>{tone(880,1.4,.1);tone(1320,.9,.04)},blub:()=>{tone(180,.16,.12,'sine',420);tone(240,.14,.09,'sine',560,.13)},
+ sneeze:()=>{tone(700,.35,.09,'sawtooth',90)},lose:()=>{tone(196,.7,.09,'triangle',185);tone(147,1.4,.09,'triangle',139,.5)},good:()=>{tone(392,.3,.06,'triangle');tone(523,.5,.06,'triangle',523,.16)}};
+function fly(on){
+ if(!on){if(buzz){try{buzz.o.stop()}catch(e){}buzz=null}return}
+ if(!ac||buzz||mute)return;try{const o=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';o.frequency.value=165;g.gain.value=.018;o.connect(g).connect(out);o.start();buzz={o,g}}catch(e){}
+}
+const muteBtn=$('#mute');
+function drawMute(){muteBtn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/>'+(mute?'<path d="M17 9l5 6M22 9l-5 6"/>':'<path d="M17 8.5a5 5 0 010 7M19.5 6a9 9 0 010 12"/>')+'</svg>';muteBtn.setAttribute('aria-pressed',mute);muteBtn.setAttribute('aria-label',mute?'Turn sound on':'Turn sound off')}
+muteBtn.addEventListener('click',e=>{mute=!mute;if(!mute)wake();if(out)out.gain.value=mute?0:1;if(mute)fly(false);drawMute();e.currentTarget.blur()});
+drawMute();
+
+/* ---------- drawing ---------- */
+const cv=$('#view'),cx=cv.getContext('2d'),off=document.createElement('canvas'),ox=off.getContext('2d');
+let W=300,H=300,DPR=1,now=0;
+const sizer=new ResizeObserver(()=>{const r=$('#stage').getBoundingClientRect();if(!r.width||!r.height)return;W=r.width;H=r.height;DPR=Math.min(2,devicePixelRatio||1);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR)});
+sizer.observe($('#stage'));
+let g=cx;
+const lin=(x0,y0,x1,y1,...c)=>{const q=g.createLinearGradient(x0,y0,x1,y1);c.forEach((k,i)=>q.addColorStop(i/(c.length-1),k));return q};
+const rect=(x,y,w,h,f)=>{g.fillStyle=f;g.fillRect(x,y,w,h)};
+const rr=(x,y,w,h,r,f)=>{g.beginPath();r=Math.min(r,w/2,h/2);g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();if(f){g.fillStyle=f;g.fill()}};
+const ell=(x,y,a,b,f,rot=0)=>{g.beginPath();g.ellipse(x,y,a,b,rot,0,7);g.fillStyle=f;g.fill()};
+const path=(d,f,s,w=1)=>{const p=new Path2D(d);if(f){g.fillStyle=f;g.fill(p)}if(s){g.strokeStyle=s;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.stroke(p)}};
+const txt=(s,x,y,z,f='#0b2b32',al='center',face='"Alfa Slab One",Rockwell,serif')=>{g.font=z+'px '+face;g.textAlign=al;g.textBaseline='middle';g.fillStyle=f;g.fillText(s,x,y)};
+const at=(x,y,k,fn,rot=0)=>{g.save();g.translate(x,y);g.rotate(rot);g.scale(k,k);fn();g.restore()};
+
+/* Bernard: about 104 wide, 66 high, facing left, eye at -26,-7 */
+const BODY='M-52 3C-50-14-34-31-8-33C16-34 36-20 44-3C36 14 16 29-10 29C-34 29-49 20-52 3Z';
+function bernard(t,sleep){
+ const sw=calm?0:Math.sin(t*1.1)*.09, f2=calm?0:Math.sin(t*1.7)*.16;
+ at(42,-2,1,()=>{path('M-5-5C8-12 20-26 30-24C28-12 26-6 27 0C28 8 31 15 32 24C20 25 7 12-5 7Z','#7a2d52');path('M2-2C12-8 18-14 25-17M3 1C12 1 18 1 23 1M2 4C11 9 18 14 26 18','','#5a1d3b',1.4)},sw);
+ path('M-20-30C-12-45 8-50 26-38C24-31 24-26 27-20C12-27-6-30-20-30Z','#7a2d52');path('M-8-32C-4-38 0-42 5-43M4-31C8-36 12-39 17-40','','#5a1d3b',1.3);
+ path('M-6 27C-2 37 8 41 18 38C15 32 14 28 14 23Z','#7a2d52');
+ const p=new Path2D(BODY);g.save();g.clip(p);
+ rect(-60,-40,120,80,lin(0,-34,0,30,'#a83f62','#ff8f74','#ffc9a6'));
+ g.globalAlpha=.28;for(let r=0;r<5;r++)for(let i=0;i<7;i++){g.beginPath();g.arc(-6+i*8+(r%2)*4,-20+r*9,4.6,-.9,1.2);g.strokeStyle='#7a2d52';g.lineWidth=1.1;g.stroke()}
+ g.globalAlpha=1;path('M10-36C6-20 8 8 16 32L24 32C18 8 17-16 20-36Z','#7a2d5270');path('M28-30C25-16 26 4 31 22L36 18C32 2 32-14 34-26Z','#7a2d5270');
+ path('M-54 14C-30 34 10 34 44 6L44 40L-54 40Z','#ffffff2e');
+ path('M-46-12C-36-27-16-31 4-30C-14-27-30-22-42-8Z','#ffffff40');g.restore();
+ path('M-10-16C-4-8-4 8-10 17','','#a83f62',1.8);
+ path('M-53 6C-58 7-59 12-55 14C-49 16-41 15-38 11','#e8705f','#8a3350',1.6);path('M-53 9.4C-48 8-42 8.6-36.5 12.5','','#5a1d3b',2);
+ at(2,8,1,()=>path('M0-4C9-6 18-2 21 7C13 11 4 10-1 5Z','#c2506a','#7a2d52',1.2),f2+.2);
+ ell(-26,-7,14.5,14.5,'#7a2d52');ell(-26,-7,12.8,12.8,'#fffdf4');ell(-26.6,-6.6,8.8,8.8,'#ffd23a');ell(-26.8,-6.4,5.6,5.6,'#0a1417');ell(-29.4,-10,2.1,2.1,'#fff');ell(-23.6,-3.6,1,1,'#ffffffb0');
+}
+const PEB=Array.from({length:70},(_,i)=>[((i*61.8)%100)/100,((i*37.7)%100)/100,2+((i*13)%7)/2,i%4]);
+function plant(x,y,h,n,t,c){for(let i=0;i<n;i++){const b=x+(i-n/2)*h*.09,l=h*(.6+((i*7)%5)/10),s=calm?0:Math.sin(t*.7+i)*h*.05,dx=(i-n/2)*h*.07+s;g.beginPath();g.moveTo(b-h*.03,y);g.quadraticCurveTo(b+dx*.2-h*.05,y-l*.6,b+dx,y-l);g.quadraticCurveTo(b+dx*.4+h*.06,y-l*.5,b+h*.03,y);g.fillStyle=c[i%c.length];g.fill()}}
+function tank(t,o={}){
+ const r=o.round||0,night=r===3||o.night,k=o.k||Math.min(W/136,H/112),gy=H*(o.floor||.8);
+ rect(0,0,W,H,night?lin(0,0,0,H,'#0b4a5c','#07323f','#04222b'):lin(0,0,0,H,'#2f9a9c','#12707a','#0a4a55'));
+ const wall=['#46b0a6','#3f9fb3','#5a9fa0','#11566a'][r];g.globalAlpha=.35;
+ if(r===0){for(let i=0;i<4;i++){rr(W*(.05+i*.25),H*.06,W*.18,H*.24,4,wall);rr(W*(.05+i*.25),H*.33,W*.18,H*.16,4,wall)}}
+ if(r===1){for(let i=0;i<9;i++)rect(W*i/9,H*.1,W/20,H*.4,wall)}
+ if(r===2){for(let i=0;i<3;i++)rr(W*(.06+i*.32),H*.05,W*.25,H*.42,3,wall)}
+ if(r===3){for(let i=0;i<5;i++){ell(W*(.1+i*.2),H*.34,W*.075,H*.2,wall)}}
+ g.globalAlpha=1;
+ if(!night){g.globalAlpha=.13;for(let i=0;i<4;i++){const a=W*(.1+i*.27)+(calm?0:Math.sin(t*.3+i)*8);g.beginPath();g.moveTo(a,0);g.lineTo(a+W*.1,0);g.lineTo(a+W*.02,H);g.lineTo(a-W*.2,H);g.fillStyle='#e9fff0';g.fill()}g.globalAlpha=1}
+ plant(W*.93,gy+8,H*.55,7,t,night?['#0f5a52','#0b463f']:['#1f8f6b','#166f58','#2faa78']);plant(W*.04,gy+8,H*.36,5,t+2,night?['#0e4f4c']:['#19806a','#125f55']);
+ /* castle */
+ at(W*.2,gy+6,k*.8,()=>{const a=night?'#3d5563':'#b9c4b8',b=night?'#2c424f':'#8fa39b';rect(-13,-30,26,32,a);rect(3,-30,10,32,b);for(let i=0;i<3;i++)rect(-15+i*11,-37,8,8,i===2?b:a);path('M-6 2V-9C-6-17 6-17 6-9V2Z','#0a3a44');rect(-3,-24,4,6,'#0a3a44')});
+ const gr=lin(0,gy,0,H,night?'#4a5a58':'#e8cf9b',night?'#23383d':'#b78f64');g.beginPath();g.moveTo(0,gy+6);g.quadraticCurveTo(W*.3,gy-10,W*.55,gy+4);g.quadraticCurveTo(W*.8,gy+16,W,gy);g.lineTo(W,H);g.lineTo(0,H);g.fillStyle=gr;g.fill();
+ for(const[a,b,s,c]of PEB)ell(a*W,gy+14+b*(H-gy-10),s*1.5,s,(night?['#5d6d69','#374d52','#6d7a70','#2d4147']:['#f6e4bd','#c79a6b','#d9b07c','#fff1d2'])[c]);
+ const fx=W*(o.x||.445)+(o.dx||0)*k,fy=H*(o.y||.47)+(o.dy||0)*k+(calm?0:Math.sin(t*.8)*1.6*k);
+ g.globalAlpha=.25;ell(fx,gy+(H-gy)*.35,44*k,5*k,'#04222b');g.globalAlpha=1;
+ if(!o.nofish)at(fx,fy,k,()=>bernard(t),(o.tilt||0));
+ if(night){rect(0,0,W,H,'#03202b55')}
+ return{fx,fy,k,gy};
+}
+function room(a,b,c,fl=.72){rect(0,0,W,H*fl,a);rect(0,H*fl,W,H,b);rect(0,H*fl-4,W,7,c)}
+const box=fn=>at(W/2,H/2,Math.min(W/165,H/108),fn);
+function bowl(x,y,k,t){at(x,y,k,()=>{ell(0,25,27,4,'#0b2b3240');g.save();const p=new Path2D('M-20-24C-36-14-36 22-16 26L16 26C36 22 36-14 20-24Z');g.fillStyle='#d6f3f0';g.fill(p);g.clip(p);rect(-40,-14,80,44,lin(0,-14,0,26,'#57b9b9','#1c7f89'));rect(-40,19,80,10,'#e8cf9b');at(3,3,.47,()=>bernard(t));g.restore();g.strokeStyle='#ffffffb0';g.lineWidth=1.5;g.stroke(p);ell(0,-24,20,3.4,'#ffffff70');path('M-26-4C-27 4-25 12-21 17','','#ffffffa0',2)})}
+function mic(x,y,r,c='#1b2f36'){at(x,y,1,()=>{path('M0 0L0 24','','#53666b',2.2);rr(-4,-12,8,15,4,c);rect(-4,-3,8,2.2,'#ffe14d')},r)}
+function bottle(x,y,k,c){at(x,y,k,()=>{ell(0,1,10,2,'#0b2b3230');path('M-9 0V-19C-9-24-4-25-4-28H4C4-25 9-24 9-19V0Z','#e4fbfb');path('M-9 0V-14H9V0Z',c);rect(-9,-15,18,10,'#fff');path('M0-13C3-10 3-6 0-6C-3-6-3-10 0-13Z','#1c7f89');rr(-4,-33,8,6,1.5,'#6b2747');path('M-3-33C-3-42 3-42 3-33Z','#d25a5a')})}
+function eyeBig(open,t){ell(0,0,46,31,'#e8a184');g.save();const p=new Path2D('M-40 0C-24-27 24-27 40 0C24 24-24 24-40 0Z');g.fillStyle='#fffaf0';g.fill(p);g.clip(p);ell(0,0,16,16,'#2b8c93');ell(0,0,8,8,'#0a1417');ell(-5,-6,3.4,3.4,'#fff');
+ const y=-30+(1-open)*46;path(`M-50-50H50V${y-6}C20 ${y+8}-20 ${y+8}-50 ${y-6}Z`,'#d98a6d','#6b2747',2);g.restore();path('M-40 0C-24-27 24-27 40 0','','#6b2747',2.5);return y}
+function person(x,y,k,who){at(x,y,k,()=>{
+ const c={tibor:['#c9764f','#e9b08c','#e9e4da'],mirna:['#6b2747','#d9a07c','#2a1c22'],quill:['#f7f7f2','#a8714f','#3a3a3a']}[who];
+ path('M-28 44C-28 20-14 14 0 14C14 14 28 20 28 44Z',c[0]);path('M4 14C18 15 28 22 28 44H12Z','#00000022');rect(-6,4,12,14,c[1]);
+ if(who==='mirna'){ell(0,-14,19,20,c[2]);ell(0,-33,9,8,c[2])}
+ ell(0,-9,15,18,c[1]);
+ if(who==='tibor'){path('M-22-17C-18-34 18-34 22-17C8-21-8-21-22-17Z','#4f7a4b');path('M-25-16C-8-22 8-22 25-16C10-13-10-13-25-16Z','#3b5f3a');path('M-11 1C-5-4 5-4 11 1C8 7-8 7-11 1Z',c[2]);path('M14-25l5-6 3 7z','#d25a5a')}
+ if(who==='mirna'){path('M-15-14C-10-27 10-27 15-14C6-20-6-20-15-14Z',c[2]);path('M-4 2L5 1','','#6b2747',2);path('M-10 17L0 27L10 17','','#ffe14d',2.2);ell(0,29,4,4,'#ffe14d')}
+ if(who==='quill'){path('M-15-12C-19-34 17-36 15-12C10-22-8-24-15-12Z','#d8d8d0');path('M-4 2C-1 4 3 4 5 1','','#5a2a22',1.6);path('M-10 15L0 34L10 15','#1c7f89');}
+ ell(-6,-10,2,2.2,'#0a1417');ell(6,-10,2,2.2,'#0a1417');
+ if(who==='quill'){g.strokeStyle='#0a1417';g.lineWidth=1.6;for(const s of[-6.5,6.5]){g.beginPath();g.arc(s,-10,5.6,0,7);g.stroke()}path('M-1-10H1','','#0a1417',1.6)}
+ else path(who==='mirna'?'M-10-15L-3-13M10-15L3-13':'M-9-15H-3M3-15H9','','#4a2b22',1.6)})}
+function chair(x,y,k){at(x,y,k,()=>{path('M-14 40L14-2M14 40L-14-2','','#53666b',3);rr(-17,-34,34,18,3,'#d25a5a');path('M-14-16V0M14-16V0','','#53666b',3);rr(-18,-2,36,6,2,'#b54646');path('M4-36C10-36 14-34 14-26V-10H6V-26Z','#fff')})}
+function flyArt(k,t,land){at(0,0,k,()=>{const f=land||calm?0:Math.sin(t*60)*.3;at(0,-2,1,()=>ell(9,-7,10,4,'#dff3f3b0',-.5),f);at(0,-2,1,()=>ell(-9,-7,10,4,'#dff3f3b0',.5),-f);path('M-5 4L-12 10M0 6L-2 13M5 4L12 10','','#111c20',1.2);ell(0,1,6,8,'#22343b');ell(0,-8,5,4.4,'#22343b');ell(-3.4,-9,2.8,3,'#a4344b');ell(3.4,-9,2.8,3,'#a4344b')})}
+
+let pressBowl=0,trainOpen=.6,trainBand=.6,drillOn=false;
+const SC={
+ tank:t=>tank(t,{round:S.round}),
+ paper:t=>tank(t,{round:Math.min(2,S.round),dx:4}),
+ camp:t=>{room('#e07a5f','#5b2440','#3f152b');box(()=>{rr(-72,-44,38,46,2,'#fff');at(-53,-25,.32,()=>bernard(t));txt('0',-61,-8,9);txt('LOSSES',-45,-7,5);rr(18,-48,38,26,2,'#ffe3b8');txt('HE IS NOT',37,-39,5);txt('BLINKING NOW',37,-31,3.8);
+  path('M-30 34H40M-22 34V46M32 34V46','','#2b1020',5);rr(-32,26,74,8,3,'#0a4a55');path('M-20 26V-6M30 26V-6','','#c9d4d2',3.5);path('M-34-6H44','','#eef3f1',3);for(const s of[-32,-26,36,42])rr(s-2,-18,5,24,2,'#1b2f36');at(5,14,.36,()=>{eyeBig(.9,t)});at(64,44,1,()=>{bottle(0,0,.7,'#8fe9f2')})})},
+ train:t=>{room('#e07a5f','#5b2440','#3f152b');box(()=>{const y=v=>-30+(1-v)*46;at(-8,0,1.25,()=>{eyeBig(trainOpen,t)});
+  const Y=v=>(y(v)+4)*1.25;rr(58,Y(1)-6,12,Y(0)-Y(1)+12,6,'#3f152b');rr(55,Y(clamp(trainBand+.13)),18,Y(clamp(trainBand-.13))-Y(clamp(trainBand+.13)),4,'#ffe14d');ell(64,Y(trainOpen),7,7,Math.abs(trainOpen-trainBand)<.15?'#8fe9f2':'#fff')})},
+ shop:t=>{room('#ffd9a8','#0a4a55','#062f38',.8);box(()=>{rr(-70,-36,140,5,1,'#7a3a2a');rr(-70,12,140,6,1,'#7a3a2a');rr(-70,18,140,3,1,'#4f2218');[[-46,'#8fe9f2',1.05],[0,'#57b9b9',1.12],[46,'#ffb59a',1.2]].forEach(([x,c,k])=>bottle(x,12,k,c));for(let i=0;i<7;i++)rr(-62+i*19,-50+(i%3)*2,12,14-(i%3)*2,2,['#d25a5a','#fff','#1c7f89'][i%3]);txt('DROPS',0,33,12,'#6b2747')})},
+ coach:t=>{room('#3b8d92','#6b2747','#431329',.86);box(()=>{person(-48,8,.95,'tibor');person(2,4,1,'mirna');person(50,8,.95,'quill');rr(-86,44,172,300,2,'#431329');rr(-86,44,172,5,1,'#8d3b5e')})},
+ tape:t=>{room('#33203a','#1c1022','#120817',.8);box(()=>{rr(-54,-44,108,76,7,'#8c5a3c');rr(-54,24,108,8,3,'#5f3823');g.save();rr(-47,-38,80,58,9,'#0a4a55');g.clip();rect(-47,-38,80,58,lin(0,-38,0,20,'#7fd0c8','#2b7f86'));at(-6,-8,.62,()=>bernard(t*.4));g.globalAlpha=.16;for(let i=0;i<15;i++)rect(-47,-38+i*4,80,1.6,'#02181d');g.globalAlpha=1;txt('PLAY',-41,-31,6,'#fff','left');g.restore();ell(43,-26,5,5,'#ffe3b8');ell(43,-12,5,5,'#ffe3b8');for(let i=0;i<4;i++)rect(38,2+i*4,10,1.6,'#5f3823');path('M-34 32L-40 50M34 32L40 50','','#5f3823',5)})},
+ press:t=>{room('#1c7f89','#0a4a55','#062f38',.78);box(()=>{for(let i=0;i<5;i++)for(let j=0;j<3;j++){rr(-76+i*32,-50+j*17,24,11,2,'#ffffff1f');txt(j%2^i%2?'DROPS':'PELLWORTH',-64+i*32,-44+j*17,j%2^i%2?5:3,'#ffffff90')}
+  bowl(36,-6,1.08,t);rr(-80,20,160,34,3,'#fff');rect(-80,20,160,5,'#d8e4e2');rr(-62,30,36,12,2,'#ffb59a');txt('YOU',-44,36.4,8);rr(16,30,42,12,2,'#ffb59a');txt('BERNARD',37,36.4,7);
+  [-64,-54,-46,-38,-28].forEach((x,i)=>mic(x,4+(i%2)*3,(i-2)*-.17,i%2?'#6b2747':'#1b2f36'));at(-46,-1,.66,()=>{path('M-26 32C-26 10-12 6 0 6C12 6 26 10 26 32Z','#e07a5f');rect(-5,-2,10,12,'#e9b08c');ell(0,-14,14,17,'#e9b08c');path('M-15-14C-18-36 18-38 15-14C8-24-8-22-15-14Z','#4a2b22');ell(-5,-14,2.6,3,'#fff');ell(6,-14,2.6,3,'#fff');ell(-4.4,-14,1.4,1.6,'#0a1417');ell(6.6,-14,1.4,1.6,'#0a1417');path('M-3-3H4','','#6b2747',1.5)});mic(20,2,-.12)})},
+ asleep:t=>{const q=Math.min(W/165,H/108);tank(t,{round:3,k:q*.8,x:.74,y:.5});rect(0,0,W*.47,H,'#c8604c');rect(W*.47-6,0,10,H,'#3f152b');at(W*.235,H*.5,Math.min(W*.47/64,H/92),()=>{rr(-27,-25,58,62,2,'#00000030');rr(-29,-28,58,62,2,'#fffaf0');g.strokeStyle='#0b2b32';g.lineWidth=1;g.strokeRect(-26,-25,52,56);const f='600 ';txt('QUIET PLEASE',0,-17,5.1);const F='"Libre Franklin",sans-serif';['Bernard sleeps','from 6 in the evening.','Fish sleep with','their eyes open.'].forEach((s,i)=>txt(s,0,-5+i*8.6,5,'#0b2b32','center',F));ell(0,-34,1.8,1.8,'#ffe14d')})},
+ statue:t=>{rect(0,0,W,H,lin(0,0,0,H,'#ff9a7a','#ffd9a8'));box(()=>{ell(54,-24,14,14,'#fff3c9');path('M-90 34C-60 14-30 26 0 20C40 12 60 24 90 16V70H-90Z','#3f8f76');path('M-90 44H90V280H-90Z','#2c6f60');rr(-24,20,48,30,2,'#d7dcd6');rr(8,20,16,30,2,'#aab4b0');rr(-29,16,58,7,2,'#eef1ec');rr(-16,28,30,12,1,'#ffe14d');txt('LOOKED',-1,34.4,6);path('M-20 16C-20-4-10-8 0-8C10-8 20-4 20 16Z','#b9c2be');path('M4-8C14-6 20 0 20 16H10Z','#93a09c');ell(0,-24,15,18,'#c9d1cd');path('M4-41C18-38 18-10 4-6C12-14 12-32 4-41Z','#a3afab');ell(-5,-25,4,4.6,'#fff');ell(6,-25,4,4.6,'#fff');ell(-5,-25,1.6,1.8,'#53666b');ell(6,-25,1.6,1.8,'#53666b');path('M-4-13H5','','#7d8a86',1.6);path('M-16-40C-10-48 10-48 16-40C10-35-10-35-16-40Z','#7a4a2e');path('M-14-42L-20-46M12-43L20-47M0-46L4-51','','#7a4a2e',1.8);ell(2,-46,7,4.6,'#6b2747');ell(-5,-50,3.4,3.2,'#6b2747');path('M-8-50l-5 1 5 1.6z','#ffe14d')})},
+ kitchen:t=>{room('#ffe3b8','#b5533c','#7a2f22',.76);box(()=>{rr(-72,-46,62,56,2,'#fff');rect(-68,-42,54,48,lin(0,-42,0,6,'#8fd6e6','#fdf1c4'));path('M-68 6C-50-12-30-4-14-10V6Z','#4f9a72');rect(-42,-42,3,48,'#fff');rect(-68,-20,54,3,'#fff');bowl(30,1,1.15,t);rr(-86,30,172,9,2,'#0a4a55');rr(-86,39,172,4,1,'#062f38');rect(-120,43,240,300,'#b5533c');ell(-34,29,20,4,'#fff');path('M-48 26C-50 16-22 16-22 26Z','#d9964f','#8a5226',1.6);rr(-68,13,13,17,2,'#ffe14d');path('M-68 17C-75 17-75 26-68 26','','#ffe14d',2.6)})},
+ book:t=>{room('#6b2747','#3f152b','#2a0c1c',.82);box(()=>{path('M0-34C-18-44-48-42-66-36V32C-48 26-18 24 0 36C18 24 48 26 66 32V-36C48-42 18-44 0-34Z','#fffaf0');path('M0-34C-10-39-24-42-36-42V25C-20 25-8 30 0 36Z','#00000012');path('M0-34V36','','#0b2b3260',1.4);for(let i=0;i<8;i++)path(`M-56 ${-24+i*6}H-12`,'','#0b2b3240',1.5);txt('Page 40',26,-28,5.5);txt('Sneezing',36,-14,10);txt('Bless you',36,2,7,'#a83f62');for(let i=0;i<3;i++)path(`M14 ${12+i*5}H58`,'','#0b2b3240',1.5);path('M52-42V-20l-4-4-4 4V-41Z','#ffe14d')})},
+ fly:t=>{room('#3b8d92','#6b2747','#431329',.84);box(()=>{rr(-22,2,44,50,2,'#ffe14d');rr(-66,-12+24,44,40,2,'#fff');rr(22,20,44,34,2,'#ffb59a');txt('1',0,24,20);txt('2',-44,34,17);txt('3',44,38,15);bowl(0,-20,.8,t);at(-44,0,1.6,()=>flyArt(.9,t,1));at(44,12,1,()=>{ell(0,2,5,5,'#c98a4a','');path('M-4-3L-7-12M4-3L7-12','','#d25a5a',3)})})},
+ inquiry:t=>{room('#8a4b33','#4f2218','#33120b',.8);box(()=>{for(let i=0;i<5;i++)rr(-78+i*33,-52,26,54,2,'#743b27');rr(-80,14,160,40,3,'#5b2a1c');rect(-80,14,160,6,'#a8654a');bowl(46,-12,1,t);at(-30,8,1,()=>{rr(-28,-30,54,38,2,'#e8b85c');rr(-28,-34,22,8,2,'#e8b85c');rr(-20,-23,38,24,1,'#fff');ell(-1,-11,9,9,'#fff');at(-1,-11,.8,()=>{ell(0,0,11,11,'#7a2d52');ell(0,0,9.6,9.6,'#fffdf4');ell(0,0,6.6,6.6,'#ffd23a');ell(0,0,4,4,'#0a1417')});txt('ANATOMY',0,4.6,5.4)},-.07);txt('MORAL DRAW',0,38,11,'#ffe14d')})},
+ bench:t=>{tank(t,{round:0,k:Math.min(W/165,H/108)*.95,x:.62,y:.4,floor:.62});rect(0,H*.8,W,H,'#6b2747');rect(0,H*.79,W,6,'#3f152b');at(W*.3,H*.62,Math.min(W/165,H/108)*1.1,()=>{path('M-20 46C-22 12-12 4 0 4C12 4 22 12 20 46Z','#0b2b32');ell(0,-10,12,15,'#4a2b22');rr(-19,40,38,300,0,'#0b2b32');path('M-14 24C-18 32-14 40-8 42','','#1f444c',4)})}
+};
+
+const VEIN=Array.from({length:30},(_,i)=>{const s=i%4,p=((i*.618)%1);return{s,p,b:R()*2-1,c:R()*2-1,l:.6+R()*.5,k:.6+R()}});
+function lids(c){
+ const a=H*.56*c, sag=H*.13*(1-c*.65);
+ const skin='#7c3350';
+ g.beginPath();g.moveTo(-5,-5);g.lineTo(W+5,-5);g.lineTo(W+5,a+sag*.55-H*.02);g.quadraticCurveTo(W/2,a-sag*1.15-H*.02,-5,a+sag*.55-H*.02);g.closePath();g.fillStyle=lin(0,0,0,Math.max(40,a+sag),'#54203a',skin);g.fill();g.strokeStyle='#2a0c1c';g.lineWidth=Math.max(4,H*.011);g.stroke();
+ const b=H-H*.46*c;g.beginPath();g.moveTo(-5,H+5);g.lineTo(W+5,H+5);g.lineTo(W+5,b-sag*.3+H*.02);g.quadraticCurveTo(W/2,b+sag*.7+H*.02,-5,b-sag*.3+H*.02);g.closePath();g.fillStyle=lin(0,b-20,0,H,skin,'#54203a');g.fill();g.stroke();
+}
+function matchView(t){
+ const M=match,dry=clamp(1-M.m/100),bl=Math.pow(dry,1.7)*(1-M.c*.2);
+ const s=DPR/(1+bl*17);off.width=Math.max(24,Math.round(W*s));off.height=Math.max(24,Math.round(H*s));
+ g=ox;ox.setTransform(off.width/W,0,0,off.height/H,0,0);
+ const pan=M.pan||0;ox.save();ox.translate(-pan*W*1.1,0);
+ const P=tank(t,{round:M.r,dx:M.fx,dy:M.fy,k:Math.min(W/112,H/125),x:.53,y:.45});
+ const e=M.ev;
+ if(e&&e.k==='bubble'){const q=clamp(e.t/2.2),z=q*q,X=P.fx-50*P.k+(W/2-P.fx+50*P.k)*z,Y=P.fy+8*P.k+(H*.45-P.fy-8*P.k)*z,rad=(4+Math.min(W*.42,H*.3)*z);if(e.t<6){ell(X,Y,rad,rad,'#bff2f03d');g.lineWidth=Math.max(1.5,rad*.03);g.strokeStyle='#e8ffffb8';g.stroke();g.beginPath();g.arc(X,Y,rad*.78,3.5,4.5);g.lineWidth=rad*.07;g.strokeStyle='#ffffffa0';g.lineCap='round';g.stroke()}}
+ if(e&&e.k==='snail'){const X=W*1.2-e.t/14*W*1.4;at(X,H*.42,Math.min(W/112,H/125)*1.25,()=>{ell(3,9,25,8,'#d9b38c');ell(-20,4,6,9,'#d9b38c',-.4);path('M-22-3L-27-14M-17-4L-17-15','','#d9b38c',2.4);ell(-27,-15,2,2,'#0a1417');ell(-17,-16,2,2,'#0a1417');ell(7,-3,17,16,'#a05a3c');g.beginPath();for(let a=0;a<13;a+=.3){const q=15-a*1.1;g.lineTo(7+Math.cos(a)*q,-3+Math.sin(a)*q)}g.strokeStyle='#5f2f20';g.lineWidth=2;g.stroke()})}
+ if(pan>0){rect(W,0,W*1.6,H,'#c8604c');rect(W,0,W*.05,H,'#3f152b');rect(W,H*.8,W*1.6,H*.2,'#6b2747');at(W*1.62,H*.42,Math.min(W/80,H/120),()=>{rr(-27,-19,54,40,2,'#00000030');rr(-28,-21,54,40,2,'#fffaf0');if(M.r<3){txt('FIRE EXIT',-1,-5,7);txt('KEEP CLEAR',-1,6,5.4)}else{txt('QUIET PLEASE',-1,-10,5);for(let i=0;i<3;i++)rect(-19+i*2,-2+i*6,36-i*4,1.6,'#0b2b3290')}})}
+ ox.restore();
+ g=cx;cx.setTransform(DPR,0,0,DPR,0,0);cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';
+ cx.globalAlpha=1;cx.drawImage(off,0,0,W,H);
+ if(bl>.01){const d=.9/s*DPR;[[1,0],[-1,0],[0,1],[0,-1],[.7,.7],[-.7,.7],[.7,-.7],[-.7,-.7]].forEach(([a,b],i)=>{cx.globalAlpha=1/(i+2);cx.drawImage(off,a*d,b*d,W,H)});cx.globalAlpha=1}
+ if(dry>.05){const q=cx.createRadialGradient(W/2,H/2,Math.min(W,H)*(.62-.42*dry),W/2,H/2,Math.hypot(W,H)*.55);q.addColorStop(0,'#f2c9a000');q.addColorStop(1,`rgba(232,150,110,${dry*.72})`);cx.fillStyle=q;cx.fillRect(0,0,W,H);
+  cx.lineCap='round';for(const v of VEIN){const L=Math.min(W,H)*.52*dry*v.l;let x,y,dx,dy;if(v.s===0)[x,y,dx,dy]=[v.p*W,0,0,1];else if(v.s===1)[x,y,dx,dy]=[v.p*W,H,0,-1];else if(v.s===2)[x,y,dx,dy]=[0,v.p*H,1,0];else[x,y,dx,dy]=[W,v.p*H,-1,0];
+   cx.strokeStyle=`rgba(190,44,66,${dry*.6})`;cx.lineWidth=v.k*2.4;cx.beginPath();cx.moveTo(x,y);const mx=x+dx*L*.5+dy*L*.25*v.b,my=y+dy*L*.5+dx*L*.25*v.b,ex=x+dx*L+dy*L*.2*v.c,ey=y+dy*L+dx*L*.2*v.c;cx.quadraticCurveTo(mx,my,ex,ey);cx.moveTo(mx*.7+ex*.3,my*.7+ey*.3);cx.lineTo(mx+dx*L*.2-dy*L*.22*v.c,my+dy*L*.2-dx*L*.22*v.c);cx.stroke()}}
+ if(e&&e.k==='fly'){const q=clamp(e.t/2.4),u=1-q,a=e.t*3.4,k=Math.min(W,H)/62;let X=W/2+Math.cos(a)*W*.42*u,Y=H*.6+Math.sin(a*1.6)*H*.22*u;if(e.gone){const z=clamp((e.t-e.gone)/.8);X+=z*W*.7;Y-=z*H*.6}at(X,Y,1,()=>flyArt(k*(1.15+u*-.5),t,e.sat&&!e.gone))}
+ if(e&&e.k==='sneeze'&&!e.done&&!M.over){const q=clamp(e.t/e.len),r=Math.min(W,H)*.16;cx.beginPath();cx.arc(W/2,H*.45,r,-1.57,-1.57+6.28*q);cx.strokeStyle='#ffe14d';cx.lineWidth=7;cx.lineCap='butt';cx.stroke()}
+ lids(M.c);
+}
+
+/* ---------- match ---------- */
+let match=null,held=false;
+const hud={clock:$('#clock'),wet:$('#wet b'),hint:$('#hint'),cap:$('#cap'),where:$('#where'),hold:$('#hold')};
+const put=(el,s)=>{if(el.textContent!==s)el.textContent=s};
+const POWER=()=>{const c=COACH[S.coach];return{T:[55,72,90,110][S.round]+S.train*4+S.tapes*2+S.drops*5+c.T,D:28+S.drops*2,fall:1.25+S.train*.05+c.w*.15,warn:c.w}};
+function startMatch(){
+ fly(false);const p=POWER(),r=S.round,order=[['bubble','fly','sneeze'],['fly','bubble','sneeze','snail'],['snail','sneeze','bubble','fly'],['bubble','fly','snail','sneeze']][r],q=[];
+ let t=9,i=0;while(t<p.T+20){q.push([t+R()*2,order[i%order.length]]);i++;t+=r===0?13:14.5}
+ match={r,...p,m:100,c:1,t:0,started:false,opened:false,ev:null,q,cause:null,over:false,paused:false,fx:0,fy:0,tx:0,ty:0,driftAt:7,talkAt:2.5,capUntil:0,seen:{},ok:0,dips:0,dipping:false,ot:0,bern:0,grace:0,used:{}};
+ held=false;document.body.classList.add('match');put(hud.where,`${ROUND[r]}. ${VENUE[r]}`);put(hud.clock,'0.0');put(hud.hint,'');hud.cap.textContent='';hud.hold.classList.remove('on');
+ $('#away').hidden=false;$('#ctl').style.display='';hud.hold.disabled=false;
+ $('#card').className='on';$('#card div').innerHTML=r===0?`<h2>The rules</h2><p>Hold the button and your eyes stay open. They will dry out.</p><p>Let go for a moment and your lids begin to fall, which wets your eyes. Hold again before they meet.</p><p>If the lids meet, you have blinked, and you have lost.</p><div class="btns"><button class="b go" id="ready">I understand</button></div>`
+  :`<h2>${ROUND[r]}</h2><p>${['','Hall B. The badminton has been moved to another day. In your corner: '+cn()+'.','A conference suite. The water jug has been covered so that nobody has an advantage. In your corner: '+cn()+'.','Half past seven in the evening. The lamps have been turned down. He is already in position. He may have been in position since the last one.'][r]}</p><p>Hold to keep your eyes open. Let go briefly to wet them.</p><div class="btns"><button class="b go" id="ready">Take your seat</button></div>`;
+ $('#ready').onclick=()=>{$('#card').className='';sfx.bell();match.ready=true;say('Referee','Challenger, eyes. Bernard, as you were.',99);hud.hold.focus({preventScroll:true})};$('#ready').focus({preventScroll:true});
+}
+const cn=()=>COACH[S.coach].name.replace(/^A /,'a ');
+function say(who,s,d=5.6){const M=match;hud.cap.textContent='';if(who){const b=document.createElement('b');b.textContent=who;hud.cap.append(b)}hud.cap.append(s);M.capUntil=M.t+d}
+function once(a,k){const M=match,u=M.used[k]||(M.used[k]=[]);let c=a.filter(x=>!u.includes(x));if(!c.length){u.length=0;c=a}const x=pick(c);u.push(x);return x}
+function lose(cause){const M=match;if(M.over)return;M.over=true;M.cause=cause;M.ot=0;fly(false);put(hud.hint,'');cause==='sneeze'?sfx.sneeze():0;sfx.lose();held=false;hud.hold.classList.remove('on');$('#ctl').style.display='none';hud.cap.textContent=''}
+function stepMatch(dt){
+ const M=match;M.bern+=M.started?dt:0;
+ if(M.over){M.ot+=dt;
+  if(M.cause==='away'){M.pan=clamp(M.ot/1.6);M.pan=M.pan*M.pan*(3-2*M.pan);M.c=Math.max(0,M.c-dt*3);M.m=Math.min(100,M.m+dt*40)}
+  else{M.c=M.ot<1.5?Math.min(1,M.c+dt*5):Math.max(.02,M.c-dt*1.1);if(M.ot>1.4)M.m=Math.min(92,M.m+dt*160)}
+  if(M.ot>(M.cause==='away'?3.6:2.9)&&!M.shown){M.shown=true;resultCard()}
+  return}
+ if(!M.ready)return;
+ if(!M.started){if(held){M.started=true;hud.cap.textContent='';M.capUntil=0}return}
+ if(M.paused){if(held){M.paused=false;M.grace=.6;put(hud.hint,'')}return}
+ if(!M.opened){M.c=Math.max(0,M.c-dt*1.6);if(M.c<=0)M.opened=true;return}
+ M.t+=dt;M.grace-=dt;
+ const L=COACH[S.coach],nm=L.name;
+ if(held||M.grace>0){M.c=Math.max(0,M.c-dt/.33)}else M.c+=dt/M.fall;
+ if(M.c>.3&&!M.dipping){M.dipping=true;M.dips++}
+ if(M.c<.05&&M.dipping){M.dipping=false;if(M.t>M.capUntil&&(M.dips===1||R()<.12))say('',once(REF,'ref'),4)}
+ const e=M.ev;let mult=1,regen=1;
+ if(e){e.t+=dt;
+  if(e.k==='fly'){if(e.t>2.4&&!e.sat){e.sat=true;fly(false);put(hud.hint,'The fly is on your nose. Let your lids dip to brush it off.')}
+   if(e.sat&&!e.gone){mult=2.1;if(M.c>.5){e.gone=e.t;M.ok++;fly(true);put(hud.hint,'The fly has gone. It will be back for the next match.');sfx.good()}else if(e.t>11){e.gone=e.t;fly(true);put(hud.hint,'The fly has left of its own accord. It was not made to feel unwelcome.')}}
+   if(e.gone&&e.t>e.gone+2.4)endEv()}
+  if(e.k==='sneeze'){if(e.t>=e.len&&!e.done){e.done=true;if(M.c>.2){M.c=.8;return lose('sneeze')}M.ok++;sfx.good();put(hud.hint,'It passed. You did not sneeze. Nobody will ever know what that cost.')}if(e.t>e.len+3)endEv()}
+  if(e.k==='bubble'){if(e.t>1.8&&e.t<6){regen=2;if(!e.say){e.say=1;put(hud.hint,'A bubble is in the way and the referee cannot see you. Rest your lids now.')}if(M.c>.3&&!e.ok){e.ok=1;M.ok++}}if(e.t>=6&&!e.pop){e.pop=1;sfx.blub();put(hud.hint,'The bubble has burst. Everyone acts as before.')}if(e.t>8)endEv()}
+  if(e.k==='snail'){mult=.55;if(e.t>14){M.ok++;endEv()}}
+ }else if(M.q.length&&M.t>=M.q[0][0]){const k=M.q.shift()[1];M.ev={k,t:0,len:4+M.warn};
+  put(hud.hint,{fly:'A fly has entered the venue.',sneeze:'A sneeze is coming. Hold firm until it passes.',bubble:'Bernard has released a bubble.',snail:'A snail is crossing the glass. You may rest your nerves, but not your eyes.'}[k]);if(k==='fly')fly(true);if(k==='bubble')sfx.blub()}
+ M.m-=100/M.D*mult*dt*(M.c>.3?.2:1);if(M.c>.3)M.m+=46*(M.c-.05)*regen*dt;
+ M.m=Math.min(M.m,100*(1-Math.pow(M.t/M.T,2)));
+ if(M.c>=1)return lose('lids');
+ if(M.m<=0)return lose(e&&e.k==='fly'&&e.sat&&!e.gone?'fly':'dry');
+ /* the opponent */
+ if(M.t>M.driftAt){M.tx=(R()*2-1)*9;M.ty=(R()*2-1)*6;M.driftAt=M.t+10+R()*5;M.driftSay=M.t+1.3}
+ M.fx+=(M.tx-M.fx)*dt*.55;M.fy+=(M.ty-M.fy)*dt*.55;
+ if(M.driftSay&&M.t>M.driftSay){M.driftSay=0;say(nm,once(L.drift,'drift'));M.talkAt=M.t+6.6}
+ else if(M.t>M.talkAt&&M.t>=M.capUntil){M.talkAt=M.t+7.4;if(M.m<38)say(nm,once(L.low,'low'));else if(R()<.3)say('',once(CROWD,'crowd'));else say(nm,once(L.talk,'talk'))}
+ if(M.capUntil&&M.t>M.capUntil){hud.cap.textContent='';M.capUntil=0}
+}
+function endEv(){match.ev=null;fly(false);put(hud.hint,'')}
+function pause(){const M=match;held=false;hud.hold.classList.remove('on');if(M&&M.started&&!M.over&&!M.paused&&M.opened){M.paused=true;M.c=Math.min(M.c,.2);fly(false);put(hud.hint,'Play is suspended. Hold to resume. Bernard has not been told.')}}
+function resultCard(){
+ const M=match,s=M.t.toFixed(1);S.purse+=40+Math.round(M.t*.7);const f=clamp(M.t/M.T);
+ S.log[M.r]={t:M.t,cause:M.cause,f,d:Math.round([8,31,55,79][M.r]+f*12+Math.min(6,M.ok*2))};
+ if(M.t>(mem.best||0)){mem.best=M.t;save()}
+ $('#card').className='on';$('#card div').innerHTML=`<h2>${M.cause==='away'?'You looked away':M.cause==='sneeze'?'You sneezed':'You blinked'}</h2><p>You: <b>${s} seconds</b><br>Bernard: <b id="bern"></b> and still going</p><p>${M.r===3?'He does not appear to have noticed that it is over.':M.cause==='away'?'You did not see what he did next. He did nothing next.':pick(['He has not moved. He has moved slightly. He has not moved.','He seems unaware of the result, which is the mark of a champion.','Your eyes open again. He is exactly where you left him.'])}</p><div class="btns"><button class="b go" id="cont">${M.r===3?'Leave the arena':'Read about it in the paper'}</button></div>`;
+ $('#cont').onclick=()=>{sfx.tap();const c=M.cause;leaveMatch();if(M.r<3)return paper();ending(c==='away'?'asleep':c==='sneeze'?'sneeze':c==='fly'?'fly':f>=.75?'long':S.respect>=3?'kitchen':'plain')};$('#cont').focus({preventScroll:true});
+}
+function leaveMatch(){match=null;fly(false);$('#card').className='';document.body.classList.remove('match')}
+
+/* ---------- screens ---------- */
+const panel=$('#panel');
+function show(html,sc,acts={}){scene=sc;drill=null;panel.innerHTML=html;panel.scrollTop=0;panel.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>{wake();sfx.tap();acts[b.dataset.a](b)}));const h=panel.querySelector('h1,h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
+const btn=(a,t,sub='',c='',dis=false)=>`<button type="button" class="b ${c}" data-a="${a}"${dis?' disabled':''}>${t}${sub?`<small>${sub}</small>`:''}</button>`;
+const endList=()=>`<ul>${Object.keys(END).map(k=>mem.found.includes(k)?`<li><b>${END[k].t}</b>Found</li>`:`<li class="no"><b>Not yet lost this way</b>${END[k].hint}</li>`).join('')}</ul>`;
+
+function title(){
+ S.round=0;const run=mem.run;
+ show(`<h1>Staring Contest With a Fish</h1><p>One person. One fish. Four matches. Only one of them has eyelids, and it is not the favourite.</p>
+ <div class="btns">${run?btn('cont','Continue the comeback',`Preparing for: ${ROUND[run.round]||ROUND[1]}`,'go'):''}${btn('new',run?'Start a new career':'Begin','',run?'':'go')}</div>
+ <details><summary>Ways to lose: ${mem.found.length} of ${Object.keys(END).length} found</summary>${endList()}</details>`,'tank',
+ {new:()=>{S=fresh();mem.run=null;save();intro()},cont:()=>{S=Object.assign(fresh(),run);S.round===3&&S.pressed?press():camp()}});
+}
+function intro(){show(`<h2>The opponent</h2><div class="row"><span>Bernard</span><span>340 grams</span><span>Won all, lost none</span></div><p>He lives at the back of a pet shop in Pellworth. Nobody has ever outstared him. A postman tried in the spring and is now in a different line of work.</p><p>You came in for a lampshade. He looked at you. You looked at him. Then you blinked, and he did not, and the man at the till saw it.</p><p>You asked for a proper match. There was a silence. The fish said nothing.</p><div class="btns">${btn('go','Face the press','','go')}</div>`,'tank',{go:press})}
+
+function press(){
+ const r=S.round;if(r===3){S.pressed=true;finalCopy=JSON.parse(JSON.stringify(S));checkpoint()}
+ const pool=PRESS[r].slice(),qs=[];const n=r===0?1:2;while(qs.length<n)qs.push(pool.splice(Math.floor(R()*pool.length),1)[0]);let i=0;
+ const ask=()=>{const q=qs[i];show(`<p class="kick">Press conference, question ${i+1} of ${n}</p><h2>${q[0]}</h2><div class="btns">${q[1].map((a,j)=>btn(j,'“'+a[0]+'”')).join('')}</div>`,'press',Object.fromEntries(q[1].map((a,j)=>[j,()=>answer(a)])))};
+ const react={steel:['Pens move. Bernard is asked the same question and holds the silence for longer.','Somebody at the back says “ooh”, then apologises.','Your answer is translated for the fish, by turning it toward him.'],respect:['Bernard drifts slightly toward your microphone. The room is very still.','A reporter lowers her notebook. She used to have a fish.','A cloth is passed along the front row.'],odd:['There is a pause. Then there is another pause, for the first one.','The press officer looks at the ceiling. It has a stain shaped like a lamp.','“Next question,” says someone. It may have been you.']};
+ const answer=a=>{if(a[2]==='respect')S.respect++;show(`<p class="kick">Tomorrow’s headline</p><div class="paper"><div class="mast">The Pellworth Gazette</div><h2>${a[1]}</h2></div><p>${pick(react[a[2]])}</p><div class="btns">${btn('n',i+1<n?'Next question':r===3?'Make a final statement':'Walk to the arena','','go')}</div>`,'press',{n:()=>{i++;i<n?ask():r===3?last():startMatch()}})};
+ const last=()=>show(`<p class="kick">Final statement</p><h2>The room is waiting. Bernard is also in the room.</h2><div class="btns">${btn('go','“I will see him at half past seven.”','Play the final.')}${S.file?btn('file','Put the anatomy file on the table.','It is a thin folder. It contains one photograph of an eye.'):''}${btn('ret','“I am retiring. Today. Before the match.”','This also counts as a defeat.')}</div>`,'press',{go:startMatch,file:()=>ending('inquiry'),ret:()=>ending('retire')});
+ ask();
+}
+const bars=()=>`<div class="score" role="group" aria-label="Dignity by match">${S.log.map((l,i)=>`<div><span>Match ${i+1}</span><i><b style="width:${l.d}%"></b></i><span>${l.d}%</span></div>`).join('')}</div>`;
+function paper(){
+ const r=S.round,l=S.log[r];
+ show(`<div class="paper"><div class="mast">The Pellworth Gazette</div><h2>${HEAD[r]}</h2><p>${LEAD[r]}</p><p>${CAUSE[l.cause][r]} The time was ${l.t.toFixed(1)} seconds.</p><p>${TAIL[r]}</p></div><p class="kick">${RATE[r]}</p>${bars()}<div class="btns">${btn('go','Go home and think about it','','go')}</div>`,'paper',{go:()=>{S.round++;S.days=3;S.pressed=false;checkpoint();camp()}});
+}
+function camp(){
+ checkpoint();const r=S.round,d=S.days;
+ show(`<h2>Training camp</h2><p>${CAMP[r-1]}</p><div class="row"><span>${d===0?'No days left':d===1?'1 day left':d+' days left'}</span><span>Purse: ${S.purse}</span><span>Corner: ${COACH[S.coach].name}</span></div>
+ <div class="btns">${btn('train','Train the eyelids','Takes a day. Stronger lids fall more slowly.','',!d)}${btn('tape','Study his past matches',S.tapes>=TAPES.length?'You have seen everything he has ever done. It was the one thing.':'Takes a day. You learn to last a little longer.','',!d||S.tapes>=TAPES.length)}${btn('drops','Buy eye drops',S.drops?'In your bag: '+DROPS[S.drops-1][0].toLowerCase()+'.':'Your bag contains no drops, only a receipt.')}${btn('coach','Hire a coach','Somebody has to explain what the fish is doing.')}${btn('go','Face the press','Then the match.','go')}</div>`,'camp',{train:training,tape,drops:shop,coach:hire,go:press});
+}
+function shop(){
+ show(`<h2>Eye drops</h2><p>The chemist sees you coming and dims the lights a little. You have ${S.purse} in the purse.</p><div class="btns">${DROPS.map((x,i)=>btn(i,`${x[0]}, ${x[1]}`,S.drops>i?'You already have these or better.':x[2],'',S.drops>i||S.purse<x[1])).join('')}${btn('b','Back to camp','','go')}</div>`,'shop',{b:camp,...Object.fromEntries(DROPS.map((x,i)=>[i,()=>{S.purse-=x[1];S.drops=i+1;sfx.good();camp()}]))});
+}
+function hire(){
+ const ks=['tibor','mirna','quill'];
+ show(`<h2>Coaches</h2><p>Three people have answered your advertisement. The chair has been told, and took it well. You have ${S.purse} in the purse.</p><div class="btns">${ks.map(k=>btn(k,`${COACH[k].name}, ${COACH[k].cost}`,S.coach===k?'Already in your corner.':COACH[k].bio,'',S.coach===k||S.purse<COACH[k].cost)).join('')}${btn('b','Back to camp','','go')}</div>`,'coach',{b:camp,...Object.fromEntries(ks.map(k=>[k,()=>{S.purse-=COACH[k].cost;S.coach=k;sfx.good();camp()}]))});
+}
+function tape(){
+ const x=TAPES[S.tapes];
+ show(`<h2>${x.t}</h2><p>${x.d}</p><p class="kick">What do you see?</p><div class="btns">${x.o.map((o,i)=>btn(i,o[0])).join('')}</div>`,'tape',Object.fromEntries(x.o.map((o,i)=>[i,()=>{S.tapes++;S.days--;if(o[2]==='file')S.file=true;if(o[2]==='respect')S.respect++;checkpoint();show(`<h2>Your notes</h2><p>${o[1]}</p><p>You rewind the tape. It makes no difference to the picture.</p><div class="btns">${btn('b','Back to camp','','go')}</div>`,'tape',{b:camp})}])));
+}
+let drill=null;
+function training(){
+ const x=DRILL[S.drill%DRILL.length];
+ show(`<h2>${x[0]}</h2><p>${x[1]}</p><p id="dl">Hold to raise the lid, let go to lower it. Keep the white dot in the yellow band.</p><div class="btns"><button type="button" class="hold">Hold to lift</button></div>`,'train');
+ trainOpen=.35;trainBand=.6;drill={t:0,good:0,v:0,on:false,x};held=false;
+}
+function stepDrill(dt){
+ const d=drill;if(!d.on){if(held)d.on=true;else return}
+ d.t+=dt;d.v+=((held?1.5:-1.35)-d.v*1.9)*dt;trainOpen+=d.v*dt;if(trainOpen<0||trainOpen>1){trainOpen=clamp(trainOpen);d.v=0}
+ trainBand=.55+Math.sin(d.t*.75)*.24;if(Math.abs(trainOpen-trainBand)<.15)d.good+=dt;
+ const el=$('#dl');if(el)put(el,`In the band: ${d.good.toFixed(1)} s. Time left: ${Math.max(0,12-d.t).toFixed(0)} s.`);
+ if(d.t>=12){const good=d.good>=6;drill=null;held=false;S.train+=good?1.5:1;S.drill++;S.days--;checkpoint();sfx.good();
+  show(`<h2>${good?'A good session':'A session'}</h2><p>${d.x[2]}</p><p>You kept the lid in the band for ${d.good.toFixed(1)} seconds. ${good?'Your trainer writes this down and draws a small eye beside it.':'Your trainer says the lid has character, which is different from control.'}</p><div class="btns">${btn('b','Back to camp','','go')}</div>`,'camp',{b:camp})}
+}
+function ending(k){
+ leaveMatch();const e=END[k],isNew=!mem.found.includes(k);if(isNew)mem.found.push(k);mem.run=null;save();sfx.good();
+ const l=S.log[3];
+ show(`<p class="kick">Ending ${mem.found.length} of ${Object.keys(END).length} found</p><h2>${e.t}</h2>${(k==='asleep'&&S.coach==='chair'?[e.p[0],e.p[1],'Every match began at half past seven. You turn to your corner. The chair has been facing the card the whole time.',e.p[3]]:e.p).map(p=>`<p>${p}</p>`).join('')}
+ <p class="kick">${k==='asleep'?'Dignity: complete. There was nobody awake to take it from you.':RATE[3]}</p>${S.log.length?bars():''}
+ <div class="btns">${btn('f','Go back to the eve of the final','Lose it another way.','go')}${btn('t','Back to the start')}</div><details><summary>Other ways to lose</summary>${endList()}</details>`,e.s,
+ {f:()=>{S=JSON.parse(JSON.stringify(finalCopy));press()},t:title});
+}
+
+/* ---------- input ---------- */
+const inMatch=()=>match&&match.ready&&!match.over;
+function down(){wake();held=true;(match?hud.hold:panel.querySelector('.hold'))?.classList.add('on')}
+function up(){held=false;document.querySelectorAll('.hold.on').forEach(b=>b.classList.remove('on'))}
+let pid=null;
+document.addEventListener('pointerdown',e=>{
+ if(e.button)return;const h=e.target.closest('.hold')||(inMatch()&&e.target.closest('#stage')&&!e.target.closest('button'));
+ if(!h)return;e.preventDefault();pid=e.pointerId;down()});
+document.addEventListener('pointerup',e=>{if(e.pointerId===pid){pid=null;up()}});
+document.addEventListener('pointercancel',e=>{if(e.pointerId===pid){pid=null;inMatch()?pause():up()}});
+/* iOS: stop selection, loupe, double-tap zoom and callouts while holding */
+document.addEventListener('touchstart',e=>{if(e.target.closest('.hold')||(inMatch()&&e.target.closest('#stage')&&!e.target.closest('button')))e.preventDefault()},{passive:false});
+document.addEventListener('touchmove',e=>{if(match||held)if(!e.target.closest('#card'))e.preventDefault()},{passive:false});
+for(const k of['contextmenu','selectstart','dragstart','gesturestart'])document.addEventListener(k,e=>{if(match||(e.target.closest&&e.target.closest('.hold,#stage')))e.preventDefault()});
+const isKey=e=>e.code==='Space'||e.code==='Enter';
+document.addEventListener('keydown',e=>{if(!isKey(e)||!(inMatch()||drill))return;if(e.target.closest('#away,#mute'))return;e.preventDefault();if(!e.repeat)down()});
+document.addEventListener('keyup',e=>{if(isKey(e)&&held){e.preventDefault();up()}});
+$('#away').addEventListener('click',()=>{const M=match;if(M&&M.started&&!M.over){sfx.tap();M.paused=false;lose('away')}});
+$('#away').addEventListener('pointerdown',e=>{e.preventDefault();const M=match;if(M&&M.started&&!M.over){M.paused=false;lose('away')}});
+addEventListener('blur',()=>match?pause():up());
+document.addEventListener('visibilitychange',()=>{if(document.hidden){match?pause():up();if(ac)ac.suspend().catch(()=>{})}else if(ac)ac.resume().catch(()=>{})});
+
+/* ---------- loop ---------- */
+let prev=0;
+function frame(ts){
+ const real=Math.min(.05,(ts-prev)/1000||0);prev=ts;now+=real;
+ for(let i=0;i<speed;i++){if(match)stepMatch(real);else if(drill)stepDrill(real)}
+ g=cx;cx.setTransform(DPR,0,0,DPR,0,0);cx.globalAlpha=1;
+ if(match){matchView(now);put(hud.clock,match.t.toFixed(1));hud.wet.style.width=clamp(match.m/100)*100+'%';const b=$('#bern');if(b)put(b,match.bern.toFixed(1)+' seconds')}
+ else SC[scene](now);
+ requestAnimationFrame(frame);
+}
+title();requestAnimationFrame(frame);
+/* used only for automated testing */
+window.fishTest={get S(){return S},get match(){return match},get drill(){return drill},get held(){return held},set speed(v){speed=v},band:()=>[trainOpen,trainBand],scenes:()=>Object.keys(SC),scene:s=>{scene=s},found:()=>mem.found};
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://eku279.github.io/silly/sock-detective/">
+<title>Sock Detective</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,700;0,6..96,900;1,6..96,700&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* The only red in this page belongs to the sock. That is a clue. Keep it that way. */
+:root{color-scheme:dark;--k:#0c0c0d;--k2:#1a1a1c;--g:#77777b;--p:#f2f1ee;--p2:#dcdbd7;--sock:#d5202d;--sock2:#9c121d;
+--disp:"Bodoni Moda",Didot,"Bodoni MT",Georgia,serif;--body:"Courier Prime","Courier New",Courier,monospace}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--k);color:var(--p);font:17px/1.45 var(--body);overflow:hidden;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;text-align:left}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+#app{height:100%;display:grid;grid-template-rows:48px minmax(190px,40%) minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+header{display:flex;align-items:center;gap:14px;padding:0 6px 0 16px;background:var(--k);z-index:2}
+h1{font:700 21px/1 var(--disp);margin:0;flex:1;white-space:nowrap}
+#clock{font-size:15px;white-space:nowrap}
+#mute{height:44px;padding:0 10px;font-size:15px;min-width:92px;text-align:right}
+#stage{position:relative;overflow:hidden;background:var(--k);cursor:pointer}
+#stage>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#card{position:absolute;inset:0;display:none;place-items:center;background:#0c0c0dcc}
+#card.on{display:grid}
+#card div{background:var(--p);color:var(--k);padding:12px 18px 14px;text-align:center;transform:rotate(-2deg);max-width:300px;box-shadow:10px 10px 0 #000}
+#card svg{width:120px;height:120px;display:block;margin:0 auto}
+#card b{font:700 21px/1.1 var(--disp);display:block}
+#panel{background:var(--p);color:var(--k);display:flex;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#say{padding:14px 18px 8px;min-height:128px;flex:1 0 auto;cursor:pointer;max-width:62ch}
+#who{font:700 20px/1.1 var(--disp);margin:0 0 5px}
+#txt{margin:0;overflow-wrap:break-word}
+#txt.think{font-style:italic}
+#txt i.h{visibility:hidden;font-style:inherit}
+#opts{display:grid;gap:6px;padding:6px 14px 16px;grid-template-columns:repeat(6,minmax(0,1fr))}
+#opts button{grid-column:span 6;min-height:44px;padding:7px 12px;border:1.5px solid var(--k);font-size:16px;line-height:1.2;display:flex;align-items:center;gap:8px;background:var(--p)}
+#opts button.h{grid-column:span 3}
+#opts button.t{grid-column:span 2;justify-content:center;text-align:center;font-size:15px;padding:6px}
+#opts button.k{background:var(--k);color:var(--p)}
+#opts button.done{color:#66666a;border-color:#b9b8b4}
+#opts button.done::after{content:"asked";margin-left:auto;font-size:13px;font-style:italic}
+#opts button.done.h::after,#opts button.done.t::after{content:none}
+#opts button:active{transform:translate(2px,2px)}
+#opts svg.th{width:34px;height:38px;flex:none}
+#opts button.c{grid-column:span 3;flex-direction:row;font-size:15px}
+#opts button.c svg{width:36px;height:36px;flex:none}
+@media(hover:hover){#opts button:hover{background:var(--k);color:var(--p)}#opts button.k:hover{background:#3a3a3d}}
+/* newspaper */
+#news{display:none;padding:14px 18px 6px}
+#news.on{display:block}
+#news .mast{font:900 clamp(26px,7vw,36px)/1 var(--disp);text-align:center;padding-bottom:6px;border-bottom:4px double var(--k)}
+#news .date{display:flex;justify-content:space-between;font-size:13px;border-bottom:1.5px solid var(--k);padding:3px 0}
+#news h2{font:900 clamp(29px,8.4vw,42px)/1.02 var(--disp);margin:12px 0 8px;text-wrap:balance}
+#news p{margin:0 0 10px}
+#news.on~#opts{position:sticky;bottom:0;background:var(--p)}
+#files{display:none;padding:0 18px 20px}#files.on{display:block}
+#files ol{list-style:none;margin:0;padding:8px 0 0;border-top:1.5px solid var(--k);font-size:15px}
+#files li{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+#files li.no{color:#66666a}
+#files li b{white-space:nowrap}
+/* title poster */
+#title{position:fixed;inset:0;z-index:5;background:var(--k);display:none;cursor:default}
+#title.on{display:flex;flex-direction:column}
+#title>svg{flex:1 1 0;min-height:0;width:100%;height:0}
+#title .tx{flex:none;padding:18px 22px max(24px,env(safe-area-inset-bottom));background:var(--p);color:var(--k)}
+#title h2{font:900 clamp(46px,13.5vw,104px)/.9 var(--disp);margin:0 0 10px;letter-spacing:-.02em}
+#title p{margin:0 0 14px;max-width:46ch}
+#title .row{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+#title button{background:var(--k);color:var(--p);min-height:50px;padding:0 24px;font-size:18px}
+#title small{font-size:14px}
+/* motion */
+.rain{animation:rain .7s linear infinite}
+@keyframes rain{to{transform:translate(-14px,70px)}}
+.lid{transform-box:fill-box;transform-origin:50% 0;animation:blink 5.3s infinite}
+@keyframes blink{0%,94%,100%{transform:scaleY(1)}96%,98%{transform:scaleY(2.05)}}
+.mouth{transform-box:fill-box;transform-origin:50% 50%}
+.talk .mouth{animation:mouth .26s ease-in-out infinite alternate}
+@keyframes mouth{from{transform:scaleY(.55)}to{transform:scaleY(1.15)}}
+.talk .bob{animation:bob .52s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-3px)}}
+.tear{animation:tear 3.2s ease-in infinite}
+@keyframes tear{0%{transform:translateY(0);opacity:0}12%{opacity:1}70%{transform:translateY(60px);opacity:1}85%,100%{transform:translateY(74px);opacity:0}}
+.swing{transform-origin:300px -20px;animation:swing 6s ease-in-out infinite alternate}
+@keyframes swing{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg)}}
+.hot{cursor:pointer}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.tear{opacity:1}}
+@media(min-width:900px){
+ #app{grid-template-columns:minmax(0,1.45fr) minmax(380px,1fr);grid-template-rows:52px minmax(0,1fr)}
+ header{grid-column:1/-1;padding:0 18px 0 26px}h1{font-size:25px}
+ #say{padding:30px 32px 10px;font-size:19px;min-height:190px}#who{font-size:26px;margin-bottom:8px}
+ #opts{padding:10px 28px 30px;gap:8px}#opts button{min-height:50px}
+ #news{padding:26px 32px 6px}#files{padding:0 32px 30px}
+ #title h2{font-size:clamp(60px,7vw,86px)}#title.on{flex-direction:row-reverse}#title>svg{height:100%;width:0}
+ #title .tx{width:min(470px,42%);display:flex;flex-direction:column;justify-content:center;padding:40px}
+}
+@media(max-width:899px) and (max-height:640px){#app{grid-template-rows:44px minmax(130px,32%) minmax(0,1fr)}#say{min-height:104px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="weave" width="24" height="20" patternUnits="userSpaceOnUse"><rect width="24" height="20" fill="#a9a9ab"/><rect x="1" y="1" width="11" height="8" rx="3" fill="#dededf"/><rect x="13" y="11" width="11" height="8" rx="3" fill="#dededf"/><rect x="13" y="1" width="10" height="8" rx="3" fill="#7f7f82"/><rect x="1" y="11" width="10" height="8" rx="3" fill="#7f7f82"/></pattern>
+<pattern id="net" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H12M0 0V12" stroke="#0c0c0d" stroke-width="1.6" fill="none"/></pattern>
+<linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".5"/><stop offset="1" stop-color="#fff" stop-opacity=".05"/></linearGradient>
+<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#58585c"/><stop offset="1" stop-color="#d4d4d6"/></linearGradient>
+<linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9c9cc"/><stop offset="1" stop-color="#55555a"/></linearGradient>
+</defs></svg>
+
+<div id="app">
+ <header><h1>Sock Detective</h1><span id="clock">2:14 a.m.</span><button id="mute" aria-pressed="false">Sound off</button></header>
+ <div id="stage"></div>
+ <div id="panel">
+  <div id="news"></div>
+  <div id="say" aria-live="polite"><p id="who"></p><p id="txt"></p></div>
+  <div id="opts"></div>
+  <div id="files"></div>
+ </div>
+</div>
+<div id="title"><div id="poster"></div><div class="tx"><h2>Sock Detective</h2><p>One sock is missing. Four suspects. A detective who has not slept, or looked down, since Tuesday.</p><div class="row"><button id="begin">Take the case</button><small id="filed"></small></div></div></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ============ ART ============ */
+const eye=(x,y,r,lid='#0c0c0d',lk=0,half=.5)=>`<g><circle cx="${x}" cy="${y}" r="${r}" fill="#fff" stroke="#0c0c0d" stroke-width="3"/><circle cx="${x+lk}" cy="${y+r*.25}" r="${r*.42}" fill="#0c0c0d"/><path class="lid" d="M${x-r-1.5} ${y}A${r+1.5} ${r+1.5} 0 0 1 ${x+r+1.5} ${y}Z" fill="${lid}" ${half?'':'opacity="0"'}/></g>`;
+
+const sockShape='M-30-290H50V-110C52-70 60-55 60-35C60-8 40 0 10 0H-70C-110 0-125-25-115-50C-108-72-75-78-50-95C-34-106-30-120-30-140Z';
+const sock=(face)=>`<path d="${sockShape}" fill="var(--sock)"/><path d="M50-120C52-70 60-55 60-35C60-8 40 0 10 0C-4-30 14-90 50-120Z" fill="var(--sock2)"/><path d="M-70 0C-110 0-125-25-115-50C-111-64-96-71-80-78C-62-60-58-20-70 0Z" fill="var(--sock2)"/><path d="M30-290H50V-130L34-118Z" fill="var(--sock2)" opacity=".55"/><rect x="-38" y="-302" width="96" height="36" rx="7" fill="var(--sock2)"/><path d="M-24-300V-268M-8-300V-268M8-300V-268M24-300V-268M40-300V-268" stroke="var(--sock)" stroke-width="4"/>${face}`;
+
+const S={
+dryer:()=>`<rect x="-120" y="-300" width="240" height="292" rx="12" fill="#e9e9ea"/><path d="M78-300H108Q120-300 120-288V-20Q120-8 108-8H78Z" fill="#a3a3a6"/><rect x="-108" y="-8" width="30" height="10" fill="#333"/><rect x="78" y="-8" width="30" height="10" fill="#333"/><path d="M-120-226H120" stroke="#0c0c0d" stroke-width="3"/>
+${eye(-52,-262,24,'#8b8b8f',4)}${eye(18,-262,24,'#8b8b8f',4)}<path d="M-80-292L-34-284M-12-284L42-294" stroke="#0c0c0d" stroke-width="6" stroke-linecap="round"/><rect x="62" y="-276" width="40" height="22" fill="#0c0c0d"/><path d="M68-265H96" stroke="#fff" stroke-width="3" stroke-dasharray="5 4"/>
+<circle cx="-4" cy="-112" r="92" fill="#8b8b8f"/><circle cx="-4" cy="-112" r="76" fill="#0c0c0d"/><g class="mouth"><ellipse cx="-4" cy="-112" rx="62" ry="50" fill="#2a2a2d"/><path d="M-60-104C-40-76-20-124 0-96S40-78 54-108C50-70 26-60-4-60S-54-72-60-104Z" fill="#6c6c70"/></g><path d="M-58-158A76 76 0 0 1-22-184" stroke="#fff" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="82" y="-126" width="12" height="34" rx="5" fill="#0c0c0d"/>`,
+basket:()=>`<path d="M-108-216H108L84-6Q83 0 76 0H-76Q-83 0-84-6Z" fill="url(#weave)"/><path d="M46-216H108L84-6Q83 0 76 0H40Z" fill="#0c0c0d" opacity=".38"/><path d="M-70-222C-86-262-30-286-14-252C2-290 62-280 58-240C86-262 104-232 92-214H-88Z" fill="#cfcfd1"/><path d="M-14-252C-24-240-22-226-16-216M58-240C48-234 46-224 50-216" stroke="#77777b" stroke-width="4" fill="none"/><path d="M84-214C120-196 118-140 104-104L126-96C142-140 146-206 108-224Z" fill="#cfcfd1"/><rect x="-116" y="-226" width="232" height="24" rx="10" fill="#dededf" stroke="#0c0c0d" stroke-width="3"/>
+<path d="M-112-250C-60-282 40-300 112-268L108-250C40-276-50-262-106-234Z" fill="#8b8b8f" stroke="#0c0c0d" stroke-width="3"/>
+${eye(-36,-140,26,'#77777b',-4)}${eye(34,-140,26,'#77777b',-4)}<path d="M-70-176L-18-186M16-186L70-172" stroke="#0c0c0d" stroke-width="7" stroke-linecap="round"/><g class="mouth"><path d="M-40-72Q0-98 40-72Q0-54-40-72Z" fill="#0c0c0d"/></g>`,
+left:()=>sock(`${eye(-8,-212,17,'var(--sock2)',-2)}${eye(30,-212,17,'var(--sock2)',-2)}<path d="M-28-232L4-242M20-242L50-230" stroke="#0c0c0d" stroke-width="5" stroke-linecap="round"/><g class="mouth"><path d="M-6-166Q12-184 30-166Q12-158-6-166Z" fill="#0c0c0d"/></g><path class="tear" d="M-14-196C-22-184-20-178-14-178S-6-184-14-196Z" fill="#fff"/><path d="M-46-298H62L70-190Q10-170-52-190Z" fill="url(#net)" opacity=".75"/><path d="M-42-300C-44-334 62-340 62-300Z" fill="#0c0c0d"/><path d="M-50-304H70V-294H-50Z" fill="#0c0c0d" stroke="#77777b" stroke-width="2"/><path d="M40-322C60-352 88-350 92-332C74-338 62-326 54-314Z" fill="#e9e9ea"/>`),
+right:()=>`<g transform="scale(-1 1)">${sock(`${eye(-8,-212,17,'var(--sock2)',0)}${eye(30,-212,17,'var(--sock2)',0)}<path d="M-28-238H2M18-240L50-246" stroke="#0c0c0d" stroke-width="5" stroke-linecap="round"/><g class="mouth"><path d="M-10-172Q12-152 34-174Q12-164-10-172Z" fill="#0c0c0d"/></g>`)}</g>`,
+drawer:()=>`<rect x="-122" y="-290" width="244" height="278" fill="#8b8b8f"/><path d="M88-290H122V-12H88Z" fill="#4a4a4e"/><rect x="-130" y="-302" width="260" height="18" fill="#dededf"/><path d="M-116-12H-96L-104 0H-112ZM96-12H116L112 0H104Z" fill="#333"/>
+<rect x="-104" y="-108" width="188" height="82" fill="#b5b5b8" stroke="#0c0c0d" stroke-width="3"/><circle cx="-10" cy="-66" r="8" fill="#0c0c0d"/>
+<rect x="-104" y="-196" width="188" height="80" fill="#b5b5b8" stroke="#0c0c0d" stroke-width="3"/><g class="mouth"><path d="M-48-162Q0-128 56-176Q24-132-6-138Q-34-142-48-162Z" fill="#0c0c0d"/></g>
+<path d="M-100-280H80V-274H-100Z" fill="#0c0c0d"/><path d="M-70-280C-60-300-30-296-26-280ZM10-280C24-304 54-292 50-280Z" fill="#dededf"/><path d="M-112-274H92L100-204H-120Z" fill="#dededf" stroke="#0c0c0d" stroke-width="3"/>
+${eye(-52,-238,20,'#9a9a9d',5)}${eye(32,-238,20,'#9a9a9d',5)}<path d="M-78-262H-30M6-272Q34-286 62-266" stroke="#0c0c0d" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="32" cy="-238" r="28" fill="none" stroke="#0c0c0d" stroke-width="4"/><path d="M58-228Q80-200 72-160" stroke="#0c0c0d" stroke-width="3" fill="none"/>`,
+spoon:()=>`<g transform="translate(0 -4)"><path d="M-9-190L-14-12Q-14 0 0 0T14-12L9-190Z" fill="#cfcfd1"/><path d="M2-190L4 0Q14-2 14-12L9-190Z" fill="#8b8b8f"/><ellipse cx="0" cy="-242" rx="42" ry="60" fill="#e9e9ea"/><ellipse cx="3" cy="-240" rx="30" ry="46" fill="url(#glass)"/><path d="M-18-270Q-24-244-14-222" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/></g>`
+};
+const at=(id,x,y,s,extra='')=>`<g transform="translate(${x} ${y}) scale(${s})" ${extra}><g class="bob">${S[id]()}</g></g>`;
+const thumb=id=>`<svg class="th" viewBox="-135 -345 270 355" aria-hidden="true">${S[id]()}</svg>`;
+
+let rainSeed=7;const rnd=()=>(rainSeed=(rainSeed*16807)%2147483647)/2147483647;
+const rain=(x,y,w,h,n)=>{let d='';for(let i=0;i<n;i++){const a=x+rnd()*(w+14),b=y-70+rnd()*(h+70);d+=`M${a|0} ${b|0}l-4 20`}return`<path class="rain" d="${d}" stroke="#fff" stroke-width="1.6" opacity=".55" fill="none"/>`};
+const slats=(x,y,w,h,g=16)=>{let d='';for(let i=0;i<h;i+=g)d+=`M${x} ${y+i}h${w}`;return`<path d="${d}" stroke="#0c0c0d" stroke-width="${g*.42}"/>`};
+const beams=(x,y,n)=>{let d='';for(let i=0;i<n;i++)d+=`M${x} ${y+i*26}l240 60v11l-240-60Z`;return`<path d="${d}" fill="#fff" opacity=".1"/>`};
+const city=(x,y)=>`<path transform="translate(${x} ${y})" d="M0 0V-50H24V-84H50V-40H66V-110H72V-124H78V-110H94V-30H112V-66H146V-20H160V-92H188V-46H206V-70H240V0Z" fill="#2a2a2d"/><path transform="translate(${x} ${y})" d="M32-70h5v7h-5ZM42-58h5v7h-5ZM76-90h5v7h-5ZM84-70h5v7h-5ZM122-52h5v7h-5ZM168-78h5v7h-5ZM178-60h5v7h-5ZM214-56h5v7h-5Z" fill="#fff"/>`;
+const svg=(b,id='scene')=>`<svg viewBox="0 0 600 480" preserveAspectRatio="xMidYMid slice" role="img">${b}</svg>`;
+const bars=`<path d="${[0,1,2,3,4,5,6,7,8].map(i=>`M${60+i*60} 0V480`).join('')}" stroke="#0c0c0d" stroke-width="17"/><path d="${[0,1,2,3,4,5,6,7,8].map(i=>`M${56+i*60} 0V480`).join('')}" stroke="#8b8b8f" stroke-width="4"/><path d="M0 60H600M0 420H600" stroke="#0c0c0d" stroke-width="20"/>`;
+const room=(b,f=1)=>`<rect width="600" height="480" fill="#0c0c0d"/><path d="M0 330H600V480H0Z" fill="#1a1a1c"/><g class="swing"><path d="M300-20V48" stroke="#8b8b8f" stroke-width="4"/><path d="M256 76L60 480H540L344 76Z" fill="url(#cone)"/><path d="M248 78Q260 40 300 40T352 78Z" fill="#e9e9ea"/><path d="M314 41Q344 48 352 78H322Z" fill="#8b8b8f"/><ellipse cx="300" cy="78" rx="26" ry="8" fill="#fff"/></g><ellipse cx="300" cy="420" rx="190" ry="26" fill="#fff" opacity=".28"/><ellipse cx="316" cy="422" rx="128" ry="15" fill="#0c0c0d" opacity=".7"/>${b}${f?foot:''}`;
+/* the detective's own foot, propped in the corner of every interview */
+const foot=`<g class="hot" data-foot="1"><path d="M436 350H610V480H436Z" fill="transparent"/><path d="M600 452H350V480H600Z" fill="#2a2a2d"/><path d="M350 452H600" stroke="#8b8b8f" stroke-width="3"/><path d="M610 372L528 404" stroke="#4a4a4e" stroke-width="54"/><path d="M610 376L530 407" stroke="#1a1a1c" stroke-width="46"/><path d="M530 398L506 412" stroke="var(--sock)" stroke-width="30"/><path d="M520 450L482 450C466 436 452 404 446 372C444 358 462 354 470 366C482 386 496 396 514 396C526 412 528 436 520 450Z" fill="#0c0c0d" stroke="#b5b5b8" stroke-width="3"/><path d="M524 452H480" stroke="#b5b5b8" stroke-width="6"/></g>`;
+const hatman=`<path d="M60 480C62 372 108 330 180 322L300 350L420 322C492 330 538 372 540 480Z" fill="#1a1a1c" stroke="#77777b" stroke-width="3"/><path d="M200 330L300 470L400 330L372 300H228Z" fill="#e9e9ea"/><path d="M286 366L300 350L314 366L322 480H278Z" fill="#0c0c0d"/><path d="M228 190H372V268Q366 330 300 344Q234 330 228 268Z" fill="#b5b5b8"/><path d="M318 190H372V268Q366 330 300 344Q344 300 318 190Z" fill="#4a4a4e"/><path d="M228 186H372V228Q300 246 228 228Z" fill="#0c0c0d" opacity=".82"/><ellipse cx="268" cy="224" rx="13" ry="6" fill="#fff"/><ellipse cx="334" cy="224" rx="13" ry="6" fill="#fff"/><circle cx="270" cy="225" r="5" fill="#0c0c0d"/><circle cx="336" cy="225" r="5" fill="#0c0c0d"/><path d="M300 236L290 270H306" stroke="#0c0c0d" stroke-width="4" fill="none"/><path d="M274 304Q300 294 328 306" stroke="#0c0c0d" stroke-width="5" fill="none"/><path d="M250 288l4 6m8 6l4 6m44 14l4 6m24-22l4 6m-70 20l4 6m30 0l4 5" stroke="#55555a" stroke-width="3"/><path d="M212 296L170 326L238 420L286 372ZM388 296L430 326L362 420L314 372Z" fill="#2a2a2d" stroke="#77777b" stroke-width="3"/><path d="M216 170C216 96 240 78 272 86Q300 98 328 86C360 78 384 96 384 170Z" fill="#2a2a2d"/><path d="M214 152H386V178H214Z" fill="#0c0c0d"/><ellipse cx="300" cy="184" rx="142" ry="24" fill="#2a2a2d" stroke="#77777b" stroke-width="3"/>`;
+const shoe=(x,m,sk)=>`<g transform="translate(${x} 0) scale(${m} 1)"><path d="M-62 0H66L60 190H-52Z" fill="#2a2a2d" stroke="#77777b" stroke-width="3"/><path d="M20 0H66L60 190H26Z" fill="#0c0c0d" opacity=".6"/><path d="M-34 190H42L44 262H-36Z" fill="${sk?'var(--sock)':'#cfcfd1'}"/><path d="M16 190H42L44 262H20Z" fill="${sk?'var(--sock2)':'#8b8b8f'}"/>${sk?'':'<path d="M-20 206l3 8M-6 214l3 8M6 202l3 8M-14 232l3 8M4 236l3 8" stroke="#55555a" stroke-width="2"/>'}<path d="M-54 252Q4 236 58 252C84 300 92 350 78 400Q60 432 4 432T-70 400C-84 350-78 300-54 252Z" fill="#0c0c0d" stroke="#dededf" stroke-width="4"/><path d="M-36 262Q4 250 42 262L34 330Q4 340-28 330Z" fill="#2a2a2d"/><path d="M-30 280L36 292M34 278L-28 294M-28 304L34 314M32 302L-26 318" stroke="#dededf" stroke-width="4"/><path d="M-52 380Q4 350 60 380" stroke="#77777b" stroke-width="4" fill="none"/><path d="M-60 340Q-58 366-44 386" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/></g>`;
+const boards=`<rect width="600" height="480" fill="#4a4a4e"/><path d="M0 60H600M0 150H600M0 250H600M0 360H600M120 0V60M420 0V60M260 60V150M520 60V150M90 150V250M380 150V250M200 250V360M480 250V360M60 360V480M330 360V480" stroke="#1a1a1c" stroke-width="4"/>`;
+
+const scenes={
+office:()=>svg(`<rect width="600" height="480" fill="#1a1a1c"/><rect x="52" y="30" width="286" height="226" fill="#0c0c0d"/><rect x="62" y="40" width="266" height="206" fill="url(#sky)"/><circle cx="270" cy="88" r="28" fill="#fff"/>${city(74,246)}<svg x="62" y="40" width="266" height="206" viewBox="62 40 266 206">${rain(62,40,266,206,46)}</svg>${slats(62,44,266,64,16)}<path d="M195 40V246" stroke="#0c0c0d" stroke-width="7"/>${beams(350,40,6)}
+<path d="M430 20h110v84h-110Z" fill="#dededf"/><path d="M446 40h76M446 54h60M446 68h70M446 82h40" stroke="#77777b" stroke-width="4"/>
+<path d="M60 480L84 268Q88 236 118 240L152 246L176 420L190 480Z" fill="#4a4a4e"/><path d="M60 480L84 268Q88 236 118 240" stroke="#8b8b8f" stroke-width="4" fill="none"/>
+<g class="hot" data-foot="1"><path d="M190 402L312 306L448 336" stroke="#77777b" stroke-width="56" fill="none" stroke-linejoin="round"/><path d="M190 402L312 306L448 336" stroke="#2a2a2d" stroke-width="49" fill="none" stroke-linejoin="round"/><path d="M448 336L476 343" stroke="#cfcfd1" stroke-width="25"/><path d="M466 374L506 374C518 360 532 322 536 290C538 276 520 272 512 286C502 306 490 316 472 318C460 336 458 360 466 374Z" fill="#0c0c0d" stroke="#b5b5b8" stroke-width="3"/></g>
+<path d="M112 246C150 226 196 250 210 300L232 420Q214 452 160 452L120 440Z" fill="#0c0c0d" stroke="#8b8b8f" stroke-width="3"/><path d="M150 262L196 296L176 340Z" fill="#dededf"/><path d="M172 280L184 288L190 350L176 340Z" fill="#0c0c0d"/>
+<path d="M140 178H196L204 206L198 214V232Q180 252 154 246L140 230Z" fill="#b5b5b8"/><path d="M140 178H198V200Q170 206 140 200Z" fill="#0c0c0d" opacity=".8"/><path d="M182 226l14-1" stroke="#0c0c0d" stroke-width="4"/><path d="M120 250L132 214L158 250L150 276Z" fill="#2a2a2d" stroke="#77777b" stroke-width="3"/><path d="M128 172C124 118 146 108 164 118C182 106 208 120 204 172Z" fill="#0c0c0d" stroke="#8b8b8f" stroke-width="3"/><path d="M104 186Q164 158 232 182Q226 194 168 190T104 186Z" fill="#0c0c0d" stroke="#8b8b8f" stroke-width="3"/>
+<g class="hot" data-foot="1"><path d="M388 270H540V386H388Z" fill="transparent"/><path d="M176 420L286 330L408 348" stroke="#8b8b8f" stroke-width="58" fill="none" stroke-linejoin="round"/><path d="M176 420L286 330L408 348" stroke="#1a1a1c" stroke-width="51" fill="none" stroke-linejoin="round"/><path d="M408 348L434 353" stroke="var(--sock)" stroke-width="26"/><path d="M424 384H466C478 370 494 332 498 300C500 286 482 282 474 296C464 316 452 326 432 328C420 346 416 370 424 384Z" fill="#0c0c0d" stroke="#dededf" stroke-width="3"/></g>
+<path d="M236 384H600V480H254Z" fill="#0c0c0d"/><path d="M226 382H600V396H226Z" fill="#8b8b8f"/><path d="M280 416h130v40h-130Z" fill="none" stroke="#4a4a4e" stroke-width="3"/><circle cx="345" cy="436" r="5" fill="#8b8b8f"/>
+<path d="M546 382V320" stroke="#8b8b8f" stroke-width="6"/><path d="M516 322Q520 290 546 290T578 322Z" fill="#e9e9ea"/>`),
+kitchen:()=>svg(`<rect width="600" height="480" fill="#2a2a2d"/><path d="M0 330H600V480H0Z" fill="#dededf"/><path d="${(()=>{let d='';const v=[-9,-8,-7,-6,-5,-4,-3,-2,-1,0,1,2,3,4,5,6,7,8],ys=[330,352,386,432,490];for(let r=0;r<4;r++)for(const c of v)if((c+r)%2===0){const f=y=>(y-250)/80,X=(k,y)=>300+k*52*f(y);d+=`M${X(c,ys[r])} ${ys[r]}L${X(c+1,ys[r])} ${ys[r]}L${X(c+1,ys[r+1])} ${ys[r+1]}L${X(c,ys[r+1])} ${ys[r+1]}Z`}return d})()}" fill="#1a1a1c"/>
+<rect x="232" y="46" width="176" height="150" fill="#0c0c0d"/><rect x="240" y="54" width="160" height="134" fill="url(#sky)"/><circle cx="366" cy="84" r="17" fill="#fff"/><svg x="240" y="54" width="160" height="134" viewBox="240 54 160 134">${rain(240,54,160,134,26)}</svg><path d="M240 110Q320 130 400 106" stroke="#0c0c0d" stroke-width="3" fill="none"/><path d="M312 108h8v24h-8Z" fill="#0c0c0d"/><path d="M320 54V188" stroke="#0c0c0d" stroke-width="5"/>
+<rect x="66" y="84" width="140" height="276" rx="10" fill="#e9e9ea"/><path d="M172 84H196Q206 84 206 94V350Q206 360 196 360H172Z" fill="#8b8b8f"/><path d="M66 178H206" stroke="#0c0c0d" stroke-width="4"/><path d="M82 128V166M82 194V256" stroke="#0c0c0d" stroke-width="7" stroke-linecap="round"/><path d="M116 106l40-5l6 52l-40 5Z" fill="#fff" stroke="#0c0c0d" stroke-width="2"/><path d="M124 118l26-3M125 128l22-3M127 138l24-3" stroke="#77777b" stroke-width="3"/><circle cx="136" cy="106" r="6" fill="#0c0c0d"/>
+<rect x="240" y="232" width="360" height="122" fill="#77777b"/><rect x="232" y="220" width="368" height="16" fill="#e9e9ea"/><path d="M252 248h90v92h-90ZM354 248h90v92h-90ZM456 248h90v92h-90Z" fill="none" stroke="#1a1a1c" stroke-width="3"/><path d="M430 220V166Q430 140 456 140T482 166V176" stroke="#cfcfd1" stroke-width="12" fill="none"/><path d="M482 186q-5 9 0 12t0-12" fill="#fff"/><path d="M448 222H540V230H448Z" fill="#0c0c0d"/><g transform="translate(300 222) rotate(74) scale(.32)">${S.spoon()}</g>
+${beams(330,150,5)}<path d="M232 410q14-12 24 0t-6 26q-12 6-18-6ZM240 446q12-4 16 6t-8 12q-10-4-8-18Z" fill="#8b8b8f"/>`),
+hall:()=>svg(`<rect width="600" height="480" fill="#0c0c0d"/>${beams(0,30,8)}<path d="M0 0h60v480h-60ZM120 0h60v480h-60ZM420 0h60v480h-60ZM540 0h60v480h-60Z" fill="#1a1a1c"/><ellipse cx="300" cy="236" rx="196" ry="232" fill="#8b8b8f"/><ellipse cx="300" cy="236" rx="184" ry="220" fill="#e9e9ea"/><ellipse cx="300" cy="236" rx="168" ry="204" fill="#0c0c0d"/><clipPath id="mir"><ellipse cx="300" cy="236" rx="164" ry="200"/></clipPath><g clip-path="url(#mir)"><rect width="600" height="480" fill="url(#glass)"/><g transform="translate(48 66) scale(.84)">${hatman}</g><path d="M190 40L120 260L160 300L260 20Z" fill="#fff" opacity=".22"/></g><g class="hot" data-foot="1"><path d="M210 452h180v28h-180Z" fill="#1a1a1c" stroke="#8b8b8f" stroke-width="3"/><path d="M226 466h148" stroke="#55555a" stroke-width="3"/></g>`),
+feet:()=>svg(`${boards}<path d="M120 440Q200 400 280 440T470 440Q500 470 300 474T120 440Z" fill="#0c0c0d" opacity=".5"/>${shoe(196,-1,0)}${shoe(404,1,1)}`),
+reveal:()=>svg(`<rect width="600" height="480" fill="#0c0c0d"/><path d="M300 200L-60 480H660Z" fill="#2a2a2d"/><path d="M300-40L40 480H560Z" fill="url(#cone)"/><ellipse cx="300" cy="424" rx="170" ry="24" fill="#fff" opacity=".3"/><path d="M228 0H352L340 126H240Z" fill="#2a2a2d" stroke="#77777b" stroke-width="3"/><path d="M262 120h60v40h-60Z" fill="#cfcfd1"/>${at('right',300,426,1.02)}<g transform="translate(812 -56) rotate(90)"><path d="M466 374H508C520 360 534 322 538 290C540 276 522 272 514 286C504 306 492 316 474 318C462 336 458 360 466 374Z" fill="#0c0c0d" stroke="#dededf" stroke-width="3"/><path d="M478 366q10-14 2-34" stroke="#8b8b8f" stroke-width="3" fill="none"/></g>`),
+lineup:()=>svg(`<rect width="600" height="480" fill="#cfcfd1"/><path d="${[0,1,2,3,4,5,6,7,8].map(i=>`M0 ${40+i*42}H600`).join('')}" stroke="#77777b" stroke-width="3"/><path d="M0 390H600V480H0Z" fill="#4a4a4e"/><path d="M0 390H600" stroke="#0c0c0d" stroke-width="5"/>${[['dryer',116,.46],['basket',238,.48],['left',364,.5],['drawer',484,.46]].map(([i,x,s])=>`<ellipse cx="${x+8}" cy="436" rx="58" ry="9" fill="#0c0c0d" opacity=".6"/><path d="M${x+14} 150h54v240h-54Z" fill="#0c0c0d" opacity=".18"/>${at(i,x,436,s,`class="hot" data-acc="${i}"`)}`).join('')}<path d="M0 0H600V26H0Z" fill="#0c0c0d"/>`),
+/* endings */
+e_dryer:()=>svg(room(at('dryer',300,424,1),0)+bars),
+e_basket:()=>svg(`<rect width="600" height="480" fill="#8b8b8f"/><path d="M0 0H600V350H0Z" fill="url(#sky)"/><path d="M300 390L-40 0H60ZM300 390L240 0H360ZM300 390L540 0H640Z" fill="#fff" opacity=".3"/><path d="M0 380H600V480H0Z" fill="#0c0c0d"/><g><path d="M206 180Q210 60 300 60T394 180V300H206Z" fill="#2a2a2d" stroke="#0c0c0d" stroke-width="4"/><path d="M190 290H410V326H190Z" fill="#0c0c0d"/><path d="M206 326L190 440H208L226 326ZM394 326L410 440H392L374 326Z" fill="#0c0c0d"/><path d="M178 170C160 120 230 96 252 140C262 80 350 84 352 140C380 104 440 130 420 180C446 210 420 250 404 300C360 330 240 330 200 300C184 260 160 220 178 170Z" fill="#dededf" stroke="#0c0c0d" stroke-width="4"/><path d="M252 140C240 170 262 200 250 240M352 140C366 180 340 210 356 260M210 250C250 270 320 236 398 262" stroke="#77777b" stroke-width="5" fill="none"/>${eye(268,190,20,'#8b8b8f',0)}${eye(330,190,20,'#8b8b8f',0)}<path d="M240 160L286 172M314 172L360 158M270 236Q300 222 330 236" stroke="#0c0c0d" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M252 74L262 38L284 62L302 28L320 62L342 38L350 74Z" fill="#fff" stroke="#0c0c0d" stroke-width="4"/></g><path d="M40 480V430M100 480V440M160 480V436M440 480V436M500 480V440M560 480V430" stroke="#e9e9ea" stroke-width="20" stroke-linecap="round"/>`),
+e_left:()=>svg(`<rect width="600" height="480" fill="#0c0c0d"/><path d="M300-40L60 480H540Z" fill="url(#cone)"/><path d="M0 0H120C140 160 110 300 60 480H0ZM600 0H480C460 160 490 300 540 480H600Z" fill="#4a4a4e"/><path d="M30 0Q50 240 20 480M76 0Q100 240 46 440M570 0Q550 240 580 480M524 0Q500 240 554 440" stroke="#1a1a1c" stroke-width="7" fill="none"/><path d="M0 0H600V34Q560 70 520 34T440 34T360 34T280 34T200 34T120 34T40 34L0 50Z" fill="#77777b"/><ellipse cx="300" cy="410" rx="150" ry="22" fill="#fff" opacity=".5"/>${at('left',310,412,.98)}<path d="M0 440H600V480H0Z" fill="#1a1a1c"/><path d="M60 480q22-50 44 0M160 480q22-50 44 0M260 480q22-50 44 0M360 480q22-50 44 0M460 480q22-50 44 0" fill="#0c0c0d" stroke="#55555a" stroke-width="3"/><path d="M150 430l10 14l-16-4ZM440 420l14 6l-14 8Z" fill="#fff"/>`),
+e_drawer:()=>svg(`<rect width="600" height="480" fill="#4a4a4e"/><path d="M0 0H600V390H0Z" fill="#b5b5b8"/><path d="M80 0h70l-20 390h-110ZM450 0h70l60 390h-110Z" fill="#fff" opacity=".35"/><path d="M130 390H470V440H130Z" fill="#e9e9ea"/><path d="M90 440H510V480H90Z" fill="#8b8b8f"/>${at('drawer',300,390,.98)}<path d="M262 236L300 292L338 236" stroke="#fff" stroke-width="16" fill="none"/><circle cx="300" cy="306" r="30" fill="#fff" stroke="#0c0c0d" stroke-width="4"/><path d="M300 286l6 13 14 1-11 9 4 14-13-8-13 8 4-14-11-9 14-1Z" fill="#0c0c0d"/>`),
+e_spoon:()=>svg(`<rect width="600" height="480" fill="#2a2a2d"/><path d="M60 0h90v300h-90ZM255 0h90v220h-90ZM450 0h90v300h-90Z" fill="url(#sky)"/>${slats(60,10,90,290,24)}${slats(255,10,90,200,24)}${slats(450,10,90,290,24)}<path d="M300-40L170 480H430Z" fill="#fff" opacity=".22"/><path d="M140 340H460V480H140Z" fill="#0c0c0d"/><path d="M124 324H476V344H124Z" fill="#8b8b8f"/><path d="M180 366h240v90h-240Z" fill="none" stroke="#4a4a4e" stroke-width="4"/>${at('spoon',300,326,.92)}<path d="M20 480q30-90 60 0M520 480q30-90 60 0" fill="#0c0c0d" stroke="#77777b" stroke-width="3"/>`),
+e_cold:()=>svg(`<rect width="600" height="480" fill="#dededf"/><path d="M0 0H600V290H0Z" fill="url(#sky)"/><circle cx="410" cy="250" r="66" fill="#fff"/><path d="M0 290H600V350H0Z" fill="#77777b"/><path d="M340 300h140M360 316h100M380 332h60M80 306h90M40 330h70" stroke="#fff" stroke-width="5"/><path d="M0 350Q300 330 600 356V480H0Z" fill="#e9e9ea"/><path d="M168 380L190 210H260L282 380Z" fill="#1a1a1c"/><path d="M190 214Q226 196 260 214L254 250H196Z" fill="#2a2a2d"/><path d="M206 176H246V206Q226 220 206 206Z" fill="#8b8b8f"/><path d="M204 170C204 130 248 130 248 170Z" fill="#0c0c0d"/><path d="M182 172Q226 156 270 172Q226 184 182 172Z" fill="#0c0c0d"/><path d="M204 380V416M246 380V416" stroke="#cfcfd1" stroke-width="17"/><path d="M204 398V416" stroke="var(--sock)" stroke-width="17"/><path d="M190 420H222M232 420H264" stroke="#0c0c0d" stroke-width="9" stroke-linecap="round"/><path d="M196 414L214 406M238 414L256 406" stroke="#0c0c0d" stroke-width="5"/>`),
+e_truth:()=>svg(`<rect width="600" height="480" fill="#0c0c0d"/><path d="M0 0H600V340H0Z" fill="#2a2a2d"/><rect x="176" y="24" width="248" height="200" fill="#0c0c0d"/><rect x="186" y="34" width="228" height="180" fill="#e9e9ea"/><circle cx="300" cy="214" r="62" fill="#fff"/><path d="M300 130V96M240 154L218 128M360 154L382 128M210 200L186 192M390 200L414 192" stroke="#b5b5b8" stroke-width="6"/><path d="M300 34V214" stroke="#0c0c0d" stroke-width="6"/><path d="M300 180L40 480H560Z" fill="#fff" opacity=".28"/><ellipse cx="300" cy="432" rx="210" ry="20" fill="#0c0c0d" opacity=".6"/>${at('left',226,432,.82)}${at('right',374,432,.82)}`)
+};
+
+/* clue pictures, 64 x 64 */
+const ic={
+lint:`<path d="M12 36C6 22 20 10 30 16C42 6 60 18 54 32C62 46 46 58 36 52C24 60 8 50 12 36Z" fill="#b5b5b8" stroke="#0c0c0d" stroke-width="2"/><path d="M20 34q8-10 14 0t14-2M24 44q8-6 16 0M30 24q8-4 12 2" stroke="#55555a" stroke-width="2" fill="none"/>`,
+button:`<circle cx="32" cy="32" r="22" fill="#e9e9ea" stroke="#0c0c0d" stroke-width="3"/><circle cx="32" cy="32" r="15" fill="none" stroke="#77777b" stroke-width="2"/><path d="M27 27h.1M37 27h.1M27 37h.1M37 37h.1" stroke="#0c0c0d" stroke-width="6" stroke-linecap="round"/>`,
+photo:`<path d="M8 10H56V56H8Z" fill="#fff" stroke="#0c0c0d" stroke-width="2"/><path d="M12 14H52V46H12Z" fill="#8b8b8f"/><path d="M22 18h8v14q0 10-8 10h-5q-3-5 3-8Z M42 18h-8v14q0 10 8 10h5q3-5-3-8Z" fill="var(--sock)"/>`,
+menu:`<path d="M14 6H50V58H14Z" fill="#fff" stroke="#0c0c0d" stroke-width="2"/><path d="M22 14H42" stroke="#0c0c0d" stroke-width="5"/><path d="M20 24H36M20 32H34M20 40H37M20 48H32M42 24h3M42 32h3M42 40h3M42 48h3" stroke="#55555a" stroke-width="2.5"/>`,
+spoon:`<g transform="translate(20 58) rotate(28) scale(.18)">${S.spoon()}</g>`,
+receipt:`<path d="M18 4H46V58L41 53L36 58L32 53L28 58L23 53L18 58Z" fill="#fff" stroke="#0c0c0d" stroke-width="2"/><path d="M24 14H40M24 22H36M24 30H40" stroke="#55555a" stroke-width="2.5"/><path d="M24 42H40" stroke="#0c0c0d" stroke-width="5"/>`,
+peg:`<path d="M24 6h7v52l-9-6V14ZM40 6h-7v52l9-6V14Z" fill="#cfcfd1" stroke="#0c0c0d" stroke-width="2"/><path d="M20 28H44" stroke="#0c0c0d" stroke-width="5"/>`,
+print:`<path d="M40 8C52 8 52 26 46 36C42 42 28 40 26 32C24 18 28 8 40 8ZM26 42C34 42 42 44 40 52C38 60 22 60 22 50C22 46 23 42 26 42Z" fill="#77777b"/>`
+};
+const icon=c=>`<svg viewBox="0 0 64 64" aria-hidden="true">${ic[c]}</svg>`;
+
+/* ============ WRITING ============ */
+const NAME={n:'',me:'Detective Darning',dryer:'The Dryer',basket:'The Laundry Basket',left:'The Left Sock',drawer:'The Drawer',right:'The Right Sock',board:'The Ironing Board, for the defence',judge:'The Judge',crowd:'The gallery',tel:'The telephone',spoon:'The Teaspoon'};
+const CLUE={
+lint:{t:'A ball of lint',x:'Lint. Soft. Grey. Made of a little bit of everyone. If this lint could talk, it would say "mmf".'},
+button:{t:'A single button',x:'A button. Four holes. No thread. Somewhere tonight, a cardigan is telling its children everything is fine.'},
+photo:{t:'A photograph',x:'The two of them, by a radiator, in happier times. On the back someone had written "Us". It was the only word they needed. It was also the only word that fitted.'},
+menu:{t:'A takeaway menu',x:'A menu from a restaurant that closed eleven years ago. Somebody had circled the soup. I like to think they got it.'},
+spoon:{t:'A teaspoon',x:'A teaspoon. I looked into it. A small, upside-down man looked back. He seemed to be doing better than me.'},
+receipt:{t:'A receipt for milk',x:'One milk. Paid in coins. No socks purchased. I read it four times and it did not become more helpful.'},
+peg:{t:'A clothes peg',x:'A peg. It had a grip on it like a man holding on to 1987. I left it on my finger until I felt something.'},
+print:{t:'A wet footprint',x:'A footprint. Right foot. Size ten and a half. My size. So the culprit was a man of taste.'}
+};
+const CK=Object.keys(CLUE);
+
+const intro=[
+['n','The city never sleeps. Neither do I. The city does not have my mattress.'],
+['n','They call me Darning. The sign on my door says "Detective". My door says "Airing Cupboard" underneath that, but you have to get close, and nobody does.'],
+['n','Everything in this house is black and white. Always has been. Except the socks. The socks were red.'],
+['n','There were two of them on Monday. By Tuesday night there was one. I have done that subtraction every way I know. It keeps coming out as one.'],
+['n','2:14 a.m. My left foot was freezing. My right foot was fine. I put that down to the draught, and got to work.']
+];
+const hubLines=[
+'The night was dark, the way nights are if you do not put the light on.',
+'I poured myself a glass of milk. It hit me like milk.',
+'Rain ran down the window like a man late for a bus. I did not wave. I have learned not to wave.',
+'My left foot was cold. My right foot was warm. That is what this job does to you. It gets into one of your feet.',
+'Somebody in this house knew something. Possibly the boiler. I could not afford to question the boiler.',
+'I put my feet up on the desk. It is where I do my best thinking, and it is where I keep my feet.',
+'I had four suspects and no answers. I would have settled for four answers and no suspects.',
+'There are eight million socks in this city. I had checked nine.',
+'I wrote "SOCK?" on a piece of paper and underlined it. It felt like progress. I underlined it again.',
+'A good detective looks everywhere. I had looked up. I had looked left. I had looked back, mostly with regret.',
+'My mother wanted me to be a dentist. Teeth also come in rows. Teeth also go missing. I could have been happy.',
+'The trail was cold. The tea was cold. Only one of my ankles was cold. I found that I could not explain it, so I did not try.',
+'I leaned back and the chair creaked. Or I did. We have been together a long time.',
+'You never notice what is right under you. An old sergeant told me that. He was standing on my hand.'
+];
+const hubLate=[
+'The answer was close. I could feel it. Specifically I could feel it on my right foot. I let the feeling pass.',
+'I crossed my ankles. One of them was wool. I made a note of it, and filed the note, and lost the file.',
+'Something was hugging my right foot. In this town you do not ask questions about a thing like that. You take it.'
+];
+
+const SUS={
+dryer:{n:'The Dryer',enter:['The Dryer stood against the wall like it had been installed there. It had a round door and a square alibi.','I went back to the Dryer. It was still warm. The guilty always are. So is anything you plug in.','The Dryer watched me the way an appliance does. Without blinking, because it cannot. Then it blinked.'],
+ q:[
+ ['Where were you on Tuesday night?',[['dryer','Here. I weigh forty kilos and I am attached to the wall by a hose.'],['n','It had an answer for everything. That is how you know.']]],
+ ['The sock went in. Did it come out?',[['dryer','Everything that goes in comes out. Slightly smaller. That is not a crime. That is a service.'],['me','Slightly smaller. How much smaller?'],['dryer','I want a lawyer.']]],
+ ['What is that humming?',[['dryer','I hum when I am nervous.'],['me','And when you are not nervous?'],['dryer','I would not know. I have been humming since the warranty ran out.']]],
+ ['You keep asking for a lawyer.',[['dryer','I am entitled to one. It is on the sticker.'],['board','My client will not be answering that. My client will not be answering anything above sixty degrees.'],['n','His lawyer was the Ironing Board. She unfolded in the doorway with a scream I will hear until I retire.']]]
+ ],
+ press:['Lean on it',[['me','You ate him. You spun him around until there was nothing left but a warm feeling.'],['dryer','I have a filter! Check the filter! I live in fear of what is in that filter!'],['board','We are finished here.'],['n','It played its little tune, the one that means it is done. Nobody in this house has ever come when it plays that tune.']]],
+ find:['lint','Search the filter',[['n','I opened the filter. You do not come back from a filter the same man.'],['n','Lint. I put it in a bag. Then I put the bag in a bag. Procedure.']]],
+ ev:{
+ lint:[['dryer','That is private.'],['board','Objection. That is my client\'s diary.']],
+ button:[['dryer','I have never seen that button. I have heard it. Going round. For forty minutes. Every Thursday.']],
+ photo:[['dryer','They look happy. They look damp. I can fix one of those things.']],
+ menu:[['dryer','I do not eat.'],['me','You have a door in your face and your stomach is full of trousers.'],['dryer','Lawyer.']],
+ spoon:[['dryer','Do you know what happens if you put metal in me?'],['me','No.'],['dryer','Neither do I. They always stop me just as it is getting interesting.']],
+ receipt:[['board','This receipt proves my client did not buy milk. I would like that entered as good behaviour.']],
+ peg:[['n','The Dryer went very quiet.'],['dryer','Get that thing out of here. That is the old way. That is how they did it before me. Outside. In the wind. Like animals.']],
+ print:[['dryer','That is a wet footprint. I would never leave a thing wet. It is an insult to my profession, and I would like an apology.']]
+ }},
+basket:{n:'The Laundry Basket',enter:['The Laundry Basket had seen it all, held most of it, and been emptied about once a fortnight.','I sat down across from the Basket. It smelled of last week. We all do, if you sit close enough.','The Basket sagged a little when I walked in. I have that effect on wicker.'],
+ q:[
+ ['When did you last see the sock?',[['basket','Monday. He came in on top of a towel. Did not say much. They never do, on the way down.'],['n','I asked what the towel saw. The towel was in the wash. Convenient.']]],
+ ['Who else was in there with him?',[['basket','Two shirts. A pillowcase. A thing for the gym that has never been to the gym.'],['me','I will need names.'],['basket','They are in the collars.']]],
+ ['You have holes in you. Explain them.',[['basket','I am wicker.'],['me','That is what the last one said.'],['basket','What was the last one?'],['me','Also wicker.']]],
+ ['Are you carrying something?',[['basket','Everyone else\'s problems, detective. Up to here. And then somebody pushes it down with their foot and says "there is room".']]]
+ ],
+ press:['Lean on it',[['me','You let him fall. Somewhere between the bedroom and the machine. You felt him go, and you said nothing.'],['basket','I am carried! I do not walk! I have two handles and no say in anything!'],['n','It wept. It is not easy to watch wicker weep. It goes everywhere. There is nothing to hold it in.']]],
+ find:['button','Search the bottom',[['n','I reached down to the bottom, past the shirts, past the regrets, past a second, lower layer of shirts.'],['n','A button. In my experience a button always leads to something. In my experience it is a shirt.']]],
+ ev:{
+ lint:[['basket','That is not mine. I am before all that. I deal in dirt, detective. Honest dirt.']],
+ button:[['basket','So that is where it went.'],['me','You knew about the button?'],['basket','I have been holding it for four years. Nobody asked. Thank you for asking.']],
+ photo:[['basket','They always came in together. Rolled up. One inside the other. I used to look away.']],
+ menu:[['basket','I have had soup on me. I have had it all on me. Number fourteen, by the stain.']],
+ spoon:[['basket','You are asking the wrong container. That is a drawer matter.']],
+ receipt:[['basket','That went through a wash in somebody\'s pocket. Look at it. It has seen the inside of a machine, and it will never be a tree again.']],
+ peg:[['basket','I travelled with a bag of those once. Tense lot. Never relaxed for a second.']],
+ print:[['basket','Right foot, that one. A right foot walking around wet in the night.'],['me','What are you saying?'],['basket','I am saying what it says. It is a foot.']]
+ }},
+left:{n:'The Left Sock',enter:['She came in alone. That was the whole problem. She was red, she was wool, and she had been crying on a cool wash.','The Left Sock was where I had left her. She was the only thing in this house that was where anybody had left it.','She looked up at me. Then down at my shoes. Then up again, for longer. Grief makes people stare.'],
+ q:[
+ ['Tell me about him.',[['left','He was my right. I was his left. People said we were identical. We were not. He had a slightly longer toe.'],['n','I gave her a handkerchief. She introduced herself to it.']]],
+ ['Did he have any enemies?',[['left','Toenails, detective. Only toenails.']]],
+ ['When did you last see him?',[['left','Tuesday. It was dark. A hand came down. It took him, and it did not take me. It said, "That will do." And it turned the light out.'],['me','Would you recognise the hand?'],['left','It had milk on it.'],['n','I wrote that down. The pen slipped. My hands were wet. Milk, probably.']]],
+ ['Is there somebody else?',[['left','There was a grey one, last winter. We were put together by mistake. We got through a whole day at a christening, and nobody noticed. I noticed.']]]
+ ],
+ press:['Lean on her',[['me','You are red. He is red. That is quite a coincidence.'],['left','We are a pair.'],['me','So you admit you were in it together.'],['left','That is what a pair is, detective!'],['n','She turned herself inside out. I looked at the wall until she was finished.']]],
+ find:['photo','Ask for a photograph',[['left','Take it. It was the winter by the radiator. He was so warm.'],['n','I studied the missing party. Red. Wool. Foot-shaped. I would know him anywhere.']]],
+ ev:{
+ lint:[['n','She held it against her cheek for a long time.'],['left','It is not him. But it was near him.']],
+ button:[['left','We never had buttons. We used to talk about it. "One day," he would say. He was a dreamer.']],
+ photo:[['left','Look how he is folded. He folded himself over me so that I would not get lost. So that I would not get lost, detective.']],
+ menu:[['left','He never took me anywhere. Everywhere we went, we were already there. That is the thing about being socks.']],
+ spoon:[['left','I do not know that spoon.'],['n','She said it too quickly. Or I heard it too slowly. It was three in the morning.']],
+ receipt:[['left','Milk. The hand had milk on it! Who in this house drinks milk at night?'],['n','It could have been anybody. I finished my milk and moved on.']],
+ peg:[['left','We were hung out next to each other once. In April. That peg held us both. I have not thought about April in a long time.']],
+ print:[['left','That is a right foot. A warm one. Detective, whose is that?'],['me','It is my size. That is all we know.'],['left','Detective.'],['me','That is all we know.']]
+ }},
+drawer:{n:'The Drawer',enter:['The Drawer was half open. It is the kind of thing a drawer does when it wants you to know it could close.','I came back to the Drawer. "Miss me?" said its whole front. I had not. I had missed the handle, though, twice.','It was solid oak effect. It had never worked a day in its life. It slid.'],
+ q:[
+ ['Where does the sock live?',[['drawer','He lived in me, detective. They all do. Eventually, everybody ends up in a drawer.'],['n','It let that hang there. Then it slid out another inch, for effect.']]],
+ ['When did you know he was gone?',[['drawer','I know what is in me at all times. Eleven socks, two batteries, a key and some string.'],['me','What does the key open?'],['drawer','Wouldn\'t we all like to know.']]],
+ ['You seem pleased with yourself.',[['drawer','I am dovetailed. You would not understand. You are, what? Buttoned?']]],
+ ['Open up. All the way.',[['drawer','I don\'t go all the way. I stick. Everyone knows I stick. You have to lift, and then pull, and then say something you regret.'],['n','I lifted. I pulled. I said I should have called my brother more.']]]
+ ],
+ press:['Lean on it',[['me','Something is behind you. Down the back. I can hear it when you shut.'],['drawer','There is a birthday card down the back. It is addressed to you.'],['n','It had been there since 2011. I did not ask who it was from. I did not need to. I needed to, but I did not ask.'],['drawer','Do close me on your way out.']]],
+ find:['menu','Look inside',[['n','String. Batteries. A key that opens nothing. A manual for a radio we never had.'],['n','And a menu. I took the menu. I was hungry, and it was technically evidence.']]],
+ ev:{
+ lint:[['drawer','I do not mix with lint. I have a lining.']],
+ button:[['drawer','Put it in me. That is where buttons go. You will need it one day, and you will not find it, and I will know where it is.']],
+ photo:[['drawer','How sweet. I have hundreds like that. Nobody looks at those either.']],
+ menu:[['drawer','You took that from me.'],['me','And now I am showing it to you.'],['drawer','This is what you do all day?'],['n','It was. It was what I did all day.']],
+ spoon:[['drawer','That is a teaspoon. That belongs to another drawer.'],['n','It said "another drawer" the way some people say "my brother".']],
+ receipt:[['drawer','I keep the receipts in this family. If you have that one, then someone took it out of a pocket recently. Someone who puts his hands in pockets. Someone in, I don\'t know, a long coat?'],['n','I put my hands in my pockets and thought about who it could mean.']],
+ peg:[['drawer','A peg. How rustic. Does it want to see the good scissors?']],
+ print:[['drawer','Size ten and a half. Right foot. Woollen texture. There is knitting in that print, detective. Look at it.'],['n','I looked at it. It was knitting. This thing went deeper than I had thought.'],['drawer','Oh, this is wonderful. Do go on.']]
+ }}
+};
+const kitchenEnter=['The kitchen. Cold tiles. My left foot felt every one of them. My right foot did not seem to mind.','The tap was dripping. I asked it to stop. It is a pattern in my relationships.'];
+const kitchen=[
+ ['spoon','Search the counter',[['n','The counter was clean. Too clean. Apart from the teaspoon, the crumbs, and the jam.'],['n','I took the spoon. It did not resist. Remember that.']]],
+ ['receipt','Check the fridge door',[['n','A receipt, held up by a magnet shaped like a smaller fridge. I did not have time to think about what that meant.']]],
+ ['peg','Check the window',[['n','A single peg on an empty line. It was still holding on. There was nothing there to hold.'],['n','I have dated like that.']]],
+ ['print','Study the floor',[['n','A trail of wet footprints. Only the right foot. They went from the spilled milk to exactly where I was standing.'],['n','He had been here. He had stood in this very spot. He might have left only seconds ago.']]]
+];
+const hallEnter=['The hall mirror. There was a man in it. Hat. Coat. He looked tired. He looked like he had been following me for years.','I went back to the mirror. He was already there. He is always already there.'];
+const hall=[
+ ['Study the face',[['n','It was a face that had lived. I counted the lines. There were more than I had ordered.'],['me','Where is the sock?'],['n','He asked me at exactly the same moment. We were getting nowhere.']]],
+ ['Study the hat',[['n','A good hat hides a man\'s eyes. A great hat hides that he has not washed his hair since the case began.']]],
+ ['Study the coat',[['n','I went through the pockets. A coin. A ticket stub. Another, smaller pocket.'],['n','In the smaller pocket there was a button. I already knew about one button. I put it back. I am not a well man.']]]
+];
+const feetEnter=[['n','I looked down. I had not done that in a while. It is a long way, and I know how it ends.'],['n','Two shoes. The left one had been rattling all week. The right one fitted like it was full of friends.']];
+const leftShoe=[['n','I took off the left shoe. Inside it there was a foot. It was bare. It was mine. It looked up at me like something in a cave.'],['n','No sock. The scoundrel had been here too. I put the shoe back on, and swore, politely, to get him.']];
+const rightShoe=[['n','I untied the right shoe. The laces fought me. Something in me did not want to know.'],['n','Red.'],['right','Took you long enough.'],['me','You.'],['right','You put me on on Tuesday night, in the dark, with milk all over your hands. You said, "That will do." Then you opened an investigation.'],['me','All this time. You were right under me.'],['right','I was right around you. I have heard the entire case. It has been very hard to listen to.'],['n','I sat down on the floor. I had been looking for a man wearing the sock. I had been that man. It explained the warmth.']];
+const rightAgain=[['right','Still here.'],['n','He was. So was I. We were in this together, up to the ankle.']];
+
+const dawn=[['tel','Ring. Ring.'],['n','It was the Chief. The Chief is also the kettle. It does not matter. It was getting light, and he wanted a name.'],['n','A name. Any name. That is how justice works at six in the morning.']];
+
+const END={
+dryer:{t:'The Long Cycle',art:'e_dryer',h:'Dryer Gets Life on Delicates',b:'Judge rules out early release, tumbling. "It showed no remorse, only the time remaining."',
+ s:[['me','It was you, Dryer. You took him in warm, and you gave back nothing.'],['dryer','I would like it noted that I am still under guarantee.'],['EV'],['judge','Guilty. I sentence you to life on Delicates.'],['n','They unplugged it at dawn. It played its little tune, all the way through. For the first time, everybody came.'],['n','That was the winter nothing dried. Towels hung in every doorway like flags of a small, damp country. Old men wore wet hats. Nobody blamed me. They just looked at me, moistly.'],['n','They never found the sock. But some nights, when it rains, my right foot is warm, and I think: there. There is one thing in this town that is dry.']]},
+basket:{t:'The Rise of the Chair',art:'e_basket',h:'The Chair Takes Over',b:'With the Basket behind bars, all clothing now goes on the Chair. "You will not see me empty," it tells crowds.',
+ s:[['me','It was you, Basket. Everything passes through you. This time you kept a bit.'],['basket','Yes. Fine. It was me. It was all me. The sock. The pillowcase in March. The other pillowcase. Just somebody, please, carry me out of here.'],['EV'],['n','It confessed to nine crimes, four of which had not happened yet. The judge wept. They took it away by both handles.'],['n','And then there was no Basket. So people began putting their clothes on the Chair. Just for tonight, they said. Just this one jumper.'],['n','By spring the Chair had everything. It wore a crown. It had views. Nobody could remember what it was like to sit down.'],['n','I went to see it once, on my knees, like everyone else. It looked at my ankle for a long time. "You may go," said the Chair. I have often wondered why it smiled.']]},
+left:{t:'Half a Pair',art:'e_left',h:'Left Sock Walks Free, Signs Book Deal',b:'"Half a Pair" sells out in a day. Stage version to open in autumn. Detective to be played by a boot.',
+ s:[['me','It was you. It was you all along. The tears were real. But so is water.'],['left','You would accuse me? In this light?'],['EV'],['n','She fainted. She did it beautifully, over eleven seconds, in three directions. The gallery stood up and clapped.'],['judge','I find the defendant heartbroken. Case dismissed. Is she free for lunch?'],['n','She wrote a memoir. It was called "Half a Pair". I am in chapter six. I am described as "a man with one warm foot and no questions about it".'],['n','I saw the show nine times. Every night she comes to the front of the stage, and looks down at row F, at my shoes, and sings. And every night I turn round to see who she is singing to.']]},
+drawer:{t:'Everything but the Sock',art:'e_drawer',h:'Drawer Found to Contain Everything Except Sock',b:'Hero furniture recovers 214 lost items. Awarded medal. Keeps medal in self.',
+ s:[['me','It was you, Drawer. I have known it since you smiled. Furniture should not smile.'],['drawer','Oh, marvellous. Yes. Do arrest me. Search me. I insist.'],['EV'],['n','They pulled it all the way out. It took nine men, and one woman who knew you had to lift it first.'],['n','Behind it they found two hundred and fourteen lost things. Passports. A trumpet. The other scissors. A postman, who said he was fine. Everything anybody in this town had ever lost, except for one red sock.'],['judge','The court thanks the Drawer, and will be giving it a medal.'],['n','It is mayor of the bedroom now. Every morning it opens for me one inch and stops. That is how much it respects me. I have measured it.']]},
+spoon:{t:'The People v. A Teaspoon',art:'e_spoon',h:'Teaspoon Refuses to Speak',b:'Eighth day of silence "the clearest sign of guilt I have ever seen," says detective, from a chair, in the dark.',
+ s:[['me','You have all been very patient. The culprit is in this room. It is in my hand. It is this teaspoon.'],['spoon','...'],['me','No further questions.'],['n','The trial lasted eight days. Every day they asked it where it was on Tuesday. Every day it lay there. I have interviewed hard men. I never met one as hard as that. It was steel.'],['judge','I look into the accused and I see myself, upside down. Guilty.'],['n','The other spoons left that night. No note. One at a time, from kitchens all over the city, they are still leaving. You will have noticed. You thought you had six.'],['n','You did have six.']]},
+cold:{t:'Cold Case, Warm Foot',art:'e_cold',h:'Detective Gives Up, Takes to Sandals',b:'"There is no sock," he tells reporters on beach, wearing sock.',
+ s:[['me','I have looked at the evidence. I have looked at the suspects. I accuse nobody. Some things are just gone.'],['crowd','Oh.'],['n','I handed in my badge. They said it was a jam jar lid. I handed that in too.'],['n','I moved to the coast. I bought sandals. A man in sandals has nothing to lose. He can see it all from here.'],['n','Children point at my right foot. They laugh and say, "Mister, why only one?" I tell them the truth. I tell them I never found the other.'],['n','The tide comes in. The tide goes out. One of my feet gets wet, and the other one gets wet more slowly.']]},
+truth:{t:'The Foot of the Law',art:'e_truth',h:'It Was Him',b:'Detective solves case, arrests self, praises own cooperation. Pair reunited. "He smells different," says Left Sock.',
+ s:[['me','You are probably wondering why I have gathered you all here. So was I, until I took my shoe off.'],['me','The culprit has been in every room. He knew my every move. He wears my hat. It was me. I have been wearing the sock.'],['drawer','I have had the most wonderful night.'],['n','I read myself my rights. I told myself I did not have to say anything. I said I knew that. I have always been difficult.'],['left','Is it really you?'],['right','It is me. I have been on a foot. It meant nothing.'],['n','They folded, one into the other, the way they do. The Dryer hummed. The Ironing Board looked away, with a noise like a gate.'],['n','I was sentenced to two days in slippers. Case closed. I reached for my gloves to go home into the rain.'],['n','There was only one glove.']]}
+};
+const ORDER=['dryer','basket','left','drawer','spoon','cold','truth'];
+const cover=['n','I knew, of course. By then I knew exactly where he was. He kicked me, once, under the table. I kept talking.'];
+const noEv='I had no evidence at all. The jury said it made a nice change.';
+const evLine=c=>({lint:'For evidence I had a ball of lint. I passed it round the jury. It came back larger.',button:'My whole case was a button. I pressed it. Nothing happened. The jury gasped anyway.',photo:'I held up the photograph. "This is a photograph," I said. Nobody could argue with that.',menu:'I read the menu aloud to the court. The jury were out for an hour. They came back with soup.',spoon:'I tapped the teaspoon on a glass until everybody was quiet. Then I realised I had no second step.',receipt:'I produced the receipt for milk. "And did they?" cried the prosecutor. "Did they get the milk?" There was uproar.',peg:'Exhibit A was a clothes peg. I put it on my nose, to show how it might have been done. I was not asked what "it" was.',print:'I showed the court the footprint. Right foot. My size. Twelve people looked at my shoes. I looked at them too, out of politeness.'}[c]);
+
+/* ============ SOUND ============ */
+let muted=false,ac=null,master,on=false,bassT=0,bassI=0,noise;
+const BASS=[73.4,87.3,98,103.8,110,103.8,98,87.3,73.4,65.4,58.3,65.4];
+function initSound(){try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=0;master.connect(ac.destination);
+ noise=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=noise.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
+ const s=ac.createBufferSource();s.buffer=noise;s.loop=true;const f=ac.createBiquadFilter();f.type='lowpass';f.frequency.value=1100;const g=ac.createGain();g.gain.value=.035;s.connect(f).connect(g).connect(master);s.start();
+ setInterval(()=>{if(!on||document.hidden||ac.state!=='running')return;if(bassT<ac.currentTime)bassT=ac.currentTime+.05;while(bassT<ac.currentTime+.5){note(BASS[bassI++%BASS.length],bassT,.62,'triangle',.13,420);bassT+=.66}},180);
+}catch(e){ac=null}}
+function note(f,t,len,type='triangle',vol=.1,cut=1200){if(!ac)return;try{const o=ac.createOscillator(),g=ac.createGain(),b=ac.createBiquadFilter();o.type=type;o.frequency.value=f;b.type='lowpass';b.frequency.value=cut;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0008,t+len);o.connect(b).connect(g).connect(master);o.start(t);o.stop(t+len+.05)}catch(e){}}
+function tick(){if(!on||!ac)return;try{const s=ac.createBufferSource(),g=ac.createGain(),f=ac.createBiquadFilter();s.buffer=noise;f.type='bandpass';f.frequency.value=2200+Math.random()*900;g.gain.setValueAtTime(.06,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0008,ac.currentTime+.03);s.connect(f).connect(g).connect(master);s.start(0,Math.random());s.stop(ac.currentTime+.04)}catch(e){}}
+function sting(k){if(!on||!ac)return;const t=ac.currentTime+.02;({clue:[[294,0],[349,.14],[440,.28]],end:[[147,0],[175,0],[220,0],[277,.02]],truth:[[220,0],[277,.18],[330,.36],[440,.54]]}[k]).forEach(([f,d])=>note(f,t+d,k==='end'?2.2:.7,'sawtooth',.07,900))}
+function setSound(v){on=v;if(v&&!ac)initSound();if(ac){if(v)ac.resume?.();master.gain.setTargetAtTime(v?.9:0,ac.currentTime,.05)}$('mute').textContent=v?'Sound on':'Sound off';$('mute').setAttribute('aria-pressed',v)}
+document.addEventListener('visibilitychange',()=>{if(ac)try{document.hidden?ac.suspend():on&&ac.resume()}catch(e){}});
+
+/* ============ GAME ============ */
+const fresh=()=>({at:'title',time:134,clues:[],asked:{},shown:{},visits:{},hub:0,shoe:false,dawn:false,ending:null});
+let G=fresh(),found=[];
+try{const f=JSON.parse(localStorage.getItem('sockdet-endings')||'[]');if(Array.isArray(f))found=f.filter(x=>END[x])}catch(e){}
+const keep=()=>{try{localStorage.setItem('sockdet-endings',JSON.stringify(found))}catch(e){}};
+const clockText=()=>`${Math.floor(G.time/60)}:${String(G.time%60).padStart(2,'0')} a.m.`;
+const spend=()=>{G.time=Math.min(360,G.time+6);$('clock').textContent=clockText();if(G.time>=360)G.dawn=true};
+
+let queue=[],after=null,auto=false,typing=null,full='',pos=0,speaker='',curScene='';
+function scene(k){if(curScene===k)return;curScene=k;const c=$('card');$('stage').innerHTML='';$('stage').insertAdjacentHTML('beforeend',scenes[k]?scenes[k]():svg(room(at(k,300,424,1))));$('stage').append(cardEl)}
+const cardEl=document.createElement('div');cardEl.id='card';
+function card(c){if(c){cardEl.innerHTML=`<div>${icon(c)}<b>${CLUE[c].t}</b></div>`;cardEl.className='on'}else cardEl.className=''}
+function talk(v){$('stage').classList.toggle('talk',v&&!['','n','me','tel','judge','crowd','board'].includes(speaker))}
+function say(lines,then,au){card(null);auto=!!au;queue=lines.slice();after=then;$('news').className=$('files').className='';$('say').style.display='';next()}
+function next(){
+ if(!queue.length){const a=after;after=null;if(a)a();return}
+ const l=queue.shift();speaker=l[0];full=l[1];pos=0;
+ $('who').textContent=NAME[speaker]||'';$('who').style.display=NAME[speaker]?'':'none';
+ $('txt').className=speaker==='n'?'think':'';
+ card(l[2]||null);
+ opts([['Continue',advance,'k go']]);$('panel').scrollTop=0;
+ if(calm){$('txt').textContent=full;return rest()}
+ clearInterval(typing);talk(true);draw();
+ typing=setInterval(()=>{pos+=2;if(pos%6===0)tick();draw();if(pos>=full.length)stop()},26);
+}
+function draw(){const t=$('txt');t.textContent=full.slice(0,pos);const h=document.createElement('i');h.className='h';h.textContent=full.slice(pos);t.append(h)}
+function stop(){clearInterval(typing);typing=null;pos=full.length;$('txt').textContent=full;talk(false);rest()}
+/* if the menu follows straight on, show it without another tap */
+function rest(){if(auto&&!queue.length&&after){const a=after;after=null;a()}}
+function advance(){if(typing)return stop();if(!after&&!queue.length)return;next()}
+/* still line: shown together with choices */
+function still(who,text){clearInterval(typing);typing=null;talk(false);speaker=who;$('news').className=$('files').className='';$('say').style.display='';$('who').textContent=NAME[who]||'';$('who').style.display=NAME[who]?'':'none';$('txt').className=who==='n'?'think':'';$('txt').textContent=text;$('panel').scrollTop=0}
+let shownAt=0;
+function opts(list){const o=$('opts'),kb=o.contains(document.activeElement)&&document.activeElement.matches(':focus-visible');shownAt=performance.now();o.innerHTML='';for(const [t,fn,cls='',pic='']of list){const b=document.createElement('button');b.className=cls;b.innerHTML=pic;const s=document.createElement('span');s.textContent=t;b.append(s);b.onclick=e=>{e.stopPropagation();if(!cls.includes('go')&&performance.now()-shownAt<260)return;fn()};o.append(b)}if(kb)o.firstChild?.focus()}
+const small=(p)=>`<svg class="th" viewBox="0 0 64 72" aria-hidden="true">${p}</svg>`;
+const pKitchen=small('<rect x="10" y="4" width="44" height="64" rx="4" fill="#e9e9ea" stroke="#0c0c0d" stroke-width="3"/><path d="M10 28H54M18 14V22M18 36V52" stroke="#0c0c0d" stroke-width="4"/>');
+const pMirror=small('<ellipse cx="32" cy="36" rx="24" ry="32" fill="#8b8b8f" stroke="#0c0c0d" stroke-width="4"/><path d="M20 26L36 12M20 42L44 18" stroke="#fff" stroke-width="4"/>');
+
+function go(place,quiet){
+ card(null);if(G.dawn&&place!=='accuse'&&place!=='feet')return dawnCall();
+ G.at=place;$('clock').textContent=clockText();
+ if(place==='hub')return hub(quiet);if(place==='kitchen')return kitchenGo(quiet);if(place==='hall')return hallGo(quiet);if(place==='feet')return feetGo(quiet);if(place==='accuse')return accuse();
+ return suspect(place,quiet);
+}
+let dawnSaid=false;
+function dawnCall(){scene('office');G.at='accuse';if(dawnSaid)return accuse();dawnSaid=true;say(dawn,accuse)}
+function hub(){
+ scene('office');const n=G.hub++;const late=n>=4&&n%3===1;const L=late?hubLate:hubLines;
+ still('n',L[(late?Math.floor(n/3)-1:n+found.length*5)%L.length]);
+ const v=k=>G.visits[k]?'h done':'h';
+ opts([...['dryer','basket','left','drawer'].map(k=>[SUS[k].n,()=>go(k),v(k),thumb(k)]),
+ ['The Kitchen',()=>go('kitchen'),v('kitchen'),pKitchen],['The Hall Mirror',()=>go('hall'),v('hall'),pMirror],
+ [G.clues.length?`Evidence (${G.clues.length} of 8)`:'Evidence (none)',evidence,'h'],['Accuse someone',()=>go('accuse'),'h k']]);
+}
+function evidence(){
+ still('n',G.clues.length?'I laid it all out on the desk. It looked like a drawer had been sick.':'I laid out all the evidence. It was a desk.');
+ opts([...G.clues.map(c=>[CLUE[c].t,()=>{say([['n',CLUE[c].x,c]],evidence)},'c',icon(c)]),['Back',()=>{card(null);menuBack()},'k']]);
+}
+const menuBack=()=>{G.hub--;hub()};
+const visit=(k,arr)=>{const n=G.visits[k]=(G.visits[k]||0)+1;return arr[(n-1)%arr.length]};
+function got(c,lines,then){sting('clue');const last=lines.length-1;if(!G.clues.includes(c))G.clues.push(c);say(lines.map((l,i)=>i===last?[...l,c]:l),then,1)}
+function suspect(k,quiet){
+ scene(k);const s=SUS[k],a=G.asked[k]=G.asked[k]||[];
+ const menu=(t)=>{
+  if(G.dawn)return dawnCall();
+  still(t?t[0]:'n',t?t[1]:'It waited. I waited. Waiting is most of it.');
+  const all=s.q.every((_,i)=>a.includes(i));
+  const list=s.q.map(([q,r],i)=>[q,()=>{spend();if(!a.includes(i))a.push(i);say(r,()=>menu(r.at(-1)),1)},a.includes(i)?'done':'']);
+  if(all)list.push([s.press[0],()=>{spend();if(!a.includes('p'))a.push('p');say(s.press[1],()=>menu(s.press[1].at(-1)),1)},a.includes('p')?'done':'k']);
+  const f=s.find;
+  if(!G.clues.includes(f[0]))list.push([f[1],()=>{spend();got(f[0],f[2],()=>menu(f[2].at(-1)))},'t']);
+  list.push(['Present a clue',()=>present(k,menu),'t']);
+  list.push(['Leave',()=>go('hub'),'t k']);
+  opts(list);
+ };
+ if(quiet)return menu(['n',s.enter[0]]);
+ menu(['n',visit(k,s.enter)]);
+}
+function present(k,menu){
+ card(null);
+ still('n',G.clues.length?'I reached into my coat for the evidence.':'I reached into my coat for the evidence. There was only more coat.');
+ const sh=G.shown[k]=G.shown[k]||[];
+ opts([...G.clues.map(c=>[CLUE[c].t,()=>{spend();sh.includes(c)||sh.push(c);G.lastEv=G.lastEv||{};G.lastEv[k]=c;const r=SUS[k].ev[c];say([['me',PRES[(G.time/6|0)%PRES.length].replace('#',CLUE[c].t.toLowerCase()),c],...r],()=>menu(r.at(-1)),1)},'c'+(sh.includes(c)?' done':''),icon(c)]),['Never mind',()=>menu(),'k']]);
+}
+const PRES=['Does this mean anything to you? It is #.','Take a good, long look. It is #.','I found # tonight. Care to comment?','Explain this. In your own words. It is #.','You will notice that this is #.','I am going to put # on the table and say nothing.'];
+function kitchenGo(quiet){
+ scene('kitchen');
+ const menu=t=>{if(G.dawn)return dawnCall();still('n',t);opts([...kitchen.map(([c,l,r])=>[G.clues.includes(c)?l+' again':l,()=>{spend();G.clues.includes(c)?say([['n',['I looked again. It was the same, but later.','Nothing new. I had already found what was there to be found, and I had not enjoyed it.','I had been here before. So had the smell of toast.'][G.time/6%3|0]]],()=>menu('The tap dripped. I took it personally.')):got(c,r,()=>menu(r.at(-1)[1]))},G.clues.includes(c)?'done h':'h']),['Leave the kitchen',()=>go('hub'),'k']])};
+ menu(quiet?kitchenEnter[0]:visit('kitchen',kitchenEnter));
+}
+function hallGo(quiet){
+ scene('hall');const a=G.asked.hall=G.asked.hall||[];
+ const menu=t=>{if(G.dawn)return dawnCall();still('n',t);opts([...hall.map(([l,r],i)=>[l,()=>{spend();a.includes(i)||a.push(i);say(r,()=>menu(r.at(-1)[1]),1)},a.includes(i)?'done':'']),['Look down',()=>go('feet'),'h'],['Leave',()=>go('hub'),'h k']])};
+ menu(quiet?hallEnter[0]:visit('hall',hallEnter));
+}
+function feetGo(){
+ G.at='feet';
+ const menu=t=>{scene('feet');still('n',t);opts([['Take off the left shoe',()=>say(leftShoe,()=>menu(leftShoe[1][1]),1),''],['Take off the right shoe',reveal,''],['Look away, quickly',()=>{G.dawn?go('accuse'):go('hub')},'k']])};
+ scene('feet');say(feetEnter,()=>menu(feetEnter[1][1]),1);
+}
+function reveal(){
+ const first=!G.shoe,l=first?rightShoe:rightAgain;G.shoe=true;
+ const end=()=>{still('right','So. What are you going to tell them?');opts([['Confess. Gather everyone.',()=>ending('truth'),'k'],['Put the shoe back on. Say nothing.',()=>say([['n','I laced it up tight. Nobody had seen. There were still four suspects out there, and any one of them could have done it, if I had not.']],()=>G.dawn?go('accuse'):go('hub')),'']])};
+ if(first){say(l.slice(0,1),()=>{scene('reveal');sting('truth');say(l.slice(1),end)})}else{scene('reveal');say(l,end)}
+}
+function accuse(){
+ G.at='accuse';scene('lineup');still('n',G.dawn?'I lined them up. The sun was coming in. It was time to be wrong about somebody.':'I lined them up against the wall. The Drawer had to be carried. I looked from one to the next. Who was it?');
+ opts([...['dryer','basket','left','drawer'].map(k=>[SUS[k].n,()=>ending(k),'h',thumb(k)]),
+ ...(G.clues.includes('spoon')?[['The Teaspoon',()=>ending('spoon'),'h',icon('spoon').replace('<svg','<svg class="th"')]]:[]),
+ ['Nobody',()=>ending('cold'),'h'],
+ ...(G.shoe?[['Myself',()=>ending('truth'),'h']]:[]),
+ ...(G.dawn?[]:[['Not yet',()=>go('hub'),G.shoe===G.clues.includes('spoon')?'h k':'k']])]);
+}
+function ending(k){
+ card(null);G.at='ending';G.ending=k;const e=END[k];let first=true;const ev=G.lastEv?.[k];
+ let s=e.s.filter(l=>l[0]!=='EV'||true).map(l=>l[0]==='EV'?['n',ev?evLine(ev):noEv]:l);
+ if(G.shoe&&k!=='truth')s.push(cover);
+ const cut=k==='truth'?1:2;
+ say(s.slice(0,cut),()=>{scene(e.art);sting(k==='truth'?'truth':'end');say(s.slice(cut),()=>paper(k))});
+ if(k!=='truth'&&k!=='spoon'&&k!=='cold'){scene(k)}
+}
+function paper(k){
+ const e=END[k];if(!found.includes(k)){found.push(k);keep()}
+ G.at='paper';scene(e.art);clearInterval(typing);typing=null;after=null;queue=[];
+ $('say').style.display='none';const n=$('news');n.className='on';
+ n.innerHTML=`<div class="mast">The Daily Hamper</div><div class="date"><span>Morning edition</span><span>Case closed ${clockText()}</span></div><h2>${e.h}</h2><p>${e.b}</p><p>${found.length===7?'Seven files, all closed. Nobody in the history of laundry has cared this much.':found.includes('truth')?`${found.length} of 7 files closed. You know the truth. You may still ruin other lives with it.`:`${found.length} of 7 files closed. The sock is still at large. It is closer than you think.`}</p>`;$('files').className='on';$('files').innerHTML=`<ol>${ORDER.map(o=>found.includes(o)?`<li><span>${END[o].t}</span><b>${o===k?'tonight':'closed'}</b></li>`:`<li class="no"><span>${o==='truth'?'What really happened':'An unopened file'}</span><b>open</b></li>`).join('')}</ol>`;
+ opts([['Reopen the case',()=>{G=fresh();dawnSaid=false;say([['n',['It was 2:14 in the morning again. In my line of work it usually is.','I started over. This time I would do it properly. I say that about breakfast too.','The case was closed. I opened it. That is the thing about cases.'][found.length%3]]],()=>go('hub'))},'h k'],['Back to title',()=>{G=fresh();dawnSaid=false;title()},'h']]);
+ $('panel').scrollTop=0;
+}
+function title(){G.at='title';$('clock').textContent=clockText();if(!$('poster').firstChild){$('poster').outerHTML=scenes.office().replace('<svg','<svg id="poster"')}$('title').className='on';$('app').inert=true;$('filed').textContent=found.length?`${found.length} of 7 endings found`:'2 to 4 minutes. Sound is optional.'}
+function leaveTitle(){$('title').className='';$('app').inert=false}
+
+$('begin').onclick=()=>{if(!muted)setSound(true);leaveTitle();G=fresh();dawnSaid=false;scene('office');$('clock').textContent=clockText();
+ G.at='intro';say(intro,()=>go('hub'));};
+$('mute').onclick=()=>{muted=on;setSound(!on)};
+$('say').onclick=()=>{if(queue.length||after||typing)advance()};
+$('stage').onclick=e=>{
+ if(typing||queue.length||after)return advance();
+ const a=e.target.closest?.('[data-acc]');if(a&&G.at==='accuse')return ending(a.dataset.acc);
+ if(e.target.closest?.('[data-foot]')&&!['feet','ending','paper','accuse'].includes(G.at)){return go('feet')}
+};
+addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!$('title').classList.contains('on')&&!(e.target.closest&&e.target.closest('button'))&&(typing||queue.length||after)){e.preventDefault();advance()}});
+
+const hot=window.claude?.hot;
+try{hot?.snapshot?.(()=>({G,dawnSaid}))}catch(e){}
+function start(d){const s=d&&d.G;title();
+ if(s&&s.at&&s.at!=='title'){try{G=Object.assign(fresh(),s);dawnSaid=!!d.dawnSaid;leaveTitle();if(s.at==='paper'&&END[s.ending])return paper(s.ending);if(s.at==='ending'&&END[s.ending])return ending(s.ending);go(SUS[s.at]||['kitchen','hall','feet','accuse'].includes(s.at)?s.at:'hub',true)}catch(e){G=fresh();title()}}}
+if(hot?.ready)hot.ready(start);else start(hot?.data??{});
+}
+</script>
+</body>
+</html>

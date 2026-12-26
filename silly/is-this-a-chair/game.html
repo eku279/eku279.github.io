@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://eku279.github.io/silly/is-this-a-chair/">
+<title>Is This a Chair?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..900&family=Courier+Prime:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#1f1240);--ink:light-dark(#23124d,#fff3cf);--panel:light-dark(#fff,#33215f);--btn:light-dark(#4a26a5,#ffd23f);--onbtn:light-dark(#fff,#23124d);--soft:light-dark(#ffe58f,#2a1a52);--red:light-dark(#c22a18,#ff9580);--mark:light-dark(#fff,#6a45c4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+svg{display:block;width:100%;height:auto}
+.sil path{stroke:#7d73a0}.sil .f{fill:#7d73a0}
+h1,h2,h3,p{margin:0}
+h1,h2,.ask{font-stretch:88%;font-weight:850;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+button{font:700 17px/1.2 Archivo,Arial,sans-serif;color:inherit;min-height:48px;padding:10px 20px;border-radius:12px;border:3px solid var(--ink);background:transparent;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:active{transform:translateY(2px)}
+button:focus-visible,input:focus-visible{outline:4px solid var(--red);outline-offset:2px}
+.main{background:var(--btn);color:var(--onbtn);border-color:var(--btn)}
+.quiet{border-color:transparent;text-decoration:underline;text-underline-offset:4px;font-weight:600;font-size:16px;padding-inline:8px}
+#app{min-height:100%;max-width:1240px;margin:auto;padding:0 max(16px,env(safe-area-inset-left)) 24px;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:12px;min-height:56px}
+header b{font-stretch:88%;font-weight:850;font-size:19px;margin-right:auto;white-space:nowrap}
+#mute{padding:5px 9px}#mute svg{width:28px}
+header button{min-height:44px;padding:6px 12px;font-size:15px;border-width:2px}
+.count{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+main{flex:1;display:flex;flex-direction:column}
+/* the plate the specimen stands on: always a lit white lab wall, so drawings keep their colours */
+.plate{position:relative;background:#fffdf7;color:#23124d;border:3px solid var(--ink);border-radius:16px;overflow:hidden;background-image:linear-gradient(#efe9f8 2px,transparent 2px),linear-gradient(90deg,#efe9f8 2px,transparent 2px);background-size:40px 40px;background-position:-2px -2px}
+.plate>svg{overflow:visible;max-height:100%;margin:auto;position:relative}
+.tag{position:absolute;left:10px;top:10px;z-index:2;background:#ffd23f;border:2.5px solid #23124d;border-radius:7px;padding:3px 9px;font-size:15px;font-weight:700;line-height:1.25;max-width:80%}
+.ruling{position:absolute;right:14px;bottom:20px;z-index:2;font-weight:900;font-size:clamp(21px,2.6vw,34px);white-space:nowrap;line-height:1;color:#c22a18;border:4px solid #c22a18;border-radius:9px;padding:7px 11px;background:#fffdf7e8;transform:rotate(-9deg);animation:stamp .22s ease-out}
+@keyframes stamp{from{transform:rotate(-20deg) scale(1.9);opacity:0}}
+/* start */
+.start{display:grid;gap:20px;align-content:center;padding-bottom:16px}
+.start h1{font-size:clamp(44px,13vw,92px);line-height:.94}
+.start p{max-width:34em}
+.start .hero{max-height:44vh;overflow:hidden;display:flex;justify-content:center}
+.start .hero svg{height:44vh;max-height:470px;width:auto;max-width:100%}
+.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.sizes{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-weight:700}
+.sizes button{min-width:52px;padding:8px 12px}.sizes [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* game */
+.game{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);align-content:start;grid-template-areas:"plate" "talk" "def"}
+.game .plate{grid-area:plate;height:clamp(210px,33vh,300px)}.game .plate>svg{height:100%}
+.talk{grid-area:talk}.def{grid-area:def}
+.ask{font-size:32px;margin-bottom:10px}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.yn button{min-height:68px;font-size:28px;font-weight:850;font-stretch:88%}
+.sub{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:4px}
+.dr{display:grid;grid-template-columns:74px minmax(0,1fr);gap:12px;align-items:start}
+.dr figure{margin:0}.dr figure>svg{background:#ffeeb8;border:3px solid var(--ink);border-radius:14px;padding:5px 3px 0}.dr figcaption{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:700;line-height:1.1;margin-top:6px}
+.dr figcaption svg{width:26px;flex:none}
+.say{background:var(--panel);border:3px solid var(--ink);border-radius:4px 16px 16px 16px;padding:11px 14px}
+.say i{display:block;font-size:15px;margin-bottom:5px;opacity:.85}
+.say .cb{margin-top:8px;padding-top:8px;border-top:2px dashed currentColor;font-size:16px}
+.say span.w{opacity:0;transition:opacity .12s}.say span.on{opacity:1}
+.nextb{width:100%;margin-top:12px;min-height:56px;font-size:19px}
+.def{background:var(--soft);border-radius:14px;padding:12px 14px}
+.def h3{font-size:16px;font-weight:800;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.def h3 span{font-weight:600;font-size:14px;white-space:nowrap}
+.def .txt{font:400 17px/1.4 "Courier Prime","Courier New",monospace;margin-top:6px}
+.def ins{text-decoration:none;background:var(--mark);font-weight:700;padding:1px 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.def del{color:var(--red);text-decoration-thickness:2px}
+.def small{display:block;font-size:14px;line-height:1.35;margin-top:8px}
+/* group */
+.group .ask{font-size:clamp(34px,5vw,64px)}
+.group .plate{height:clamp(230px,38vh,420px)}
+.votes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vote{border:3px solid var(--ink);border-radius:14px;overflow:hidden;display:grid;background:var(--panel)}
+.vote .add{border:0;border-radius:0;min-height:96px;display:grid;justify-items:center;align-content:center;gap:2px;font-size:clamp(22px,2.4vw,34px);font-weight:850}
+.vote .add b{font-size:clamp(44px,5vw,76px);line-height:1;font-variant-numeric:tabular-nums}
+.vote .less{border:0;border-top:2px solid var(--ink);border-radius:0;font-size:15px;min-height:44px;font-weight:600}
+.vote.y .add{background:var(--btn);color:var(--onbtn)}
+.frames{font-size:clamp(19px,1.9vw,28px);line-height:1.35;margin:12px 0;display:grid;gap:4px}
+.frames u{text-decoration-thickness:3px;text-underline-offset:4px;font-weight:800}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.words li{background:var(--panel);border:2px solid var(--ink);border-radius:8px;padding:4px 11px;font-size:clamp(17px,1.6vw,24px);font-weight:700}
+.group .say{font-size:clamp(20px,2.1vw,31px);line-height:1.35;padding:14px 18px}
+.group .say i{font-size:clamp(16px,1.5vw,21px);font-style:normal;font-weight:800}
+.talkq{font-size:clamp(20px,2vw,29px);line-height:1.25;font-weight:800;margin-top:14px}
+.group .def .txt{font-size:clamp(18px,1.7vw,25px)}.group .def h3{font-size:clamp(17px,1.4vw,21px)}
+/* licence */
+.end{display:grid;gap:18px;padding-block:4px 16px}
+.end h1{font-size:clamp(34px,8vw,64px)}
+.lic{background:#fffdf7;color:#23124d;border:4px solid #23124d;border-radius:20px;overflow:hidden;position:relative;max-width:860px;width:100%}
+.lic .top{background:#4a26a5;color:#fff;padding:12px 18px;display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.lic h2{font-size:clamp(28px,6vw,46px)}
+.lic .in{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px 18px;padding:16px 18px 18px}
+.photo{border:3px solid #23124d;border-radius:8px;background:#ffd23f;padding:6px;align-self:start}
+.photo+div{align-self:start}
+.lic small{display:block;font-size:13px;line-height:1.3;margin-top:4px;font-weight:600}
+.lic label{font-size:14px;font-weight:700}
+.lic input{font:700 20px Archivo,Arial;width:100%;border:0;border-bottom:3px solid #23124d;background:#fff3c4;color:#23124d;padding:8px;border-radius:6px 6px 0 0;margin:2px 0 8px;min-height:46px}
+.lic dl{grid-column:1/-1;margin:0;display:grid;gap:9px}
+.lic dt{font-size:14px;font-weight:600}.lic dd{margin:0;font-weight:700;font-size:17px;line-height:1.35}
+.grade{font-size:21px;font-weight:850;line-height:1.15}
+.sealed{position:absolute;right:14px;bottom:14px;color:#c22a18;border:5px double #c22a18;border-radius:50%;width:104px;height:104px;display:grid;place-content:center;text-align:center;font-weight:900;font-size:15px;line-height:1.1;transform:rotate(-14deg);background:#fffdf7d9;pointer-events:none}
+.final{font:400 clamp(18px,2.2vw,25px)/1.42 "Courier Prime","Courier New",monospace;max-width:44em}
+.task{background:var(--soft);border-radius:14px;padding:16px 18px;font-size:clamp(20px,2vw,28px);line-height:1.4;max-width:860px}
+/* cabinet */
+.cab{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:12px;padding-block:14px}
+.cab div{background:#fffdf7;color:#23124d;border:3px solid var(--ink);border-radius:12px;padding:8px;font-size:14px;font-weight:700;line-height:1.25}
+.cab .no{background:var(--soft);color:var(--ink);border-style:dashed;display:grid;place-content:center;min-height:130px;text-align:center}
+.cab span{display:block;font-weight:600;font-size:13px;margin-top:2px}
+@media(min-width:860px){
+ .start{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:36px;align-items:center}
+ .start .hero{order:2;max-height:none}.start .hero svg{height:min(70vh,600px);max-height:none}
+ .game{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:16px 26px;grid-template-areas:"plate talk" "def talk";grid-template-rows:auto 1fr}
+ .game{align-content:center;flex:1}.game .plate{height:min(52vh,520px)}.ask{font-size:54px;margin-bottom:16px}.yn button{min-height:112px;font-size:46px}.sub{margin:8px 0 10px}
+ .dr{grid-template-columns:168px minmax(0,1fr);gap:16px}.say{font-size:22px;padding:18px 20px}.say i{font-size:17px}.say .cb{font-size:19px}.nextb{min-height:72px;font-size:24px;margin-top:18px}.def{padding:16px 20px}.def .txt{font-size:20px}.dr figcaption{font-size:14px}
+ .group .plate{height:min(56vh,600px)}.group .dr{grid-template-columns:140px minmax(0,1fr)}.group .ask{font-size:58px}
+ .lic .in{grid-template-columns:180px minmax(0,1fr)}
+}
+@media(max-width:400px){.lic .in{grid-template-columns:92px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header><b id="ttl"></b><span class="count" id="cnt"></span><button id="home" hidden>Leave</button><button id="mute" aria-label="Sound"></button></header>
+<main id="view"></main>
+</div>
+<script>
+{
+/* ---------- Drawings. Every specimen is drawn on a 320 x 250 plate, floor at y=222. ---------- */
+const K='#2a1a55',WOOD='#e09a48',WOODL='#f4bf72',WOODD='#b06a2c',RED='#e4572e',BLUE='#4a86dd',GREY='#c2bdd0',GREEN='#58a55c',CREAM='#ffeec4',VIO='#8463d6',PINK='#f59db9',DARK='#4b3a78';
+const T=(d,w,c)=>`<path d="${d}" fill="none" stroke="${K}" stroke-width="${w+6}"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
+const P=(d,f='none',x='')=>`<path class="f" d="${d}" fill="${f}" ${x}/>`;
+const R=(x,y,w,h,f,r=3,o='')=>`<rect class="f" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${o}/>`;
+const E=(x,y,a,b,f,o='')=>`<ellipse class="f" cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${o}/>`;
+const N=(d,f=K,o=.16)=>`<path d="${d}" fill="${f}" stroke="none" opacity="${o}"/>`;
+const I=(d,w=3,c=K)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
+const SH=(x,a,y=224)=>`<ellipse cx="${x+8}" cy="${y}" rx="${a}" ry="9" fill="${K}" stroke="none" opacity=".16"/>`;
+const TX=(x,y,s,t,o='')=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" fill="${K}" stroke="none" font-family="Archivo,Arial,sans-serif" font-weight="800" ${o}>${t}</text>`;
+const G=(t,s)=>`<g transform="${t}">${s}</g>`;
+const chair=(c=WOOD,l=WOODL,o={})=>
+  T('M114 38L114 204',10,c)+T('M200 38L200 204',10,c)+
+  T('M114 50L200 50',14,l)+T('M114 80L200 80',8,c)+T('M114 106L200 106',8,c)+
+  T('M100 196L214 196',5,c)+
+  P('M108 136L206 136L230 162L84 162Z',l)+N('M190 136L206 136L230 162L206 162Z')+
+  (o.broken?'':T('M94 172L94 220',11,c))+T('M220 172L220 220',11,c)+
+  R(82,161,150,14,c);
+const cat=P('M132 160C122 128 134 104 158 104C184 104 194 130 184 160Z','#ef9440')+T('M182 152C210 150 212 122 200 114',7,'#ef9440')+
+  P('M132 76L134 54L148 64L168 64L182 54L184 76C188 100 174 110 158 110C142 110 128 100 132 76Z','#ef9440')+
+  I('M144 82l8 3M172 82l-8 3',4)+P('M155 90l6 0l-3 4z',PINK,'stroke-width="2"')+I('M158 95C154 101 150 100 148 98M158 95C162 101 166 100 168 98M126 88L112 84M126 94L112 96M190 88L204 84M190 94L204 96',2)+
+  I('M150 64l2 10M158 64l0 11M166 64l-2 10',3,'#b9601c')+E(146,158,10,6,'#ffd9ad')+E(170,158,10,6,'#ffd9ad');
+const ART={
+chair:()=>SH(157,92)+chair(),
+armchair:()=>SH(160,106)+T('M92 200L92 218',9,WOODD)+T('M228 200L228 218',9,WOODD)+R(90,38,140,124,'#c9452a',28)+N('M196 38C224 38 230 54 230 70L230 130L206 130L206 60C206 48 202 42 196 38Z')+R(98,164,124,38,'#c9452a',6)+R(102,132,116,36,'#f2795a',12)+R(62,102,44,102,RED,20)+R(214,102,44,102,RED,20)+N('M240 104C254 106 258 116 258 124L258 190C256 202 250 204 240 204Z')+E(134,82,4,4,K)+E(186,82,4,4,K)+E(160,64,4,4,K)+E(160,102,4,4,K),
+office:()=>SH(160,76)+T('M160 158L160 196',11,GREY)+T('M160 196L106 208',8,DARK)+T('M160 196L214 208',8,DARK)+T('M160 196L160 214',8,DARK)+E(104,214,9,9,K)+E(216,214,9,9,K)+E(160,220,9,8,K)+T('M160 112L160 146',12,GREY)+R(114,28,92,92,BLUE,20)+N('M184 28C200 28 206 38 206 48L206 100C206 114 198 120 188 120Z')+I('M130 52L190 52M130 72L190 72M130 92L190 92',3)+T('M104 146L88 146L88 108',8,DARK)+T('M216 146L232 146L232 108',8,DARK)+R(74,98,32,13,DARK,6)+R(214,98,32,13,DARK,6)+R(98,136,124,27,BLUE,13)+N('M196 136L210 136C224 138 224 160 210 163L190 163Z'),
+bench:()=>SH(160,138)+T('M66 62L66 218',9,DARK)+T('M254 62L254 218',9,DARK)+[64,88,112].map(y=>R(30,y,260,16,WOOD,4)).join('')+T('M50 166L46 220',9,DARK)+T('M270 166L274 220',9,DARK)+R(24,140,272,14,WOODL,4)+R(18,156,284,16,WOODL,4)+N('M236 156L302 156L302 172L236 172Z'),
+stool:()=>SH(160,72)+T('M142 104L134 206',9,WOODD)+T('M178 104L186 206',9,WOODD)+T('M116 178L204 178',7,WOOD)+T('M122 104L102 220',11,WOOD)+T('M198 104L218 220',11,WOOD)+P('M96 82L96 96C96 118 224 118 224 96L224 82Z',WOODD)+E(160,82,64,18,WOODL),
+sofa:()=>SH(160,142)+T('M56 200L56 218',9,WOODD)+T('M264 200L264 218',9,WOODD)+R(44,62,232,100,'#6a49bb',22)+I('M160 64L160 130')+R(54,164,212,38,'#6a49bb',6)+R(62,132,98,36,'#a88cec',11)+R(160,132,98,36,'#a88cec',11)+R(20,100,46,104,VIO,20)+R(254,100,46,104,VIO,20)+N('M282 102C296 106 300 114 300 124L300 190C298 202 292 204 282 204Z')+P('M76 128L86 88L122 98L112 134Z','#ffd23f'),
+beanbag:()=>SH(160,112)+P('M66 204C44 172 82 152 98 108C110 72 158 56 188 80C218 104 210 140 242 160C278 184 268 218 236 222L92 222C78 220 72 214 66 204Z',GREEN)+N('M188 80C218 104 210 140 242 160C278 184 268 218 236 222L196 222C226 190 196 150 188 80Z')+I('M150 68C130 110 126 160 134 220M150 68C176 100 176 150 196 188')+P('M138 66L150 48L166 62Z','#8fd08c')+I('M96 150C116 162 140 160 158 148',3),
+swing:()=>SH(160,50)+T('M52 220L78 42',10,WOOD)+T('M104 220L78 42',10,WOOD)+T('M216 220L242 42',10,WOOD)+T('M268 220L242 42',10,WOOD)+T('M66 40L254 40',12,WOODL)+I('M132 46L132 170M188 46L188 170',5)+R(116,166,88,15,RED,5),
+throne:()=>SH(160,112)+R(62,206,196,16,DARK,4)+P('M98 204L98 58L112 20L136 46L160 8L184 46L208 20L222 58L222 204Z','#ffc52e')+R(116,62,88,92,RED,12)+N('M196 34L208 20L222 58L222 204L204 204Z')+E(160,40,9,9,BLUE)+E(112,48,6,6,PINK)+E(208,48,6,6,PINK)+I('M132 78L188 138M188 78L132 138',2.5)+R(106,146,108,28,'#f2795a',10)+R(100,172,120,34,'#e8a81a',4)+R(76,122,32,84,'#ffd968',8)+R(212,122,32,84,'#ffd968',8)+E(92,122,18,12,'#ffc52e')+E(228,122,18,12,'#ffc52e'),
+stump:()=>SH(160,120)+P('M92 104C92 150 92 176 84 192C72 210 54 214 42 222L116 220L160 226L206 220L280 222C262 214 246 206 236 190C228 170 228 150 228 104Z',WOODD)+N('M196 116L228 104C228 150 228 170 236 190C246 206 262 214 280 222L206 220Z')+I('M112 134L110 186M138 142L138 202M168 142L170 196M198 138L202 184')+E(160,104,68,22,WOODL)+E(160,104,48,14,'none')+E(160,104,28,8,'none')+E(160,104,8,2,K)+T('M250 206L254 180',3,GREEN)+P('M254 182C244 176 244 166 250 160C258 166 260 174 254 182Z',GREEN),
+hammock:()=>SH(160,70)+T('M44 48L44 220',15,WOODD)+T('M276 48L276 220',15,WOODD)+I('M50 86L84 116M270 86L236 116M50 86L78 130M270 86L242 130',4)+P('M76 112C104 200 216 200 244 112C252 130 246 146 238 158C210 208 110 208 82 158C74 146 68 130 76 112Z',PINK)+I('M84 134C112 200 208 200 236 134M108 170L104 184M134 184L132 196M160 188L160 200M186 184L188 196M212 170L216 184',3),
+suitcase:()=>SH(160,92)+T('M132 82L132 54L188 54L188 82',9,DARK)+R(78,80,164,134,'#2f9c95',16)+N('M212 80L226 80C238 82 242 90 242 98L242 198C240 210 232 214 224 214L212 214Z')+R(102,80,16,134,WOODD,0)+R(202,80,16,134,WOODD,0)+R(98,130,24,20,'#ffc52e',3)+R(198,130,24,20,'#ffc52e',3)+E(160,120,18,18,CREAM)+I('M150 124l7 6l13 -16',4)+P('M136 160l44 -6l3 22l-44 6z',PINK)+E(98,218,8,7,K)+E(222,218,8,7,K),
+toilet:()=>SH(166,82)+R(200,44,54,88,'#fff',6)+R(193,34,68,14,'#fff',5)+T('M210 64L222 64',4,GREY)+N('M238 48L254 48L254 132L238 132Z')+P('M190 50C176 50 178 112 186 122L200 122L202 56Z','#e9e5f3')+P('M86 126C86 160 106 178 126 188L120 218L194 218L190 190C206 180 214 160 214 126Z','#fff')+N('M190 126L214 126C214 160 206 180 190 190L194 218L172 218C172 180 188 160 190 126Z')+R(78,116,140,14,CREAM,7)+T('M36 76L36 96',4,GREY)+R(18,92,38,34,'#fff',5)+E(18,109,5,17,GREY)+P('M50 112L56 112L56 156L36 156L36 126Z','#fff'),
+horse:()=>SH(166,104)+P('M88 110C58 108 48 146 58 188C72 176 80 152 94 136Z',K)+T('M124 146L130 184L126 214',13,'#8f4f22')+T('M196 146L192 184L196 214',13,'#8f4f22')+P('M82 122C80 96 108 88 138 94C168 100 186 92 200 74L220 38C224 28 232 24 240 20L246 32C262 38 278 58 284 68C288 80 276 88 266 82L246 80C244 104 240 124 228 142C212 162 112 166 94 152C84 144 82 134 82 122Z','#c4773a')+N('M94 152C84 144 82 134 82 128C120 150 200 146 238 116C236 126 234 134 228 142C212 162 112 166 94 152Z')+T('M102 146L94 182L98 214',14,'#c4773a')+T('M218 142L224 182L218 214',14,'#c4773a')+[[88,212],[116,212],[186,212],[208,212]].map(a=>R(a[0],a[1],21,11,K,3)).join('')+P('M238 20C208 26 194 58 184 88C200 90 214 78 220 62C226 50 230 42 240 34C250 36 254 42 254 46C258 34 248 22 238 20Z',K)+E(254,54,3.5,4,K)+E(275,72,2.5,2.5,K)+I('M264 80C268 80 272 78 274 76',2.5),
+floor:()=>N('M-300 0L620 0L620 92L-300 92Z','#ffd23f',.35)+R(-300,82,920,18,'#fff',0)+P('M-300 100L620 100L620 256L-300 256Z',WOOD)+I('M-300 122L620 122M-300 152L620 152M-300 194L620 194M-40 122L-70 152M-120 152L-160 194M-20 194L-50 250M370 122L396 152M350 152L380 194M420 194L460 250',3)+I('M60 100L48 122M190 100L196 122M110 122L98 152M260 122L276 152M40 152L14 194M180 152L186 194M120 194L100 250M280 194L304 250',3)+I('M210 134L240 134M60 172L100 172M200 216L250 216M20 222L56 222',2,WOODD)+T('M160 14L160 60',9,RED)+P('M138 52L160 84L182 52Z',RED),
+tiny:()=>SH(120,30)+G('translate(74 154) scale(.31)',chair(RED,'#ff8d6b'))+SH(214,40)+E(214,186,38,38,'#e8a81a')+E(210,186,38,38,'#ffd23f')+E(210,186,29,29,'none')+TX(210,202,44,'1')+G('translate(0 -6)',P('M40 118L228 58L236 82L48 142Z','#ffc52e')+I('M44 130L232 70',2.5)+P('M40 118L48 142L14 142Z',CREAM)+P('M24 136L14 142L26 142Z',K)+P('M228 58L236 82L254 76L246 52Z',PINK)),
+giant:()=>N('M-300 226L620 226L620 256L-300 256Z',GREEN,.8)+P('M22 60C22 46 42 42 50 50C58 38 80 44 78 58C88 60 86 72 78 72L28 72C18 72 16 62 22 60Z','#fff')+chair('#c94f2c','#f2795a')+P('M224 92C224 80 242 76 250 84C260 72 282 80 278 92C288 94 286 106 278 106L230 106C220 106 218 94 224 92Z','#fff')+[[24,CREAM],[122,PINK],[156,CREAM],[262,'#cfe3ff']].map(([x,c])=>R(x,208,24,20,c,0)+P(`M${x-5} 210L${x+12} 195L${x+29} 210Z`,RED)+R(x+9,216,7,12,K,0,'stroke="none"')).join('')+T('M60 228L60 214',3,WOODD)+E(60,206,9,11,GREEN)+T('M300 228L300 214',3,WOODD)+E(300,206,9,11,GREEN),
+drawing:()=>G('rotate(-4 160 125)',N('M72 22L262 22L262 236L72 236Z',K,.18)+R(62,14,192,212,'#fff',2)+I('M118 60C116 100 118 140 114 194M178 56C182 100 180 130 184 180M116 62C140 58 160 60 180 56M116 84C140 82 160 84 180 80M115 126C140 122 160 124 182 122M115 126C108 136 100 142 92 148M182 122C190 132 198 138 206 144M92 148C130 152 170 146 206 146M94 150C92 170 94 190 92 208M204 146C206 170 204 186 208 206',6,BLUE)+`<circle cx="222" cy="42" r="13" fill="#ffd23f" stroke="#e8a81a" stroke-width="4"/>`+I('M74 214C110 208 160 216 244 210',6,GREEN)+`<path d="M134 4l50 4l-2 20l-50 -4z" fill="#ffd23f" opacity=".85" stroke="none"/>`),
+barrow:()=>SH(160,118)+T('M84 194L196 150L298 120',8,WOOD)+T('M190 152L204 218',9,DARK)+P('M50 78L246 78L208 154L104 154Z',GREEN)+N('M206 78L246 78L208 154L180 154Z')+I('M44 78L252 78',9)+E(84,194,27,27,K)+E(84,194,14,14,GREY)+E(84,194,3,3,K)+R(276,112,32,14,RED,6,'transform="rotate(-16 292 119)"'),
+bucket:()=>SH(160,84)+P('M108 84L212 84L232 208L88 208Z',BLUE)+N('M186 84L212 84L232 208L196 208Z')+E(160,84,52,13,'#8db6f0')+E(160,84,42,8,'none','stroke-width="2.5"')+R(80,202,160,16,'#8db6f0',6)+I('M86 196C96 150 224 150 234 196',5)+R(142,154,36,14,WOODL,6),
+rock:()=>SH(160,118)+P('M50 214C40 176 66 150 82 116C100 82 150 66 190 82C226 96 236 130 258 156C280 184 276 208 262 220L62 222Z','#a9a3ba')+N('M190 82C226 96 236 130 258 156C280 184 276 208 262 220L176 221C214 176 216 130 190 82Z')+I('M104 128L128 144L122 172M200 116L186 140M226 176L206 190')+P('M84 114C100 82 150 66 188 82C180 98 166 90 154 100C140 92 124 104 114 102C104 114 94 108 84 114Z',GREEN),
+stairs:()=>SH(164,136)+P('M28 220L28 186L80 186L80 150L132 150L132 114L184 114L184 78L236 78L236 42L292 42L292 220Z',CREAM)+N('M80 186L96 186L96 220L80 220ZM132 150L148 150L148 220L132 220ZM184 114L200 114L200 220L184 220ZM236 78L252 78L252 220L236 220Z')+[[24,178],[76,142],[128,106],[180,70],[232,34]].map(a=>R(a[0],a[1],64,13,WOOD,3)).join('')+T('M54 178L54 120',5,DARK)+T('M262 36L262 4',5,DARK)+T('M46 122L266 4',7,RED),
+bicycle:()=>SH(160,130)+`<circle cx="78" cy="170" r="50" fill="none" stroke-width="8"/><circle cx="242" cy="170" r="50" fill="none" stroke-width="8"/>`+I('M78 122L78 218M30 170L126 170M44 136L112 204M112 136L44 204M242 122L242 218M194 170L290 170M208 136L276 204M276 136L208 204',1.5,'#8d86a3')+T('M78 170L148 170L212 100L118 100L78 170',6,RED)+T('M148 170L112 78',6,RED)+T('M242 170L208 78L214 66L238 66',6,RED)+E(148,170,13,13,GREY)+I('M148 170L160 192M152 194L170 192',5)+P('M82 66C98 60 130 62 142 72C130 82 116 80 108 82C96 86 84 82 82 66Z',DARK),
+bed:()=>SH(160,142)+R(26,50,20,168,WOODD,6)+R(276,112,20,106,WOODD,6)+R(40,158,242,34,WOOD,2)+R(44,124,236,38,'#fff',10)+R(52,96,70,36,'#cfe3ff',15)+P('M128 118C180 110 240 112 280 118L280 176C230 184 180 178 128 178Z',VIO)+P('M128 118C146 114 160 114 170 114L170 178L128 178Z','#c9b6f7')+I('M196 114L196 180M224 113L224 180M252 114L252 179',2.5),
+table:()=>SH(160,136)+T('M82 128L82 198',9,WOODD)+T('M238 128L238 198',9,WOODD)+P('M72 92L248 92L290 128L30 128Z',WOODL)+N('M214 92L248 92L290 128L240 128Z')+R(28,127,264,16,WOOD)+T('M42 144L42 218',12,WOOD)+T('M278 144L278 218',12,WOOD)+T('M178 84C196 80 196 104 178 102',5,'#fff')+P('M140 72L180 72L176 110C166 114 154 114 144 110Z','#fff')+E(160,72,20,6,WOODD)+I('M152 58C146 50 158 44 152 34M168 58C162 50 174 44 168 34',2.5,'#8d86a3'),
+box:()=>SH(160,112)+P('M56 92L100 68L268 68L232 92Z',WOODL)+P('M232 92L268 68L268 192L232 218Z',WOODD)+R(56,92,176,126,WOOD,0)+P('M130 92L162 68L190 68L160 92Z',CREAM)+R(130,92,30,26,CREAM,0)+TX(144,158,32,'CHAIR')+TX(144,184,19,'(honestly)')+I('M74 206l0 -10m-6 4l6 -6l6 6',3),
+broken:()=>SH(150,92)+G('rotate(-9 220 220)',chair(WOOD,WOODL,{broken:1})+P('M88 175L102 175L99 184L95 180L91 187Z',WOODL))+G('translate(20 208) rotate(4)',T('M0 6L46 6',11,WOOD)+P('M50 0l8 4l-5 4l7 5l-10 1z',WOODL)),
+upside:()=>SH(160,82)+G('translate(4 13) rotate(180 160 125)',chair(BLUE,'#8db6f0')),
+cat:()=>SH(157,92)+chair(VIO,'#b9a2f2')+cat,
+ladder:()=>SH(160,96)+T('M190 34L250 218',8,GREY)+T('M170 34L214 200',7,GREY)+T('M130 34L72 218',9,RED)+T('M182 34L176 218',9,RED)+[[118,72,183],[106,110,182],[94,148,181],[82,186,180]].map(a=>T(`M${a[0]} ${a[1]}L${a[2]} ${a[1]}`,9,'#ffc52e')).join('')+R(120,24,80,15,DARK,4),
+cake:()=>SH(160,118)+E(160,222,126,14,'#fff')+chair('#f0bd7c',PINK)+P('M84 161L230 161L230 172C224 188 214 184 212 176C206 192 196 190 192 176C184 196 172 190 170 176C162 188 152 188 148 176C140 194 128 192 126 176C118 188 108 186 104 176C98 188 86 186 84 172Z',PINK)+[[136,146],[158,150],[182,146]].map(a=>E(a[0],a[1],8,8,RED)+I(`M${a[0]} ${a[1]-8}l5 -9`,2.5)).join('')+[132,157,182].map((x,i)=>R(x-4,20,8,22,['#cfe3ff',CREAM,'#cfe3ff'][i],2)+P(`M${x} 2C${x+8} 10 ${x+4} 18 ${x} 18C${x-4} 18 ${x-8} 10 ${x} 2Z`,'#ffc52e')).join(''),
+shadow:()=>N('M-300 0L620 0L620 172L-300 172Z','#ffd23f',.4)+I('M-300 172L620 172',3)+`<g class="sil" opacity=".9">${G('translate(30 22) skewX(-8) scale(.92)',chair())}</g>`,
+books:()=>SH(160,96)+[[74,190,172,30,RED],[92,162,150,28,BLUE],[70,132,166,30,GREEN],[96,106,132,26,'#ffc52e'],[84,78,152,28,VIO]].map(([x,y,w,h,c])=>R(x,y,w,h,c,4)+R(x+w-22,y+5,24,h-10,'#fff',1)+I(`M${x+w-20} ${y+h/2}L${x+w} ${y+h/2}`,1.5,'#8d86a3')+I(`M${x+14} ${y+2}L${x+14} ${y+h-2}M${x+24} ${y+2}L${x+24} ${y+h-2}`,2.5)).join('')+T('M104 70L170 70',3,CREAM)+E(118,64,13,9,'#cfe3ff')+E(150,64,13,9,'#cfe3ff'),
+folded:()=>SH(168,66)+G('rotate(7 160 222)',T('M112 218L112 40Q112 28 124 28L200 28Q212 28 212 40L212 218',8,GREY)+T('M128 214L128 110M196 214L196 110',7,'#9d96b4')+R(118,42,88,40,'#2f9c95',7)+R(120,104,84,74,'#2f9c95',7)+N('M184 104L198 104C204 106 204 108 204 112L204 170C204 176 200 178 196 178L184 178Z')+T('M128 200L196 200',5,GREY)),
+skilift:()=>P('M-300 230L-230 150L-170 190L-90 110L-8 200L60 128L104 176L170 84L236 170L270 134L340 210L420 120L500 190L620 230Z','#cfe3ff')+P('M170 84L148 114L164 108L176 120L194 114Z','#fff')+P('M60 128L46 148L60 144L74 146Z','#fff')+R(-300,216,920,50,'#fff',0)+[-60,28,284,372].map(x=>P(`M${x} 176L${x-16} 214L${x+16} 214Z`,GREEN)).join('')+I('M-300 57L620 -15',5)+R(150,16,20,14,DARK,3)+T('M160 28L160 58L112 58L112 138',7,GREY)+T('M160 58L214 58L214 138',7,GREY)+R(100,92,126,30,RED,8)+R(94,132,138,18,'#f2795a',7)+T('M104 138L104 172L222 172L222 138',5,'#ffc52e'),
+mushroom:()=>SH(160,78)+P('M132 122C140 160 128 190 118 218C142 226 180 226 204 218C192 190 182 160 190 122Z',CREAM)+N('M176 122L190 122C182 160 192 190 204 218C196 222 186 223 178 223C184 190 170 160 176 122Z')+P('M56 122C56 66 104 38 160 38C218 38 266 66 266 122C240 140 84 140 56 122Z',RED)+N('M206 46C246 58 266 86 266 122C256 130 236 133 214 135C230 100 226 66 206 46Z')+E(110,86,14,12,'#fff')+E(160,64,17,12,'#fff')+E(206,96,16,14,'#fff')+E(150,108,11,8,'#fff')+I('M36 222L40 206M46 222L52 208M270 222L266 208M280 222L286 206',3,GREEN),
+flatpack:()=>SH(160,130)+R(34,186,200,14,WOODL,2)+R(50,170,184,14,WOOD,2)+R(28,202,216,16,WOOD,2)+G('rotate(-14 90 150)',R(26,132,140,12,WOODL,2))+[252,268,284].map(x=>T(`M${x} 160L${x} 216`,8,WOOD)).join('')+G('rotate(6 210 90)',R(158,28,104,118,'#fff',2)+`<g stroke-width="7">${G('translate(170 44) scale(.32)',chair('#fff','#fff'))}</g>`+TX(242,84,42,'?')+I('M172 126L248 126M172 134L220 134',2.5))+[[36,96],[58,82],[82,100],[104,80]].map(a=>P(`M${a[0]} ${a[1]}l12 0l0 5l-4 0l0 17l-2 5l-2 -5l0 -17l-4 0z`,GREY,'stroke-width="2.5"')).join('')+I('M36 60L36 40L92 40',6),
+absent:()=>[[82,186],[150,186],[66,216],[166,216]].map(a=>`<ellipse cx="${a[0]}" cy="${a[1]}" rx="10" ry="4" fill="${K}" opacity=".35" stroke="none"/>`).join('')+`<path d="M82 186L150 186L166 216L66 216Z" fill="none" stroke-dasharray="7 8" stroke-width="3" opacity=".6"/>`+SH(232,56)+T('M202 80L190 218',6,WOODD)+T('M262 80L274 218',6,WOODD)+R(182,62,100,112,'#ffd23f',5)+TX(232,90,18,'CHAIR')+TX(232,112,15,'removed')+TX(232,131,15,'for')+TX(232,152,15,'cleaning'),
+cactus:()=>SH(160,62)+T('M112 118L112 92',20,GREEN)+T('M112 118L156 134',20,GREEN)+T('M210 96L210 70',20,GREEN)+T('M210 100L164 114',20,GREEN)+T('M160 172L160 52',40,GREEN)+N('M166 34C182 38 180 52 180 60L180 172L168 172Z')+I('M150 48L150 168M168 48L168 168',2,'#2f6b3a')+I('M134 70l-8 -4M134 96l-8 4M186 60l8 -4M186 132l8 4M186 154l9 0M134 158l-9 3M98 100l-8 -2M226 84l8 -2M158 30l-3 -9M172 34l5 -8M112 78l0 -8M210 56l0 -8M142 60l-5 -3M176 90l5 -3',3)+P('M150 30C140 18 154 10 160 20C166 10 180 18 170 30Z',PINK)+P('M116 170L204 170L194 220L126 220Z','#d0683a')+R(108,162,104,17,'#e98a58',4),
+word:()=>SH(160,96)+T('M92 60L64 220',7,WOODD)+T('M228 60L256 220',7,WOODD)+R(36,52,248,112,'#fff',4)+N('M262 52L284 52L284 164L262 164Z')+TX(156,130,62,'CHAIR')+T('M52 170L268 170',9,WOOD),
+cushion:()=>SH(160,108)+P('M58 96C100 108 220 108 262 96C252 130 252 176 262 210C220 198 100 198 58 210C68 176 68 130 58 96Z',PINK)+N('M222 104C240 102 252 100 262 96C252 130 252 176 262 210C250 206 236 203 222 202C214 170 214 134 222 104Z')+E(160,152,8,7,VIO)+I('M160 142L156 126M170 152L188 150M150 152L132 154M160 162L164 178',3)+[[58,96],[262,96],[58,210],[262,210]].map(a=>E(a[0],a[1],8,8,'#ffc52e')).join(''),
+two:()=>SH(94,58)+SH(232,58)+G('translate(-18 62) scale(.72)',chair(BLUE,'#8db6f0'))+G('translate(118 62) scale(.72)',chair(RED,'#ff8d6b')),
+above:()=>I('M0 60L320 60M0 190L320 190M80 0L80 250M240 0L240 250',2,'#d9d3e8')+N('M112 76L246 76L246 214L112 214Z',K,.14)+R(96,60,136,140,WOODL,8)+N('M210 60L232 60L232 200L210 200Z')+R(90,44,148,24,WOOD,6)+I('M112 94L112 184M136 94L136 184M160 94L160 184M184 94L184 184',2,WOODD),
+far:()=>N('M-300 0L620 0L620 170L-300 170Z','#cfe3ff',1)+E(262,46,20,20,'#ffd23f')+P('M-300 140C-200 110 -80 170 -8 150C40 118 90 124 130 142C180 112 260 118 328 146C400 170 500 110 620 140L620 256L-300 256Z','#8fd08c')+P('M-300 200C-160 210 -80 186 -8 176C80 146 240 146 328 178C400 200 500 200 620 196L620 256L-300 256Z',GREEN)+P('M120 256C150 220 146 196 158 160L166 160C172 196 184 220 210 256Z',CREAM)+G('translate(146 131) scale(.105)',chair())+I('M186 74L170 116M168 104l2 13l11 -7',3,RED)+TX(204,68,15,'here')
+};
+const draw=k=>`<svg viewBox="0 0 320 250" role="img" aria-label="${k==='again'?'The kitchen chair from the beginning':'Specimen drawing'}"><g stroke="${K}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">${(ART[k]||ART.chair)()}</g></svg>`;
+
+/* Dr. Ingrid Splat. f = tiredness 0..1, mood = flat | talk | pained */
+const splat=(f=0,mood='flat')=>{const sk='#f3c6a0',hr='#9a90b8',lid=48+f*7+(mood==='pained'?5:0);
+ const strands=['M36 26C24 20 20 26 14 20','M84 26C96 18 100 24 108 16','M46 12C40 2 32 4 28 -2','M74 12C82 0 88 6 94 -2','M32 40C20 38 18 46 10 44','M88 40C100 38 104 46 112 42'].slice(0,1+Math.round(f*5));
+ return `<svg viewBox="0 -6 120 140" aria-hidden="true"><g stroke="${K}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+ <defs><clipPath id="gl"><circle cx="48" cy="56" r="9.5"/><circle cx="72" cy="56" r="9.5"/></clipPath></defs>
+ ${strands.map(d=>I(d,2.6)).join('')}
+ ${E(60,8,15,12,hr)}${I('M42 0L80 14',5,'#ffc52e')}${I('M42 0L45 1',5)}
+ ${P('M28 62C22 30 38 14 60 14C82 14 98 30 92 62Z',hr)}
+ ${P('M6 140C8 104 32 96 60 96C88 96 112 104 114 140Z','#fff')}${P('M46 96L60 118L74 96L70 84L50 84Z',sk)}${P('M44 95L34 112L50 134L60 118Z','#fff')}${P('M76 95L86 112L70 134L60 118Z','#fff')}${R(80,122,16,14,'#ffd23f',2)}
+ ${P('M34 50C34 32 44 28 60 28C76 28 86 32 86 50C86 74 74 88 60 88C46 88 34 74 34 50Z',sk)}
+ ${P('M34 48C38 30 58 36 66 26C70 34 84 34 86 50C90 26 78 18 60 18C42 18 30 26 34 48Z',hr)}
+ <circle cx="48" cy="56" r="9.5" fill="#fff"/><circle cx="72" cy="56" r="9.5" fill="#fff"/>
+ <circle cx="${mood==='talk'?50:48}" cy="58" r="2.8" fill="${K}" stroke="none"/><circle cx="${mood==='talk'?74:72}" cy="58" r="2.8" fill="${K}" stroke="none"/>
+ <g clip-path="url(#gl)" stroke="none"><rect x="34" y="44" width="52" height="${lid-44}" fill="${sk}"/><rect x="34" y="${lid}" width="52" height="2.4" fill="${K}"/></g>
+ <circle cx="48" cy="56" r="9.5" fill="none"/><circle cx="72" cy="56" r="9.5" fill="none"/>${I('M57.5 55L62.5 55')}
+ ${I('M42 69C45 72 51 72 54 69M66 69C69 72 75 72 78 69',2,'#b98a86')}
+ ${I(mood==='pained'?'M40 42L54 38M80 42L66 38':'M40 41L55 42M80 41L65 42',3)}
+ ${I('M60 62L58 70L62 70',2)}
+ ${mood==='talk'?E(60,79,6,3.6,'#8c2f3b'):mood==='pained'?I('M52 81C56 76 64 82 68 78'):I('M53 80L67 80')}
+ </g></svg>`};
+const mug=l=>`<svg viewBox="0 0 34 30" aria-hidden="true"><defs><clipPath id="mg"><path d="M4 4h20v18a4 4 0 0 1-4 4h-12a4 4 0 0 1-4-4z"/></clipPath></defs><path d="M24 9c9 0 9 11 0 11" fill="none" stroke="currentColor" stroke-width="2.6"/><g clip-path="url(#mg)"><rect x="4" y="4" width="20" height="22" fill="#fff"/><rect x="4" y="${4+22*(1-l)}" width="20" height="22" fill="#8a4b23"/></g><path d="M4 4h20v18a4 4 0 0 1-4 4h-12a4 4 0 0 1-4-4z" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>`;
+/* ---------- Specimens. t=tier, n=name, w=useful words, q=group question,
+   y/x = her answer to YES/NO, yd/xd = what she adds to the definition, gy/gx = simple answers for Group mode ---------- */
+const SPEC={
+chair:{t:0,n:'a kitchen chair',w:['a seat','a back','four legs'],q:'Which chair in your home is the best one? Why?',
+ y:`Yes. Everyone says yes to the first one. I said yes to it thirty-one years ago and I have not slept properly since. Four legs, a seat, a back. Enjoy this feeling. There will not be another one.`,yd:'with four legs and a back',
+ x:`You looked at a wooden seat with four legs and a back, and you said no. It is the first question. I put it there to be kind.`,xd:'with four legs and a back, whatever anybody says',
+ gy:`You said yes very fast. Did you look at the legs? Did you count them? Please slow down.`,gx:`No? It has a seat, a back and four legs. This was the easy picture. I am already tired.`},
+armchair:{t:1,n:'an armchair',w:['soft','arms','comfortable'],q:'Do you fall asleep in armchairs? Who does, in your family?',
+ y:`You accept arms, then. Arms are how it starts. First it has arms, then it has a footrest, and then it reclines and a man lives in it.`,yd:'and it may have arms, but no hands',
+ x:`The word "chair" is inside the word "armchair". It is most of the word. I don't know how to make this easier for you.`,xd:'without arms, elbows or opinions',
+ gy:`So a chair can have arms. Can it have hands? Can it have fingers? Where do we stop?`,gx:`But the name is "armCHAIR". The word chair is in the name! Read it again, slowly.`},
+office:{t:1,n:'an office chair',w:['wheels','an office','to turn'],q:'Would you like wheels on your kitchen chairs? Why, or why not?',
+ y:`It has five legs and it rolls away when you need it. We have just written "four legs" in the official definition. In pen.`,yd:'or five legs, if they are on wheels',
+ x:`I'm sitting on one. I have been sitting on one for this entire conversation. What do you believe I am doing?`,xd:'that stays where you left it',
+ gy:`It has five legs and wheels. So a chair can drive? Does it need a driving licence?`,gx:`I am sitting on one now. If it is not a chair, what am I doing? Am I flying?`},
+bench:{t:1,n:'a park bench',w:['wide','a park','together'],q:'You sit on a bench. A stranger sits next to you. What do you say?',
+ y:`A bench is a chair that couldn't say no to people. If that counts, then three strangers may be on one chair, and I have to write a page about manners.`,yd:'for one person, or three people who are avoiding eye contact',
+ x:`It has legs, a seat and a back. Your only complaint is that it's wide. I have been called wide in a peer review, and I am still a doctor.`,xd:'no wider than one adult and a bag',
+ gy:`Three people can sit here. Is it one chair, or three chairs? Think about it. I can wait.`,gx:`It has legs, a seat and a back. You say no because it is wide? That is not kind.`},
+stool:{t:2,n:'a stool',w:['no back','high','round'],q:'Is a stool more comfortable than the floor? Explain.',
+ y:`It has no back. You were here when we wrote "a back". I watched you read it. We lost nine good scientists over stools and you've done it again in one tap.`,yd:'and the back is optional, like happiness',
+ x:`The Stool Committee will be delighted. They have been in that room for nineteen years. I'll slide your answer under the door with their lunch.`,xd:'and it must have a back, stools having been warned',
+ gy:`Where is the back? If you relax on this chair, you fall down. Is falling part of sitting?`,gx:`You can sit on it. It has legs. My friend sat on a stool for ten years. What do I tell him?`},
+sofa:{t:2,n:'a sofa',w:['long','a living room','to lie down'],q:'What do you usually do on a sofa?',
+ y:`Then two chairs that are fond of each other become one chair. I have a married couple in Accounts who will find this very interesting.`,yd:'or several chairs who have become close',
+ x:`Everyone in your house sits on it. Nobody has ever sat on it by mistake. But no, you're right, let's call it a very long pillow.`,xd:'unless you can lose a phone in it',
+ gy:`People sleep on it, eat on it and lose phones in it. Is it a chair, or a small country?`,gx:`Your whole family sits here every evening. If it is not a chair, please tell your family tonight.`},
+beanbag:{t:2,n:'a beanbag',w:['soft','round','to stand up'],q:'Is it easy to stand up from a beanbag? Show us.',
+ y:`It has no legs, no back and no plan. You don't sit in it, you are received by it. I once lost a research student in one. He writes at New Year.`,yd:'of any shape, including no shape',
+ x:`They sell it in the chair shop. It costs as much as a chair. People over forty go into it and do not come back. I agree with you, and I resent it.`,xd:'from which an adult can stand up without a noise',
+ gy:`It has no legs and no back. It is a bag. Is my shopping bag a chair too?`,gx:`Children love to sit on it. Will you tell the children? I will not tell the children.`},
+swing:{t:2,n:'a swing',w:['to move','a playground','high'],q:'When did you last sit on a swing? Did you enjoy it?',
+ y:`It moves. We've had one rule nobody ever questioned, which is that you should still be in the same place when you look up. I'll take it out.`,yd:'which may be in the air at the time',
+ x:`A flat seat, made for one person, held up with great care. Its only fault is joy. Fine. I'll note that joy was the problem.`,xd:'that brings no joy',
+ gy:`This chair can fly. Is that safe? Do you wear a helmet in your kitchen?`,gx:`It has a seat for one person. Your problem is that it is fun. Chairs can be fun. Sometimes.`},
+throne:{t:2,n:'a throne',w:['gold','a king or queen','important'],q:'You are king or queen for one day. What is your first rule?',
+ y:`So gold and a height advantage make no difference to you. Good. The last person who sat in it made us call it "Your Seat". I am glad to have it back on the list.`,yd:'on which nobody becomes the boss of anybody',
+ x:`It's a chair with a hat on. You were confused by a hat. I'd like you to think about that on your way home.`,xd:'and it must not wear a hat',
+ gy:`If you sit here, you are the king. Is that true for all chairs? Who is king of this room?`,gx:`It is a chair with a crown. If I wear a crown, am I not a person?`},
+suitcase:{t:3,n:'a suitcase',w:['to travel','an airport','to wait'],q:'Did you ever sit on your suitcase? Where were you?',
+ y:`You've been in an airport with no free seats. I can hear it in your answer. Very well. A chair may contain socks.`,yd:'and it may contain socks',
+ x:`At gate 14, at one in the morning, with a four-hour delay, you will sit on it. I will know. I won't say anything, but I will know.`,xd:'except in airports, where all rules are off',
+ gy:`This chair is full of socks. Do your other chairs have socks inside? Have you checked?`,gx:`The train is late. You are tired. There are no seats. Now look at the suitcase again.`},
+stump:{t:2,n:'a tree stump',w:['a forest','old','flat'],q:'You are in a forest. Do you sit on this, or stand? Why?',
+ y:`It was a tree for eighty years. Nobody asked what it wanted to be. You came along, felt a bit tired, and now it's furniture.`,yd:'including former trees',
+ x:`Every walker in the world has sat on this and said "Ahh". That is the sound a person makes at a chair. We have recordings.`,xd:'that was built by someone, on purpose',
+ gy:`Nobody made this chair. It is a dead tree. Are all trees chairs, but too tall?`,gx:`You walk for three hours. You see this. You sit down and you say "Ahh". That is a chair sound!`},
+hammock:{t:2,n:'a hammock',w:['to lie','summer','between two trees'],q:'What is your perfect lazy day?',
+ y:`You have approved a net. I went to a university for this. There was a ceremony, and my mother wore a hat.`,yd:'or a net with ambitions',
+ x:`It's too relaxed, is it? We are now excluding things because they look happy. I'll be honest, that has been my method for years.`,xd:'that takes itself seriously',
+ gy:`It is a net between two trees. Fish hate nets. Why do you love this one?`,gx:`You can sit in it with a cold drink. What more do you want from a chair?`},
+toilet:{t:2,ng:1,n:'a toilet',w:[],q:'',
+ y:`Correct on every measurement, and I will never be able to use this result at a dinner. Seat, back, one person, regular use. It's the most successful chair in the building.`,yd:'with or without plumbing',
+ x:`It has a part called "the seat". It's the only specimen here with a part officially called "the seat". But I understand. Nobody wants this one in the photograph.`,xd:'and it must not be connected to the water supply',gy:'',gx:''},
+horse:{t:3,n:'a horse',w:['an animal','to ride','four legs'],q:'Is a horse better than a chair? Give one reason.',
+ y:`Four legs, a back, and you can sit on it. By our own definition, that's a chair. I would like you to go and tell the horse. I'll wait here, behind this wall.`,yd:'which may sometimes need carrots',
+ x:`Four legs. A back. People sit on it. You've read the definition and you've looked at the horse, and you trusted your heart. This is why science is slow.`,xd:'and is not, at any time, a horse',
+ gy:`It has four legs and a back. OK. But who will tell the horse? I am afraid of the horse.`,gx:`It has four legs. It has a back. You can sit on it. Read our definition! The horse is winning.`},
+floor:{t:3,n:'the floor',w:['flat','under your feet','to fall'],q:'Do you like to sit on the floor? When?',
+ y:`Then you're standing on a chair right now. We all are. Every person in this building is standing on a chair, and Health and Safety is on the fourth chair.`,yd:'or anything you would hit if you fell',
+ x:`Everyone has sat on it. It's the first thing any of us ever sat on. It's never been thanked, and today was its chance.`,xd:'that begins above the floor',
+ gy:`So this whole room is one big chair, and we are all standing on it. Please take off your shoes.`,gx:`Babies sit on the floor. Cats sit on the floor. It never falls over. It is the safest chair in the world!`},
+tiny:{t:3,n:'a very small chair',w:['small','a coin','a mouse'],q:'Who lives in the house with this chair? Describe them.',
+ y:`And who is it for? Please think carefully, because I now have to go and find them and ask if they're comfortable.`,yd:'of any size, even if you have to look for it',
+ x:`It's a perfect chair in every detail, and you've told it that it's too short. It has heard that before. It was hoping for better from a laboratory.`,xd:'taller than a coin',
+ gy:`Please sit on it. No? You can't? Then why is it a chair? Who is it for? A mouse? Bring me the mouse.`,gx:`It has legs, a seat and a back. It is only small. Children are small, and they are still people.`},
+giant:{t:3,n:'a very big chair',w:['huge','houses','a giant'],q:'What can you see from the top of this chair?',
+ y:`Somebody is going to come home and want that. I'd like us both to be gone by then.`,yd:'though you may need planning permission',
+ x:`It looked at a village and sat down on it, and you're telling it that it isn't a chair. You're very brave. I'm going to stand slightly behind you.`,xd:'that fits through a door',
+ gy:`You need a ladder to sit on it. And how do you go home? There are houses under it. Did you ask them?`,gx:`It is the same as the kitchen chair. It is only big. If I eat a lot of cake, am I a different person?`},
+drawing:{t:3,n:'a drawing of a chair',w:['paper','a picture','real'],q:'What do you draw best? Draw it in ten seconds.',
+ y:`It's paper. Please sit on it. I've put a cushion under it, because the last four people were also very confident.`,yd:'real or in crayon',
+ x:`Interesting. Because they've all been drawings. Every one, since the start. You have been saying yes to drawings of chairs all day. I'll give you a moment.`,xd:'that you could not simply fold and put in your pocket',
+ gy:`It is paper. If you sit on it, you sit on the floor. Can you eat a drawing of a sandwich?`,gx:`Ha. But ALL the pictures in this game are drawings. The first chair was a drawing too! Now what?`},
+barrow:{t:3,n:'a wheelbarrow',w:['a garden','a wheel','to push'],q:'Your friend says: "Sit in it, I will push you." What do you say?',
+ y:`One wheel, two legs and a history of soil. It's a taxi for potatoes. You have promoted it above several of my colleagues.`,yd:'suitable for people or potatoes',
+ x:`Tell that to every uncle at every garden party. He got in and was pushed. He was happier than I have ever been at work.`,xd:'in which nobody has moved soil',
+ gy:`It is for potatoes. Are you a potato? Please answer the question.`,gx:`You can sit in it, and a friend can push you. My chair never does that. I am a little jealous.`},
+bucket:{t:3,n:'an upside-down bucket',w:['upside down','water','to turn'],q:'What else can you do with a bucket? Think of three things.',
+ y:`So if I turn it over, it stops being a chair and becomes a bucket. You've invented a chair with an off switch. I need to lie down.`,yd:'as long as nobody turns it over',
+ x:`Fishermen have sat on this in the rain since there was rain. It has never let them down. A bucket can't let you down. That's the thing about buckets.`,xd:'that has never held a fish',
+ gy:`Now I turn it over. Is it still a chair? No, now it is a wet chair with water in it.`,gx:`The fisherman sits on it all day. He is happy. Will you go and tell him to stand up?`},
+rock:{t:3,n:'a rock',w:['hard','a mountain','heavy'],q:'What do you take with you when you go to the mountains?',
+ y:`Then the planet arrived with four billion chairs already on it, and the entire furniture industry has been a misunderstanding.`,yd:'including most of the mountains',
+ x:`It's been here for two hundred million years waiting for somebody to sit down. You walk up and say no. It's a rock. It will cope. I might not.`,xd:'softer than a mountain',
+ gy:`So a mountain is a chair for giants? And a small stone is a chair for an ant? Where does it end?`,gx:`People sat on rocks before chairs. Your great-great-great-grandmother sat on a rock. Say sorry to her.`},
+stairs:{t:3,n:'some stairs',w:['up and down','a step','to climb'],q:'Lift or stairs? Why?',
+ y:`That's five chairs, stacked, each one looking down on the next. We already have that. It's called a university.`,yd:'arranged in order of importance',
+ x:`Think of the last party you went to. Where did you sit, with your plate, next to somebody's coats? Exactly. The stairs remember you.`,xd:'that does not lead to a bathroom',
+ gy:`Which step is the chair? The first one? All of them? Is my house full of chairs? I live on floor nine!`,gx:`At a party, all the best talks happen on the stairs. People sit there for hours. Explain that.`},
+bicycle:{t:3,n:'a bicycle',w:['to ride','fast','a saddle'],q:'Where was the last place you went by bicycle?',
+ y:`A chair that only works if you never stop. I had a marriage counsellor who said something like that. Put it on the list.`,yd:'that falls over when you stop',
+ x:`There is a seat. It's right there, on top. They charge extra for a nicer one. Perhaps you missed it because it's small and nobody enjoys it.`,xd:'that you can leave outside a shop without a lock',
+ gy:`If this is a chair, then you can go to work by chair. Do you need a helmet for lunch?`,gx:`But it has a seat! You sit on it for an hour! What do you do on a bicycle? Stand and hope?`},
+bed:{t:2,n:'a bed',w:['to sleep','a pillow','a blanket'],q:'What do you do in bed, except sleep?',
+ y:`A chair for the whole body at once. It's the most ambitious chair we have, and you spend a third of your life in it, lying about your career.`,yd:'for some or all of the body',
+ x:`You sat on it this morning. You sat on the edge for nine minutes, holding one sock, looking at the wall. We've all done it. That's what a chair is for.`,xd:'on which you are expected to stay awake',
+ gy:`You sleep in this chair? All night? No wonder your back hurts.`,gx:`Every morning you sit on it and look for your socks. That is sitting. The socks saw everything.`},
+table:{t:2,n:'a table',w:['to eat','dinner','to put'],q:'Your guest sits on your table. What do you say?',
+ y:`Dr. Halloran, from Tables, is my oldest rival. He has waited twenty years for this phone call. I'm going to let you make it.`,yd:'or its enemy, the table',
+ x:`Four legs, flat, strong, and the cool teacher always sat on it. You've sided with the furniture establishment. They'll send you a small lamp.`,xd:'and definitely not a table, so please get down',
+ gy:`Then where do you put your dinner? On your knees? On the horse?`,gx:`It is flat and strong, and it has four legs. The coffee is sitting on it. Look! The coffee knows.`},
+box:{t:3,n:'a closed box',w:['closed','inside','to open'],q:'What is really in the box? Guess.',
+ y:`You haven't looked inside. You read the word on the box and you believed it. I have a box at home labelled "Christmas lights, working". Grow up.`,yd:'or something that says it is one',
+ x:`It says CHAIR on the box. It even says "honestly". I don't know what happened to you, but I hope you find someone you can trust.`,xd:'that you have personally seen',
+ gy:`You can't see inside! Maybe it is a chair. Maybe it is a cat. Did you hear a "miaow"? I did.`,gx:`The box says CHAIR. It says "honestly". Why don't you believe the box? Boxes have feelings.`},
+broken:{t:2,n:'a chair with three legs',w:['broken','to fix','a leg'],q:'Can you fix things at home? What did you fix?',
+ y:`You're loyal. I like that. It'll drop you on the floor, and you'll say it had a difficult week.`,yd:'even on a bad day',
+ x:`It lost a leg at lunchtime and by two o'clock you've taken its name away. Remind me never to be ill in front of you.`,xd:'in full working order, unlike this department',
+ gy:`Please sit on it. I will watch. I will also call a doctor. For you, not for the chair.`,gx:`It had an accident! It was a chair this morning. Do you change your name when you break your leg?`},
+upside:{t:3,n:'a chair upside down',w:['upside down','to turn','wrong'],q:'Do you know where chairs are upside down every evening?',
+ y:`Sit on it, then. Go on. There are four legs, and all of them are pointing at you.`,yd:'facing any direction, including down',
+ x:`If I stood you on your head, would you stop being a person? Don't answer that. I've seen your other answers.`,xd:'that is the right way up, mostly',
+ gy:`Please don't sit on it. The legs are looking at you. They look angry.`,gx:`It is the same chair. It is only upside down. When I do yoga, am I still a doctor?`},
+cat:{t:2,n:'a chair with a cat on it',w:['a cat','busy','to move'],q:'The cat is on your chair. What do you do?',
+ y:`It was a chair. Now it's the cat's. You could ask, but I have been asking since Tuesday, and I've started bringing my own cushion to the floor.`,yd:'until a cat arrives',
+ x:`Correct. There's a cat on it. In law, in physics and in my home, that's a cat-holder. I'm still going to mark you down, because I didn't enjoy agreeing.`,xd:'with no cat, now or in the near future',
+ gy:`Can you sit on it? No. There is a cat. Will the cat move? No. So it is the cat's chair, and you live on the floor.`,gx:`I can see a seat, a back and four legs. I can also see a cat. Why does the cat win? OK, I know why.`},
+ladder:{t:3,n:'a ladder',w:['to climb','high','a step'],q:'Are you afraid of high places? What do you do there?',
+ y:`A chair for someone who can't decide how high to sit. Fine. There's a warning on it that says "Do not sit". I'll cover that with my hand.`,yd:'at the height of your choice',
+ x:`Painters eat lunch on it. A man called Desmond has eaten lunch on ours since March. I can't tell him. You tell him.`,xd:'with a maximum of one storey',
+ gy:`Five steps. So five chairs? Do you pay more for the top one? Is the view better?`,gx:`Painters sit on it and eat sandwiches. Are the painters wrong? They have the paint. Be careful.`},
+cake:{t:3,n:'a cake that looks like a chair',w:['to eat','sweet','a birthday'],q:'What is the best birthday cake you ever ate?',
+ y:`Then somebody's going to sit on it, somebody's going to eat it, and with my luck it'll be the same person, in that order.`,yd:'which must be eaten within three days',
+ x:`It's a cake. Well done. I've had it here for a week as a trap and I've had to eat around the legs. You have no idea what this has cost me.`,xd:'containing no more than two eggs',
+ gy:`Sit on it! Now look at your trousers. That was a cake. Happy birthday to your trousers.`,gx:`Are you sure? How do you know the other chairs are not cakes? Did you taste them? I did. Many.`},
+shadow:{t:3,n:'the shadow of a chair',w:['dark','the sun','behind'],q:'You see a shadow, but no chair. What happened here?',
+ y:`It's an absence of light. You want people to sit on some missing light. I'll put it next to our budget, which is also a dark patch where something used to be.`,yd:'or the dark place where one has been',
+ x:`Then where's the chair? There's a shadow and there's no chair, and you're not even slightly worried. I'd like to leave the room now. Walk quickly.`,xd:'in good light',
+ gy:`You can't sit on a shadow. Please try. I tried nine times, in good trousers.`,gx:`But where is the real chair? A shadow needs a chair! Look behind you. Slowly.`},
+books:{t:3,n:'a pile of books',w:['to read','heavy','a library'],q:'Which book is good to read, and which is only good to sit on?',
+ y:`Those are my books. Volumes one to five of "What Is a Chair?". Nobody has read them, but I'm pleased you found them supportive.`,yd:'or five books by the same author',
+ x:`I wrote those. A visitor sat on them last spring and said they were the most useful thing I've ever done. You've just taken that away.`,xd:'that nobody was supposed to read',
+ gy:`Those are MY books. I wrote them. You did not read them, but you want to sit on them. Thank you.`,gx:`So what are they for? Reading? Nobody reads them. I wrote them, so I know.`},
+folded:{t:2,n:'a folded chair',w:['to fold','flat','to open'],q:'Can you open one of these quickly? Tell us about a problem you had.',
+ y:`At the moment it's a flat thing leaning on a wall. So you've decided that a chair is a chair even when it isn't being one. That's the kindest thing anyone's said in here.`,yd:'including while it is resting',
+ x:`It's asleep. That's all. It's a chair that's asleep, and you told it that it wasn't one. I hope you never do that to a bus driver.`,xd:'that is open, awake and ready',
+ gy:`You can't sit on it now. You must open it first. It will bite your finger. It always bites.`,gx:`It is only sleeping! When you sleep, are you still a person? Good. So be nice.`},
+skilift:{t:3,n:'a ski lift',w:['snow','a mountain','to hold'],q:'Snow or beach? Give two reasons.',
+ y:`It hits you behind the knees and carries you up a mountain with a stranger. It is the only chair that comes and gets you.`,yd:'which might take you somewhere',
+ x:`They call it a chairlift. It's a chair. It lifts. Nobody has ever named a thing so clearly, and you were still not convinced.`,xd:'that waits for you to sit first',
+ gy:`You sit down in one town and stand up on a mountain. Do your kitchen chairs do that? Hold on, please.`,gx:`Its other name is "chairlift". Chair. Lift. It is a chair, and it lifts! I will wait while you think.`},
+mushroom:{t:3,n:'a big mushroom',w:['a forest','to grow','small animals'],q:'Which food do you hate? Can we make a chair from it?',
+ y:`According to picture books, yes. According to the forest, that's a wet umbrella with an attitude. I'm going to need to see your sources, and I suspect they have pop-up pages.`,yd:'for persons under twelve centimetres',
+ x:`There's a frog outside with a folder of documents and a small suitcase. I'll tell him it's a no. Again.`,xd:'that did not grow there overnight',
+ gy:`Only for a frog. Are you a frog? If yes, welcome. Please sit down.`,gx:`Then where does the frog sit? You did not think about the frog. Nobody thinks about the frog.`},
+flatpack:{t:3,n:'a chair you must build yourself',w:['to build','instructions','a screw'],q:'What did you build that went wrong?',
+ y:`It's some planks and a threat. You believe in it, though. So did the person who bought it. That was in October, and he's still on page two.`,yd:'after four to nine hours and an argument',
+ x:`Every piece of a chair is there. All it lacks is effort. I've had school reports like that, and I still got in.`,xd:'with no screws left over',
+ gy:`It is five pieces of wood and some screws. By that rule, eggs and flour are a cake. Enjoy your flour.`,gx:`All the pieces are there! It only needs one person, one Saturday and a lot of crying.`},
+absent:{t:3,n:'a chair that is not there',w:['empty','gone','to clean'],q:'What did you lose this year? Did you find it?',
+ y:`There's nothing there. You have looked at an empty piece of floor and called it a chair. I have been trying to reach that level for thirty-one years.`,yd:'present or not',
+ x:`It's only at the cleaner's. You go away for one afternoon and somebody says you never existed. This is exactly why I don't take holidays.`,xd:'that is currently in the room',
+ gy:`There is no chair! It is only a sign! Sit down, and you will learn something quickly.`,gx:`It is coming back on Thursday. If you go on holiday, do your friends say you are not real?`},
+cactus:{t:3,n:'a cactus',w:['sharp','a desert','to hurt'],q:'Where is the worst place you have ever sat?',
+ y:`You can sit on it once. It'll be very quick, and afterwards you'll have a new respect for standing.`,yd:'that you may use once',
+ x:`Finally, something we could both agree on. Except that a bird sits on it every day, perfectly happy. So now it's a chair for some people, and I need another form.`,xd:'that does not fight back',
+ gy:`OK. You go first. We will all watch. I have a small box for the needles.`,gx:`A bird sits on it every day. The bird is fine. Maybe the problem is you, not the cactus.`},
+word:{t:3,n:'the word "chair"',w:['a word','to read','to spell'],q:'What is the word for "chair" in other languages? Which one sounds best?',
+ y:`You read it, so you agreed with it. That isn't evidence, that's literacy. Tomorrow I'll show you a card that says "Tuesday" and you'll miss work.`,yd:'or five letters in the right order',
+ x:`It says chair. In capitals. It's the only specimen today that has told you the answer directly, and you argued with it.`,xd:'that is not mainly spelling',
+ gy:`It is five letters. Which letter do you sit on? The H looks best. The A will hurt.`,gx:`Read it. What does it say? It says CHAIR. You said no to the word "chair". Wow.`},
+cushion:{t:2,n:'a cushion',w:['soft','under','a sofa'],q:'How many cushions does a bed need? Be honest.',
+ y:`It's the soft part of a chair that left to start its own business. I wish it well. I don't want to see it at conferences.`,yd:'or just the nice part of one',
+ x:`It does all the work. The chair gets the name, and the cushion gets sat on. I've been a deputy director, so I know precisely how it feels.`,xd:'and the cushion must be paid separately',
+ gy:`Put it on the floor and sit on it. Now you are sitting on the floor, but you are richer.`,gx:`You sit on it every day, and it never says anything. And this is your thank you?`},
+two:{t:3,n:'two chairs',w:['two','a pair','to count'],q:'Do you like to sit alone or with other people?',
+ y:`I asked whether this is a chair. It's two chairs. The question had four words and you missed "a". Accuracy is all we have here, and we're running low.`,yd:'or two, if nobody counts',
+ x:`Two chairs, side by side, and you said no. You're technically right, because it is not "a" chair. I can't stand it when the technically right people arrive.`,xd:'and only one of it',
+ gy:`I said "A chair". One! This is two. Please study numbers one and two for homework.`,gx:`There are TWO chairs here. It is the most chair we had all day, and you say no!`},
+above:{t:3,n:'a chair, seen from above',w:['from above','a bird','a square'],q:'Look around the room. What looks strange from above?',
+ y:`How did you know? It's a brown square. It could have been a waffle. Have you been on the ceiling? There have been reports.`,yd:'as seen by a pigeon',
+ x:`It's the kitchen chair. It's the very first one. I only went up a ladder. You met it a few minutes ago, and you've already forgotten its face.`,xd:'seen from the front, please',
+ gy:`It is a brown square. How did you know? Are you a bird? Be honest. We like birds here.`,gx:`It IS a chair! It is the first chair. I only climbed a ladder and looked down. Surprise.`},
+far:{t:3,n:'a chair, very far away',w:['far away','a hill','to walk'],q:'What can you see from your window at home?',
+ y:`You can't possibly know that from here. It might be a cow. There was an arrow, and you did what the arrow said. We're going to have to talk about arrows.`,yd:'within walking distance',
+ x:`It's a chair. I carried it up there this morning. It took two hours. It's got a lovely view, and you've ruined it from here.`,xd:'close enough to argue with',
+ gy:`How do you know? It is so small. Maybe it is a cow. Maybe it is a cow on a chair.`,gx:`I carried it there this morning. It was two hours, up a hill. And you say no. My poor legs.`}
+};
+/* The last picture is always the first chair again. Index: first answer + last answer. */
+const AGAIN={
+ yy:`You said yes at the start and you're saying yes now. I admire that. But please read the definition. This object doesn't meet it. It was a chair when you arrived, and we did this to it together.`,
+ yx:`An hour ago, or possibly four minutes, you called this a chair. Nothing about it has changed. It's you. You've been in here long enough to become one of us. I'll have a coat made.`,
+ xy:`At the start you said no to this. The same one. I kept it. Now you say yes, after everything that's happened to the definition, when it's the first time you'd have been right to say no.`,
+ xx:`No at the start, and no at the end. Everybody laughed at you, and by everybody I mean me. The definition has now caught up with you. It isn't a chair. I need to sit down, and I don't know on what.`};
+const GAGAIN={
+ yy:`At the start you said yes, and now you say yes. But read our definition! This chair is not a chair now. We broke it. We broke the word.`,
+ yx:`At the start you said yes. Now you say no. The chair is the same. YOU changed. Welcome to science.`,
+ xy:`At the start you said no. Now you say yes. It is the same chair! What happened to you in this room?`,
+ xx:`No at the start, and no at the end. You never changed your mind. I am a little afraid of you.`};
+const AD=['and is not this one, which used to be'];
+
+const STAGE=['She takes off her glasses. She puts them back on. You are still there.','She writes something down and underlines it twice.','She looks at the clock. The clock looks away.','A long breath.','She puts down her pencil, very gently.','She opens a drawer, looks inside, and closes it.','She pours coffee into a cup that is already full.','She reads your answer again, in case it improves.','Somewhere, a filing cabinet closes by itself.','She stands up, remembers there is nowhere to go, and sits down.','She rubs one eye. Then the other one, to be fair.','She stamps a form. It is a different form.','She turns the picture round to look at the back.','Her assistant quietly leaves the room.','She nods slowly, as one does near a cliff.','She measures you with a tape measure and says nothing.','She whispers a number. It is not a good number.','She eats one cracker.','She looks out of the window. There is no window.','She sharpens a pencil until it is gone.'];
+const IDLE=['Take your time. The object isn\'t going anywhere. We checked.','My hair was brown when I started asking this question.','It\'s a yes or a no. I took out "maybe" in the spring, because of people like you.','You may look at it from the other side. There isn\'t one.','I\'m not hurrying you. I\'m only breathing loudly.','My lunch was at noon. I\'m mentioning it for no reason.','A pigeon answered this in two seconds. He was wrong, but he was quick.','Trust your first instinct. Then we can discuss where it went wrong.'];
+const DENY=['Request denied. It is a specimen.','Request denied. You would be the ninth person, and we remember the eighth.','Request denied. Please don\'t sit on the evidence.','Request passed to the Sitting Desk. The desk has no chair.','Request denied, and noted, and shown to my colleagues.','You may imagine sitting on it, for up to ten seconds.','Request denied. We\'ve only just got the last person off.','Request approved for next March. Bring your own knees.','Request denied. The object has asked not to be involved.','Denied. If you can sit on it, that\'s an answer. If you can\'t, that\'s also an answer.'];
+const CALLY=['For the record, you also told me that {n} is a chair. I have had it framed.','You said yes to {n}. I bring this up because I can\'t stop thinking about it.','This is the same person who said yes to {n}. I\'m not judging. The file is judging.','Remember when you approved {n}? The phone hasn\'t stopped ringing.'];
+const CALLX=['Earlier, you said that {n} is not a chair. Both answers are now in one folder. The folder is struggling.','You turned down {n}. It asked me why, and I had nothing to tell it.','You said no to {n}, and now this. I\'ve drawn a graph of your opinions. It looks like a dropped plate.','May I remind you that you rejected {n}. It has hired somebody.'];
+const NEXT=['Next, if we must','Bring in the next one','Continue','Show me another','I am ready. She is not','Move on quietly','Next object, please','Go on, then'];
+const WHY=['Too vague','It was causing trouble','Asked to leave','Nobody could spell it','Found to be about soup','It frightened a visitor','Eaten by the photocopier','Withdrawn by its author, in tears','Expired on Thursday','Sent back to Tables','It contradicted itself at lunch'];
+/* ---------- State. Plain JSON, so a new version of the page can put a running game back. ---------- */
+let S={at:'home',size:8,mute:false};
+const $=s=>document.querySelector(s),view=$('#view');
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const cap=t=>t[0].toUpperCase()+t.slice(1);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let bag={};                                   // a pool never repeats a line until it is empty
+const draw1=(id,arr)=>{if(!bag[id]||!bag[id].length)bag[id]=mix(arr);return bag[id].pop()};
+let seen={};try{seen=JSON.parse(localStorage.getItem('chair-seen')||'{}')||{}}catch(e){}
+const saveSeen=()=>{try{localStorage.setItem('chair-seen',JSON.stringify(seen))}catch(e){}};
+
+/* ---------- Sound: made here, silent until the first tap ---------- */
+let ac=null;
+const wake=()=>{if(S.mute)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}};
+const tone=(f,t,d,v=.12,type='square',to)=>{if(!ac||S.mute)return;try{const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(to,n+d);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0006,n+d);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d+.02)}catch(e){}};
+const hiss=(t,d,v,f0,f1)=>{if(!ac||S.mute)return;try{const n=ac.currentTime+t,b=ac.createBuffer(1,ac.sampleRate*d,ac.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;const s=ac.createBufferSource(),q=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;q.type='bandpass';q.Q.value=1.2;q.frequency.setValueAtTime(f0,n);q.frequency.exponentialRampToValueAtTime(f1,n+d);g.gain.setValueAtTime(.0006,n);g.gain.exponentialRampToValueAtTime(v,n+d*.25);g.gain.exponentialRampToValueAtTime(.0006,n+d);s.connect(q).connect(g).connect(ac.destination);s.start(n)}catch(e){}};
+const SFX={stamp(){tone(130,0,.13,.3,'sine',45);hiss(0,.07,.25,900,300)},sigh(){hiss(.2,1.1,.11,1100,260)},keys(){for(let i=0;i<9;i++)hiss(.35+i*.075+Math.random()*.03,.03,.14,2600,1900);tone(1250,1.15,.35,.05,'sine')},slide(){hiss(0,.22,.1,420,900);tone(90,.2,.1,.2,'sine',55)},tap(){tone(520,0,.05,.07,'triangle')},no(){tone(196,0,.14,.07);tone(147,.15,.24,.07)},done(){[262,330,392,330,392,523].forEach((f,i)=>tone(f,i*.13,.22,.08,'triangle'));tone(110,.95,.5,.1,'sawtooth',62)}};
+
+const mic=()=>{const m=$('#mute');m.innerHTML=`<svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h5l6-5v16l-6-5H3z" fill="currentColor"/>${S.mute?'<path d="M19 9l6 6M25 9l-6 6"/>':'<path d="M18 9c2 2 2 4 0 6M22 6c4 4 4 8 0 12"/>'}</svg>`;m.setAttribute('aria-label',S.mute?'Sound is off. Turn it on':'Sound is on. Turn it off')};
+/* typographic quotes for every line she speaks */
+const curl=s=>s.replace(/(^|[\s(])"/g,'$1“').replace(/"/g,'”').replace(/'/g,'’');
+for(const k in SPEC)for(const f in SPEC[k])if(typeof SPEC[k][f]==='string')SPEC[k][f]=curl(SPEC[k][f]);
+for(const o of [AGAIN,GAGAIN,STAGE,IDLE,DENY,CALLY,CALLX])for(const k in o)o[k]=curl(o[k]);
+/* ---------- A round ---------- */
+const start=mode=>{
+ const n=mode==='solo'?12:S.size,keys=Object.keys(SPEC).filter(k=>mode==='solo'||!SPEC[k].ng);
+ const tier=t=>{const a=mix(keys.filter(k=>SPEC[k].t===t));return a.sort((p,q)=>(seen[p]?1:0)-(seen[q]?1:0))};
+ const mid=Math.round((n-3)*.42);
+ const t2=tier(2).slice(0,mid),t3=tier(3).slice(0,n-3-mid);
+ S={at:'ask',mode,size:S.size,mute:S.mute,n,i:0,deck:['chair',mix(tier(1))[0],...t2,...t3,'again'],ans:[],head:'A chair is an object',oldHead:'',core:'ok',cl:[],cut:'',t0:Date.now(),last:Date.now(),ed:1,life:0,v:[0,0],line:null,named:''};
+ bag={};SFX.slide();render()};
+const HEADS=['A chair is an object','A chair is usually an object','A chair is a situation','A chair is mostly a feeling'];
+/* rewrite the definition: last edition's cuts disappear, one new clause arrives, an old one may be struck out */
+const amend=text=>{
+ const step=S.i+1,f=step/S.n;S.cl=S.cl.filter(c=>c.s!=='del').map(c=>({t:c.t,s:'ok'}));S.oldHead='';S.cut='';if(S.core==='del')S.core='gone';
+ const h=HEADS[f>=1?3:f>.62?2:f>.3?1:0];if(h!==S.head){S.oldHead=S.head;S.head=h}
+ if(S.core==='ok'&&f>=.5){S.core='del';S.cut='“you can sit on”. '+draw1('why',WHY)+'.'}
+ else if(S.cl.length>=(S.mode==='solo'?7:4)){const c=S.cl[Math.floor(Math.random()*3)];c.s='del';S.cut='“'+c.t+'”. '+draw1('why',WHY)+'.'}
+ S.cl.push({t:text,s:'new'});S.ed++;const now=Date.now();S.life=Math.max(1,Math.round((now-S.last)/1000));S.last=now};
+const defHTML=(marks=true)=>{let h=marks&&S.oldHead?`<del>${S.oldHead}</del> <ins>${S.head}</ins>`:S.head,first=true;
+ if(S.core==='ok'){h+=' you can sit on'}else if(S.core==='del'&&marks)h+=' <del>you can sit on</del>';
+ for(const c of S.cl){if(c.s==='del'){if(marks)h+=`, <del>${c.t}</del>`}else h+=', '+(marks&&c.s==='new'?`<ins>${c.t}</ins>`:c.t)}return h+'.'};
+const answer=yes=>{if(S.at!=='ask')return;
+ const k=S.deck[S.i],sp=SPEC[k],g=S.mode==='group';let r,d;
+ if(k==='again'){const id=(S.ans[0].yes?'y':'x')+(yes?'y':'x');r=(g?GAGAIN:AGAIN)[id];d=AD[0]}
+ else{r=g?(yes?sp.gy:sp.gx):(yes?sp.y:sp.x);d=yes?sp.yd:sp.xd;seen[k]=yes?1:2;saveSeen()}
+ let cb='';if(!g&&k!=='again'&&[3,5,7,8,10].includes(S.i)){const p=pick(S.ans.slice(1).length?S.ans.slice(1):S.ans);if(p.k!=='chair')cb=draw1(p.yes?'cy':'cx',p.yes?CALLY:CALLX).replace('{n}',SPEC[p.k].n)}
+ S.line={r,cb,stage:draw1('stage',STAGE),next:S.i===S.n-1?(g?'See our definition':'Collect your licence'):g?'Next picture':draw1('next',NEXT),yes};
+ S.ans.push({k,yes});amend(d);S.at='reply';SFX.stamp();SFX.sigh();SFX.keys();render(true)};
+const next=()=>{if(S.at!=='reply')return;if(S.i===S.n-1){S.at='end';S.no=Math.floor(1000+Math.random()*8999);SFX.done()}else{S.i++;S.at='ask';S.v=[0,0];S.line=null;S.last=S.last;SFX.slide()}render(true)};
+
+/* ---------- Screens ---------- */
+let idle=null,typing=null,clock=null;
+const nm=()=>S.deck[S.i]==='again'?'the kitchen chair, again':SPEC[S.deck[S.i]].n;
+const plate=()=>`<div class="plate"><div class="tag">${S.at==='reply'?cap(nm()):'Object '+(S.i+1)}</div>${draw(S.deck[S.i])}${S.at==='reply'?`<div class="ruling">${S.line.yes?'CHAIR':'NOT A CHAIR'}</div>`:''}</div>`;
+const defBox=()=>`<section class="def" aria-label="Official definition"><h3>Official definition of a chair <span>Edition ${S.ed}</span></h3><p class="txt">${defHTML(S.at==='reply')}</p>${S.at==='reply'?`<small>${S.cut?'Removed: '+S.cut+' ':''}Edition ${S.ed-1} was official for ${S.life} second${S.life===1?'':'s'}.</small>`:''}</section>`;
+const words=t=>t.split(' ').map(w=>`<span class="w${calm?' on':''}">${esc(w)}</span>`).join(' ');
+const doctor=(mood,say)=>{const f=(S.i+(S.at==='reply'?1:0))/S.n,left=Math.max(0,S.n-S.i-(S.at==='reply'?1:0));return `<div class="dr"><figure>${splat(f,mood)}<figcaption>${mug(left/S.n)}<span>${left?left+(left===1?' sip':' sips')+' left':'No coffee'}</span></figcaption></figure><div class="say" aria-live="polite">${say}</div></div>`};
+const V={
+home(){return `<div class="start"><div class="hero"><svg viewBox="0 0 400 400" aria-hidden="true"><path d="M150 0L250 0L392 356L8 356Z" fill="#fff6cf" opacity=".9"/><path d="M168 0h64l14 26h-92z" fill="${K}"/><ellipse cx="200" cy="358" rx="196" ry="34" fill="${K}" opacity=".18"/><g stroke="${K}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(192 160)">${splat(.7).replace('<svg viewBox="0 -6 120 140"','<svg x="0" y="0" width="156" height="182" viewBox="0 -6 120 140"')}</g>${P('M52 330L348 330L348 372C348 392 52 392 52 372Z','#4a26a5')}<path d="M52 330C52 356 348 356 348 330" fill="#8463d6"/>${G('translate(-34 112)',chair())}</g>${TX(200,369,21,'OBJECT 1','style="fill:#fff"')}</svg></div>
+<div style="display:grid;gap:16px"><h1>Is This a Chair?</h1><p>The Institute of Seating needs your opinion on twelve objects. Answer yes or no. Dr. Ingrid Splat has studied chairs for thirty-one years, and she will be disappointed either way.</p>
+<div class="acts"><button class="main" id="go" style="font-size:21px;min-height:60px">Begin the examination</button></div>
+<p><b>Group mode</b> has big pictures and simple English. People vote, then argue with “because”.</p>
+<div class="acts"><button id="grp">Start Group mode</button><div class="sizes" role="group" aria-label="Pictures in Group mode">${[6,8,12].map(n=>`<button data-n="${n}" aria-pressed="${S.size===n}">${n}</button>`).join('')}<span>pictures</span></div></div>
+${Object.keys(seen).length?`<div><button class="quiet" id="cabb">Open the cabinet: ${Object.keys(seen).length} of ${Object.keys(SPEC).length} objects seen</button></div>`:''}</div></div>`},
+ask(){return S.mode==='group'?`<div class="game group">${plate()}<section class="talk"><h2 class="ask">Is this a chair?</h2><div class="votes">${['YES','NO'].map((t,i)=>`<div class="vote ${i?'':'y'}"><button class="add" data-v="${i}"><b>${S.v[i]}</b>${t}</button><button class="less" data-l="${i}" aria-label="Take one ${t} vote away">Take one away</button></div>`).join('')}</div>
+<div class="frames"><div>I think it <b>is</b> a chair <u>because</u> …</div><div>I don’t think it is a chair <u>because</u> …</div><div>I don’t agree <u>because</u> …</div></div>${(SPEC[S.deck[S.i]]||{w:['the same','to change','now']}).w.length?`<ul class="words" aria-label="Useful words">${(SPEC[S.deck[S.i]]||{w:['the same','to change','now']}).w.map(w=>`<li>${w}</li>`).join('')}</ul>`:''}
+<div class="acts"><button class="main" id="askdr">Ask Dr. Splat</button><button id="tim">Talk for 1 minute</button></div><p id="hint" aria-live="polite" style="margin-top:8px"></p></section>${defBox()}</div>`
+:`<div class="game">${plate()}<section class="talk"><h2 class="ask">Is this a chair?</h2><div class="yn"><button class="main" id="y">Yes</button><button id="x" style="background:var(--panel)">No</button></div><div class="sub"><button class="quiet" id="sit">Ask to sit on it</button></div>${doctor('flat',`<span id="mut">${S.i===0?'Good morning. Please look at the object and tell me what it is. I’ll be here. I am always here.':S.deck[S.i]==='again'?'One last object. Look at it carefully. You two have met.':curl(draw1('wait',WAIT))}</span>`)}</section>${defBox()}</div>`},
+reply(){const L=S.line,g=S.mode==='group',tie=g&&S.tie;
+ const lead=g?`<i>${S.v[0]+S.v[1]===0?'Nobody voted. Dr. Splat voted for you: '+(L.yes?'YES':'NO')+'.':tie?`${S.v[0]} and ${S.v[1]}! Dr. Splat threw a coin: ${L.yes?'YES':'NO'}.`:`The group says ${L.yes?'YES':'NO'}. Dr. Splat does not agree.`}</i>`:`<i>${L.stage}</i>`;
+ const q=S.deck[S.i]==='again'?'Did your idea of a chair change today? How?':(SPEC[S.deck[S.i]]||{}).q;
+ return `<div class="game ${g?'group':''}">${plate()}<section class="talk">${doctor(S.i%3===1?'pained':'talk',lead+`<div id="line">${words(L.r)}</div>${L.cb?`<div class="cb">${esc(L.cb)}</div>`:''}`)}${g?`<p class="talkq">Talk about it: ${q}</p>`:''}<button class="main nextb" id="nx">${L.next}</button></section>${defBox()}</div>`},
+end(){const yes=S.ans.filter(a=>a.yes),no=S.ans.filter(a=>!a.yes),odd=a=>a.filter(z=>SPEC[z.k]&&SPEC[z.k].t>1).map(z=>SPEC[z.k].n);
+ const f=yes.length/S.ans.length,oy=odd(yes),ox=odd(no),mins=Math.max(1,Math.round((S.last-S.t0)/6e4));
+ const [gr,gd]=f>=.95?['Class A: Everything is a chair','Do not leave alone in a forest.']:f>=.7?['Class B: Will sit on it','Generous, trusting, often damp.']:f>=.45?['Class C: Balanced, like a stool','No clear method was detected.']:f>=.15?['Class D: Suspicious of seats','May stand in the corner of parties.']:['Class E: There are no chairs','Has been offered a wall to lean on.'];
+ const def=defHTML(false),wc=def.split(/\s+/).length;
+ const lic=`<div class="lic"><div class="top"><h2>${S.mode==='group'?'Group chair licence':'Chair licence'}</h2><span>No. ${S.no}</span></div><div class="in"><div><div class="photo">${draw('chair')}</div><small>Photo of holder. The holder was not available. A chair is shown.</small></div><div><label for="who">${S.mode==='group'?'Name of the group':'Name of holder'}</label><input id="who" maxlength="28" autocomplete="off" placeholder="Write it here" value="${esc(S.who||'')}"><p class="grade">${gr}</p><small style="font-size:15px">${gd}</small></div>
+ <dl><div><dt>May sit on</dt><dd>${oy.length?cap(oy.slice(0,3).join(', '))+(oy.length>3?`, and ${oy.length-3} other thing${oy.length>4?'s':''} we regret`:'')+'.':'Nothing. The holder may lean.'}</dd></div>
+ <div><dt>May not sit on</dt><dd>${ox.length?cap(ox.slice(0,2).join(' or '))+', even if asked nicely.':'No limits were found. This worries us.'}</dd></div>
+ <div style="padding-right:112px"><dt>Agreed with Dr. Splat</dt><dd>0 times out of ${S.n}. This is the average.</dd></div>
+ <div style="padding-right:112px"><dt>Valid</dt><dd>Until the holder stands up.</dd></div></dl></div><div class="sealed">${pick(['ALLOWED TO SIT','SEATED WITH CARE','PASSED, SOMEHOW'])}</div></div>`;
+ return `<div class="end"><h1>${S.mode==='group'?'What is a chair?':'You may now sit'}</h1><p style="max-width:40em">${S.mode==='group'?'This is our official definition. We made it together, and it is terrible.':`In ${mins} minute${mins===1?'':'s'} you helped write ${S.n} new editions of the definition of a chair. This is the final one. It will be used in schools.`}</p><p class="final">${def}</p><p><b>${wc} words.</b> ${S.mode==='group'?'Read it out loud, in one breath.':'It no longer describes any chair.'}</p>
+ ${S.mode==='group'?`<div class="task"><b>Now make a better one.</b> Work with a partner. Finish these sentences.<br>A chair is something that …<br>It has …<br>A horse is not a chair because …</div>`:''}
+ ${lic}<div class="acts"><button class="main" id="again">${S.mode==='group'?'Play again with new pictures':'Take the examination again'}</button><button id="cabb">Open the cabinet</button><button id="hm">Back to the start</button></div></div>`},
+cab(){const ks=Object.keys(SPEC),n=ks.filter(k=>seen[k]).length;return `<div><h1 style="font-size:clamp(32px,7vw,52px)">Object cabinet</h1><p style="margin-top:8px">You have ruled on ${n} of ${ks.length} objects. The rulings are final, and nobody respects them.</p><div class="cab">${ks.map(k=>seen[k]?`<div>${draw(k)}${cap(SPEC[k].n)}<span>${seen[k]===1?'Ruled: a chair':'Ruled: not a chair'}</span></div>`:'<div class="no">Not seen yet</div>').join('')}</div><button class="main" id="hm">Back to the start</button></div>`}
+};
+const WAIT=['Look at it, please. Then look at yourself. Then answer.','I have a good feeling about this one. I\'m often wrong.','Remember the definition. It may have changed while you were blinking.','This one arrived in a van at night.','No talking to the object, please.','My colleagues have a small bet on you. I won\'t say which way.','I already know what you\'ll say. I\'ve already written the reply. Both replies.','Somebody cried about this one in the last session. It was me.','Take a breath. I\'ll take one too. It\'s my only hobby.','We found this in the corridor. It may be an object. It may be staff.','Please answer clearly, so that I can be unhappy precisely.','I\'d like to go home at some point this year.','This one is simple. I\'ve only lost two assistants to it.','Your last answer is still on my desk. I can\'t look at it.'];
+
+const render=(top)=>{clearTimeout(idle);clearInterval(typing);clearInterval(clock);
+ view.innerHTML=V[S.at]();
+ const play=S.at==='ask'||S.at==='reply';
+ $('#ttl').textContent=S.at==='home'?'Institute of Seating':'Is This a Chair?';$('#cnt').textContent=play?`${S.i+1} of ${S.n}`:'';
+ $('#home').hidden=!play;mic();
+ if(top)scrollTo(0,0);
+ const on=(q,f)=>{const e=$(q);if(e)e.onclick=()=>{wake();f(e)}};
+ on('#go',()=>start('solo'));on('#grp',()=>start('group'));on('#again',()=>start(S.mode));on('#cabb',()=>{S.at='cab';SFX.slide();render(true)});on('#hm',goHome);
+ view.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{wake();S.size=+b.dataset.n;SFX.tap();render()});
+ on('#y',()=>answer(true));on('#x',()=>answer(false));
+ on('#sit',()=>{SFX.no();$('#mut').textContent=draw1('deny',DENY)});
+ view.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{wake();const i=+b.dataset.v;S.v[i]++;b.firstChild.textContent=S.v[i];SFX.tap()});
+ view.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{wake();const i=+b.dataset.l;S.v[i]=Math.max(0,S.v[i]-1);$(`[data-v="${i}"] b`).textContent=S.v[i];SFX.tap()});
+ on('#askdr',()=>{const [a,b]=S.v;S.tie=a===b;answer(a===b?Math.random()<.5:a>b)});
+ on('#tim',e=>{clearInterval(clock);let n=60;e.textContent='60 seconds';$('#hint').textContent='Say your reason to a partner. Use “because”.';clock=setInterval(()=>{n--;e.textContent=n>0?n+(n===1?' second':' seconds'):'Stop talking, please';if(n<=0){clearInterval(clock);SFX.no();$('#hint').textContent='Time is over. Did anybody change their mind?'}},1000)});
+ const nx=$('#nx');if(nx){nx.disabled=true;setTimeout(()=>{nx.disabled=false},450)}on('#nx',next);
+ const who=$('#who');if(who)who.oninput=()=>{S.who=who.value};
+ if(S.at==='reply'&&!calm){const w=[...view.querySelectorAll('#line .w')];let i=0;const all=()=>{clearInterval(typing);w.forEach(z=>z.classList.add('on'))};typing=setInterval(()=>{if(i>=w.length)return clearInterval(typing);w[i++].classList.add('on')},34);$('.say').onclick=all}
+ if(S.at==='ask'&&S.mode==='solo'){const tick=()=>{const m=$('#mut');if(m)m.textContent=draw1('idle',IDLE);idle=setTimeout(tick,13000)};idle=setTimeout(tick,12000)}
+};
+const goHome=()=>{S={at:'home',size:S.size,mute:S.mute};render(true)};
+$('#home').onclick=()=>{wake();SFX.tap();goHome()};
+$('#mute').onclick=()=>{S.mute=!S.mute;if(!S.mute){wake();SFX.tap()}mic()};
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;const k=e.key.toLowerCase();
+ if(S.at==='ask'&&S.mode==='solo'){if(k==='y'){wake();answer(true)}else if(k==='n'){wake();answer(false)}}
+ else if(S.at==='reply'&&(k==='enter'||k==='arrowright')&&e.target.tagName!=='BUTTON'){wake();next()}});
+const hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>S);
+const boot=d=>{if(d&&d.at&&V[d.at])S=d;try{render()}catch(e){goHome()}};
+if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
+}
+</script>
+</body>
+</html>

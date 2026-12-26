@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://eku279.github.io/silly/sandwich-architect/">
+<title>Sandwich Architect</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Architects+Daughter&family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@600;700&display=swap">
+<style>
+:root{color-scheme:light;--blue:#163f93;--deep:#0e2c6b;--paper:#fffdf6;--ink:#14213f;--soft:#4d5a7a;--butter:#ffcf4a;--red:#c8281f;--rule:#c9d3ea}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.4 Barlow,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+#app{height:100%;display:flex;flex-direction:column}
+#bar{flex:none;display:flex;align-items:center;gap:8px;background:var(--deep);color:#fff;padding:4px 6px 4px 16px;min-height:52px}
+#bar dl{flex:1;margin:0;display:flex;justify-content:space-between;gap:6px;max-width:520px}
+#bar div{line-height:1.1}
+#bar dt{font-size:13px;color:#c5d4fb}
+#bar dd{margin:0;font:700 20px/1.1 'Barlow Semi Condensed',Barlow,sans-serif;font-variant-numeric:tabular-nums}
+#bar dd.low{color:#ffcf4a}
+#bar p{flex:1;margin:0;font-weight:600}
+#mute{flex:none;margin-left:auto;width:44px;height:44px;border:0;border-radius:8px;background:transparent;color:#fff;cursor:pointer;display:grid;place-items:center}
+#main{flex:1;min-height:0;display:flex;flex-direction:column}
+#scene{flex:1;min-height:170px;position:relative;overflow:hidden;background:var(--blue);touch-action:manipulation}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#stamp{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%) rotate(-9deg);border:4px solid var(--red);color:var(--red);background:rgba(255,253,246,.93);font:700 28px/1 'Barlow Semi Condensed',Barlow,sans-serif;padding:10px 16px 12px;border-radius:6px;opacity:0;pointer-events:none;white-space:nowrap}
+#stamp.on{animation:st 1.5s ease-out}
+@keyframes st{0%{opacity:0;transform:translate(-50%,-50%) rotate(-9deg) scale(1.5)}14%{opacity:1;transform:translate(-50%,-50%) rotate(-9deg) scale(1)}75%{opacity:1}100%{opacity:0}}
+#panel{flex:none;max-height:74%;overflow-y:auto;background:var(--paper);padding:14px 16px calc(14px + env(safe-area-inset-bottom,0px));border-top:6px solid var(--butter)}
+h1{font:700 42px/1 'Barlow Semi Condensed',Barlow,sans-serif;margin:0 0 8px;color:var(--blue)}
+h2{font:700 24px/1.1 'Barlow Semi Condensed',Barlow,sans-serif;margin:0 0 6px;color:var(--blue)}
+p{margin:0 0 10px}
+.say{font-size:15px;color:var(--soft);margin:0 0 8px}
+button{font:inherit;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.go{display:block;width:100%;min-height:54px;border:0;border-radius:8px;background:var(--red);color:#fff;font:700 21px/1.1 'Barlow Semi Condensed',Barlow,sans-serif;cursor:pointer;padding:10px}
+.go:active{background:#a31d15}
+.big{min-height:76px;font-size:26px}
+.card{display:grid;grid-template-columns:70px 1fr;gap:10px;align-items:center;width:100%;text-align:left;background:#eef3ff;border:1.5px solid var(--rule);border-radius:8px;padding:5px 10px 6px;margin:0 0 7px;cursor:pointer}
+.card:hover,.opt:hover{border-color:var(--blue)}
+.card b{display:block;font:700 18px/1.15 'Barlow Semi Condensed',Barlow,sans-serif}
+.card span{display:block;font-size:14px;line-height:1.22}
+.card i{display:block;font-style:normal;font-size:13px;line-height:1.25;color:var(--soft)}
+.card canvas{width:70px;height:43px}
+.row{display:flex;gap:8px;position:sticky;bottom:-14px;background:var(--paper);padding:6px 0 10px;margin-bottom:-10px}
+.row:empty{display:none}
+.row button{flex:1 1 0;min-height:46px;border:1.5px solid var(--blue);background:var(--paper);color:var(--blue);border-radius:8px;font-weight:600;font-size:15px;line-height:1.15;cursor:pointer;padding:6px 8px}
+.who{display:grid;grid-template-columns:52px 1fr;gap:12px;margin:0 0 10px}
+.who svg{width:52px;height:52px;display:block;border-radius:6px}
+.who b{display:block;font-size:14px;color:var(--soft);font-weight:600;line-height:1.25}
+.who q,.who span{display:block;font-size:17px;line-height:1.3;quotes:none}
+.who span{font-size:15px}
+label.who{background:#fff3c9;border-radius:8px;padding:8px 10px;cursor:pointer;margin:0 0 10px;grid-template-columns:44px 1fr}
+label.who svg{width:44px;height:44px}
+label .ck{display:flex;gap:8px;align-items:center;font-weight:600;margin-top:4px;font-size:15px}
+input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:var(--blue);flex:none}
+.opt{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;width:100%;min-height:50px;text-align:left;background:#eef3ff;border:1.5px solid var(--rule);border-radius:8px;padding:6px 10px;margin:0 0 7px;cursor:pointer;line-height:1.25;font-weight:500}
+.opt small{font-size:13px;color:var(--soft);text-align:right;line-height:1.2;max-width:100px;font-weight:400}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 12px;border-block:1.5px solid var(--rule);padding:8px 0}
+.stats b{display:block;font:700 24px/1 'Barlow Semi Condensed',Barlow,sans-serif;color:var(--blue)}
+.stats span{font-size:13px;color:var(--soft)}
+.files{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px;font-size:14px}
+.files li{padding:4px 9px;border-radius:6px;background:#eef3ff;color:var(--soft)}
+.files .got{background:var(--blue);color:#fff}
+@media(min-width:820px){
+#main{flex-direction:row}
+#panel{width:clamp(360px,36vw,480px);max-height:none;border-top:0;border-left:8px solid var(--butter);padding:28px 26px;display:flex;flex-direction:column;justify-content:center}
+#panel>*{flex:none}
+h1{font-size:52px}
+}
+@media(prefers-reduced-motion:reduce){#stamp.on{animation-duration:1.5s;animation-timing-function:steps(1)}}
+</style>
+</head>
+<body>
+<div id="app">
+<header id="bar">
+<p id="office">Department of Lunch, planning office</p>
+<dl id="meters" hidden>
+<div><dt>Days left</dt><dd id="mD">26</dd></div><div><dt>Goodwill</dt><dd id="mG">6</dd></div><div><dt>Heritage</dt><dd id="mH">0</dd></div><div><dt>Storeys</dt><dd id="mS">0</dd></div><div><dt>Lean</dt><dd id="mL">0%</dd></div>
+</dl>
+<button id="mute" aria-label="Mute sound" aria-pressed="false"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10v6h4l6 5V5l-6 5z" fill="currentColor"/><path id="mOn" d="M18 9q3 4 0 8M21 6q5 7 0 14"/><path id="mOff" d="M18 10l6 6M24 10l-6 6" style="display:none"/></svg></button>
+</header>
+<main id="main">
+<section id="scene"><canvas id="cv" aria-label="The sandwich, on its site"></canvas><div id="stamp" role="status"></div></section>
+<section id="panel" aria-live="polite"></section>
+</main>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i), R=Math.random, pick=a=>a[Math.floor(R()*a.length)];
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---------- Schedule of materials ---------- */
+// n name, s name inside a sentence, w width, h height, m weight, slip, wet, reg regulation
+const ING={
+white:{n:'White slice',s:'white slice',w:150,h:26,m:2,slip:0,bread:1,reg:'Must be sliced by a person who has seen a slice before.'},
+sour:{n:'Sourdough',s:'sourdough',w:160,h:31,m:3,slip:0,bread:1,reg:'Holes over 9 mm are classed as windows and need curtains.'},
+rye:{n:'Seeded rye',s:'rye',w:146,h:22,m:2.5,slip:0,bread:1,reg:'Every seed is to be numbered. Seed 41 is known to the department.'},
+cheese:{n:'Cheese',s:'cheese',w:152,h:9,m:1.4,slip:.1,reg:'Corners may overhang the public plate by no more than one corner.'},
+tomato:{n:'Tomato',s:'tomato',w:138,h:14,m:1.6,slip:.35,reg:'To be declared as a fruit on this form and a vegetable on the next.'},
+gherkin:{n:'Questionable gherkin',s:'gherkin',w:122,h:14,m:1.3,slip:.4,reg:'May be used. The department would like to know why.'},
+lettuce:{n:'Lettuce',s:'lettuce',w:158,h:16,m:.6,slip:.15,reg:'Counts as landscaping. Must be kept below eye level.'},
+ham:{n:'Ham',s:'ham',w:150,h:13,m:1.2,slip:.1,reg:'Folds are permitted. Pleats require a second architect.'},
+cucumber:{n:'Cucumber',s:'cucumber',w:140,h:10,m:.9,slip:.4,reg:'Discs to be laid in a straight line and spoken to calmly.'},
+egg:{n:'Boiled egg',s:'boiled egg',w:132,h:16,m:1.5,slip:.3,reg:'The yolk is a feature window. It must face south.'},
+onion:{n:'Red onion',s:'onion',w:136,h:13,m:.8,slip:.25,reg:'Residents within forty metres must be warned in writing, and later again.'},
+crisps:{n:'Crisps',s:'crisp layer',w:142,h:17,m:.4,slip:.05,reg:'Noise limits apply. No crunching before eight in the morning.'},
+avocado:{n:'Avocado',s:'avocado',w:140,h:14,m:1.3,slip:.35,reg:'Planning window: eleven minutes. Before that unripe, after that brown.'},
+olives:{n:'Olives',s:'olive course',w:118,h:14,m:1,slip:.45,reg:'Spherical materials must show evidence that they intend to stay.'},
+butter:{n:'Butter',s:'butter',w:146,h:6,m:.5,slip:.2,wet:1,reg:'To be spread edge to edge. A spot check will be made with a small ruler.'},
+mayo:{n:'Mayonnaise',s:'mayonnaise',w:146,h:8,m:.8,slip:.6,wet:1,reg:'Not a load-bearing material, whatever it says on the jar.'},
+mustard:{n:'Mustard',s:'mustard',w:142,h:7,m:.6,slip:.5,wet:1,reg:'Yellow must match the approved yellow. See appendix, also yellow.'},
+chutney:{n:'Chutney',s:'chutney',w:140,h:9,m:1,slip:.5,wet:1,reg:'Lumps to be surveyed individually and returned to the same place.'}
+};
+const FILL=Object.keys(ING).filter(k=>!ING[k].bread), BREADS=['white','sour','rye'];
+
+/* ---------- Neighbours: 20 objections [who, objection, compromise, report] ---------- */
+const OBJ=[
+['Mrs Crouton, Soup Bowl Cottage','The {x} blocks our light.','Trim the {x} by a respectful margin','Commission a daylight study'],
+['The teapot, number 4','I will be able to see the {x} from my spout. I did not retire here for that.','Set the {x} back from the spout','Commission a view assessment'],
+['Fruit Bowl Residents’ Association','We met about the {x}. It was a long meeting. One pear left early.','Narrow the {x} and apologise to the pear','Request the minutes in full'],
+['Mr Ramekin, the draining board','Nobody told me about the {x}. I was told, but not in a way I enjoyed.','Shrink the {x} and tell him nicely','Tell him again, by report'],
+['The butter dish, opposite','The {x} will bring the wrong sort of crumb to the area.','Reduce the {x} and sweep','Commission a crumb forecast'],
+['A Concerned Spoon','I have nothing against the {x} personally. I am a spoon. We are never invited.','Make the {x} smaller, invite the spoon','Study the spoon’s position'],
+['Ms Trivet, Hob View','There is already a sandwich in Leeds.','Build a slightly smaller one, then','Commission a survey of Leeds'],
+['The pepper mill, upstairs','The {x} is out of character with the street. The street is a tea towel.','Bring the {x} in line with the towel','Commission a towel character study'],
+['Mr and Mrs Coaster','Where will the {x} park?','Give up some {x} for a parking space','Commission a traffic model'],
+['The toaster','I was not consulted about the bread. I am never consulted about the bread.','Cut back the {x} as a gesture','Consult the toaster at length'],
+['Miss Colander, 12 Sink Road','I can hear the {x} at night. It has not been built. That is what worries me.','Fit a quieter, narrower {x}','Record the silence for three days'],
+['The biscuit tin','Property values in this cupboard have been stable since the shortbread.','Lower the ambitions of the {x}','Commission a shortbread valuation'],
+['A jar of cloves, at the back','We have been here since before the shelf. We ask only that someone notices.','Downsize the {x} and notice them','Date the cloves professionally'],
+['Mr Whisk','My objection is eleven pages. The first nine are about a different sandwich.','Reduce the {x} to save time','Read all eleven pages'],
+['The salt, on behalf of the pepper','We feel the {x} was rushed. Good things take time. Look at us. We are salt.','Slow down and trim the {x}','Commission a history of salt'],
+['The egg cup','The {x} overlooks my egg.','Angle the {x} away from the egg','Fit privacy glass, on paper'],
+['Lady Doily, The Cake Stand','One does not wish to say “{x}” aloud. One has written it down and underlined it.','Offer a more discreet {x}','Commission a discretion report'],
+['The fridge light','I only see things briefly, but what I saw of the {x} concerned me.','Show it a shorter {x}','Hold the door open for three days'],
+['An anonymous fork','If the {x} is approved, what next? Another layer? Then another? Where does lunch end?','Agree that lunch ends, eventually','Commission a paper on where lunch ends'],
+['The oven gloves, jointly','One of us supports the {x}. One of us does not. We are attached by a strip of fabric.','Halve the difference, and the {x}','Interview the gloves separately']
+];
+const OVER=['Overrule. The drawing is the drawing.','Note the objection in a very small font.','Reply “thank you for your interest”.','Proceed. History will be kind, or full.','File it under G, for “goodness”.','Point at the drawing until they leave.','Decline to answer on lunch grounds.','Hold up a hand and continue walking.'];
+
+const HER=['The committee wishes to protect the crust. All of it. Including the bit nobody likes.','The crust is an early example of an edge. We ask that it be retained.','We have found a crumb of real importance. Please work around it.','This corner was once admired by a visitor. It must stay a corner.','The committee has voted to be moved by the crust, five to two.','We would prefer the {x} in a more traditional shade of {x}.','Our records show there has been a lunch on this site since records began, on Tuesday.','We ask that the {x} be installed by hand, by someone in a waistcoat.','The original butter knife marks must be preserved, or tastefully faked.','A small plaque should be fitted. It need not say anything. Plaques rarely do.'];
+const HERY=['Protect it (+1 heritage, 1 day)'];
+const ENG=['I have looked at the mayonnaise and the mayonnaise has looked at me. Neither of us is confident.','In my calculations the {x} is a rectangle. In real life I am told it is not.','I tested a similar {x} at home. My wife has asked me to stop testing things at home.','The load goes down through the {x}, into the plate, and from there into my evenings.','There is mayonnaise somewhere in this industry and I can feel it.','I have added a safety factor of three. I then added another, for the drive home.','It will move a little. Everything moves a little. I do not sleep well.','The {x} is fine. I want that on record, next to the word “probably”.','I recommend a flat surface. I recommend one for everybody.','If it leans left, that is settlement. If it leans right, that is me resigning.'];
+const ENGW=['The {x} is, structurally, a rumour.','I am worried about the {x}. I was worried before I saw it. Now I have a photograph.','I asked the {x} to hold a biscuit. It held it for a while. Then it had the biscuit.','You cannot fix anything to {x}. I tried a shelf. I no longer have the shelf.'];
+
+const CLERK=['Permission granted. Please do not make me regret the stamp.','Granted, subject to gravity.','Granted. A copy has been sent to you, to us, and to a drawer.','Approved by three votes to one. The one has gone for a walk.','Granted for a period of one lunch.','Approved. The stamp was a little crooked. We are looking into the stamp.','Permission granted with regret, which is our standard ink.','Granted. You may now operate the crane. Please operate it like someone who signed something.','Approved. This does not mean we like it.','Granted. The clerk has initialled the {x} in pencil.'];
+const INS={
+true:['Dead centre. The inspector removed his hat, then remembered it was cold.','Perfectly placed. A colleague was called over to look at it.','Exactly on the drawing. This has not happened before and there is no form for it.','Plumb and level. The inspector said “hm” in the good way.','Flawless. The spirit level has asked to be photographed with it.'],
+good:['Close enough that only an expert would mention it. I am an expert. I will not.','Within tolerance. The tolerance was generous, but it was ours.','A little to one side, like most of us.','Acceptable. The {x} has been told it did well.','Slightly off the line. I have moved the line.','Fine. I have written “fine” and underlined it once.'],
+poor:['The {x} has landed in the general area of the sandwich.','That is what we call an expressive overhang.','I have seen straighter things. I have seen most of them today.','The {x} is now partly a balcony.','It moved when I looked at it, so I have stopped looking at it.','The report has a box marked “alignment”. I have drawn a small face in it.'],
+miss:['The {x} missed the building. It is now a bungalow.','The {x} has been delivered next door. The neighbours have noticed.','The {x} slid off with great dignity and lay down.','We are recording that as a side dish.']
+};
+const BRIEF=['Client requests “something for one o’clock”.','Client requests a landmark that fits in a hand.','Client requests lunch, mixed use, with some seating.','Client requests “just a sandwich”. The file is already forty pages.'];
+const FOUND=['The plate has been moved to suit the foundation. The plate was not asked.','Foundation laid. A small ribbon was cut, and eaten by nobody.','The ground floor is in. It is bread, as the drawings warned.'];
+const STICKS=['A cocktail stick has been driven through the core. The engineer cried a little.','Emergency stick fitted. It is olive-ready, though no olive has applied.'];
+
+/* ---------- Endings ---------- */
+const END={
+listed:{t:'Listed, grade one',s:'Do not eat',p:['The sandwich has won the Golden Napkin for lasting contribution to lunch. The judges called it “a sandwich that asks questions of the plate”.','It is now protected for the nation. It may not be altered, leaned on or eaten. The client may visit on alternate Thursdays, with a cheese roll, which must stay outside.']},
+eaten:{t:'Certificate of completion',s:'Completed',p:['The building was handed to the client at one o’clock and occupied by four minutes past. No part of the structure remains.','The client’s review reads, in full: “Nice.” The architect has framed it.']},
+sag:{t:'It has sagged',s:'Sagged',p:['There was no crash. It simply lost interest in being tall, one layer at a time, and settled across the plate with a small sigh.','The inquiry found that everybody had been a little bit right about the mayonnaise. Whether or not there was any.']},
+lapsed:{t:'Permission has lapsed',s:'Lapsed',p:['The paperwork was completed in full, and beautifully, some time after lunch. The bread has since reached the hardness of a reasonable floor.','You are welcome to reapply. The waiting list is served in order of staleness, so you are doing well.']},
+refused:{t:'Refused at the neighbours’ request',s:'Refused',p:['The neighbours have combined their objections into one large objection and carried it into the office together. It would not fit through the door, which strengthened their case.','The site has been wrapped in tape and will become a quiet place for the teapot to look at.']},
+salad:{t:'Reclassified as a salad',s:'Salad',p:['Without a roof, the structure does not meet the legal definition of a sandwich. The department has consulted the definition twice. The second time was for pleasure.','You are therefore not an architect but a chef, and the matter has been passed to a different floor.']},
+toast:{t:'Approved as a temporary shelter',s:'Temporary',p:['The department admires your restraint. At this height the building is legally a snack and can be put up without telling anyone.','You told everyone. You filled in every form. The clerk has kept them all as an example of what is possible.']},
+wetland:{t:'Designated a wetland',s:'Wetland',p:['With this many spreads the sandwich no longer has floors. It has a water table. An ecologist has visited in tall boots and gone very quiet.','A duck has been seen. Construction must stop until the duck has finished, and the duck has not said what it is doing.']}
+};
+const ORDER=['listed','eaten','sag','lapsed','refused','salad','toast','wetland'];
+const SHORT={listed:'Listed',eaten:'Completed',sag:'Sagged',lapsed:'Lapsed',refused:'Refused',salad:'Salad',toast:'Temporary',wetland:'Wetland'};
+let seen={};
+try{const v=JSON.parse(localStorage.getItem('sandwich-architect')||'{}');if(v&&typeof v==='object')seen=v}catch(e){}
+
+/* ---------- Sound (starts only after a tap) ---------- */
+let ac=null,mute=false;
+function wake(){if(mute)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){ac=null}}
+function tone(f0,f1,len,type,vol,at){if(!ac||mute)return;try{const t=ac.currentTime+(at||0),o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+len);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+len);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+len+.03)}catch(e){}}
+const SND={tap:()=>tone(520,430,.06,'triangle',.08),stamp:()=>{tone(150,50,.16,'square',.09);tone(90,40,.2,'sine',.25)},
+land:()=>{tone(170,70,.16,'sine',.28)},wet:()=>{tone(130,420,.09,'sine',.16);tone(380,90,.2,'sine',.14,.08)},crisp:()=>{for(let i=0;i<5;i++)tone(1400+R()*900,700,.03,'square',.03,i*.035)},
+true:()=>{tone(660,660,.12,'triangle',.1,.05);tone(990,990,.2,'triangle',.09,.16)},miss:()=>tone(420,120,.5,'sine',.13),
+sag:()=>{tone(330,300,.4,'triangle',.12);tone(290,260,.4,'triangle',.12,.42);tone(250,130,1.1,'triangle',.13,.84)},
+win:()=>[392,494,587,784].forEach((f,i)=>tone(f,f,.34,'triangle',.1,i*.15)),quack:()=>{tone(520,300,.14,'sawtooth',.05,.2);tone(500,280,.16,'sawtooth',.05,.45)}};
+$('mute').onclick=()=>{mute=!mute;if(!mute)wake();$('mOn').style.display=mute?'none':'';$('mOff').style.display=mute?'':'none';$('mute').setAttribute('aria-pressed',mute);$('mute').setAttribute('aria-label',mute?'Turn sound on':'Mute sound')};
+addEventListener('pointerdown',wake);
+
+/* ---------- State ---------- */
+const LIMIT=36, TOP=9;
+let S=null, phase='title', T=0;
+function fresh(){return{lay:[],lost:[],days:26,good:6,her:0,th:0,tv:0,stick:0,deck:[],cur:null,drop:null,say:'',end:'',endT:0,plateX:0,k:0,eatT:0}}
+const storeys=()=>S.lay.length, wets=()=>S.lay.filter(l=>l.d.wet).length;
+const soft=()=>(1+.16*wets()+.04*S.lay.length)*(S.stick?.62:1);
+function com(){let m=0,t=0;S.lay.forEach((l,i)=>{if(i){m+=l.d.m*l.x;t+=l.d.m}});return t?m/(t+.6):0}
+const target=()=>com()*soft()*Math.min(1,.35+S.lay.length*.11);
+const leanPct=()=>Math.round(Math.min(1,Math.abs(target())/LIMIT)*100);
+const topY=()=>S.lay.reduce((a,l)=>a+l.h-1,0);
+const bend=y=>S.th*.9*Math.pow(Math.max(0,y)/160,1.25);
+const fillx=(t,x)=>t.replace(/\{x\}/g,x);
+function draw1(arr,key){S.used=S.used||{};let u=S.used[key]=S.used[key]||[];if(u.length>=arr.length)u=S.used[key]=[];let i;do{i=Math.floor(R()*arr.length)}while(u.includes(i));u.push(i);return arr[i]}
+
+/* ---------- Panels ---------- */
+const PIC={
+nb:'<svg viewBox="0 0 52 52" aria-hidden="true"><path fill="#7a4a86" d="M0 0h52v52H0z"/><path fill="#2a1836" d="M6 6h40v40H6z"/><path fill="#fff" d="M17 25a5 6 0 1 0 .1 0zM33 25a5 6 0 1 0 .1 0z"/><path fill="#111" d="M19 29a2.4 2.8 0 1 0 .1 0zM35 29a2.4 2.8 0 1 0 .1 0z"/><path fill="#e98ab0" d="M6 6h16q-2 18-16 26zM46 6H30q2 18 16 26z"/><path fill="#c96893" d="M12 6h4q-1 14-7 23l-3 2zM40 6h-4q1 14 7 23l3 2z"/><path fill="#f5d9a0" d="M4 42h44v6H4z"/></svg>',
+her:'<svg viewBox="0 0 52 52" aria-hidden="true"><path fill="#163f93" d="M0 0h52v52H0z"/><path fill="#9a5a24" d="M9 16q0-9 17-9t17 9q0 5-4 6v22H13V22q-4-1-4-6z"/><path fill="#f7e2b4" d="M13 16q0-5 13-5t13 5q0 3-4 4v20H17V20q-4-1-4-4z"/><circle cx="32" cy="24" r="5" fill="none" stroke="#c99a1c" stroke-width="2"/><path d="M37 26q3 8-1 14" fill="none" stroke="#c99a1c" stroke-width="1.4"/><path d="M20 24h.1M32 24h.1" stroke="#14213f" stroke-width="3.4" stroke-linecap="round"/><path d="M19 33q3-3 7 0 4-3 7 0-3 3-7 1-4 2-7-1z" fill="#6b3d17"/></svg>',
+eng:'<svg viewBox="0 0 52 52" aria-hidden="true"><path fill="#2f7f86" d="M0 0h52v52H0z"/><path fill="#f0b98d" d="M14 24h24v12q0 10-12 10T14 36z"/><path fill="#ffcf4a" d="M11 24Q11 9 26 9t15 15z"/><path fill="#e0a718" d="M7 23h38v4H7zM23 9h6v14h-6z"/><path d="M20 32h.1M32 32h.1" stroke="#14213f" stroke-width="3" stroke-linecap="round"/><path d="M17 28l5-2M35 28l-5-2M21 41q5-4 10 0" fill="none" stroke="#14213f" stroke-width="1.8" stroke-linecap="round"/><path fill="#9ad5f2" d="M38 32q4 5 0 7-4-2 0-7z"/></svg>'};
+function panel(h){const p=$('panel');p.innerHTML=h;p.scrollTop=0}
+function meters(){const t=phase==='title';$('meters').hidden=t;$('office').hidden=!t;if(t)return;
+ $('mD').textContent=Math.max(0,S.days);$('mG').textContent=Math.max(0,S.good);$('mH').textContent=S.her;$('mS').textContent=storeys();$('mL').textContent=leanPct()+'%';
+ $('mD').className=S.days<=6?'low':'';$('mG').className=S.good<=2?'low':'';$('mL').className=leanPct()>=60?'low':''}
+const files=()=>{const n=ORDER.filter(k=>seen[k]).length;return n?`<ul class="files"><li>${n} of ${ORDER.length} verdicts on file</li>${ORDER.filter(k=>seen[k]).map(k=>`<li class="got">${SHORT[k]}</li>`).join('')}</ul>`:''};
+
+function title(){phase='title';S=fresh();
+ [['sour',0],['lettuce',2],['tomato',-3],['cheese',2],['gherkin',-5],['ham',1],['egg',4],['sour',0]].forEach(([k,x],i)=>S.lay.push(mk(k,x,i===7)));
+ S.lay.forEach(l=>l.ap=1);S.cur=null;meters();
+ panel(`<h1>Sandwich Architect</h1><p>Your buildings are lunch. Every layer needs a form, a hearing and a steady hand on the crane. The neighbours have already written in.</p><button class="go" id="start">Submit an application</button>${files()}`);
+ $('start').onclick=()=>{SND.tap();begin()}}
+function mk(k,x,roof){const d=ING[k];return{k,d,x,w:d.w,h:roof?d.h+8:d.h,roof:!!roof,sq:0,ap:0,seed:Math.floor(R()*99)}}
+
+function begin(){S=fresh();S.say=pick(BRIEF);choose()}
+function choose(){
+ phase='choose';S.cur=null;S.drop=null;meters();
+ if(S.days<=0)return finish('lapsed');if(S.good<=0)return finish('refused');
+ const n=storeys();let ks;
+ if(!n)ks=BREADS.slice();
+ else if(n>=TOP)ks=[];
+ else{const last=S.lay[n-1].k,pool=FILL.filter(k=>k!==last&&!(S.last||[]).includes(k)||(k!==last&&R()<.3));ks=[];while(ks.length<3){const k=pick(pool.length>3?pool:FILL);if(!ks.includes(k)&&(k!==last))ks.push(k)}
+  if(ks.every(k=>ING[k].wet))ks[0]='cheese';S.last=ks}
+ const head=!n?'Choose a foundation':n>=TOP?'Height limit reached':n===1?'Choose the first floor':'Choose the next storey';
+ const btn=[];
+ if(n>=2)btn.push(['roof',n>=TOP?'Apply for a roof':'Roof it and finish']);
+ if(n>=3)btn.push(['open','Finish without a roof']);
+ if(n>=3&&!S.stick&&leanPct()>=22)btn.push(['stick','Cocktail stick, 2 days']);
+ panel(`<p class="say">${S.say}</p><h2>${head}</h2>${ks.map(k=>`<button class="card" data-k="${k}"><canvas width="168" height="104"></canvas><div><b>${ING[k].n}</b><span>${ING[k].reg}</span><i>${wt(ING[k])}</i></div></button>`).join('')}${n>=TOP?'<p>At nine storeys the department becomes dizzy. It must now have a roof, or explain itself.</p>':''}<div class="row">${btn.map(b=>`<button id="b-${b[0]}">${b[1]}</button>`).join('')}</div>`);
+ document.querySelectorAll('.card').forEach(b=>{icon(b.querySelector('canvas'),b.dataset.k);b.onclick=()=>{SND.tap();form(b.dataset.k,false)}});
+ if($('b-roof'))$('b-roof').onclick=()=>{SND.tap();form(S.lay[0].k,true)};
+ if($('b-open'))$('b-open').onclick=()=>{SND.tap();finish(wets()>=3?'wetland':'salad')};
+ if($('b-stick'))$('b-stick').onclick=()=>{SND.land();S.stick=1;S.days-=2;S.say=pick(STICKS);S.tv+=8;choose()};
+}
+const wt=d=>(d.m>=2?'Heavy':d.m>=1.2?'Medium weight':'Light')+(d.slip>=.5?', very slippery':d.slip>=.3?', slippery':d.slip>=.15?', slides a little':', holds its place');
+
+function form(k,roof){
+ phase='form';S.cur=mk(k,0,roof);const L=S.cur,x=roof?'roof':L.d.s,o=draw1(OBJ,'obj').map(t=>fillx(t,x)),over=draw1(OVER,'over');
+ const her=L.d.bread||(!L.d.wet&&(S.flip=!S.flip));
+ const note=fillx(her?draw1(HER,'her'):L.d.wet?draw1(ENGW,'engw'):draw1(ENG,'eng'),x);
+ const no=100+Math.floor(R()*899);
+ panel(`<h2>Form ${no}: ${roof?'roof, in '+ING[k].s:L.d.n.toLowerCase()}</h2>
+<div class="who">${PIC.nb}<div><b>Objection from ${o[0].replace(/^(The|An|A) /,m=>m.toLowerCase())}</b><q>${o[1]}</q></div></div>
+<label class="who">${her?PIC.her:PIC.eng}<div><b>${her?'Heritage committee':'Structural engineer'}</b><span>${note}</span><span class="ck"><input type="checkbox" id="cond">${her?'Agree: +1 heritage, 1 day':'Agree: steadier landing, 1 day'}</span></div></label>
+<button class="opt" data-o="trim"><span>${o[2]}</span><small>Narrower layer, +1 goodwill, 1 day</small></button>
+<button class="opt" data-o="study"><span>${o[3]}</span><small>3 days</small></button>
+<button class="opt" data-o="over"><span>${over}</span><small>−2 goodwill</small></button>`);
+ document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>decide(b.dataset.o,$('cond').checked,her,x));
+}
+function decide(o,cond,her,x){
+ if(phase!=='form')return;const L=S.cur;S.days-=1;
+ if(o==='trim'){L.w=Math.round(L.w*.85);S.good=Math.min(10,S.good+1);S.days-=1}
+ if(o==='study')S.days-=3;
+ if(o==='over')S.good-=2;
+ if(cond){S.days-=1;if(her)S.her++;else L.eng=1}
+ if(S.good<=0)return finish('refused');
+ if(S.days<0)return finish('lapsed');
+ stamp('Approved');SND.stamp();site(fillx(draw1(CLERK,'clerk'),x),x);
+}
+function site(line,x){
+ phase='site';S.name=x;S.drop={st:'swing',t:R()*6,x:0,y:0,vy:0};meters();
+ panel(`<p class="say"><b>Clerk:</b> ${line}</p><button class="go big" id="rel">Release the ${x}</button>`);
+ $('rel').onclick=release;
+}
+function release(){if(phase==='site'&&S.drop&&S.drop.st==='swing'){S.drop.st='fall';S.drop.vy=0;$('rel').disabled=true;$('rel').textContent='It is out of your hands'}}
+$('scene').addEventListener('pointerdown',()=>{wake();release()});
+addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&phase==='site'&&e.target.tagName!=='BUTTON'){e.preventDefault();release()}});
+
+function landed(){
+ const L=S.cur,D=S.drop,n=storeys(),x=S.name;let q;
+ if(!n){S.plateX=D.x;S.lay.push(L);L.x=0;S.cam=D.x;L.sq=1;q='found';SND.land();S.say='<b>Site inspector:</b> '+pick(FOUND)}
+ else{
+  const t=S.lay[n-1],y=topY(),d=D.x-(t.x+bend(y)),half=Math.min(t.w,L.w)/2;
+  if(Math.abs(d)>half*.8){q='miss';const s=Math.sign(d);S.lost.push({L,x:D.x,y:y,tx:s*(104+S.lost.length*4%14),s,t:0});S.good-=1;SND.miss()}
+  else{
+   let e=d*(1+t.d.slip*.6)*(L.eng?.6:1);
+   if(Math.abs(d)<=6){q='true';e=0;S.lay.forEach(l=>l.x*=.92)}else q=Math.abs(d)<=20?'good':'poor';
+   L.x=t.x+e;L.sq=1;S.lay.push(L);S.tv+=d*L.d.m*(L.eng?.5:1.1);
+   if(q==='true')SND.true();(L.d.wet?SND.wet:L.k==='crisps'?SND.crisp:SND.land)();
+  }
+  S.say='<b>Site inspector:</b> '+fillx(draw1(INS[q],q),x);
+ }
+ S.cur=null;S.drop=null;phase='settle';S.setT=T;meters();
+ panel(`<p class="say" style="font-size:17px;margin:6px 0 10px;color:var(--ink)">${S.say}</p>`);
+ S.after=L.roof&&q!=='miss';
+}
+function settled(){
+ if(S.after){S.after=0;
+  const n=storeys();
+  if(wets()>=3)return finish('wetland');
+  if(n<=4)return finish('toast');
+  if(n>=7&&leanPct()<=45&&S.her>=3)return finish('listed');
+  return finish('eaten')}
+ choose()}
+function stamp(t){const s=$('stamp');s.textContent=t;s.classList.remove('on');void s.offsetWidth;s.classList.add('on')}
+function finish(k){
+ if(S.end)return;phase='end';S.end=k;S.endT=T;S.cur=null;S.drop=null;const E=END[k],lp=leanPct();S.finalLean=lp;meters();stamp(E.s);
+ if(k==='sag'){SND.sag();S.dir=Math.sign(S.th)||1;S.lay.forEach((l,i)=>{l.sx=l.x+bend(yOf(i));l.sy=yOf(i)})}
+ else{SND.stamp();k==='wetland'?SND.quack():k==='listed'||k==='eaten'?SND.win():0}
+ seen[k]=1;try{localStorage.setItem('sandwich-architect',JSON.stringify(seen))}catch(e){}
+ let note='';
+ if(k==='eaten'){const m=[];if(storeys()<7)m.push(`it needed ${7-storeys()} more ${7-storeys()===1?'storey':'storeys'}`);if(lp>45)m.push(`it leaned ${lp}% where 45% is thought tasteful`);if(S.her<3)m.push(`the heritage committee felt ignored (${S.her} of 3 requests honoured)`);note=`<p class="say"><b>Awards panel:</b> considered for listing, but ${m.join(', and ')}.</p>`}
+ panel(`<h2 style="font-size:30px">${E.t}</h2>${E.p.map(t=>`<p>${t}</p>`).join('')}${note}<div class="stats"><div><b>${storeys()}</b><span>storeys</span></div><div><b>${lp}%</b><span>lean</span></div><div><b>${Math.max(0,S.days)}</b><span>days left</span></div><div><b>${Math.max(0,S.good)}</b><span>goodwill</span></div></div><button class="go" id="again">Apply again</button>${files()}`);
+ $('again').onclick=()=>{SND.tap();begin()};
+}
+const yOf=i=>{let y=0;for(let j=0;j<i;j++)y+=S.lay[j].h-1;return y};
+
+/* ---------- Drawing the materials, side elevation ---------- */
+let c,BP=false;
+const rr=(x,y,w,h,r)=>{r=Math.min(r,w/2,h/2);c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
+function P(col,h,fn,plain){c.beginPath();fn();if(BP){c.fillStyle='rgba(255,255,255,.07)';c.fill();c.strokeStyle='#e4edff';c.lineWidth=1.25;c.stroke();return}
+ c.fillStyle=col;c.fill();if(plain)return;c.save();c.clip();c.fillStyle='rgba(70,20,0,.17)';c.fillRect(-120,-h*.34,240,h+16);c.fillStyle='rgba(255,255,255,.28)';c.fillRect(-120,-h-3,240,h*.18+3);c.restore()}
+const dot=(x,y,r,col)=>{c.beginPath();c.arc(x,y,r,0,7);if(BP){c.strokeStyle='rgba(228,237,255,.6)';c.lineWidth=.8;c.stroke()}else{c.fillStyle=col;c.fill()}};
+const rnd=(s,i)=>{const v=Math.sin(s*12.9+i*78.2)*43758.5;return v-Math.floor(v)};
+function wavy(w,h,amp,n,dr){const l=-w/2;c.moveTo(l,-h*.5);for(let i=0;i<=n;i++){const x=l+w*i/n;c.quadraticCurveTo(x-w/n/2,-h+(i%2?-amp:amp),x,-h*.8)}for(let i=n;i>=0;i--){const x=l+w*i/n;c.quadraticCurveTo(x+w/n/2,(i%2?amp:-amp)+(dr||0),x,-h*.12)}c.closePath()}
+function spread(w,h,s,col){P(col,h,()=>{const l=-w/2;c.moveTo(l+4,-h);c.lineTo(-l-4,-h);c.quadraticCurveTo(-l+3,-h/2,-l-3,0);const n=9;for(let i=n;i>0;i--){const x=l+w*i/n-3,d=rnd(s,i)>.55?5+rnd(s,i+9)*9:1.5,k=w/n;c.bezierCurveTo(x-1,d*1.3,x-k*.6,d*1.3,x-k*.62,0);c.lineTo(l+w*(i-1)/n+3-3,0)}c.quadraticCurveTo(l-3,-h/2,l+4,-h);c.closePath()})}
+const disc=(n,w,h,fn)=>{for(let i=0;i<n;i++){const k=w/n;fn(-w/2+k*(i+.5),k*1.12,i)}};
+function drawIng(L){const{k,w,h,seed:s}=L;
+ if(L.d.bread){const cr={white:['#c98238','#fff0cf'],sour:['#8d4a1c','#f6deac'],rye:['#5b351d','#b98653']}[k],r=L.roof?h*.62:7;
+  P(cr[0],h,()=>{c.moveTo(-w/2,-4);c.lineTo(-w/2,-h+r);c.quadraticCurveTo(-w/2,-h,-w/2+r*1.3,-h);c.lineTo(w/2-r*1.3,-h);c.quadraticCurveTo(w/2,-h,w/2,-h+r);c.lineTo(w/2,-4);c.quadraticCurveTo(w/2,0,w/2-5,0);c.lineTo(-w/2+5,0);c.quadraticCurveTo(-w/2,0,-w/2,-4)});
+  const ih=L.roof?h*.42:h-9;P(cr[1],ih,()=>rr(-w/2+5,-ih-4,w-10,ih,5));
+  for(let i=0;i<(k==='sour'?15:11);i++)dot(-w/2+14+rnd(s,i)*(w-28),-7-rnd(s,i+30)*(ih-7),k==='sour'?1.2+rnd(s,i+60)*2.4:k==='rye'?1.6:1,k==='rye'?'#f3dca8':'rgba(160,96,30,.45)');
+  if(L.roof&&!BP)for(let i=0;i<9;i++){c.fillStyle='rgba(255,236,190,.85)';c.beginPath();c.ellipse(-w*.36+w*.72*(i/8),-h+4+rnd(s,i)*5,2.4,1.3,rnd(s,i)*3,0,7);c.fill()}
+ }
+ else if(k==='cheese'){P('#ffb92e',h,()=>{c.moveTo(-w/2,-h);c.lineTo(w/2,-h);c.lineTo(w/2,0);c.lineTo(w*.3,0);c.lineTo(w*.17,13);c.lineTo(w*.02,0);c.lineTo(-w*.24,0);c.lineTo(-w*.35,10);c.lineTo(-w*.46,0);c.lineTo(-w/2,0);c.closePath()});dot(-w*.1,-h/2,2.2,'#e08f10');dot(w*.17,1,2.6,'#e08f10');dot(-w*.35,0,2,'#e08f10');dot(w*.4,-h/2,1.8,'#e08f10')}
+ else if(k==='tomato')disc(3,w,h,(x,q,i)=>{P('#d92f22',h,()=>rr(x-q/2,-h+(i%2),q,h-1,7));P('#ff7a5c',h,()=>rr(x-q/2+6,-h+4+(i%2),q-12,h-8,3),1);dot(x-6,-h/2,1.3,'#ffe08a');dot(x+7,-h/2,1.3,'#ffe08a')});
+ else if(k==='cucumber')disc(5,w,h,(x,q,i)=>{P('#2f7d32',h,()=>rr(x-q/2,-h+(i%2),q,h-1,4));P('#cdeb9a',h,()=>rr(x-q/2+3,-h+2.6+(i%2),q-6,h-5.6,2),1)});
+ else if(k==='gherkin')disc(3,w,h,(x,q,i)=>{c.save();c.translate(x,-h/2);c.rotate([-.09,.13,-.05][i]);c.translate(0,h/2);P('#6f8f1f',h,()=>{const l=-q/2;c.moveTo(l,-h/2);c.bezierCurveTo(l,-h*1.1,-l*.6,-h*1.02,-l,-h/2);c.bezierCurveTo(-l,h*.06,l*.7,0,l,-h/2)});for(let j=0;j<5;j++)dot(-q*.32+q*.16*j,-h*(.35+.3*(j%2)),1.4,'#a9c34a');c.restore()});
+ else if(k==='lettuce'){P('#3f9d3a',h,()=>wavy(w,h,6,12,3));P('#8fd05a',h,()=>wavy(w*.92,h*.6,4,10,-1),1)}
+ else if(k==='ham'){P('#f08a94',h,()=>wavy(w,h,3.5,7,2));for(let i=0;i<4;i++){c.beginPath();c.moveTo(-w*.42,-h*.25-i*2.4);c.bezierCurveTo(-w*.1,-h*.6-i*2,w*.1,-h*.02-i*2,w*.42,-h*.4-i*2);c.strokeStyle=BP?'rgba(228,237,255,.5)':'#ffc9cc';c.lineWidth=1;c.stroke()}}
+ else if(k==='egg')disc(3,w,h,(x,q)=>{P('#fffaf0',h,()=>c.ellipse(x,-h/2,q/2,h/2,0,0,7));P('#ffb81f',h,()=>c.ellipse(x,-h/2,q*.24,h*.3,0,0,7),1)});
+ else if(k==='onion')disc(4,w,h,(x,q,i)=>{for(let j=0;j<3;j++){c.beginPath();c.ellipse(x,-h/2,q/2-j*5.4,h/2-j*2,i%2?.08:-.08,0,7);c.strokeStyle=BP?'#e4edff':['#8e2a63','#e9b6d3','#b45389'][j];c.lineWidth=BP?1:2.6;c.stroke()}});
+ else if(k==='crisps')for(let r=0;r<2;r++)P(r?'#ffd75e':'#eab02c',h,()=>{const n=9,l=-w/2+r*5,W=w-r*10;c.moveTo(l,-2);for(let i=0;i<n;i++){const x=l+W*(i+.5)/n;c.lineTo(x-W/n*.2,-h+rnd(s,i+r*20)*5+r*5);c.lineTo(x+W/n*.3,-h*.5+rnd(s,i)*3)}c.lineTo(-l,-2);for(let i=n;i>=0;i--)c.lineTo(l+W*i/n,i%2?0:-4);c.closePath()});
+ else if(k==='avocado')disc(4,w,h,(x,q,i)=>{const a=i%2?1:0;P('#3f6b23',h,()=>{c.moveTo(x-q/2,-2-a);c.quadraticCurveTo(x,-h*1.75,x+q/2,-2-a);c.quadraticCurveTo(x,h*.24,x-q/2,-2-a)});P('#d9e57a',h,()=>{c.moveTo(x-q/2+5,-3-a);c.quadraticCurveTo(x,-h*1.4,x+q/2-5,-3-a);c.quadraticCurveTo(x,-1,x-q/2+5,-3-a)},1)});
+ else if(k==='olives')disc(8,w,h,(x,q,i)=>{P(i%2?'#3b2a4a':'#6d7f2a',h,()=>c.arc(x,-h/2,h/2,0,7));dot(x+1,-h/2,2.4,'#e0402c')});
+ else spread(w,h,s,{butter:'#ffe27a',mayo:'#fff6da',mustard:'#e8ab12',chutney:'#a5471b'}[k]);
+ if(k==='chutney')for(let i=0;i<7;i++)dot(-w*.4+w*.8*i/6,-h*.5,1.9,'#e08a3c');
+}
+function icon(cv,k){const o=c;c=cv.getContext('2d');BP=false;c.setTransform(1,0,0,1,0,0);const L=mk(k,0,false),z=1.75;c.translate(84,54+L.h*z/2);c.scale(z,z);drawIng(L);c=o}
+
+/* ---------- Scene ---------- */
+const cv=$('cv');let W=300,H=300,dpr=1,vh=200,wipe=.5,ctx=cv.getContext('2d');c=ctx;
+function size(){const r=$('scene').getBoundingClientRect();if(!r.width)return;W=r.width;H=r.height;dpr=Math.min(2.5,devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);render()}
+const FONT="'Architects Daughter','Comic Sans MS',cursive";
+function stack(bp){BP=bp;
+ const n=S.lay.length,e=S.end,et=T-S.endT;
+ let bite=null;
+ if(e==='eaten'&&!bp){const b=clamp((et-.8)/.55,0,6);bite=95-Math.floor(b)*34;if(b>=6)bite=-999}
+ c.save();
+ if(bite!==null){c.beginPath();c.moveTo(-160,40);c.lineTo(-160,-300);c.lineTo(bite,-300);for(let y=-300;y<40;y+=26)c.arc(bite,y+13,13,-Math.PI/2,Math.PI/2,true);c.closePath();c.clip()}
+ let y=0;
+ if(S.stick&&!(e==='sag')&&n)drawStick();
+ S.lay.forEach((l,i)=>{let x=l.x+bend(y),yy=y,rot=S.th*.0042*Math.min(1.4,y/110);const sq=l.sq>0?Math.sin(l.sq*Math.PI)*.2:0;let sx=1+sq*.3,sy=1-sq;
+  if(e==='sag'){const p=calm?1:ease(clamp((et-.12*(n-1-i)*.4)/1.7,0,1)),D=S.dir,tx=D*(i*17-n*4),ty=Math.max(0,l.sy*.3-(i>n*.6?(i-n*.6)*9:0));x=l.sx+(tx-l.sx)*p;yy=l.sy+(ty-l.sy)*p;rot=rot*(1-p)+D*p*(i?.1+i*.035:0);sy=1-.12*p}
+  c.save();c.translate(x,-yy);c.rotate(rot);c.scale(sx,sy);drawIng(l);c.restore();y+=l.h-1});
+ c.restore();
+ if(!bp)S.lost.forEach(o=>{const p=clamp(o.t/.55,0,1);c.save();c.translate(o.x+(o.tx-o.x)*p,-(o.y*(1-p*p))+6*p);c.rotate(o.s*.12*p);c.scale(.62+.38*(1-p),1-.18*p);drawIng(o.L);c.restore()});
+}
+const ease=t=>1-Math.pow(1-t,3);
+function drawStick(){const h=topY();c.save();c.strokeStyle=BP?'#fff':'#d9a860';c.lineWidth=3;c.beginPath();c.moveTo(0,-4);c.lineTo(S.lay[S.lay.length-1].x*.6+bend(h),-h-30);c.stroke();dot(S.lay[S.lay.length-1].x*.6+bend(h),-h-31,4.5,'#c8281f');c.restore()}
+function world(){c.translate(W/2,H-H*.13);const z=zoom();c.scale(z,z);return z}
+const zoom=()=>Math.min(W/300,H*.87/vh);
+function hang(L,x,y,z){// trolley, cable, tongs
+ const top=-(H*.87)/z+13;c.strokeStyle='#27314d';c.lineWidth=1.6;c.beginPath();c.moveTo(x,top+6);c.lineTo(x,-y-L.h-15);c.stroke();c.fillStyle='#27314d';c.fillRect(x-11,top,22,8);
+ c.lineWidth=2.2;c.beginPath();c.moveTo(x-L.w*.32,-y-L.h+2);c.lineTo(x,-y-L.h-15);c.lineTo(x+L.w*.32,-y-L.h+2);c.stroke()}
+function real(){
+ const y0=H-H*.13,z=zoom();
+ c.fillStyle='#ffcf4a';c.fillRect(0,0,W,H);
+ // wall tiles, window, shelf
+ c.strokeStyle='rgba(190,130,10,.22)';c.lineWidth=1;c.beginPath();const t=Math.max(34,H/9);for(let y=y0-t*3;y<y0;y+=t){c.moveTo(0,y);c.lineTo(W,y)}for(let x=(W/2)%t;x<W;x+=t){c.moveTo(x,y0-t*3);c.lineTo(x,y0)}c.stroke();
+ const sh=y0-t*3-6;c.fillStyle='#fbbd2b';c.fillRect(0,sh,W,6);
+ const jar=(x,w,h,col,lid)=>{c.fillStyle=col;c.beginPath();rr(x,sh-h,w,h,6);c.fill();c.fillStyle=lid;c.fillRect(x+3,sh-h-6,w-6,8);c.fillStyle='rgba(255,255,255,.35)';c.fillRect(x+5,sh-h+8,4,h-18)};
+ const u=Math.min(1,H/420);jar(W*.04,34*u,54*u,'#f08b3e','#d8662a');jar(W*.04+40*u,28*u,40*u,'#e9a3b4','#c96f86');jar(W*.96-34*u,34*u,48*u,'#7fb7b4','#4f8f92');jar(W*.96-76*u,34*u,62*u,'#f3e3b0','#c99a3a');
+ c.fillStyle='#2f8f92';c.fillRect(0,y0,W,H-y0);c.fillStyle='#4fb0ae';c.fillRect(0,y0,W,5);c.fillStyle='rgba(8,50,60,.18)';c.fillRect(0,y0+(H-y0)*.55,W,H);
+ // crane rail
+ const lat='#c8281f';c.fillStyle=lat;c.fillRect(0,0,W,4);c.fillRect(0,14*Math.max(1,z*.8),W,3);c.strokeStyle=lat;c.lineWidth=2;c.beginPath();const rh=14*Math.max(1,z*.8);for(let x=0;x<W;x+=rh){c.moveTo(x,2);c.lineTo(x+rh/2,rh);c.lineTo(x+rh,2)}c.stroke();
+ c.save();world();
+ c.fillStyle='rgba(8,50,60,.28)';c.beginPath();c.ellipse(8,9,122,6,0,0,7);c.fill();
+ c.translate(S.cam||0,0);
+ c.fillStyle='#fff';c.beginPath();c.moveTo(-112,0);c.lineTo(112,0);c.quadraticCurveTo(92,11,54,11);c.lineTo(-54,11);c.quadraticCurveTo(-92,11,-112,0);c.fill();c.fillStyle='#c9d8ee';c.beginPath();c.moveTo(-104,4);c.lineTo(104,4);c.quadraticCurveTo(88,11,54,11);c.lineTo(-54,11);c.quadraticCurveTo(-88,11,-104,4);c.fill();
+ if(S.end)props(0);stack(false);if(S.end)props(1);c.translate(-(S.cam||0),0);
+ if(S.cur&&S.drop){const D=S.drop;if(D.st==='swing')hang(S.cur,D.x,D.y,z);BP=false;c.save();c.translate(D.x,-D.y);if(D.st==='swing')c.rotate(D.tilt||0);drawIng(S.cur);c.restore()}
+ c.restore();
+}
+function props(front){
+ const e=S.end,h=topY(),p=clamp((T-S.endT-.3)/.9,0,1),E=ease(p);if(!p)return;c.save();
+ if(e==='listed'){
+  if(!front){c.fillStyle='rgba(255,255,255,.35)';c.beginPath();c.moveTo(-100,0);c.lineTo(-100,-h*E+0);c.quadraticCurveTo(-100,-(h+62)*E,0,-(h+62)*E);c.quadraticCurveTo(100,-(h+62)*E,100,-h*E);c.lineTo(100,0);c.fill()}
+  else{c.strokeStyle='rgba(255,255,255,.95)';c.lineWidth=2.5;c.beginPath();c.moveTo(-100,0);c.lineTo(-100,-h*E);c.quadraticCurveTo(-100,-(h+62)*E,0,-(h+62)*E);c.quadraticCurveTo(100,-(h+62)*E,100,-h*E);c.lineTo(100,0);c.stroke();c.fillStyle='#fff';c.beginPath();c.arc(0,-(h+66)*E,5,0,7);c.fill();
+   [-128,128].forEach(x=>{c.fillStyle='#b8860f';c.fillRect(x-2,-46,4,52);c.beginPath();c.arc(x,-48,5,0,7);c.fill();c.fillRect(x-9,4,18,4)});c.strokeStyle='#a3182a';c.lineWidth=5;c.beginPath();c.moveTo(-128,-40);c.quadraticCurveTo(0,20,128,-40);c.stroke();
+   c.fillStyle='#d9a514';c.beginPath();rr(-42,-14,84,26,3);c.fill();c.strokeStyle='#8a6205';c.lineWidth=1.2;c.stroke();c.fillStyle='#3a2900';c.font="600 11px Barlow,sans-serif";c.textAlign='center';c.fillText('Not for eating',0,3)}}
+ if(e==='wetland'&&front){c.globalAlpha=E;c.strokeStyle='#4c8a2c';c.lineWidth=2.4;[-92,-86,-79,84,91,97].forEach((x,i)=>{c.beginPath();c.moveTo(x,2);c.quadraticCurveTo(x+3,-26,x+(i%2?6:-4),-44-i%3*8);c.stroke();c.fillStyle='#6b3d17';c.beginPath();c.ellipse(x+(i%2?6:-4),-46-i%3*8,2.6,7,0,0,7);c.fill()});
+  const l=S.lay[S.lay.length-1],dx=(1-E)*150+l.x+bend(h);c.translate(dx,-h-1+Math.sin(T*2)*(calm?0:.7));duck()}
+ if(e==='salad'){if(!front){}else{c.fillStyle='rgba(255,255,255,.55)';c.strokeStyle='#fff';c.lineWidth=2.5;c.globalAlpha=E;c.beginPath();c.moveTo(-118,-46);c.quadraticCurveTo(-104,8,-52,9);c.lineTo(52,9);c.quadraticCurveTo(104,8,118,-46);c.closePath();c.fill();c.stroke();c.strokeStyle='#a56a2c';c.lineWidth=6;c.lineCap='round';c.beginPath();c.moveTo(72,-34);c.lineTo(122,-96);c.stroke()}}
+ if(e==='refused'&&front){c.lineWidth=11;const tape=(x1,y1,x2,y2)=>{const X=x1+(x2-x1)*E,Y=y1+(y2-y1)*E;c.setLineDash([]);c.strokeStyle='#fff';c.beginPath();c.moveTo(x1,y1);c.lineTo(X,Y);c.stroke();c.setLineDash([12,12]);c.strokeStyle='#c8281f';c.beginPath();c.moveTo(x1,y1);c.lineTo(X,Y);c.stroke();c.setLineDash([])};tape(-104,-6,104,-h-22);tape(104,-6,-104,-h-22)}
+ if(e==='lapsed'&&front){c.globalAlpha=E;c.fillStyle='rgba(120,120,110,.34)';c.fillRect(0,0,0,0);c.strokeStyle='rgba(255,255,255,.95)';c.lineWidth=1.3;const bx=S.lay.length?86:60,by=-h-4;for(let i=0;i<5;i++){c.beginPath();c.moveTo(bx-10,by-26);c.lineTo(bx-62+i*13,by+(i*13)-6);c.stroke()}for(let r=1;r<4;r++){c.beginPath();for(let i=0;i<5;i++){const x=bx-10+(-52+i*13)*r/3.4,y=by-26+(20+i*13)*r/3.4;i?c.lineTo(x,y):c.moveTo(x,y)}c.stroke()}
+  c.fillStyle='rgba(150,150,140,.8)';for(let i=0;i<34;i++){c.beginPath();c.ellipse(-84+rnd(5,i)*168,-rnd(6,i)*h,2+rnd(7,i)*3,1.4,0,0,7);c.fill()}}
+ if(e==='toast'&&front){c.globalAlpha=E;c.fillStyle='#8a5a2b';c.fillRect(98,-44,4,50);c.fillStyle='#fff';c.beginPath();rr(66,-66,68,26,3);c.fill();c.strokeStyle='#163f93';c.lineWidth=1.5;c.stroke();c.fillStyle='#163f93';c.font="600 12px Barlow,sans-serif";c.textAlign='center';c.fillText('Temporary',100,-49)}
+ if(e==='eaten'&&!front&&T-S.endT>3){c.fillStyle='#c98238';for(let i=0;i<12;i++){c.beginPath();c.arc(-70+rnd(3,i)*140,-1.5,1+rnd(4,i)*1.8,0,7);c.fill()}}
+ c.restore()}
+function duck(){c.scale(-1,1);c.fillStyle='#f7f3e6';c.beginPath();c.moveTo(-26,-14);c.quadraticCurveTo(-14,-12,0,-16);c.quadraticCurveTo(4,-34,16,-32);c.quadraticCurveTo(26,-28,20,-16);c.quadraticCurveTo(24,0,4,0);c.quadraticCurveTo(-20,0,-26,-14);c.fill();c.fillStyle='#d9d0b4';c.beginPath();c.moveTo(-14,-11);c.quadraticCurveTo(0,-14,8,-9);c.quadraticCurveTo(-2,0,-14,-11);c.fill();c.fillStyle='#f08a1c';c.beginPath();c.moveTo(22,-27);c.lineTo(32,-23);c.lineTo(22,-20);c.fill();c.fillStyle='#14213f';c.beginPath();c.arc(16,-26,1.7,0,7);c.fill()}
+
+function blue(){
+ const z=zoom(),y0=H-H*.13;
+ c.fillStyle='#163f93';c.fillRect(0,0,W,H);c.lineWidth=1;
+ for(const[g,a]of[[14,.09],[70,.17]]){c.strokeStyle=`rgba(255,255,255,${a})`;c.beginPath();for(let x=(W/2)%g;x<W;x+=g){c.moveTo(x,0);c.lineTo(x,H)}for(let y=y0%g;y<H;y+=g){c.moveTo(0,y);c.lineTo(W,y)}c.stroke()}
+ c.strokeStyle='#e4edff';c.lineWidth=1.5;c.strokeRect(8.5,8.5,W-17,H-17);
+ c.save();world();
+ c.strokeStyle='#e4edff';c.lineWidth=1.3;c.beginPath();c.moveTo(-112,0);c.lineTo(112,0);c.quadraticCurveTo(92,11,54,11);c.lineTo(-54,11);c.quadraticCurveTo(-92,11,-112,0);c.stroke();c.beginPath();for(let x=-140;x<140;x+=9){c.moveTo(x+5,12);c.lineTo(x,18)}c.stroke();
+ stack(true);
+ const h=topY(),n=S.lay.length,tx=n?S.lay[n-1].x+bend(h):0;
+ c.setLineDash([5,4]);c.strokeStyle='rgba(255,255,255,.55)';c.beginPath();c.moveTo(0,16);c.lineTo(0,-h-5);c.stroke();
+ let ph=16,pw=150;
+ if(phase==='form'&&S.cur){c.setLineDash([]);const f=calm?0:Math.sin(T*2.2)*1.6;c.save();c.translate(tx,-h-9+f);BP=true;drawIng(S.cur);c.restore();ph=S.cur.h;pw=S.cur.w}
+ else if(phase==='choose'&&n<TOP){c.strokeStyle='#ffcf4a';c.beginPath();rr(tx-75,-h-24,150,16,3);c.stroke()}
+ c.setLineDash([]);
+ // dimension lines
+ const dim='rgba(255,255,255,.9)';c.strokeStyle=dim;c.fillStyle=dim;c.lineWidth=1;const arrow=(x,y,dx,dy)=>{c.beginPath();c.moveTo(x,y);c.lineTo(x+dx*6-dy*2.4,y+dy*6-dx*2.4);c.lineTo(x+dx*6+dy*2.4,y+dy*6+dx*2.4);c.fill()};
+ const f=13/z;c.font=`${f}px ${FONT}`;c.textAlign='center';
+ if(h>14){c.beginPath();c.moveTo(-122,0);c.lineTo(-122,-h);c.moveTo(-128,0);c.lineTo(-90,0);c.moveTo(-128,-h);c.lineTo(-90,-h);c.stroke();arrow(-122,0,0,-1);arrow(-122,-h,0,1);c.save();c.translate(-126,-h/2);c.rotate(-Math.PI/2);c.fillText(Math.round(h)+' mm',0,0);c.restore()}
+ if(phase!=='title'&&(phase==='form'||n<TOP)){const y=-h-9-ph-13;c.beginPath();c.moveTo(tx-pw/2,y);c.lineTo(tx+pw/2,y);c.stroke();arrow(tx-pw/2,y,1,0);arrow(tx+pw/2,y,-1,0);c.fillText(phase==='form'?`Proposed: ${pw} mm of ${S.cur.roof?'roof':S.cur.d.s}`:n?'Proposed storey':'Proposed ground floor',tx,y-5)}
+ c.restore();
+ c.fillStyle='#e4edff';c.font=`14px ${FONT}`;c.textAlign='left';c.fillText('Elevation A, facing the kettle',18,28);
+}
+function render(){
+ c=ctx;c.setTransform(dpr,0,0,dpr,0,0);
+ if(wipe<.999)real();
+ if(wipe>.001){const x=W*wipe;c.save();c.beginPath();c.rect(0,0,x,H);c.clip();blue();c.restore();
+  if(wipe<.999){c.fillStyle='rgba(20,33,63,.22)';c.fillRect(x+9,0,8,H);const g=c.createLinearGradient(x-9,0,x+11,0);g.addColorStop(0,'#0e2c6b');g.addColorStop(.35,'#fff');g.addColorStop(.7,'#dfe8fb');g.addColorStop(1,'#8fa3cc');c.fillStyle=g;c.fillRect(x-9,0,20,H)}}
+}
+/* ---------- Loop ---------- */
+function step(dt){
+ T+=dt;const n=S.lay.length;
+ const want=phase==='title'?.5:phase==='choose'||phase==='form'?1:0;wipe=calm?want:wipe+clamp(want-wipe,-dt*2.6,dt*2.6);
+ const hv=phase==='end'?Math.max(170,topY()+92):Math.max(175,topY()+(phase==='title'?50:104));vh+=(hv-vh)*Math.min(1,dt*6);
+ if(S.cam)S.cam*=Math.pow(.02,dt)*(Math.abs(S.cam)<.3?0:1);
+ S.lay.forEach(l=>{if(l.sq>0)l.sq=Math.max(0,l.sq-dt*3.2)});S.lost.forEach(o=>o.t+=dt);
+ if(phase==='title')S.th=calm?0:Math.sin(T*1.3)*2.2;
+ else if(phase!=='end'){
+  const g=target(),sway=calm?0:Math.sin(T*1.8)*(Math.abs(g)*.1+n*.3),K=30/soft();
+  S.tv+=(K*(g+sway-S.th)-1.9*S.tv)*dt;S.th+=S.tv*dt;
+  if(Math.abs(S.th)>LIMIT&&n>2){finish('sag');return}
+ }else if(S.end!=='sag'){S.th+=(clamp(target(),-LIMIT,LIMIT)*.8-S.th)*dt*2}
+ if(phase==='site'&&S.drop){const D=S.drop,L=S.cur;
+  if(D.st==='swing'){D.t+=dt*(1.25+.07*n);D.x=Math.sin(D.t)*82;D.y=topY()+46;D.tilt=calm?0:-Math.cos(D.t)*.05}
+  else{D.vy+=950*dt;D.y-=D.vy*dt;if(D.y<=topY()){D.y=topY();landed()}}}
+ if(phase==='settle'&&T-S.setT>1.7)settled();
+}
+let last=0;
+function loop(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;let r=dt;while(r>0){const q=Math.min(r,1/90);step(q);r-=q}render();requestAnimationFrame(loop)}
+window.sandwich={get S(){return S},get phase(){return phase},leanPct,topY,bend};
+title();
+const ro=new ResizeObserver(size);ro.observe($('scene'));size();
+requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>

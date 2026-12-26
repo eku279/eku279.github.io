@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://eku279.github.io/silly/invisible-art-auction/">
+<title>Invisible Art Auction</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap">
+<style>
+:root{color-scheme:light;--wall:#7a1530;--deep:#4a0a1c;--paper:#fbe9e6;--ink:#2b0a14;--soft:#6d3a46;--blue:#0a6675;--gold:#d9ab4c;
+--dam:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='104' viewBox='0 0 72 104'%3E%3Cg fill='%23902042' fill-opacity='.75'%3E%3Cpath id='a' d='M36 6c7 9 7 15 0 22-7-7-7-13 0-22zM36 30c4 9 17 7 18-3 8 10 1 21-10 21 7 5 3 13-8 18-11-5-15-13-8-18-11 0-18-11-10-21 1 10 14 12 18 3z'/%3E%3Cpath d='M0 58c7 9 7 15 0 22zM0 82c4 9 17 7 18-3 8 10 1 21-10 21H0zM72 58c-7 9-7 15 0 22zM72 82c-4 9-17 7-18-3-8 10-1 21 10 21h8zM0 0h8c7 5 3 9-8 14zM72 0h-8c-7 5-3 9 8 14z'/%3E%3C/g%3E%3C/svg%3E")}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--deep);color:var(--ink);font:17px/1.4 Newsreader,Georgia,serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.num{font-family:"Bodoni Moda",Didot,Georgia,serif;font-weight:700;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0}
+button{font:600 17px/1.15 Newsreader,Georgia,serif;min-height:46px;padding:9px 14px;border:0;border-radius:4px;background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px #c79aa0;cursor:pointer;touch-action:manipulation}
+button.go{background:var(--blue);color:#fff;box-shadow:none}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible{outline:3px solid #14a0b4;outline-offset:2px}
+button:active:not(:disabled){transform:translateY(1px)}
+#app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding-top:env(safe-area-inset-top,0px)}
+#bar{background:var(--deep);color:#ffe7df;display:flex;align-items:center;gap:14px;padding:6px max(14px,env(safe-area-inset-right,0px)) 6px max(14px,env(safe-area-inset-left,0px));min-height:52px}
+#bar b{font-family:"Bodoni Moda",Didot,serif;font-size:17px;line-height:1.05;margin-right:auto}
+#purse{display:flex;align-items:center;gap:7px;font-size:17px;font-weight:600;white-space:nowrap}
+#purse svg{width:24px;height:24px}
+#mute{background:none;box-shadow:none;color:inherit;padding:0;width:44px;min-height:44px}
+#mute svg{width:24px;height:24px;display:block;margin:auto}
+#room{position:relative;overflow:hidden;background:radial-gradient(ellipse at 50% 34%,#ffd9a855,#0000 58%),linear-gradient(#0000 60%,#2a041055),var(--dam),var(--wall);min-height:260px}
+#swag{position:absolute;inset:0 0 auto;height:34px;width:100%;z-index:1}
+#floor{position:absolute;inset:auto 0 0;height:20%;background:linear-gradient(#3b1712,#5b2b1d);border-top:9px solid #2f0912;box-shadow:0 -5px 0 #d9ab4c}
+#pic{position:absolute;left:50%;top:9%;width:min(56%,520px);height:51%;transform:translateX(-50%);z-index:2}
+#pic .fr{width:100%;height:100%;display:block;overflow:visible}
+#cloth{position:absolute;inset:-5% -4% -6%;z-index:3;pointer-events:none;opacity:0}
+.veil #cloth{animation:veil 1.1s cubic-bezier(.5,0,.7,.4) both}
+@keyframes veil{0%,25%{opacity:1;transform:none}90%{opacity:1}100%{opacity:0;transform:translateY(120%) rotate(7deg)}}
+#lens{position:absolute;width:86px;height:110px;left:50%;top:50%;z-index:4;opacity:0;pointer-events:none}
+.look #lens{animation:look 1.7s ease-in-out both}
+@keyframes look{0%{opacity:0;transform:translate(-150%,-40%)}15%{opacity:1}35%{transform:translate(10%,-80%)}60%{transform:translate(-90%,-30%)}85%{opacity:1;transform:translate(-30%,-60%)}100%{opacity:0;transform:translate(30%,20%)}}
+.tag,#plaque{background:linear-gradient(#f3d58c,#c5923a);color:#35120a;font-size:13px;line-height:1.15;padding:3px 9px;border-radius:2px;box-shadow:0 2px 0 #5d3d11;text-align:center}
+#plaque{position:absolute;left:50%;top:61%;transform:translateX(-50%);z-index:2;white-space:nowrap}
+.side{position:absolute;bottom:16%;height:50%;width:25%;z-index:3}
+.side svg{width:100%;height:100%;overflow:visible}
+#auc{left:0}#exp{right:0}
+#gavel{transform-origin:47px 66px}
+.bang #gavel{animation:bang .35s 2}
+@keyframes bang{0%,100%{transform:none}40%{transform:rotate(-38deg)}70%{transform:rotate(9deg)}}
+.tear{opacity:0}.cry .tear{animation:tear 1.5s infinite}.cry .t2{animation-delay:.7s}
+@keyframes tear{0%{opacity:1;transform:none}100%{opacity:0;transform:translateY(30px)}}
+#row{position:absolute;inset:auto 0 0;height:37%;z-index:5;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:860px;margin:auto;padding:0 4px}
+#row button{background:none;box-shadow:none;padding:0;min-height:0;height:100%;border-radius:0}
+#row svg{width:100%;height:100%;overflow:visible;display:block}
+#row .pad{transition:transform .25s;transform:translateY(62px)}
+#row .in .pad{transform:translateY(20px)}
+#row .hold .pad{transform:translateY(-6px)}
+#row .gone,#row .idle{filter:brightness(.78)}
+#pan{background:var(--paper);display:flex;flex-direction:column;height:min(55vh,410px);border-top:4px solid var(--gold)}
+#txt{overflow:auto;padding:12px max(16px,env(safe-area-inset-left,0px)) 8px;flex:1 1 auto;display:grid;gap:7px;align-content:start}
+#txt h2{font-size:24px}
+#act{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:6px 16px max(12px,env(safe-area-inset-bottom,0px))}
+#act .w{grid-column:1/-1}
+.meta{color:var(--soft);font-size:15.5px;line-height:1.3}
+.meta b{color:var(--ink);font-weight:600}
+.say b{font-weight:600}
+.find{background:#fff;padding:8px 11px;border-radius:3px;border:1px solid #e4b9b9}
+.hk{display:inline-flex;gap:2px;vertical-align:-4px}.hk svg{width:20px;height:20px}
+.price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.price .num{font-size:44px}
+.room{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.room li{padding-left:14px;position:relative}
+.room li::before{content:"";position:absolute;left:0;top:.5em;width:7px;height:7px;border-radius:50%;background:#a9445c}
+.room li.x{color:var(--soft)}
+#card{position:fixed;inset:0;background:#2b0a14cc;display:grid;place-items:center;padding:20px;z-index:20}
+#card[hidden]{display:none}
+#card>div{background:var(--paper);max-width:420px;width:100%;padding:20px;border-radius:4px;display:grid;gap:10px;border-top:5px solid var(--gold)}
+/* cover, gallery, end */
+#page{min-height:100%;background:var(--paper)}
+#page[hidden],#app[hidden]{display:none}
+.hero{background:radial-gradient(ellipse at 50% 40%,#ffd9a850,#0000 60%),var(--dam),var(--wall);color:#fff1ea;position:relative;padding:calc(48px + env(safe-area-inset-top,0px)) 16px 0;text-align:center}
+.hero .fr{width:min(74vw,430px);height:min(50vw,280px);display:block;margin:6px auto 0;overflow:visible}
+.hero h1{font-size:clamp(36px,9vw,52px)}
+.hero .tag{display:inline-block;margin:20px 0 26px;font-size:16px;padding:7px 14px;max-width:340px;text-wrap:balance}
+.in1{max-width:760px;margin:auto;padding:22px 20px 40px;display:grid;gap:16px}
+.how{display:grid;gap:10px;padding:0;margin:0;list-style:none}
+.how li{display:grid;grid-template-columns:34px 1fr;gap:12px;align-items:start}
+.how svg{width:34px;height:34px}
+.wallg{background:linear-gradient(#0000 82%,#8f5c5522),#efc4b8;padding:calc(20px + env(safe-area-inset-top,0px)) 14px 0;color:var(--ink)}
+.wallg>*{max-width:1000px;margin-inline:auto}
+.hooks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 12px;padding:18px 0 22px}
+.hook{background:none;box-shadow:none;padding:0;display:grid;gap:7px;align-content:end;font-weight:400;font-size:14px;line-height:1.15}
+.hook .sp{height:clamp(88px,15vw,170px);display:block;border-radius:3px}
+.hook.free .sp{box-shadow:inset 0 0 0 1.5px #b57a70;border-radius:3px}
+.hook .sp svg.fr{display:block;width:100%;height:100%;overflow:visible}
+.hook .up svg.fr{transform:rotate(180deg)}
+.skirt{height:16px;max-width:none!important;margin:0 -14px;background:#fff7f2;border-bottom:8px solid #7b4636}
+.tray{display:flex;gap:8px;flex-wrap:wrap}
+.tray button[aria-pressed=true]{background:var(--ink);color:#fff}
+.rev{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr))}
+.rev blockquote{margin:0;background:#fff;padding:16px;border:1px solid #e4b9b9;display:grid;gap:8px;align-content:start}
+.rev h3{font-size:18px}
+.acc{list-style:none;margin:0;padding:0}
+.acc li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:9px 0;border-bottom:1px solid #e0b4b4}
+.acc small{font-size:15px;color:var(--soft);grid-column:1/-1}
+.ends{columns:2 260px;padding:0;margin:0;list-style:none}.ends li{break-inside:avoid;padding:3px 0;color:var(--soft)}.ends .got{color:var(--ink);font-weight:600}
+@media(max-height:700px) and (max-width:859px){body{font-size:16px}#txt{gap:5px;padding-top:9px}#txt h2{font-size:21px}.price .num{font-size:34px}.meta{font-size:15px}}
+@media(min-width:860px){
+#app{grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr) 400px}
+#bar{grid-column:1/-1;padding-inline:24px}#bar b{font-size:21px}
+#pan{height:auto;border-top:0;border-left:5px solid var(--gold)}#txt{padding:26px 24px 10px;gap:14px}#txt h2{font-size:32px}#act{padding:12px 24px 24px}
+.price .num{font-size:64px}.side{width:21%;height:56%}#plaque{font-size:15px;padding:5px 14px}#swag{height:60px}
+.hook{font-size:16px}.hooks{gap:26px 24px}.in1{max-width:1000px;padding-block:34px 60px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}.cry .tear{animation:none;opacity:1}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="gGold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".45" stop-color="#d19c39"/><stop offset="1" stop-color="#83561a"/></linearGradient>
+<linearGradient id="gWood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b06d43"/><stop offset=".5" stop-color="#6d3a20"/><stop offset="1" stop-color="#35170c"/></linearGradient>
+<linearGradient id="gSilv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset=".5" stop-color="#b9b3b6"/><stop offset="1" stop-color="#6d6469"/></linearGradient>
+<linearGradient id="gVel" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d7b8c"/><stop offset=".25" stop-color="#07505c"/><stop offset=".5" stop-color="#0f8496"/><stop offset=".75" stop-color="#06434e"/><stop offset="1" stop-color="#0b6c7b"/></linearGradient>
+</defs></svg>
+
+<div id="page"></div>
+<div id="app" hidden>
+<div id="bar"><b id="lotno"></b><span id="purse" aria-live="polite"></span><button id="mute" aria-label="Mute sound"></button></div>
+<div id="room">
+<svg id="swag" viewBox="0 0 800 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H800V14Q700 70 600 14Q500 70 400 14Q300 70 200 14Q100 70 0 14Z" fill="#3d0817"/><path d="M0 14Q100 70 200 14Q300 70 400 14Q500 70 600 14Q700 70 800 14" fill="none" stroke="#d9ab4c" stroke-width="5"/></svg>
+<div id="floor"></div>
+<div id="pic"></div><div id="plaque"></div>
+<div class="side" id="auc"></div><div class="side" id="exp"></div>
+<div id="row"></div>
+</div>
+<div id="pan"><div id="txt" aria-live="polite"></div><div id="act"></div></div>
+</div>
+<div id="card" hidden></div>
+<script>
+{
+const $=i=>document.getElementById(i),R=Math.random,pick=a=>a[Math.floor(R()*a.length)];
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const START=100,FEE=2,REWARD=12,FINE=6;
+/* ---------- the works ---------- t title, a artist, d period, c condition, n note, h handkerchiefs, s shape, m material, e expert */
+const LOTS=[
+{t:'Woman Not Appearing at a Window',a:'Hendrik Vael',d:'c. 1645',c:'Slight fading.',n:'The window is not shown either.',h:4,s:'tall',m:'Gold',e:'She has only just left. The room is still warm from it.'},
+{t:'Still Life with Everything Eaten',a:'Maarten Crumm',d:'1702',c:'Slight fading. Some loss of lemon.',n:'The plate was sold separately.',h:3,s:'wide',m:'Wood',e:'He has left us nothing. Not even a grape. Such honesty.'},
+{t:'The Harbour, Before Anyone Looked',a:'Josiah Penhallow',d:'1811',c:'Water damage, thought to be deliberate.',n:'Boats are implied throughout.',h:3,s:'wide',m:'Gold',e:'I can hear the gulls. There are no gulls. That is what I can hear.'},
+{t:'Portrait of a Gentleman Who Declined to Sit',a:'Lavinia Tosk',d:'1768',c:'Good. The sitter has not aged.',n:'His refusal letter is included.',h:4,s:'oval',m:'Gold',e:'Look at the eyes. Look at where he has not put them.'},
+{t:'Four Horses, Absent',a:'Gaspard Oulette',d:'1834',c:'Slight fading. Two horses restored.',n:'Largest known work without horses by this artist.',h:5,s:'wide',m:'Gold',e:'All four of them. Gone at a full gallop. Forgive me, I need a moment and a chair.'},
+{t:'Winter Landscape, White Period',a:'Solveig Marn',d:'1897',c:'Has faded from white to nothing.',n:'Belongs to the later part of the White Period, when she ran out.',h:3,s:'sq',m:'Silv',e:'You feel the cold first. Then you feel the draught. They are different feelings.'},
+{t:'Miniature of a Secret',a:'Unknown, on purpose',d:'c. 1720',c:'Worn at the edges. Kept in a pocket.',n:'Please do not ask the staff.',h:2,s:'tiny',m:'Gold',e:'I would tell you what it shows, but I was told in confidence.'},
+{t:'Study for a Larger Nothing',a:'Benedikt Aurl',d:'1888',c:'Slight fading, lower half.',n:'The finished work is a good deal larger and has less in it.',h:2,s:'sm',m:'Wood',e:'Here he is still learning what to leave out. He has made a strong start.'},
+{t:'The Larger Nothing',a:'Benedikt Aurl',d:'1889',c:'Slight fading, all halves.',n:'Took eleven months. Neighbours complained of the quiet.',h:5,s:'sq',m:'Gold',e:'I have waited thirty years to stand in front of this. I still cannot tell if I am.'},
+{t:'Self-Portrait with Eyes Closed',a:'Petra Lindqvane',d:'1911',c:'Stable. The artist never saw it.',n:'She was told it was finished by her sister.',h:4,s:'tall',m:'Wood',e:'She did not know what she looked like at that moment. Now none of us do.'},
+{t:'Composition in No Colours',a:'Otmar Zwick',d:'1923',c:'The missing red has faded slightly.',n:'Must be hung the right way up. We do not know which way that is.',h:4,s:'sq',m:'Silv',e:'Notice how the yellow is not there, but the blue is not there more.'},
+{t:'Kitchen, Four in the Morning, Light Off',a:'Dorrit Hale',d:'1936',c:'Slight fading, though it is hard to say in this light.',n:'A chair was found during cleaning, with the shin.',h:3,s:'land',m:'Wood',e:'Someone is standing at the cupboard. They have forgotten why. So have I.'},
+{t:'Picnic, Called Off',a:'Eustace Fennimoor',d:'1874',c:'Slight damp.',n:'The blanket stayed in the carriage.',h:3,s:'land',m:'Gold',e:'The sandwiches. Think of the sandwiches. They were already made.'},
+{t:'The Committee, Quorum Not Reached',a:'Cornelis Baart',d:'1679',c:'Slight fading of all twelve members.',n:'Commissioned by the Committee, who were unable to approve it.',h:3,s:'wide',m:'Wood',e:'Twelve men, and not one of them came. You can sense the minutes being taken.'},
+{t:'Triptych: Before, During, After',a:'Ilse Vandermoot',d:'c. 1530',c:'Slight fading. “During” has been missing since After.',n:'Hinges original.',h:5,s:'trip',m:'Gold',e:'Before, nothing. During, nothing. After, and this is where I always go, nothing.'},
+{t:'A Cat, Leaving',a:'Mirabel Osk',d:'1906',c:'Scratches, lower left.',n:'The artist kept the door open for the whole of March.',h:4,s:'land',m:'Gold',e:'It was here. It considered us. It has somewhere else to be.'},
+{t:'Study of Hands (in Pockets)',a:'Lavinia Tosk',d:'1761',c:'Slight fading at the cuffs.',n:'From the years when she could not do hands.',h:2,s:'sm',m:'Silv',e:'Ten fingers. I have counted them where they are not.'},
+{t:'The Painter’s Ladder, Taken Back by Its Owner',a:'Rufus Calloway-Dent',d:'1852',c:'Two dents in the floor beneath it.',n:'Explains why nothing above shoulder height was attempted.',h:2,s:'tall',m:'Wood',e:'He asked for one more afternoon. One. Afternoon.'},
+{t:'Echo, Seen from Behind',a:'Aurelio Bassanti',d:'1604',c:'Slight fading, then slighter fading.',n:'Formerly half of a pair. Formerly half of a pair.',h:4,s:'arch',m:'Gold',e:'Beautiful. Beautiful. I am sorry, I was not repeating myself. That was the painting.'},
+{t:'Untitled, but You Know the One',a:'You know who',d:'That summer',c:'As one would expect.',n:'Sold with a meaningful look.',h:3,s:'oval',m:'Silv',e:'I promised myself I would not cry at this one. I have broken that promise at every viewing.'}
+];
+const FOG=[
+{t:'Fog, Considering',a:'Wilhelmina Drabb',d:'1883',c:'Slight fading.',n:'A quiet work. Some viewers have walked into it.',h:3,s:'arch',m:'Silv',e:'It has not decided yet. The fog, I mean. It is taking its time, and it is right to.'},
+{t:'Considering Fog',a:'W. Drabb',d:'1883, or later',c:'Slight fading, and a little handling.',n:'Not to be confused with a very similar work sold earlier this evening.',h:3,s:'arch',m:'Silv',e:'I have never seen this before in my life. And yet it is as if I wept at it about ten minutes ago.'},
+{t:'Fog, Again',a:'Drabb (attributed, repeatedly)',d:'1883, this evening',c:'Slight fading. Three fresh hammer marks nearby.',n:'The auctioneer does not wish to be asked about this lot.',h:3,s:'arch',m:'Silv',e:'Some works come back to you. This one has been carried back by a porter named Neville.'}];
+const EST=[0,9,12,16,22,30];
+const FAKEC=['Excellent. No fading of any kind.','Good. A little tacky to the touch.','As new. Comes with a spare.','Perfect. Suspiciously so, says the porter, but he is new.','Fresh. Very fresh. Please keep it away from sleeves.','Slight fading, applied last week.'];
+const REAL=['You lean in. There is nothing there, and it goes back a long way.','You find nothing. It is a deep, settled nothing, with small cracks in it.','Under the glass, the nothing is even emptier. This takes years of training.','You see nothing. After a while the nothing sees you. You step back, respectfully.','No paint, no pencil, no priming. An uninterrupted absence, corner to corner.','You look behind it. There is more of it behind it.','You breathe on it gently. The nothing does not mist. Real nothing never does.','You detect the hand of a master, and then its removal.'];
+const FAKE=['There is something there. A faint pencil note reads “leave blank”.','This nothing is only about a week old. It still smells of the shop.','You can see the wall through it. In a real one you would see the wall in spite of it.','A tiny corner of blue sky has been missed. Somebody was in a hurry.','It is not empty. It is merely blank. Your stomach knows the difference.','The nothing stops a finger’s width before the edge. Amateur work.','On the back, in small letters: “Nothing. Size medium. Machine washable.”'];
+/* ---------- the rivals ---------- */
+const RIV=[
+{id:0,n:'Baroness Odile Plume',s:'The Baroness',p:12,purse:78,bio:'Owns nine houses, all of them unfurnished, for the art.',keen:'fans herself steadily',tell:'has closed her fan',learn:'closes her fan when she is about to stop',
+bid:['I shall have it. I have a wall that has been asking.','More. My late aunt had one just like it. We think.','Higher. I did not come out in these shoes to be modest.','Put me down for that. And put my shoes down too, they hurt.'],
+out:['Let them have it. It would not have gone with the staircase.','I have stopped wanting it. I would like that written down.','No. It looks smaller now that I cannot afford it.'],
+win:['Wrap it carefully. No, that is the wrapping. That one is the painting.','I shall hang it in the west wing, where nobody can fail to see it either.']},
+{id:1,n:'Mr. Crispin Thrupp',s:'Mr. Thrupp',p:7,purse:50,bio:'Made a fortune in lids. Hums without knowing it.',keen:'is humming',tell:'has stopped humming',learn:'stops humming when he is about to stop bidding',
+bid:['Yes. Hm hm hm. Yes, that.','I like it. It has a good lid.','Same again, please, and a bit on top.','I will go up. I went up a hill once for less.'],
+out:['That is beyond my lids.','I am out. I shall look at the frame-maker’s catalogue and be brave.','No further. I promised my sister, and she counts.'],
+win:['Marvellous. I can’t take my eyes off it. I can’t get them on it either.','That goes over the mantelpiece. I shall tell guests to mind it.']},
+{id:2,n:'Dame Philippa Quill',s:'Dame Philippa',p:31,purse:58,bio:'Critic. Once reviewed a corridor and the corridor closed.',keen:'watches over her glasses',tell:'has taken her glasses off',learn:'takes her glasses off when she has seen enough',
+bid:['I despise it. Another two.','It is his weakest work and I must own it.','Shallow, evasive, and mine.','I have written eleven thousand words against this. Continue.'],
+out:['I have seen enough of it. Everyone here has.','Take it. I will be unkind about it on Thursday.','I withdraw. The work and I were not speaking anyway.'],
+win:['Good. Now nobody else can like it.','I bought it so that I may turn it to face the wall. If it is not already.']},
+{id:3,n:'Ambrose and Ambrose',s:'The Ambroses',p:22,purse:62,bio:'Twins. They share one paddle, one coat and one opinion, on alternate days.',keen:'are nodding together',tell:'are looking at each other',learn:'look at each other when the money is running out',
+bid:['We want it. We both want it. We checked.','Higher, said Ambrose. I agree, said Ambrose.','We shall have a half each. We have not said which half.','Yes from him. Yes from me. That is one yes in total.'],
+out:['We are out. One of us is upset about it.','He says stop. I said stop first.','We must leave some buttons for the coat.'],
+win:['Ours! We will take turns not seeing it.','We have won. He can carry it. I cannot find it.']},
+{id:4,n:'Mr. Underlay',s:'Mr. Underlay',p:3,purse:34,bio:'Came in to get out of the rain. Has been bidding since Tuesday.',keen:'has his hat on his knee',tell:'has put his hat on',learn:'puts his hat on when he is about to go',
+bid:['Sorry, I was only stretching. But all right.','Is this the queue for the post office? I will bid while I wait.','I do not know what it is, but it is dry in here.','Up a bit, please. I have grown fond of it, wherever it is.'],
+out:['I think the rain has eased. After you.','That is my bus fare, and I need the bus.','No, no. You saw it first. Did you see it?'],
+win:['Oh. Oh dear. Will it fit on a bus?','My wife sent me out for a lamp. I shall say it is a lamp.']}
+];
+const OPEN=['Who will start me? Try not to scratch your noses.','May I remind the room that the frame is not included. The frame is a separate lot. It is always a separate lot.','Please do not lean on the painting. If you are leaning on something, please check.','Do I see a bid? I see so little up here.','Bids, please. Anyone waving at a friend will own this.','We begin. The porter confirms that it is the right way round.','A rare chance. The last one like it was mislaid in this very room, and is still here.','Paddles ready. Handkerchiefs also.','Quiet at the back, please. The back of the painting, I mean.'];
+const SOLD=['Sold! The porter will bring it to you. Please take his word for it.','Sold! A fine purchase. Do mind it as you go out.','Sold! It is yours to look for.','Sold! A bold bid for a bold blank.','Sold, to the person who has just gone pale.','Sold! I shall miss it. I often do.'];
+const PASS=['Sold to the front row. The room dabs at its eyes.','Gone. If you would like to see it one last time, you cannot.','Sold. The painting leaves the room. The room looks the same, but we know.','Gone, to a good home. Several homes, if it is the Baroness.'];
+/* ---------- gallery ---------- */
+const PLACES=[
+['By the window','“{t}” hangs by the window, where the daylight will make short work of it. It already has.'],
+['The main wall','The main wall is given to “{t}”, and rightly. I stood before it for an hour. An attendant then told me it was two metres to the left.'],
+['Above the radiator','“{t}” has been placed above the radiator. The heat rises straight through it. I found this moving, and warm.'],
+['Next to the fire exit','“{t}” is beside the fire exit. More visitors left through the painting than through the door.'],
+['Behind the door','“{t}” is behind the door. When the door is open you cannot see it. When the door is closed you also cannot.'],
+['In the corridor','“{t}” has the corridor to itself. I have been to weddings with less atmosphere.'],
+['At knee height','“{t}” is hung at knee height. My knees had never been addressed so directly.'],
+['By the light switch','I turned “{t}” off by mistake and it was some time before anyone noticed.'],
+['On the ceiling','“{t}” is on the ceiling. My neck and I disagree about it.']];
+const FLIP=['“{t}” is hung upside down. I would not have known, but the horizon in it felt wrong to me all through lunch.','Turning “{t}” upside down is the bravest thing done in a gallery this year. A lesser curator would have left it alone and achieved the same effect.','They have hung “{t}” the wrong way up. The artist would be furious, or delighted, or, in my view, unable to tell.'];
+const GEN=['The café is on the left. I reviewed it by accident for twenty minutes and stand by every word.','A guard told me not to touch it. I asked not to touch what. He began to weep, and then so did I.','Bring your children. Mine asked where the pictures were, and I have never been prouder or had less to say.','I left with more questions than I came with, and someone else’s umbrella.','The labels are a triumph. Please do keep the labels.','I have seen fuller rooms. I have never seen a room so sure of itself.'];
+const PAPERS=['The Evening Lamp','Frame and Absence Quarterly','The Weekly Corridor','Modern Draughts','The Saturday Blink','Curtains Monthly'];
+const ENDS={
+cloak:['Asked to Wait in the Cloakroom','You called three genuine paintings forgeries, aloud, while pointing. The expert has gone home. You were shown to the cloakroom and introduced to the coats.',['From the cloakroom, one can hear the art not being discussed. It is the finest seat in the house.','The accused coats have all been cleared. A dignified evening, under the hangers.']],
+fog:['The Same One, Three Times','You bought “Fog, Considering” three times in one evening, at three different prices. Neville the porter carried it to you, away from you, and to you. Scholars now believe you own the largest collection of it in the world.',['Three fogs, side by side, and each quite different, I am told, by the person who paid for them.','The first fog moves you. The second fog reminds you. The third fog asks if you are all right.']],
+fake:['A Museum of Genuine Fakes','You have bought two forged invisible paintings. They have been examined and found to contain the wrong nothing. Your gallery remains open, but the sign now has quotation marks around it.',['I looked hard at the forgeries and saw nothing. This is how I knew. In a true work I would have seen nothing.','The fakes are superb. I would say you could not tell, and I could not, and I was asked to leave.']],
+none:['The Empty Gallery','You bought nothing at an auction of nothing, and came home with all of it. The walls are bare. The critics agree that it is your strongest hang.',['Bold. Where others show us invisible paintings, this gallery shows us none. The queue went round the block, or there was no queue.','I could not see a single work, and this time there was not one. At last, a gallery that tells the truth.']],
+eye:['The Eye','You found both forgeries and brought home only genuine absences. The expert has asked to shake your hand. She missed at first, but she was very moved.',['Every work is authentic. You can tell by standing in the middle of the room and turning round slowly until someone helps you.','Here at last is a collector who knows nothing when they see it.']],
+trea:['A Treasure of the Nation','Your collection has been measured at {h} handkerchiefs. It has been declared too important to leave the country, and a man will come each morning to check that it has not.',['I wept in the first room, wept in the second, and was told that the second was a cupboard. It did not matter.','Schools will be brought here. They will be counted in and counted out, and they will never be quite so loud again.']],
+broke:['Buttonless','You have spent nearly every button you own. The collection is handsome. Your coat no longer closes, and it is a cold gallery, on account of all the open frames.',['The owner greeted me at the door holding their cardigan shut. This is what commitment looks like.','A collector must suffer. This one is suffering from the third button down.']],
+mod:['A Modest Nothing','A small, sensible collection of things nobody can see, bought at reasonable prices by someone with buttons to spare. Your family has come to look. They have asked if you are eating properly.',['It is not a large nothing. But it is well kept, and somebody has dusted it.','I expected very little and was given exactly that, beautifully lit.']]
+};
+/* ---------- state, sound, saved endings ---------- */
+let S={ph:'cover'},T=0,ac=null,muted=false,seen=[];
+try{seen=JSON.parse(localStorage.getItem('iaa-ends')||'[]');if(!Array.isArray(seen))seen=[]}catch(e){seen=[]}
+const wait=(f,ms)=>{clearTimeout(T);T=setTimeout(f,window.IAA_FAST?1:ms)};
+function audio(){if(!ac)try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}if(ac&&ac.state==='suspended')ac.resume().catch(()=>{})}
+function tone(f,t,d,v,ty,to){if(!ac||muted)return;const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.type=ty||'sine';o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(to,n+d);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d+.02)}
+const snd={gavel(){[0,.2].forEach(t=>{tone(190,t,.12,.5,'triangle',70);tone(900,t,.03,.15,'square',300)})},bid(){tone(520,0,.09,.12,'triangle',700)},you(){tone(620,0,.1,.18,'triangle',930)},sob(){tone(560,0,.35,.09,'sine',400);tone(500,.4,.45,.08,'sine',330)},btn(){[0,.07,.15].forEach((t,i)=>tone(1500+i*260,t,.05,.07,'square'))},veil(){tone(240,.2,.6,.05,'sawtooth',60)},bad(){tone(200,0,.4,.14,'triangle',110)}};
+/* ---------- drawing ---------- */
+const HK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5l8 3 9-4-2 9 2 8-9-2-8 2 2-8z" fill="#fff" stroke="#8d4a5a" stroke-width="1.5" stroke-linejoin="round"/><path d="M8 9l8 8M16 8l-7 9" stroke="#e2b5bd" stroke-width="1.2"/></svg>';
+const hks=n=>`<span class="hk" role="img" aria-label="${n} handkerchiefs">${HK.repeat(n)}</span>`;
+const BTN='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10.5" fill="#1aa0b3"/><circle cx="12" cy="12" r="7.5" fill="#0d7f90"/><g fill="#4a0a1c"><circle cx="9.5" cy="9.5" r="1.6"/><circle cx="14.5" cy="9.5" r="1.6"/><circle cx="9.5" cy="14.5" r="1.6"/><circle cx="14.5" cy="14.5" r="1.6"/></g></svg>';
+const mid=s=>s.replace(/^The /,'the ');
+const bt=n=>n+(n===1?' button':' buttons');
+const DIM={tall:[150,200],wide:[270,150],land:[230,165],sq:[190,190],oval:[165,205],arch:[165,205],sm:[125,105],tiny:[58,68],trip:[290,170]};
+function frame(l){const[w,h]=DIM[l.s],W=300,H=210,x=(W-w)/2,y=(H-h)/2,g=`url(#g${l.m})`,b=l.s==='tiny'?9:l.s==='sm'?14:19;
+const sh=(x,y,w,h)=>l.s==='oval'?`M${x} ${y+h/2}a${w/2} ${h/2} 0 1 0 ${w} 0a${w/2} ${h/2} 0 1 0 ${-w} 0z`:l.s==='arch'?`M${x} ${y+h}V${y+w/2}a${w/2} ${w/2} 0 0 1 ${w} 0V${y+h}z`:`M${x} ${y}h${w}v${h}h${-w}z`;
+const one=(x,y,w,h)=>{const o=sh(x,y,w,h),i=sh(x+b,y+b,w-2*b,h-2*b),m=sh(x+b*.45,y+b*.45,w-b*.9,h-b*.9);
+let c='';if(l.s!=='oval'){const r=b*.62;(l.s==='arch'?[[x,y+h],[x+w,y+h]]:[[x,y],[x+w,y],[x,y+h],[x+w,y+h]]).forEach(([a,d])=>c+=`<circle cx="${a}" cy="${d}" r="${r}" fill="${g}" stroke="#3a1a0a" stroke-opacity=".45"/><circle cx="${a}" cy="${d}" r="${r*.45}" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="1.5"/>`)}
+c+=`<path d="M${x+w/2-b*1.3} ${y+3}q${b*.4} ${-b*.9} ${b*1.3} ${-b*.75}q${b*.9} ${-b*.15} ${b*1.3} ${b*.75}q${-b*1.3} ${b*.7} ${-b*2.6} 0z" fill="${g}" stroke="#3a1a0a" stroke-opacity=".4"/>`;
+return `<path d="${o}${i}" fill-rule="evenodd" fill="#1d0208" fill-opacity=".34" transform="translate(6 9)"/><path d="${o}${i}" fill-rule="evenodd" fill="${g}"/><path d="${m}" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="2"/><path d="${m}" fill="none" stroke="#3a1a0a" stroke-opacity=".5" stroke-width="1.4" stroke-dasharray="2 5"/><path d="${i}" fill="none" stroke="#2d1206" stroke-width="2.5"/><path d="${o}" fill="none" stroke="#3a1a0a" stroke-opacity=".5"/>`+c};
+return `<svg class="fr" viewBox="0 0 ${W} ${H}" role="img" aria-label="An empty frame. The painting is invisible.">`+(l.s==='trip'?one(x,y+14,84,h-28)+one(x+103,y,84,h)+one(x+206,y+14,84,h-28):one(x,y,w,h))+'</svg>'}
+const AUC=`<svg viewBox="0 0 100 150" preserveAspectRatio="xMinYMax meet" aria-hidden="true"><path d="M26 92q2-28 26-28t27 28z" fill="#20222c"/><path d="M45 64l7 16 8-16z" fill="#fff"/><path d="M46 69l6 4 7-4v8l-7-3-6 3z" fill="#0a6675"/><rect x="46" y="54" width="12" height="12" fill="#d79c80"/><ellipse cx="52" cy="42" rx="15" ry="18" fill="#efb797"/><path d="M37 42q-3-22 15-23t15 22q-4-13-15-13t-15 14z" fill="#f4efe9"/><path d="M44 50q4-4 8-1 4-3 8 1-4 4-8 1-4 3-8-1z" fill="#f4efe9"/><circle cx="46" cy="41" r="1.7"/><circle cx="58" cy="41" r="1.7"/><path d="M42 36l7 1M62 36l-7 1" stroke="#c9beb4" stroke-width="2"/><path d="M52 41l-2 6h3" fill="none" stroke="#b97a5c" stroke-width="1.4"/><g id="gavel"><path d="M70 82L82 62" stroke="#20222c" stroke-width="10" stroke-linecap="round"/><path d="M80 64l10-20" stroke="#8a4b28" stroke-width="4"/><rect x="79" y="35" width="24" height="12" rx="2" fill="url(#gWood)" transform="rotate(27 91 41)"/><circle cx="82" cy="62" r="5.5" fill="#efb797"/></g><path d="M12 88h78l-6 10H18z" fill="url(#gGold)"/><path d="M18 97h66l-5 60H23z" fill="url(#gWood)"/><path d="M29 106h44l-3 34H32z" fill="none" stroke="#d9ab4c" stroke-width="2"/><circle cx="51" cy="122" r="8" fill="url(#gGold)"/></svg>`;
+const EXP=`<svg viewBox="0 0 100 150" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><path d="M20 156q0-78 32-84 34 6 32 84z" fill="#58306b"/><path d="M52 72l-9 9 9 22 9-22z" fill="#f7dfe6"/><rect x="46" y="60" width="12" height="14" fill="#a96a4a"/><ellipse cx="52" cy="46" rx="16" ry="19" fill="#c58660"/><path d="M34 48q-6-30 18-31t19 31q-3-15-12-18-14 0-25 18z" fill="#3a2430"/><circle cx="52" cy="13" r="9" fill="#3a2430"/><path d="M41 44q4-3 8 0M55 44q4-3 8 0" stroke="#2b0a14" stroke-width="2" fill="none"/><path d="M40 37l8 2M64 37l-8 2" stroke="#3a2430" stroke-width="1.8"/><path d="M47 58q5-5 10 0" stroke="#7a2f2f" stroke-width="2" fill="none"/><path class="tear" d="M43 47q4 6 0 8-4-2 0-8z" fill="#bfe9f5"/><path class="tear t2" d="M60 47q4 6 0 8-4-2 0-8z" fill="#bfe9f5"/><path d="M30 118Q18 90 33 74" stroke="#472457" stroke-width="12" stroke-linecap="round" fill="none"/><circle cx="34" cy="69" r="6" fill="#c58660"/><path d="M22 58l13 4 9-5-2 12 3 11-12-5-10 4 3-11z" fill="#fff" stroke="#d9bfc8"/><rect x="58" y="98" width="24" height="31" rx="2" fill="#fbe9e6" transform="rotate(8 70 112)"/><path d="M63 107l13 2M62 114l13 2M61 121l9 1" stroke="#a9445c" stroke-width="1.6"/></svg>`;
+function face(cx,cy,sk,st,o={}){const y=cy-2,e=st==='gone'||st==='idle'?`<path d="M${cx-9} ${y}h6M${cx+3} ${y}h6" stroke="#2b0a14" stroke-width="1.8"/>`:`<circle cx="${cx-6+(o.lk||0)}" cy="${y}" r="1.9" fill="#2b0a14"/><circle cx="${cx+6+(o.lk||0)}" cy="${y}" r="1.9" fill="#2b0a14"/>`;
+const m=st==='gone'?`M${cx-5} ${cy+11}q5-4 10 0`:st==='tell'?`M${cx-4} ${cy+10}h8`:`M${cx-5} ${cy+9}q5 4 10 0`;
+return `<rect x="${cx-5}" y="${cy+12}" width="10" height="12" fill="${o.nk||sk}"/><ellipse cx="${cx}" cy="${cy}" rx="${o.rx||14}" ry="${o.ry||17}" fill="${sk}"/>${e}<path d="${m}" stroke="#7a2f2f" stroke-width="1.9" fill="none"/>`}
+const DRAW=[
+st=>`<path d="M12 132q0-52 38-54 38 2 38 54z" fill="#b8417c"/><path d="M32 82q18 16 36 0l-3 10q-15 10-30 0z" fill="#fff"/>${face(50,54,'#f3c3a8',st)}<path d="M33 54q-9-38 17-40 27 2 17 40-3-17-17-18-14 1-17 18z" fill="#ece3ea"/><circle cx="50" cy="12" r="10" fill="#ece3ea"/><path d="M58 8q18-14 14 10-6-4-14-10z" fill="#0a8a9c"/><circle cx="35" cy="66" r="2.5" fill="#ffe9a8"/><circle cx="65" cy="66" r="2.5" fill="#ffe9a8"/>${st==='keen'||st==='win'?`<g transform="translate(24 104)"><path d="M0 8L-20-16A32 32 0 0 1 20-16Z" fill="#0a8a9c"/><path d="M0 8L-10-21M0 8V-24M0 8L10-21" stroke="#fff" stroke-opacity=".7"/></g>`:`<path d="M16 116l22-26 5 4-22 26z" fill="#0a8a9c"/>`}<circle cx="25" cy="112" r="6" fill="#f3c3a8"/>`,
+st=>`<path d="M6 132q0-46 44-48 44 2 44 48z" fill="#53724a"/><path d="M41 84l9 12 9-12z" fill="#fff"/><path d="M46 90l4 4 4-4 3 22-7 8-7-8z" fill="#d9ab4c"/>${face(50,60,'#e9a68a',st,{rx:19,ry:19})}<path d="M31 56q-3-10 3-14M69 56q3-10-3-14" stroke="#7b3f22" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M41 66q5-5 9-1 4-4 9 1" stroke="#7b3f22" stroke-width="4" fill="none" stroke-linecap="round"/>${st==='keen'||st==='win'?`<g fill="#fff1ea"><ellipse cx="79" cy="38" rx="4.5" ry="3.5"/><path d="M81.500 38V22h2v16z"/><ellipse cx="90" cy="26" rx="4" ry="3"/><path d="M92 26V12h2v14z"/></g>`:''}`,
+st=>`<path d="M16 132q0-50 34-54 34 4 34 54z" fill="#e9e2da"/><path d="M50 80l-10 6 10 40 10-40z" fill="#2b2b35"/>${face(50,54,'#8a5638',st,{ry:18})}<path d="M34 58q-6-36 16-36t16 36l-4-16q-14-8-24 0z" fill="#20181a"/><path d="M34 40v26l-5 2V40zM66 40v26l5 2V40z" fill="#20181a"/>${st==='tell'||st==='gone'?`<g transform="translate(64 108) rotate(-12)" fill="#ffffff55" stroke="#c22f4c" stroke-width="2.4"><circle cx="-7" cy="0" r="7"/><circle cx="11" cy="0" r="7"/><path d="M0 0h4"/></g><circle cx="78" cy="112" r="5.500" fill="#8a5638"/>`:`<g fill="#ffffff44" stroke="#c22f4c" stroke-width="2.6"><circle cx="43" cy="56" r="6.500"/><circle cx="57" cy="56" r="6.500"/><path d="M49.500 56h1M36 55l-4-2M64 55l4-2"/></g>`}`,
+st=>{const t=st==='tell',one=(x,l)=>face(x,58,'#f0bd9b',st,{lk:l,rx:13,ry:16})+`<path d="M${x-13} 55q-3-20 13-20t13 20q-5-11-13-10-9 0-13 10z" fill="#c9682b"/>`;return `<path d="M2 132q0-46 28-48h40q28 2 28 48z" fill="#35506e"/><path d="M50 86v46" stroke="#22364c" stroke-width="2"/><circle cx="50" cy="102" r="3" fill="#d9ab4c"/><circle cx="50" cy="118" r="3" fill="#d9ab4c"/>${t?one(30,4)+one(70,-4):one(30,0)+one(70,0)}<path d="M24 82l6 4 6-4v8l-6-3-6 3zM64 82l6 4 6-4v8l-6-3-6 3z" fill="#c22f4c"/>`},
+st=>{const hat=(x,y,r)=>`<g transform="translate(${x} ${y}) rotate(${r})"><ellipse cx="0" cy="0" rx="25" ry="5.500" fill="#3b3a30"/><path d="M-15 0q-2-20 5-21 5 4 10 0 5 4 10 0 7 1 5 21z" fill="#57564a"/><path d="M-15.500-5h31V0h-31z" fill="#a9445c"/></g>`;return `<path d="M14 132q0-46 36-50 36 4 36 50z" fill="#b89b6b"/><path d="M38 84l12 20 12-20 6 5-18 32-18-32z" fill="#9c8052"/>${face(50,56,'#f1c7ad',st)}<path d="M36 54q-1-9 2-12M64 54q1-9-2-12" stroke="#8f8a86" stroke-width="4" fill="none"/><path d="M41 41q9-6 18 0" stroke="#8f8a86" stroke-width="2" fill="none"/>${st==='tell'||st==='gone'?hat(50,42,0):hat(30,122,-8)}<path d="M27 92q-2-5 1-8M73 98q3-5 0-9" stroke="#8fc9d8" stroke-width="2" fill="none"/>`}
+];
+function drawRow(){const b=S.b;$('row').innerHTML=RIV.map(r=>{let st='idle',c='idle';if(b){const p=b.parts.find(p=>p.id===r.id);if(p){if(p.out){st=c='gone'}else{st=spent(p)?'tell':'keen';c='in'}if(S.ph==='bid'&&b.holder===r.id)c='in hold';if(S.ph==='res'){c=S.res.who===r.id?'in hold':'idle';st=S.res.who===r.id?'win':'gone'}}}
+return `<button data-r="${r.id}" class="${c}" aria-label="${r.n}, paddle ${r.p}. Read about them."><svg viewBox="0 0 100 130" preserveAspectRatio="xMidYMax meet"><g class="pad"><path d="M88 60v50" stroke="#8a4b28" stroke-width="5"/><circle cx="88" cy="42" r="19" fill="#fff" stroke="#c22f4c" stroke-width="3"/><text x="88" y="49" text-anchor="middle" font-family="Bodoni Moda,Didot,serif" font-weight="700" font-size="20" fill="#2b0a14">${r.p}</text></g>${DRAW[r.id](st)}</svg></button>`}).join('')}
+/* ---------- the sale ---------- */
+const nx=p=>p+(p<20?2:3);
+const spent=p=>p.limit<nx(nx(S.b.price));
+function lot(){const q=S.q[S.i];return q.fog!=null?FOG[q.fog]:LOTS[q.l]}
+function newSale(){const ls=shuf(LOTS.map((_,i)=>i)).slice(0,6).map(l=>({l,fake:false}));
+shuf([0,1,2,3,4,5]).slice(0,2).forEach(i=>{ls[i].fake=true;ls[i].fc=pick(FAKEC)});
+const f=[0,1,2].map(fog=>({fog}));
+S={ph:'view',i:0,q:[ls[0],f[0],ls[1],ls[2],f[1],ls[3],ls[4],f[2],ls[5]],btn:START,purse:RIV.map(r=>r.purse),tells:[],col:[],acc:0,caught:0,op:shuf(OPEN),re:shuf(REAL),fa:shuf(FAKE),used:{}};
+if(window.IAA_SETUP)window.IAA_SETUP(S);startLot()}
+function startLot(){S.ph='view';S.b=null;S.res=null;S.find='';S.looked=false;S.accd=false;S.gone=false;S.fogOwner=S.fogOwner??null;const q=S.q[S.i];
+q.parts=q.parts||shuf(RIV).slice(0,R()<.5?2:3).map(r=>({id:r.id,limit:0,out:false}));
+const e=EST[lot().h]*(q.fog!=null?.8:1);q.parts.forEach(p=>{p.limit=Math.min(S.purse[p.id],Math.round(e*(.6+R()*.7)))});
+render();const a=$('app');a.className='';void a.offsetWidth;a.className='veil';snd.veil();wait(()=>{$('app').classList.add('cry');snd.sob()},900)}
+const line=(r,k)=>{const u=S.used[r.id+k]=(S.used[r.id+k]||0)+1;return r[k][(u-1+r.id)%r[k].length]};
+const openAt=()=>Math.max(4,Math.round(EST[lot().h]*.4/2)*2);
+function begin(){$('app').classList.add('cry');const p=openAt();S.ph='bid';S.b={price:p,holder:null,parts:S.q[S.i].parts,busy:false,line:['The auctioneer',S.op[S.i%S.op.length]]};
+S.b.parts.forEach(x=>{if(x.limit<p)x.out=true});const c=S.b.parts.filter(x=>!x.out);
+S.b.price=p;if(c.length){const w=pick(c);S.b.holder=w.id;S.b.first=[RIV[w.id].s,line(RIV[w.id],'bid')]}else{S.b.price=p-2;S.b.none=true}
+snd.bid();render()}
+function raise(){const b=S.b;if(b.busy)return;const p=nx(b.price);if(p>S.btn)return;b.price=p;b.holder='you';b.busy=true;b.none=false;b.first=null;b.call='';b.line=['You',pick(['raise your paddle. The room breathes in.','raise your paddle with what you hope is taste.','raise your paddle. Somebody murmurs “brave”.','raise your paddle. The frame seems to look at you.','raise your paddle, and hold it there a moment too long.'])];snd.you();
+const drop=b.parts.filter(x=>!x.out&&x.limit<nx(p));b.dropped=drop.map(x=>x.id);
+render();
+wait(()=>{drop.forEach(x=>{x.out=true;if(!S.tells.includes(x.id)){S.tells.push(x.id);b.learn=x.id}});
+const c=b.parts.filter(x=>!x.out);
+if(c.length){const w=pick(c);b.price=nx(p);b.holder=w.id;b.busy=false;b.line=[RIV[w.id].s,line(RIV[w.id],'bid')];snd.bid();render()}
+else{if(drop.length){const r=RIV[drop[drop.length-1].id];b.line=[r.s,line(r,'out')]}b.call='Going once…';render();wait(()=>{b.call='Going twice…';render();wait(()=>won(),900)},900)}},850)}
+function won(){const q=S.q[S.i],l=lot(),p=S.b.price;S.btn-=p;S.col.push({l:q.l??-1,fog:q.fog??null,fake:!!q.fake,price:p,place:null,flip:false});if(q.fog!=null)S.fogOwner='you';
+S.res={who:'you',price:p,line:pick(SOLD)};finish()}
+function letGo(sit){const b=S.b;if(b&&b.busy)return;const q=S.q[S.i];let parts=q.parts.filter(x=>!x.out),pr=b?b.price:openAt();
+if(!b)parts=parts.filter(x=>x.limit>=pr);
+S.b=S.b||{price:pr,holder:null,parts:q.parts};
+if(!parts.length){S.res={who:null,price:0,line:'No bids. The work is returned to its box, which is also believed to be in the room.'};if(q.fog!=null)S.fogOwner=null;return finish()}
+parts.sort((a,c)=>c.limit-a.limit);const w=parts[0],sec=parts[1]?parts[1].limit:0;let price=b&&b.holder!=null?pr:pr;if(sec>pr)price=Math.min(w.limit,sec+1);
+if(b&&parts.length===1)price=b.price;
+S.purse[w.id]-=price;if(q.fog!=null)S.fogOwner=w.id;S.res={who:w.id,price,line:pick(PASS),own:line(RIV[w.id],'win')};finish()}
+function finish(){S.ph='res';render();const a=$('app');a.classList.remove('bang','veil','look');void a.offsetWidth;a.classList.add('bang');snd.gavel();if(S.res.who==='you')setTimeout(snd.btn,450)}
+function inspect(){if(S.looked||S.btn<FEE)return;S.btn-=FEE;S.looked=true;S.looking=true;snd.btn();const a=$('app');a.classList.remove('veil','look');render();void a.offsetWidth;a.classList.add('look');
+wait(()=>{S.looking=false;const q=S.q[S.i];S.find=q.fog?(['','You look closely. It is the same nothing as before. There is your breath on it from last time.','You look closely. It is the same nothing. By now you know each other.'][q.fog]):q.fake?S.fa[S.i%S.fa.length]:S.re[S.i%S.re.length];$('app').classList.add('cry');render()},1500)}
+function accuse(){if(S.accd)return;S.accd=true;const q=S.q[S.i];
+if(q.fake){S.btn+=REWARD;S.caught++;S.ph='res';S.b=null;S.gone=true;S.res={who:'forg',price:0,line:pick(['“Forgery!” you say. The porter wipes the canvas with a damp cloth, and to general horror something comes off.','“Forgery!” you say. The expert looks again, and stops weeping, which is how everyone knows.','“Forgery!” you say. Held up to a real nothing, the difference is plain. A lady near the front has to sit down.'])};snd.gavel();snd.btn();$('app').classList.remove('cry');render()}
+else{const f=Math.min(FINE,S.btn);S.btn-=f;S.acc++;S.find=`“Forgery!” you say. It is not. The expert weeps harder, and at you. You are fined ${bt(f)} for hurting the painting’s feelings.`;snd.bad();render()}}
+function next(){if(S.i<S.q.length-1){S.i++;startLot()}else{clearTimeout(T);S.ph='hang';S.sel=0;render()}}
+/* ---------- rendering ---------- */
+const head=()=>{const l=lot();return `<h2>${l.t}</h2>`};
+function render(){const inApp=['view','bid','res'].includes(S.ph);$('app').hidden=!inApp;$('page').hidden=inApp;
+if(!inApp)return({cover,hang,end})[S.ph]();
+const l=lot(),q=S.q[S.i];
+$('lotno').textContent=`Lot ${S.i+1} of ${S.q.length}`;$('purse').innerHTML=BTN+bt(S.btn);
+$('mute').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/>${muted?'<path d="M17 9l5 6M22 9l-5 6"/>':'<path d="M17 9q2 3 0 6M20 7q4 5 0 10"/>'}</svg>`;$('mute').setAttribute('aria-label',muted?'Turn sound on':'Mute sound');
+const key=S.i+(S.gone?'g':'');if($('pic').dataset.k!==key){$('pic').dataset.k=key;$('pic').innerHTML=(S.gone?'':frame(l))+`<svg id="cloth" viewBox="0 0 300 220" preserveAspectRatio="none" aria-hidden="true"><path d="M4 8Q150-4 296 8L292 206q-18 12-36 0-18 12-36 0-18 12-36 0-18 12-36 0-18 12-36 0-18 12-36 0-18 12-36 0-18 12-32 0z" fill="url(#gVel)"/><path d="M6 196q150 16 288 0" stroke="#d9ab4c" stroke-width="4" fill="none"/></svg><svg id="lens" viewBox="0 0 86 110" aria-hidden="true"><path d="M52 62l22 36" stroke="#6d3a20" stroke-width="9" stroke-linecap="round"/><circle cx="37" cy="37" r="32" fill="#ffffff2e" stroke="url(#gGold)" stroke-width="7"/><path d="M18 30q5-13 19-14" stroke="#fff" stroke-width="3" fill="none"/></svg>`}
+$('plaque').textContent=S.gone?'Withdrawn. Wall for display only':'Frame empty on purpose. Art invisible';
+if(!$('auc').innerHTML){$('auc').innerHTML=AUC;$('exp').innerHTML=EXP}
+drawRow();
+let t='',a='';const b=S.b;
+if(S.ph==='view'){const own=q.fog?(S.fogOwner==='you'?'You, until a moment ago. You left it on your chair.':S.fogOwner!=null?RIV[S.fogOwner].s+', very briefly.':'Nobody, repeatedly.'):'';
+t=head()+`<p class="meta">${l.a}, ${l.d}. ${l.n}<br><b>Condition:</b> ${q.fake?q.fc:l.c}${own?`<br><b>Previous owner:</b> ${own}`:''}</p><p class="say"><b>Professor Marrow, weeping:</b> “${l.e}”</p><p class="meta"><b>Importance</b> ${hks(l.h)} &nbsp; <b>Estimate</b> about ${bt(Math.round(EST[l.h]*(q.fog!=null?.8:1)))}</p>`+(S.looking?'<p class="find">You put your eye very close to it.</p>':S.find?`<p class="find">${S.find}</p>`:'');
+const d=S.looking?'disabled':'';a=`<button class="go w" data-a="begin" ${d}>Open the bidding</button><button data-a="inspect" ${S.looked||S.btn<FEE?'disabled':''}>Look closer (${FEE})</button><button data-a="accuse" ${d||(S.accd?'disabled':'')}>Cry “forgery”</button><button class="w" data-a="sit" ${d}>Sit this one out</button>`}
+if(S.ph==='bid'){const n=nx(b.price),who=b.holder==='you'?'with you':b.holder!=null?'with '+mid(RIV[b.holder].s):'nobody yet';
+t=`<p class="meta"><b>${l.t}</b></p><div class="price"><span class="num">${b.none?openAt():b.price}</span><span>${b.none?'to open. Nobody has moved.':bt(b.price).replace(/^\d+ /,'')+', '+who}</span></div>`+
+`<p class="say">${b.call?`<b>${b.call}</b> `:''}${b.line[0]==='You'?'You '+b.line[1]:`<b>${b.line[0]}:</b> “${b.line[1]}”`}</p>`+(b.first?`<p class="say"><b>${b.first[0]}:</b> “${b.first[1]}”</p>`:'')+
+`<ul class="room">${b.parts.map(p=>{const r=RIV[p.id];return `<li class="${p.out?'x':''}">${r.s} ${p.out?(p.id===3?'have':'has')+' dropped out':spent(p)?r.tell:r.keen}.</li>`}).join('')}</ul>`+(b.learn!=null?`<p class="find">You notice a habit: ${mid(RIV[b.learn].s)} ${RIV[b.learn].learn}.</p>`:'');
+a=`<button class="go w" data-a="raise" ${b.busy||n>S.btn?'disabled':''}>${n>S.btn&&!b.busy?'Not enough buttons':'Raise paddle to '+n}</button><button class="w" data-a="let" ${b.busy?'disabled':''}>Let it go</button>`}
+if(S.ph==='res'){const r=S.res;t=head();
+if(r.who==='you')t+=`<div class="price"><span class="num">${r.price}</span><span>buttons. It is yours.</span></div><p class="say"><b>The auctioneer:</b> “${r.line}”</p>`+(q.fog&&S.col.filter(c=>c.fog!=null).length>1?`<p class="find">You now own this painting ${S.col.filter(c=>c.fog!=null).length===3?'three times':'twice'}.</p>`:'');
+else if(r.who==='forg')t+=`<p class="say">${r.line}</p><p class="find">The lot is withdrawn. The house thanks you with ${bt(REWARD)}.</p>`;
+else if(r.who===null)t+=`<p class="say"><b>The auctioneer:</b> “${r.line}”</p>`;
+else t+=`<div class="price"><span class="num">${r.price}</span><span>buttons, to ${mid(RIV[r.who].s)}</span></div><p class="say">“${r.line}”</p><p class="say"><b>${RIV[r.who].s}:</b> “${r.own}”</p>`+(S.looked&&q.fake?'<p class="find">You know something about that painting. You say nothing, which suits it.</p>':'');
+if(S.b&&S.b.learn!=null)t+=`<p class="find">You noticed a habit: ${mid(RIV[S.b.learn].s)} ${RIV[S.b.learn].learn}.</p>`;
+a=`<button class="go w" data-a="next">${S.i<S.q.length-1?(S.q[S.i+1].fog?'Next lot, which looks familiar':'Next lot'):'Take your collection home'}</button>`}
+const kb=$('act').contains(document.activeElement);$('txt').innerHTML=t;$('act').innerHTML=a;if(kb)$('act').querySelector('button:not(:disabled)')?.focus({preventScroll:true});$('txt').scrollTop=S.find&&!S.looking||S.ph==='bid'&&b.learn!=null?9999:0}
+const ttl=c=>c.fog!=null?FOG[c.fog].t:LOTS[c.l].t,obj=c=>c.fog!=null?FOG[c.fog]:LOTS[c.l];
+const LI=(p,t)=>`<li><svg viewBox="0 0 34 34" aria-hidden="true">${p}</svg><span>${t}</span></li>`;
+function cover(){$('page').innerHTML=`<div class="hero"><h1>Invisible Art Auction</h1>${frame({s:'wide',m:'Gold'})}<div class="tag">This frame is empty on purpose. The painting is invisible, and it is very good.</div></div>
+<div class="in1"><p>Nine paintings are for sale this evening. You have ${START} buttons and one paddle. Nobody has ever seen any of these works, and feelings are running high.</p>
+<button class="go" data-a="start">Take your seat</button>
+<ul class="how">${LI('<circle cx="17" cy="13" r="10" fill="#fff" stroke="#c22f4c" stroke-width="2.500"/><path d="M17 23v9" stroke="#8a4b28" stroke-width="4"/>','<b>Bid against the room.</b> Each rival has a habit that gives them away just before they stop. When everyone still bidding shows it, your next raise wins.')}${LI(HK.replace(/<\/?svg[^>]*>/g,m=>m[1]==='/'?'</g>':'<g transform="translate(3 3) scale(1.2)">'),'<b>Count the handkerchiefs.</b> The more the expert needs, the more important the work.')}${LI('<path d="M20 20l9 10" stroke="#6d3a20" stroke-width="5" stroke-linecap="round"/><circle cx="14" cy="14" r="10" fill="#fff" stroke="#d19c39" stroke-width="3.500"/>',`<b>Beware of forgeries.</b> They are invisible too. A real one is empty; a forged one is only blank. Looking closer costs ${bt(FEE)}. A forgery exposed earns ${REWARD}. A wrong accusation costs ${FINE}.`)}${LI('<path d="M4 6h26v22H4z M9 11v12h16V11z" fill-rule="evenodd" fill="url(#gGold)"/>','<b>Then hang it all</b> in your own gallery, and wait for the critics.')}</ul>
+<p class="meta">Tap anyone in the front row to read about them. Sound begins when you sit down and can be muted at the top.${seen.length?` You have reached ${seen.length} of ${Object.keys(ENDS).length} endings.`:''}</p></div>`}
+const nHooks=()=>S.col.length>6?9:6;
+function wallHTML(live){let h='';for(let i=0;i<nHooks();i++){const c=S.col.find(c=>c.place===i);if(!live&&!c&&S.col.length)continue;
+const inner=`<span class="sp ${c&&c.flip?'up':''}">${c?frame(obj(c)):''}</span><span>${c?`<b>${ttl(c)}</b><br>`:''}${PLACES[i][0]}${c&&c.flip?', upside down':''}</span>`;
+h+=live?`<button class="hook ${c?'':'free'}" data-h="${i}" aria-label="${PLACES[i][0]}${c?': '+ttl(c):', free'}">${inner}</button>`:`<div class="hook">${inner}</div>`}return `<div class="hooks">${h}</div><div class="skirt"></div>`}
+function hang(){const left=S.col.filter(c=>c.place===null);if(S.sel>=left.length)S.sel=0;
+$('page').innerHTML=`<div class="wallg"><h1 style="font-size:clamp(32px,7vw,46px)">Hang your collection</h1>${wallHTML(true)}</div><div class="in1">${!S.col.length?'<p>You have no paintings to hang. The wall is ready. So, in a way, is the exhibition.</p>':left.length?`<p>Choose a work, then tap a place on the wall. Tap a hung work to turn it upside down, and again to take it down.</p><div class="tray">${left.map((c,i)=>`<button data-s="${i}" aria-pressed="${i===S.sel}">${ttl(c)}</button>`).join('')}</div>`:'<p>Everything is up. Tap a work to turn it upside down, and again to take it down. Take your time. Nobody will be able to tell you it is wrong.</p>'}
+${left.length?'<button data-a="auto">Let the porter hang them</button>':''}<button class="go" data-a="open" ${left.length?'disabled':''}>Open the gallery</button></div>`}
+function decide(){const c=S.col,fk=c.filter(x=>x.fake).length,fog=c.filter(x=>x.fog!=null).length;let h=0,f=0;c.forEach(x=>{if(x.fake)return;if(x.fog!=null){if(f++)return}h+=obj(x).h});S.h=h;
+if(S.acc>=3)return'cloak';if(fog===3)return'fog';if(fk>=2)return'fake';if(!c.length)return'none';if(S.caught===2&&c.length>=2)return'eye';if(S.btn<=6)return'broke';if(h>=12&&!fk)return'trea';if(S.btn<=12)return'broke';return'mod'}
+function openGal(){S.end=decide();const c=S.col,rs=[];const ps=shuf(PAPERS);
+rs.push(pick(ENDS[S.end][2]));if(c.length){const w=pick(c);rs.push(PLACES[w.place][1].replace('{t}',ttl(w)));const f=c.filter(x=>x.flip);rs.push(f.length?pick(FLIP).replace('{t}',ttl(pick(f))):pick(GEN))}else rs.push(...shuf(GEN).slice(0,2));
+S.rev=rs.map((r,i)=>[ps[i],r]);S.ph='end';if(!seen.includes(S.end)){seen.push(S.end);try{localStorage.setItem('iaa-ends',JSON.stringify(seen))}catch(e){}}
+snd.gavel();setTimeout(snd.sob,500);render();scrollTo(0,0)}
+function end(){const E=ENDS[S.end],c=S.col,tot=c.reduce((a,x)=>a+x.price,0);let fogs=0;
+$('page').innerHTML=`<div class="wallg"><h1 style="font-size:clamp(34px,8vw,52px)">${E[0]}</h1><p style="padding-top:12px;font-size:18px">${E[1].replace('{h}',S.h)}</p>${wallHTML(false)}</div>
+<div class="in1"><h2 style="font-size:28px">The reviews are in</h2><div class="rev">${S.rev.map(r=>`<blockquote><h3>${r[0]}</h3><p>${r[1]}</p></blockquote>`).join('')}</div><button class="go" data-a="start">Attend another sale</button>
+<h2 style="font-size:28px">The accounts</h2><ul class="acc">${c.map(x=>{if(x.fog!=null)fogs++;const o=obj(x);return `<li><b>${o.t}</b><span>${bt(x.price)}</span><small>${x.fake?'Forged. It contained the wrong nothing.':x.fog!=null&&fogs>1?'You already owned this.':`Genuine. ${o.h} handkerchiefs.`}</small></li>`}).join('')||'<li><b>Nothing</b><span>0 buttons</span><small>In mint condition.</small></li>'}</ul>
+<p>${tot?`You spent ${bt(tot)} on art and have ${bt(S.btn)} left.`:`You have ${bt(S.btn)} left.`} Forgeries exposed: ${S.caught} of 2. Paintings insulted: ${S.acc}.</p>
+<h2 style="font-size:28px">Ways an evening can end</h2><ul class="ends">${Object.keys(ENDS).filter(k=>seen.includes(k)).map(k=>`<li class="got">${ENDS[k][0]}</li>`).join('')}</ul><p class="meta">${(n=>n?`${n} more ${n===1?'ending is':'endings are'} hanging somewhere, unseen.`:'You have seen all of them, which is more than can be said for the paintings.')(Object.keys(ENDS).filter(k=>!seen.includes(k)).length)}</p></div>`}
+function rival(i){const r=RIV[i];$('card').innerHTML=`<div role="dialog" aria-modal="true" aria-label="${r.n}"><h2 style="font-size:26px">${r.n}</h2><p>${r.bio}</p><p class="meta"><b>Paddle</b> ${r.p}<br><b>Buttons left</b> ${S.purse[i]}<br><b>Habit</b> ${S.tells.includes(i)?r.learn+'.':'Not noticed yet. Keep bidding, and keep watching.'}</p><button class="go" data-a="close">Look away politely</button></div>`;$('card').hidden=false;$('card').querySelector('button').focus()}
+/* ---------- input ---------- */
+const ACT={start(){newSale();scrollTo(0,0)},begin,inspect,accuse,sit(){letGo(true)},raise,let(){letGo()},next,close(){$('card').hidden=true},open:openGal,
+auto(){const free=shuf([...Array(nHooks()).keys()].filter(i=>!S.col.some(c=>c.place===i)));S.col.forEach(c=>{if(c.place===null){c.place=free.pop();c.flip=R()<.3}});snd.bid();render()}};
+document.addEventListener('click',e=>{if(e.target===$('card'))return ACT.close();const b=e.target.closest('button');if(!b||b.disabled)return;audio();const d=b.dataset;
+if(b.id==='mute'){muted=!muted;return render()}
+if(d.r!=null)return rival(+d.r);
+if(d.s!=null){S.sel=+d.s;return render()}
+if(d.h!=null){const p=+d.h,c=S.col.find(c=>c.place===p),l=S.col.filter(c=>c.place===null);if(c){if(c.flip){c.flip=false;c.place=null}else c.flip=true}else if(l.length){l[S.sel].place=p;S.sel=0}snd.bid();return render()}
+if(d.a)ACT[d.a]()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')ACT.close()});
+/* keep the evening going if a new version loads */
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,muted}));
+const boot=d=>{if(d?.S?.ph){S=d.S;muted=!!d.muted;S.looking=false;if(S.b)S.b.busy=false;if(S.ph==='bid'&&S.b.holder==='you'){S.b=null;S.ph='view';S.q[S.i].parts.forEach(p=>p.out=false)}}render()};
+if(hot?.ready)hot.ready(boot);else boot(hot?.data);
+window.IAA=()=>S;
+}
+</script>
+</body>
+</html>
