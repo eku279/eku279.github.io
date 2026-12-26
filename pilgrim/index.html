@@ -78,10 +78,13 @@ button:focus-visible{outline:2px solid var(--gilt);outline-offset:3px}
 .go:hover{background:#f0c869}
 .alt{letter-spacing:.08em;color:var(--vellum);border-bottom:2px solid var(--gilt);padding:.1em 0}
 .alt:hover{color:var(--gilt)}
-#card{background:rgba(8,6,11,.88);align-items:flex-start}
+/* Each stage opens on its own woodcut (art/stage-N.webp), set by showCard as --pic. Without the picture the card is simply dark. */
+#card{--pic:none;background:linear-gradient(90deg,var(--ink) 45%,rgba(8,6,11,.72) 56%,rgba(8,6,11,0) 72%),linear-gradient(0deg,rgba(8,6,11,.7) 0%,rgba(8,6,11,0) 22%),var(--pic) right center/auto 100% no-repeat,rgba(8,6,11,.97);align-items:flex-start}
 #card .eyebrow,#end .eyebrow{letter-spacing:.3em;text-transform:uppercase;color:var(--gilt);font-size:.85em}
 #card h2,#end h2,#chap h2{font-family:var(--display);font-weight:400;font-size:3.33em;line-height:.86;margin:0;text-wrap:balance}
+#card>*{max-width:47%}
 #card p,#end p{max-width:78ch;line-height:1.36;margin:0;font-size:1.08em}
+#card p{max-width:47%}
 #card p::first-letter{font-family:var(--display);font-size:3em;float:left;line-height:.74;padding:.04em .1em 0 0;color:var(--gilt)}
 #chap{background:rgba(8,6,11,.95);align-items:flex-start}
 #chap ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,auto);gap:.45em 2.2em}
@@ -156,6 +159,9 @@ body.port #title h1{font-size:min(15.5vw,84px)}
 body.port #title h1 small{font-size:16px;margin-bottom:.8em}
 body.port .sub{display:block}
 body.port #chap,body.port #book{justify-content:flex-start}
+body.port #card{--k:min(100cqw,43svh);justify-content:flex-start;padding:calc(var(--k)*.8) 22px 16px;background:linear-gradient(180deg,rgba(8,6,11,0) 0,rgba(8,6,11,0) calc(var(--k)*.52),var(--ink) calc(var(--k)*.92)),var(--pic) center top/100cqw auto no-repeat,var(--ink);background-attachment:local}
+body.port #card>*,body.port #card p{max-width:none}
+body.land #card{background-image:linear-gradient(90deg,var(--ink) 53.5%,rgba(8,6,11,0) 70%),linear-gradient(0deg,rgba(8,6,11,.7) 0%,rgba(8,6,11,0) 22%),var(--pic)}
 body.port #book{height:calc(100% + var(--rest))}
 body.port #chap h2{order:-2}
 body.port #chap .row{order:-1;margin-bottom:.5em}
@@ -185,6 +191,14 @@ body.land #chap li button{padding:.3em 0}
 :lang(uk) #title h1{font-size:4em;line-height:.98;max-width:8em}
 :lang(uk) #title h1 small{font-size:.26em}
 :lang(uk) #card h2,:lang(uk) #end h2,:lang(uk) #chap h2,:lang(uk) #book h2{font-size:2.5em;line-height:1}
+/* Beside the picture the column of words is narrow: smaller headings keep the long cards inside the frame */
+body:not(.port) #card{padding-top:2.5%;padding-bottom:2.5%;gap:.7em}
+body:not(.port) #card h2,:lang(uk) body:not(.port) #card h2{font-size:2.35em;line-height:.95}
+body:not(.port) #card p{font-size:1em;line-height:1.32}
+body.land #card>*,body.land #card p{max-width:49%}
+body.land:not(.port) #card{padding-top:10px;padding-bottom:10px;gap:.45em}
+body.land:not(.port) #card h2,:lang(uk) body.land:not(.port) #card h2{font-size:1.7em}
+body.land:not(.port) #card p{font-size:.94em;line-height:1.24}
 :lang(uk) #chname{font-size:1.12em}
 :lang(uk) #who{font-size:1.05em;line-height:1.15}
 :lang(uk) #book h3{font-size:1.08em}
@@ -263,7 +277,7 @@ body:not(.port) #end .nextstep span{display:none}
       <ol id="chaplist"></ol>
       <div class="row"><button type="button" class="go" id="chapback">Back</button><button type="button" class="alt" id="redo">Begin this stage again</button><button type="button" class="alt" id="mbook">Book of promises</button><button type="button" class="alt" id="mdiff"></button><button type="button" class="alt" id="mstory"></button><button type="button" class="alt" id="msnd"></button><button type="button" class="alt" id="mlang"></button></div>
       <p class="credit"><span class="tw" lang="uk">За книгою Джона Буньяна. Гру та український переклад зроблено за допомогою ШІ. Вірші: переклад Івана Огієнка.</span><span class="tw" lang="en">After the book by John Bunyan. The game and its Ukrainian translation were made with the help of AI. Verses: King James Version.</span></p>
-      <p class="credit">Music made with Google Gemini (Lyria): Vesper of the Stone, Iron Siege, Sunrise at the Sanctuary. Sound effects are CC0 recordings from Freesound and Kenney.</p>
+      <p class="credit">Music made with Google Gemini (Lyria): Vesper of the Stone, Iron Siege, Sunrise at the Sanctuary. Sound effects are CC0 recordings from Freesound and Kenney. Stage pictures made with Higgsfield (Nano Banana 3).</p>
     </section>
 
     <section id="book" class="ov" hidden>
@@ -412,7 +426,7 @@ const UK = {
   "So I awoke, and behold it was a dream.": "Тоді я прокинувся: то був сон.",
   "Walk the way again": "Пройти дорогу ще раз",
   "Now, just as the gates were opened to let in the men, I looked in after them, and behold the city shone like the sun; the streets also were paved with gold; and in them walked many men, with crowns on their heads, palms in their hands, and golden harps, to sing praises withal. And after that they shut up the gates; which when I had seen, I wished myself among them.": "Коли відчинили браму, щоб впустити тих чоловіків, я зазирнув їм услід, і ось місто сяяло, мов сонце. Вулиці його були вимощені золотом, і ходило там багато людей із вінцями на головах, із пальмовими гілками в руках і золотими арфами, щоб співати хвалу. А потім браму зачинили. І, побачивши це, я забажав і сам бути серед них.",
-  "Music made with Google Gemini (Lyria): Vesper of the Stone, Iron Siege, Sunrise at the Sanctuary. Sound effects are CC0 recordings from Freesound and Kenney.": "Музику створено в Google Gemini (Lyria): Vesper of the Stone, Iron Siege, Sunrise at the Sanctuary. Звукові ефекти: записи CC0 з Freesound і Kenney. Текст Буньяна переклав українською Claude; вірші з Біблії подано в перекладі Івана Огієнка.",
+  "Music made with Google Gemini (Lyria): Vesper of the Stone, Iron Siege, Sunrise at the Sanctuary. Sound effects are CC0 recordings from Freesound and Kenney. Stage pictures made with Higgsfield (Nano Banana 3).": "Музику створено в Google Gemini (Lyria): Vesper of the Stone, Iron Siege, Sunrise at the Sanctuary. Звукові ефекти: записи CC0 з Freesound і Kenney. Малюнки до етапів створено в Higgsfield (Nano Banana 3). Текст Буньяна переклав українською Claude; вірші з Біблії подано в перекладі Івана Огієнка.",
   "The lights along the way are promises of God. Gather one, and it is written here.": "Вогники вздовж дороги — це Божі обітниці. Знайди одну, і вона з'явиться тут.",
   "The way is hard here. A gentler walk may be chosen in the Menu.": "Дорога тут важка. Нижчу складність можна вибрати в меню.",
   "Rejoice not against me, O mine enemy: when I fall, I shall arise.": "Не тішся з мене, вороже мій: хоч я впав, проте встану.",
@@ -2360,6 +2374,7 @@ function loadStage(i) {
 function showCard(i) {
   $('#after').textContent = '';
   loadStage(i); S.mode = 'card'; S.paused = false; save.cur = i; save.max = Math.max(save.max, i); persist();
+  $('#card').style.setProperty('--pic', `url(art/stage-${i + 1}.webp)`); if (STAGES[i + 1]) new Image().src = `art/stage-${i + 2}.webp`;
   $('#cardn').textContent = lang === 'uk' ? `Етап ${i + 1} із ${STAGES.length}` : 'The ' + ORD[i] + ' Stage of ' + STAGES.length; $('#cardt').textContent = T(STAGES[i].title); $('#cardp').textContent = T(save.short && STAGES[i].brief || STAGES[i].intro);
   $('#hud').hidden = true; $('#toast').classList.remove('on'); show('card'); $('#cardgo').focus({ preventScroll: true });
 }
