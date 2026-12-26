@@ -8,6 +8,7 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 | `pytannia` | Розмова на кухні, honest questions that keep people from believing, linked to the lessons. Ukrainian, English and a Chinese set for students (`#zh`) |
 | `growing` | Рости у Христі, 12 short lessons |
 | `english` | English course for Ukrainian speakers |
+| `chinese` | Chinese course in Ukrainian and English (draft; more levels are being added) |
 | `koly` | Коли болить, help for grief and hard times |
 | `catechism` | Two Reformed catechisms in Ukrainian, as open data |
 | `glossary` | Church glossary in English, Ukrainian and Chinese |
