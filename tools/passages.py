@@ -196,7 +196,7 @@ def games():
     for name, uk, en in (("nehemiah", "Мур Неемії", "Nehemiah’s Wall"), ("joseph", "Йосип: сім років", "Joseph: Seven Years"), ("tyndale", "Контрабандисти Тіндейла", "Tyndale’s Smugglers")):
         verses = re.findall(r"\br: \['([^']+ \d+:\d+(?:–\d+)?)', '", read(f"games/{name}/text.js"))
         add("game", uk, en, f"/games/{name}/", refs(". ".join(verses)))
-    for name in ("fold", "stand", "gaza", "body", "come"):
+    for name in ("idols", "leap", "third", "turn", "fold", "stand", "gaza", "body", "come"):
         page = read(f"games/bible/{name}.js")
         main, en, uk = re.search(r"\bref: \['([^']+)', '[^']+'\], title: \['([^']+)', '([^']+)'\]", page).groups()
         verses = re.findall(r"\br: ?\['([^']+ \d+:\d+(?:–\d+)?)'", page)

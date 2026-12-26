@@ -1,4 +1,4 @@
-/* The engine for the five passage games. Each game file adds one object to GAMES; art.js draws.
+/* The engine for the nine passage games. Each game file adds one object to GAMES; art.js draws.
    Text is always a pair [English, Ukrainian]. A Bible quotation is {q:[en, uk], r:[reference, reference]}, copied word for word (NASB 1995, Огієнко). */
 const SET = window.SET || {}; // games/stories/ uses this engine too and sets its own words, sounds and links before loading it
 const GAMES = [], $ = s => document.querySelector(s), H = 400;
@@ -12,7 +12,7 @@ let lang = 'uk', done = {};
 try { done = JSON.parse(localStorage.getItem('passage-games') || '{}') || {}; } catch {}
 { let s = null; try { s = localStorage.getItem('site-lang'); } catch {} lang = s ? (s === 'uk' ? 'uk' : 'en') : /^(uk|ru)/i.test(navigator.language || '') ? 'uk' : 'en'; }
 const tr = x => x == null ? '' : typeof x === 'string' ? x : x[lang === 'uk' ? 1 : 0];
-const UI = { h1: ['Walk the passage', 'Пройди уривок'], lead: ['Five short games, one for each of five lessons in Growing in Christ. Each takes a few minutes. Read the passage before you play or after it. This is a draft.', 'П’ять коротких ігор до п’яти уроків «Рости у Христі». Кожна триває кілька хвилин. Прочитай уривок до гри або після неї. Це чернетка.'],
+const UI = { h1: ['Walk the passage', 'Пройди уривок'], lead: ['Nine short games for the lessons in Growing in Christ. Each takes a few minutes. Read the passage before you play or after it. This is a draft.', 'Дев’ять коротких ігор до уроків «Рости у Христі». Кожна триває кілька хвилин. Прочитай уривок до гри або після неї. Це чернетка.'],
   back: ['← Growing in Christ', '← Рости у Христі'], lesson: ['Lesson', 'Урок'], done: ['Finished', 'Пройдено'], start: ['Begin', 'Почати'], menu: ['Menu', 'Меню'], on: ['Sound is on', 'Звук увімкнено'], off: ['Sound is off', 'Звук вимкнено'], musOn: ['Music: on', 'Музика: увімкнено'], musOff: ['Music: off', 'Музика: вимкнено'], next: ['Next', 'Далі'],
   jump: ['Jump', 'Стрибок'], act: ['Act', 'Дія'], go: ['Go on', 'Грати далі'], again: ['Play again', 'Грати ще раз'], restart: ['Start over', 'Почати спочатку'], all: ['All the games', 'Усі ігри'], open: ['Open lesson', 'Відкрити урок'], read: ['Read the passage', 'Прочитати уривок'],
   paused: ['Paused', 'Пауза'], imagined: ['What the game adds', 'Що додано у грі'], finished: ['You reached the end', 'Кінець шляху'], walk: ['walk', 'іти'], space: ['Space', 'Пробіл'], hold: ['hold', 'тримай'],
@@ -115,7 +115,7 @@ const puff = (x, y, col, n = 8) => { for (let i = 0; i < n; i++) L.parts.push({ 
 /* ---------- moving ---------- */
 const HALF = 10;
 function moveP(dt) {
-  const want = P.lock ? 0 : keys.r - keys.l, slow = L.slow ? L.slow() : 1, top = (L.speed || 165) * slow * (P.hold && L.holdSlow && P.on ? .35 : 1);
+  const want = P.lock ? 0 : keys.r - (L.noLeft ? 0 : keys.l), slow = L.slow ? L.slow() : 1, top = (L.speed || 165) * slow * (P.hold && L.holdSlow && P.on ? .35 : 1);
   P.vx = lerp(P.vx, want * top, 1 - Math.pow(.0004, dt)); if (Math.abs(P.vx) < 2) P.vx = 0; if (want) P.face = want;
   P.buf -= dt; P.coy -= dt; if (P.inv > 0) P.inv -= dt;
   if (P.buf > 0 && P.coy > 0 && !P.lock) { P.vy = -(L.leap || 430); P.on = false; P.buf = P.coy = 0; snd('jump', 1, .95 + hash(T) * .15); }
@@ -145,10 +145,10 @@ function update(dt) {
   near = null; if (!P.lock) for (const s of L.spots) if (s.on && Math.abs(P.x - s.x) < s.r && Math.abs(P.y - (s.y ?? P.y)) < 70) near = s;
   if (tap.act && !P.lock) { if (near) { const s = near; if (s.once) s.on = false; near = null; snd('page'); run(s.run()); } else if (L.act) L.act(); }
   tap.act = 0;
-  if (!scene) for (const z of L.zones) if (!z.hit && P.x >= z.x) { z.hit = true; run(z.run()); break; }
+  if (!scene) for (const z of L.zones) if (!z.hit && (z.left ? P.x <= z.x : P.x >= z.x)) { z.hit = true; run(z.run()); break; }
   if (L.update) L.update(dt);
   for (const p of L.parts) { p.t -= dt; p.vy += 320 * dt; p.x += p.vx * dt; p.y += p.vy * dt; } L.parts = L.parts.filter(p => p.t > 0);
-  const want = clamp((L.focus ? L.focus() : P.x) - W * (P.face < 0 && !L.ride ? .5 : .38), 0, Math.max(0, L.w - W)); cam.x = lerp(cam.x, want, 1 - Math.pow(.02, dt));
+  const want = L.camAt != null ? Math.max(0, L.camAt - W / 2) : clamp((L.focus ? L.focus() : P.x) - W * (P.face < 0 && !L.ride ? .5 : .38), 0, Math.max(0, L.w - W)); cam.x = lerp(cam.x, want, 1 - Math.pow(.02, dt));
   pads(); meters();
 }
 let padWas = '';
@@ -169,6 +169,7 @@ function render() {
   for (const l of L.ledges) if (!l.off && !l.ghost && seen(l.x + l.w / 2, l.w)) (G.ledge || Art.ledge)(c, l, L);
   G.land(c, L, cam.x, W);
   for (const w of L.walls) if (!w.off && seen(w.x + w.w / 2, w.w + 60)) (w.draw || Art.wall)(c, w, T);
+  if (L.behind) L.behind(c, T);
   for (const q of L.spots) if (q.on && q.mark !== false && seen(q.x, 60)) Art.mark(c, q.x, (q.y ?? ground(q.x) ?? 320) - (q.up || 92), T, q === near);
   for (const f of L.folk) if (!f.hide && seen(f.x, 90)) (f.draw || Art.person)(c, f.x, f.y, f, T);
   if (L.under) L.under(c, T);
