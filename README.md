@@ -13,6 +13,7 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 | `rodyna` | Нова віра, та сама родина / New faith, same family: calm replies for a new believer's relatives (draft) |
 | `nedilia` | Моя перша неділя / My first Sunday: what happens in an evangelical church, and signs of a healthy or harmful one (draft) |
 | `udvoh` | Удвох над Біблією / Two people, one Bible: twelve meetings alongside the lessons of `growing`; the ticks stay in the reader's own browser (draft) |
+| `arminianism` | Непомітні небезпеки армініанства у служінні / The subtle dangers of Arminianism in ministry: seven dangers, the Arminian answers, faults of the Reformed, questions for a team (draft). Not linked from any page and marked `noindex` until Edison decides otherwise; then take the `robots` line out, add doors, and run `tools/sitemap.py`. Quotes NASB 1995 and Ohienko: keep the notice |
 | `istoria` | Моя історія / My story: a tool for writing a short testimony. It must never save or send what people write (draft) |
 | `workbook` | Як читати уривок Біблії, a workbook that teaches the six study steps of `growing` on three passages, with a blank sheet and a print version |
 | `english` | English course for Ukrainian speakers |
@@ -33,11 +34,13 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 | `dopomoha` | What help am I entitled to: payments, subsidies and other help for people on low incomes (draft) |
 | `shahrai` | Це шахраї? / Is this a scam? Ten practice messages and calls, a sheet to print and a ten-minute group plan (draft). The messages are in `Q`, in the page's script; links in them are never real addresses |
 | `dorosle` | Adult life: a manual for Ukrainian university students, with a budget calculator, renting, first job, health and food (draft). Figures and ticks stay in the reader's own browser |
+| `plakaty` | Плакати з QR-кодами / Posters with QR codes: twelve A4 posters with cards to cut out, for churches, shelters and dorms (draft). The words are in `plakaty/posters.json`; `tools/posters.py` makes the PDFs, the previews and the list on the page. Printed codes can't be changed: never move or delete a page that has a poster. Before printing many, check the helpline number on the `koly` poster |
 | `books` | Bible picture books |
 | `pilgrim` | Подорож Пілігрима / The Pilgrim's Progress, a side-scrolling game after John Bunyan's book, in Ukrainian and English (draft). One file; `#stage-6` opens one stage. The links shown after a stage are in `AFTER`, in the page's script. Each stage opens on a picture, `art/stage-1.webp` to `stage-12.webp` (820 × 820), made with Higgsfield. They show no one at the gate or the Interpreter's door and an empty cross: keep it that way. The moving strokes over them (embers, smoke, rays) are in `SCENES`, in the page's script |
 | `games` | A page with all the games. `play.js` and `play.css` are the word games of both courses (`english/games.html`, `chinese/#games`): the road, pairs, words from the sky, spelling, tones. They read the words, sentences and verses from the lessons, so new lessons need no work here. Music and sounds are in `games/audio`: Amazing Grace for English, Mo Li Hua for Chinese. The music steps back while a word is spoken, and the tone game has none |
 | `games/bible` | Пройди уривок / Walk the passage, five short games on Bible passages, in Ukrainian and English (draft). Each opens from the end of one lesson of `growing`: `#fold` (5), `#stand` (9), `#gaza` (10), `#body` (11), `#come` (12). `engine.js` runs all five, `art.js` draws, and each game’s words are in its own file, as [English, Ukrainian]. Each game has its own hymn tune, `audio/music-<game>.mp3`. Linked from the home page, `games`, those lessons and the passage finder |
 | `games/holy-war` | Духовна війна / The Holy War, a tower defense game after John Bunyan’s book, in Ukrainian and English. `text.js` holds all the words, `art.js` the drawings, `game.js` the rules. No voices; the music was made with Gemini, the sounds are CC0. Linked from the home page, lesson 9 of `growing` and the passage finder |
+| `games/yellow-cart` | Yellow cart 12-in-1, three pixel games (a platformer, a tower defense and an undersea shooter) in four versions each, behind one menu, in the spirit of old 100-in-1 cartridges. English only, one file, no lesson in it. To add a version, add a line to `LIST` in the page's script; to add a game, add a function to `GAMES`. The tunes are original and played by the page itself. Linked from `games` |
 | `odesa` | Guides to Odesa: for Chinese music students, for Ukrainians from other regions, and for English speakers from abroad |
 | `odesa/power` | Blackout basics for newcomers in Odesa, in Chinese and English (draft) |
 | `bible` | Find by Bible passage: everything on the site about a chapter |
@@ -79,9 +82,27 @@ Almost every page ends with `<script src="/next.js" data-page="..." defer></scri
 - To switch it off: replace the whole of `sw.js` with `self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('offline ')).map(n=>caches.delete(n)))).then(()=>self.registration.unregister())));` and take the `offline.js` line out of the pages. Don't just delete `sw.js`: phones that saved a page would keep the old keeper.
 - `python3 tools/test_offline.py` opens each page, takes the site away and opens it again. GitHub runs it after every change.
 
+## "What do you need today?"
+
+The home page starts with six buttons (`#need` in `index.html`). Each opens a short list of links, written as something a person would say. A new page that answers a need gets a line there as well as its door. Keep each list at six lines or fewer. What people tap is never stored or sent.
+
+## Visit counter
+
+`count.js` counts how often a page is opened, without cookies, through [GoatCounter](https://www.goatcounter.com/). `next.js` loads it. It is off while `CODE` in that file is empty. It sends the page's address without anything after `#` or `?`, and "poster" if someone came from a printed code (`?qr`).
+
+- Never add it to `rezume`, `dokazy` or `dopomoha`: they promise to send nothing. `istoria` and `games/bible` are left out in `SKIP`.
+- Not counting your own visits: open https://eku279.github.io/#nocount once in each browser you use (`#count` undoes it).
+- The lessons of the English course don't load `next.js`, so only its menu, unit and tool pages are counted.
+
+## License
+
+See `LICENSE`: the code is MIT, folders with their own license file follow that file, and the lessons, stories and pictures may be shared unchanged and free of charge.
+
 ## "Found a mistake?" on the draft pages
 
 Every draft page loads `/report.js`. It adds one line with a link to Instagram and one to a new GitHub issue; a tap on Instagram copies a first line that names the page. `<p data-report></p>` decides where the line goes; without it, it goes to the end of the footer. `dokazy` and `dopomoha` may not load scripts, so their links are written in `template.html`. When a page is no longer a draft, the line can stay.
+
+A report sent on GitHub wakes an AI agent, which prepares a correction for Edison to approve. It never publishes anything by itself. How it works and how to switch it off: `.github/agent/README.md`.
 
 ## Motion
 
