@@ -10,7 +10,8 @@
 | A0 | 10 | ready |
 | A1 | 28 | ready |
 | A2 | 28 | ready |
-| B1, B2, C1, C2 | 116 | planned, see `course/map.txt` |
+| B1 | 32 | ready |
+| B2, C1, C2 | 84 | planned, see `course/map.txt` |
 
 The lessons were written with AI help, so mistakes are possible. Corrections are welcome: open an issue, or edit the text files below.
 

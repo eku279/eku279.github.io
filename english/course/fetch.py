@@ -47,6 +47,10 @@ def norm(s):
     t = re.sub(r"^ˌ?(ɪn|ɪm)ˈ", r"\1ˈ", t)               # include, impossible
     t = re.sub(r"^ˌ?ənˈ", "ʌnˈ", t)                      # until, unhappy
     t = re.sub(r"(?<=ˈ)(.*[aeiouæɑɔəɛɪʊʌ].*)iː$", r"\1i", t)   # nobody, probably
+    t = re.sub(r"^ˌ(ɪ|iː|ə)ˈ", r"\1ˈ", t)                # imagine
+    t = re.sub(r"ərˈ(?=[aeiouæɑɔəɛɪʊʌ])", "əˈr", t)      # around, garage
+    t = re.sub(r"(?<=[td])əd$", "ɪd", t)                  # excited, crowded
+    t = re.sub(r"(ˈ[^ˈ]*?[aeiouæɑɔəɛɪʊʌː][^ˈaeiouæɑɔəɛɪʊʌː]+)iː(?=[əæ])", r"\1i", t)   # immediately
     return re.sub(r"ədʒ$", "ɪdʒ", t)                      # luggage
 
 def show(r):

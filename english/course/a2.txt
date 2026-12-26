@@ -55,7 +55,7 @@ goal: Поєднаєш в одному реченні довгу дію й ко�
 | Фон | Подія |
 | *I was cooking dinner* | *when the phone **rang**.* |
 | *While we were walking,* | *it **started** to rain.* |
-*When* зазвичай веде до короткої події, *while* до довгої.
+*When* зазвичай веде до короткої події, *while* — до довгої.
 + I was driving home when I saw an accident. | Я їхала додому, коли побачила аварію.
 + While he was taking a shower, someone knocked. | Поки він приймав душ, хтось постукав.
 + She broke her leg while she was skiing. | Вона зламала ногу, коли каталася на лижах.
@@ -149,7 +149,7 @@ goal: Розкажеш історію від початку до кінця та
 | далі | *Then, Next, After that* |
 | поворот | *Suddenly, But, Luckily, Unfortunately* |
 | кінець | *Finally, In the end* |
-*First* це «спершу» в переліку кроків. *At first* це «спочатку», коли потім усе змінилося: *At first I was afraid, but then I relaxed.*
+*First* — це «спершу» в переліку кроків. *At first* — це «спочатку», коли потім усе змінилося: *At first I was afraid, but then I relaxed.*
 # Before і after
 Після них може йти речення або *-ing*.
 + Before I left, I closed the windows. | Перш ніж піти, я зачинила вікна.
@@ -159,7 +159,7 @@ goal: Розкажеш історію від початку до кінця та
 # Рецепт історії
 Фон: *It was getting dark.* Подія: *Suddenly we heard a noise.* Почуття: *I was so scared!* Кінець: *It was only a cat.*
 x After I closed the door and went out. | After I closed the door, I went out. | Після частини з after потрібна головна частина.
-x In the end of the movie | At the end of the movie | «Наприкінці чогось» це at the end of. In the end означає «зрештою».
+x In the end of the movie | At the end of the movie | «Наприкінці чогось» — це at the end of. In the end означає «зрештою».
 x On first I was afraid. | At first I was afraid. | Кажемо at first.
 say: У довгих словах наголос тримає все слово: *unFORtunately* /ʌnˈfɔːrtʃənətli/, *LUCKily* /ˈlʌkɪli/. Після вступного слова зроби маленьку паузу.
 v: one day | одного дня; колись | One day I’ll tell you.
@@ -186,7 +186,7 @@ mc: ___ I hated the job, but later I loved it. | At first* | First | In the end
 mc: We were lost for two hours. ___, a kind man helped us. | Luckily* | Unfortunately | Before
 mc: Before ___ out, take your keys. | going* | go | to go
 mc: We waited and waited. ___ the bus came. | Finally* | At first | While
-gap: ___ the end of the lesson we sang a song. (наприкінці) | At / By
+gap: ___ the end of the lesson we sang a song. (наприкінці) | At
 gap: In the ___ we decided to stay at home. (зрештою) | end
 gap: After ___ (eat) dinner, we went for a walk. | eating
 ord: Suddenly we heard a strange noise | Раптом ми почули дивний шум
@@ -240,7 +240,7 @@ goal: Розпитаєш про досвід і розкажеш про свій
 | *try* | *tried* | *tried* |
 | *write* | *wrote* | *written* |
 # Ever і never
-*Ever* у запитанні означає «колись, хоч раз», *never* «ні разу».
+*Ever* у запитанні означає «колись, хоч раз», *never* «жодного разу».
 + Have you ever ridden a horse? – Yes, I have. | Ти коли-небудь їздила верхи? – Так.
 + I’ve never eaten sushi. | Я ніколи не їв суші.
 + She’s been to Poland three times. | Вона тричі була в Польщі.
@@ -294,8 +294,8 @@ Present Perfect показує минулу дію, результат якої 
 Американці в розмові часто кажуть це й у Past Simple: *I already ate. Did you finish yet?* Британці частіше оберуть Present Perfect.
 x I yet haven’t finished. | I haven’t finished yet. | Yet ставимо в кінець.
 x Did you have already eaten? | Have you already eaten? | Питаємо через have, без did.
-x He has just came. | He has just come. | Третя форма від come це come.
-say: *Just* перед приголосним губить /t/: *just left* звучить /dʒʌs ˈlɛft/. *Yet* починається з м’якого /j/, як «є» у слові «єнот».
+x He has just came. | He has just come. | Третя форма від come — це come.
+say: *Just* перед приголосним губить /t/: *just left* звучить /dʒʌs ˈlɛft/. *Yet* /jɛt/ починається зі звука «й».
 v: just | щойно; просто | I’ve just woken up.
 v: already | уже | It’s already dark.
 v: yet | ще (не); уже? | I’m not ready yet.
@@ -344,7 +344,7 @@ goal: Скажеш, як довго триває те, що триває й до
 x I live here since 2015. | I’ve lived here since 2015. | Почалося в минулому й триває: Present Perfect.
 x I know him for five years. | I’ve known him for five years. | З «п’ять років» потрібне have known.
 x since three years | for three years | Кількість часу йде з for.
-say: *For* слабке: *for a week* /fər ə wiːk/. *Since* має короткий /ɪ/: /sɪns/, щоб не звучало як *seems*.
+say: *For* слабке: *for a week* /fər ə wiːk/. *Since* має короткий /ɪ/: /sɪns/. Не тягни його: довге /iː/ буде в *seen*.
 v: since | відтоді як, з | I’ve been here since May.
 v: wait for | чекати на | I’ve waited for an hour.
 v: known | знав (третя форма know) | I’ve known her for years.
@@ -361,8 +361,8 @@ d: Pavlo | How long have you lived in Odesa? | Скільки ти живеш в
 d: Sofiia | For four years. Since I started university. | Чотири роки. Відколи вступила до університету.
 d: Pavlo | And how long have you known Marko? | А скільки знаєш Марка?
 d: Sofiia | Since we joined the choir. Why? | Відколи ми прийшли в хор. А що?
-d: Pavlo | He’s talked about you for an hour! | Він говорить про тебе вже годину!
-d: Sofiia | Really? What has he said? | Справді? І що він сказав?
+d: Pavlo | He’s asked me about you ten times! | Він уже разів десять про тебе питав!
+d: Sofiia | Really? And what have you told him? | Справді? І що ти йому сказав?
 mc: We’ve been friends ___ 2010. | since* | for | from
 mc: I’ve had this coat ___ five years. | for* | since | during
 mc: She ___ in this office since May. | has worked* | works | is working
@@ -383,7 +383,7 @@ goal: Обереш правильний час, коли говориш про �
 | *two days ago, when I was ten* | *just, already, yet* |
 | *When did you…?* | *so far* (досі), *recently* (нещодавно) |
 | історія скінчилася | досвід або результат тепер |
-Час, який ще триває, допускає обидва підходи: *I’ve had three coffees today* (день не скінчився, може, буде четверта).
+Час, який ще триває, допускає обидва часи. *I’ve had three coffees today*: день триває, може, буде четверта. *I had three coffees today*: рахунок закрито.
 # Типова розмова
 Починаємо з досвіду, а подробиці розповідаємо в Past Simple.
 + Have you ever been to Italy? – Yes, I went there last summer. | Ти була в Італії? – Так, їздила торік улітку.
@@ -397,7 +397,7 @@ x Did you ever been there? | Have you ever been there? | Been живе лише 
 say: Різницю легко проґавити на слух: *I’ve worked* і *I worked* відрізняє лише короткий /v/. Слухай ще й слова про час: вони підкажуть.
 v: recently | нещодавно, останнім часом | Have you seen him recently?
 v: so far | поки що, досі | So far, so good.
-v: never before | ніколи раніше | I’ve never before seen so much snow.
+v: poet | поет, поетеса | She’s a famous poet.
 v: poem | вірш | He wrote a poem for her.
 v: paint | малювати фарбами, фарбувати | She painted the door blue.
 v: prize | приз, премія | He won first prize.
@@ -410,11 +410,11 @@ v: interview | інтерв’ю, співбесіда | I had an interview yest
 d: Reporter | You’ve won a lot of competitions. How many so far? | Ви виграли багато змагань. Скільки їх уже?
 d: Runner | I’ve won six marathons. | Я виграла шість марафонів.
 d: Reporter | When did you win the first one? | Коли ви виграли перший?
-d: Runner | In 2022. It was raining, and I ran in old shoes. | У 2022. Ішов дощ, і я бігла в старих кросівках.
+d: Runner | In 2022. It was raining, and I ran in old shoes. | У 2022-му. Ішов дощ, і я бігла в старих кросівках.
 d: Reporter | Have you ever wanted to stop? | Вам колись хотілося зупинитися?
 d: Runner | Yes. Every time, at the thirtieth kilometer! | Так. Щоразу на тридцятому кілометрі!
 mc: I ___ my grandparents last Sunday. | visited* | have visited | have visit
-mc: ___ you ever ___ a prize? | Have … won* | Did … win | Have … win
+mc: ___ you ever ___ a prize? | Have … won* | Did … won | Have … win
 mc: When ___ this house? | did you buy* | have you bought | you bought
 mc: She ___ her passport. She can’t travel now. | has lost* | losed | has lose
 mc: Lesia Ukrainka ___ many beautiful poems. | wrote* | has written | writes
@@ -428,9 +428,9 @@ ord: When did you win the first prize | Коли ти виграв перший 
 read: The woman at the well | Жінка біля криниці
 r: Jesus was tired after a long walk, so he sat down by a well. It was about noon. A woman came to get water.
 r: “Please give me a drink,” said Jesus. The woman was surprised. “You are a Jew, and I am a Samaritan. Why are you talking to me?”
-r: Jesus said, “People drink this water, and then they are thirsty again. I can give you living water. After it, you will never be thirsty.”
+r: Jesus said, “People drink this water, and then they are thirsty again. I can give you living water. If you drink it, you will never be thirsty again.”
 r: Then he told her about her life. She didn’t know this man, but he knew everything! “You have had five husbands,” he said, “and the man you live with now is not your husband.”
-r: The woman left her water jar and ran back to the town. “Come and see a man who knows my whole life!” she told everybody. “Is he the Savior?”
+r: The woman left her water jar and ran back to the town. “Come and see a man who knows my whole life!” she told everybody. “Could he be the Christ?”
 r: Many people came, and Jesus stayed with them for two days. “We have heard him ourselves,” they said. “Now we believe.”
 v: a well | криниця | There’s a well in the garden.
 v: a drink | напій, ковток | Can I have a drink?
@@ -444,7 +444,7 @@ mc: Why was the woman surprised? | He was a Jew and he spoke to her.* | He was v
 mc: How many husbands has she had? | two | four | five*
 mc: What did she leave at the well? | her bag | her jar* | her shoes
 write: Напиши про свій досвід: що ти вже пробував чи пробувала, де ще не доводилося бувати, що робиш давно. Одну подію розкажи докладніше в Past Simple. 8–10 речень.
-model: I’ve lived in Ukraine all my life, but I’ve been to Poland twice. I’ve never been to the ocean. I’ve played the piano since I was six, and I’ve played in church for three years. I’ve tried many kinds of food, but I haven’t tried sushi yet. Last year I ran my first race. It was only five kilometers, but it was very hot. I was the last, and my friends were waiting for me with ice cream. It was a wonderful day!
+model: I’ve lived in Ukraine all my life, but I’ve been to Poland twice. I’ve never been to the ocean. I’ve played the piano since I was six, and I’ve played in church for three years. I’ve tried many kinds of food, but I haven’t tried sushi yet. Last year I ran my first race. It was only five kilometers, but it was very hot. I was last, and my friends were waiting for me with ice cream. It was a wonderful day!
 culture: Вік і зарплата | Питати дорослих *How old are you?* або *How much do you earn?* в англомовних країнах незручно, поки ви мало знайомі. Безпечні теми для початку: робота, хобі, подорожі, погода.
 idiom: been there, done that | знаємо, проходили | Diets? Been there, done that!
 idiom: So far, so good | поки що все добре | How’s the new job? – So far, so good.
@@ -538,7 +538,7 @@ d: Yana | The cat is going to be there too. | Кіт там теж буде.
 d: Bohdan | OK, I’ll do it! | Гаразд, я згоден!
 mc: – We have no bread. – OK, I ___ some. | ’ll buy* | ’m buying | buy
 mc: We ___ to Vienna on May 5. Here are the tickets. | ’re flying* | will fly maybe | fly to
-mc: Careful! You ___ that glass! | ’re going to drop* | will drop | drop
+mc: Careful! You ___ that glass! | ’re going to drop* | will to drop | drops
 mc: The bus ___ at 7:40 every morning. | leaves* | will leaves | is going leave
 gap: What are you ___ (do) this evening? | doing
 gap: My cousin is ___ to study medicine. | going
@@ -611,11 +611,11 @@ goal: Скажеш, що щось можливе, але ти не знаєш н
 + Take a sweater. It might get cold. | Візьми светр. Може похолодати.
 *Not* іде після *might*: *He might not know.* Скорочень тут майже не роблять.
 # May I…?
-*May I* це дуже ввічливий дозвіл: *May I come in?* У звичайній розмові досить *Can I…?*
-*Maybe* це окреме слово на початку речення: *Maybe he’s sick.* Порівняй: *He may be sick* (два слова).
+*May I* — це дуже ввічливий дозвіл: *May I come in?* У звичайній розмові досить *Can I…?*
+*Maybe* — це окреме слово на початку речення: *Maybe he’s sick.* Порівняй: *He may be sick* (два слова).
 x I might to go. | I might go. | Після might без to.
 x He mights come. | He might come. | Модальні не мають -s.
-x Maybe he will might come. | He might come. | Досить одного «можливо».
+x Maybe he might come. | He might come. | Досить одного «можливо».
 say: У *might* літери *gh* мовчать: /maɪt/. Те саме в *night, right, light*. Перед приголосним /t/ ледь чути: *might be* /ˈmaɪ(t) bi/.
 v: might | можливо (зроблю, станеться) | It might rain.
 v: may | можливо; можна (дуже ввічливо) | May I sit here?
@@ -647,7 +647,7 @@ ord: May I ask you a question | Можна поставити вам запит�
 
 --- wrap
 read: “Where you go, I will go” | «Куди ти підеш, туди й я»
-r: Naomi and her family were from Bethlehem. When there was no food, they moved to another country, Moab. Her two sons got married there. But then her husband died, and after ten years her sons died too.
+r: Naomi and her family were from Bethlehem. When there was no food, they moved to another country, Moab. There her husband died. Her two sons got married, but after about ten years they died too.
 r: “I’m going to go home,” said Naomi to the young wives of her sons. “Stay here. You might find new husbands. If you come with me, life will be hard.”
 r: One of them cried, kissed Naomi and went back. But Ruth held her hand. “I won’t leave you,” she said. “Where you go, I will go. Your people will be my people, and your God will be my God.”
 r: So the two women walked to Bethlehem together. They were poor, and Ruth worked in the fields every day. The owner of the field was a good man, Boaz. He heard about Ruth’s love for Naomi, and he helped them.
@@ -689,10 +689,10 @@ goal: Даси пораду й попросиш її.
 | Сила | Приклад |
 | порада | *You should go.* |
 | правило, обов’язок | *You have to go.* |
-| дуже сильно | *You must go!* |
+| наполегливо або суворо | *You must go!* |
 x You should to rest. | You should rest. | Після should без to.
 x He shoulds call. | He should call. | Без -s.
-x I advice you to go. | You should go. | Advice іменник «порада»; у розмові простіше сказати should.
+x I advice you to go. | You should go. | Advice — іменник «порада»; у розмові простіше сказати should.
 say: У *should* літера *l* мовчить: /ʃʊd/. Так само в *would* /wʊd/ і *could* /kʊd/. *Shouldn’t* /ˈʃʊdənt/.
 v: should | варто, слід | You should sleep more.
 v: advice | порада, поради (незлічуване) | Can you give me some advice?
@@ -740,7 +740,7 @@ goal: Розкажеш, що доводилося робити й що ти вм
 Про одну вдалу спробу кажемо *was able to* або *managed to*: *The door was locked, but we **were able to** open it.* У запереченні *couldn’t* підходить завжди.
 # Mustn’t і don’t have to
 *You **mustn’t** tell him*: не можна казати. *You **don’t have to** tell him*: не обов’язково, вирішуй сам.
-x I must go yesterday. | I had to go yesterday. | Минулий час від must це had to.
+x I must go yesterday. | I had to go yesterday. | Минулий час від must — це had to.
 x He could to swim. | He could swim. | Після could без to.
 x Did you had to pay? | Did you have to pay? | Після did початкова форма.
 say: *Had to* звучить злито: /ˈhætə/. *Could* /kʊd/ слабшає до /kəd/, а *couldn’t* /ˈkʊdənt/ завжди виразне.
@@ -757,12 +757,12 @@ v: strict | суворий | Our teacher was strict.
 v: homework club | гурток, де роблять уроки | The homework club is after school.
 v: without | без | I can’t live without coffee.
 d: Granddaughter | Was school strict when you were a girl? | У школі було суворо, коли ти була дівчинкою?
-d: Grandma | Very! We had to wear a uniform, and we couldn’t talk in class. | Дуже! Ми мусили носити форму й не могли розмовляти на уроці.
-d: Granddaughter | Did you have to do a lot of homework? | Багато доводилося робити вдома?
+d: Grandma | Very! We had to wear a uniform, and we couldn’t talk in class. | Дуже! Ми мусили носити форму, і на уроці не можна було розмовляти.
+d: Granddaughter | Did you have to do a lot of homework? | Багато задавали додому?
 d: Grandma | Yes, but we didn’t have to do it on a computer. | Так, але не на комп’ютері.
-d: Granddaughter | Could you go out in the evening? | А ввечері могли гуляти?
-d: Grandma | We couldn’t. But sometimes we did! | Не могли. Але часом гуляли!
-mc: The car broke, so we ___ take a taxi. | had to* | must | have to
+d: Granddaughter | Could you go out in the evening? | А ввечері можна було гуляти?
+d: Grandma | We couldn’t. But sometimes we did! | Не можна. Але часом гуляли!
+mc: The car broke down, so we ___ take a taxi. | had to* | must | have to
 mc: When I was six, I ___ ride a bike. | could* | can | could to
 mc: ___ you have to work last Saturday? | Did* | Had | Were
 mc: Правило «не можна»: | You mustn’t smoke here.* | You don’t have to smoke here. | You didn’t have to smoke here.
@@ -803,7 +803,7 @@ v: fit | пасувати за розміром | The coat fits me.
 v: rough | грубий, шорсткий; бурхливий | The sea is rough today.
 v: cough | кашляти; кашель | I’ve got a bad cough.
 v: vote | голосувати; голос | You can vote at eighteen.
-v: fitting room | примірочна | Where’s the fitting room?
+v: fitting room | кабінка для примірювання | Where’s the fitting room?
 d: Clerk | How are the jeans? | Як вам джинси?
 d: Denys | They’re too tight. I can’t sit down! | Затісні. Я не можу сісти!
 d: Clerk | I’ll bring you a bigger size. | Принесу більший розмір.
@@ -830,7 +830,7 @@ goal: Поясниш, що болить, і зрозумієш, як прийм�
 | Застуда, грип, кашель. | *a cold, the flu, a cough* |
 | Болить горло. | *I have a sore throat.* |
 | Болить тут. | *It hurts here.* |
-| Мене нудить. | *I feel sick.* |
+| Мене нудить. | *I feel nauseous.* Британською: *I feel sick.* |
 | Паморочиться в голові. | *I feel dizzy.* |
 Лікар спитає: *What’s the matter? How long have you had this? Are you allergic to anything?*
 + I’ve had a fever since Tuesday. | У мене температура з вівторка.
@@ -838,12 +838,12 @@ goal: Поясниш, що болить, і зрозумієш, як прийм�
 + Take one pill twice a day after meals. | Приймайте по одній таблетці двічі на день після їди.
 + Do I need a prescription? | Потрібен рецепт?
 # Температура цифрами
-У США міряють за Фаренгейтом: 98.6 °F це 37 °C, а 100.4 °F це 38 °C. Подорожуєш з українським градусником? Скажи: *thirty-eight Celsius*.
+У США міряють за Фаренгейтом: 98.6 °F — це 37 °C, а 100.4 °F — це 38 °C. Подорожуєш з українським градусником? Скажи: *thirty-eight Celsius*.
 В екстреному випадку дзвони: 911 у США й Канаді, 999 або 112 у Британії, 112 в Україні та ЄС.
 x I have headache. | I have a headache. | З цими болями потрібен артикль a.
 x My head is ill. | My head hurts. / I have a headache. | Ill кажемо про людину загалом.
 x I drink medicine. | I take medicine. | Ліки англійською «беруть».
-say: *Ache* звучить як /eɪk/, *stomach* /ˈstʌmək/: тут *ch* це /k/. У *prescription* наголос на другому складі: /prɪˈskrɪpʃən/.
+say: *Ache* звучить як /eɪk/, *stomach* /ˈstʌmək/: тут *ch* — це /k/. У *prescription* наголос на другому складі: /prɪˈskrɪpʃən/.
 v: fever | висока температура | The baby has a fever.
 v: a cold | застуда | I’ve got a cold.
 v: flu | грип | She has the flu.
@@ -856,7 +856,7 @@ v: prescription | рецепт (від лікаря) | The doctor wrote a prescr
 v: patient | пацієнт; терплячий | The doctor has ten patients today.
 v: emergency | екстрений випадок | Call 112 in an emergency.
 v: swallow | ковтати | It hurts when I swallow.
-v: meal | їда, прийом їжі | Take it before meals.
+v: meal | їда (сніданок, обід, вечеря) | Take it before meals.
 d: Doctor | Good morning. What’s the matter? | Добрий ранок. Що вас турбує?
 d: Patient | I have a sore throat, and it hurts when I swallow. | Болить горло, і боляче ковтати.
 d: Doctor | How long have you had it? | Давно це у вас?
@@ -878,7 +878,7 @@ ord: You should stay in bed for two days | Вам варто полежати д
 read: The man on the road | Чоловік на дорозі
 r: A teacher of the law asked Jesus, “God says I must love my neighbor. But who is my neighbor?” Jesus answered with a story.
 r: A man was walking from Jerusalem to Jericho. Robbers attacked him. They took his clothes and his money, beat him and left him on the road. He couldn’t get up.
-r: A priest was going down that road. He saw the man, but he didn’t stop. Another man from the temple came. He should help, right? But he crossed to the other side too.
+r: A priest was going down that road. He saw the man, but he didn’t stop. Another man from the temple came. He looked, but he crossed to the other side too.
 r: Then a Samaritan came. Jews and Samaritans didn’t like each other. But when he saw the man, he felt sorry for him. He cleaned the wounds, put the man on his own donkey and took him to an inn. The next day he had to leave. He gave the owner two silver coins and said, “Take care of him. If you need more, I’ll pay when I come back.”
 r: “Which of the three was a neighbor to that man?” Jesus asked. “The one who helped him,” said the teacher. “Go and do the same,” said Jesus.
 v: robber | грабіжник | The robbers took his money.
@@ -893,7 +893,7 @@ mc: Why couldn’t the man get up? | Robbers beat him.* | He was sleeping. | He 
 mc: What did the priest do? | He called a doctor. | He didn’t stop.* | He gave him money.
 mc: Who helped the man? | a Samaritan* | a soldier | the teacher of the law
 mc: What did he promise the owner of the inn? | to pay more if necessary* | to stay a week | to bring a doctor
-write: Друг пише тобі: I’m always tired, and I have too much work. What should I do? Відповідж листом: постав запитання, дай 4–5 порад, підбадьор. 8–10 речень.
+write: Друг пише тобі: I’m always tired, and I have too much work. What should I do? Відповідай листом: постав запитання, дай 4–5 порад, підбадьор. 8–10 речень.
 model: Hi Max, I’m sorry you’re so tired. How long have you felt like this? I think you should talk to your boss first. You have too much work, and nobody can work twelve hours a day. You shouldn’t check your email at night. Why don’t you leave your phone in another room? You should also go for a walk every day, even if it’s only twenty minutes. If it doesn’t get better in two weeks, you should see a doctor. I had the same problem last year, and I had to change a lot. Call me on Sunday, and we’ll talk. Take care!
 culture: Good Samaritan | Через цю притчу *a good Samaritan* досі називають людину, яка допомогла незнайомцеві. *A good Samaritan found my wallet.* У США є навіть *Good Samaritan laws*: закони, що захищають тих, хто намагався врятувати іншого.
 idiom: Better safe than sorry | краще перестрахуватися | Take your passport. Better safe than sorry.
@@ -901,7 +901,7 @@ idiom: An apple a day keeps the doctor away | хто їсть яблуко що�
 === 5 | Travel | Подорожі
 
 == At the airport and the border | В аеропорту й на кордоні
-goal: Пройдеш реєстрацію, контроль і кордон англійською.
+goal: Порозумієшся англійською на реєстрації, контролі й кордоні.
 # Шлях пасажира
 | Етап | Що почуєш |
 | реєстрація | *Can I see your passport, please? Any bags to check in?* |
@@ -919,9 +919,9 @@ goal: Пройдеш реєстрацію, контроль і кордон ан
 # Якщо не зрозуміло
 *Could you say that again, please? Could you speak more slowly? What does “declare” mean?* Перепитати на кордоні нормально. Гірше погодитися з тим, чого не розумієш.
 x I am here on vacations. | I’m here on vacation. | Кажемо on vacation (амер.) або on holiday (брит.).
-x My fly is at six. | My flight is at six. | Fly дієслово або муха; рейс це flight.
+x My fly is at six. | My flight is at six. | Fly — дієслово або «муха»; рейс — це flight.
 x How long time are you staying? | How long are you staying? | Без time.
-say: *Passport* /ˈpæspɔːrt/, *purpose* /ˈpɜːrpəs/, *flight* /flaɪt/. В оголошеннях цифри читають по одній: *flight 407* це *flight four oh seven*.
+say: *Passport* /ˈpæspɔːrt/, *purpose* /ˈpɜːrpəs/, *flight* /flaɪt/. В оголошеннях цифри читають по одній: *flight 407* — це *flight four oh seven*.
 v: flight | рейс, політ | My flight is at six.
 v: gate | вихід на посадку; ворота | Go to gate fourteen.
 v: boarding pass | посадковий талон | Here’s my boarding pass.
@@ -949,7 +949,7 @@ mc: Boarding starts at ___ 14. | gate* | flight | customs
 gap: I have nothing to ___. (декларувати) | declare
 gap: We’re here ___ vacation. | on
 gap: Our ___ leaves at 7:45. (рейс) | flight
-ord: Could you speak more slowly please | Чи могли б ви говорити повільніше?
+ord: Could you speak more slowly please | Чи могли б ви говорити повільніше, будь ласка?
 ord: I am staying with my sister for two weeks | Я житиму в сестри два тижні
 
 == Booking a room | Бронюємо житло
@@ -972,7 +972,7 @@ goal: Забронюєш номер, спитаєш про умови й пос�
 + I’m afraid the shower doesn’t work. | На жаль, душ не працює.
 + There are no towels in our room. | У нашому номері немає рушників.
 x I want book a room. | I’d like to book a room. | Після want чи would like потрібне to; would like ввічливіше.
-x The breakfast is included? | Is breakfast included? | Перед назвами прийомів їжі зазвичай без the.
+x The breakfast is included? | Is breakfast included? | У питанні is стоїть першим, а перед breakfast, lunch, dinner зазвичай немає the.
 x for three night | for three nights | Кілька ночей: nights.
 say: *Double* /ˈdʌbəl/: *ou* тут звучить як /ʌ/. *Available* /əˈveɪləbəl/ має наголос на другому складі.
 v: book a room | забронювати номер | I’d like to book a room.
@@ -1077,7 +1077,7 @@ goal: Попросиш допомоги, коли щось загубилося,
 + Is there anywhere I can charge my phone? | Чи можна десь зарядити телефон?
 + I need to report a theft. | Мені треба заявити про крадіжку.
 # Коли допомогли
-*Thank you so much. You’ve been very helpful. You’ve saved my day!*
+*Thank you so much. You’ve been very helpful. You’re a lifesaver!*
 x My suitcase is not arrived. | My suitcase hasn’t arrived. | Present Perfect будуємо з have.
 x I lost myself. | I’m lost. / I got lost. | Про «заблукати» кажемо get lost.
 x Somebody stole me the bag. | Somebody stole my bag. | «Вкрали в мене сумку» англійською: stole my bag.
@@ -1109,15 +1109,15 @@ mc: Заблукали: | We’re lost.* | We’re losing. | We’ve lost us.
 gap: I’ve ___ my connection. (запізнився на пересадку) | missed
 gap: My suitcase ___ arrived yet. (не) | hasn’t / has not
 gap: I need to ___ a theft. (заявити) | report
-ord: Is there anywhere I can charge my phone | Чи можна тут десь зарядити телефон?
+ord: Is there anywhere I can charge my phone | Чи можна десь зарядити телефон?
 ord: You have been very helpful | Ви дуже допомогли
 
 --- wrap
 read: Storm at sea | Корабель у бурю
 r: Paul was a prisoner, and the soldiers were taking him to Rome by ship. It was autumn, a dangerous time for travel. “We shouldn’t sail now,” Paul said, but nobody listened.
-r: Soon a terrible wind hit the ship. For many days they couldn’t see the sun or the stars. People threw the luggage into the sea. They were too scared to eat.
-r: One morning Paul stood up and said, “Don’t be afraid. Last night an angel of my God stood next to me. God has promised: nobody will die. We’ll lose only the ship.” Then he took bread, thanked God in front of everyone and ate. The others felt better and ate too.
-r: In the morning they saw a beach. The ship hit the sand and began to break. Some people swam to land. Others held on to pieces of wood. All 276 people arrived safely!
+r: Soon a terrible wind hit the ship. For many days they couldn’t see the sun or the stars. The sailors threw the cargo into the sea. They were too scared to eat.
+r: One morning Paul stood up and said, “Don’t be afraid. Last night an angel of my God stood next to me. God has promised: nobody will die. We’ll lose only the ship.” Some days later, just before morning, he took bread, thanked God in front of everyone and ate. The others felt better and ate too.
+r: When it was light, they saw a beach. The ship hit the sand and began to break. Some people swam to land. Others held on to pieces of wood. All 276 people arrived safely!
 r: They were on the island of Malta. The people there were very kind. They made a big fire, because it was raining and cold.
 v: prisoner | в’язень | The prisoner was in chains.
 v: ship | корабель | The ship left at noon.
@@ -1134,7 +1134,7 @@ mc: What did they lose? | the ship* | one soldier | nothing
 mc: What was the weather like on Malta? | hot and dry | rainy and cold* | sunny
 write: Напиши про поїздку, у якій щось пішло не за планом. Куди ти їхав чи їхала, що сталося, хто допоміг, чим закінчилося? 8–10 речень.
 model: Two years ago we were traveling to Warsaw by bus. We crossed the border at midnight, and everybody was sleeping. Suddenly the bus broke down in the forest. My phone was dead, and it was snowing. The driver couldn’t fix the problem, so he called for help. We had to wait for five hours! Luckily, one woman had a lot of sandwiches, and she gave some to everybody. We talked and sang songs. We arrived very late, but I’ve never had a better bus trip.
-culture: Vacation чи holiday? | Відпустка у США *vacation*, у Британії *holiday*. Американське *holiday* це свято, вихідний день. Тому *Happy Holidays!* у грудні бажають гарних свят, а не вдалої відпустки.
+culture: Vacation чи holiday? | Відпустка у США *vacation*, у Британії *holiday*. Американське *holiday* — це свято, вихідний день. Тому *Happy Holidays!* у грудні бажають гарних свят, а не вдалої відпустки.
 idiom: to hit the road | вирушити в дорогу | It’s late. Let’s hit the road.
 idiom: to travel light | подорожувати з мінімумом речей | I always travel light: one small bag.
 
@@ -1143,7 +1143,7 @@ idiom: to travel light | подорожувати з мінімумом рече
 == Adverbs: slowly, well, hard | Прислівники: slowly, well, hard
 goal: Скажеш, як саме хтось щось робить.
 # Який? і як?
-Прикметник описує річ або людину, прислівник дію.
+Прикметник описує річ або людину, прислівник — дію.
 | Який? | Як? | Правило |
 | *slow* | *slowly* | + ly |
 | *easy* | *easily* | y → ily |
@@ -1212,7 +1212,7 @@ goal: Поясниш, про кого або про що саме йдеться
 x The man which called | The man who called | Про людей who або that.
 x the book that I bought it | the book that I bought | Вдруге it не потрібне.
 x I know a girl, who speaks Chinese. | I know a girl who speaks Chinese. | Уточнення без коми.
-say: *Who* /huː/, *whose* /huːz/ і *who’s* /huːz/. Два останні звучать однаково, але *who’s* це *who is* або *who has*.
+say: *Who* /huː/, *whose* /huːz/ і *who’s* /huːz/. Два останні звучать однаково, але *who’s* — це *who is* або *who has*.
 v: next door | по сусідству | They live next door.
 v: thing | річ, штука | What’s this thing?
 v: person | людина, особа | She’s a kind person.
@@ -1260,7 +1260,7 @@ goal: Порівняєш схоже й різне без «більший» і �
 + Come as soon as you can. | Приходь якнайшвидше.
 x He is so tall as me. | He is as tall as me. | У твердженні as … as.
 x the same like yours | the same as yours | Same завжди з as.
-x different than from | different from | Different from підходить усюди; американці кажуть і different than.
+x different of | different from | Different from підходить усюди; американці кажуть і different than.
 say: *As* у цій схемі слабке, двічі /əz/: *as tall as* /əz ˈtɔːl əz/. Наголошуємо лише прикметник.
 v: as | як; коли | He’s as strong as his father.
 v: less | менш, менше | It’s less dangerous now.
@@ -1274,7 +1274,7 @@ v: twin | близнюк | They are twins.
 v: wolf | вовк | A wolf is similar to a dog.
 v: feather | пір’їна | It’s as light as a feather.
 v: patience | терпіння | You need a lot of patience.
-d: Kira | Is your new flat as big as the old one? | Нова квартира така ж велика, як стара?
+d: Kira | Is your new apartment as big as the old one? | Нова квартира така ж велика, як стара?
 d: Zakhar | No, it’s not as big, but it’s less noisy. | Ні, не така велика, зате тут менше шуму.
 d: Kira | And the rent? | А оренда?
 d: Zakhar | The same as before. | Така сама, як і була.
@@ -1298,7 +1298,7 @@ goal: Скажеш «щось», «хтось», «ніде» і не заплу
 | *any-* | *anything* будь-що | *anyone* будь-хто | *anywhere* будь-де |
 | *no-* | *nothing* нічого | *no one, nobody* ніхто | *nowhere* ніде |
 | *every-* | *everything* усе | *everyone* усі | *everywhere* усюди |
-*Some-* у твердженнях, *any-* у питаннях і запереченнях.
+*Some-* у твердженнях, *any-* у питаннях і запереченнях. Коли пропонуємо або просимо, питаємо теж із *some-*: *Would you like **something** to drink?*
 # Одне заперечення на речення
 Українською «**ніхто нічого не** знає» має три заперечення. Англійською досить одного: *Nobody knows anything.*
 | Правильно | Або |
@@ -1347,10 +1347,10 @@ read: The youngest son | Наймолодший син
 r: God sent the prophet Samuel to Bethlehem. “Go to Jesse’s house,” God said. “One of his sons will be king.”
 r: Jesse’s oldest son was tall and handsome. “This must be the one!” thought Samuel. But God said, “Don’t look at how tall he is. I don’t see the way people see. People look at the outside, but I look at the heart.”
 r: Seven sons walked past Samuel, one by one. All of them were strong, but God didn’t choose anyone. “Is there anyone else?” Samuel asked.
-r: “There’s still the youngest,” said Jesse, “but he’s somewhere in the fields with the sheep.” No one had time to call him for dinner! “Bring him,” said Samuel.
-r: David came in. He was a boy who sang well, played the harp beautifully and looked after his father’s sheep carefully. “He’s the one,” God said. From that day God’s Spirit was with David.
+r: “There’s still the youngest,” said Jesse, “but he’s somewhere in the fields with the sheep.” “Bring him,” said Samuel.
+r: David came in. He was a boy who sang well, played the harp beautifully and looked after his father’s sheep carefully. “He’s the one,” God said. Samuel poured oil on David’s head, and from that day God’s Spirit was with him.
 v: prophet | пророк | Samuel was a prophet.
-v: send for | послати по | The king sent for him.
+v: oil | олія, олива; нафта | Pour some oil on the salad.
 v: handsome | гарний, вродливий (про чоловіка) | He’s tall and handsome.
 v: outside | зовні; зовнішній вигляд | It’s cold outside.
 v: heart | серце | God knows my heart.
@@ -1370,9 +1370,9 @@ idiom: Actions speak louder than words | діла важать більше, н�
 === 7 | Everyday language | Щоденна мова
 
 == First phrasal verbs: get up, turn off, look for | Перші фразові дієслова
-goal: Зрозумієш і вживеш дванадцять найпотрібніших фразових дієслів.
+goal: Зрозумієш і вживеш найпотрібніші фразові дієслова.
 # Маленьке слово все змінює
-*Look* дивитися, *look **for*** шукати, *look **after*** доглядати. Дієслово разом із часткою стає новим словом, тому вчи його цілим.
+*Get up* (вставати) ти вже знаєш. А ще є *look* дивитися, *look **for*** шукати, *look **after*** доглядати. Дієслово разом із часткою стає новим словом, тому вчи його цілим.
 | Фразове | Значення | Приклад |
 | *turn on / turn off* | увімкнути / вимкнути | *Turn off the light.* |
 | *put on / take off* | вдягнути / зняти | *Put on your coat.* |
@@ -1413,24 +1413,24 @@ d: Husband | Then what’s that smell? | То чим це пахне?
 d: Wife | Oh no, my cake! Come back and help me! | Ой, мій торт! Вертайся, допоможи!
 mc: It’s cold. Put ___ your hat. | on* | off | up
 mc: The TV is too loud. Please ___. | turn it off* | turn off it | turn of it
-mc: I’m looking ___ my passport. | for* | after | at
+mc: I can’t find my passport. I’ve been looking ___ it all morning. | for* | after | at
 mc: Don’t give ___! You can do it! | up* | away | back
 gap: Take ___ your shoes at the door, please. (зніми) | off
 gap: How did you find ___ about the party? | out
 gap: I’ll pick you ___ at the station. | up
-ord: Please turn the light off | Будь ласка, вимкни світло
+ord: Please turn it off | Будь ласка, вимкни його
 ord: Do not throw it away | Не викидай це
 
 == Verb + to or -ing | Дієслово + to чи -ing
 goal: Знатимеш, що ставити після want, enjoy, decide, finish та інших.
 # Два табори
 | + *to* | + *-ing* |
-| *want, would like, need* | *enjoy, finish, stop* |
+| *want, would like, need* | *enjoy, finish, practice* |
 | *hope, plan, decide* | *don’t mind, avoid* |
-| *learn, try, promise, forget* | *keep (продовжувати), miss* |
+| *learn, promise, manage* | *keep (продовжувати), miss* |
 | *agree, offer, refuse* | *suggest, give up* |
 Логіка така: *to* часто дивиться вперед, на те, що ще буде (*I decided **to go***). *-ing* говорить про те, що вже є або триває (*I enjoy **going***).
-*Like, love, hate, start, begin* приймають обидві форми.
+*Like, love, hate, start, begin* приймають обидві форми. У *stop, try, remember, forget* від форми залежить значення, про це буде на рівні B1.
 # Після прийменника завжди -ing
 *Thank you **for helping**. I’m good **at cooking**. She left **without saying** goodbye.*
 + He refused to answer. | Він відмовився відповідати.
@@ -1480,7 +1480,7 @@ goal: Запросиш, погодишся або відмовиш так, що�
 | нейтрально | *Would you like to come to our place on Sunday?* |
 | урочисто | *We’d love to have you join us for Easter dinner.* |
 # Погоджуємося
-*I’d love to! That sounds great. Sure, what time? Can I bring anything?*
+*I’d love to! That sounds great. Sure, what time? Can I bring anything? I look forward to seeing you.* Після *look forward to* іде іменник або форма на *-ing*.
 Про останнє запитання не забувай: прийти з чимось до столу ввічливо.
 # Відмовляємося
 Просте *No* звучить грубо. Рецепт: подяка + причина + інший варіант.
@@ -1491,9 +1491,9 @@ goal: Запросиш, погодишся або відмовиш так, що�
 x Do you like to come on Friday? | Would you like to come on Friday? | Запрошуємо через would like.
 x I invite you to eat pizza. | Do you want to get some pizza? | Дослівне «запрошую» в розмові звучить дивно.
 x I can’t. | I’d love to, but I can’t. | Додай пом’якшення, щоб не образити.
-say: *Would you* зливається: /ˈwʊdʒə/. *I’d love to* /aɪd ˈlʌv tə/ скажи тепло: голос стрибає вгору на *LOVE*.
+say: *Would you* зливається: /ˈwʊdʒə/. *I’d love to* /aɪd ˈlʌv tuː/ скажи тепло: голос стрибає вгору на *LOVE*.
 v: invitation | запрошення | Thank you for the invitation.
-v: accept | прийняти, погодитися | She accepted my invitation.
+v: turn down an invitation | відхилити запрошення | It’s hard to turn down an invitation.
 v: bring | приносити, приводити | Can I bring a friend?
 v: guest | гість | We have guests tonight.
 v: host | господар, ведучий | The host opened the door.
@@ -1504,7 +1504,7 @@ v: Christmas | Різдво | Merry Christmas!
 v: have plans | мати плани | I already have plans.
 v: another time | іншим разом | Maybe another time.
 v: look forward to | чекати з нетерпінням | I look forward to meeting you.
-d: Pete | Hey, we’re having a barbecue on Saturday. Would you like to come? | Гей, у суботу в нас шашлики. Прийдеш?
+d: Pete | Hey, we’re having a barbecue on Saturday. Would you like to come? | Слухай, у суботу в нас шашлики. Прийдеш?
 d: Liudmyla | I’d love to! What time? | Залюбки! О котрій?
 d: Pete | Around three. Bring your family! | Десь о третій. Бери родину!
 d: Liudmyla | Thanks! Can I bring anything else? | Дякую! А ще щось принести?
@@ -1517,7 +1517,7 @@ mc: – Do you want to grab a coffee? – … | Sure, what time?* | Yes, I grab.
 mc: I look forward to ___ you. | seeing* | see | saw
 gap: Thanks for ___ me. (запросити) | inviting
 gap: Is it OK if I ___ a friend? | bring
-gap: I’m ___ I already have plans. (на жаль) | afraid
+gap: I’m ___ I already have plans. (на жаль) | afraid / sorry
 ord: Would you like to have dinner with us | Хочеш повечеряти з нами?
 ord: What time should we come | О котрій нам прийти?
 
@@ -1539,10 +1539,10 @@ goal: Напишеш зрозумілого листа й коротке пов�
 + I am writing to ask about your English course. | Пишу, щоб запитати про ваш курс англійської.
 + Could you please tell me the price? | Чи не могли б ви повідомити ціну?
 + Sorry for the late reply. | Вибачте за пізню відповідь.
-x Dear Mr. John Smith, | Dear Mr. Smith, | Після Mr. лише прізвище.
-x Hello! How are you! I want to know price. | Hello, I’d like to know the price. | Без зайвих знаків оклику.
+x Dear Mr. John, | Dear Mr. Smith, | Mr. і Ms. не ставимо перед самим лише іменем.
+x Hello! How are you! I want to know price. | Hello, I’d like to know the price. | Без зайвих знаків оклику, з артиклем і м’якшим I’d like.
 x I wait your answer. | I look forward to your reply. | Усталена фраза для кінця листа.
-say: Адреса пошти вголос: *@* це *at*, крапка це *dot*, *_* це *underscore*, *-* це *hyphen* або *dash*. *Anna.b@mail.com*: *Anna dot b at mail dot com*.
+say: Адреса пошти вголос: *@* — це *at*, крапка — це *dot*, *_* — це *underscore*, *-* — це *hyphen* або *dash*. *Anna.b@mail.com*: *Anna dot b at mail dot com*.
 v: email | електронний лист, пошта | I’ll send you an email.
 v: attach | прикріпити, вкласти | I’ve attached two photos.
 v: reply | відповідь; відповідати | Thank you for your quick reply.
@@ -1562,12 +1562,12 @@ d: Colin | It sounds a bit rude. Write “Could you please tell me the price?”
 d: Tetiana | And at the end? | А наприкінці?
 d: Colin | “I look forward to your reply. Kind regards, Tetiana.” | «Чекаю на вашу відповідь. З повагою, Тетяна».
 d: Tetiana | Not “lol, bye”? | А не «lol, бувай»?
-mc: Починаємо офіційний лист: | Dear Ms. Clark,* | Hey Clark! | Dear Ms. Anna Clark!
+mc: Починаємо офіційний лист: | Dear Ms. Clark,* | Hey Clark! | Dear Ms. Anna,
 mc: I am writing ___ ask about the job. | to* | for | that
 mc: Please find my CV ___. | attached* | attaching | attach
 mc: Не для офіційного листа: | thx* | Kind regards, | Could you please…?
 gap: I look forward ___ your reply. | to
-gap: Sorry ___ the late reply. | for
+gap: Sorry ___ the late reply. | for / about
 gap: Please fill ___ the form. | in / out
 ord: Could you please send me the address | Чи не могли б ви надіслати мені адресу?
 ord: Thank you for your quick reply | Дякую за швидку відповідь
@@ -1575,16 +1575,16 @@ ord: Thank you for your quick reply | Дякую за швидку відпов�
 --- wrap
 read: Come, everything is ready | Приходьте, усе готово
 r: Jesus was having dinner at a house, and he told the guests a story. A man was planning a big party. He invited a lot of people, and they accepted.
-r: When dinner was ready, he sent his servant. “Come! Everything is ready now.” But everyone began to say sorry. “I’ve just bought a field, and I have to see it,” said the first. “I’ve just bought ten oxen, and I want to try them,” said another. A third man said, “I’ve just got married, so I can’t come.”
+r: When dinner was ready, he sent his servant. “Come! Everything is ready now.” But everyone began to say sorry. “I’ve just bought a field, and I have to see it,” said the first. “I’ve just bought ten oxen, and I want to try them,” said another. A third man said, “I just got married, so I can’t come.”
 r: The host was angry. “Go out into the streets quickly,” he told his servant. “Bring in the poor, the blind and people who can’t walk.”
-r: The servant came back. “I’ve done it, sir, but there’s still room.” The host said, “Then go out to the roads and the villages. Ask people to come in. I want my house to be full!”
+r: The servant came back. “I’ve done it, sir, but there’s still room.” The host said, “Then go out to the country roads. Ask people to come in. I want my house to be full!”
 r: God invites us too. He doesn’t ask us to bring anything. Will we come, or are we too busy?
 v: servant | слуга | The servant opened the door.
 v: ox | віл | The ox is very strong.
 v: oxen | воли | He bought ten oxen.
 v: sir | пане (ввічливе звертання) | Can I help you, sir?
 v: room for | місце для | There’s room for one more.
-v: excuse | відмовка, привід | That’s a bad excuse!
+v: accept | прийняти, погодитися | They accepted the invitation.
 verse: Luke 14:17
 mc: Why didn’t the first man come? | He had to see his field.* | He was sick. | He didn’t get the invitation.
 mc: Who came to the dinner? | poor people from the streets* | nobody | only friends
