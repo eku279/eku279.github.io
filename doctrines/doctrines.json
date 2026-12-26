@@ -1,0 +1,2515 @@
+{
+ "title": "Християнські вчення / Christian doctrines",
+ "status": "draft: written by AI, reviewed by a second AI, not yet checked by a pastor or native speaker",
+ "license": "CC0-1.0",
+ "numbering": "key_verse and read use English verse numbers; the uk references use Ohienko’s",
+ "labels": {
+  "all": "shared by the historic churches",
+  "prot": "Protestant",
+  "ref": "Reformed",
+  "diff": "Christians who trust the Bible differ"
+ },
+ "doctrines": [
+  {
+   "id": "revelation",
+   "group": "scripture",
+   "label": "all",
+   "rests_on": [],
+   "key_verse": "Rom.1.20",
+   "read": [
+    "Ps.19.1-4",
+    "Acts.14.16-17",
+    "Rom.1.18-23",
+    "Heb.1.1-2"
+   ],
+   "westminster_shorter": [],
+   "baptist_1695": [
+    3,
+    4
+   ],
+   "glossary": [
+    "revelation",
+    "creator",
+    "conscience"
+   ],
+   "en": {
+    "title": "God makes Himself known",
+    "summary": "We know God because He has shown Himself, in what He made and, far more clearly, in His Word and His Son.",
+    "text": [
+     "The sky, the sea and our own conscience tell everyone that there is a Creator, that He is powerful, and that we answer to Him. Theologians call this general revelation, because it reaches all people everywhere.",
+     "But a sunrise can’t tell you how a guilty person is forgiven. For that God spoke in words, through prophets and apostles, and at last through His Son, Jesus Christ. This is called special revelation, and today we have it in the Bible."
+    ],
+    "misunderstanding": [
+     "“If God exists, He is hiding.”",
+     "Romans 1 says the opposite. God has made Himself plain, and we are the ones who push that knowledge away."
+    ],
+    "why": "You don’t have to climb up to God or guess what He is like. He has already spoken, so the first step is to listen.",
+    "differ": "",
+    "ask": [
+     "What in the world around you makes you think of a Creator?",
+     "What could you never learn about God from nature alone?"
+    ],
+    "key": "Romans 1:20",
+    "read": [
+     "Psalm 19:1–4",
+     "Acts 14:16–17",
+     "Romans 1:18–23",
+     "Hebrews 1:1–2"
+    ]
+   },
+   "uk": {
+    "title": "Бог відкриває Себе",
+    "summary": "Ми знаємо Бога, бо Він Сам показав Себе: у тому, що створив, і набагато ясніше у Своєму Слові та у Своєму Сині.",
+    "text": [
+     "Небо, море й наше сумління кажуть кожному, що Творець є, що Він могутній і що ми відповідаємо перед Ним. Богослови називають це загальним об’явленням, бо воно доступне всім людям і всюди.",
+     "Але схід сонця не розповість, як винна людина отримує прощення. Про це Бог сказав словами: через пророків і апостолів, а зрештою через Свого Сина, Ісуса Христа. Це називають особливим об’явленням, і сьогодні ми маємо його в Біблії."
+    ],
+    "misunderstanding": [
+     "«Якщо Бог є, то Він ховається».",
+     "Перший розділ Послання до римлян каже протилежне. Бог показав Себе ясно, а відштовхуємо це знання ми."
+    ],
+    "why": "Тобі не треба видиратися до Бога чи вгадувати, який Він. Він уже говорив, тож перший крок — слухати.",
+    "differ": "",
+    "ask": [
+     "Що довкола тебе нагадує про Творця?",
+     "Чого про Бога ніколи не дізнаєшся із самої лише природи?"
+    ],
+    "key": "Римлян 1:20",
+    "read": [
+     "Псалом 18:2–5",
+     "Дії 14:16–17",
+     "Римлян 1:18–23",
+     "Євреїв 1:1–2"
+    ]
+   }
+  },
+  {
+   "id": "scripture",
+   "group": "scripture",
+   "label": "prot",
+   "rests_on": [
+    "revelation"
+   ],
+   "key_verse": "2Tim.3.16",
+   "read": [
+    "Ps.119.105",
+    "Matt.5.17-18",
+    "John.10.35",
+    "Acts.17.11",
+    "2Pet.1.20-21"
+   ],
+   "westminster_shorter": [
+    2,
+    3
+   ],
+   "baptist_1695": [
+    4,
+    5,
+    6
+   ],
+   "glossary": [
+    "scripture",
+    "inspiration-of-scripture",
+    "inerrancy-of-scripture",
+    "authority-of-scripture"
+   ],
+   "en": {
+    "title": "The Bible is God’s Word",
+    "summary": "God breathed out the whole Bible through human writers, so it is true and has the final say on what we believe and how we live.",
+    "text": [
+     "About forty people wrote the books of the Bible, each in his own style. Yet the Holy Spirit guided them so that what they wrote is what God wanted to say. The word “inspired” in 2 Timothy 3:16 means “breathed out by God”.",
+     "Because God doesn’t lie, His Word doesn’t mislead us. In it He has given everything we need to know to be saved and to please Him. Pastors, church councils and traditions can help us, but the Bible judges them all. The Reformers called this “Scripture alone”."
+    ],
+    "misunderstanding": [
+     "“Scripture alone means I need only my Bible and no church.”",
+     "It means that nothing stands above Scripture. God also gives teachers to help us understand it (Ephesians 4:11)."
+    ],
+    "why": "When a preacher, a video or your own feelings tell you something about God, you have a place to check it.",
+    "differ": "Protestants receive 66 books. Catholic and Orthodox Bibles have more books in the Old Testament, and those churches also treat holy tradition as an authority from God.",
+    "ask": [
+     "Who or what usually has the last word in your decisions?",
+     "How would you check something you hear about God this week?"
+    ],
+    "key": "2 Timothy 3:16",
+    "read": [
+     "Psalm 119:105",
+     "Matthew 5:17–18",
+     "John 10:35",
+     "Acts 17:11",
+     "2 Peter 1:20–21"
+    ]
+   },
+   "uk": {
+    "title": "Біблія — Боже Слово",
+    "summary": "Бог видихнув усю Біблію через людей, які її писали, тож вона правдива й має останнє слово в тому, у що ми віримо і як живемо.",
+    "text": [
+     "Книги Біблії писали близько сорока людей, кожен своїм стилем. Але Святий Дух вів їх так, що вони написали саме те, що хотів сказати Бог. Слова «Богом надхнене» у 2 Тимофія 3:16 означають «видихнуте Богом».",
+     "Бог не говорить неправди, тому Його Слово не вводить нас в оману. У ньому Він дав усе, що треба знати, щоб спастися й догоджати Йому. Пастори, собори й традиції можуть допомагати, але Біблія судить їх усіх. Реформатори називали це «тільки Писання»."
+    ],
+    "misunderstanding": [
+     "«Тільки Писання — це я, моя Біблія і жодної церкви».",
+     "Це означає, що над Писанням немає нічого вищого. А розуміти його нам допомагають учителі, яких теж дає Бог (Ефесян 4:11)."
+    ],
+    "why": "Коли проповідник, відео чи власні почуття кажуть тобі щось про Бога, ти маєш де це перевірити.",
+    "differ": "Протестанти приймають 66 книг. У католицьких і православних Бібліях у Старому Заповіті книг більше, а Святе Передання ці церкви теж вважають авторитетом від Бога.",
+    "ask": [
+     "За ким або за чим зазвичай останнє слово у твоїх рішеннях?",
+     "Як перевірити те, що ти почуєш про Бога цього тижня?"
+    ],
+    "key": "2 Тимофія 3:16",
+    "read": [
+     "Псалом 118:105",
+     "Матвія 5:17–18",
+     "Івана 10:35",
+     "Дії 17:11",
+     "2 Петра 1:20–21"
+    ]
+   }
+  },
+  {
+   "id": "attributes",
+   "group": "god",
+   "label": "all",
+   "rests_on": [
+    "revelation",
+    "scripture"
+   ],
+   "key_verse": "Ps.90.2",
+   "read": [
+    "Exod.34.6-7",
+    "Isa.40.28",
+    "Mal.3.6",
+    "John.4.24",
+    "1John.4.8-10"
+   ],
+   "westminster_shorter": [
+    4
+   ],
+   "baptist_1695": [
+    1,
+    7
+   ],
+   "glossary": [
+    "god",
+    "eternal",
+    "unchanging",
+    "holy",
+    "love-of-god"
+   ],
+   "en": {
+    "title": "What God is like",
+    "summary": "God is spirit: eternal, unchanging, almighty, holy, just and good, and He depends on no one.",
+    "text": [
+     "Everything else had a beginning and needs something: food, air, help. God never began and needs nothing. He knows everything, is present everywhere and does whatever He decides.",
+     "He is also holy, which means that He is pure and like no one else. He is just and never calls evil good. He is love, and He is patient with people who don’t deserve it. These are not parts that compete inside Him. His love is holy, and His justice is good."
+    ],
+    "misunderstanding": [
+     "“The God of the Old Testament is angry, and the God of the New is kind.”",
+     "He is one God and doesn’t change. In Exodus 34:6–7 He is already slow to anger, rich in love, and a judge of the guilty."
+    ],
+    "why": "People change, and so do governments and prices. God will be tomorrow who He was yesterday, so His word can be trusted.",
+    "differ": "",
+    "ask": [
+     "Which of God’s qualities is hardest for you to believe, and why?",
+     "What changes in prayer when you remember that God is both holy and good?"
+    ],
+    "key": "Psalm 90:2",
+    "read": [
+     "Exodus 34:6–7",
+     "Isaiah 40:28",
+     "Malachi 3:6",
+     "John 4:24",
+     "1 John 4:8–10"
+    ]
+   },
+   "uk": {
+    "title": "Який Бог",
+    "summary": "Бог є Дух: вічний, незмінний, всемогутній, святий, справедливий і добрий, і Він ні від кого не залежить.",
+    "text": [
+     "Усе інше колись почалося й чогось потребує: їжі, повітря, допомоги. Бог ніколи не починався й не потребує нічого. Він усе знає, Він усюди присутній і робить усе, що вирішив.",
+     "Бог також святий, тобто чистий і не подібний ні до кого. Він справедливий і ніколи не називає зло добром. Він є любов і терплячий до людей, які цього не заслужили. Ці риси не змагаються в Ньому між собою. Його любов свята, а Його справедливість добра."
+    ],
+    "misunderstanding": [
+     "«У Старому Заповіті Бог гнівний, а в Новому добрий».",
+     "Це один Бог, і Він не змінюється. Уже у Вихід 34:6–7 Він довготерпеливий, багатий на милість і водночас судить винного."
+    ],
+    "why": "Змінюються люди, влада й ціни. Бог завтра буде таким, яким був учора, тому Його слову можна довіряти.",
+    "differ": "",
+    "ask": [
+     "У яку з Божих рис тобі найважче повірити й чому?",
+     "Що змінюється в молитві, коли пам’ятаєш, що Бог і святий, і добрий?"
+    ],
+    "key": "Псалом 89:2",
+    "read": [
+     "Вихід 34:6–7",
+     "Ісаї 40:28",
+     "Малахії 3:6",
+     "Івана 4:24",
+     "1 Івана 4:8–10"
+    ]
+   }
+  },
+  {
+   "id": "trinity",
+   "group": "god",
+   "label": "all",
+   "rests_on": [
+    "attributes"
+   ],
+   "key_verse": "Matt.28.19",
+   "read": [
+    "Deut.6.4",
+    "Matt.3.16-17",
+    "John.1.1-3",
+    "Acts.5.3-4",
+    "1Pet.1.2"
+   ],
+   "westminster_shorter": [
+    5,
+    6
+   ],
+   "baptist_1695": [
+    8,
+    9
+   ],
+   "glossary": [
+    "trinity",
+    "son-of-god",
+    "holy-spirit",
+    "heavenly-father"
+   ],
+   "en": {
+    "title": "The Trinity",
+    "summary": "There is one God, and He exists forever as three persons: the Father, the Son and the Holy Spirit.",
+    "text": [
+     "The Bible says three things together. There is only one God. The Father is God, the Son is God, and the Spirit is God. And the Father is not the Son, and the Son is not the Spirit. At the baptism of Jesus the Father speaks, the Son stands in the river, and the Spirit comes down.",
+     "The word “Trinity” is not in the Bible. The church uses it as a short name for what the Bible teaches. The three persons share one divine being and are equal in power and glory. We can’t fully picture this, but we can say what God has said about Himself."
+    ],
+    "misunderstanding": [
+     "“God is like water: ice, liquid and steam.”",
+     "Water changes from one form to another. The Father, the Son and the Spirit are all God at the same time, and they love and speak to one another."
+    ],
+    "why": "God did not create people because He was lonely. The Father, the Son and the Spirit loved each other before the world began, and we are baptized into this one name.",
+    "differ": "Jehovah’s Witnesses and Mormons reject the Trinity that the ancient creeds confess, so their teaching about God is not Christian teaching, even where the words sound the same.",
+    "ask": [
+     "Which of the three statements about God do people around you most often leave out?",
+     "How do the Father, the Son and the Spirit each take part in saving us (1 Peter 1:2)?"
+    ],
+    "key": "Matthew 28:19",
+    "read": [
+     "Deuteronomy 6:4",
+     "Matthew 3:16–17",
+     "John 1:1–3",
+     "Acts 5:3–4",
+     "1 Peter 1:2"
+    ]
+   },
+   "uk": {
+    "title": "Трійця",
+    "summary": "Є один Бог, і Він вічно існує у трьох Особах: Отець, Син і Святий Дух.",
+    "text": [
+     "Біблія каже три речі разом. Бог лише один. Отець є Бог, Син є Бог і Дух є Бог. І Отець — це не Син, а Син — це не Дух. Під час хрещення Ісуса Отець говорить, Син стоїть у річці, а Дух сходить на Нього.",
+     "Слова «Трійця» в Біблії немає. Церква вживає його як коротку назву того, чого Біблія навчає. Три Особи мають одну божественну сутність і рівні в силі та славі. Ми не можемо цілком це уявити, але можемо повторити те, що Бог сказав про Себе."
+    ],
+    "misunderstanding": [
+     "«Бог як вода: лід, рідина й пара».",
+     "Вода переходить з одного стану в інший. А Отець, Син і Дух — Бог одночасно, і Вони люблять Один Одного й говорять між Собою."
+    ],
+    "why": "Бог створив людей не від самотності. Отець, Син і Дух любили Один Одного ще до початку світу, і в це єдине ім’я нас хрестять.",
+    "differ": "Свідки Єгови й мормони відкидають Трійцю, яку сповідують давні символи віри. Тому їхнє вчення про Бога не християнське, навіть коли слова звучать однаково.",
+    "ask": [
+     "Яке із цих трьох тверджень про Бога люди довкола тебе найчастіше пропускають?",
+     "Що роблять для нашого спасіння Отець, Син і Дух (1 Петра 1:2)?"
+    ],
+    "key": "Матвія 28:19",
+    "read": [
+     "Повторення Закону 6:4",
+     "Матвія 3:16–17",
+     "Івана 1:1–3",
+     "Дії 5:3–4",
+     "1 Петра 1:2"
+    ]
+   }
+  },
+  {
+   "id": "providence",
+   "group": "god",
+   "label": "all",
+   "rests_on": [
+    "attributes"
+   ],
+   "key_verse": "Eph.1.11",
+   "read": [
+    "Gen.50.20",
+    "Prov.16.9",
+    "Matt.10.29-31",
+    "Acts.2.23",
+    "Rom.8.28"
+   ],
+   "westminster_shorter": [
+    7,
+    8,
+    11
+   ],
+   "baptist_1695": [
+    10,
+    11,
+    14
+   ],
+   "glossary": [
+    "providence",
+    "sovereignty-of-god",
+    "will-of-god",
+    "fatalism"
+   ],
+   "en": {
+    "title": "God rules over everything",
+    "summary": "God keeps the world in being and guides everything in it toward the goal He has planned.",
+    "text": [
+     "God did not wind the world up like a clock and leave. He feeds birds, sets the borders of nations and knows how many hairs are on your head. This daily care and rule is called providence.",
+     "People still make real choices and answer for them. Joseph’s brothers sold him out of hatred, and they were guilty. God meant the same event for good, and used it to save many lives (Genesis 50:20). God is never the author of sin, and evil never gets out of His hands."
+    ],
+    "misunderstanding": [
+     "“Everything is fate, so nothing I do matters.”",
+     "Fate is blind. God is a wise Father who works through real actions: prayer, work, a doctor’s skill, a neighbour’s help."
+    ],
+    "why": "In war or illness you may not know the reason, and God doesn’t ask you to pretend that evil is good. If you belong to Christ, you can know that nothing, not even this, can cut you off from His love (Romans 8:38–39).",
+    "differ": "All the historic churches confess God’s providence. Reformed Christians add that God decided from eternity all that happens. Others say that He knows our free choices beforehand and plans around them.",
+    "ask": [
+     "Where have you seen God bring good out of something evil, in the Bible or in life?",
+     "What is the difference between trusting God and simply giving up?"
+    ],
+    "key": "Ephesians 1:11",
+    "read": [
+     "Genesis 50:20",
+     "Proverbs 16:9",
+     "Matthew 10:29–31",
+     "Acts 2:23",
+     "Romans 8:28"
+    ]
+   },
+   "uk": {
+    "title": "Бог править усім",
+    "summary": "Бог підтримує існування світу й веде все в ньому до мети, яку Він задумав.",
+    "text": [
+     "Бог не завів світ, як годинник, щоб потім піти. Він годує птахів, визначає межі народів і знає, скільки волосин у тебе на голові. Цю щоденну турботу й владу називають Божим провидінням.",
+     "Водночас люди справді вибирають і відповідають за свій вибір. Брати продали Йосипа через ненависть, і вина була на них. Бог же обернув ту саму подію на добро і врятував багато життів (Буття 50:20). Бог ніколи не є джерелом гріха, і зло ніколи не виривається з-під Його влади."
+    ],
+    "misunderstanding": [
+     "«Усе — доля, тож від мене нічого не залежить».",
+     "Доля сліпа. А Бог — мудрий Отець, Який діє через справжні вчинки: молитву, працю, руки лікаря, допомогу сусіда."
+    ],
+    "why": "У війні чи хворобі причина може лишитися невідомою, і Бог не просить удавати, що зло — це добро. Якщо ти належиш Христу, можеш знати: ніщо, навіть це, не відлучить тебе від Його любові (Римлян 8:38–39).",
+    "differ": "Боже провидіння визнають усі історичні церкви. Реформатські християни додають, що Бог від вічності постановив усе, що стається. Інші кажуть, що Він наперед знає наш вільний вибір і враховує його у Своєму плані.",
+    "ask": [
+     "Де ти бачиш, у Біблії чи в житті, що Бог вивів добро зі зла?",
+     "Чим довіра до Бога відрізняється від того, щоб просто опустити руки?"
+    ],
+    "key": "Ефесян 1:11",
+    "read": [
+     "Буття 50:20",
+     "Приповісті 16:9",
+     "Матвія 10:29–31",
+     "Дії 2:23",
+     "Римлян 8:28"
+    ]
+   }
+  },
+  {
+   "id": "creation",
+   "group": "creation",
+   "label": "all",
+   "rests_on": [
+    "attributes",
+    "trinity"
+   ],
+   "key_verse": "Heb.11.3",
+   "read": [
+    "Gen.1.1-31",
+    "Ps.33.6-9",
+    "Col.1.16-17",
+    "Rev.4.11"
+   ],
+   "westminster_shorter": [
+    9
+   ],
+   "baptist_1695": [
+    12
+   ],
+   "glossary": [
+    "creator",
+    "almighty",
+    "glory"
+   ],
+   "en": {
+    "title": "God created the world",
+    "summary": "God made everything from nothing, by His word, and He made it good.",
+    "text": [
+     "Before the beginning there was only God. He didn’t shape the world out of some older material. He spoke, and it was. The Father created through the Son, and the Spirit was there too (Genesis 1:2; Colossians 1:16).",
+     "So the world is not God, and we don’t worship nature, stars or energy. But the world isn’t dirt or a trap either. Seven times Genesis 1 says that what God made was good. Bodies, food, work, music and the sea are His gifts."
+    ],
+    "misunderstanding": [
+     "“Faith is only about the soul, and the material world doesn’t matter.”",
+     "God made matter, called it good, and will one day renew it."
+    ],
+    "why": "Your life has a Maker and a purpose. It is right to enjoy His world with thanks, and to take care of it.",
+    "differ": "Christians who trust the Bible understand the six days of Genesis 1 in different ways. This page holds that God made the first people directly and that they did not evolve from animals.",
+    "ask": [
+     "What do you enjoy that you have never thanked God for?",
+     "What changes if the world belongs to God and not to us?"
+    ],
+    "key": "Hebrews 11:3",
+    "read": [
+     "Genesis 1:1–31",
+     "Psalm 33:6–9",
+     "Colossians 1:16–17",
+     "Revelation 4:11"
+    ]
+   },
+   "uk": {
+    "title": "Бог створив світ",
+    "summary": "Бог створив усе з нічого, Своїм словом, і створив добрим.",
+    "text": [
+     "До початку був тільки Бог. Він не ліпив світ із якогось давнішого матеріалу. Він сказав, і стало так. Отець творив через Сина, і Дух теж був там (Буття 1:2; Колосян 1:16).",
+     "Отже, світ — не Бог, і ми не поклоняємося природі, зорям чи енергії. Але світ і не бруд, і не пастка. Сім разів перший розділ Буття каже, що створене Богом добре. Тіло, їжа, праця, музика й море — це Його дари."
+    ],
+    "misunderstanding": [
+     "«Віра — це лише про душу, а матеріальний світ неважливий».",
+     "Бог створив матерію, назвав її доброю й одного дня оновить."
+    ],
+    "why": "Твоє життя має Творця й мету. Тішитися Його світом із вдячністю і дбати про нього — правильно.",
+    "differ": "Християни, які довіряють Біблії, по-різному розуміють шість днів із першого розділу Буття. Ця сторінка тримається того, що Бог створив перших людей безпосередньо і що вони не походять від тварин.",
+    "ask": [
+     "Що тебе тішить, а подяки Богові за це ще не було?",
+     "Що змінюється, якщо світ належить Богові, а не нам?"
+    ],
+    "key": "Євреїв 11:3",
+    "read": [
+     "Буття 1:1–31",
+     "Псалом 32:6–9",
+     "Колосян 1:16–17",
+     "Об’явлення 4:11"
+    ]
+   }
+  },
+  {
+   "id": "image",
+   "group": "creation",
+   "label": "all",
+   "rests_on": [
+    "creation"
+   ],
+   "key_verse": "Gen.1.27",
+   "read": [
+    "Gen.1.26-28",
+    "Gen.9.6",
+    "Ps.8.3-8",
+    "Eph.4.24",
+    "Jas.3.9"
+   ],
+   "westminster_shorter": [
+    10
+   ],
+   "baptist_1695": [
+    13
+   ],
+   "glossary": [
+    "image-of-god",
+    "soul",
+    "marriage",
+    "calling-vocation"
+   ],
+   "en": {
+    "title": "People bear God’s image",
+    "summary": "God made every man and woman in His image, to know Him, reflect Him and care for His world.",
+    "text": [
+     "Of all God’s creatures, the Bible says this only about people. We can think, speak, love, choose and work, and we were made to live with God. Sin has damaged this image badly but has not erased it: after the fall the Bible still forbids murder and cursing people for this very reason (Genesis 9:6; James 3:9).",
+     "God made us male and female, equal in worth. He gives husbands and wives different callings in marriage, and neither is worth more than the other."
+    ],
+    "misunderstanding": [
+     "“A person’s worth depends on strength, health or usefulness.”",
+     "It depends on whose image they carry. An unborn child, a wounded soldier and a person with dementia all carry it."
+    ],
+    "why": "You can’t treat anyone as rubbish, including yourself. This gives a reason to protect the weak even when it brings no profit.",
+    "differ": "",
+    "ask": [
+     "Whom do people around you tend to treat as less than human?",
+     "What do you usually measure your own worth by?"
+    ],
+    "key": "Genesis 1:27",
+    "read": [
+     "Genesis 1:26–28",
+     "Genesis 9:6",
+     "Psalm 8:3–8",
+     "Ephesians 4:24",
+     "James 3:9"
+    ]
+   },
+   "uk": {
+    "title": "Людина — образ Божий",
+    "summary": "Бог створив кожного чоловіка й кожну жінку на Свій образ, щоб вони знали Його, відображали Його й дбали про Його світ.",
+    "text": [
+     "З усіх Божих створінь Біблія каже це лише про людей. Ми вміємо думати, говорити, любити, вибирати й працювати, і створені жити з Богом. Гріх дуже пошкодив цей образ, але не стер його: саме тому Біблія і після гріхопадіння забороняє вбивати й проклинати людей (Буття 9:6; Якова 3:9).",
+     "Бог створив нас чоловіком і жінкою, рівними в гідності. У шлюбі Він дає чоловікові й дружині різне покликання, і жодне з них не цінніше за інше."
+    ],
+    "misunderstanding": [
+     "«Цінність людини залежить від сили, здоров’я чи користі».",
+     "Вона залежить від того, чий образ людина носить. Його носять і ненароджена дитина, і поранений військовий, і людина з деменцією."
+    ],
+    "why": "Нікого не можна вважати сміттям, і себе теж. Тому є підстава захищати слабких, навіть коли це не дає жодного зиску.",
+    "differ": "",
+    "ask": [
+     "Кого люди довкола тебе схильні вважати меншовартісними?",
+     "Чим ти зазвичай міряєш власну цінність?"
+    ],
+    "key": "Буття 1:27",
+    "read": [
+     "Буття 1:26–28",
+     "Буття 9:6",
+     "Псалом 8:4–9",
+     "Ефесян 4:24",
+     "Якова 3:9"
+    ]
+   }
+  },
+  {
+   "id": "sin",
+   "group": "fall",
+   "label": "prot",
+   "rests_on": [
+    "attributes",
+    "image"
+   ],
+   "key_verse": "Rom.5.12",
+   "read": [
+    "Gen.3.1-19",
+    "Ps.51.5",
+    "Jer.17.9",
+    "Rom.3.10-20",
+    "Eph.2.1-3"
+   ],
+   "westminster_shorter": [
+    14,
+    16,
+    17,
+    18,
+    19
+   ],
+   "baptist_1695": [
+    17,
+    19,
+    20,
+    21,
+    22
+   ],
+   "glossary": [
+    "sin",
+    "original-sin",
+    "total-depravity",
+    "wrath-of-god"
+   ],
+   "en": {
+    "title": "Sin",
+    "summary": "Sin is not being or doing what God commands. It began with Adam, and it has bent all of us away from God.",
+    "text": [
+     "Sin is more than crime. It includes what we do, what we fail to do, and what we love more than God. When Adam disobeyed, he acted for the whole human family. We are born with his guilt and with hearts that turn from God, and then we add sins of our own.",
+     "Reformed Christians call this “total depravity”. It doesn’t mean that everyone is as bad as possible. It means that sin has touched every part of us, mind, will and feelings, so that we can’t bring ourselves back to God. Sin deserves His judgment: death, and separation from Him."
+    ],
+    "misunderstanding": [
+     "“I haven’t killed anyone, so I’m fine with God.”",
+     "Jesus said that the greatest command is to love God with all your heart (Matthew 22:37–38). No one has done that for a single day."
+    ],
+    "why": "This diagnosis is hard, but it is honest. It explains the evil in the news and in the mirror, and it shows why advice is not enough and we need a Saviour.",
+    "differ": "The Orthodox Church teaches that from Adam we inherit death and a damaged nature, but not his guilt. Many Protestants say that God gives every person enough grace to turn to Him, if they choose to.",
+    "ask": [
+     "What do people usually call sin, and what do they leave out?",
+     "Why isn’t it enough simply to try harder?"
+    ],
+    "key": "Romans 5:12",
+    "read": [
+     "Genesis 3:1–19",
+     "Psalm 51:5",
+     "Jeremiah 17:9",
+     "Romans 3:10–20",
+     "Ephesians 2:1–3"
+    ]
+   },
+   "uk": {
+    "title": "Гріх",
+    "summary": "Гріх — це коли ми не такі, як велить Бог, або не робимо того, що Він велить. Він почався з Адама й відвернув від Бога нас усіх.",
+    "text": [
+     "Гріх — це більше, ніж злочин. Це і те, що ми робимо, і те, чого не робимо, і те, що любимо більше за Бога. Коли Адам не послухався, він діяв за всю людську родину. Ми народжуємося з його провиною і з серцем, яке відвертається від Бога, а далі додаємо власні гріхи.",
+     "Реформатські християни називають це «повною зіпсованістю». Це не означає, що кожен настільки поганий, наскільки можливо. Це означає, що гріх зачепив у нас усе: розум, волю й почуття, тож самотужки повернутися до Бога ми не можемо. Гріх заслуговує на Божий суд: смерть і відлучення від Нього."
+    ],
+    "misunderstanding": [
+     "«Я нікого не вбиваю, тож із Богом у мене все гаразд».",
+     "Ісус сказав, що найбільша заповідь — любити Бога всім серцем (Матвія 22:37–38). Так не прожив жодного дня ніхто з нас."
+    ],
+    "why": "Діагноз важкий, але чесний. Він пояснює зло в новинах і в дзеркалі й показує, чому порад замало і нам потрібен Спаситель.",
+    "differ": "Православна церква навчає, що від Адама ми успадкували смерть і пошкоджену природу, але не його провину. Багато протестантів кажуть, що Бог дає кожній людині досить благодаті, щоб навернутися до Нього, якщо вона цього захоче.",
+    "ask": [
+     "Що люди зазвичай називають гріхом, а про що мовчать?",
+     "Чому недостатньо просто більше старатися?"
+    ],
+    "key": "Римлян 5:12",
+    "read": [
+     "Буття 3:1–19",
+     "Псалом 50:7",
+     "Єремії 17:9",
+     "Римлян 3:10–20",
+     "Ефесян 2:1–3"
+    ]
+   }
+  },
+  {
+   "id": "covenants",
+   "group": "fall",
+   "label": "diff",
+   "rests_on": [
+    "sin",
+    "providence"
+   ],
+   "key_verse": "Luke.22.20",
+   "read": [
+    "Gen.3.15",
+    "Gen.12.1-3",
+    "2Sam.7.12-16",
+    "Jer.31.31-34",
+    "Rom.11.25-29"
+   ],
+   "westminster_shorter": [
+    20
+   ],
+   "baptist_1695": [
+    23
+   ],
+   "glossary": [
+    "covenant",
+    "promise",
+    "new-testament",
+    "israel"
+   ],
+   "en": {
+    "title": "God’s covenants",
+    "summary": "A covenant is a solemn promise that binds God to His people. Step by step, His covenants lead to Christ.",
+    "text": [
+     "Right after the first sin God promised that a descendant of the woman would crush the serpent (Genesis 3:15). He promised Abraham a land, many descendants and blessing for all nations. He promised David a son whose kingdom would never end. Through Jeremiah He promised a new covenant, with sins forgiven and hearts changed.",
+     "At the last supper Jesus took the cup and said that this new covenant is in His blood. In every age people have been saved in the same way: by God’s grace, through faith in His promise."
+    ],
+    "misunderstanding": [
+     "“In the Old Testament people were saved by keeping the Law.”",
+     "Abraham was counted righteous because he believed God, centuries before the Law was given (Genesis 15:6; Galatians 3:17)."
+    ],
+    "why": "The Bible is one story, and God keeps His word even when it takes a thousand years.",
+    "differ": "Many Reformed churches see one covenant of grace and one people of God, so that the church receives Israel’s promises. This page holds that Israel and the church are distinct: God will still keep His promises to the people of Israel, and all who are saved, Jews and Gentiles, are saved through Christ alone.",
+    "ask": [
+     "Which of God’s promises took longest to come true?",
+     "What did Abraham have to trust before he saw anything?"
+    ],
+    "key": "Luke 22:20",
+    "read": [
+     "Genesis 3:15",
+     "Genesis 12:1–3",
+     "2 Samuel 7:12–16",
+     "Jeremiah 31:31–34",
+     "Romans 11:25–29"
+    ]
+   },
+   "uk": {
+    "title": "Божі заповіти",
+    "summary": "Заповіт — це урочиста обітниця, якою Бог пов’язує Себе зі Своїм народом. Крок за кроком Його заповіти ведуть до Христа.",
+    "text": [
+     "Одразу після першого гріха Бог пообіцяв, що Нащадок жінки розчавить голову змія (Буття 3:15). Авраамові Він обіцяв землю, численних нащадків і благословення для всіх народів. Давидові обіцяв Сина, Чиє царство не матиме кінця. Через Єремію обіцяв новий заповіт: прощені гріхи й змінені серця.",
+     "На останній вечері Ісус узяв чашу й сказав, що цей новий заповіт — у Його крові. У всі часи люди спасалися однаково: з Божої благодаті, через віру в Його обітницю."
+    ],
+    "misunderstanding": [
+     "«У Старому Заповіті спасалися виконанням Закону».",
+     "Бог зарахував Авраамові праведність, бо той повірив, і було це за кілька століть до Закону (Буття 15:6; Галатів 3:17)."
+    ],
+    "why": "Біблія — це одна історія, і Бог дотримує слова, навіть якщо на це йде тисяча років.",
+    "differ": "Багато реформатських церков бачать один заповіт благодаті й один Божий народ, тож обітниці Ізраїлеві переходять до Церкви. Ця сторінка тримається того, що Ізраїль і Церква різні: Бог ще сповнить Свої обітниці народові Ізраїлю, а всі, хто спасається, юдеї та інші народи, спасаються лише через Христа.",
+    "ask": [
+     "Яка з Божих обітниць сповнювалася найдовше?",
+     "Чому Авраам мусив довіряти ще до того, як щось побачив?"
+    ],
+    "key": "Луки 22:20",
+    "read": [
+     "Буття 3:15",
+     "Буття 12:1–3",
+     "2 Самуїла 7:12–16",
+     "Єремії 31:31–34",
+     "Римлян 11:25–29"
+    ]
+   }
+  },
+  {
+   "id": "person",
+   "group": "christ",
+   "label": "all",
+   "rests_on": [
+    "trinity",
+    "image",
+    "covenants"
+   ],
+   "key_verse": "John.1.14",
+   "read": [
+    "Luke.1.35",
+    "Phil.2.5-8",
+    "Col.2.9",
+    "1Tim.2.5",
+    "Heb.2.14-17",
+    "Heb.4.15"
+   ],
+   "westminster_shorter": [
+    21,
+    22
+   ],
+   "baptist_1695": [
+    24,
+    25
+   ],
+   "glossary": [
+    "incarnation",
+    "virgin-birth",
+    "son-of-god",
+    "sinless"
+   ],
+   "en": {
+    "title": "Jesus is God and man",
+    "summary": "Jesus Christ is one person who is fully God and fully man, forever.",
+    "text": [
+     "The eternal Son of God became a man without ceasing to be God. He was conceived by the Holy Spirit and born of the virgin Mary. He got tired, was hungry, wept and died. He also forgave sins, calmed a storm and accepted worship. He was tempted as we are, yet never sinned.",
+     "In the year 451 the Council of Chalcedon put it this way: one person in two natures, which are not mixed and not separated. He isn’t half God and half man, and He isn’t God who only looked human."
+    ],
+    "misunderstanding": [
+     "“Jesus was a great teacher, but He never said He was God.”",
+     "He called Himself by God’s own name, “I am”, and His hearers picked up stones to kill Him for it (John 8:58–59; 10:33)."
+    ],
+    "why": "As man He could die in our place. As God He could defeat death. He understands weakness from the inside, and He is strong enough to help.",
+    "differ": "",
+    "ask": [
+     "Which is harder for you to imagine: that Jesus is truly God, or that He is truly man?",
+     "Why did our Saviour have to be both?"
+    ],
+    "key": "John 1:14",
+    "read": [
+     "Luke 1:35",
+     "Philippians 2:5–8",
+     "Colossians 2:9",
+     "1 Timothy 2:5",
+     "Hebrews 2:14–17",
+     "Hebrews 4:15"
+    ]
+   },
+   "uk": {
+    "title": "Ісус — Бог і людина",
+    "summary": "Ісус Христос — одна Особа, Яка є повністю Богом і повністю людиною, навіки.",
+    "text": [
+     "Вічний Божий Син став людиною й не перестав бути Богом. Він був зачатий від Святого Духа й народився від діви Марії. Він утомлювався, був голодний, плакав і помер. І Він же прощав гріхи, втихомирив бурю і приймав поклоніння. Його спокушали, як і нас, але Він ніколи не згрішив.",
+     "У 451 році Халкедонський собор сказав так: одна Особа у двох природах, які не змішані й не розділені. Ісус не напівбог і напівлюдина, і не Бог, Який лише здавався людиною."
+    ],
+    "misunderstanding": [
+     "«Ісус був великим учителем, але ніколи не називав Себе Богом».",
+     "Він назвав Себе Божим ім’ям «Я є», і слухачі взялися за каміння, щоб убити Його за це (Івана 8:58–59; 10:33)."
+    ],
+    "why": "Як людина Він міг померти замість нас. Як Бог Він міг перемогти смерть. Він знає слабкість зсередини й має силу допомогти.",
+    "differ": "",
+    "ask": [
+     "Що тобі важче уявити: що Ісус справді Бог чи що Він справді людина?",
+     "Чому наш Спаситель мусив бути і Богом, і людиною?"
+    ],
+    "key": "Івана 1:14",
+    "read": [
+     "Луки 1:35",
+     "Филип’ян 2:5–8",
+     "Колосян 2:9",
+     "1 Тимофія 2:5",
+     "Євреїв 2:14–17",
+     "Євреїв 4:15"
+    ]
+   }
+  },
+  {
+   "id": "offices",
+   "group": "christ",
+   "label": "all",
+   "rests_on": [
+    "person",
+    "covenants"
+   ],
+   "key_verse": "Heb.1.3",
+   "read": [
+    "Deut.18.15-18",
+    "Ps.110.1-4",
+    "Acts.3.22-23",
+    "Heb.7.23-27",
+    "Rev.19.16"
+   ],
+   "westminster_shorter": [
+    23,
+    24,
+    25,
+    26
+   ],
+   "baptist_1695": [
+    26,
+    27,
+    28,
+    29
+   ],
+   "glossary": [
+    "mediator",
+    "high-priest",
+    "king-of-kings",
+    "messiah"
+   ],
+   "en": {
+    "title": "Prophet, Priest and King",
+    "summary": "Jesus does for us the work of a prophet, a priest and a king: He speaks God’s word, brings us to God and rules over us.",
+    "text": [
+     "In Israel, prophets spoke for God, priests offered sacrifices and prayed for the people, and kings led and protected them. All of them were limited, and all of them died. “Christ” means “the Anointed One”, the One set apart by God for this work.",
+     "Jesus is the Prophet who shows us the Father. He is the Priest who offered Himself once and now prays for His people. He is the King who has all authority and will one day be seen by everyone."
+    ],
+    "misunderstanding": [
+     "“I accept Jesus as Saviour, and maybe later as Lord.”",
+     "He isn’t divided. The Priest who forgives you is the King who tells you how to live."
+    ],
+    "why": "When you don’t know what is true, you have a Prophet. When you are guilty, you have a Priest. When you are afraid, you have a King.",
+    "differ": "",
+    "ask": [
+     "Which of these three do you need most this week?",
+     "Which one do you find hardest to accept?"
+    ],
+    "key": "Hebrews 1:3",
+    "read": [
+     "Deuteronomy 18:15–18",
+     "Psalm 110:1–4",
+     "Acts 3:22–23",
+     "Hebrews 7:23–27",
+     "Revelation 19:16"
+    ]
+   },
+   "uk": {
+    "title": "Пророк, Священник і Цар",
+    "summary": "Ісус виконує для нас служіння пророка, священника й царя: говорить Боже слово, приводить нас до Бога і править нами.",
+    "text": [
+     "В Ізраїлі пророки говорили від імені Бога, священники приносили жертви й молилися за народ, а царі вели й захищали його. Усі вони були обмежені, і всі вони помирали. «Христос» означає «Помазаний», тобто Той, Кого Бог призначив для цього служіння.",
+     "Ісус — Пророк, Який показує нам Отця. Він Священник, Який один раз приніс у жертву Себе, а тепер молиться за Свій народ. Він Цар, Який має всю владу, і колись Його побачать усі."
+    ],
+    "misunderstanding": [
+     "«Я приймаю Ісуса як Спасителя, а як Господа, може, згодом».",
+     "Його не поділити. Священник, Який прощає, — це той самий Цар, Який каже, як жити."
+    ],
+    "why": "Коли не знаєш, де правда, маєш Пророка. Коли є провина, маєш Священника. Коли страшно, маєш Царя.",
+    "differ": "",
+    "ask": [
+     "Хто із цих трьох найбільше потрібен тобі цього тижня?",
+     "Кого з них тобі найважче прийняти?"
+    ],
+    "key": "Євреїв 1:3",
+    "read": [
+     "Повторення Закону 18:15–18",
+     "Псалом 109:1–4",
+     "Дії 3:22–23",
+     "Євреїв 7:23–27",
+     "Об’явлення 19:16"
+    ]
+   }
+  },
+  {
+   "id": "cross",
+   "group": "christ",
+   "label": "prot",
+   "rests_on": [
+    "sin",
+    "person",
+    "offices"
+   ],
+   "key_verse": "2Cor.5.21",
+   "read": [
+    "Isa.53.4-6",
+    "Mark.10.45",
+    "John.10.11-15",
+    "Rom.3.23-26",
+    "1Pet.2.24",
+    "1John.4.10"
+   ],
+   "westminster_shorter": [
+    25,
+    27
+   ],
+   "baptist_1695": [
+    28,
+    30
+   ],
+   "glossary": [
+    "atonement",
+    "propitiation",
+    "substitution",
+    "redemption",
+    "cross"
+   ],
+   "en": {
+    "title": "The cross",
+    "summary": "On the cross Jesus took the punishment that sinners deserved, so that everyone who trusts in Him is forgiven and brought home to God.",
+    "text": [
+     "God is just, so He doesn’t pretend that sin never happened. God is love, so He paid the cost Himself. The Father gave the Son, and the Son gave Himself willingly. He stood in our place, carried our guilt and bore God’s anger against sin.",
+     "The Bible describes this from several sides. It is a sacrifice, a price paid to set slaves free, peace between enemies, and victory over the devil. It was finished once for all. We can’t add to it."
+    ],
+    "misunderstanding": [
+     "“A cruel Father punished His innocent Son.”",
+     "The Son came freely, out of the same love as the Father (John 10:17–18; Galatians 2:20). In Him God Himself came to pay what we owed."
+    ],
+    "why": "If you trust in Christ, your worst day has already been judged. You don’t have to pay God back or punish yourself.",
+    "differ": "All the historic churches confess that Christ died for our sins. Protestants stress that He took our penalty in our place. Reformed Christians also teach that His death truly secured the salvation of all His people. Many others believe that He died in the same way for every person. All agree that whoever comes to Him will be received.",
+    "ask": [
+     "Why couldn’t God simply forget about sin?",
+     "What do you still try to pay for yourself?"
+    ],
+    "key": "2 Corinthians 5:21",
+    "read": [
+     "Isaiah 53:4–6",
+     "Mark 10:45",
+     "John 10:11–15",
+     "Romans 3:23–26",
+     "1 Peter 2:24",
+     "1 John 4:10"
+    ]
+   },
+   "uk": {
+    "title": "Хрест",
+    "summary": "На хресті Ісус узяв на Себе кару, яку заслужили грішники, щоб кожен, хто довіряє Йому, був прощений і повернувся додому до Бога.",
+    "text": [
+     "Бог справедливий, тому не вдає, ніби гріха не було. Бог є любов, тому заплатив Сам. Отець віддав Сина, і Син добровільно віддав Себе. Він став на наше місце, поніс нашу провину й Божий гнів проти гріха.",
+     "Біблія описує це з кількох боків. Це жертва, викуп за визволення рабів, мир між ворогами й перемога над дияволом. Це завершено раз і назавжди. Ми нічого не можемо до цього додати."
+    ],
+    "misunderstanding": [
+     "«Жорстокий Отець покарав невинного Сина».",
+     "Син прийшов добровільно, з тієї самої любові, що й Отець (Івана 10:17–18; Галатів 2:20). У Ньому Сам Бог прийшов сплатити наш борг."
+    ],
+    "why": "Якщо ти довіряєш Христу, твій найгірший день уже засуджено. Не треба відплачувати Богові чи карати себе.",
+    "differ": "Усі історичні церкви визнають, що Христос помер за наші гріхи. Протестанти наголошують, що Він узяв нашу кару замість нас. Реформатські християни навчають також, що Його смерть справді здобула спасіння всьому Його народові. Багато інших вірять, що Він помер однаково за кожну людину. Усі погоджуються: хто приходить до Нього, того Він прийме.",
+    "ask": [
+     "Чому Бог не міг просто забути про гріх?",
+     "За що ти й досі намагаєшся заплатити самотужки?"
+    ],
+    "key": "2 Коринтян 5:21",
+    "read": [
+     "Ісаї 53:4–6",
+     "Марка 10:45",
+     "Івана 10:11–15",
+     "Римлян 3:23–26",
+     "1 Петра 2:24",
+     "1 Івана 4:10"
+    ]
+   }
+  },
+  {
+   "id": "resurrection",
+   "group": "christ",
+   "label": "all",
+   "rests_on": [
+    "cross"
+   ],
+   "key_verse": "1Cor.15.20",
+   "read": [
+    "Luke.24.36-43",
+    "Acts.1.9-11",
+    "Rom.4.25",
+    "1Cor.15.3-8",
+    "Heb.7.25"
+   ],
+   "westminster_shorter": [
+    28
+   ],
+   "baptist_1695": [
+    31
+   ],
+   "glossary": [
+    "resurrection",
+    "ascension",
+    "empty-tomb",
+    "christ-is-risen"
+   ],
+   "en": {
+    "title": "Jesus rose and reigns",
+    "summary": "On the third day Jesus rose bodily from the dead. He went up to heaven, and He reigns there now.",
+    "text": [
+     "The tomb was empty. Jesus ate with His friends and let them touch Him. More than five hundred people saw Him at one time, and when Paul wrote about it most of them were still alive and could be asked (1 Corinthians 15:6).",
+     "The resurrection is God’s public answer to the cross: the payment was accepted, and death has lost. Forty days later Jesus returned to the Father. He now rules over everything and prays for His people."
+    ],
+    "misunderstanding": [
+     "“He lives on in our memory.”",
+     "Paul says that if Christ did not truly rise, our faith is useless (1 Corinthians 15:17). Christianity stands on an event, not on a feeling."
+    ],
+    "why": "Christ is called the “first fruits”. The first ripe grain promises the rest of the harvest, so those who belong to Him will rise too.",
+    "differ": "",
+    "ask": [
+     "What would change if Jesus had not risen?",
+     "What does it mean for you today that He is alive now?"
+    ],
+    "key": "1 Corinthians 15:20",
+    "read": [
+     "Luke 24:36–43",
+     "Acts 1:9–11",
+     "Romans 4:25",
+     "1 Corinthians 15:3–8",
+     "Hebrews 7:25"
+    ]
+   },
+   "uk": {
+    "title": "Ісус воскрес і царює",
+    "summary": "На третій день Ісус воскрес із мертвих у тілі. Він вознісся на небо й тепер там царює.",
+    "text": [
+     "Гріб був порожній. Ісус їв із друзями й дозволяв торкатися Себе. Одного разу Його бачили понад п’ятсот людей, і, коли Павло про це писав, більшість із них ще жили і їх можна було розпитати (1 Коринтян 15:6).",
+     "Воскресіння — це Божа прилюдна відповідь на хрест: плату прийнято, смерть програла. Через сорок днів Ісус повернувся до Отця. Тепер Він править усім і молиться за Свій народ."
+    ],
+    "misunderstanding": [
+     "«Він живе в нашій пам’яті».",
+     "Павло каже: якщо Христос насправді не воскрес, наша віра марна (1 Коринтян 15:17). Християнство тримається на події, а не на почутті."
+    ],
+    "why": "Христа названо «первістком». Перший стиглий сніп обіцяє решту врожаю, тож воскреснуть і ті, хто Йому належить.",
+    "differ": "",
+    "ask": [
+     "Що змінилося б, якби Ісус не воскрес?",
+     "Що для тебе сьогодні означає, що Він живий тепер?"
+    ],
+    "key": "1 Коринтян 15:20",
+    "read": [
+     "Луки 24:36–43",
+     "Дії 1:9–11",
+     "Римлян 4:25",
+     "1 Коринтян 15:3–8",
+     "Євреїв 7:25"
+    ]
+   }
+  },
+  {
+   "id": "spirit",
+   "group": "spirit",
+   "label": "all",
+   "rests_on": [
+    "trinity",
+    "resurrection"
+   ],
+   "key_verse": "Eph.4.30",
+   "read": [
+    "John.14.16-17",
+    "John.16.7-14",
+    "Acts.5.3-4",
+    "Rom.8.9-16",
+    "1Cor.12.4-11",
+    "Gal.5.22-23"
+   ],
+   "westminster_shorter": [
+    29,
+    30
+   ],
+   "baptist_1695": [
+    32,
+    33
+   ],
+   "glossary": [
+    "holy-spirit",
+    "helper-comforter",
+    "fruit-of-the-spirit",
+    "spiritual-gift"
+   ],
+   "en": {
+    "title": "The Holy Spirit",
+    "summary": "The Holy Spirit is God, the third person of the Trinity, who gives new life and lives in everyone who belongs to Christ.",
+    "text": [
+     "The Spirit teaches, speaks, decides and can be grieved. A force can’t be grieved, but a person can. When Ananias lied to the Holy Spirit, Peter said that he had lied to God (Acts 5:3–4).",
+     "He gave us the Scriptures. He shows people their sin and turns their eyes to Jesus. He lives in every believer, changes our character and gives each one a gift for serving the church."
+    ],
+    "misunderstanding": [
+     "“Only special Christians have the Holy Spirit.”",
+     "Romans 8:9 says that whoever doesn’t have the Spirit doesn’t belong to Christ. Every real believer has Him."
+    ],
+    "why": "You don’t have to live the Christian life by willpower. God Himself is at work in you if you belong to Christ.",
+    "differ": "Many Christians believe that gifts such as tongues and prophecy continue today. This page holds that these sign gifts belonged to the time of the apostles and ended with it. God still heals and answers prayer as He chooses.",
+    "ask": [
+     "How would you explain to a friend that the Spirit is a person?",
+     "Which fruit of the Spirit in Galatians 5:22–23 would you ask for first?"
+    ],
+    "key": "Ephesians 4:30",
+    "read": [
+     "John 14:16–17",
+     "John 16:7–14",
+     "Acts 5:3–4",
+     "Romans 8:9–16",
+     "1 Corinthians 12:4–11",
+     "Galatians 5:22–23"
+    ]
+   },
+   "uk": {
+    "title": "Святий Дух",
+    "summary": "Святий Дух — це Бог, третя Особа Трійці. Він дає нове життя і живе в кожному, хто належить Христу.",
+    "text": [
+     "Дух навчає, говорить, вирішує, і Його можна засмутити. Силу засмутити не можна, а Особу можна. Коли Ананій збрехав Святому Духові, Петро сказав, що він збрехав Богові (Дії 5:3–4).",
+     "Він дав нам Писання. Він показує людям їхній гріх і звертає їхні очі до Ісуса. Він живе в кожному віруючому, змінює наш характер і дає кожному дар, щоб служити церкві."
+    ],
+    "misunderstanding": [
+     "«Святого Духа мають лише особливі християни».",
+     "Римлян 8:9 каже: хто не має Духа, той не належить Христу. Його має кожен справжній віруючий."
+    ],
+    "why": "Не треба жити християнським життям на самій силі волі. Якщо ти належиш Христу, у тобі діє Сам Бог.",
+    "differ": "Багато християн вірять, що дари мов і пророцтва діють і сьогодні. Ця сторінка тримається того, що ці дари були знаками часу апостолів і закінчилися разом із ним. Бог і тепер зцілює та відповідає на молитви так, як вирішує Сам.",
+    "ask": [
+     "Як пояснити другові, що Дух — це Особа?",
+     "Який плід Духа з Галатів 5:22–23 ти хочеш попросити першим?"
+    ],
+    "key": "Ефесян 4:30",
+    "read": [
+     "Івана 14:16–17",
+     "Івана 16:7–14",
+     "Дії 5:3–4",
+     "Римлян 8:9–16",
+     "1 Коринтян 12:4–11",
+     "Галатів 5:22–23"
+    ]
+   }
+  },
+  {
+   "id": "election",
+   "group": "salvation",
+   "label": "ref",
+   "rests_on": [
+    "providence",
+    "sin",
+    "covenants"
+   ],
+   "key_verse": "Eph.1.4",
+   "read": [
+    "Deut.7.7-8",
+    "John.6.37-40",
+    "Rom.9.10-16",
+    "Eph.1.3-6",
+    "2Tim.1.9"
+   ],
+   "westminster_shorter": [
+    20
+   ],
+   "baptist_1695": [
+    23
+   ],
+   "glossary": [
+    "election",
+    "predestination",
+    "grace",
+    "sovereignty-of-god"
+   ],
+   "en": {
+    "title": "God chooses",
+    "summary": "Before the world began, God chose in Christ those He would save, because of His own love and not because of anything in them.",
+    "text": [
+     "If sin has touched every part of us, then no one would come to God if left alone. The Bible says that God did not wait for us to choose Him. He chose a people for Himself before they had done anything good or bad (Romans 9:11).",
+     "He is unjust to no one. Those who are lost are judged for their own sins, and those who are saved receive mercy that they didn’t earn. How God’s choice and ours fit together is more than we can fully explain. The Bible teaches both."
+    ],
+    "misunderstanding": [
+     "“If God chooses, there is no point in believing or telling others.”",
+     "God also chose the way: people hear the gospel and believe (Romans 10:14). And Jesus promises never to turn away anyone who comes to Him (John 6:37)."
+    ],
+    "why": "You don’t need to ask whether you are on a secret list. Ask whether you have come to Christ. If you have, His love for you is older than the world.",
+    "differ": "Reformed Christians hold this teaching. Many other Christians believe that God chose those whose faith He saw beforehand.",
+    "ask": [
+     "What feelings does this teaching raise in you, and why?",
+     "How can it make a person humble rather than proud?"
+    ],
+    "key": "Ephesians 1:4",
+    "read": [
+     "Deuteronomy 7:7–8",
+     "John 6:37–40",
+     "Romans 9:10–16",
+     "Ephesians 1:3–6",
+     "2 Timothy 1:9"
+    ]
+   },
+   "uk": {
+    "title": "Бог обирає",
+    "summary": "Ще до початку світу Бог обрав у Христі тих, кого спасе, зі Своєї любові, а не через щось у них самих.",
+    "text": [
+     "Якщо гріх зачепив у нас усе, то сам собою до Бога не прийшов би ніхто. Біблія каже, що Бог не чекав, поки ми оберемо Його. Він обрав Собі народ ще до того, як ці люди зробили щось добре чи зле (Римлян 9:11).",
+     "Бог ні до кого не є несправедливим. Хто гине, того судять за власні гріхи, а хто спасається, той отримує незаслужену милість. Як Божий вибір поєднується з нашим, ми до кінця пояснити не можемо. Біблія навчає і того, і того."
+    ],
+    "misunderstanding": [
+     "«Якщо обирає Бог, то немає сенсу вірити чи розповідати іншим».",
+     "Бог обрав і шлях: люди чують Євангеліє і вірять (Римлян 10:14). А Ісус обіцяє ніколи не прогнати того, хто до Нього приходить (Івана 6:37)."
+    ],
+    "why": "Не треба гадати, чи є ти в якомусь таємному списку. Запитай себе, чи є в тебе віра в Христа. Якщо є, Його любов до тебе старша за світ.",
+    "differ": "Цього навчають реформатські християни. Багато інших християн вірять, що Бог обрав тих, чию віру Він побачив наперед.",
+    "ask": [
+     "Які почуття викликає в тебе це вчення і чому?",
+     "Як воно може зробити людину смиренною, а не гордою?"
+    ],
+    "key": "Ефесян 1:4",
+    "read": [
+     "Повторення Закону 7:7–8",
+     "Івана 6:37–40",
+     "Римлян 9:10–16",
+     "Ефесян 1:3–6",
+     "2 Тимофія 1:9"
+    ]
+   }
+  },
+  {
+   "id": "new-birth",
+   "group": "salvation",
+   "label": "ref",
+   "rests_on": [
+    "spirit",
+    "election",
+    "sin"
+   ],
+   "key_verse": "John.3.3",
+   "read": [
+    "Ezek.36.25-27",
+    "John.3.1-8",
+    "Eph.2.4-5",
+    "Titus.3.5",
+    "1Pet.1.23"
+   ],
+   "westminster_shorter": [
+    31
+   ],
+   "baptist_1695": [
+    34
+   ],
+   "glossary": [
+    "new-birth-regeneration",
+    "effectual-calling",
+    "dead-in-sins"
+   ],
+   "en": {
+    "title": "New birth",
+    "summary": "The Holy Spirit gives a new heart to a person who is spiritually dead, so that this person sees Christ and wants Him.",
+    "text": [
+     "Jesus told Nicodemus, a respected religious teacher, that he had to be born again. No one arranges their own birth. It is something that happens to us. God promised through Ezekiel to take away the heart of stone and give a living one.",
+     "The gospel reaches many ears. When the Spirit calls inwardly along with it, a person who didn’t care about God begins to care, and comes to Christ freely and gladly. Theologians call this “effectual calling” and “regeneration”."
+    ],
+    "misunderstanding": [
+     "“Being born again means having a strong emotional experience.”",
+     "Some people remember the hour and others can’t. The sign of the new birth is a new life: trust in Christ, sorrow over sin, love for God and His people."
+    ],
+    "why": "No one is too hard for God. You can keep praying for the person you have almost given up on.",
+    "differ": "Reformed Christians teach that the new birth comes first and faith grows out of it. Many other Protestants say that a person believes first and is then born again. The Orthodox and Catholic churches connect the new birth with baptism.",
+    "ask": [
+     "Why do you think Jesus chose the picture of birth?",
+     "What signs of new life would you look for in yourself?"
+    ],
+    "key": "John 3:3",
+    "read": [
+     "Ezekiel 36:25–27",
+     "John 3:1–8",
+     "Ephesians 2:4–5",
+     "Titus 3:5",
+     "1 Peter 1:23"
+    ]
+   },
+   "uk": {
+    "title": "Відродження",
+    "summary": "Святий Дух дає духовно мертвій людині нове серце, і вона бачить Христа й прагне Його.",
+    "text": [
+     "Ісус сказав Никодимові, шанованому релігійному вчителеві, що він мусить народитися згори. Ніхто не влаштовує власного народження, воно з нами стається. Через Єзекіїля Бог обіцяв забрати кам’яне серце й дати живе.",
+     "Євангеліє чують багато людей. Коли разом із ним усередині кличе Дух, людина, якій було байдуже до Бога, перестає бути байдужою і приходить до Христа вільно й радо. Богослови називають це «дієвим покликанням» і «відродженням»."
+    ],
+    "misunderstanding": [
+     "«Народитися згори — це пережити сильні емоції».",
+     "Дехто пам’ятає навіть годину, а дехто ні. Ознака нового народження — нове життя: довіра до Христа, жаль за гріх, любов до Бога і Його народу."
+    ],
+    "why": "Для Бога немає надто твердих сердець. Можна й далі молитися за людину, на яку ти вже майже не маєш надії.",
+    "differ": "Реформатські християни навчають, що спершу приходить нове народження, а з нього виростає віра. Багато інших протестантів кажуть, що людина спершу вірить, а тоді народжується згори. Православна й Католицька церкви пов’язують нове народження з хрещенням.",
+    "ask": [
+     "Як ти думаєш, чому Ісус вибрав саме образ народження?",
+     "Які ознаки нового життя варто шукати в собі?"
+    ],
+    "key": "Івана 3:3",
+    "read": [
+     "Єзекіїля 36:25–27",
+     "Івана 3:1–8",
+     "Ефесян 2:4–5",
+     "Тита 3:5",
+     "1 Петра 1:23"
+    ]
+   }
+  },
+  {
+   "id": "faith",
+   "group": "salvation",
+   "label": "prot",
+   "rests_on": [
+    "cross",
+    "resurrection",
+    "new-birth"
+   ],
+   "key_verse": "Mark.1.15",
+   "read": [
+    "Luke.15.11-24",
+    "Luke.18.9-14",
+    "Acts.20.21",
+    "2Cor.7.10",
+    "Eph.2.8-10",
+    "Jas.2.14-19"
+   ],
+   "westminster_shorter": [
+    85,
+    86,
+    87
+   ],
+   "baptist_1695": [
+    90,
+    91,
+    92
+   ],
+   "glossary": [
+    "faith",
+    "repentance",
+    "conversion",
+    "to-believe"
+   ],
+   "en": {
+    "title": "Faith and repentance",
+    "summary": "Faith is trusting Jesus Christ alone to save you. Repentance is turning from sin to God. They always come together.",
+    "text": [
+     "Faith includes knowing who Jesus is and agreeing that it is true, but the devil knows that much (James 2:19). Real faith leans its whole weight on Him, as you do when you sit down on a chair.",
+     "Repentance is more than feeling bad. It is seeing sin as God sees it, being sorry for it, and turning around with the honest wish to live a new way. If you turn towards Christ, you turn your back on sin in the same movement."
+    ],
+    "misunderstanding": [
+     "“My faith is too weak to save me.”",
+     "Faith doesn’t save by its strength. Christ saves, and a weak hand can hold a strong Saviour."
+    ],
+    "why": "Nothing has to be fixed first. Come as you are, tell God the truth about your sin, and trust His Son. He receives everyone who comes this way.",
+    "differ": "",
+    "ask": [
+     "What is the difference between knowing about Jesus and trusting Him?",
+     "What would you have to turn away from in order to follow Him?"
+    ],
+    "key": "Mark 1:15",
+    "read": [
+     "Luke 15:11–24",
+     "Luke 18:9–14",
+     "Acts 20:21",
+     "2 Corinthians 7:10",
+     "Ephesians 2:8–10",
+     "James 2:14–19"
+    ]
+   },
+   "uk": {
+    "title": "Віра і покаяння",
+    "summary": "Віра — це довіряти своє спасіння лише Ісусові Христу. Покаяння — це відвернутися від гріха до Бога. Вони завжди йдуть разом.",
+    "text": [
+     "Віра — це знати, хто такий Ісус, і погоджуватися, що це правда. Але стільки знає і диявол (Якова 2:19). Справжня віра спирається на Нього всією вагою, як ми спираємося на стілець, коли сідаємо.",
+     "Покаяння — це більше, ніж погано почуватися. Це побачити гріх так, як його бачить Бог, пошкодувати про нього й повернути в інший бік зі щирим бажанням жити по-новому. Хто повертається до Христа, той цим самим рухом стає спиною до гріха."
+    ],
+    "misunderstanding": [
+     "«Моя віра заслабка, щоб мене спасти».",
+     "Спасає не сила віри. Спасає Христос, і навіть слабка рука може триматися за сильного Спасителя."
+    ],
+    "why": "Не треба спершу щось у собі полагодити. Приходь, як є, скажи Богові правду про свій гріх і довірся Його Синові. Він приймає кожного, хто приходить так.",
+    "differ": "",
+    "ask": [
+     "Чим знати про Ісуса відрізняється від того, щоб довіряти Йому?",
+     "Від чого тобі довелося б відвернутися, щоб іти за Ним?"
+    ],
+    "key": "Марка 1:15",
+    "read": [
+     "Луки 15:11–24",
+     "Луки 18:9–14",
+     "Дії 20:21",
+     "2 Коринтян 7:10",
+     "Ефесян 2:8–10",
+     "Якова 2:14–19"
+    ]
+   }
+  },
+  {
+   "id": "justification",
+   "group": "salvation",
+   "label": "prot",
+   "rests_on": [
+    "cross",
+    "faith"
+   ],
+   "key_verse": "Rom.3.28",
+   "read": [
+    "Gen.15.6",
+    "Luke.18.9-14",
+    "Rom.4.4-8",
+    "Rom.5.1",
+    "Gal.2.16",
+    "Phil.3.8-9"
+   ],
+   "westminster_shorter": [
+    33
+   ],
+   "baptist_1695": [
+    36
+   ],
+   "glossary": [
+    "justification",
+    "imputation",
+    "righteousness",
+    "grace",
+    "forgiveness"
+   ],
+   "en": {
+    "title": "Justification",
+    "summary": "God declares a sinner righteous, because of what Christ did, the moment that person trusts in Him.",
+    "text": [
+     "“To justify” is a courtroom word. The judge doesn’t make the accused a better person. He announces the verdict. God can say “righteous” about a guilty person because two things were exchanged: our sin was counted to Christ, and His perfect obedience is counted to us (2 Corinthians 5:21).",
+     "This is a gift. It comes by faith alone, without any payment from us. Good works follow, as fruit follows life, but they are never the reason for the verdict."
+    ],
+    "misunderstanding": [
+     "“If I’m accepted for free, I can live as I like.”",
+     "The faith that receives Christ never stays alone. Whoever receives Him begins to love what He loves (Romans 6:1–2; James 2:17)."
+    ],
+    "why": "If you trust in Christ, God’s verdict on you doesn’t go up and down with your week. On a bad day you can still come to Him.",
+    "differ": "This question divided the Western church in the 16th century. The Roman Catholic Church teaches that God justifies by making a person inwardly righteous, and that this can grow through good works. The Orthodox Church speaks more of being healed and made like God than of a verdict.",
+    "ask": [
+     "On what do you usually base your hope that God accepts you?",
+     "How is a verdict different from an improvement?"
+    ],
+    "key": "Romans 3:28",
+    "read": [
+     "Genesis 15:6",
+     "Luke 18:9–14",
+     "Romans 4:4–8",
+     "Romans 5:1",
+     "Galatians 2:16",
+     "Philippians 3:8–9"
+    ]
+   },
+   "uk": {
+    "title": "Виправдання",
+    "summary": "Бог оголошує грішника праведним завдяки тому, що зробив Христос, у ту мить, коли людина довіряється Йому.",
+    "text": [
+     "«Виправдати» — слово із суду. Суддя не робить підсудного кращою людиною. Він оголошує вирок. Бог може сказати «праведний» про винну людину, бо відбувся обмін: наш гріх зараховано Христу, а Його досконалий послух зараховано нам (2 Коринтян 5:21).",
+     "Це дар. Його отримують самою лише вірою, без жодної плати з нашого боку. Добрі діла приходять слідом, як плід приходить від життя, але вони ніколи не є причиною вироку."
+    ],
+    "misunderstanding": [
+     "«Якщо мене прийнято задарма, можна жити як завгодно».",
+     "Віра, яка приймає Христа, ніколи не лишається сама. Хто приймає Його, той починає любити те, що любить Він (Римлян 6:1–2; Якова 2:17)."
+    ],
+    "why": "Якщо ти довіряєш Христу, Божий вирок про тебе не залежить від того, який у тебе тиждень. Навіть у поганий день можна йти до Нього.",
+    "differ": "У XVI столітті це питання розділило Західну церкву. Римо-католицька церква навчає, що Бог виправдовує людину, роблячи її внутрішньо праведною, і що це може зростати через добрі діла. Православна церква говорить більше про зцілення й уподібнення до Бога, ніж про вирок.",
+    "ask": [
+     "На чому ти зазвичай будуєш надію, що Бог тебе приймає?",
+     "Чим вирок відрізняється від покращення?"
+    ],
+    "key": "Римлян 3:28",
+    "read": [
+     "Буття 15:6",
+     "Луки 18:9–14",
+     "Римлян 4:4–8",
+     "Римлян 5:1",
+     "Галатів 2:16",
+     "Филип’ян 3:8–9"
+    ]
+   }
+  },
+  {
+   "id": "union",
+   "group": "salvation",
+   "label": "all",
+   "rests_on": [
+    "spirit",
+    "faith",
+    "resurrection"
+   ],
+   "key_verse": "Gal.2.20",
+   "read": [
+    "John.15.1-5",
+    "Rom.6.3-11",
+    "Eph.1.3-14",
+    "Col.3.1-4"
+   ],
+   "westminster_shorter": [
+    30,
+    36
+   ],
+   "baptist_1695": [
+    33,
+    39
+   ],
+   "glossary": [
+    "union-with-christ",
+    "in-christ",
+    "to-abide-in-christ",
+    "body-of-christ"
+   ],
+   "en": {
+    "title": "Union with Christ",
+    "summary": "By the Spirit and through faith a believer is joined to Christ, and everything that Christ won belongs to us in Him.",
+    "text": [
+     "Paul uses the words “in Christ” and “in Him” again and again. He means a real, spiritual bond. Jesus compared it to a vine and its branches: the life of the vine flows into the branch.",
+     "God doesn’t hand out forgiveness, adoption and new life as separate parcels. He gives us His Son, and all of this comes with Him. We died with Him, we were raised with Him, and our future is tied to His."
+    ],
+    "misunderstanding": [
+     "“Union with Christ means that we become divine or lose ourselves.”",
+     "We stay ourselves, and He remains God. The branch does not turn into the vine, but it lives from it."
+    ],
+    "why": "You are not trying to get closer to a distant teacher. If you trust in Him, He is nearer than your failures, and no one can separate you.",
+    "differ": "The Orthodox and Catholic churches also speak of union with Christ and tie it closely to the sacraments. The Orthodox describe it as becoming like God by grace. Protestants stress that the Spirit joins us to Christ through faith.",
+    "ask": [
+     "What happens to a branch that is cut off, and what does that say about us?",
+     "Which of the gifts we have “in Him” (Ephesians 1:3–14) matters most to you now?"
+    ],
+    "key": "Galatians 2:20",
+    "read": [
+     "John 15:1–5",
+     "Romans 6:3–11",
+     "Ephesians 1:3–14",
+     "Colossians 3:1–4"
+    ]
+   },
+   "uk": {
+    "title": "Єднання з Христом",
+    "summary": "Духом і через віру Бог з’єднує людину з Христом, і все, що здобув Христос, стає нашим у Ньому.",
+    "text": [
+     "Павло знову і знову вживає слова «у Христі» й «у Ньому». Він має на увазі справжній духовний зв’язок. Ісус порівняв його з виноградною лозою та гілками: життя лози тече в гілку.",
+     "Бог не роздає прощення, усиновлення й нове життя окремими пакунками. Він дає нам Свого Сина, і все це приходить разом із Ним. Ми померли з Ним, воскресли з Ним, і наше майбутнє пов’язане з Його майбутнім."
+    ],
+    "misunderstanding": [
+     "«Єднання з Христом означає, що ми стаємо божественними або втрачаємо себе».",
+     "Ми лишаємося собою, а Він лишається Богом. Гілка не перетворюється на лозу, але живе від неї."
+    ],
+    "why": "Це не спроба наблизитися до далекого вчителя. Якщо ти довіряєш Йому, Він ближчий, ніж твої невдачі, і ніхто вас не розлучить.",
+    "differ": "Православна й Католицька церкви теж говорять про єднання з Христом і тісно пов’язують його з таїнствами. Православні описують його як уподібнення до Бога з благодаті. Протестанти наголошують, що з Христом нас з’єднує Дух через віру.",
+    "ask": [
+     "Що стається з відрізаною гілкою і що це каже про нас?",
+     "Який із дарів, що ми маємо «в Ньому» (Ефесян 1:3–14), зараз для тебе найдорожчий?"
+    ],
+    "key": "Галатів 2:20",
+    "read": [
+     "Івана 15:1–5",
+     "Римлян 6:3–11",
+     "Ефесян 1:3–14",
+     "Колосян 3:1–4"
+    ]
+   }
+  },
+  {
+   "id": "adoption",
+   "group": "salvation",
+   "label": "all",
+   "rests_on": [
+    "justification",
+    "union"
+   ],
+   "key_verse": "John.1.12",
+   "read": [
+    "Matt.6.9",
+    "Rom.8.14-17",
+    "Gal.4.4-7",
+    "Heb.12.5-11",
+    "1John.3.1-2"
+   ],
+   "westminster_shorter": [
+    34
+   ],
+   "baptist_1695": [
+    37
+   ],
+   "glossary": [
+    "adoption",
+    "child-of-god",
+    "inheritance",
+    "heavenly-father"
+   ],
+   "en": {
+    "title": "Adoption",
+    "summary": "God takes forgiven people into His family, gives them the rights of children and calls them His sons and daughters.",
+    "text": [
+     "A judge may set a person free and never see them again. God does more. He brings the one He has forgiven home. The Spirit teaches us to call Him “Father”, and we become heirs together with Christ.",
+     "Children are also brought up. God corrects those He loves, and not to push them away. It is how He makes us grow (Hebrews 12:6)."
+    ],
+    "misunderstanding": [
+     "“All people are God’s children.”",
+     "All people are created by God and precious to Him. But the Bible says that the right to become children of God is given to those who receive Christ (John 1:12)."
+    ],
+    "why": "Perhaps your own father was cruel, or absent, or is gone. God is not a bigger copy of him. If you trust in Christ, you have a Father who doesn’t leave.",
+    "differ": "The Orthodox and Catholic churches also teach that believers become children of God, but they say that this happens in baptism. Protestants teach that it happens when a person receives Christ by faith.",
+    "ask": [
+     "What does the word “father” bring to your mind?",
+     "How would you pray if you were sure that you were speaking to a loving Father?"
+    ],
+    "key": "John 1:12",
+    "read": [
+     "Matthew 6:9",
+     "Romans 8:14–17",
+     "Galatians 4:4–7",
+     "Hebrews 12:5–11",
+     "1 John 3:1–2"
+    ]
+   },
+   "uk": {
+    "title": "Усиновлення",
+    "summary": "Бог приймає прощених людей у Свою родину, дає їм права дітей і називає Своїми синами й дочками.",
+    "text": [
+     "Суддя може відпустити людину й більше ніколи її не побачити. Бог робить більше. Він веде прощену людину додому. Дух навчає нас називати Його Отцем, і ми стаємо спадкоємцями разом із Христом.",
+     "Дітей також виховують. Кого Бог любить, тих Він і виправляє, але не для того, щоб відштовхнути. Так Він допомагає нам зростати (Євреїв 12:6)."
+    ],
+    "misunderstanding": [
+     "«Усі люди — Божі діти».",
+     "Усіх людей створив Бог, і всі вони для Нього цінні. Але Біблія каже, що право стати Божими дітьми дано тим, хто прийняв Христа (Івана 1:12)."
+    ],
+    "why": "Можливо, твій батько був жорстоким, далеким або його вже немає. Бог — не його збільшена копія. Якщо ти довіряєш Христу, ти маєш Отця, Який не покидає.",
+    "differ": "Православна й Католицька церкви теж навчають, що віруючі стають Божими дітьми, але кажуть, що це стається в хрещенні. Протестанти навчають, що це стається тоді, коли людина вірою приймає Христа.",
+    "ask": [
+     "Що спадає тобі на думку від слова «батько»?",
+     "Як звучала б твоя молитва, якби в тебе була певність, що ти говориш із люблячим Отцем?"
+    ],
+    "key": "Івана 1:12",
+    "read": [
+     "Матвія 6:9",
+     "Римлян 8:14–17",
+     "Галатів 4:4–7",
+     "Євреїв 12:5–11",
+     "1 Івана 3:1–2"
+    ]
+   }
+  },
+  {
+   "id": "sanctification",
+   "group": "salvation",
+   "label": "prot",
+   "rests_on": [
+    "justification",
+    "union",
+    "spirit"
+   ],
+   "key_verse": "Phil.2.13",
+   "read": [
+    "Rom.6.11-14",
+    "Gal.5.16-25",
+    "Titus.2.11-14",
+    "Heb.12.14",
+    "1John.1.8-9"
+   ],
+   "westminster_shorter": [
+    35
+   ],
+   "baptist_1695": [
+    38
+   ],
+   "glossary": [
+    "sanctification",
+    "spiritual-growth",
+    "good-works",
+    "holy"
+   ],
+   "en": {
+    "title": "Growing in holiness",
+    "summary": "God’s Spirit makes believers more and more like Christ, and they work at it because He is at work in them.",
+    "text": [
+     "Justification is a verdict given in a moment. Sanctification is growth that lasts a lifetime. God changes what we love, and we learn to say no to sin and yes to what is good.",
+     "He uses ordinary things: the Bible, prayer, the church, work, even trouble. Progress is often slow. The struggle itself is a sign of life, because dead people don’t fight."
+    ],
+    "misunderstanding": [
+     "“A real Christian no longer sins.”",
+     "John writes to believers: if we say that we have no sin, we deceive ourselves. If we confess our sins, God forgives us (1 John 1:8–9)."
+    ],
+    "why": "You can be honest about your sin without despair, and take one step today. God finishes what He starts.",
+    "differ": "Some Christians teach that a believer can become free from all conscious sin in this life. Reformed Christians believe that this will come only when we see Christ.",
+    "ask": [
+     "Where have you seen even a small change in yourself or in someone else?",
+     "What one step against a sin you know could you take this week?"
+    ],
+    "key": "Philippians 2:13",
+    "read": [
+     "Romans 6:11–14",
+     "Galatians 5:16–25",
+     "Titus 2:11–14",
+     "Hebrews 12:14",
+     "1 John 1:8–9"
+    ]
+   },
+   "uk": {
+    "title": "Освячення",
+    "summary": "Божий Дух робить віруючих дедалі більше схожими на Христа, і вони трудяться над цим, бо в них діє Він.",
+    "text": [
+     "Виправдання — це вирок, оголошений в одну мить. Освячення — це зростання, яке триває все життя. Бог змінює те, що ми любимо, і ми вчимося казати «ні» гріху і «так» добру.",
+     "Він діє через звичайні речі: Біблію, молитву, церкву, працю і навіть труднощі. Поступ часто повільний. Сама боротьба — ознака життя, бо мертві не борються."
+    ],
+    "misunderstanding": [
+     "«Справжній християнин більше не грішить».",
+     "Іван пише віруючим: якщо кажемо, що не маємо гріха, то обманюємо себе. А якщо визнаємо гріхи, Бог прощає нам (1 Івана 1:8–9)."
+    ],
+    "why": "Можна чесно говорити про свій гріх без відчаю і зробити сьогодні один крок. Бог закінчує те, що починає.",
+    "differ": "Дехто з християн навчає, що віруючий може вже в цьому житті звільнитися від усякого свідомого гріха. Реформатські християни вірять, що це станеться аж тоді, коли ми побачимо Христа.",
+    "ask": [
+     "Де ти бачиш хоча б малу зміну в собі чи в комусь іншому?",
+     "Який один крок проти відомого тобі гріха можна зробити цього тижня?"
+    ],
+    "key": "Филип’ян 2:13",
+    "read": [
+     "Римлян 6:11–14",
+     "Галатів 5:16–25",
+     "Тита 2:11–14",
+     "Євреїв 12:14",
+     "1 Івана 1:8–9"
+    ]
+   }
+  },
+  {
+   "id": "perseverance",
+   "group": "salvation",
+   "label": "ref",
+   "rests_on": [
+    "election",
+    "union",
+    "justification"
+   ],
+   "key_verse": "Phil.1.6",
+   "read": [
+    "John.10.27-30",
+    "Rom.8.28-39",
+    "Heb.3.12-14",
+    "1Pet.1.3-5",
+    "1John.2.19"
+   ],
+   "westminster_shorter": [
+    36
+   ],
+   "baptist_1695": [
+    39
+   ],
+   "glossary": [
+    "perseverance-of-the-saints",
+    "assurance-of-salvation",
+    "endurance",
+    "falling-away"
+   ],
+   "en": {
+    "title": "God keeps His people",
+    "summary": "Everyone whom God has truly saved He will keep to the end, and they will go on believing.",
+    "text": [
+     "Jesus says that no one can snatch His sheep out of His hand (John 10:28). Believers can fall badly, as Peter did, and lose their joy. But God brings them back.",
+     "He keeps us through faith, not without it. That is why the Bible also warns us not to turn away. God uses those warnings, together with His promises and other Christians, to hold us."
+    ],
+    "misunderstanding": [
+     "“I prayed a prayer once, so it doesn’t matter how I live.”",
+     "Those who turn away for good show that they never truly belonged to Christ (1 John 2:19). Assurance rests on Christ and goes together with a life that follows Him."
+    ],
+    "why": "Your safety doesn’t depend on how tightly you hold God, but on how tightly He holds you.",
+    "differ": "Reformed Christians hold this teaching, and so do many Baptists. Other Christians believe that a person who has truly believed can later lose salvation.",
+    "ask": [
+     "What makes you doubt that God will keep you?",
+     "Who helps you go on believing, and whom could you help?"
+    ],
+    "key": "Philippians 1:6",
+    "read": [
+     "John 10:27–30",
+     "Romans 8:28–39",
+     "Hebrews 3:12–14",
+     "1 Peter 1:3–5",
+     "1 John 2:19"
+    ]
+   },
+   "uk": {
+    "title": "Бог зберігає Своїх",
+    "summary": "Кожного, кого Бог справді спас, Він збереже до кінця, і ця людина й далі віритиме.",
+    "text": [
+     "Ісус каже, що ніхто не вихопить Його овець із Його руки (Івана 10:28). Віруючі можуть тяжко впасти, як Петро, і втратити радість. Але Бог повертає їх.",
+     "Він береже нас через віру, а не без неї. Тому Біблія і застерігає нас не відступати. Цими застереженнями, а ще обітницями й іншими християнами Бог тримає нас."
+    ],
+    "misunderstanding": [
+     "«Молитва покаяння в мене вже була, тож неважливо, як я живу».",
+     "Хто відвернувся назавжди, той показав, що ніколи по-справжньому не належав Христу (1 Івана 2:19). Впевненість спирається на Христа і йде разом із життям, у якому людина йде за Ним."
+    ],
+    "why": "Твоя безпека залежить не від того, як міцно ти тримаєшся за Бога, а від того, як міцно Він тримає тебе.",
+    "differ": "Цього навчають реформатські християни й багато баптистів. Інші християни вірять, що людина, яка справді повірила, може згодом втратити спасіння.",
+    "ask": [
+     "Що змушує тебе сумніватися, що Бог тебе збереже?",
+     "Хто допомагає тобі вірити далі й кому можеш допомогти ти?"
+    ],
+    "key": "Филип’ян 1:6",
+    "read": [
+     "Івана 10:27–30",
+     "Римлян 8:28–39",
+     "Євреїв 3:12–14",
+     "1 Петра 1:3–5",
+     "1 Івана 2:19"
+    ]
+   }
+  },
+  {
+   "id": "church",
+   "group": "church",
+   "label": "prot",
+   "rests_on": [
+    "union",
+    "spirit",
+    "scripture"
+   ],
+   "key_verse": "Acts.2.42",
+   "read": [
+    "Matt.16.18",
+    "1Cor.12.12-27",
+    "Eph.4.11-16",
+    "1Tim.3.1-13",
+    "Heb.10.24-25"
+   ],
+   "westminster_shorter": [
+    88
+   ],
+   "baptist_1695": [
+    93
+   ],
+   "glossary": [
+    "church",
+    "body-of-christ",
+    "fellowship",
+    "elder",
+    "church-discipline"
+   ],
+   "en": {
+    "title": "The church",
+    "summary": "The church is all who belong to Christ, and it becomes visible in local churches that hear His Word and live as His family.",
+    "text": [
+     "The church isn’t a building or a business. Christ is its head, and believers are its members, as in a body. In the book of Acts they learned together, prayed, ate and shared what they had.",
+     "A healthy local church preaches the Bible faithfully, practises baptism and the Lord’s Supper, and lovingly corrects those who go on sinning. Elders (also called pastors) lead it, and deacons serve its practical needs. No leader may take the place of Christ."
+    ],
+    "misunderstanding": [
+     "“I believe in God, but I don’t need a church.”",
+     "The New Testament tells believers to love, forgive, teach and carry one another. You can’t do that alone (Hebrews 10:24–25)."
+    ],
+    "why": "You need people who know your name and will notice when you are gone, and someone there needs you.",
+    "differ": "The Orthodox and Catholic churches trace the church’s authority through bishops who follow the apostles. Protestants look first at whether a church keeps the apostles’ teaching. Churches also differ about women as pastors. This page holds that the office of elder is given to qualified men (1 Timothy 2:12; 3:1–2), while many other kinds of service are open to women and men.",
+    "ask": [
+     "What have good or bad experiences taught you to expect from a church?",
+     "What could you give to a church, and not only receive?"
+    ],
+    "key": "Acts 2:42",
+    "read": [
+     "Matthew 16:18",
+     "1 Corinthians 12:12–27",
+     "Ephesians 4:11–16",
+     "1 Timothy 3:1–13",
+     "Hebrews 10:24–25"
+    ]
+   },
+   "uk": {
+    "title": "Церква",
+    "summary": "Церква — це всі, хто належить Христу. Її видно в місцевих громадах, які слухають Його Слово й живуть як Його родина.",
+    "text": [
+     "Церква — не будівля і не бізнес. Її Голова — Христос, а віруючі — члени одного тіла. У Книзі Дій вони разом навчалися, молилися, їли й ділилися тим, що мали.",
+     "Здорова місцева церква вірно проповідує Біблію, звершує хрещення і Господню Вечерю та з любов’ю виправляє тих, хто далі живе в гріху. Її ведуть пресвітери (їх називають і пасторами), а диякони дбають про практичні потреби. Жоден служитель не може стати на місце Христа."
+    ],
+    "misunderstanding": [
+     "«Я вірю в Бога, але церква мені не потрібна».",
+     "Новий Заповіт каже віруючим любити, прощати, навчати й підтримувати одне одного. Наодинці це неможливо (Євреїв 10:24–25)."
+    ],
+    "why": "Тобі потрібні люди, які знають твоє ім’я і помітять, якщо тебе немає. І комусь там потрібна твоя допомога.",
+    "differ": "Православна й Католицька церкви виводять владу церкви через єпископів, наступників апостолів. Протестанти насамперед дивляться, чи тримається церква навчання апостолів. Церкви також по-різному ставляться до жінок-пасторів. Ця сторінка тримається того, що служіння пресвітера доручено чоловікам, які відповідають біблійним вимогам (1 Тимофія 2:12; 3:1–2), а багато інших служінь відкрито і жінкам, і чоловікам.",
+    "ask": [
+     "Чого ти очікуєш від церкви через свій досвід, добрий чи поганий?",
+     "Що ти можеш дати церкві, а не лише отримати?"
+    ],
+    "key": "Дії 2:42",
+    "read": [
+     "Матвія 16:18",
+     "1 Коринтян 12:12–27",
+     "Ефесян 4:11–16",
+     "1 Тимофія 3:1–13",
+     "Євреїв 10:24–25"
+    ]
+   }
+  },
+  {
+   "id": "baptism",
+   "group": "church",
+   "label": "diff",
+   "rests_on": [
+    "union",
+    "faith",
+    "church"
+   ],
+   "key_verse": "Rom.6.4",
+   "read": [
+    "Matt.28.19-20",
+    "Acts.2.38-41",
+    "Acts.8.35-38",
+    "Col.2.12",
+    "1Pet.3.21"
+   ],
+   "westminster_shorter": [
+    94,
+    95
+   ],
+   "baptist_1695": [
+    97,
+    98,
+    99,
+    100,
+    101
+   ],
+   "glossary": [
+    "baptism",
+    "ordinance-sacrament",
+    "new-believer"
+   ],
+   "en": {
+    "title": "Baptism",
+    "summary": "Baptism in water, in the name of the Father, the Son and the Holy Spirit, is the sign that a person belongs to Christ and has begun a new life with Him.",
+    "text": [
+     "Jesus commanded it for all His disciples. Going under the water shows death and burial with Christ, and coming up shows new life. It is also a public step: a person says before the church and the world, “I belong to Jesus.”",
+     "Water doesn’t wash away sin. Christ does, and we receive Him by faith. The criminal on the cross next to Jesus was never baptized, and Jesus promised him paradise (Luke 23:43). But a believer who can be baptized should not put it off."
+    ],
+    "misunderstanding": [
+     "“I was baptized as a baby, so I must be a Christian.”",
+     "A ceremony can’t replace faith. Ask whether you trust in Christ today."
+    ],
+    "why": "On days of doubt you can look back at your baptism and remember what it points to: Christ died and rose, and those who trust Him share in both.",
+    "differ": "This page holds that baptism is for people who already believe, as the Baptist Catechism says. Presbyterian and Reformed churches also baptize the children of believers, as a sign of God’s covenant. The Orthodox and Catholic churches teach that in baptism God gives the new birth itself.",
+    "ask": [
+     "What does going under the water and coming up again show?",
+     "What might keep a believer from being baptized?"
+    ],
+    "key": "Romans 6:4",
+    "read": [
+     "Matthew 28:19–20",
+     "Acts 2:38–41",
+     "Acts 8:35–38",
+     "Colossians 2:12",
+     "1 Peter 3:21"
+    ]
+   },
+   "uk": {
+    "title": "Хрещення",
+    "summary": "Хрещення у воді в ім’я Отця, і Сина, і Святого Духа — це знак того, що людина належить Христу й почала з Ним нове життя.",
+    "text": [
+     "Ісус заповів його всім Своїм учням. Занурення у воду показує смерть і поховання з Христом, а вихід із води — нове життя. Це також прилюдний крок: людина каже перед церквою і світом: «Я належу Ісусові».",
+     "Вода не змиває гріха. Це робить Христос, а приймаємо ми Його вірою. Злочинця на хресті поруч з Ісусом ніхто не хрестив, але Ісус пообіцяв йому рай (Луки 23:43). Проте віруючому, який може охреститися, не варто відкладати."
+    ],
+    "misunderstanding": [
+     "«Мене хрестили немовлям, отже, я християнин».",
+     "Обряд не замінить віри. Запитай себе, чи довіряєш ти Христу сьогодні."
+    ],
+    "why": "У дні сумнівів можна згадати своє хрещення і те, на що воно вказує: Христос помер і воскрес, і ті, хто довіряє Йому, мають участь і в тому, і в тому.",
+    "differ": "Ця сторінка тримається того, що хрещення — для тих, хто вже вірить, як каже Баптистський катехизис. Пресвітеріанські й реформатські церкви хрестять також дітей віруючих як знак Божого заповіту. Православна й Католицька церкви навчають, що в хрещенні Бог дає саме нове народження.",
+    "ask": [
+     "Що показують занурення у воду й вихід із неї?",
+     "Що може стримувати віруючого від хрещення?"
+    ],
+    "key": "Римлян 6:4",
+    "read": [
+     "Матвія 28:19–20",
+     "Дії 2:38–41",
+     "Дії 8:35–38",
+     "Колосян 2:12",
+     "1 Петра 3:21"
+    ]
+   }
+  },
+  {
+   "id": "supper",
+   "group": "church",
+   "label": "diff",
+   "rests_on": [
+    "cross",
+    "covenants",
+    "church"
+   ],
+   "key_verse": "1Cor.11.26",
+   "read": [
+    "Matt.26.26-29",
+    "1Cor.10.16-17",
+    "1Cor.11.23-29"
+   ],
+   "westminster_shorter": [
+    96,
+    97
+   ],
+   "baptist_1695": [
+    102,
+    103,
+    104
+   ],
+   "glossary": [
+    "lords-supper",
+    "breaking-of-bread",
+    "new-testament",
+    "fellowship"
+   ],
+   "en": {
+    "title": "The Lord’s Supper",
+    "summary": "In the Lord’s Supper believers eat bread and drink the cup to remember Christ’s death, to receive strength from Him by faith and to look forward to His return.",
+    "text": [
+     "Jesus gave this meal on the night before He died. The bread points to His body and the cup to His blood. It preaches the gospel without a sermon: He gave Himself for His people.",
+     "It is for believers, and Paul tells each one to examine himself first (1 Corinthians 11:28). That doesn’t mean being good enough to come. It means coming honestly, turning from sin and trusting Christ. We also eat it together, as one body."
+    ],
+    "misunderstanding": [
+     "“Each time, Christ is sacrificed again.”",
+     "His sacrifice happened once and is complete (Hebrews 10:12–14). At the table we receive and remember. We don’t repeat it."
+    ],
+    "why": "Faith gets tired. God knows this, and He gave us something to touch and taste, so that we remember.",
+    "differ": "The Orthodox and Catholic churches teach that the bread and wine become the body and blood of Christ. Lutherans say that His body and blood are truly present with them. The Reformed say that He is present spiritually and that we receive Him by faith. Many evangelicals see mainly a remembrance. This page follows the Reformed view.",
+    "ask": [
+     "Why do you think Jesus gave us a meal and not only words?",
+     "How could you prepare for the Lord’s Supper?"
+    ],
+    "key": "1 Corinthians 11:26",
+    "read": [
+     "Matthew 26:26–29",
+     "1 Corinthians 10:16–17",
+     "1 Corinthians 11:23–29"
+    ]
+   },
+   "uk": {
+    "title": "Господня Вечеря",
+    "summary": "На Господній Вечері віруючі їдять хліб і п’ють із чаші, щоб згадувати смерть Христа, вірою отримувати від Нього силу й чекати Його повернення.",
+    "text": [
+     "Ісус дав цю вечерю в ніч перед смертю. Хліб вказує на Його тіло, а чаша — на Його кров. Вона проповідує Євангеліє навіть без слів: Христос віддав Себе за Свій народ.",
+     "Вона для віруючих, і Павло каже кожному спершу перевірити себе (1 Коринтян 11:28). Це не означає бути досить добрим, щоб прийти. Це означає приходити чесно, відвертаючись від гріха й довіряючи Христу. І їмо ми її разом, як одне тіло."
+    ],
+    "misunderstanding": [
+     "«Щоразу Христа знову приносять у жертву».",
+     "Його жертва відбулася один раз, і вона досконала (Євреїв 10:12–14). За столом ми приймаємо і згадуємо, а не повторюємо її."
+    ],
+    "why": "Віра втомлюється. Бог це знає і дав нам те, чого можна торкнутися й скуштувати, щоб ми пам’ятали.",
+    "differ": "Православна й Католицька церкви навчають, що хліб і вино стають тілом і кров’ю Христа. Лютерани кажуть, що Його тіло і кров справді присутні разом із ними. Реформатські християни кажуть, що Христос присутній духовно і ми приймаємо Його вірою. Багато євангельських християн бачать у Вечері передусім спомин. Ця сторінка дотримується реформатського погляду.",
+    "ask": [
+     "Як ти думаєш, чому Ісус дав нам вечерю, а не лише слова?",
+     "Як можна приготуватися до Господньої Вечері?"
+    ],
+    "key": "1 Коринтян 11:26",
+    "read": [
+     "Матвія 26:26–29",
+     "1 Коринтян 10:16–17",
+     "1 Коринтян 11:23–29"
+    ]
+   }
+  },
+  {
+   "id": "law",
+   "group": "life",
+   "label": "prot",
+   "rests_on": [
+    "attributes",
+    "sin",
+    "justification"
+   ],
+   "key_verse": "1John.5.3",
+   "read": [
+    "Exod.20.1-17",
+    "Matt.5.17-20",
+    "Matt.22.37-40",
+    "Rom.3.20",
+    "Rom.13.8-10"
+   ],
+   "westminster_shorter": [
+    39,
+    40,
+    41,
+    42,
+    82
+   ],
+   "baptist_1695": [
+    44,
+    45,
+    46,
+    47,
+    87
+   ],
+   "glossary": [
+    "law",
+    "ten-commandments",
+    "obedience",
+    "legalism"
+   ],
+   "en": {
+    "title": "God’s law",
+    "summary": "God’s law shows what He is like, exposes our sin and teaches forgiven people how to love God and their neighbour.",
+    "text": [
+     "Jesus summed it up in two commands: love God with everything you are, and love your neighbour as yourself (Matthew 22:37–40). The Ten Commandments say what that love looks like.",
+     "The law works like a mirror. It shows the dirt but can’t wash it off, so it sends us to Christ. For those who are already forgiven it is also a lamp that shows how to please the Father. The sacrifices and temple rules of Israel pointed forward to Christ, and He has fulfilled them."
+    ],
+    "misunderstanding": [
+     "“If I keep the commandments, God will accept me.”",
+     "No one is accepted by God through keeping the law (Romans 3:20). We obey because Christ has made us God’s children, not in order to become them."
+    ],
+    "why": "God’s commands are not a cage. They describe the life we were made for, and they protect the people around us.",
+    "differ": "Christians differ on how the law given to Israel applies today, for example on the Sabbath and Sunday.",
+    "ask": [
+     "Which commandment shows you your own need most clearly?",
+     "What does obedience look like when it comes from love and not from fear?"
+    ],
+    "key": "1 John 5:3",
+    "read": [
+     "Exodus 20:1–17",
+     "Matthew 5:17–20",
+     "Matthew 22:37–40",
+     "Romans 3:20",
+     "Romans 13:8–10"
+    ]
+   },
+   "uk": {
+    "title": "Божий Закон",
+    "summary": "Божий Закон показує, який Бог, викриває наш гріх і вчить прощених людей любити Бога та ближнього.",
+    "text": [
+     "Ісус підсумував його двома заповідями: люби Бога всім, що в тебе є, і люби ближнього, як самого себе (Матвія 22:37–40). Десять Заповідей кажуть, який вигляд має ця любов.",
+     "Закон діє, як дзеркало. Він показує бруд, але змити його не може, тому посилає нас до Христа. А для тих, кого вже прощено, він ще й світильник, який показує, як догоджати Отцеві. Жертви й храмові правила Ізраїлю вказували на Христа, і Він їх сповнив."
+    ],
+    "misunderstanding": [
+     "«Якщо я виконую заповіді, Бог мене прийме».",
+     "Виконанням Закону ніхто не здобуде Божого прийняття (Римлян 3:20). Ми слухаємося, бо Христос уже зробив нас Божими дітьми, а не для того, щоб ними стати."
+    ],
+    "why": "Божі заповіді — не клітка. Вони описують життя, для якого нас створено, і захищають людей довкола нас.",
+    "differ": "Християни по-різному розуміють, як Закон, даний Ізраїлю, стосується нас сьогодні, наприклад щодо суботи й неділі.",
+    "ask": [
+     "Яка заповідь найясніше показує тобі власну потребу?",
+     "Який вигляд має послух, що йде від любові, а не від страху?"
+    ],
+    "key": "1 Івана 5:3",
+    "read": [
+     "Вихід 20:1–17",
+     "Матвія 5:17–20",
+     "Матвія 22:37–40",
+     "Римлян 3:20",
+     "Римлян 13:8–10"
+    ]
+   }
+  },
+  {
+   "id": "prayer",
+   "group": "life",
+   "label": "prot",
+   "rests_on": [
+    "adoption",
+    "offices",
+    "spirit"
+   ],
+   "key_verse": "Phil.4.6",
+   "read": [
+    "Matt.6.5-13",
+    "John.14.13-14",
+    "Rom.8.26-27",
+    "Heb.4.14-16",
+    "1John.5.14-15"
+   ],
+   "westminster_shorter": [
+    98,
+    99,
+    100
+   ],
+   "baptist_1695": [
+    105,
+    106,
+    107
+   ],
+   "glossary": [
+    "prayer",
+    "the-lords-prayer",
+    "confession-of-sin",
+    "thanksgiving"
+   ],
+   "en": {
+    "title": "Prayer",
+    "summary": "Prayer is speaking to God our Father, through Jesus Christ, with the help of the Holy Spirit.",
+    "text": [
+     "We can praise Him, confess our sins, thank Him and ask. Jesus gave us a pattern in the Lord’s Prayer: first God’s name, kingdom and will, and then our bread, our forgiveness and our protection.",
+     "We pray to God alone, because Christ is the one mediator who brings us to Him (1 Timothy 2:5). When we have no words, the Spirit prays for us (Romans 8:26). God hears His children every time, but He doesn’t always say yes, because He sees more than we do."
+    ],
+    "misunderstanding": [
+     "“You have to know the right words.”",
+     "The tax collector in Luke 18:13 said one short sentence, and God heard him."
+    ],
+    "why": "You can start now, in your own language, with what is on your heart. If you have never prayed, begin by asking God to show you who Christ is.",
+    "differ": "The Orthodox and Catholic churches also ask Mary and the saints to pray for them. Protestants don’t, because the Bible never teaches us to do so.",
+    "ask": [
+     "What usually stops you from praying?",
+     "Which part of the Lord’s Prayer do you most need today?"
+    ],
+    "key": "Philippians 4:6",
+    "read": [
+     "Matthew 6:5–13",
+     "John 14:13–14",
+     "Romans 8:26–27",
+     "Hebrews 4:14–16",
+     "1 John 5:14–15"
+    ]
+   },
+   "uk": {
+    "title": "Молитва",
+    "summary": "Молитва — це розмова з Богом, нашим Отцем, через Ісуса Христа, з допомогою Святого Духа.",
+    "text": [
+     "Ми можемо хвалити Його, визнавати свої гріхи, дякувати й просити. Ісус дав нам зразок, молитву «Отче наш»: спершу Боже ім’я, Царство й воля, а потім наш хліб, прощення і захист.",
+     "Ми молимося лише Богові, бо Христос — єдиний Посередник, Який приводить нас до Нього (1 Тимофія 2:5). Коли бракує слів, за нас молиться Дух (Римлян 8:26). Бог чує Своїх дітей щоразу, але не завжди каже «так», бо бачить більше, ніж ми."
+    ],
+    "misunderstanding": [
+     "«Треба знати правильні слова».",
+     "Митник у Луки 18:13 сказав одне коротке речення, і Бог його почув."
+    ],
+    "why": "Можна почати просто зараз, своєю мовою, з того, що на серці. Якщо це твоя перша молитва, попроси Бога показати тобі, хто такий Христос.",
+    "differ": "Православні й католики також просять Марію та святих молитися за них. Протестанти цього не роблять, бо Біблія ніде цього не навчає.",
+    "ask": [
+     "Що зазвичай заважає тобі молитися?",
+     "Яке прохання з молитви «Отче наш» тобі сьогодні найпотрібніше?"
+    ],
+    "key": "Филип’ян 4:6",
+    "read": [
+     "Матвія 6:5–13",
+     "Івана 14:13–14",
+     "Римлян 8:26–27",
+     "Євреїв 4:14–16",
+     "1 Івана 5:14–15"
+    ]
+   }
+  },
+  {
+   "id": "death",
+   "group": "last",
+   "label": "prot",
+   "rests_on": [
+    "sin",
+    "resurrection",
+    "union"
+   ],
+   "key_verse": "Luke.23.43",
+   "read": [
+    "Eccl.12.7",
+    "Luke.16.19-31",
+    "2Cor.5.6-9",
+    "Heb.9.27",
+    "1Cor.15.54-57"
+   ],
+   "westminster_shorter": [
+    37
+   ],
+   "baptist_1695": [
+    40,
+    42
+   ],
+   "glossary": [
+    "death",
+    "soul",
+    "comfort",
+    "eternal-life"
+   ],
+   "en": {
+    "title": "Death",
+    "summary": "At death the body returns to the earth, and the person goes on living: those who trust in Christ are with Him at once, and those who reject Him wait for judgment.",
+    "text": [
+     "Death is not natural or friendly. It came through sin, and the Bible calls it an enemy (1 Corinthians 15:26). Jesus Himself wept at the grave of His friend. Grief is not a lack of faith.",
+     "But Christ has died and risen, so for His people death can’t have the last word. Jesus told the dying man beside Him that he would be with Him that very day. The body rests until Christ raises it."
+    ],
+    "misunderstanding": [
+     "“The dead become angels, or their spirits can talk to us.”",
+     "People don’t turn into angels, and God forbids trying to contact the dead (Deuteronomy 18:10–12). We can take our grief to Him."
+    ],
+    "why": "Your life is in God’s hands, and every day of it is His gift. If you have lost someone, you may weep, and you may bring God the questions you can’t answer.",
+    "differ": "The Roman Catholic Church teaches that many of the saved are first cleansed in purgatory. The Orthodox Church prays for the dead. Protestants find neither in Scripture: Christ’s sacrifice cleanses completely, and faith belongs to this life (Hebrews 9:27).",
+    "ask": [
+     "How do people around you talk about death, or avoid it?",
+     "What comfort does Jesus’ promise in Luke 23:43 give, and to whom?"
+    ],
+    "key": "Luke 23:43",
+    "read": [
+     "Ecclesiastes 12:7",
+     "Luke 16:19–31",
+     "2 Corinthians 5:6–9",
+     "Hebrews 9:27",
+     "1 Corinthians 15:54–57"
+    ]
+   },
+   "uk": {
+    "title": "Смерть",
+    "summary": "Після смерті тіло повертається в землю, а людина живе далі: ті, хто довіряє Христу, одразу з Ним, а ті, хто Його відкидає, чекають суду.",
+    "text": [
+     "Смерть не природна і не дружня. Вона прийшла через гріх, і Біблія називає її ворогом (1 Коринтян 15:26). Сам Ісус плакав біля гробу Свого друга. Горе — це не брак віри.",
+     "Але Христос помер і воскрес, тому для Його народу смерть не може мати останнього слова. Ісус сказав чоловікові, який помирав поруч, що того ж дня він буде з Ним. А тіло спочиває, доки Христос його не воскресить."
+    ],
+    "misunderstanding": [
+     "«Померлі стають ангелами, або їхні духи можуть говорити з нами».",
+     "Люди не перетворюються на ангелів, а викликати померлих Бог забороняє (Повторення Закону 18:10–12). Своє горе ми можемо нести до Нього."
+    ],
+    "why": "Твоє життя в Божих руках, і кожен його день — Його дар. Якщо помер хтось близький, можна плакати і можна приносити Богові запитання, на які немає відповіді.",
+    "differ": "Римо-католицька церква навчає, що багато спасенних спершу очищуються в чистилищі. Православна церква молиться за померлих. Протестанти не знаходять у Писанні ні того, ні того: Христова жертва очищує повністю, а вірити можна лише в цьому житті (Євреїв 9:27).",
+    "ask": [
+     "Як люди довкола тебе говорять про смерть або уникають цієї теми?",
+     "Яку втіху дає обіцянка Ісуса в Луки 23:43 і кому саме?"
+    ],
+    "key": "Луки 23:43",
+    "read": [
+     "Екклезіяста 12:7",
+     "Луки 16:19–31",
+     "2 Коринтян 5:6–9",
+     "Євреїв 9:27",
+     "1 Коринтян 15:54–57"
+    ]
+   }
+  },
+  {
+   "id": "return",
+   "group": "last",
+   "label": "diff",
+   "rests_on": [
+    "resurrection",
+    "offices",
+    "covenants"
+   ],
+   "key_verse": "1Thess.4.16",
+   "read": [
+    "Matt.24.36-44",
+    "Acts.1.9-11",
+    "1Thess.4.13-18",
+    "Rev.19.11-16",
+    "Rev.20.1-6"
+   ],
+   "westminster_shorter": [
+    28,
+    38
+   ],
+   "baptist_1695": [
+    31,
+    41
+   ],
+   "glossary": [
+    "second-coming",
+    "rapture",
+    "great-tribulation",
+    "millennium",
+    "judgment-seat-of-christ"
+   ],
+   "en": {
+    "title": "Christ will return",
+    "summary": "Jesus Christ will come back in person, visibly and in glory, to raise the dead and to judge the world.",
+    "text": [
+     "He promised it, and the angels repeated it when He went up to heaven (Acts 1:11). All the ancient creeds confess it. Everyone will stand before Him, and nothing hidden will stay hidden.",
+     "No one knows the day (Matthew 24:36). The New Testament tells us about it so that we stay awake, live clean lives and comfort one another. It doesn’t tell us so that we can work out a date from the news."
+    ],
+    "misunderstanding": [
+     "“This war proves the date of the end.”",
+     "Jesus said that there would be wars and that this would not yet be the end (Matthew 24:6). Everyone who has named a date has been wrong."
+    ],
+    "why": "Evil will not go unpunished, and no tear has been missed by the Judge. If you trust in Christ, the Judge is the One who died for you.",
+    "differ": "Christians agree that He will return, but not on the order of events. This page holds that Christ will first take His church to Himself, that a time of great tribulation will follow, and that He will then return to reign on earth for a thousand years. Many Reformed Christians understand the thousand years as the present age and expect one return on the last day.",
+    "ask": [
+     "What would you want to be doing when Christ comes?",
+     "How does the coming judgment change the way you look at injustice?"
+    ],
+    "key": "1 Thessalonians 4:16",
+    "read": [
+     "Matthew 24:36–44",
+     "Acts 1:9–11",
+     "1 Thessalonians 4:13–18",
+     "Revelation 19:11–16",
+     "Revelation 20:1–6"
+    ]
+   },
+   "uk": {
+    "title": "Повернення Христа",
+    "summary": "Ісус Христос повернеться Сам, видимо й у славі, щоб воскресити мертвих і судити світ.",
+    "text": [
+     "Він це пообіцяв, і ангели повторили це, коли Він вознісся на небо (Дії 1:11). Це сповідують усі давні символи віри. Перед Ним стане кожен, і все таємне буде відкрито.",
+     "Того дня не знає ніхто (Матвія 24:36). Новий Заповіт говорить про нього, щоб ми пильнували, жили чисто й утішали одне одного, а не щоб вираховували дату з новин."
+    ],
+    "misunderstanding": [
+     "«Ця війна доводить, коли буде кінець».",
+     "Ісус казав, що війни будуть і що це ще не кінець (Матвія 24:6). Усі, хто називав дату, помилилися."
+    ],
+    "why": "Зло не лишиться безкарним, і Суддя не пропустив жодної сльози. Якщо ти довіряєш Христу, твій Суддя — Той, Хто помер за тебе.",
+    "differ": "Християни згодні, що Він повернеться, але не щодо порядку подій. Ця сторінка тримається того, що Христос спершу забере до Себе Свою Церкву, потім настане велика скорбота, а тоді Він повернеться, щоб царювати на землі тисячу років. Багато реформатських християн розуміють цю тисячу років як теперішній час і чекають одного повернення в останній день.",
+    "ask": [
+     "За якою справою ти хочеш зустріти Христа, коли Він прийде?",
+     "Як майбутній суд змінює твій погляд на несправедливість?"
+    ],
+    "key": "1 Солунян 4:16",
+    "read": [
+     "Матвія 24:36–44",
+     "Дії 1:9–11",
+     "1 Солунян 4:13–18",
+     "Об’явлення 19:11–16",
+     "Об’явлення 20:1–6"
+    ]
+   }
+  },
+  {
+   "id": "new-creation",
+   "group": "last",
+   "label": "all",
+   "rests_on": [
+    "return",
+    "creation",
+    "justification"
+   ],
+   "key_verse": "Rev.21.4",
+   "read": [
+    "Isa.65.17-19",
+    "Matt.25.31-46",
+    "Rom.8.18-25",
+    "2Pet.3.13",
+    "Rev.20.11-15",
+    "Rev.21.1-8"
+   ],
+   "westminster_shorter": [
+    38
+   ],
+   "baptist_1695": [
+    41,
+    43
+   ],
+   "glossary": [
+    "new-heaven-and-new-earth",
+    "heaven",
+    "hell",
+    "eternal-life"
+   ],
+   "en": {
+    "title": "Heaven, hell and the new creation",
+    "summary": "God will make a new heaven and a new earth, where His people live with Him forever, and those who refuse Him will be shut out forever.",
+    "text": [
+     "The Christian hope is more than a soul in the clouds. God will raise our bodies and renew the world. There will be no more death, war or crying. The best thing about it is God Himself: He will live with His people (Revelation 21:3).",
+     "Jesus also spoke about hell, more plainly than anyone else in the Bible. It is God’s just and unending punishment of sin. He didn’t say this to play with fear. He was warning people, and then He went to the cross so that whoever believes in Him would not perish."
+    ],
+    "misunderstanding": [
+     "“In the end everyone will be saved.”",
+     "Jesus speaks of two ways and two ends (Matthew 7:13–14; 25:46). Now is the time to come to Him."
+    ],
+    "why": "What you do in love for Christ is not lost (1 Corinthians 15:58). And if you don’t yet trust in Him, the door is open today.",
+    "differ": "The historic churches confess eternal life and eternal punishment. A smaller number of Christians believe that the lost will finally cease to exist. This page holds that the punishment is conscious and has no end.",
+    "ask": [
+     "What do you most long for God to make new?",
+     "Whom would you like to tell that the door is still open?"
+    ],
+    "key": "Revelation 21:4",
+    "read": [
+     "Isaiah 65:17–19",
+     "Matthew 25:31–46",
+     "Romans 8:18–25",
+     "2 Peter 3:13",
+     "Revelation 20:11–15",
+     "Revelation 21:1–8"
+    ]
+   },
+   "uk": {
+    "title": "Небо, пекло і нове творіння",
+    "summary": "Бог створить нове небо й нову землю, де Його народ житиме з Ним вічно, а ті, хто Його відкинув, назавжди лишаться поза нею.",
+    "text": [
+     "Християнська надія — це більше, ніж душа на хмаринці. Бог воскресить наші тіла й оновить світ. Більше не буде смерті, війни та плачу. А найкраще там — Сам Бог: Він житиме зі Своїм народом (Об’явлення 21:3).",
+     "Ісус говорив і про пекло, до того ж ясніше, ніж будь-хто інший у Біблії. Це Божа справедлива й нескінченна кара за гріх. Він казав це не для того, щоб залякати. Він застерігав людей, а потім пішов на хрест, щоб кожен, хто вірує в Нього, не загинув."
+    ],
+    "misunderstanding": [
+     "«Зрештою спасуться всі».",
+     "Ісус говорить про дві дороги й два кінці (Матвія 7:13–14; 25:46). Прийти до Нього треба тепер."
+    ],
+    "why": "Те, що ти робиш із любові до Христа, не пропаде (1 Коринтян 15:58). А якщо ти ще не довіряєш Йому, двері відчинено сьогодні.",
+    "differ": "Історичні церкви визнають вічне життя і вічну кару. Менша частина християн вірить, що загиблі зрештою перестануть існувати. Ця сторінка тримається того, що ця кара свідома й не має кінця.",
+    "ask": [
+     "Що ти найбільше хочеш побачити оновленим?",
+     "Кому б тобі хотілося сказати, що двері ще відчинено?"
+    ],
+    "key": "Об’явлення 21:4",
+    "read": [
+     "Ісаї 65:17–19",
+     "Матвія 25:31–46",
+     "Римлян 8:18–25",
+     "2 Петра 3:13",
+     "Об’явлення 20:11–15",
+     "Об’явлення 21:1–8"
+    ]
+   }
+  }
+ ]
+}

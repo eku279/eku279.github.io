@@ -22,6 +22,7 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 | `level` | Level check in English and Chinese, about 5 minutes, with a result to send to a teacher. `#english` and `#chinese` open one test. The questions come from the two courses: run `tools/level.py` after changing them |
 | `counsel` | Одягнути нове / Put on the new: 23 Bible lessons on personal struggles, in Ukrainian and English (draft). The subjects follow the 24 chapters of John C. Broger's *Self-Confrontation*; the book is under copyright, so never paste or translate its text here. `lessons.json` holds the texts, and the same data stands inside `index.html` (`const D`): change both. The reader's notes stay in their own browser. Keep the safety boxes and check their phone numbers |
 | `koly` | Коли болить, help for grief and hard times |
+| `doctrines` | У що вірять християни / What Christians believe: 30 doctrines in Ukrainian and English, as a page and as open data (draft). Change `doctrines/doctrines.txt`, then run `tools/doctrines.py` |
 | `catechism` | Two Reformed catechisms in Ukrainian, as open data |
 | `glossary` | Church glossary in English, Ukrainian and Chinese |
 | `interpreter` | Sermon interpreter's helper, English and Ukrainian |
@@ -58,7 +59,7 @@ After every change GitHub also runs the tests of `dokazy` and `dopomoha` (`.gith
 ## Bible texts and pictures
 
 - `today`, `chapters` and `sections` go through whole books of the Bible, so their English verses are from the Berean Standard Bible (public domain; the text is in `interpreter/bible`). The NASB may not be used there: its publisher allows up to 1,000 verses, but not a whole book.
-- `growing`, `rodyna`, `nedilia`, `udvoh`, `istoria`, `workbook`, `line`, `pytannia` and `books` quote single passages from the NASB 1995. Keep the notice with the link to www.Lockman.org on those pages.
+- `growing`, `rodyna`, `nedilia`, `udvoh`, `istoria`, `workbook`, `line`, `pytannia`, `doctrines` and `books` quote single passages from the NASB 1995. Keep the notice with the link to www.Lockman.org on those pages.
 - `counsel` quotes the Berean Standard Bible in English and Biblica's Open New Ukrainian Translation in Ukrainian (CC BY-SA 4.0: keep the notice in its footer). That translation counts most psalms one lower.
 - `games/bible` quotes single verses: NASB 1995 in English (keep the notice on its start page), Огієнко in Ukrainian. It never pictures God, Jesus or an angel: the Shepherd in John 10 is only heard, and only in words from that chapter.
 - `games/nehemiah`, `games/joseph` and `games/tyndale` quote single verses: NASB 1995 in English (the notice is on each “About this game” page: keep it), Огієнко in Ukrainian. They never picture God. Each “About” page also says what the game adds to the Bible or to history.
