@@ -1,10 +1,12 @@
 # 敖德萨音乐留学生指南 / Studying Music in Odesa
 
-写给来乌克兰敖德萨学音乐的中国学生：来之前要想清楚什么，到了以后先办什么，战争时期每天怎么过。中文和英文。
+写给来乌克兰敖德萨学音乐的中国学生：来之前要想清楚什么，到了以后先办什么，战争时期每天怎么过。中文、英文和乌克兰文。
 
-A guide for Chinese students coming to Odesa, Ukraine, to study music: what to think through first, what to do on arrival, and how to live here in wartime. Chinese and English.
+A guide for Chinese students coming to Odesa, Ukraine, to study music: what to think through first, what to do on arrival, and how to live here in wartime. In Chinese, English and Ukrainian.
 
-**打开 / Open: https://eku279.github.io/odesa/** (English: https://eku279.github.io/odesa/?l=en)
+Довідник для китайських студентів, які їдуть до Одеси вивчати музику. Українська версія допоможе викладачам і працівникам міжнародних відділів перевірити зміст.
+
+**打开 / Open: https://eku279.github.io/odesa/** (English: https://eku279.github.io/odesa/?l=en · Українська: https://eku279.github.io/odesa/?l=uk)
 
 > 中国驻乌克兰大使馆目前提醒中国公民暂勿来乌（2026年12月11日）。请先看指南的第一部分。
 >
