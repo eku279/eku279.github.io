@@ -25,7 +25,7 @@ GAMES.push({
       yield* ask(null, ['What does Esther decide?', 'Що вирішує Естер?'], [
         [['“Fast for me for three days. Then I will go to the king.”', '«Постіть за мене три дні. А потім я піду до царя».']],
         [['“I am safe here. I’ll keep silent.”', '«Тут я в безпеці. Краще промовчу».'], ['Mordecai says that the palace won’t protect her either (Esther 4:13). Try again.', 'Мордехай каже, що й палац її не захистить (Естер 4:13). Спробуй ще раз.']],
-        [['“I’ll run to him right now, alone.”', '«Побіжу до нього просто зараз, сама».'], ['She is brave, but she doesn’t go alone. First she asks everyone to fast. Try again.', 'Вона смілива, але спершу просить усіх постити разом із нею. Спробуй ще раз.']]]);
+        [['“I’ll run to him right now, alone.”', '«Побіжу до нього просто зараз, сама».'], ['She is brave, but first she asks everyone to fast with her. Try again.', 'Вона смілива, але спершу просить усіх постити разом із нею. Спробуй ще раз.']]]);
       lamps[0].on = true; goal(['Fast for three days: light the lamps', 'Три дні посту: засвіти світильники']);
     });
     zone(1560, function* () { if (lit < 3) { L.zones.find(z => z.x === 1560).hit = false; yield* say(E, ['Not yet. First the three days.', 'Ще рано. Спершу три дні.']); yield* walkTo(P, 1420); return; } yield* place('hall', hall, 90); goal(['Walk to the throne', 'Іди до трону']); });
@@ -38,17 +38,17 @@ GAMES.push({
       zone(1180, function* () {
         goal(null); yield* wait(1.4); for (let t = 0; t < 1.2;) { t += yield; L.rod = clamp(t / 1.2, 0, 1); } snd('bell', .6);
         yield* say(null, Q('she found favor in his sight', 'знайшла вона ласку в очах його', 'Esther 5:2', 'Естер 5:2')); yield* say(K, Q('What is it, Queen Esther?', 'Що тобі, царице Естер?', 'Esther 5:3', 'Естер 5:3'), ['Ask for anything, up to half of my kingdom.', 'Проси що завгодно, аж до половини царства.']);
-        yield* say(E, ['Come to a banquet today, you and Haman. And tomorrow once more. Then I will tell you.', 'Прийди сьогодні на гостину, ти й Гаман. І завтра ще раз. Тоді я скажу.']);
+        yield* say(E, ['Come to a banquet today, you and Haman.', 'Прийди сьогодні на гостину, ти й Гаман.']); yield* say(null, ['At the banquet the king asks her again. She invites them both once more, for the next day. Then she will tell him.', 'На гостині цар питає її знову. Вона кличе обох іще раз, на завтра. Тоді вона й скаже.']);
         P.look = LOOK.man2; yield* place('archive', archive, 80); yield* say(null, ['That night the king can’t sleep. He has the book of records read to him. Now you are his servant.', 'Тієї ночі цареві не спиться. Він велить читати йому літопис. Тепер ти його слуга.']); goal(['Find the right scroll', 'Знайди потрібний сувій']);
       });
     }
     function archive() {
       L.w = 1000; L.land = [[0, 322], [1000, 322]]; for (const x of [260, 500, 740]) deco(x, c => { c.fillStyle = '#6b4a2e'; c.fillRect(-56, -120, 112, 122); for (let r = 0; r < 3; r++) { c.fillStyle = '#4a3320'; c.fillRect(-50, -114 + r * 39, 100, 32); for (let k = 0; k < 5; k++) { c.fillStyle = Art.dark('#e9d8ae', .8 + hash(x + r * 7 + k) * .3); c.beginPath(); c.arc(-39 + k * 19.5, -90 + r * 39, 8, 0, 7); c.fill(); c.fillStyle = '#8a6a3a'; c.beginPath(); c.arc(-39 + k * 19.5, -90 + r * 39, 2.6, 0, 7); c.fill(); } } });
-      const read = [['The harvest in the hundred and twenty-seven provinces…', 'Урожай у ста двадцяти семи округах…'], ['Mordecai reported a plot by two guards and saved the king’s life.', 'Мордехай доніс про змову двох вартових і врятував цареві життя.'], ['Gifts for the king’s officials…', 'Дарунки для царських урядників…']];
+      const read = [['The harvest in the hundred and twenty-seven provinces…', 'Урожай у ста двадцяти семи округах…'], ['Mordecai reported a plot by two guards and saved the king’s life.', 'Мордехай викрив змову двох вартових і врятував цареві життя.'], ['Gifts for the king’s officials…', 'Дарунки для царських урядників…']];
       [260, 500, 740].forEach((x, i) => spot(x, ['Read', 'Читати'], function* () {
         yield* say(null, read[i]); if (i !== 1) { toast(['The king is still awake. Try another shelf.', 'Цар і далі не спить. Спробуй іншу полицю.']); return; }
         for (const s of L.spots) s.on = false; goal(null); yield* say(K, ['How was Mordecai rewarded for this?', 'Як Мордехая за це вшанували?']); yield* say(['The servants', 'Слуги'], Q('Nothing has been done for him', 'Нічого йому не зроблено', 'Esther 6:3', 'Естер 6:3'));
-        yield* say(null, ['In the morning Haman comes to ask for Mordecai’s death. Before he can speak, the king orders him to lead Mordecai through the city on the king’s horse, with honor.', 'Уранці Гаман приходить просити для Мордехая смерті. Та не встигає він сказати й слова, як цар велить йому з пошаною провести Мордехая містом на царському коні.']);
+        yield* say(null, ['In the morning Haman comes to ask for Mordecai’s death. Before he can ask for it, the king orders him to lead Mordecai through the city on the king’s horse, with honor.', 'Уранці Гаман приходить просити для Мордехая смерті. Та перш ніж він устигає про це сказати, цар велить йому з пошаною провести Мордехая містом на царському коні.']);
         P.look = LOOK.esther; yield* place('feast', feast, 120); goal(['Speak to the king', 'Поговори з царем']);
       }, { up: 146 }));
     }
