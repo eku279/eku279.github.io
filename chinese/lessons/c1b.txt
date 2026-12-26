@@ -315,7 +315,7 @@ D: 安娜|我好像上当了。有人打电话说我违规了，要我交三千�
 D: 小雨|骗子骗到你 头 上 来 了！你付了吗？|Шахраї вже й до тебе добралися! Ти заплатила?|So the swindlers have got to you now! Did you pay?
 D: 安娜|没有。他一再催我转账，还不许我告诉别人，我就怀疑了。|Ні. Він знову й знову квапив із переказом і не дозволяв нікому казати, от я й запідозрила.|No. He kept urging me to transfer the money and wouldn't let me tell anyone, so I got suspicious.
 D: 小雨|你倒是很冷静。真正的公安不会在电话里要钱。|А ти не розгубилася. Справжня поліція не вимагає грошей телефоном.|You kept your head, I must say. The real police don't ask for money over the phone.
-D: 安娜|我 要 不 要 去投诉？又没损失钱，会不会太麻烦他们？|Може, поскаржитися? Грошей я ж не втратила. Чи не завдам людям клопоту?|Should I complain? I haven't lost any money. Would it be too much trouble for them?
+D: 安娜|我 要 不 要 去投诉？又没损失什么，会不会太麻烦他们？|Може, поскаржитися? Я ж нічого не втратила. Чи не завдам людям клопоту?|Should I complain? I haven't lost anything. Would it be too much trouble for them?
 D: 小雨|一点儿也不麻烦。把号码和录音交上去，就是线索，以免别人受害。|Аж ніяк. Номер і запис — це зачіпка. Передай їх, щоб не постраждали інші.|Not at all. The number and the recording are a clue. Hand them in so that nobody else gets hurt.
 D: 安娜|那倒也是。我有权不提供自己的隐私，对吧？|І то правда. Я ж маю право не розголошувати особисте, так?|That's true enough. And I have the right not to give out private information, don't I?
 D: 小雨|对，法律保障 每 个 人 的权利。法律面前人人平等，外国人也一样。|Так, закон захищає права кожного. Перед законом усі рівні, іноземці теж.|Yes, the law protects everyone's rights. All are equal before the law, foreigners included.
@@ -372,7 +372,7 @@ W: 儿科|педіатрія|paediatrics
 W: 发病|захворіти|to fall ill
 W: 发炎|запалитися|to become inflamed
 W: 防治|запобігати й лікувати|prevention and treatment
-W: 肥胖|ожиріння; гладкий|obese; obesity
+W: 肥胖|огрядний; ожиріння|obese; obesity
 W: 肺|легені|lung
 W: 肺炎|запалення легенів|pneumonia
 W: 服|приймати (ліки); коритися|to take (medicine); to submit
