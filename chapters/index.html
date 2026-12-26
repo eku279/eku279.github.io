@@ -75,7 +75,8 @@ let L='uk',I,seq=0;const cache={};try{const s=localStorage.getItem('site-lang');
 const get=f=>cache[f]||=fetch('data/'+f+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete cache[f];throw e});
 const nm=(b,c,lu)=>`${b[L]} ${L=='uk'&&lu||c}`;
 // The moving picture of the book (scenes/). Until it has loaded, or if there is none, the still one stays.
-const moving=a=>{const m=$('mov');if(m.dataset.a==a)return;m.dataset.a=a;m.hidden=true;$('art').style.display='';m.onload=()=>{m.hidden=false;$('art').style.display='none'};m.src='/scenes/'+a+'.svg'};
+// Browsers don't pass "reduce motion" on to a picture, so its movement is taken out here.
+const moving=a=>{const m=$('mov');if(m.dataset.a==a)return;m.dataset.a=a;m.hidden=true;$('art').style.display='';m.onload=()=>{m.hidden=false;$('art').style.display='none'};const u=`/scenes/${a}.svg`;if(matchMedia('(prefers-reduced-motion:reduce)').matches)fetch(u).then(r=>r.ok?r.text():Promise.reject()).then(x=>{if(m.dataset.a==a)m.src='data:image/svg+xml,'+encodeURIComponent(x.replace(/\(prefers-reduced-motion:\s*no-preference\)/,'not all'))}).catch(()=>{});else m.src=u};
 const top_=(day,title,intro,art)=>{$('day').textContent=day;$('title').textContent=title;$('intro').innerHTML=intro;$('art').innerHTML=ART[art]||ART.all;moving(art);document.title=day?`${day}: ${title}`:title};
 function list(t){top_('',t.name,`${t.lead}<br>${t.count(I.reduce((n,b)=>n+b.ch.length,0))}`,'all');
 const few=I.length<7,part=(h,x)=>x?`${few?'':`<h2>${h}</h2>`}${x}`:'',one=b=>{const ol=`<ol>${b.ch.map(c=>`<li><a href="#${b.id}-${c[0]}"><b>${L=='uk'&&c[3]||c[0]}</b><span>${c[L=='uk'?1:2]}</span></a></li>`).join('')}</ol>`,p=`<p>${L=='uk'?b.introUk:b.introEn}</p>`;
