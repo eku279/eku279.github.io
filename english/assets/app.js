@@ -62,7 +62,7 @@ function quiz(box, qs, finish) {
     const w = el("div", { className: "q" }), fb = el("p", { className: "fb" }); fb.setAttribute("aria-live", "polite");
     const done = (ok, answer) => {
       fb.className = "fb " + (ok ? "ok" : "no");
-      fb.append(ok ? "Правильно. " : "Правильна відповідь: "); if (!ok) fb.append(en("b", answer), ". ");
+      fb.append(ok ? "Правильно. " : "Правильна відповідь: "); if (!ok) fb.append(en("b", answer), /[.?!]$/.test(answer) ? " " : ". ");
       if (q.w) fb.append(q.w);
       if (ok) right++; if (!--left) finish(end, right, qs.length);
     };
@@ -121,6 +121,42 @@ if (qbox && data) {
     end.append(el("button", { type: "button", className: "btn ghost", textContent: "Зробити вправи ще раз", onclick: () => { start(); qbox.scrollIntoView(); } }));
   });
   start();
+}
+
+// ---------- mistakes.html: practice by theme, search in the mistakes of all lessons ----------
+$$("[data-drill]").forEach(b => {
+  const box = b.parentNode, id = b.dataset.drill, hint = "Вибери правильний варіант.";
+  const all = id ? data[id] : Object.values(data).flat(), n = id ? 8 : 10;
+  let queue = [];
+  const start = () => {
+    if (queue.length < Math.min(n, all.length)) queue = shuffle(all);
+    const out = el("div", { className: "quiz" });
+    box.replaceChildren(el("p", { className: "note", textContent: hint, tabIndex: -1 }), out);
+    quiz(out, queue.splice(0, n), (end, r, k) => {
+      end.append(el("p", { textContent: `Правильно ${r} з ${k}.` }), el("button", { type: "button", className: "btn ghost", textContent: "Ще завдання", onclick: () => { start(); box.scrollIntoView(); box.firstChild.focus({ preventScroll: true }); } }));
+    });
+  };
+  b.onclick = () => { start(); box.firstChild.focus({ preventScroll: true }); };
+});
+const mfind = $("#mfind");
+if (mfind) {
+  const plain = s => s.toLowerCase().replace(/[’‘`´]/g, "'").replace(/\s+/g, " ").trim(), parts = $$("#all details");
+  const rows = parts.map(d => [d, $$(".bad", d).map(b => [b, plain($("h3", b).textContent), $$("p", b).map(p => [p, plain(p.textContent)])])]);
+  mfind.oninput = () => {
+    const f = plain(mfind.value); let any = false;
+    rows.forEach(([d, lessons]) => {
+      let inLevel = false;
+      lessons.forEach(([b, title, ps]) => {
+        let shown = false;
+        ps.forEach(([p, t]) => { const ok = !f || title.includes(f) || t.includes(f); p.hidden = !ok; shown = shown || ok; });
+        b.hidden = !shown; inLevel = inLevel || shown;
+      });
+      d.hidden = !inLevel; d.open = !!f && inLevel; any = any || inLevel;
+    });
+    $("#mnone").hidden = any;
+  };
+  const openLevel = () => { const d = parts.find(x => x.id === location.hash.slice(1)); if (d) { d.open = true; d.scrollIntoView(); } };
+  addEventListener("hashchange", openLevel); openLevel();
 }
 
 // ---------- drafts, name, progress marks ----------

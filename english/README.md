@@ -17,7 +17,7 @@
 
 182 lessons in 45 units. Each unit ends with a Bible story retold at that level, a writing task, idioms and a culture note.
 
-The lessons were written by Claude (Anthropic), and Gemini reviewed every level once for mistakes in English and Ukrainian; the real ones it found were corrected. No teacher or native-speaking editor has checked the whole course yet, so mistakes are possible. Corrections are welcome: open an issue, or edit the text files below.
+The lessons were written by Claude (Anthropic), and Gemini reviewed every level once for mistakes in English and Ukrainian; the real ones it found were corrected. The page of common mistakes (`mistakes.html`) was added later and Gemini has not reviewed it yet. No teacher or native-speaking editor has checked the whole course yet, so mistakes are possible. Corrections are welcome: open an issue, or edit the text files below.
 
 ## How it is built
 
@@ -27,6 +27,7 @@ Everything is plain text and static pages. No accounts, no tracking; progress st
 - `course/map.txt`: the plan for A2 to C2. A level is built as soon as its lesson file exists
 - `course/build.py`: checks the lessons and writes the pages. Don't edit the `.html` files by hand
 - `course/placement.txt`: which lesson exercises the "Який у мене рівень?" page (`placement.html`) may ask. It gives up to five a level, moves up after four right answers and down after two wrong ones, and suggests the lowest level that was not passed
+- `course/mistakes.txt`: the common mistakes of Ukrainian speakers, by theme, with false friends and pronunciation. It becomes `mistakes.html`, together with the typical mistakes (`x` lines) of every lesson; its first lines explain the format
 - `course/fetch.py`: looks up transcriptions and Bible verses
 - `assets/`: styles, exercises, flashcards
 - `games.html`: word games. The script is `/games/play.js`, shared with the Chinese course; `assets/app.js` gives it the words

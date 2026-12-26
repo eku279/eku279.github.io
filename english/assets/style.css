@@ -112,6 +112,17 @@ li[data-pct],a[data-pct]{position:relative}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{body{background:none;font-size:12pt}.top,.foot,.np,.say,.tools,.score,.btn{display:none!important}.sheet{border:0;max-width:none;padding:0}.sheet::before{display:none}}
 
+/* mistakes.html */
+.themes ol{list-style:none;padding:0;columns:2;column-gap:32px}.themes li{break-inside:avoid;border-bottom:1px solid var(--line)}.themes a{display:flex;align-items:center;min-height:44px;padding:6px 0;text-decoration:none}.themes a:hover{text-decoration:underline}
+.fix{list-style:none;padding:0}.fix li{padding:14px 0;border-bottom:1px solid var(--line)}
+.fix del,.fix ins{display:block;font-size:19px}.fix del,.false del{color:var(--red);text-decoration-thickness:2px}.fix ins{color:var(--good);font-weight:600;text-decoration:none}
+.fix span:not(.ipa){display:block;margin-top:4px}.fix .more{display:inline-block;padding:8px 0;font-size:15px}
+.snd li{display:flex;gap:8px;align-items:flex-start}.snd div{padding-top:7px}.snd b{font-size:19px;margin-right:6px}.snd del,.snd ins{display:inline-block;margin-right:8px}.snd ins{color:var(--good)}.snd del{color:var(--red)}
+.false td:first-child{font-size:19px}.false td>span{display:block;color:var(--soft);font-size:15px}
+.mist .find{display:block}.drill .quiz{margin-top:4px}.drill .note:focus{outline:none}
+#all .bad{margin:18px 0}#all .bad h3 a{color:inherit}#all summary{border-bottom:1px solid var(--line)}
+@media (max-width:600px){.themes ol{columns:1}.false{min-width:0}.false th,.false td{padding-right:10px}}
+
 /* games.html: the colours of /games/play.css */
 .wg-pen{--wg-paper:var(--paper);--wg-ink:var(--ink);--wg-soft:var(--soft);--wg-line:var(--line);--wg-draw:var(--blue);--wg-red:var(--red);--wg-link:var(--blue);--wg-fill:var(--blue);--wg-on:light-dark(#fff,#0e1220);--wg-good:var(--good);--wg-bad:var(--red);--wg-stone:var(--paper);--wg-stone2:var(--wash);--wg-shade:var(--wash);--wg-word:var(--en);--wg-text:var(--ua);
 --wg-back:repeating-linear-gradient(45deg,var(--blue) 0 2px,var(--wash) 2px 9px);--wg-sky:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/24px 24px}

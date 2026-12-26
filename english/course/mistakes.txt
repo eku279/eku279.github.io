@@ -1,0 +1,247 @@
+# The page mistakes.html: common mistakes of Ukrainian speakers, by theme. build.py reads this file.
+#   @ id | Назва теми
+#   Звичайний рядок: пояснення до теми
+#   x wrong | right | чому | lesson        the lesson (a1-11) may be left out
+#   f word | що означає | з чим плутають | як це буде англійською
+#   p word | wrong sound | right sound | порада | lesson
+# A pair with a note in Ukrainian inside it, such as (узагалі), is shown but not asked in the practice.
+
+@ articles | Артиклі a, an, the
+В українській мові артиклів немає, тому їх легко пропустити. Допомагають два запитання. Це один предмет, про який чують уперше? Тоді *a* або *an*. Обом ясно, про який саме предмет ідеться? Тоді *the*.
+x I bought new phone. | I bought a new phone. | Один предмет, згадуємо його вперше. | a1-11
+x She is teacher. | She is a teacher. | Перед професією в однині потрібен артикль. | a1-2
+x He is a honest man. | He is an honest man. | Вибираємо за звуком, а не за літерою: *h* у слові *honest* німе. | a0-6
+x She studies at an university. | She studies at a university. | *University* починається зі звука /j/, як «ю», тому *a*. | a0-6
+x Can you close door? | Can you close the door? | Обом ясно, про які двері мова. | a1-11
+x Sun is very bright today. | The sun is very bright today. | Сонце в нас одне, тому *the*. | a1-11
+x I like the dogs. (узагалі) | I like dogs. | Про всіх собак загалом кажемо без артикля. | a1-11
+x The life is short. | Life is short. | Життя загалом: без артикля. | b1-22
+x We went to Carpathians. | We went to the Carpathians. | Гірські хребти, річки й моря мають *the*. | b1-22
+x I’m from the Ukraine. | I’m from Ukraine. | Сучасна назва країни артикля не має. | a1-2
+x I go to the bed at eleven. | I go to bed at eleven. | *Go to bed*, *go to work*, *go to school*: без артикля. | b1-22
+x What a beautiful weather! | What beautiful weather! | *Weather* не рахуємо, тому *a* тут зайве. | a1-13
+
+@ be | Загублене am, is, are
+Українською кажемо «я вдома», і дієслова не чути. Англійське речення без дієслова неповне. Буває й навпаки: перед звичайним дієсловом з’являється зайве *am*.
+x I at home. | I am at home. | «Я вдома» англійською: я є вдома. | a0-4
+x What your name? | What is your name? | У запитанні *is* теж не губимо. | a0-3
+x Is cold today. | It is cold today. | Підмет потрібен навіть там, де в українській його немає. | a1-1
+x To me is cold. | I am cold. | «Мені холодно» англійською: *I am cold*. | a1-1
+x I have 25 years. | I am 25. | Про вік говоримо з *be*. | a0-5
+x There many shops here. | There are many shops here. | «Є» в цій будові пропускати не можна. | a1-9
+x She waiting for us. | She is waiting for us. | Форма на *-ing* сама присудком не буває. | a1-18
+x He interested in music. | He is interested in music. | *Interested* — прикметник, отже потрібне *is*. | b1-31
+x I born in 1998. | I was born in 1998. | Народитися: завжди *be born*, у минулому *was* або *were born*. | a1-21
+x I am agree with you. | I agree with you. | *Agree* вже дієслово, тому *am* зайве. | a1-1
+x I am live in Odesa. | I live in Odesa. | *Am* і *live* в початковій формі разом не стоять. | a1-5
+
+@ tenses | Часи дієслова
+Одному «я працюю» в англійській відповідають *I work*, *I am working* і *I have been working*. Тому спершу запитай себе: це звичка, дія просто зараз чи щось, що почалося раніше й триває досі?
+x He work in a bank. | He works in a bank. | Після *he, she, it* дієслово має *-s*. | a1-5
+x I can’t talk, I work now. | I can’t talk, I’m working now. | Дія просто зараз. | a1-19
+x I am knowing the answer. | I know the answer. | *Know, want, like, need* зазвичай не вживаємо з *-ing*. | a1-19
+x Yesterday I go to the market. | Yesterday I went to the market. | *Yesterday* вимагає минулої форми. | a1-23
+x I didn’t went there. | I didn’t go there. | Минулий час уже показало *didn’t*. | a1-23
+x I have seen him yesterday. | I saw him yesterday. | Сказано коли, отже Past Simple. | a2-8
+x I live here for ten years. | I have lived here for ten years. | Почалося в минулому й триває досі. | a2-7
+x I know her since school. | I have known her since school. | «Знаю відтоді» англійською: *have known*. | a2-7
+x If it will rain, we will stay home. | If it rains, we will stay home. | Після *if* про майбутнє кажемо без *will*. | a2-11
+x I’ll call you when I will arrive. | I’ll call you when I arrive. | Після *when* про майбутнє теж без *will*. | a2-11
+x If I would have time, I would help you. | If I had time, I would help you. | Після *if* тут минула форма, а *would* лише в другій частині. | b1-6
+x I use to play football as a child. | I used to play football as a child. | Колишня звичка: *used to*. | a2-3
+
+@ questions | Запитання й заперечення
+Українською досить змінити інтонацію: «Ти тут працюєш?» Англійською потрібне допоміжне слово (*do, does, did, is, can*), і воно стоїть перед підметом.
+x Where you work? | Where do you work? | Без *do* це запитання неповне. | a1-27
+x What means this word? | What does this word mean? | *Does* перед підметом, *mean* після нього. | a1-27
+x Does she likes tea? | Does she like tea? | Закінчення *-s* уже є в *does*. | a1-6
+x Did you saw it? | Did you see it? | Після *did* початкова форма. | a1-23
+x Why you didn’t call? | Why didn’t you call? | *Didn’t* стоїть перед *you*. | a1-27
+x How it looks like? | What does it look like? | Запитання «Який це має вигляд?» починаємо з *what*. | a1-27
+x How long time did you wait? | How long did you wait? | *How long* уже означає «як довго». | a2-17
+x Can you tell me where is the bank? | Can you tell me where the bank is? | Усередині речення порядок прямий. | b1-15
+x I don’t know what does it mean. | I don’t know what it means. | Після *I don’t know* порядок прямий, без *does*. | b1-15
+x I not understand. | I don’t understand. | Заперечення робимо через *don’t*. | a1-6
+x Nobody didn’t come. | Nobody came. | «Ніхто не прийшов»: одне заперечення вже є в *nobody*. | a2-24
+x I don’t know nothing. | I don’t know anything. | Після *don’t* кажемо *anything*. | a2-24
+
+@ patterns | Дієслово після дієслова: to, -ing чи нічого
+Кожне дієслово саме вирішує, що стоїть після нього. Тому вчи його одразу з прикладом: *want to go*, *enjoy reading*, *can swim*.
+x I can to swim. | I can swim. | Після *can, must, should* частки *to* немає. | a1-17
+x Let’s to go! | Let’s go! | Після *let’s* теж без *to*. | b1-8
+x I want that you help me. | I want you to help me. | Схема: *want* + людина + *to*. | a2-26
+x I enjoy to cook. | I enjoy cooking. | Після *enjoy* форма на *-ing*. | a2-26
+x Would you mind to wait? | Would you mind waiting? | Після *mind* форма на *-ing*. | b1-20
+x She suggested to go by train. | She suggested going by train. | Після *suggest* форма на *-ing* або речення з *that*. | b2-11
+x He made me to laugh. | He made me laugh. | *Make* + людина + дієслово без *to*. | b1-19
+x Thank you for help me. | Thank you for helping me. | Після прийменника дієслово має *-ing*. | b1-12
+x I look forward to meet you. | I look forward to meeting you. | Тут *to* — прийменник, тому далі *-ing*. | b2-25
+x I’m used to wake up early. | I’m used to waking up early. | Звикнути до чогось: *be used to* + *-ing*. | b2-4
+x I came here for study English. | I came here to study English. | Мета через дієслово: *to study*. | b2-18
+x Stop to talk! (тобто «замовкни») | Stop talking! | *Stop to talk* означає «зупинитися, щоб поговорити». | b1-23
+
+@ prepositions | Прийменники
+Прийменники двох мов часто не збігаються: ми «слухаємо музику», а англійською *listen to music*. Вчи дієслово разом із його прийменником.
+x I’m listening music. | I’m listening to music. | *Listen to* + те, що слухаєш. | b2-24
+x Wait me! | Wait for me! | Чекати на когось: *wait for*. | b2-24
+x It depends from the weather. | It depends on the weather. | «Залежати від»: *depend on*. | b2-24
+x He is afraid from dogs. | He is afraid of dogs. | Боятися когось: *afraid of*. | b2-24
+x I’m good in math. | I’m good at math. | Бути сильним у чомусь: *good at*. | b2-24
+x She is married with a doctor. | She is married to a doctor. | «Одружений з» англійською: *married to*. | b2-24
+x Let’s discuss about it. | Let’s discuss it. | Після *discuss* прийменника немає. | b2-24
+x Please answer to my question. | Please answer my question. | Після дієслова *answer* теж без прийменника.
+x Can you explain me this word? | Can you explain this word to me? | Пояснити щось комусь: *explain something to someone*. | b2-11
+x See you in Monday. | See you on Monday. | З днями тижня *on*. | a1-7
+x We arrived to Lviv at noon. | We arrived in Lviv at noon. | *Arrive in* про місто й країну, *arrive at* про вокзал чи аеропорт.
+x I read it in the internet. | I read it on the internet. | «В інтернеті»: *on the internet*. | b2-29
+x Who is the man on this photo? | Who is the man in this photo? | «На фото» англійською: *in the photo*. | a1-10
+x I’ll finish it until Friday. | I’ll finish it by Friday. | *By* — не пізніше, *until* — аж до. | b2-2
+x I’m going to home. | I’m going home. | Перед *home* після *go* немає *to*. | a1-24
+
+@ order | Порядок слів
+В українській мові закінчення показують, хто діє, тому слова можна переставляти. В англійській це показує місце слова: *The dog bit the man* і *The man bit the dog* розповідають про дві різні події.
+x I very like this song. | I really like this song. | *Very* перед дієсловом не ставимо. | a1-16
+x I like very much tea. | I like tea very much. | Між дієсловом і предметом нічого не вставляємо. | a1-8
+x She speaks well English. | She speaks English well. | Спершу що, потім як. | a1-17
+x Yesterday came my brother. | My brother came yesterday. | Спершу хто, потім що робить. | a1-22
+x I every day drink coffee. | I drink coffee every day. | *Every day* стоїть наприкінці або на самому початку. | a1-8
+x I get up always early. | I always get up early. | *Always, often, never* стоять перед дієсловом. | a1-8
+x I bought a car red. | I bought a red car. | Прикметник перед іменником. | a0-9
+x In our city is a theater. | There is a theater in our city. | «У місті є…» починаємо з *there is*. | a1-9
+x He is enough old to drive. | He is old enough to drive. | *Enough* після прикметника. | a2-15
+x It’s so beautiful day! | It’s such a beautiful day! | Перед прикметником з іменником *such a*. | b1-4
+x I want new something. | I want something new. | Після *something, anything* прикметник іде другим. | a2-24
+x It’s too loud. Turn off it. | It’s too loud. Turn it off. | *It* стоїть усередині фразового дієслова. | a2-25
+
+@ number | Однина, множина й кількість
+Деякі слова в англійській не рахують, хоча в українській вони мають множину: «поради», «новини», «гроші».
+x I need an advice. | I need some advice. | *Advice* не рахуємо. Одна порада: *a piece of advice*. | a1-13
+x Where can I get an information? | Where can I get some information? | *Information* не рахуємо й не ставимо в множину. | b2-29
+x I have a lot of homeworks. | I have a lot of homework. | *Homework* не має множини. | a1-13
+x These news are bad. | This news is bad. | *News* закінчується на *-s*, але це однина. | b1-16
+x The money are on the table. | The money is on the table. | *Money* — однина. | a1-13
+x His hair are dark. | His hair is dark. | Волосся на голові: *hair*, однина.
+x This jeans is new. | These jeans are new. | Джинси, як і в українській, множина. | a0-7
+x People is kind here. | People are kind here. | *People* — множина від *person*. | a1-9
+x Everybody are here. | Everybody is here. | *Everybody* — однина, як «кожен». | a2-24
+x I have much friends. | I have many friends. | Друзів рахуємо, отже *many*. | a1-14
+x They have two childs. | They have two children. | *Child, man, woman* мають особливу множину. | a0-7
+x One of my friend lives in Lviv. | One of my friends lives in Lviv. | Один із кількох: після *one of* множина.
+x It cost five hundreds dollars. | It cost five hundred dollars. | Після числа *hundred* і *thousand* не мають *-s*.
+
+@ friends | Фальшиві друзі перекладача
+Ці слова схожі на українські, а означають інше.
+f magazine | журнал | магазин | store, shop
+f accurate | точний | акуратний | neat, tidy
+f actual | справжній, фактичний | актуальний | relevant, current
+f sympathetic | співчутливий | симпатичний | nice, good-looking
+f intelligent | розумний | інтелігентний | cultured
+f genial | привітний | геніальний | brilliant
+f pathetic | жалюгідний | патетичний | solemn, dramatic
+f fabric | тканина | фабрика | factory
+f cabinet | шафка | кабінет | office, study
+f prospect | перспектива | проспект | avenue
+f list | список | лист | letter
+f receipt | чек | рецепт | recipe (страви), prescription (на ліки)
+f clay | глина | клей | glue
+f decade | десятиліття | декада | ten days
+f novel | роман | новела | short story
+f anecdote | випадок із життя | анекдот | joke
+f replica | точна копія | репліка | remark, line
+f physician | лікар | фізик | physicist
+f insult | образа | інсульт | stroke
+f complexion | колір обличчя | комплекція | build
+f chef | кухар, шеф-кухар | шеф, начальник | boss
+f smoking | куріння | смокінг | tuxedo
+
+@ pairs | Слова, які легко сплутати
+Там, де в українській одне слово, в англійській часто два.
+x She said me the truth. | She told me the truth. | *Tell* + людина. Після *say* людину одразу не називаємо. | b1-13
+x I’m making my homework. | I’m doing my homework. | Завдання й справи: *do*. | b1-30
+x I did a mistake. | I made a mistake. | Помилку «створюють»: *make*. | b1-30
+x Can you borrow me ten dollars? | Can you lend me ten dollars? | *Lend* — дати в борг, *borrow* — узяти.
+x My father learned me to drive. | My father taught me to drive. | *Teach* — навчати когось, *learn* — учитися самому. | c2-24
+x Remember me to call Olia. | Remind me to call Olia. | *Remind* — нагадати, *remember* — пам’ятати.
+x I’m looking TV. | I’m watching TV. | Телевізор, фільм, матч: *watch*.
+x I can’t listen you, it’s too loud. | I can’t hear you, it’s too loud. | *Hear* — чути, *listen to* — слухати.
+x I lost the bus. | I missed the bus. | Запізнитися на транспорт: *miss*.
+x We won Poland 2–1. | We beat Poland 2–1. | *Beat* — перемогти суперника, *win* — виграти матч чи приз.
+x The prices raised. | The prices rose. | Ціни зросли самі: *rise – rose – risen*. | b2-32
+x He is a very high man. | He is a very tall man. | Про людей *tall*, про гори *high*. | c1-14
+x I have few time. | I have little time. | *Few* з тим, що рахуємо, *little* з рештою.
+x This car is very economic. | This car is very economical. | *Economical* — ощадний, *economic* — пов’язаний з економікою.
+
+@ calques | Дослівний переклад
+Тут українську фразу перекладено слово за словом, а англійською так не кажуть. Такі вислови вчи цілими.
+x How are you called? | What’s your name? | «Як тебе звати?» англійською: *What’s your name?* | a0-3
+x We with my brother went fishing. | My brother and I went fishing. | «Ми з братом»: *my brother and I*.
+x I’ll be back after an hour. | I’ll be back in an hour. | «Через годину» від цієї миті: *in an hour*.
+x I have birthday today. | It’s my birthday today. | «У мене день народження» англійською: *it’s my birthday*.
+x I congratulate you with your birthday! | Happy birthday! | *Congratulations* кажуть про успіх, весілля чи народження дитини.
+x I feel myself good. | I feel good. | Після *feel* слово «себе» не перекладаємо. | b2-30
+x Can you make a photo of us? | Can you take a photo of us? | Фотографувати: *take a photo*. | b1-30
+x I drink pills every morning. | I take pills every morning. | Ліки англійською «беруть»: *take*. | a2-16
+x Here is very quiet. | It’s very quiet here. | «Тут дуже тихо»: починаємо з *it’s*. | a1-9
+x I have a question to you. | I have a question for you. | Запитання «для» когось.
+x I study on the third course. | I’m a third-year student. | «Я на третьому курсі». *Course* — навчальний курс, предмет.
+x My phone sat down. | My phone died. | «Телефон сів»: *my phone died* або *my battery is dead*.
+x Good appetite! | Enjoy your meal! | «Смачного!» Часто за столом не кажуть нічого.
+x Thank you. – Please. | Thank you. – You’re welcome. | «Будь ласка» у відповідь на подяку: *You’re welcome*. | a0-10
+
+@ forms | Прикметники, прислівники й порівняння
+Запитай себе, про що мова. Який предмет? Потрібен прикметник: *good, quick*. Як хтось щось робить? Потрібен прислівник: *well, quickly*.
+x You cook very good. | You cook very well. | Готуєш як? *Well*. | a1-17
+x The soup smells nicely. | The soup smells nice. | Після *smell, taste, look, feel* прикметник. | a2-21
+x He drives very fastly. | He drives very fast. | *Fast* — і прикметник, і прислівник. | a2-21
+x She works hardly. (багато й старанно) | She works hard. | *Hardly* означає «майже не». | a2-21
+x This book is more easier. | This book is easier. | Або *-er*, або *more*. | a1-25
+x Today is more warm than yesterday. | Today is warmer than yesterday. | Коротке слово бере *-er*. | a1-25
+x My sister is elder than me. | My sister is older than me. | Перед *than* кажемо *older*. *Elder* ставимо перед іменником: *my elder sister*. | a1-25
+x He is the most strong in the team. | He is the strongest in the team. | Коротке слово бере *-est*. | a1-26
+x Your phone is same as mine. | Your phone is the same as mine. | *Same* завжди з *the*. | a2-23
+x I’m very interesting in history. | I’m very interested in history. | Мені цікаво: *-ed*. Саме воно цікаве: *-ing*. | b1-31
+x The movie was very bored. | The movie was very boring. | Фільм викликає нудьгу: *boring*. | b1-31
+x We have differents ideas. | We have different ideas. | Прикметник не має множини. | a0-9
+
+@ spelling | Правопис і пунктуація
+Чимало цих помилок роблять і ті, для кого англійська рідна, бо на слух слова однакові або дуже схожі.
+x Its raining. | It’s raining. | *It’s* = *it is*. | c1-12
+x The dog lost it’s ball. | The dog lost its ball. | «Його м’яч»: *its* без апострофа. | c1-12
+x Your welcome! | You’re welcome! | *You’re* = *you are*, *your* = твій.
+x Their are two rooms. | There are two rooms. | *There are* — «є», *their* — «їхній». | a1-9
+x She is taller then me. | She is taller than me. | *Than* — «ніж», *then* — «потім». | a1-25
+x It’s to late now. | It’s too late now. | «Занадто» має дві *o*. | a2-15
+x I don’t want to loose you. | I don’t want to lose you. | *Lose* — втратити, *loose* — вільний, нетугий.
+x Be quite, please. | Be quiet, please. | *Quiet* — тихий, *quite* — доволі.
+x I should of called you. | I should have called you. | На слух схоже, а пишемо *have*. | b2-28
+x I speak english and ukrainian. | I speak English and Ukrainian. | Мови й національності з великої літери. | a1-2
+x See you on monday. | See you on Monday. | Дні тижня й місяці з великої літери. | a1-7
+x My friend and i live here. | My friend and I live here. | «Я» завжди велике: *I*.
+x I have alot of work. | I have a lot of work. | *A lot* — два слова.
+x I recieved your letter. | I received your letter. | У словах *receive*, *ceiling*, *deceive* після *c* пишемо *ei*.
+x I’m writting an email. | I’m writing an email. | *Writing* з одним *t*, *written* з двома.
+x I think, that it’s true. | I think that it’s true. | Перед *that* коми немає. | a1-28
+x It costs 20$. | It costs $20. | Знак долара пишемо перед числом. | a0-10
+
+@ sounds | Вимова
+Англійське слово часто звучить не так, як пишеться. Послухай правильний варіант і повтори вголос.
+p three | sriː | θriː | Кінчик язика торкається зубів. Це не «с» і не «ф». | a0-2
+p very | ˈwɛri | ˈvɛri | *V* вимовляємо зубами й губою.
+p wine | vaɪn | waɪn | *W* вимовляємо губами, ніби короткий «у». *Vine* — «виноградна лоза».
+p ship | ʃiːp | ʃɪp | Звук короткий, ближчий до «и». Довгий звук у слові *sheep*, «вівця».
+p worked | ˈwɜːrkɪd | wɜːrkt | Закінчення *-ed* тут звучить як /t/. | a1-22
+p clothes | ˈkloʊðɪz | kloʊðz | Один склад. Можна сказати й /kloʊz/.
+p said | seɪd | sɛd | *Say* звучить з «ей», а *said* з коротким «е».
+p women | ˈwoʊmɛn | ˈwɪmɪn | Обидва голосні короткі.
+p Wednesday | ˈwɛdnɛsdeɪ | ˈwɛnzdeɪ | Перше *d* німе. | a1-7
+p island | ˈɪslənd | ˈaɪlənd | *S* німе.
+p answer | ˈænswər | ˈænsər | *W* німе.
+p listen | ˈlɪstən | ˈlɪsən | *T* німе, як і в *castle*.
+p climb | klaɪmb | klaɪm | Кінцеве *b* після *m* німе: *lamb, thumb*.
+p knee | kniː | niː | *K* перед *n* німе: *know, knife, knock*.
+p psalm | psɑːm | sɑːm | *P* німе.
+p fruit | ˈfruːɪt | fruːt | Один склад із довгим «у».
+p comfortable | kəmfərˈteɪbəl | ˈkʌmfərtəbəl | Наголос на першому складі. Часто чути й коротше: /ˈkʌmftərbəl/.
+p vegetable | vɛdʒəˈteɪbəl | ˈvɛdʒtəbəl | Наголос на першому складі.
+p hotel | ˈhoʊtɛl | hoʊˈtɛl | Наголос на другому складі.
+p police | ˈpoʊlɪs | pəˈliːs | Наголос на другому складі.
