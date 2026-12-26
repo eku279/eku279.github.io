@@ -1,0 +1,213 @@
+(() => {
+"use strict";
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const el = (t, p = {}, ...k) => { const e = Object.assign(document.createElement(t), p); e.append(...k); return e; };
+const en = (t, s, c = "") => { const e = el(t, { textContent: s, className: c }); e.lang = "en"; return e; };
+const up = document.body.dataset.up || "";
+
+// ---------- saved progress (this browser only) ----------
+const KEY = "english-a0-c2";
+let S = { name: "", done: {}, box: {}, draft: {} };
+try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const best = (id, pct) => { S.done[id] = Math.max(S.done[id] || 0, pct); save(); };
+
+// ---------- voice ----------
+const synth = window.speechSynthesis;
+let voice = null, run = 0;
+const pickVoice = () => {
+  const v = synth ? synth.getVoices().filter(x => /^en[-_]/i.test(x.lang)) : [];
+  voice = v.find(x => /^en[-_]US/i.test(x.lang) && /samantha|google|natural|aria|jenny/i.test(x.name)) || v.find(x => /^en[-_]US/i.test(x.lang)) || v[0] || null;
+};
+if (synth) { pickVoice(); synth.addEventListener && synth.addEventListener("voiceschanged", pickVoice); }
+else document.body.classList.add("nosound");
+const slow = /^a0/.test(document.body.dataset.level) ? 0.8 : 0.9;
+function speak(text, btn) {
+  if (!synth) return Promise.resolve();
+  synth.cancel(); $$(".say.on").forEach(b => b.classList.remove("on"));
+  return new Promise(ok => {
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US"; if (voice) u.voice = voice; u.rate = slow;
+    if (btn) btn.classList.add("on");
+    u.onend = u.onerror = () => { btn && btn.classList.remove("on"); ok(); };
+    synth.speak(u);
+  });
+}
+async function chain(list) {
+  const me = ++run;
+  for (const [t, b] of list) { if (me !== run) return; if (b) b.scrollIntoView({ block: "nearest" }); await speak(t, b); }
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest(".say"); if (b) { run++; speak(b.dataset.say, b); }
+});
+$$("[data-play]").forEach(b => b.onclick = () => chain($$(".dlg .say").map(x => [x.dataset.say, x])));
+$$("[data-read]").forEach(b => b.onclick = () => chain($$(".reading p").map(p => [p.textContent])));
+$$("[data-hide]").forEach(b => b.onclick = () => {
+  const on = document.body.classList.toggle("hideua");
+  b.setAttribute("aria-pressed", on); b.textContent = on ? "Показати переклад" : "Сховати переклад";
+});
+
+// ---------- exercises ----------
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const norm = s => s.toLowerCase().replace(/[’‘`´]/g, "'").replace(/[.?!,]+$/g, "").replace(/\s+/g, " ").trim();
+const KEEP = /^(I|I’m|Taras|Ukraine|Kyiv|Odesa|Lviv|English|Monday|Friday)$/;
+const NOTE = { mc: "", gap: "Впиши слово.", ord: "Склади речення.", lis: "Послухай і вибери." };
+
+function quiz(box, qs, finish) {
+  box.textContent = "";
+  let left = qs.length, right = 0;
+  const end = el("div", { className: "score" }); end.setAttribute("aria-live", "polite");
+  qs.forEach((q, i) => {
+    const w = el("div", { className: "q" }), fb = el("p", { className: "fb" }); fb.setAttribute("aria-live", "polite");
+    const done = (ok, answer) => {
+      fb.className = "fb " + (ok ? "ok" : "no");
+      fb.append(ok ? "Правильно. " : "Правильна відповідь: "); if (!ok) fb.append(en("b", answer), ". ");
+      if (q.w) fb.append(q.w);
+      if (ok) right++; if (!--left) finish(end, right, qs.length);
+    };
+    const head = el("p", {}, `${i + 1}. `);
+    if (q.t === "mc") {
+      head.append(q.q);
+      const o = el("div", { className: "opts" });
+      shuffle(q.o.map((t, k) => [t, k])).forEach(([t, k]) => {
+        const b = el("button", { type: "button", textContent: t === "–" ? "без артикля" : t });
+        b.onclick = () => { $$("button", o).forEach(x => { x.disabled = true; if (x.dataset.k == q.a) x.classList.add("ok"); }); if (k !== q.a) b.classList.add("no"); done(k === q.a, q.o[q.a] === "–" ? "без артикля" : q.o[q.a]); };
+        b.dataset.k = k; o.append(b);
+      });
+      w.append(head, o);
+    } else if (q.t === "lis") {
+      head.append(NOTE.lis);
+      const o = el("div", { className: "opts" }), s = el("button", { className: "say", type: "button" });
+      s.dataset.say = q.q; s.setAttribute("aria-label", "Послухати");
+      o.append(s);
+      if (!synth) o.append(el("p", { className: "note", textContent: "Цей браузер не вміє озвучувати текст. Пропусти завдання або відкрий урок в іншому браузері." }));
+      shuffle(q.o.map((t, k) => [t, k])).forEach(([t, k]) => {
+        const b = el("button", { type: "button", textContent: t }); b.dataset.k = k;
+        b.onclick = () => { $$("button:not(.say)", o).forEach(x => { x.disabled = true; if (x.dataset.k == q.a) x.classList.add("ok"); }); if (k !== q.a) b.classList.add("no"); done(k === q.a, q.o[q.a]); };
+        o.append(b);
+      });
+      w.append(head, o);
+    } else if (q.t === "gap") {
+      const inp = el("input", { autocomplete: "off", spellcheck: false, autocapitalize: "off" }); inp.setAttribute("aria-label", "Відповідь"); inp.lang = "en";
+      const [a, b] = q.q.includes("___") ? q.q.split("___") : [q.q + " ", ""];
+      head.append(a, inp, b || "");
+      const go = el("button", { type: "button", className: "btn ghost", textContent: "Перевірити" });
+      const check = () => { if (!inp.value.trim() || inp.disabled) return; inp.disabled = true; go.hidden = true; done(q.a.some(x => norm(x) === norm(inp.value)), q.a[0]); };
+      go.onclick = check; inp.onkeydown = e => { if (e.key === "Enter") check(); };
+      w.append(head, el("div", { className: "row" }, go));
+    } else {
+      head.append(NOTE.ord + " ", el("span", { textContent: q.q }));
+      const words = q.a.replace(/[.?!]$/, "").split(" ").map((t, k) => k || KEEP.test(t) ? t : t[0].toLowerCase() + t.slice(1));
+      const line = el("div", { className: "line" }), bank = el("div", { className: "bank" });
+      let mix = shuffle(words); if (mix.join() === words.join()) mix = [...words].reverse();
+      const go = el("button", { type: "button", className: "btn ghost", textContent: "Перевірити", disabled: true });
+      mix.forEach(t => { const b = el("button", { type: "button", textContent: t }); b.onclick = () => { (b.parentNode === bank ? line : bank).append(b); go.disabled = bank.children.length > 0; }; bank.append(b); });
+      go.onclick = () => { const got = $$("button", line).map(b => b.textContent).join(" "); $$("button", line).forEach(b => b.disabled = true); go.hidden = true; bank.hidden = true; done([q.a, ...(q.b || [])].some(x => norm(x) === norm(got)), q.a); };
+      w.append(head, line, bank, el("div", { className: "row" }, go));
+    }
+    w.append(fb); box.append(w);
+  });
+  box.append(end);
+}
+
+const data = $("#data") ? JSON.parse($("#data").textContent) : null;
+const qbox = $(".quiz");
+if (qbox && data) {
+  const id = qbox.dataset.id;
+  const start = () => quiz(qbox, data, (end, r, n) => {
+    const pct = Math.round(100 * r / n); best(id, pct);
+    end.append(el("p", { textContent: `Правильно ${r} з ${n}. ` + (pct >= 80 ? "Можна йти далі." : "Переглянь правило ще раз і спробуй знову.") }));
+    end.append(el("button", { type: "button", className: "btn ghost", textContent: "Зробити вправи ще раз", onclick: () => { start(); qbox.scrollIntoView(); } }));
+  });
+  start();
+}
+
+// ---------- drafts, name, progress marks ----------
+$$("[data-draft]").forEach(t => { const k = t.dataset.draft; t.value = S.draft[k] || ""; t.oninput = () => { S.draft[k] = t.value; save(); }; });
+const nm = $("#name");
+const showName = () => $$("[data-name]").forEach(e => e.textContent = S.name);
+if (nm) { nm.value = S.name; nm.oninput = () => { S.name = nm.value; save(); showName(); }; }
+showName();
+$$("[data-done]").forEach(e => { const p = S.done[e.dataset.done]; if (p != null) e.dataset.pct = p + "%"; });
+$$("[data-prog]").forEach(e => {
+  const re = new RegExp("^" + e.dataset.prog + "-\\d+$"), n = Object.keys(S.done).filter(k => re.test(k)).length;
+  e.textContent = n ? `Пройдено уроків: ${n} з ${e.dataset.total}.` : "";
+});
+if (window.ORDER && $("#go")) {
+  const last = ORDER.map(o => S.done[o[0]] != null).lastIndexOf(true), next = ORDER[last + 1];
+  if (last >= 0 && next) { $("#go").href = next[1]; $("#go").textContent = "Продовжити: " + next[2]; }
+}
+
+// ---------- tests ----------
+const tbox = $("#test");
+if (tbox && window.TESTS) {
+  const load = () => {
+    const id = (location.hash.slice(1) || "a0"), full = !id.includes("-");
+    const keys = Object.keys(TESTS).filter(k => full ? k.startsWith(id + "-") : k === id);
+    if (!keys.length) { $("#ti").textContent = "Такого тесту ще немає. Вибери рівень на головній сторінці."; tbox.textContent = ""; return; }
+    const L = id.slice(0, 2).toUpperCase();
+    $("#tt").textContent = full ? `Тест рівня ${L}` : `Тест: ${UNITS[id]}`;
+    document.title = $("#tt").textContent + " | Англійська A0–C2";
+    const per = full ? Math.max(4, Math.ceil(24 / keys.length)) : 12;
+    const usable = q => synth || q.t !== "lis";
+    const qs = shuffle(keys.flatMap(k => shuffle(TESTS[k].filter(usable)).slice(0, per)));
+    $("#ti").textContent = `${qs.length} завдань з уроків. Щоразу вони інші. Щоб рухатися далі, набери 80%.`;
+    quiz(tbox, qs, (end, r, n) => {
+      const pct = Math.round(100 * r / n); best("t-" + id, pct);
+      const next = { a0: ["a1.html", "Почати рівень A1"], a1: ["a2.html", "Подивитися, що буде на A2"] }[id];
+      end.append(el("p", { textContent: `Правильно ${r} з ${n}, це ${pct}%. ` + (pct >= 80 ? "Чудовий результат, рухайся далі!" : "Повтори уроки, у яких були помилки, і спробуй ще раз.") }));
+      const row = el("div", { className: "tools" });
+      row.append(full && pct >= 80 && next ? el("a", { className: "btn", href: next[0], textContent: next[1] }) : el("a", { className: "btn", href: id.slice(0, 2) + ".html", textContent: "До уроків" }));
+      row.append(el("button", { type: "button", className: "btn ghost", textContent: "Інший варіант тесту", onclick: () => { load(); scrollTo(0, 0); } }));
+      end.append(row);
+    });
+  };
+  addEventListener("hashchange", load); load();
+}
+
+// ---------- flashcards ----------
+const deck = $("#deck");
+if (deck && window.WORDS) {
+  const DAY = 864e5, GAP = [0, 1, 3, 7, 16, 35, 90], list = $("#list"), card = $("#card"), dir = $("#dir"), find = $("#find");
+  const levels = [...new Set(WORDS.map(w => w[4]))];
+  levels.forEach(l => {
+    deck.append(new Option(`Рівень ${l.toUpperCase()}: усі слова`, l));
+    Object.keys(UNITS).filter(k => k.startsWith(l + "-")).forEach(k => deck.append(new Option(`${l.toUpperCase()}, розділ ${k.split("-")[1]}: ${UNITS[k]}`, k)));
+  });
+  const inDeck = () => { const seen = new Set(); return WORDS.filter(w => (deck.value.includes("-") ? w[4] + "-" + w[5] === deck.value : w[4] === deck.value) && !seen.has(w[0]) && seen.add(w[0])); };
+  let queue = [];
+  const due = w => { const b = S.box[w[0]]; return !b || b[1] <= Date.now(); };
+  const row = w => {
+    const s = el("button", { className: "say", type: "button" }); s.dataset.say = w[0].replace("…", ","); s.setAttribute("aria-label", "Послухати");
+    return el("li", {}, s, el("div", {}, en("b", w[0]), " ", el("span", { className: "ipa", textContent: `/${w[1]}/` }), " ", el("span", { className: "ua", textContent: w[2] }), en("i", w[3])));
+  };
+  const show = () => {
+    const f = find.value.trim().toLowerCase(), base = f ? WORDS.filter(w => (w[0] + " " + w[2]).toLowerCase().includes(f)) : inDeck();
+    list.replaceChildren(...base.map(row));
+    if (!base.length) list.append(el("li", { textContent: "Такого слова в готових уроках ще немає." }));
+  };
+  const next = () => {
+    card.textContent = "";
+    if (!queue.length) {
+      card.append(el("div", { className: "flash" }, el("p", { textContent: "На сьогодні в цьому наборі все. Слова повернуться, коли настане час їх повторити." }),
+        el("button", { type: "button", className: "btn ghost", textContent: "Пройти набір ще раз", onclick: () => { queue = shuffle(inDeck()).slice(0, 20); next(); } })));
+      return;
+    }
+    const w = queue[0], fromEn = dir.value === "en", f = el("div", { className: "flash" }), r = el("div", { className: "row" });
+    const say = el("button", { className: "say", type: "button" }); say.dataset.say = w[0].replace("…", ","); say.setAttribute("aria-label", "Послухати");
+    if (fromEn) f.append(en("p", w[0], "w"), el("p", { className: "ipa", textContent: `/${w[1]}/` }), say); else f.append(el("p", { className: "w", textContent: w[2] }));
+    const grade = ok => { const b = (S.box[w[0]] || [0])[0], n = ok ? Math.min(b + 1, GAP.length - 1) : 0; S.box[w[0]] = [n, Date.now() + GAP[n] * DAY - (n ? DAY / 4 : 0)]; save(); queue.shift(); if (!ok) queue.splice(Math.min(4, queue.length), 0, w); next(); };
+    const flip = el("button", { type: "button", className: "btn", textContent: "Показати відповідь" });
+    flip.onclick = () => {
+      if (fromEn) f.append(el("p", { className: "w", textContent: w[2] })); else f.append(en("p", w[0], "w"), el("p", { className: "ipa", textContent: `/${w[1]}/` }), say);
+      f.append(en("p", w[3]));
+      r.replaceChildren(el("button", { type: "button", className: "btn ghost", textContent: "Ще вчу", onclick: () => grade(false) }), el("button", { type: "button", className: "btn", textContent: "Знаю", onclick: () => grade(true) }));
+      r.lastChild.focus({ preventScroll: true });
+    };
+    r.append(flip); card.append(f, r, el("p", { className: "note", textContent: `Залишилося карток: ${queue.length}` }));
+  };
+  const reset = () => { queue = shuffle(inDeck().filter(due)).slice(0, 20); next(); show(); };
+  const h = location.hash.slice(1); if (h && [...deck.options].some(o => o.value === h)) deck.value = h;
+  deck.onchange = reset; dir.onchange = next; find.oninput = show; reset();
+}
+})();
