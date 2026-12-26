@@ -1,0 +1,467 @@
+# a1-11|我会说中文|Я вмію говорити китайською|I can speak Chinese
+G: Вмію, можу, дозволено: три різні слова.|Three words for "can": skill, ability and permission.
+W: 会|уміти; ймовірно буде|can (know how to); will
+W: 能|могти|can, be able to
+W: 可以|можна|may; can
+W: 不要|не треба, не роби|don't
+W: 说话|розмовляти|to speak, to talk
+W: 学|учити(ся)|to learn
+W: 学习|навчатися, вивчати|to study
+W: 觉得|вважати, здаватися|to think, to feel
+W: 怎么|як|how
+W: 问题|запитання; проблема|question; problem
+X: 难|nán|важкий|difficult
+W: 对|правильно; до, щодо|right, correct; to, towards
+D: 王老师|安娜，你会说中文吗？|Анно, ти вмієш говорити китайською?|Anna, can you speak Chinese?
+D: 安娜|我会说一点儿。老师，我可以问一个问题吗？|Трохи вмію. Учителю, можна запитання?|I can speak a little. Teacher, may I ask a question?
+D: 王老师|可以，请说。|Можна, кажи.|Yes, go ahead.
+D: 安娜|这个字怎么读？|Як читається цей ієрогліф?|How do you read this character?
+D: 王老师|这个字读“学”，学习的“学”。|Він читається xué, як у слові 学习.|It is read xué, as in 学习.
+D: 安娜|谢谢老师！我觉得汉字很难。|Дякую! Мені здається, що ієрогліфи важкі.|Thank you! I think characters are difficult.
+D: 王老师|没关系，每天写五个，你能学会！|Нічого, пиши щодня по п'ять, і ти навчишся!|Don't worry. Write five every day and you can learn them!
+X: 学会|xuéhuì|навчитися|to learn, to master
+R: 会: умію, бо навчився|会: a skill you have learned
+T: 会 — про вміння, якого вчаться: мова, водіння, готування. Заперечення — 不会.|会 is for skills you learn: a language, driving, cooking. The negative is 不会.
+P: A + 会 + дія~A + 会 + action
+E: 他不会做饭。|Він не вміє готувати.|He can't cook.
+E: 你会写汉字吗？|Ти вмієш писати ієрогліфи?|Can you write Chinese characters?
+R: 能 і 可以|能 and 可以
+T: 能 — є сила, час або умови: 我今天不能上课. 可以 — дозволено, можна: 我可以看吗？ Відмову зазвичай кажуть як 不可以 або 不能.|能 means circumstances allow it: 我今天不能上课. 可以 means it is allowed: 我可以看吗？ To refuse, people say 不可以 or 不能.
+E: 你明天能来吗？|Ти зможеш прийти завтра?|Can you come tomorrow?
+E: 这儿不可以吃东西。|Тут не можна їсти.|You may not eat here.
+X: 来|lái|приходити|to come
+R: Як це зробити: 怎么 + дієслово|How to do it: 怎么 + verb
+T: 怎么 стоїть просто перед дієсловом: 怎么写, «як писати». А щоб когось спинити, скажи 不要 + дієслово: 请不要说话.|怎么 goes right before the verb: 怎么写, "how do you write it." To tell someone not to do something, use 不要 + verb: 请不要说话.
+P: 怎么 + дієслово？~怎么 + verb？
+E: “谢谢”怎么写？|Як пишеться 谢谢?|How do you write 谢谢?
+E: 上课的时候不要说话。|Не розмовляйте під час уроку.|Don't talk during class.
+C: 学|⺍ + 冖 + 子 (дитина)|⺍ + 冖 + 子 (child)|Підказка для пам'яті: дитина вчиться під дахом школи.|A memory hint: a child learning under the roof of a school.
+C: 会|人 (людина) + 云|人 (person) + 云|У традиційному письмі: 會. Знак означає ще й «зустріч, збори».|The traditional form is 會. The character also means "meeting."
+K: Чотири скарби кабінету|The four treasures of the study|Каліграфія в Китаї — мистецтво, рівне живопису. Для неї потрібні пензель, туш, папір і тушниця: їх називають 文房四宝, «чотири скарби кабінету». Літні люди часто пишуть водою просто на бруківці парку: великим пензлем виводять вірш, і за кілька хвилин він висихає.|In China calligraphy is an art equal to painting. It takes a brush, ink, paper and an inkstone, known as 文房四宝, "the four treasures of the study." In parks older people often write with water on the paving stones: they paint a poem with a big brush, and in a few minutes it dries and disappears.
+S: 熟能生巧|Вправність народжується зі звички.|Skill grows out of practice.|Повторюй, і вийде.|Practice makes perfect.
+B: Philippians 4:13|我靠着那加给我力量的，凡事都能做|Я все можу в Тім, Хто мене підкріпляє|I can do all things through Christ who gives me strength
+F: 我___说一点儿中文。(умію)~我___说一点儿中文。(a skill)|会|是,有|Я трохи вмію говорити китайською.|I can speak a little Chinese.
+F: 这个字___写？|怎么|什么,多少|Як пишеться цей ієрогліф?|How do you write this character?
+F: 上课的时候___说话。|不要|没有,不是|Під час уроку не розмовляй.|Don't talk during class.
+O: 我 可以 问 一 个 问题 吗 ？|Можна запитання?|May I ask a question?
+O: 我 觉得 中文 很 好听 。|Мені здається, китайська гарно звучить.|I think Chinese sounds beautiful.
+X: 好听|hǎotīng|приємний на слух|pleasant to hear
+
+# a1-12|我们都上学|Ми всі навчаємося|We all go to school
+G: Школа, університет і лічильне слово 本.|School, university and the measure word 本.
+W: 大学|університет|university
+W: 大学生|студент університету|university student
+W: 中学|середня школа|secondary school
+W: 中学生|учень середньої школи|secondary school student
+W: 小学|початкова школа|primary school
+W: 小学生|молодший школяр|primary school pupil
+W: 上学|ходити до школи|to go to school
+W: 读书|читати; навчатися|to read; to study
+W: 本|лічильне слово для книжок|measure word for books
+W: 都|усі, обидва|all, both
+W: 有的|деякі|some
+W: 有些|деякі, кілька|some, a few
+X: 英语|Yīngyǔ|англійська мова|English (language)
+X: 数学|shùxué|математика|mathematics
+D: 王老师|安娜，你们家的孩子都上学吗？|Анно, у вас у родині всі діти навчаються?|Anna, are all the children in your family in school?
+D: 安娜|都上学。我是大学生，我哥哥也是大学生。|Усі. Я студентка, і мій старший брат теж студент.|Yes, all of us. I'm a university student, and so is my older brother.
+D: 王老师|你妹妹呢？|А сестричка?|And your little sister?
+D: 安娜|她是小学生，她有八本中文书！|Вона школярка, і в неї вісім китайських книжок!|She's in primary school, and she has eight Chinese books!
+D: 王老师|你们大学的学生都学中文吗？|У вашому університеті всі вчать китайську?|Do all the students at your university study Chinese?
+D: 安娜|不都学。有的学中文，有的学英语。|Не всі. Дехто вчить китайську, дехто — англійську.|Not all. Some study Chinese and some study English.
+R: 都: усі, обидва|都: all, both
+T: 都 стоїть після підмета й перед дієсловом і стосується того, що ліворуч: 他们都是学生. Порівняй: 都不 — «ніхто з них не», 不都 — «не всі».|都 stands after the subject and before the verb, and refers back to what is on its left: 他们都是学生. Compare 都不, "none of them," with 不都, "not all of them."
+P: A 和 B + 都 + дія~A 和 B + 都 + action
+E: 我和姐姐都学中文。|Ми із сестрою обоє вчимо китайську.|My sister and I both study Chinese.
+E: 他们都不是老师。|Ніхто з них не вчитель.|None of them is a teacher.
+R: 本: книжки рахують окремо|本: a special word for books
+T: У кожного виду речей своє лічильне слово. Для книжок і зошитів це 本. Не плутай: 一本书 — «одна книжка», 一个学生 — «один студент».|Each kind of thing has its own measure word. For books and notebooks it is 本: 一本书, "one book." For people use 个: 一个学生, "one student."
+E: 我买两本书。|Я куплю дві книжки.|I am buying two books.
+E: 你有几本汉语书？|Скільки в тебе підручників китайської?|How many Chinese books do you have?
+R: 有的 … 有的 …|有的 … 有的 …
+T: «Одні… інші…». 有的 стоїть перед дієсловом, на місці підмета.|"Some… others…" 有的 stands at the start, in the place of the subject.
+P: 有的 + …，有的 + …
+E: 有的人喝茶，有的人喝水。|Одні п'ють чай, інші воду.|Some people drink tea, others drink water.
+E: 这些字有的难，有的不难。|Деякі з цих ієрогліфів важкі, деякі ні.|Some of these characters are difficult, some are not.
+E: 有些学生每天读书。|Деякі студенти читають щодня.|Some students read every day.
+X: 这些|zhèxiē|ці|these
+C: 本|木 (дерево) + риска внизу|木 (tree) + a line at the bottom|Риска показує корінь дерева. Звідси значення «основа», а потім і «книжка».|The line marks the root of a tree. From "root" came "basis" and later "book."
+C: 书|чотири рухи|four strokes|Традиційна форма 書 має десять рисок, спрощена — лише чотири.|The traditional form 書 has ten strokes; the simplified one has only four.
+K: Іспит, якого чекає вся країна|The exam a whole country waits for|Обов'язкова освіта в Китаї триває дев'ять років: зазвичай шість у початковій школі й три в молодшій середній. Потім ще три роки старшої школи, а в червні 高考 (gāokǎo), вступний іспит до університету. Його щороку складають понад десять мільйонів людей. У ці дні біля шкіл просять не сигналити, а таксисти часто безплатно підвозять учнів.|Compulsory education in China lasts nine years: usually six in primary school and three in junior secondary. Then come three years of senior secondary school and, in June, 高考 (gāokǎo), the university entrance exam. More than ten million people take it each year. On those days drivers are asked not to honk near schools, and taxi drivers often take students for free.
+S: 学而时习之，不亦说乎|Учитися й вчасно повторювати — хіба це не радість?|To learn and to practise it in due time, is that not a joy?|Перший рядок «Бесід і суджень» Конфуція. Тут 说 читають yuè, «радіти».|The opening line of the Analects of Confucius. Here 说 is read yuè, "to be glad."
+B: Proverbs 1:7|敬畏耶和华是知识的开端|Страх Господній — початок премудрости|The fear of the LORD is the beginning of knowledge
+F: 我们___是大学生。(усі)~我们___是大学生。(all)|都|有的,吗|Ми всі студенти.|We are all university students.
+F: 我有三___中文书。|本|个,家|У мене три китайські книжки.|I have three Chinese books.
+F: 有的人喝茶，___人喝水。|有的|都,还|Одні п'ють чай, інші воду.|Some people drink tea, others water.
+O: 他们 都 不 是 老师 。|Ніхто з них не вчитель.|None of them is a teacher.
+O: 妹妹 有 八 本 书 。|У сестрички вісім книжок.|My little sister has eight books.
+
+# a1-13|你喜欢唱歌吗？|Ти любиш співати?|Do you like singing?
+G: Розкажи, що тобі до вподоби.|Say what you like to do.
+W: 喜欢|подобатися, любити|to like
+W: 唱|співати|to sing
+W: 歌|пісня|song
+W: 电影|фільм|film, movie
+W: 电影院|кінотеатр|cinema
+W: 好看|гарний; цікавий (фільм, книжка)|good-looking; good (film, book)
+W: 好听|приємний на слух|pleasant to hear
+W: 好玩儿|веселий, цікавий|fun
+W: 玩|грати(ся), розважатися|to play, to have fun
+X: 一起|yìqǐ|разом|together
+X: 首|shǒu|лічильне слово для пісень|measure word for songs
+X: 去|qù|іти, їхати|to go
+D: 李明|安娜，你喜欢不喜欢唱歌？|Анно, ти любиш співати?|Anna, do you like singing?
+D: 安娜|喜欢！我会唱一首中文歌。|Люблю! Я вмію співати одну китайську пісню.|I do! I can sing one Chinese song.
+D: 李明|真的吗？中文歌很好听。你还喜欢做什么？|Справді? Китайські пісні дуже гарні. А що ще любиш робити?|Really? Chinese songs are beautiful. What else do you like doing?
+D: 安娜|我喜欢看电影，也喜欢和朋友玩。|Люблю дивитися фільми й проводити час із друзями.|I like watching films and hanging out with friends.
+D: 李明|星期六我们一起看电影，好不好？|Може, подивимося в суботу фільм разом?|Shall we watch a film together on Saturday?
+D: 安娜|太好了！哪个电影好看？|Чудово! А який фільм цікавий?|Great! Which film is good?
+X: 真的|zhēnde|справді|really
+X: 哪个|nǎge|котрий|which one
+R: 喜欢 + річ або дія|喜欢 + a thing or an action
+T: Після 喜欢 може стояти іменник або одразу дієслово. Слово на зразок «щоб» чи інфінітив не потрібні. Перед 喜欢 можна поставити 很: 我很喜欢.|After 喜欢 put a noun, or go straight to a verb; there is no "to" or "-ing." You can put 很 before 喜欢: 我很喜欢.
+P: A + 喜欢 + (дія) + що~A + 喜欢 + (action) + what
+E: 我很喜欢中国菜。|Мені дуже подобається китайська кухня.|I like Chinese food very much.
+E: 他不喜欢看电视。|Він не любить дивитися телевізор.|He doesn't like watching TV.
+R: Запитання «А чи не А»|"A or not A" questions
+T: Повтори дієслово із запереченням: 喜欢不喜欢, 是不是, 忙不忙. Частку 吗 тоді не ставлять. З 有 кажуть 有没有. Довге слово можна скоротити: 喜不喜欢.|Repeat the verb with a negative: 喜欢不喜欢, 是不是, 忙不忙. Then do not use 吗. With 有 say 有没有. A long word can be shortened: 喜不喜欢.
+P: V + 不 + V？
+E: 你是不是学生？|Ти студент чи ні?|Are you a student or not?
+E: 你有没有时间？|У тебе є час?|Do you have time?
+R: 和: разом із кимось|和: together with someone
+T: 和 — це не лише «і», а й «з». Людина, з якою ти щось робиш, стоїть перед дієсловом: 我和朋友看电影. Часто додають 一起, «разом».|和 is not only "and" but also "with." The person you do something with goes before the verb: 我和朋友看电影. People often add 一起, "together."
+P: A + 和 + B + (一起) + дія~A + 和 + B + (一起) + action
+E: 我和妈妈一起做饭。|Ми з мамою разом готуємо.|Mum and I cook together.
+E: 你和谁一起学习？|З ким ти вчишся?|Who do you study with?
+C: 歌|哥 (gē, звук) + 欠|哥 (gē, the sound) + 欠|欠 — людина з відкритим ротом. Старший брат 哥 тут лише дає вимову.|欠 shows a person with an open mouth. 哥, older brother, only gives the sound.
+C: 玩|王 (нефрит) + 元 (yuán, звук)|王 (jade) + 元 (yuán, the sound)|王 ліворуч зазвичай означає нефрит, а не «короля»: колись так казали про забаву з коштовним каменем.|王 on the left usually stands for jade, not "king": the word was once about playing with a precious stone.
+K: Караоке й танці на площі|Karaoke and dancing in the square|Караоке в Китаї називають KTV. Компанія винаймає окрему кімнату, тож співати перед чужими не доводиться. А ввечері на площах збираються переважно старші жінки й танцюють разом під гучну музику: це 广场舞 (guǎngchǎngwǔ), «танці на площі». Приєднатися може будь-хто.|In China karaoke is called KTV. A group rents a private room, so you never sing in front of strangers. In the evening, mostly older women gather in the squares and dance together to loud music: this is 广场舞 (guǎngchǎngwǔ), "square dancing." Anyone can join in.
+S: 百闻不如一见|Краще раз побачити, ніж сто разів почути.|Seeing once is better than hearing a hundred times.|Українське прислів'я каже те саме.|To know something, go and see it yourself.
+B: Psalms 96:1|你们要向耶和华唱新歌|Співайте для Господа пісню нову|Sing to the LORD a new song
+F: 你喜欢___喜欢看电影？|不|吗,很|Ти любиш дивитися фільми?|Do you like watching films?
+F: 我___朋友一起玩。|和|是,也|Я проводжу час із друзями.|I hang out with my friends.
+F: 这首歌很___。|好听|好吃,便宜|Ця пісня гарно звучить.|This song sounds nice.
+O: 我 很 喜欢 唱 歌 。|Я дуже люблю співати.|I like singing very much.
+O: 你 有 没有 时间 ？|У тебе є час?|Do you have time?
+
+# a1-14|你怎么去？|Чим ти їдеш?|How are you getting there?
+G: Транспорт, мета поїздки й напрямок.|Transport, the purpose of a trip and direction.
+W: 去|іти, їхати (туди)|to go
+W: 来|приходити, приїжджати (сюди)|to come
+W: 坐|сидіти; їхати (чимось)|to sit; to travel by
+W: 车|машина, транспорт|car, vehicle
+W: 开|відчиняти; вести, вмикати|to open; to drive; to turn on
+W: 开车|водити машину|to drive a car
+W: 出租车|таксі|taxi
+W: 火车|поїзд|train
+W: 飞机|літак|plane
+W: 到|прибувати; до|to arrive; to
+X: 北京|Běijīng|Пекін|Beijing
+X: 上海|Shànghǎi|Шанхай|Shanghai
+D: 李明|安娜，你明年去中国吗？|Анно, ти наступного року їдеш до Китаю?|Anna, are you going to China next year?
+D: 安娜|去！我去北京学汉语。|Їду! Я їду до Пекіна вчити китайську.|Yes! I'm going to Beijing to study Chinese.
+D: 李明|太好了！你怎么去？|Чудово! А як добиратимешся?|Great! How will you get there?
+D: 安娜|我坐火车去波兰，在那儿坐飞机到北京。|Поїздом до Польщі, а звідти літаком до Пекіна.|I'll take a train to Poland and fly from there to Beijing.
+D: 李明|北京的朋友开车来吗？|А друзі в Пекіні приїдуть по тебе машиною?|Will your friends in Beijing come by car?
+D: 安娜|不来，他们都很忙。我坐出租车去大学。|Ні, вони всі зайняті. Я поїду до університету на таксі.|No, they're all busy. I'll take a taxi to the university.
+X: 波兰|Bōlán|Польща|Poland
+R: Чим їдемо|How you travel
+T: Спершу назви спосіб, потім напрямок: 坐火车去, «сісти на поїзд і поїхати». 坐 кажуть про транспорт, де ти пасажир. Якщо сам за кермом — 开车.|Name the means first and the direction second: 坐火车去, "sit train go." Use 坐 when you are a passenger and 开车 when you drive.
+P: A + 坐 + транспорт + 去 + місце~A + 坐 + vehicle + 去 + place
+E: 我坐飞机去上海。|Я лечу до Шанхая.|I am flying to Shanghai.
+E: 爸爸每天开车上班。|Тато щодня їздить на роботу машиною.|Dad drives to work every day.
+R: Навіщо їдемо|Why you go
+T: Мета стоїть після місця, без слова «щоб»: 去超市买东西, «піти в супермаркет купити щось».|The purpose follows the place, with no word for "in order to": 去超市买东西, "go supermarket buy things."
+P: A + 去 / 来 + місце + дія~A + 去 / 来 + place + action
+E: 我去超市买水果。|Я йду в супермаркет по фрукти.|I am going to the supermarket to buy fruit.
+E: 他来乌克兰看朋友。|Він приїжджає в Україну до друзів.|He is coming to Ukraine to see friends.
+R: 去 чи 来|去 or 来
+T: 来 — рух до того, хто говорить, 去 — від нього. Слово 怎么 тут питає про спосіб: 你怎么来？|来 is movement towards the speaker and 去 is movement away. Here 怎么 asks about the means: 你怎么来？
+E: 请来我家玩！|Приходь до мене в гості!|Come over to my place!
+E: 你怎么去学校？|Як ти дістаєшся до школи?|How do you get to school?
+C: 坐|人 + 人 + 土 (земля)|人 + 人 + 土 (earth)|Двоє людей сидять на землі.|Two people sitting on the ground.
+C: 车|віз, вид зверху|a cart seen from above|Традиційний знак 車 — це візок: два колеса, вісь і короб. Спрощений його лише нагадує.|The traditional 車 is a cart: two wheels, an axle and the box. The simplified form only hints at it.
+K: Поїзди, швидші за 300 км/год|Trains faster than 300 km/h|Мережа швидкісних залізниць Китаю найбільша у світі: понад 45 тисяч кілометрів. Швидкісний поїзд зветься 高铁 (gāotiě). З Пекіна до Шанхая, це приблизно 1300 км, він їде близько чотирьох з половиною годин. На Свято весни країна купує сотні мільйонів квитків, і цей час має свою назву: 春运 (chūnyùn).|China has the largest high-speed rail network in the world, more than 45,000 kilometres. A high-speed train is called 高铁 (gāotiě). From Beijing to Shanghai, about 1,300 km, it takes around four and a half hours. For Spring Festival people buy hundreds of millions of tickets, and the travel rush has its own name: 春运 (chūnyùn).
+S: 条条大路通罗马|Усі дороги ведуть до Рима.|All roads lead to Rome.|Цей вислів прийшов у китайську з Європи: до мети є багато шляхів.|This saying came into Chinese from Europe: there are many ways to one goal.
+B: John 14:6|我就是道路、真理、生命|Я — дорога, і правда, і життя|I am the way and the truth and the life
+F: 我___飞机去上海。|坐|到,说|Я лечу до Шанхая.|I am flying to Shanghai.
+F: 我去超市___水果。|买|卖,坐|Я йду в супермаркет купити фруктів.|I am going to the supermarket to buy fruit.
+F: 请___我家玩！(сюди)~请___我家玩！(here)|来|去,坐|Приходь до мене в гості!|Come over to my place!
+O: 我 坐 火车 去 北京 。|Я їду до Пекіна поїздом.|I am going to Beijing by train.
+O: 爸爸 开车 上班 。|Тато їздить на роботу машиною.|Dad drives to work.
+
+# a1-15|今天天气怎么样？|Яка сьогодні погода?|What is the weather like?
+G: Погода й слова «дуже», «трохи», «такий».|The weather, and words like "very" and "a bit."
+W: 天气|погода|weather
+W: 冷|холодний; холодно|cold
+W: 热|гарячий; спекотно|hot
+W: 下雨|іде дощ|to rain
+W: 雪|сніг|snow
+W: 非常|надзвичайно|extremely, very
+W: 有点儿|трохи (занадто)|a bit (too)
+W: 怎么样|як? який?|how? what is it like?
+X: 下雪|xià xuě|іде сніг|to snow
+X: 敖德萨|Àodésà|Одеса|Odesa
+X: 哈尔滨|Hā'ěrbīn|Харбін|Harbin
+D: 李明|安娜，敖德萨今天天气怎么样？|Анно, яка сьогодні погода в Одесі?|Anna, what's the weather like in Odesa today?
+D: 安娜|今天下雨，有点儿冷。北京呢？|Іде дощ, трохи холодно. А в Пекіні?|It's raining and a bit cold. What about Beijing?
+D: 李明|北京非常冷，没有雨，也没有雪。|У Пекіні дуже холодно, ні дощу, ні снігу.|Beijing is very cold, with no rain and no snow.
+D: 安娜|我喜欢雪！哈尔滨下雪吗？|А я люблю сніг! У Харбіні сніжить?|I like snow! Does it snow in Harbin?
+D: 李明|下！哈尔滨的雪很大，很好看。|Так! Там багато снігу, і дуже гарно.|Yes! There's a lot of snow in Harbin, and it's beautiful.
+D: 安娜|明年我们一起去看雪，怎么样？|Може, поїдемо наступного року разом подивитися на сніг?|How about we go and see the snow together next year?
+R: 怎么样: який? як?|怎么样: what is it like?
+T: 怎么样 питає про враження: 这个电影怎么样？ У кінці пропозиції означає «як тобі така ідея?».|怎么样 asks for an opinion: 这个电影怎么样？ At the end of a suggestion it means "how about it?"
+P: A + 怎么样？
+E: 那个饭店怎么样？|Як тобі той ресторан?|What is that restaurant like?
+E: 我们去喝茶，怎么样？|Може, підемо вип'ємо чаю?|How about going for tea?
+R: Шкала «дуже»|How strong is "very"?
+T: Від слабшого до сильнішого: 有点儿冷 — «трохи холодно», 很冷 — «холодно», 非常冷 — «дуже холодно», 太冷了 — «надто холодно». 真冷！ — вигук: «Як холодно!».|From weak to strong: 有点儿冷 "a bit cold," 很冷 "cold," 非常冷 "very cold," 太冷了 "too cold." 真冷！ is an exclamation: "It's so cold!"
+E: 今天非常热。|Сьогодні дуже спекотно.|It is very hot today.
+E: 今天真冷！|Як сьогодні холодно!|It's so cold today!
+R: 有点儿 чи 一点儿|有点儿 or 一点儿
+T: 有点儿 стоїть перед прикметником і зазвичай виражає невдоволення: 有点儿贵, «дорогувато». 一点儿 стоїть після прикметника («трохи більш») або перед іменником («трохи чогось»): 便宜一点儿, 一点儿水.|有点儿 goes before an adjective and usually shows that something is not quite right: 有点儿贵, "a bit expensive." 一点儿 goes after an adjective ("a bit more") or before a noun ("a little"): 便宜一点儿, 一点儿水.
+E: 这个房间有点儿小。|Ця кімната трохи замала.|This room is a bit small.
+E: 我想喝一点儿水。|Я хочу трохи води.|I'd like a little water.
+C: 冷|冫 (лід) + 令|冫 (ice) + 令|Дві краплі 冫 — лід, три краплі 氵 — вода.|Two drops, 冫, are ice. Three drops, 氵, are water.
+C: 雪|雨 (дощ) + 彐|雨 (rain) + 彐|雨 зверху мають слова про погоду: 雪 «сніг», 雷 «грім», 雾 «туман».|雨 on top marks weather words: 雪 snow, 雷 thunder, 雾 fog.
+K: Двадцять чотири сезони|Twenty-four seasons|Традиційний календар ділить рік на 24 відтинки за рухом сонця: 二十四节气 (èrshísì jiéqì). Серед них «Початок весни», «Мале тепло», «Великий холод». За ними селяни визначали, коли сіяти й збирати врожай. 2016 року цю систему внесли до списку нематеріальної спадщини ЮНЕСКО. На зимове сонцестояння північ Китаю їсть 饺子.|The traditional calendar divides the year into 24 parts by the movement of the sun: 二十四节气 (èrshísì jiéqì). Among them are Start of Spring, Minor Heat and Major Cold. Farmers used them to know when to sow and harvest. In 2016 UNESCO added the system to its list of intangible heritage. At the winter solstice people in northern China eat 饺子.
+S: 雨过天晴|Дощ минув — небо проясніло.|The rain has passed and the sky is clear.|Після важких часів приходять кращі.|After hard times come better ones.
+B: Isaiah 1:18|你们的罪虽像朱红，必变成雪白|коли ваші гріхи будуть як кармазин, — стануть білі, мов сніг|Though your sins are like scarlet, they will be as white as snow
+F: 今天天气___？|怎么样|什么,多少|Яка сьогодні погода?|What is the weather like today?
+F: 这个房间___小。|有点儿|一点儿,一些|Ця кімната трохи замала.|This room is a bit small.
+F: 太热___！|了|的,呢|Надто спекотно!|Too hot!
+O: 今天 有点儿 冷 。|Сьогодні трохи холодно.|It is a bit cold today.
+O: 北京 的 天气 怎么样 ？|Яка погода в Пекіні?|What is the weather like in Beijing?
+
+# a1-16|这件衣服真漂亮！|Який гарний одяг!|What beautiful clothes!
+G: Вибирай одяг і вказуй на «цей» і «той».|Choose clothes and point to this one and that one.
+W: 衣服|одяг|clothes
+W: 件|лічильне слово для одягу|measure word for clothes
+W: 穿|одягати, носити|to wear, to put on
+W: 新|новий|new
+W: 漂亮|гарний|beautiful, pretty
+W: 这个|цей, ця, це|this one
+W: 那个|той, та, те|that one
+W: 哪个|котрий|which one
+W: 这些|ці|these
+W: 那些|ті|those
+W: 哪些|які (з них)|which ones
+X: 红|hóng|червоний|red
+X: 白|bái|білий|white
+W: 给|давати; для|to give; for
+D: 安娜|这些衣服真漂亮！|Який гарний одяг!|These clothes are beautiful!
+D: 李明|你想买哪件？|Що хочеш купити?|Which one do you want to buy?
+D: 安娜|这件红的怎么样？|Як тобі оця червона?|How about this red one?
+D: 李明|有点儿大。那件白的呢？|Трохи завелика. А та біла?|It's a bit big. What about that white one?
+D: 安娜|那件太小了，这件不大也不小。|Та замала, а ця якраз: не велика й не мала.|That one is too small. This one is neither big nor small.
+D: 李明|你穿这件真好看！是新的吗？|Тобі так личить! Вона нова?|You look great in it! Is it new?
+D: 安娜|是新的。请问，这件多少钱？|Нова. Скажіть, будь ласка, скільки вона коштує?|Yes, it's new. Excuse me, how much is this one?
+R: 这 + лічильне слово + іменник|这 + measure word + noun
+T: Між 这 / 那 / 哪 і іменником теж стоїть лічильне слово: 这件衣服, 那本书, 哪个人. Якщо зрозуміло, про що йдеться, іменник можна не казати: 这件, «оця».|A measure word also goes between 这 / 那 / 哪 and a noun: 这件衣服, 那本书, 哪个人. When it is clear what you mean, leave out the noun: 这件, "this one."
+P: 这 / 那 / 哪 + лічильне слово + іменник~这 / 那 / 哪 + measure word + noun
+E: 这件衣服很贵。|Ця річ дорога.|This piece of clothing is expensive.
+E: 你喜欢哪本书？|Яка книжка тобі подобається?|Which book do you like?
+R: 些: кілька речей|些: more than one
+T: 这些, 那些, 哪些 — «ці, ті, котрі». Після 些 інше лічильне слово не потрібне: 这些书.|这些, 那些 and 哪些 are "these, those, which ones." After 些 no other measure word is needed: 这些书.
+E: 那些人是谁？|Хто ті люди?|Who are those people?
+E: 哪些是你的？|Які з них твої?|Which ones are yours?
+R: Прикметник + 的|Adjective + 的
+T: Довший прикметник приєднуємо через 的: 漂亮的衣服, 很大的房间. Короткі часто йдуть без 的: 新书, 好朋友. Без іменника 的 означає «такий»: 红的, «червоний».|Join a longer adjective with 的: 漂亮的衣服, 很大的房间. Short ones often need no 的: 新书, 好朋友. Without a noun, 的 works like "one": 红的, "the red one."
+P: прикметник + 的 + (іменник)~adjective + 的 + (noun)
+E: 我想买便宜的手机。|Я хочу купити дешевий телефон.|I want to buy a cheap phone.
+E: 这件是新的。|Ця нова.|This one is new.
+C: 衣|комір і рукави|a collar and sleeves|Малюнок халата. Збоку іншого знака має вигляд 衤, як у 衬.|A drawing of a robe. At the side of another character it becomes 衤, as in 衬.
+C: 新|亲 + 斤 (сокира)|亲 + 斤 (axe)|斤 праворуч — це сокира. Знак спершу пов'язували зі щойно зрубаним деревом.|斤 on the right is an axe. The sign was first linked to freshly cut wood.
+K: Мова кольорів|What colours say|Червоний у Китаї — колір радості. На Новий рік дарують гроші в червоних конвертах (红包, hóngbāo), а наречена часто вдягає червоне. Білий пов'язаний із жалобою, хоча сьогодні багато пар беруть і білу весільну сукню. Гроші в білому конверті дають на похороні, тож подарунок так не загортай.|Red is the colour of joy in China. At New Year people give money in red envelopes (红包, hóngbāo), and a bride often wears red. White is linked with mourning, although many couples today also choose a white wedding dress. Money in a white envelope is for funerals, so do not wrap a gift that way.
+S: 人靠衣装，马靠鞍|Людину красить одяг, а коня — сідло.|Clothes make the man, and the saddle makes the horse.|Кажуть, коли хтось гарно вдягнувся.|People say it when someone is well dressed.
+B: Matthew 6:28|何必为衣裳忧虑呢|про одяг чого ви клопочетесь|why do you worry about clothes
+F: 这___衣服很漂亮。|件|本,口|Ця річ дуже гарна.|This piece of clothing is beautiful.
+F: 这___书都是我的。|些|口,件|Усі ці книжки мої.|All these books are mine.
+F: 这件是新___。|的|了,吗|Ця нова.|This one is new.
+O: 你 喜欢 哪 件 衣服 ？|Який одяг тобі подобається?|Which piece of clothing do you like?
+O: 那些 人 是 谁 ？|Хто ті люди?|Who are those people?
+
+# a1-17|我生病了|Я захворів|I am ill
+G: Скажи, що погано почуваєшся, і піди до лікаря.|Say you feel ill and see a doctor.
+W: 病|хвороба; хворіти|illness; to be ill
+W: 生病|захворіти|to fall ill
+W: 看病|звертатися до лікаря, лікуватися|to see a doctor
+W: 医生|лікар|doctor
+W: 医院|лікарня|hospital
+W: 没事|усе гаразд, нічого|it's nothing, I'm fine
+W: 再|ще раз, знову (потім)|again (in the future)
+W: 一下|разок, трохи|a bit, for a moment
+X: 头|tóu|голова|head
+X: 疼|téng|боліти|to hurt
+D: 王老师|安娜，你怎么了？|Анно, що з тобою?|Anna, what's the matter?
+D: 安娜|老师，我生病了，头很疼。|Я захворіла, дуже болить голова.|I'm ill. I have a bad headache.
+D: 王老师|你去看病了吗？|Ти була в лікаря?|Have you seen a doctor?
+D: 安娜|没有，我觉得没事。|Ні. Гадаю, нічого страшного.|No. I think it's nothing.
+D: 王老师|你去医院看一下吧。今天不要上课了。|Сходи до лікарні, хай тебе оглянуть. Сьогодні на уроки не ходи.|Go to the hospital and have it checked. Don't come to class today.
+D: 安娜|好，谢谢老师。老师再见！|Добре, дякую. До побачення!|All right, thank you. Goodbye!
+D: 王老师|再见！多喝水，多休息。|До побачення! Пий більше води й більше відпочивай.|Goodbye! Drink plenty of water and get plenty of rest.
+X: 怎么了|zěnme le|що сталося|what's the matter
+W: 多|багато; більше|many; more
+R: 了 наприкінці: стало інакше|了 at the end: something has changed
+T: 了 у кінці речення показує нову ситуацію: раніше було не так. 我病了 — «я захворів», 下雨了 — «пішов дощ». Воно потрібне й тоді, коли щось більше не робитимуть: 不去了, «уже не піду».|了 at the end of a sentence shows a new situation: it was different before. 我病了 is "I've fallen ill," 下雨了 is "it's started raining." Use it also when something stops: 不去了, "not going any more."
+P: речення + 了~sentence + 了
+E: 八点了，起床吧！|Уже восьма, вставай!|It's eight already. Get up!
+E: 他今年八岁了。|Йому вже вісім років.|He is eight years old now.
+R: Дієслово + 一下|Verb + 一下
+T: 一下 робить прохання м'якшим і коротшим: 看一下, «глянь», 等一下, «зачекай хвильку».|一下 makes a request softer and shorter: 看一下, "have a look," 等一下, "wait a moment."
+P: дієслово + 一下~verb + 一下
+E: 请写一下你的名字。|Напишіть, будь ласка, своє ім'я.|Please write your name.
+E: 我问一下老师。|Я запитаю вчителя.|I'll just ask the teacher.
+X: 等|děng|чекати|to wait
+R: 再: ще раз|再: once more
+T: 再 — про повторення, яке ще попереду: 请再说一下, «скажіть, будь ласка, ще раз». Так само в прощанні: 再见, «ще побачимося».|再 is about a repetition still to come: 请再说一下, "please say it again." It is in the goodbye too: 再见, "see you again."
+E: 我想再喝一杯茶。|Я хочу ще одну чашку чаю.|I'd like another cup of tea.
+E: 请再读一下。|Прочитай, будь ласка, ще раз.|Please read it once more.
+C: 病|疒 (хвороба) + 丙 (bǐng, звук)|疒 (illness) + 丙 (bǐng, the sound)|疒 — людина на ліжку. Цей ключ мають назви хвороб: 病, 疼.|疒 is a person on a sickbed. Words about illness carry it: 病, 疼.
+C: 医|匚 (скринька) + 矢 (стріла)|匚 (box) + 矢 (arrow)|Стріла в скриньці. Одне з пояснень: давній лікар виймав стріли з ран.|An arrow in a box. By one explanation, an ancient doctor removed arrows from wounds.
+K: «Пий більше гарячої води»|"Drink more hot water"|Коли хтось захворів, перша порада в Китаї — 多喝热水 (duō hē rèshuǐ), «пий більше гарячої води». Це звичний вияв турботи й водночас тема для жартів. До лікаря часто йдуть просто в лікарню: там реєструються (挂号, guàhào) і чекають на свій номер. У багатьох лікарнях працюють і відділення традиційної китайської медицини.|When someone is ill, the first advice in China is 多喝热水 (duō hē rèshuǐ), "drink more hot water." It is a common way to show care, and also a running joke. People often go straight to a hospital to see a doctor: they register (挂号, guàhào) and wait for their number. Many hospitals also have a department of traditional Chinese medicine.
+S: 良药苦口|Добрі ліки гіркі на смак.|Good medicine tastes bitter.|Чесна порада неприємна, але корисна.|Honest advice is hard to hear but does you good.
+B: Matthew 11:28|凡劳苦担重担的人可以到我这里来，我就使你们得安息|Прийдіть до Мене, усі струджені та обтяжені, — і Я вас заспокою|Come to Me, all you who are weary and burdened, and I will give you rest
+F: 下雨___！|了|吗,的|Пішов дощ!|It's started raining!
+F: 请___说一下。|再|还,也|Скажіть, будь ласка, ще раз.|Please say it again.
+F: 他病了，去___看病。|医院|商店,学校|Він захворів і йде до лікарні.|He is ill and is going to the hospital.
+O: 我 生病 了 。|Я захворів (захворіла).|I am ill.
+O: 请 写 一下 你 的 名字 。|Напишіть, будь ласка, своє ім'я.|Please write your name.
+
+# a1-18|昨天你做了什么？|Що ти робив учора?|What did you do yesterday?
+G: Розкажи про те, що вже сталося.|Talk about what has happened.
+W: 见|бачити; зустрічатися|to see; to meet
+W: 看见|побачити|to see
+W: 听见|почути|to hear
+W: 找|шукати|to look for
+W: 事|справа|matter, thing to do
+W: 少|мало|few, little
+X: 没|méi|не (про минуле)|not (did not)
+X: 公园|gōngyuán|парк|park
+D: 李明|昨天你做了什么？|Що ти робила вчора?|What did you do yesterday?
+D: 安娜|昨天上午我见了一个朋友。|Уранці я зустрілася з подругою.|In the morning I met a friend.
+D: 李明|你们去了哪儿？|Куди ви ходили?|Where did you go?
+D: 安娜|我们去了公园，还看见了王老师！|Ми ходили в парк і ще побачили там учителя Вана!|We went to the park, and we saw Teacher Wang too!
+D: 李明|王老师看见你们了吗？|А він вас побачив?|Did he see you?
+D: 安娜|他没看见我们。他在公园里唱歌呢！|Ні, не побачив. Він співав у парку!|No, he didn't. He was singing in the park!
+D: 李明|他唱歌好听吗？|А гарно співає?|Does he sing well?
+D: 安娜|非常好听！公园里的人都听见了。|Дуже гарно! Усі в парку чули.|Very well! Everyone in the park heard him.
+R: Дієслово + 了: зроблено|Verb + 了: it is done
+T: 了 після дієслова показує завершену дію. Це не минулий час: 了 каже «зроблено», а коли саме, підказують слова 昨天, 去年. Часто після 了 стоїть число: 买了三本书.|了 after a verb shows a completed action. It is not a past tense: 了 says "done," and words like 昨天 or 去年 say when. A number often follows: 买了三本书.
+P: A + дієслово + 了 + (число) + що~A + verb + 了 + (number) + what
+E: 我买了一件新衣服。|Я купила нову річ.|I bought a new piece of clothing.
+E: 今天我们学了十个汉字。|Сьогодні ми вивчили десять ієрогліфів.|Today we learned ten characters.
+R: Не зробив: 没 (有)|Did not: 没 (有)
+T: Про те, чого не сталося, кажуть 没 або 没有 перед дієсловом, і 了 зникає: 我没去. Частка 不 тут не підходить: 我不去 означає «я не піду» або «я не ходжу».|For something that did not happen, put 没 or 没有 before the verb and drop 了: 我没去. Do not use 不 here: 我不去 means "I'm not going" or "I don't go."
+P: A + 没 (有) + дієслово~A + 没 (有) + verb
+E: 我昨天没上班。|Учора я не був на роботі.|I didn't go to work yesterday.
+E: 她没有吃早饭。|Вона не снідала.|She didn't eat breakfast.
+R: Чи вже зробив|Asking whether it is done
+T: Додай 了吗 або 了没有 в кінці.|Add 了吗 or 了没有 at the end.
+E: 你吃饭了吗？|Ти вже їв?|Have you eaten?
+E: 他来了没有？|Він уже прийшов?|Has he come yet?
+R: 看 і 看见|看 and 看见
+T: 看 — «дивитися», 看见 — «побачити». 听 — «слухати», 听见 — «почути». Українська має таку саму пару: дія і результат.|看 is "to look" and 看见 is "to see." 听 is "to listen" and 听见 is "to hear." The first is the action, the second its result.
+E: 我看了，没看见。|Я дивився, але не побачив.|I looked but didn't see it.
+E: 你听见了吗？|Ти почув?|Did you hear that?
+C: 找|扌 (рука) + 戈|扌 (hand) + 戈|扌 — це рука збоку: шукаємо руками. Не плутай із 我.|扌 is the side form of "hand": we search with our hands. Do not mix it up with 我.
+C: 少|小 (малий) + риска|小 (small) + a stroke|До «малий» додали риску, і вийшло «мало». Протилежне слово — 多.|Add a stroke to "small" and you get "few." The opposite is 多.
+K: Чотири великі винаходи|The four great inventions|У школах Китаю вчать про 四大发明: папір, друк, порох і компас. За традицією папір удосконалив придворний Цай Лунь близько 105 року. Рухомі літери винайшов Бі Шен у 1040-х роках, приблизно за чотириста років до Гутенберга. Його літери були з обпаленої глини.|Schools in China teach 四大发明, the four great inventions: paper, printing, gunpowder and the compass. By tradition the court official Cai Lun improved paper around the year 105. Bi Sheng invented movable type in the 1040s, about four hundred years before Gutenberg. His type was made of baked clay.
+S: 温故知新|Повторюй старе — і пізнаєш нове.|Review the old and you will learn the new.|Повернися до попереднього уроку: побачиш більше. Конфуцій казав про це вчителям.|Go back to an earlier lesson and you will see more in it. Confucius said this about teachers.
+B: John 9:25|从前我是眼瞎的，如今能看见了|я був сліпим, а тепер бачу|I was blind, but now I see
+F: 昨天我买___一本书。|了|的,呢|Учора я купив книжку.|I bought a book yesterday.
+F: 我昨天___上班。|没|不要,很|Учора я не був на роботі.|I didn't go to work yesterday.
+F: 你看___我的手机了吗？|见|听,找|Ти не бачив мого телефону?|Have you seen my phone?
+O: 我们 去 了 公园 。|Ми ходили в парк.|We went to the park.
+O: 她 没有 吃 早饭 。|Вона не снідала.|She didn't eat breakfast.
+
+# a1-19|喂，你在做什么呢？|Алло, що ти робиш?|Hello, what are you doing?
+G: Розмова телефоном і те, що відбувається зараз.|Phone calls, and what is happening right now.
+W: 喂|алло|hello (on the phone)
+W: 正在|саме зараз (робити)|in the middle of (doing)
+W: 打电话|телефонувати|to make a phone call
+W: 公司|компанія, фірма|company
+W: 男|чоловічий|male
+W: 女|жіночий|female
+W: 男朋友|хлопець (коханий)|boyfriend
+W: 女朋友|дівчина (кохана)|girlfriend
+W: 住|жити, мешкати|to live (in a place)
+D: 李明|喂，你好！请问，安娜在吗？|Алло, добрий день! Скажіть, Анна є?|Hello! Excuse me, is Anna there?
+D: 妈妈|她在，她正在吃饭呢。您是谁？|Є, вона саме їсть. А хто це?|She is, but she's eating right now. Who is this?
+D: 李明|我是她的同学李明。|Це її одногрупник Лі Мін.|I'm her classmate, Li Ming.
+D: 安娜|喂，李明！你在做什么呢？|Алло, Лі Мін! Що робиш?|Hi, Li Ming! What are you doing?
+D: 李明|我在公司工作呢。明天晚上你有事吗？|Я на роботі, працюю. У тебе завтра ввечері є справи?|I'm at work. Are you busy tomorrow evening?
+D: 安娜|没事。怎么了？|Ні. А що?|No. What's up?
+D: 李明|请来我家玩！我女朋友想认识你。|Приходь до мене в гості! Моя дівчина хоче з тобою познайомитися.|Come over to my place! My girlfriend would like to meet you.
+D: 安娜|好！你住在哪儿？|Добре! А де ти живеш?|Great! Where do you live?
+R: Саме зараз: 在 / 正在 … 呢|Right now: 在 / 正在 … 呢
+T: 在 або 正在 перед дієсловом показує дію, яка триває. У кінці часто додають 呢. Можна вжити й саме 呢: 我吃饭呢.|在 or 正在 before a verb shows an action in progress, like English "-ing." People often add 呢 at the end. 呢 can do the job alone: 我吃饭呢.
+P: A + (正)在 + дія + (呢)~A + (正)在 + action + (呢)
+E: 他们正在上课呢。|У них саме урок.|They are in class right now.
+E: 你在看什么？|Що ти дивишся?|What are you watching?
+E: 我没看电视，学习呢。|Я не дивлюся телевізор, я вчуся.|I'm not watching TV, I'm studying.
+R: Де відбувається дія|Where the action happens
+T: Місце з 在 стоїть перед дієсловом: 我在公司工作, «я у фірмі працюю». Лише з кількома дієсловами на зразок 住 місце йде після них: 我住在敖德萨.|The place with 在 goes before the verb: 我在公司工作, "I at company work." Only with a few verbs such as 住 does it follow: 我住在敖德萨.
+P: A + 在 + місце + дія~A + 在 + place + action
+E: 我妈妈在医院工作。|Моя мама працює в лікарні.|My mum works at a hospital.
+E: 你在哪儿学中文？|Де ти вчиш китайську?|Where do you study Chinese?
+E: 我住在敖德萨。|Я живу в Одесі.|I live in Odesa.
+R: Розмова телефоном|On the phone
+T: Слово 喂 словник подає як wèi, але в телефоні зазвичай кажуть wéi, другим тоном, як запитання. «Подзвонити комусь» — 给 + людина + 打电话.|Dictionaries give 喂 as wèi, but on the phone people usually say wéi in the second tone, like a question. "To call someone" is 给 + person + 打电话.
+P: A + 给 + B + 打电话
+E: 我给妈妈打电话。|Я дзвоню мамі.|I am calling my mum.
+C: 男|田 (поле) + 力 (сила)|田 (field) + 力 (strength)|Сила в полі: так показали чоловіка.|Strength in the field: that is how a man was shown.
+C: 住|亻 (людина) + 主 (zhǔ, звук)|亻 (person) + 主 (zhǔ, the sound)|Не плутай із 往: ліворуч там інший ключ.|Do not confuse it with 往, which has a different left side.
+K: Усе життя в одному застосунку|One app for everything|Головний застосунок у Китаї — 微信 (Wēixìn), за кордоном відомий як WeChat. У ньому листуються, платять, викликають таксі й записуються до лікаря. Замість номера телефону частіше просять 加微信 (jiā Wēixìn): «додаймося у WeChat». Знайомі надсилають голосові повідомлення частіше, ніж дзвонять без попередження.|The main app in China is 微信 (Wēixìn), known abroad as WeChat. People use it to chat, pay, call a taxi and book a doctor. Instead of a phone number they usually ask to 加微信 (jiā Wēixìn), "add each other on WeChat." Friends send voice messages more often than they call without warning.
+S: 说曹操，曹操到|Заговори про Цао Цао — і Цао Цао тут.|Speak of Cao Cao and Cao Cao arrives.|Про вовка промовка. Цао Цао — воєначальник і правитель кінця епохи Хань.|Speak of the devil. Cao Cao was a warlord at the end of the Han dynasty.
+B: Jeremiah 33:3|你求告我，我就应允你|Покликуй до Мене — і тобі відповім|Call to Me, and I will answer
+F: 他们___上课呢。|正在|有的,哪儿|У них саме урок.|They are in class right now.
+F: 我妈妈___医院工作。|在|是,到|Моя мама працює в лікарні.|My mum works at a hospital.
+F: 我___妈妈打电话。|给|和,在|Я дзвоню мамі.|I am calling my mum.
+O: 你 在 做 什么 呢 ？|Що ти робиш?|What are you doing?
+O: 我 住 在 敖德萨 。|Я живу в Одесі.|I live in Odesa.
+
+# a1-20|请进！|Заходьте!|Come in!
+G: Іди в гості: пропозиції, подарунки й повторення рівня A1.|Visit friends: suggestions, gifts and a review of A1.
+W: 猫|кіт, кішка|cat
+W: 狗|собака|dog
+W: 只|лічильне слово для тварин|measure word for animals
+W: 小朋友|дитина, малюк|child, little one
+W: 吧|частка пропозиції|particle: suggestion
+X: 进|jìn|заходити|to enter
+X: 礼物|lǐwù|подарунок|gift
+D: 李明|安娜，你来了！请进，请坐！|Анно, ти прийшла! Заходь, сідай!|Anna, you're here! Come in, sit down!
+D: 安娜|谢谢！这是给你们的水果。|Дякую! Це вам фрукти.|Thank you! This fruit is for you.
+D: 李明|太客气了！喝杯茶吧。|Та навіщо ти! Випий чаю.|You shouldn't have! Have some tea.
+D: 安娜|好。你家有一只小猫！真漂亮！|Добре. О, у вас котик! Який гарний!|Sure. You have a kitten! It's so pretty!
+D: 李明|我们还有两只狗呢，在外边。|У нас є ще два собаки, вони надворі.|We have two dogs as well. They're outside.
+D: 安娜|晚了，我要回家了。今天真高兴！|Уже пізно, мені час додому. Сьогодні було чудово!|It's late, I should go home. I had a great time today!
+D: 李明|再坐一下吧！|Посидь іще трохи!|Stay a bit longer!
+D: 安娜|明天我上班，我们星期天再见吧！|Мені завтра на роботу. Побачимося в неділю!|I have work tomorrow. Let's meet again on Sunday!
+X: 客气|kèqi|ввічливий, церемонний|polite, formal
+W: 回|повертатися|to return
+R: Пропозиція з 吧|Suggestions with 吧
+T: 吧 у кінці робить речення пропозицією: 我们走吧, «ходімо». Без неї прохання звучить як наказ. Порівняй: 喝茶！ і 喝茶吧.|吧 at the end turns a sentence into a suggestion: 我们走吧, "let's go." Without it a request sounds like an order. Compare 喝茶！ and 喝茶吧.
+P: речення + 吧~sentence + 吧
+E: 我们吃饭吧！|Їжмо!|Let's eat!
+E: 你休息一下吧。|Відпочинь трохи.|Have a little rest.
+X: 走|zǒu|іти|to walk, to go
+R: Дати щось комусь|Giving something to someone
+T: Після 给 спершу стоїть людина, потім річ, без жодних прийменників: 给我一本书. Так само працює 问: 问你一个问题.|After 给 the person comes first and the thing second, with no preposition: 给我一本书, "give me a book." 问 works the same way: 问你一个问题.
+P: A + 给 + кому + що~A + 给 + person + thing
+E: 老师给我一本书。|Учитель дає мені книжку.|The teacher gives me a book.
+E: 我想问你一个问题。|Хочу поставити тобі запитання.|I'd like to ask you a question.
+R: Лічильні слова рівня A1|A1 measure words
+T: 个 — люди й більшість речей. 本 — книжки. 件 — одяг. 只 — тварини. 家 — заклади. 口 — члени родини. 块 — гроші й шматки. 杯 — напої. Якщо забудеш, скажи 个: тебе зрозуміють.|个 for people and most things. 本 for books. 件 for clothes. 只 for animals. 家 for businesses. 口 for family members. 块 for money and pieces. 杯 for drinks. If you forget, say 个 and people will understand you.
+E: 一只猫和两只狗|один кіт і два собаки|one cat and two dogs
+E: 三本书、一件衣服、五块钱|три книжки, одна річ (одяг), п'ять юанів|three books, one piece of clothing, five yuan
+C: 猫|犭 (тварина) + 苗 (miáo, звук)|犭 (animal) + 苗 (miáo, the sound)|犭 ліворуч мають назви тварин: 猫, 狗. А 苗 (miáo) нагадує нявкання.|Animal names have 犭 on the left: 猫, 狗. And 苗 (miáo) sounds like a meow.
+C: 吧|口 (рот) + 巴 (bā, звук)|口 (mouth) + 巴 (bā, the sound)|Той самий принцип, що й у 吗: рот і звук.|The same recipe as 吗: a mouth and a sound.
+K: Що нести в гості|What to bring|У гості беруть фрукти, чай або солодощі. Господар може кілька разів відмовитися з ввічливості, це звичайний ритуал. Подарунок часто не розгортають одразу. Не даруй годинник: «подарувати годинник» (送钟, sòng zhōng) звучить так само, як «бути біля вмирущого» (送终). А ще не дари чотири однакові речі: 四 нагадує про смерть.|Take fruit, tea or sweets when you visit. Your host may politely refuse several times; it is an ordinary ritual. Gifts are often not opened right away. Do not give a clock: "to give a clock" (送钟, sòng zhōng) sounds the same as "to attend a dying person" (送终). And avoid giving four of anything, since 四 recalls death.
+S: 有朋自远方来，不亦乐乎|Друг прийшов здалеку — хіба це не радість?|A friend comes from far away: is that not a joy?|Другий рядок «Бесід і суджень» Конфуція. Ним і досі вітають гостей.|The second line of the Analects of Confucius. People still welcome guests with it.
+B: Revelation of John 3:20|看哪，我站在门外叩门|Ось Я стою під дверима та стукаю|Behold, I stand at the door and knock
+F: 我们走___！|吧|吗,呢|Ходімо!|Let's go!
+F: 我有一___小猫。|只|本,件|У мене є котик.|I have a kitten.
+F: 老师___我一本书。|给|买,在|Учитель дає мені книжку.|The teacher gives me a book.
+O: 我们 星期天 再见 吧 ！|Побачимося в неділю!|Let's meet again on Sunday!
+O: 我 想 问 你 一 个 问题 。|Хочу поставити тобі запитання.|I'd like to ask you a question.

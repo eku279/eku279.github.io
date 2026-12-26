@@ -1,0 +1,61 @@
+# Китайська з нуля / Chinese from zero / 从零学中文
+
+A free Mandarin course (simplified characters) in Ukrainian and English.
+Page: https://eku279.github.io/chinese/
+
+**Status: draft.** The lessons were written by AI (Claude) and reviewed by a second AI (Gemini). No native speaker of Chinese has checked them yet. Corrections are welcome: open an issue or write to [@edi2730](https://www.instagram.com/edi2730/) on Instagram.
+
+## What is ready
+
+| Level | HSK 3.0 | Lessons | Status |
+| --- | --- | --- | --- |
+| A0 | 1 | 10 | ready: pinyin, tones, strokes, radicals, first sentences |
+| A1 | 1 | 20 | ready: A0 and A1 together teach all 300 HSK 1 words |
+| A2 | 2–3 | 24 | planned |
+| B1 | 4 | 24 | planned |
+| B2 | 5 | 24 | planned |
+| C1 | 6 | 24 | planned |
+| C2 | 7–9 | 24 | planned |
+
+The match between HSK and CEFR is approximate and was chosen for this course.
+
+Each lesson has a dialogue, words, grammar with examples, two or three characters with stroke order, a culture note, a saying, a Bible verse and practice. The site also has a word list, all 246 HSK 1 characters, flashcards with spaced repetition and a check for each level. Progress is kept only in the reader's browser.
+
+## Files
+
+- `index.html`, `app.js`: the site. No framework and no build step.
+- `lessons/*.txt`: the lessons as plain text. **Edit these.**
+- `lessons/roadmap.txt`: the plan for A2 to C2.
+- `data/*.json`: made from the lessons by `tools/build.py`. Don't edit by hand.
+- `lib/`: Hanzi Writer.
+
+## Changing a lesson
+
+Each line starts with a letter, and `|` separates the fields.
+
+```
+# a1-01|Chinese title|Ukrainian title|English title
+G: goal (uk|en)            W: HSK 1 word|uk|en         X: extra word|pinyin|uk|en
+D: speaker|Chinese|uk|en   R: grammar heading (uk|en)  T: explanation (uk|en)
+P: pattern (uk~en)         E: example|uk|en            Y: sounds, e.g. mā 妈|má 麻
+C: character|parts uk|parts en|note uk|note en         K: culture title uk|en|text uk|en
+S: saying|literal uk|literal en|meaning uk|meaning en  B: verse reference|zh|uk|en
+F: question with ___|answer|wrong,wrong|uk|en          O: words in order, with spaces|uk|en
+```
+
+Then run:
+
+```
+pip install pypinyin jieba
+python tools/build.py
+```
+
+The script adds the pinyin. It also reports missing HSK words, words used before they are taught, and Bible verses that differ from `tools/verses.json`. In sentences, 不 and 一 are written with the tone they are spoken with.
+
+## Sources and rights
+
+- Lessons and code: MIT, © 2026 Edison Wu.
+- HSK word list and grammar outline: 《HSK 考试大纲》 (November 2025), read through [ofou/hsk](https://github.com/ofou/hsk).
+- Stroke data (`data/strokes.json`): [Make Me a Hanzi](https://github.com/skishore/makemeahanzi) through [hanzi-writer-data](https://github.com/chanind/hanzi-writer-data), Arphic Public License (`lib/ARPHICPL.TXT`). The MIT license does not cover it.
+- [Hanzi Writer](https://hanziwriter.org/) 3.7.3: MIT.
+- Bible: Chinese Union Version (和合本, public domain), Ivan Ohienko's Ukrainian translation, Berean Standard Bible (public domain). The MIT license does not cover the quotations.

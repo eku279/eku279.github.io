@@ -1,0 +1,488 @@
+# a1-01|你是哪国人？|Звідки ти?|Where are you from?
+G: Розпитай про країну, людей і знайомих.|Ask about countries, people and friends.
+W: 国|країна|country
+W: 哪|який, котрий|which
+W: 中国|Китай|China
+W: 谁|хто|who
+W: 的|частка належності|particle: 's, of
+W: 朋友|друг, подруга|friend
+W: 同学|однокласник, одногрупник|classmate
+W: 大家|усі|everyone
+W: 认识|знати (людину), познайомитися|to know (a person), to meet
+W: 高兴|радий|glad, happy
+D: 李明|大家好！我叫李明，我是中国人。|Усім привіт! Мене звати Лі Мін, я китаєць.|Hello everyone! My name is Li Ming. I'm Chinese.
+D: 安娜|你好！认识你很高兴。|Привіт! Рада знайомству.|Hello! Nice to meet you.
+D: 李明|认识你我也很高兴。你是哪国人？|Я теж радий знайомству. Ти з якої країни?|Nice to meet you too. Which country are you from?
+D: 安娜|我是乌克兰人。|Я з України.|I'm Ukrainian.
+D: 李明|他是谁？|А хто він?|Who is he?
+D: 安娜|他是我的同学，也是我的朋友。|Він мій одногрупник і друг.|He is my classmate and also my friend.
+R: Належність із 的|Possession with 的
+T: 的 ставлять між власником і річчю: 我的书, «моя книжка». Це замінює і присвійні займенники, і родовий відмінок. З близькими людьми 的 часто пропускають: 我妈妈, 我朋友.|的 stands between the owner and the thing: 我的书, "my book." It works like both "my" and 's. With close people 的 is often dropped: 我妈妈, 我朋友.
+P: власник + 的 + річ~owner + 的 + thing
+E: 这是老师的书。|Це книжка вчителя.|This is the teacher's book.
+E: 她是我朋友。|Вона моя подруга.|She is my friend.
+E: 那是谁的茶？|Чий то чай?|Whose tea is that?
+R: 哪 і 谁|哪 and 谁
+T: Питальні слова стоять там, де буде відповідь. 哪国人 дослівно «якої країни людина».|Question words stay where the answer will be. 哪国人 is literally "which-country person."
+E: 他是哪国人？|З якої він країни?|Which country is he from?
+E: 谁是老师？|Хто вчитель?|Who is the teacher?
+C: 国|囗 (межа) + 玉 (нефрит)|囗 (border) + 玉 (jade)|Коштовність усередині кордонів: країна.|A treasure inside a border: a country.
+C: 朋|月 + 月|月 + 月|Дві однакові частини поруч. У давнину це були дві низки мушель, які правили за гроші.|Two equal parts side by side. In ancient writing they were two strings of shells used as money.
+K: Що означають назви країн|What country names mean|中国 дослівно «серединна держава». Деякі назви добирали за першим звуком і приємним знаком: 美国 (Měiguó, «прекрасна країна») — США, 英国 (Yīngguó) — Велика Британія, 德国 (Déguó) — Німеччина. 乌克兰 просто передає звучання: Wū-kè-lán.|中国 literally means "middle country." Some names take one sound and a pleasant character: 美国 (Měiguó, "beautiful country") is the USA, 英国 (Yīngguó) is Britain and 德国 (Déguó) is Germany. 乌克兰 simply copies the sound: Wū-kè-lán.
+S: 四海之内皆兄弟|Між чотирма морями всі — брати.|Within the four seas all are brothers.|Далекі люди теж можуть стати близькими. Вислів походить із «Бесід і суджень» Конфуція.|People from far away can become close. The saying goes back to the Analects of Confucius.
+B: Philippians 3:20|我们却是天上的国民|Життя ж наше на небі|our citizenship is in heaven
+F: 你是___国人？|哪|谁,什么|З якої ти країни?|Which country are you from?
+F: 这是我___朋友。|的|是,也|Це мій друг.|This is my friend.
+F: ___是你的老师？|谁|哪,吗|Хто твій учитель?|Who is your teacher?
+O: 认识 你 很 高兴 。|Радий (рада) знайомству.|Nice to meet you.
+O: 他 是 我 的 同学 。|Він мій одногрупник.|He is my classmate.
+
+# a1-02|我爱我家|Я люблю свою родину|I love my family
+G: Розкажи про родину: хто в тебе є.|Talk about your family and who you have.
+W: 有|мати; бути (десь)|to have; there is
+W: 没有|не мати; немає|not to have; there is no
+W: 家人|рідні|family members
+W: 哥哥|старший брат|older brother
+W: 姐姐|старша сестра|older sister
+W: 弟弟|молодший брат|younger brother
+W: 妹妹|молодша сестра|younger sister
+W: 儿子|син|son
+W: 女儿|донька|daughter
+W: 孩子|дитина|child
+W: 两|два (з лічильним словом)|two (with a measure word)
+W: 个|лічильне слово (загальне)|general measure word
+W: 几|скільки (небагато)|how many (a few)
+W: 爱|любити|to love
+W: 家|дім, родина; лічильне слово для закладів|home, family; measure word for businesses
+D: 李明|你家有几口人？|Скільки людей у твоїй родині?|How many people are in your family?
+D: 安娜|我家有五口人：爸爸、妈妈、哥哥、妹妹和我。|П'ятеро: тато, мама, старший брат, молодша сестра і я.|Five: my dad, my mum, my older brother, my younger sister and me.
+D: 李明|你有弟弟吗？|А молодший брат у тебе є?|Do you have a younger brother?
+D: 安娜|我没有弟弟。你呢？|Молодшого брата немає. А в тебе?|No, I don't. And you?
+D: 李明|我有两个姐姐，没有哥哥。|У мене дві старші сестри, а старшого брата немає.|I have two older sisters and no older brother.
+D: 安娜|你的姐姐有孩子吗？|А діти в сестер є?|Do your sisters have children?
+D: 李明|有，一个儿子和一个女儿。我很爱我的家人。|Є: син і донька. Я дуже люблю своїх рідних.|Yes, a son and a daughter. I love my family very much.
+X: 呢|ne|а ти? (частка)|and you? (particle)
+R: 有 і 没有|有 and 没有
+T: Українською «у мене є брат», китайською прямо: «я маю брата», 我有哥哥. Заперечення завжди 没有. Сказати 不有 не можна.|有 means "to have." Its negative is always 没有. You cannot say 不有.
+P: A + 有 / 没有 + B
+E: 我有一个妹妹。|У мене є молодша сестра.|I have a younger sister.
+E: 他没有孩子。|У нього немає дітей.|He has no children.
+E: 你有中文名字吗？|У тебе є китайське ім'я?|Do you have a Chinese name?
+R: Лічильне слово 个|The measure word 个
+T: Між числом і іменником потрібне лічильне слово. Найзагальніше — 个. Слово «два» перед лічильним словом — 两, а не 二. Членів родини рахують словом 口: 五口人.|Between a number and a noun you need a measure word, a little like "two cups of tea." The most general one is 个. Before a measure word "two" is 两, not 二. Family members are counted with 口: 五口人.
+P: число + 个 + іменник~number + 个 + noun
+E: 三个人|троє людей|three people
+E: 两个儿子|два сини|two sons
+E: 你有几个孩子？|Скільки в тебе дітей?|How many children do you have?
+C: 家|宀 (дах) + 豕 (свиня)|宀 (roof) + 豕 (pig)|Свиня під дахом. У давньому господарстві це означало: тут живе родина.|A pig under a roof. On an ancient farm that meant a family lived there.
+C: 爱|爫 + 冖 + 友 (друг)|爫 + 冖 + 友 (friend)|У традиційному письмі 愛 посередині є 心, «серце». У спрощеному знаку його вже немає, а внизу стоїть 友.|The traditional form 愛 has 心, "heart," in the middle. The simplified form drops it and has 友 at the bottom.
+K: Старший чи молодший?|Older or younger?|Китайською не можна сказати просто «брат» чи «сестра»: треба знати, хто старший. Окремі слова мають і дідусі з бабусями: 爷爷 (yéye) і 奶奶 (nǎinai) — батьки тата, 外公 (wàigōng) і 外婆 (wàipó) — батьки мами. Старших брата чи сестру вдома кличуть саме так, 哥哥 або 姐姐, а не на ім'я.|Chinese has no everyday word for just "brother" or "sister": you must know who is older. Grandparents also have separate words: 爷爷 (yéye) and 奶奶 (nǎinai) are your father's parents, and 外公 (wàigōng) and 外婆 (wàipó) are your mother's. At home you call an older brother or sister 哥哥 or 姐姐, not by name.
+S: 家和万事兴|Згода в домі — і все процвітає.|When the family is at peace, everything goes well.|Мирна родина — основа всіх справ.|A peaceful family is the base for everything else.
+B: I John 4:19|我们爱，因为神先爱我们|Ми любимо Його, бо Він перше нас полюбив|We love because He first loved us
+F: 我有___个哥哥。(2)|两|二,几|У мене двоє старших братів.|I have two older brothers.
+F: 他___孩子。(немає)~他___孩子。(doesn't have)|没有|不,不是|У нього немає дітей.|He has no children.
+F: 你家有几___人？|口|书,水|Скільки людей у твоїй родині?|How many people are in your family?
+O: 我 有 一 个 女儿 。|У мене є донька.|I have a daughter.
+O: 你 有 妹妹 吗 ？|У тебе є молодша сестра?|Do you have a younger sister?
+
+# a1-03|你多大？|Скільки тобі років?|How old are you?
+G: Вік, великі числа й номер телефону.|Age, big numbers and phone numbers.
+W: 多少|скільки|how many, how much
+W: 岁|рік (віку)|year (of age)
+W: 今年|цього року|this year
+W: 去年|торік|last year
+W: 明年|наступного року|next year
+W: 年|рік|year
+W: 百|сто|hundred
+W: 千|тисяча|thousand
+W: 第|порядковий префікс (перший…)|makes "first, second…"
+W: 号|номер; число (дата)|number; day of the month
+W: 电话|телефон; дзвінок|phone; phone call
+X: 多大|duō dà|скільки років|how old
+D: 王老师|安娜，你今年多大？|Анно, скільки тобі років?|Anna, how old are you?
+D: 安娜|我今年二十岁。|Мені двадцять.|I'm twenty.
+D: 王老师|你妹妹几岁？|А скільки твоїй сестричці?|How old is your little sister?
+D: 安娜|她今年八岁，明年九岁。|Їй вісім, наступного року буде дев'ять.|She's eight this year and will be nine next year.
+D: 王老师|你的电话是多少？|Який у тебе номер телефону?|What's your phone number?
+D: 安娜|我的电话是零六七五五五零一二三。|Мій номер 067 555 01 23.|My number is 067 555 0123.
+R: Вік без 是|Age without 是
+T: Перед віком 是 не потрібне: 我二十岁. Дитину питають 几岁, дорослого 多大.|Do not use 是 before an age: 我二十岁. Ask a child 几岁 and an adult 多大.
+P: A + 今年 + число + 岁~A + 今年 + number + 岁
+E: 我儿子五岁。|Моєму синові п'ять років.|My son is five.
+E: 你爸爸今年多大？|Скільки років твоєму татові?|How old is your dad?
+R: 几 чи 多少|几 or 多少
+T: 几 питає про невелике число, приблизно до десяти, і потребує лічильного слова: 几个人. 多少 питає про будь-яку кількість, лічильне слово можна пропустити: 多少人. Номер телефону питають через 多少.|几 asks about a small number, up to about ten, and needs a measure word: 几个人. 多少 asks about any amount and can drop the measure word: 多少人. Use 多少 for phone numbers.
+E: 你有几个哥哥？|Скільки в тебе старших братів?|How many older brothers do you have?
+E: 你们有多少学生？|Скільки у вас студентів?|How many students do you have?
+R: Сотні, тисячі, порядок|Hundreds, thousands, order
+T: 100 — 一百, 1000 — 一千. Якщо всередині числа є нуль, його читають: 105 — 一百零五. Рік читають по цифрах: 2027 — 二零二七年. Щоб сказати «перший», додай 第: 第一.|100 is 一百 and 1000 is 一千. Say the zero inside a number: 105 is 一百零五. Read a year digit by digit: 2027 is 二零二七年. Add 第 to say "first": 第一.
+E: 三百六十五|триста шістдесят п'ять|three hundred sixty-five
+E: 两千零八年|2008 рік (як число)|the year 2008 (said as a number)
+E: 第一个字|перший ієрогліф|the first character
+C: 岁|山 (гора) + 夕 (вечір)|山 (mountain) + 夕 (evening)|Підказка для пам'яті: сонце сідає за гору, день за днем минає рік.|A memory hint: evening after evening falls behind the mountain, and a year goes by.
+C: 百|一 (один) + 白 (bái, звук)|一 (one) + 白 (bái, the sound)|白 означає «білий» і підказує вимову.|白 means "white" and hints at the sound.
+K: Рік якої ти тварини?|What animal is your year?|Замість віку іноді питають: 你属什么？ (Nǐ shǔ shénme?), «Хто ти за гороскопом?». Дванадцять тварин ідуть по колу: щур, бик, тигр, кролик, дракон, змія, кінь, коза, мавпа, півень, собака, свиня. З відповіді легко вирахувати вік. Для більшості це народна традиція й привід для розмови. Рік починається з Китайського Нового року, а не 1 січня.|Instead of asking your age, people sometimes ask 你属什么？ (Nǐ shǔ shénme?), "What animal is your year?" Twelve animals follow in a circle: rat, ox, tiger, rabbit, dragon, snake, horse, goat, monkey, rooster, dog, pig. The answer makes your age easy to work out. For most people it is a folk tradition and a way to chat. The year starts at Chinese New Year, not on 1 January.
+S: 活到老，学到老|Живи до старості — вчися до старості.|Live until you are old, learn until you are old.|Учитися ніколи не пізно.|It is never too late to learn.
+B: Psalms 90:12|求你指教我们怎样数算自己的日子|Навчи нас лічити отак наші дні|teach us to number our days
+F: 你妹妹___岁？|几|谁,什么|Скільки років твоїй сестричці?|How old is your little sister?
+F: 105 = 一百___五|零|十,二|сто п'ять|one hundred and five
+F: 你的电话是___？|多少|几,谁|Який у тебе номер телефону?|What is your phone number?
+O: 我 今年 二十 岁 。|Мені двадцять років.|I am twenty years old.
+O: 他 的 儿子 三 岁 。|Його синові три роки.|His son is three.
+
+# a1-04|今天星期几？|Який сьогодні день?|What day is it today?
+G: Дні тижня, дати й частка 呢.|Days of the week, dates and the particle 呢.
+W: 今天|сьогодні|today
+W: 明天|завтра|tomorrow
+W: 昨天|учора|yesterday
+W: 星期|тиждень|week
+W: 星期日|неділя|Sunday
+W: 星期天|неділя (розмовне)|Sunday (spoken)
+W: 课|урок|lesson, class
+W: 上课|іти на урок; мати урок|to have class
+W: 下课|закінчувати урок|to finish class
+W: 呢|а…? (частка)|and…? (particle)
+D: 安娜|今天几号？|Яке сьогодні число?|What's the date today?
+D: 李明|今天五月八号。|Восьме травня.|It's the eighth of May.
+D: 安娜|今天星期几？|А який день тижня?|What day of the week is it?
+D: 李明|今天星期四。明天你有课吗？|Четвер. У тебе завтра є уроки?|It's Thursday. Do you have class tomorrow?
+D: 安娜|明天我有中文课。你呢？|Завтра в мене китайська. А в тебе?|I have Chinese class tomorrow. And you?
+D: 李明|我明天没有课，星期日也没有课！|У мене завтра немає уроків, і в неділю теж!|I have no class tomorrow, and none on Sunday either!
+R: Дні й місяці — це числа|Days and months are numbers
+T: Понеділок — 星期一, вівторок — 星期二, і так до суботи, 星期六. Тільки неділя інакша: 星期日 або 星期天. Місяці теж рахують: 一月 — січень, 十二月 — грудень.|Monday is 星期一, Tuesday is 星期二, and so on to Saturday, 星期六. Only Sunday differs: 星期日 or 星期天. Months are counted too: 一月 is January and 十二月 is December.
+E: 星期三|середа|Wednesday
+E: 十月|жовтень|October
+R: Дата: від більшого до меншого|Dates go from big to small
+T: Спершу рік, потім місяць, потім число, потім день тижня. У датах, віці й часі 是 можна не ставити, але в запереченні воно потрібне: 今天不是星期一.|Year first, then month, then day, then weekday. You can leave out 是 in dates, ages and times, but you need it in a negative sentence: 今天不是星期一.
+P: рік + 月 + 号 + 星期~year + 月 + 号 + 星期
+E: 今天十二月二十五号。|Сьогодні 25 грудня.|Today is 25 December.
+E: 昨天不是星期二。|Учора був не вівторок.|Yesterday was not Tuesday.
+R: Повернути запитання: 呢|Asking back with 呢
+T: Щоб не повторювати запитання, додай 呢: 你呢？ «А ти?».|To avoid repeating a question, add 呢: 你呢？ "And you?"
+E: 我很好，你呢？|У мене все добре, а в тебе?|I'm fine, and you?
+E: 今天没有课，明天呢？|Сьогодні уроків немає, а завтра?|There's no class today. What about tomorrow?
+C: 明|日 (сонце) + 月 (місяць)|日 (sun) + 月 (moon)|Сонце й місяць разом: ясно. 明天 — день, коли знову розвидниться.|Sun and moon together: bright. 明天 is the day when it gets light again.
+C: 课|讠 (мова) + 果 (guǒ, звук)|讠 (speech) + 果 (guǒ, the sound)|Урок — це слова вчителя, тому ліворуч 讠.|A lesson is made of the teacher's words, so 讠 is on the left.
+K: Два календарі|Two calendars|У щоденному житті Китай користується григоріанським календарем, а свята лічить за традиційним місячно-сонячним. Тому Свято весни (春节, Chūn Jié), тобто Китайський Новий рік, щороку припадає на іншу дату між 21 січня і 20 лютого. На нього всі їдуть до рідних. Свято середини осені (中秋节, Zhōngqiū Jié) у вересні або жовтні зустрічають із місячними пряниками.|In daily life China uses the same calendar as the West, but it counts its festivals by the traditional lunisolar one. So Spring Festival (春节, Chūn Jié), or Chinese New Year, falls on a different date each year between 21 January and 20 February. Everyone travels home for it. Mid-Autumn Festival (中秋节, Zhōngqiū Jié), in September or October, comes with mooncakes.
+S: 三天打鱼，两天晒网|Три дні рибалить, два дні сушить сіті.|Fish for three days, dry the nets for two.|Так кажуть про того, хто вчиться або працює уривками.|Said of someone who studies or works in fits and starts.
+B: Psalms 118:24|这是耶和华所定的日子|Це день, що його створив Господь|This is the day that the LORD has made
+F: 今天星期___？|几|多少,什么|Який сьогодні день тижня?|What day is it today?
+F: 我很忙，你___？|呢|吗,的|Я зайнятий, а ти?|I'm busy, and you?
+F: Неділя — це 星期___.~Sunday is 星期___.|天|七,月|Сім днів, але не 星期七.|There are seven days, but no 星期七.
+O: 明天 我 有 中文 课 。|Завтра в мене урок китайської.|I have Chinese class tomorrow.
+O: 今天 不 是 星期一 。|Сьогодні не понеділок.|Today is not Monday.
+
+# a1-05|现在几点？|Котра година?|What time is it?
+G: Кажи час і розставляй події дня.|Tell the time and place events in the day.
+W: 现在|зараз|now
+W: 分钟|хвилина (тривалість)|minute (duration)
+W: 小时|година (тривалість)|hour (duration)
+W: 早上|рано-вранці, зранку|early morning
+W: 上午|до обіду|morning
+W: 中午|полудень|noon
+W: 下午|після обіду|afternoon
+W: 晚上|увечері|evening
+W: 起床|вставати|to get up
+W: 睡觉|спати, лягати спати|to sleep, to go to bed
+W: 睡|спати|to sleep
+W: 一半|половина|half
+W: 时候|час, момент|time, moment
+W: 早|рано; ранній|early
+W: 晚|пізно; пізній|late
+W: 点|година (на годиннику)|o'clock
+W: 半|половина|half
+W: 分|хвилина (на годиннику)|minute (on the clock)
+D: 李明|现在几点？|Котра година?|What time is it?
+D: 安娜|现在七点半。|Пів на восьму.|It's half past seven.
+D: 李明|你早上几点起床？|О котрій ти встаєш?|What time do you get up?
+D: 安娜|我六点起床，很早。你呢？|О шостій, дуже рано. А ти?|I get up at six, very early. And you?
+D: 李明|我八点二十起床，九点上课。|Я встаю о восьмій двадцять, а о дев'ятій у мене урок.|I get up at eight twenty and have class at nine.
+D: 安娜|你什么时候睡觉？|А коли лягаєш спати?|When do you go to bed?
+D: 李明|晚上十二点。|О дванадцятій ночі.|At twelve at night.
+D: 安娜|太晚了！|Це надто пізно!|That's too late!
+X: 太…了|tài … le|надто; дуже|too; so
+X: 太|tài|надто; дуже|too; so
+X: 了|le|частка завершення або зміни|particle: done, or changed
+R: Котра година|Telling the time
+T: Час на годиннику: число + 点 + число + 分. «Пів на восьму» китайською — «сьома з половиною»: 七点半. О другій — 两点, а не 二点. Якщо хвилин менше десяти, додай 零: 八点零五.|Clock time is number + 点 + number + 分. Half past seven is 七点半. Two o'clock is 两点, not 二点. When the minutes are under ten, add 零: 八点零五.
+P: 8:20 = 八点二十(分)
+E: 两点|друга година|two o'clock
+E: 九点零五分|п'ять хвилин на десяту|five past nine
+E: 下午三点半|пів на четверту дня|half past three in the afternoon
+R: Час стоїть перед дієсловом|Time goes before the verb
+T: Час ставлять на початку речення або після підмета, але перед дієсловом. Українською можна сказати «Я встаю о шостій». Китайською порядок інший: «я шоста година вставати».|The time goes at the start of the sentence or after the subject, but always before the verb. English says "I get up at six." Chinese says "I six o'clock get up."
+P: A + коли + дія~A + when + action
+E: 我十一点睡觉。|Я лягаю об одинадцятій.|I go to bed at eleven.
+E: 你什么时候上课？|Коли в тебе урок?|When do you have class?
+R: Момент і тривалість|A point in time or a length of time
+T: 点 — це година на годиннику, 小时 — тривалість: 八点 «восьма година», 八个小时 «вісім годин». Тривалість стоїть після дієслова: 睡八个小时.|点 is a time on the clock and 小时 is a length of time: 八点 is eight o'clock, 八个小时 is eight hours. A length of time goes after the verb: 睡八个小时.
+E: 我睡七个小时。|Я сплю сім годин.|I sleep for seven hours.
+E: 现在休息十分钟。|Зараз перерва десять хвилин.|Let's take a ten-minute break now.
+X: 休息|xiūxi|відпочивати|to rest
+C: 早|日 (сонце) + 十|日 (sun) + 十|Сонце вже зійшло над землею: ранок.|The sun has come up above the ground: morning.
+C: 晚|日 (сонце) + 免|日 (sun) + 免|Ключ сонця ліворуч мають слова про час доби: 晚, 明, 时.|Words about the time of day have the sun on the left: 晚, 明, 时.
+K: Один часовий пояс на весь Китай|One time zone for all of China|Китай простягнувся з заходу на схід приблизно на п'ять тисяч кілометрів, але офіційний час у всій країні один, пекінський (UTC+8). Тому на крайньому заході взимку світає аж під десяту ранку. Коли в Україні сьома ранку за зимовим часом, у Пекіні вже перша година дня.|China stretches about five thousand kilometres from west to east, yet the whole country officially keeps one time, Beijing time (UTC+8). In the far west the winter sun rises only towards ten in the morning. When it is noon in London in winter, it is already eight in the evening in Beijing.
+S: 一日之计在于晨|План дня складають зранку.|The plan for the day is made in the morning.|Ранок — найкращий час, щоб почати важливе.|Morning is the best time to start what matters.
+B: Ecclesiastes 3:1|凡事都有定期|Для всього свій час|To everything there is a season
+F: 现在___点？|几|多少,什么|Котра година?|What time is it?
+F: 2:00 = ___点|两|二,十|друга година|two o'clock
+F: 我睡八个___。|小时|点,分|Я сплю вісім годин.|I sleep for eight hours.
+O: 我 早上 六点 起床 。|Я встаю о шостій ранку.|I get up at six in the morning.
+O: 你 什么 时候 睡觉 ？|Коли ти лягаєш спати?|When do you go to bed?
+
+# a1-06|我的一天|Мій день|My day
+G: Розкажи, що ти робиш від ранку до вечора.|Describe what you do from morning to night.
+W: 吃|їсти|to eat
+W: 早饭|сніданок|breakfast
+W: 午饭|обід|lunch
+W: 晚饭|вечеря|dinner
+W: 饭|їжа; варений рис|meal; cooked rice
+W: 做|робити|to do; to make
+W: 做饭|готувати їсти|to cook
+W: 工作|працювати; робота|to work; work, job
+W: 上班|іти на роботу|to go to work, to start work
+W: 下班|закінчувати роботу|to finish work
+W: 白天|удень|daytime
+W: 时间|час|time
+W: 休息|відпочивати|to rest
+X: 每天|měi tiān|щодня|every day
+X: 上|shàng|починати, іти на; на, зверху|to start, to go to; on, up
+D: 安娜|王老师，您每天几点上班？|Учителю Ван, о котрій Ви щодня починаєте працювати?|Teacher Wang, what time do you start work every day?
+D: 王老师|我早上八点上班，中午十二点吃午饭。|О восьмій ранку, а о дванадцятій обідаю.|At eight in the morning, and I eat lunch at noon.
+D: 安娜|您几点下班？|А о котрій закінчуєте?|What time do you finish?
+D: 王老师|下午五点半。晚上我做饭。|О пів на шосту. Увечері готую їсти.|At half past five. In the evening I cook.
+D: 安娜|您白天很忙！有时间休息吗？|Удень Ви такі зайняті! А є час відпочити?|You're so busy during the day! Do you have time to rest?
+D: 王老师|有，我晚上看书，星期日休息。你呢？|Є: увечері читаю, а в неділю відпочиваю. А ти?|Yes. I read in the evening and rest on Sundays. And you?
+D: 安娜|我上午上课，下午写汉字。|До обіду в мене уроки, після обіду пишу ієрогліфи.|I have class in the morning and write characters in the afternoon.
+R: Порядок: хто, коли, що робить|Order: who, when, does what
+T: Можна поставити кілька слів про час поспіль, від більшого до меншого: 星期一上午九点.|You can stack several time words, from big to small: 星期一上午九点.
+P: A + коли + дія + що~A + when + action + what
+E: 我每天早上七点吃早饭。|Щодня о сьомій ранку я снідаю.|I eat breakfast at seven every morning.
+E: 爸爸星期六不工作。|Тато не працює в суботу.|Dad does not work on Saturdays.
+R: Слова з двох частин|Words that come apart
+T: 上班, 吃饭, 睡觉, 做饭, 上课 складаються з дієслова й додатка: 做饭 — «робити їжу», 睡觉 — «спати сон». Тому другого додатка після них не буває. Щоб уточнити, встав слово всередину: 上中文课, «мати урок китайської».|上班, 吃饭, 睡觉, 做饭 and 上课 are made of a verb and its object: 做饭 is "make food," 睡觉 is "sleep a sleep." They cannot take a second object. To add detail, put it in the middle: 上中文课, "have Chinese class."
+E: 我做晚饭。|Я готую вечерю.|I am making dinner.
+E: 我们上午上中文课。|До обіду в нас урок китайської.|We have Chinese class in the morning.
+R: 时间, 时候 чи 小时|时间, 时候 or 小时
+T: 时间 — це час, який є або якого бракує. 时候 — момент: 什么时候, «коли». 小时 — година як міра.|时间 is time you have or lack. 时候 is a moment: 什么时候, "when." 小时 is an hour as a unit.
+E: 我没有时间。|У мене немає часу.|I don't have time.
+E: 你什么时候有时间？|Коли в тебе є час?|When do you have time?
+C: 休|亻 (людина) + 木 (дерево)|亻 (person) + 木 (tree)|Людина притулилася до дерева: відпочиває.|A person leaning against a tree: resting.
+C: 饭|饣 (їжа) + 反 (fǎn, звук)|饣 (food) + 反 (fǎn, the sound)|Ключ 饣 мають слова про їжу: 饭, 饺, 饿.|The sign 饣 marks words about food: 饭, 饺, 饿.
+K: Обідній сон|The midday nap|У Китаї багато хто після обіду коротко спить або просто заплющує очі: це 午休 (wǔxiū), полуденний відпочинок. У школах і деяких офісах дрімають просто за столом, поклавши голову на руки. Дзвонити у справах між дванадцятою і другою не дуже ввічливо.|Many people in China take a short sleep after lunch or just close their eyes. This is 午休 (wǔxiū), the midday rest. In schools and some offices people nap at their desks with their heads on their arms. It is not very polite to make business calls between twelve and two.
+S: 早睡早起身体好|Рано лягай, рано вставай — і будеш здоровий.|Early to bed, early to rise keeps you healthy.|Цю приказку знає кожна китайська дитина.|Every child in China knows this saying.
+B: Matthew 6:11|我们日用的饮食，今日赐给我们|Хліба нашого щоденного дай нам сьогодні|Give us this day our daily bread
+F: 我每天八点___。|上班|早饭,时间|Щодня о восьмій я йду на роботу.|I start work at eight every day.
+F: 你什么___有时间？|时候|小时,时间|Коли в тебе є час?|When do you have time?
+F: 妈妈___晚饭。|做|写,听|Мама готує вечерю.|Mum is making dinner.
+O: 我 中午 十二点 吃 午饭 。|Я обідаю о дванадцятій.|I eat lunch at twelve noon.
+O: 星期日 我们 休息 。|У неділю ми відпочиваємо.|We rest on Sunday.
+
+# a1-07|我的手机在哪儿？|Де мій телефон?|Where is my phone?
+G: Скажи, де лежать речі в кімнаті.|Say where things are in a room.
+W: 在|бути (десь); у, в, на|to be at; in, at
+W: 哪儿|де|where
+W: 哪里|де|where
+W: 里|усередині, у|in, inside
+W: 上|на, зверху; іти вгору|on, above; to go up
+W: 下|під, унизу; іти вниз|under, below; to go down
+W: 房间|кімната|room
+W: 桌子|стіл|table, desk
+W: 椅子|стілець|chair
+W: 杯子|чашка, склянка|cup, glass
+W: 电脑|комп'ютер|computer
+W: 电视|телевізор; телебачення|television
+W: 手机|мобільний телефон|mobile phone
+X: 下边|xiàbian|під, унизу|under, below
+D: 安娜|妈妈，我的手机在哪儿？|Мамо, де мій телефон?|Mum, where is my phone?
+D: 妈妈|在桌子上吗？|Може, на столі?|Is it on the table?
+D: 安娜|不在，桌子上有书和杯子，没有手机。|Ні, на столі книжки й чашка, телефону немає.|No. There are books and a cup on the table, but no phone.
+D: 妈妈|你的房间里呢？|А у твоїй кімнаті?|What about in your room?
+D: 安娜|房间里有电脑，也没有手机。|У кімнаті комп'ютер, а телефону теж немає.|There's a computer in my room, but no phone there either.
+D: 妈妈|你看，在椅子下边！|Дивись, він під стільцем!|Look, it's under the chair!
+D: 安娜|是我的手机！谢谢妈妈！|Це мій телефон! Дякую, мамо!|That's my phone! Thank you, Mum!
+R: Де щось є: 在|Where something is: 在
+T: 在 означає «бути десь». Окремого прийменника «в» чи «на» не треба: 他在家, «він удома». Заперечення — 不在.|在 means "to be somewhere," so you do not add 是: 他在家, "he is at home." The negative is 不在.
+P: річ + 在 + місце~thing + 在 + place
+E: 老师在哪儿？|Де вчитель?|Where is the teacher?
+E: 爸爸不在家。|Тата немає вдома.|Dad is not at home.
+R: На, в, під стоять після іменника|"On," "in" and "under" follow the noun
+T: Українською прийменник стоїть попереду: «на столі». Китайською слово місця стоїть ззаду: 桌子上, «стіл-верх». Після назв країн і міст 里 не ставлять: 在中国.|English puts the word first: "on the table." Chinese puts it last: 桌子上, "table-top." Do not use 里 after names of countries and cities: 在中国.
+P: 在 + річ + 上 / 里 / 下边~在 + thing + 上 / 里 / 下边
+E: 书在桌子上。|Книжка на столі.|The book is on the table.
+E: 杯子里有水。|У склянці є вода.|There is water in the glass.
+E: 椅子下边有什么？|Що під стільцем?|What is under the chair?
+R: 在 чи 有|在 or 有
+T: Знаєш річ і кажеш, де вона, — 在: 手机在桌子上. Знаєш місце й кажеш, що там є, — 有: 桌子上有手机.|If you know the thing and say where it is, use 在: 手机在桌子上. If you know the place and say what is there, use 有: 桌子上有手机.
+E: 我的电脑在房间里。|Мій комп'ютер у кімнаті.|My computer is in the room.
+E: 房间里有电视。|У кімнаті є телевізор.|There is a TV in the room.
+C: 上|риска над лінією|a mark above the line|Коротка риска над довгою: «зверху». У знаку 下 вона знизу.|A short mark above a long line: "on top." In 下 the mark is below.
+C: 电|блискавка|lightning|Колись це була блискавка. Тепер із 电 починаються назви техніки: 电脑 «електричний мозок», 电视 «електричне бачення», 电话 «електрична розмова».|It was once a picture of lightning. Now it starts the names of machines: 电脑 "electric brain," 电视 "electric vision," 电话 "electric speech."
+K: Капці біля порога|Slippers at the door|У китайських домівках взуття знімають біля входу, і гостям зазвичай дають капці. Ще одна звичка, яка дивує іноземців, — гаряча вода. Її п'ють цілий рік, і в ресторані вам можуть одразу принести гарячу воду або чай, а не холодну.|In Chinese homes people take off their shoes at the door, and guests are usually offered slippers. Another habit that surprises visitors is hot water. People drink it all year round, and a restaurant may bring you hot water or tea right away instead of cold.
+S: 在家靠父母，出门靠朋友|Удома спирайся на батьків, у дорозі — на друзів.|At home rely on your parents, away from home rely on your friends.|Далеко від дому друзі стають опорою.|Far from home, friends become your support.
+B: Joshua 1:9|耶和华─你的神必与你同在|з тобою Господь, Бог твій|the LORD your God is with you
+F: 我的手机在___？|哪儿|什么,谁|Де мій телефон?|Where is my phone?
+F: 书在桌子___。(на)~书在桌子___。(on)|上|里,下|Книжка на столі.|The book is on the table.
+F: 杯子里___茶。|有|在,是|У чашці є чай.|There is tea in the cup.
+O: 我 的 电脑 在 房间 里 。|Мій комп'ютер у кімнаті.|My computer is in the room.
+O: 椅子 下边 有 什么 ？|Що під стільцем?|What is under the chair?
+
+# a1-08|超市在哪里？|Де супермаркет?|Where is the supermarket?
+G: Запитай дорогу й опиши, що де є в місті.|Ask the way and say what is where in town.
+W: 店|крамниця|shop
+W: 商店|магазин|shop, store
+W: 书店|книгарня|bookshop
+W: 超市|супермаркет|supermarket
+W: 饭店|ресторан; готель|restaurant; hotel
+W: 学校|школа, навчальний заклад|school
+W: 前|спереду, перед|front
+W: 后|позаду, за|back, behind
+W: 外|зовні|outside
+W: 边|бік|side
+W: 外边|надворі, зовні|outside
+W: 这儿|тут|here
+W: 那儿|там|there
+W: 这里|тут|here
+W: 那里|там|there
+W: 这边|сюди, з цього боку|this side, this way
+W: 那边|туди, з того боку|that side, over there
+W: 知道|знати|to know
+X: 前边|qiánbian|спереду, попереду|in front
+X: 后边|hòubian|позаду|behind
+X: 里边|lǐbian|усередині|inside
+D: 安娜|请问，这儿有超市吗？|Скажіть, будь ласка, тут є супермаркет?|Excuse me, is there a supermarket here?
+D: 先生|有，超市在学校后边。|Є, за школою.|Yes, it's behind the school.
+D: 安娜|学校在哪里？|А де школа?|Where is the school?
+D: 先生|你看，在那边。学校前边是一家书店。|Дивіться, он там. Перед школою книгарня.|Look, over there. In front of the school is a bookshop.
+D: 安娜|您知道哪儿有饭店吗？|А Ви не знаєте, де є ресторан?|Do you know where there is a restaurant?
+D: 先生|知道，超市里边有一家饭店。|Знаю, у супермаркеті є ресторан.|Yes, there is a restaurant inside the supermarket.
+D: 安娜|谢谢您！|Дякую Вам!|Thank you!
+R: 前边, 后边, 里边, 外边|前边, 后边, 里边, 外边
+T: Додай 边 до 前, 后, 里, 外, 上, 下, і вийде самостійне слово: «спереду», «позаду». Спершу назви орієнтир, потім бік: 学校后边, «за школою».|Add 边 to 前, 后, 里, 外, 上 or 下 to make a full word: "in front," "behind." Name the landmark first and the side second: 学校后边, "behind the school."
+P: орієнтир + (的) + 前边 / 后边~landmark + (的) + 前边 / 后边
+E: 书店在饭店前边。|Книгарня перед рестораном.|The bookshop is in front of the restaurant.
+E: 外边有人。|Надворі хтось є.|There is someone outside.
+R: 有 чи 是 про місця|有 or 是 for places
+T: 有 каже, що там щось є: 后边有一家商店. 是 уточнює, що саме там стоїть: 后边是一家商店.|有 says that something is there: 后边有一家商店. 是 says exactly what it is: 后边是一家商店.
+P: місце + 有 / 是 + 一家 + заклад~place + 有 / 是 + 一家 + business
+E: 学校外边有一家书店。|Біля школи є книгарня.|There is a bookshop outside the school.
+E: 前边是超市。|Попереду супермаркет.|The supermarket is ahead.
+R: 这儿 = 这里|这儿 = 这里
+T: 这儿, 那儿, 哪儿 частіше чути на півночі Китаю. 这里, 那里, 哪里 кажуть усюди, особливо на півдні. Значення те саме. Для закладів є лічильне слово 家: 一家饭店.|这儿, 那儿 and 哪儿 are more common in northern China. 这里, 那里 and 哪里 are used everywhere, especially in the south. The meaning is the same. Businesses are counted with 家: 一家饭店.
+E: 我们在这儿。|Ми тут.|We are here.
+E: 那里有两家商店。|Там два магазини.|There are two shops there.
+C: 店|广 (навіс) + 占 (zhàn, звук)|广 (shelter) + 占 (zhàn, the sound)|Навіс, під яким щось продають.|A shelter where things are sold.
+C: 外|夕 (вечір) + 卜|夕 (evening) + 卜|Знак 夕 уже траплявся в 名. 外 — ще й частина слів про родичів по матері: 外婆.|You have met 夕 in 名. 外 is also part of the words for relatives on your mother's side: 外婆.
+K: 饭店: поїсти чи переночувати?|饭店: to eat or to sleep?|饭店 дослівно «крамниця їжі», тобто ресторан. Але так називаються і великі готелі, наприклад 北京饭店 (Běijīng Fàndiàn) у Пекіні. Щоб не помилитися, про готель кажуть 酒店 (jiǔdiàn), дослівно «крамниця вина», а про ресторан 餐厅 (cāntīng). У Пекіні дорогу часто пояснюють сторонами світу: «іди на північ, тоді на схід».|饭店 is literally "food shop," a restaurant. Large hotels use the name too, for example 北京饭店 (Běijīng Fàndiàn), the Beijing Hotel. To be clear, people say 酒店 (jiǔdiàn), literally "wine shop," for a hotel and 餐厅 (cāntīng) for a restaurant. In Beijing people often give directions by compass: "go north, then east."
+S: 远亲不如近邻|Далекий родич не допоможе так, як близький сусід.|A distant relative is not as good as a near neighbour.|У біді першим приходить той, хто поруч.|In trouble, the one nearby comes first.
+B: John 14:2|在我父的家里有许多住处|Багато осель у домі Мого Отця|In My Father’s house are many rooms
+F: 超市在学校___。(позаду)~超市在学校___。(behind)|后边|里边,前边|Супермаркет за школою.|The supermarket is behind the school.
+F: 前边有一___书店。|家|口,水|Попереду є книгарня.|There is a bookshop ahead.
+F: 你___哪儿有饭店吗？|知道|认识,高兴|Ти знаєш, де є ресторан?|Do you know where there is a restaurant?
+O: 请问 ， 超市 在 哪里 ？|Скажіть, будь ласка, де супермаркет?|Excuse me, where is the supermarket?
+O: 学校 外边 有 一家 书店 。|Біля школи є книгарня.|There is a bookshop outside the school.
+
+# a1-09|多少钱？|Скільки коштує?|How much is it?
+G: Купуй, питай ціну й торгуйся.|Shop, ask prices and bargain.
+W: 东西|річ, речі|thing, stuff
+W: 买|купувати|to buy
+W: 卖|продавати|to sell
+W: 钱|гроші|money
+W: 块|юань (розмовне); шматок|yuan (spoken); piece
+W: 元|юань (на цінниках)|yuan (written)
+W: 贵|дорогий|expensive
+W: 便宜|дешевий|cheap
+W: 太|надто; дуже|too; so
+W: 了|частка завершення або зміни|particle: done, or changed
+W: 苹果|яблуко|apple
+W: 水果|фрукти|fruit
+W: 一些|кілька, трохи|some
+W: 些|кілька|some, a few
+W: 一点儿|трохи|a little
+X: 斤|jīn|цзінь, 500 г|jin, 500 g
+D: 安娜|您好！苹果多少钱一斤？|Добрий день! Скільки коштує цзінь яблук?|Hello! How much are apples per jin?
+D: 先生|八块钱一斤。|Вісім юанів за цзінь.|Eight yuan a jin.
+D: 安娜|太贵了！便宜一点儿吧！|Дуже дорого! Зробіть трохи дешевше!|Too expensive! A little cheaper, please!
+D: 先生|好，七块。您买多少？|Гаразд, сім. Скільки берете?|All right, seven. How much would you like?
+D: 安娜|我买两斤。这是什么水果？|Два цзіні. А що це за фрукт?|Two jin. What fruit is this?
+D: 先生|这是荔枝，很好，也不贵。|Це лічі, дуже добрі й недорогі.|These are lychees. They're very good and not expensive.
+D: 安娜|我也买一些。|Візьму і їх трохи.|I'll take some too.
+X: 吧|ba|частка пропозиції|particle: suggestion
+X: 荔枝|lìzhī|лічі|lychee
+R: Питаємо ціну|Asking the price
+T: 多少钱 — «скільки грошей». У розмові юань — це 块, на цінниках 元. Ціну за одиницю кажуть так: 八块钱一斤, «вісім юанів — один цзінь». На китайському ринку вагу міряють у цзінях: 1 斤 = 500 г.|多少钱 is "how much money." In speech a yuan is 块 and on price tags it is 元. Unit prices go like this: 八块钱一斤, "eight yuan, one jin." Markets in China weigh in jin: 1 斤 = 500 g.
+P: річ + 多少钱？~thing + 多少钱？
+E: 这本书多少钱？|Скільки коштує ця книжка?|How much is this book?
+E: 那个杯子二十五块。|Та чашка коштує 25 юанів.|That cup is 25 yuan.
+X: 本|běn|лічильне слово для книжок|measure word for books
+X: 那个|nàge|той, та, те|that one
+R: 太 … 了|太 … 了
+T: 太 перед прикметником, 了 після нього: «надто» або «такий». 太贵了！ — «надто дорого», а 太好了！ — «чудово!». У запереченні 了 не ставлять: 不太贵, «не дуже дорого».|Put 太 before the adjective and 了 after it: "too" or "so." 太贵了！ is "too expensive" and 太好了！ is "great!" In the negative there is no 了: 不太贵, "not very expensive."
+P: 太 + прикметник + 了~太 + adjective + 了
+E: 太好了！|Чудово!|Great!
+E: 今天太忙了。|Сьогодні надто багато справ.|Today is too busy.
+R: 一些 і 一点儿|一些 and 一点儿
+T: 一些 — «кілька, якась кількість»: 买一些苹果. 一点儿 — «трошки»: 喝一点儿水. Після прикметника 一点儿 означає «трохи більш»: 便宜一点儿, «трохи дешевше».|一些 is "some, a few": 买一些苹果. 一点儿 is "a little": 喝一点儿水. After an adjective 一点儿 means "a bit more": 便宜一点儿, "a bit cheaper."
+E: 我买一些水果。|Я куплю трохи фруктів.|I am buying some fruit.
+E: 请写大一点儿。|Напишіть, будь ласка, трохи більшими літерами.|Please write a bit bigger.
+C: 买|乛 + 头|乛 + 头|买 (mǎi) — «купувати», а 卖 (mài) — «продавати». Різниця — 十 зверху й тон.|买 (mǎi) is "buy" and 卖 (mài) is "sell." The difference is 十 on top, and the tone.
+C: 贵|贝 (мушля) знизу|贝 (shell) at the bottom|Мушлі колись були грошима, тому 贝 мають слова про ціну й багатство.|Shells were once money, so words about price and wealth carry 贝.
+K: Гаманець не потрібен|No wallet needed|У Китаї майже всюди платять телефоном, навіть на ринку: скануєш QR-код через WeChat (微信, Wēixìn) або Alipay (支付宝, Zhīfùbǎo). Продавець питає: 扫码？ (sǎo mǎ), «скануєте?». Торгуються на ринках і в сувенірних крамницях, а в супермаркетах ціни сталі.|Almost everywhere in China, even at the market, people pay by phone: you scan a QR code with WeChat (微信, Wēixìn) or Alipay (支付宝, Zhīfùbǎo). The seller asks 扫码？ (sǎo mǎ), "Will you scan?" People bargain in markets and souvenir shops; supermarket prices are fixed.
+S: 一分钱一分货|Скільки заплатиш, такий і товар.|For each cent of money, a cent of goods.|Дешеве рідко буває добрим.|You get what you pay for.
+B: Isaiah 55:1|不用银钱，不用价值，也来买酒和奶|без срібла купіть живности, і без платні вина й молока|buy wine and milk without money and without cost
+F: 苹果___钱一斤？|多少|几,什么|Скільки коштує цзінь яблук?|How much are apples per jin?
+F: 太贵___！|了|吗,的|Надто дорого!|Too expensive!
+F: 便宜___！|一点儿|一个,很|Трохи дешевше!|A bit cheaper!
+O: 我 买 一些 水果 。|Я куплю трохи фруктів.|I am buying some fruit.
+O: 这 东西 不 贵 。|Ця річ недорога.|This thing is not expensive.
+
+# a1-10|你想吃什么？|Що ти хочеш їсти?|What would you like to eat?
+G: Замовляй їжу й кажи, чого хочеш.|Order food and say what you want.
+W: 想|хотіти, хотілося б; думати|would like to; to think
+W: 要|хотіти; треба; збиратися|to want; need to; going to
+W: 喝|пити|to drink
+W: 菜|страва; овочі|dish; vegetables
+W: 米饭|варений рис|cooked rice
+W: 面条儿|локшина|noodles
+W: 饺子|цзяоцзи, китайські вареники|dumplings
+W: 包子|баоцзи, булочки на парі|steamed buns
+W: 鸡蛋|яйце|egg
+W: 面包|хліб|bread
+W: 牛奶|молоко|milk
+W: 好吃|смачний|tasty
+W: 还|ще|also, still
+W: 真|справді, такий|really
+X: 杯|bēi|чашка, склянка (лічильне слово)|cup, glass (measure word)
+D: 李明|你想吃什么？|Що будеш їсти?|What would you like to eat?
+D: 安娜|我想吃饺子。你呢？|Хочу цзяоцзи. А ти?|I'd like dumplings. And you?
+D: 李明|我想吃面条儿，还想吃一个鸡蛋。|А я локшину і ще яйце.|I'd like noodles, and an egg too.
+D: 女士|你们喝什么？|Що будете пити?|What will you drink?
+D: 安娜|我要一杯茶。|Мені чашку чаю.|I'll have a cup of tea.
+D: 李明|我不喝茶，我要一杯水。|Я чаю не п'ю, мені склянку води.|I don't drink tea. I'll have a glass of water.
+D: 安娜|这个饺子真好吃！|Які смачні цзяоцзи!|These dumplings are really good!
+X: 这个|zhège|цей, ця, це|this one
+R: 想 і 要|想 and 要
+T: 想 + дієслово — м'яке «хотілося б»: 我想喝茶. 要 рішучіше: «хочу, буду» і, коли замовляєш, «дайте мені». Після 要 можна поставити й річ: 我要一杯水. Для відмови кажуть 不想: 我不想吃.|想 + verb is a soft "would like to": 我想喝茶. 要 is firmer: "want, will," and when you order, "I'll have." 要 can also take a thing: 我要一杯水. To say you don't want to do something, use 不想: 我不想吃.
+P: A + 想 / 要 + дія~A + 想 / 要 + action
+E: 你想喝什么？|Що ти хочеш пити?|What would you like to drink?
+E: 我不想吃面包。|Я не хочу хліба.|I don't want to eat bread.
+E: 我要两个包子。|Мені два баоцзи.|I'll have two steamed buns.
+R: 还: і ще|还: and also
+T: 还 додає щось до сказаного. Воно стоїть перед дієсловом: 我要米饭，还要一个菜.|还 adds something to what you have said. It stands before the verb: 我要米饭，还要一个菜.
+P: …，还 + дієслово~…，还 + verb
+E: 我有一个哥哥，还有两个妹妹。|У мене є старший брат і ще дві молодші сестри.|I have an older brother and also two younger sisters.
+E: 你还要什么？|Що ще хочеш?|What else would you like?
+R: Посудина як міра|Containers as measures
+T: Рідину рахують посудинами: 一杯茶, «чашка чаю». Готові страви рахують словом 个: 三个菜.|Count liquids by the container: 一杯茶, "a cup of tea." Dishes on the table are counted with 个: 三个菜.
+E: 两杯牛奶|дві склянки молока|two glasses of milk
+E: 我们要三个菜和米饭。|Нам три страви й рис.|We'll have three dishes and rice.
+C: 喝|口 (рот) + 曷|口 (mouth) + 曷|У дієслів, що роблять ротом, ліворуч стоїть 口: 吃, 喝, 唱.|Things you do with your mouth have 口 on the left: 吃, 喝, 唱.
+C: 想|相 (xiāng, звук) + 心 (серце)|相 (xiāng, the sound) + 心 (heart)|Думка, що живе в серці. 想 означає також «сумувати за кимось»: 我想你.|A thought that lives in the heart. 想 also means "to miss someone": 我想你.
+K: За китайським столом|At a Chinese table|Страви зазвичай ставлять посередині, і всі беруть зі спільних тарілок, а рис кожен має свій. Не встромляй палички сторч у рис: так ставлять пахощі на поминках. Рахунок часто оплачує хтось один, і друзі жартома сперечаються, чия сьогодні черга. На півночі Китаю на Новий рік усією родиною ліплять 饺子.|Dishes usually go in the middle and everyone takes from the shared plates, while each person has their own rice. Do not stand your chopsticks upright in the rice: that is how incense is offered for the dead. One person often pays the whole bill, and friends playfully argue over whose turn it is. In northern China families make 饺子 together for New Year.
+S: 民以食为天|Для народу їжа — це небо.|To the people, food is heaven.|Їжа — найперше, що потрібно людям. Вислів має понад дві тисячі років.|Food comes first in people's lives. The saying is over two thousand years old.
+B: John 6:35|我就是生命的粮|Я — хліб життя|I am the bread of life
+F: 我___喝一杯茶。|想|是,有|Я хочу випити чашку чаю.|I'd like to drink a cup of tea.
+F: 我要米饭，___要一个菜。|还|很,吗|Мені рис і ще одну страву.|I'll have rice, and also a dish.
+F: 我要一___牛奶。|杯|本,家|Мені склянку молока.|I'll have a glass of milk.
+O: 你 想 吃 什么 ？|Що ти хочеш їсти?|What would you like to eat?
+O: 饺子 真 好吃 ！|Цзяоцзи такі смачні!|The dumplings are really good!
