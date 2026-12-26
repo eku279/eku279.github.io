@@ -11,7 +11,7 @@ goal: Назвеш усі 26 літер і продиктуєш своє ім’
 | /ɛ/ як у *yes* | F, L, M, N, S, X |
 | /aɪ/ як у *my* | I, Y |
 | /oʊ/ як у *no* | O |
-| /uː/ як у *you* | Q, U, W |
+| /juː/ як у *you* | Q, U, W |
 | /ɑːr/ як у *car* | R |
 Літеру Z американці називають *zee* /ziː/, а британці *zed* /zɛd/. Обидва варіанти правильні.
 # Як продиктувати ім’я
@@ -141,7 +141,7 @@ gap: ___ name is Olha. (моє) | My
 gap: What’s ___ name? (твоє) | your
 gap: I’___ Max. (= I am Max) | m // I’m = I am.
 ord: Nice to meet you too | Мені теж приємно познайомитися
-ord: My name is Taras | Мене звати Тарас
+ord: My name is Taras / Taras is my name | Мене звати Тарас
 lis: Good evening | Good morning | Good evening* | Good night
 
 == I am, you are | Я є, ти є
@@ -154,7 +154,7 @@ goal: Скажеш, хто ти, звідки ти і як справи.
 | *we are* | *we’re* | ми (є) |
 *I* завжди пишеться з великої літери, навіть усередині речення. *You* означає і «ти», і «ви».
 # Заперечення й запитання
-Для заперечення додай *not*. Для запитання постав *are* на перше місце.
+Для заперечення додай *not*. Для запитання постав *am* або *are* на перше місце.
 + I’m from Ukraine. | Я з України.
 + I’m not from Poland. | Я не з Польщі.
 + Are you a student? | Ти студент?
@@ -252,7 +252,7 @@ ord: What is your phone number? | Який у тебе номер телефон
 read: I am | Я є
 r: Hello! My name is Marko. I am from Odesa. I am eighteen.
 r: I am a student. You are my friend. We are here.
-r: In the Bible, Jesus says His name too. He says: “I am.” I am the bread of life. I am the light of the world. I am the good shepherd.
+r: In the Bible, Jesus says “I am” too: “I am the bread of life. I am the light of the world. I am the good shepherd.”
 r: A good shepherd loves his sheep. He gives his life for the sheep. Jesus is the good shepherd.
 v: Bible | Біблія | It is my Bible.
 v: bread | хліб | The bread is good.
@@ -260,6 +260,9 @@ v: light | світло | The light is here.
 v: shepherd | пастух, пастир | He is a good shepherd.
 v: sheep | вівця, вівці | The sheep are here.
 v: life | життя | Life is good.
+v: world | світ | The world is big.
+v: he loves | він любить | He loves his sheep.
+v: he gives | він дає, віддає | He gives his life.
 verse: John 10:11
 mc: How old is Marko? | 18* | 8 | 80
 mc: Where is Marko from? | Kyiv | Odesa* | Lviv
@@ -312,8 +315,8 @@ mc: It’s ___ window. | a* | an | –
 mc: It’s ___ hour. | a | an* | – // Літера h тут не звучить, слово починається з голосного звука.
 mc: – Is it a key? – No, it ___. | isn’t* | is | not
 gap: ___ this? – It’s a pen. (Що це) | What’s / What is
-gap: It’s ___ umbrella. | an
-gap: It’s ___ chair. | a
+gap: It’s ___ umbrella. (a чи an?) | an
+gap: It’s ___ chair. (a чи an?) | a
 ord: It is an old house | Це старий будинок
 lis: It’s an orange. | It’s an orange.* | It’s a door.
 
@@ -379,8 +382,8 @@ goal: Розкажеш, хто є хто у твоїй сім’ї.
 + He isn’t my brother. | Він мені не брат.
 + Are they your parents? | Це твої батьки?
 + Who is he? – He’s my father. | Хто він? – Це мій тато.
-x My sister he is five. | My sister is five. | Або сестра, або she. Удвох вони не потрібні.
-x My parents is here. | My parents are here. | Батьки – це «вони», отже are.
+x My sister she is five. | My sister is five. | Або сестра, або she. Удвох вони не потрібні.
+x My parents is here. | My parents are here. | Батьки — це «вони», отже are.
 say: *He’s* /hiːz/ і *his* /hɪz/ (його) різняться довжиною голосного. *She* починається з м’якого /ʃ/, як у *shop*.
 v: family | сім’я, родина | My family is big.
 v: mother | мати | My mother is here.
@@ -406,7 +409,7 @@ mc: This is my phone. ___ is new. | He | She | It* // Про речі говор
 mc: – ___ is she? – She’s my sister. | What | Who* | Where
 gap: She ___ my grandmother. | is // Або скорочено she’s.
 gap: They ___ my friends. | are
-gap: My mother’s mother is my ___. | grandmother
+gap: My mother’s mother is my ___. (мама моєї мами) | grandmother / grandma
 ord: He is not my brother | Він мені не брат
 ord: Are they your parents? | Це твої батьки?
 lis: She is my daughter. | He is my father. | She is my daughter.*
@@ -500,7 +503,7 @@ mc: 40 = | fourty | forty* | fourteen // Four має літеру u, а forty ї
 mc: How much ___ these books? | is | are*
 mc: Подаєш комусь каву. Що скажеш? | Please. | Here you are.* | Excuse me.
 mc: Хочеш звернутися до незнайомої людини: | Excuse me!* | Please! | Here you are!
-gap: Can I ___ a coffee, please? | have / get
+gap: Can I ___ a coffee, please? | have / get / buy / order
 gap: 35 = thirty-___ | five
 gap: How ___ is it? – Ten euros. | much
 lis: thirty | thirteen | thirty*
@@ -514,8 +517,11 @@ r: The light is good. The sea is blue. The trees are green. The sun is yellow an
 r: And who are these people? They are Adam and Eve. He is a man and she is a woman. They are the first family. They are not alone. God is with them.
 r: Is the world good? Yes, it is. It is very good.
 v: God | Бог | God is good.
-v: world | світ | The world is big.
 v: first | перший | This is my first book.
+v: Bible story | біблійна історія | This is a Bible story.
+v: God makes | Бог творить | God makes the world.
+v: not alone | не самі, не на самоті | You are not alone.
+v: with them | з ними | God is with them.
 v: moon | місяць (на небі) | The moon is white.
 v: all | усе, усі | It is all good.
 v: with | з, із (разом) | My friend is with me.
@@ -524,8 +530,8 @@ mc: What color are the trees? | blue | green* | white
 mc: Who are Adam and Eve? | the first family* | two friends from Odesa | teachers
 mc: Is the world bad in this story? | Yes, it is. | No, it isn’t. It’s very good.*
 mc: The fish are ___. | big and small* | old | closed
-write: Опиши своїми словами родину або кімнату: 5 речень зі словами this, these, he або she та двома прикметниками.
-model: This is my family. This is my brother. He is ten. These are my parents. They are teachers. Our house is small but very good.
+write: Опиши своїми словами родину або кімнату: 5–6 речень зі словами this, these, he або she та двома прикметниками.
+model: This is my family. This is my brother. He is ten. These are my parents. They are teachers. My house is small and very good.
 culture: Please і Thank you | Українською ми часто показуємо ввічливість голосом. Англійською її показують словами, і *please* та *thank you* чути в кожній дрібній розмові. Без *please* навіть приязне прохання може прозвучати різко.
 idiom: a piece of cake | дуже легко, «раз плюнути» | English is a piece of cake!
 idiom: No problem! | Нема за що! Без проблем! | Thank you! – No problem!
