@@ -1,0 +1,451 @@
+# b2-13|中国菜的八大菜系|Вісім кухонь Китаю|China's eight cuisines
+G: Опиши страву так, щоб закортіло. ……的……，……的……, 相当, 较.|Describe a dish so that it makes people hungry. ……的……，……的……, 相当, 较.
+W: 饮食|харчування|diet, food and drink
+W: 餐饮|громадське харчування|catering
+W: 海鲜|морепродукти|seafood
+W: 豆腐|тофу|tofu
+W: 豆浆|соєве молоко|soy milk
+W: 油条|смажені палички з тіста|fried dough sticks
+W: 饼|корж, млинець|flat cake
+W: 点心|тістечка, легка закуска|pastry, dim sum
+W: 甜品|десерт|dessert
+W: 雪糕|морозиво|ice cream
+W: 火锅|хого, «китайський самовар»|hotpot
+W: 烧烤|барбекю|barbecue
+W: 烧|тушкувати; горіти|to braise; to burn
+W: 炒|смажити, помішуючи|to stir-fry
+W: 炸|смажити у фритюрі|to deep-fry
+W: 煮|варити|to boil
+W: 滚|кипіти; котитися|to boil; to roll
+W: 锅|казан, сковорода|pot, wok
+W: 盆|миска, таз|basin
+W: 叉子|виделка|fork
+W: 吸管|соломинка|drinking straw
+W: 番茄|помідор|tomato
+W: 土豆|картопля|potato
+W: 黄瓜|огірок|cucumber
+W: 蔬菜|овочі|vegetables
+W: 橙子|апельсин|orange
+W: 橘子|мандарин|tangerine
+W: 梨|груша|pear
+W: 桃|персик|peach
+W: 果实|плід|fruit
+W: 大米|рис (крупа)|rice (uncooked)
+W: 主食|основна страва (рис, локшина)|staple food
+W: 盒饭|обід у коробці|boxed meal
+W: 西餐|європейська кухня|Western food
+W: 酒吧|бар|bar
+W: 醉|п'яний|drunk
+W: 口味|смак (уподобання)|taste, flavour
+W: 美味|смачний; ласощі|delicious
+W: 浓|густий, насичений|thick, strong
+W: 淡|прісний, слабкий|bland, light
+W: 酸甜苦辣|кисле, солодке, гірке й гостре; радощі й біди|all flavours; joys and sorrows
+W: 营养|поживність|nutrition
+W: 热量|калорії; тепло|calories; heat
+W: 消化|травити; засвоювати|to digest
+W: 食用|споживати; харчовий|edible; to eat
+W: 保质期|термін придатності|shelf life
+W: 过期|прострочений|out of date
+W: 加工|обробляти, переробляти|to process
+W: 加热|підігріти|to heat
+W: 冻|морозити; замерзнути|to freeze
+W: 切|різати|to cut
+W: 打包|забрати їжу із собою; пакувати|to take away; to pack
+W: 特色|особливість|distinctive feature
+W: 特产|місцевий продукт|local speciality
+W: 种类|вид, різновид|kind, type
+W: 丰富多彩|багатий і розмаїтий|rich and varied
+W: 讲究|приділяти увагу; вибагливий|to be particular about
+W: 相当|досить, доволі|quite, fairly
+W: 较|порівняно|relatively
+W: 属于|належати до|to belong to
+W: 成分|склад, компонент|ingredient
+W: 含|містити|to contain
+W: 含有|містити в собі|to contain
+W: 含量|уміст|content
+W: 厘米|сантиметр|centimetre
+W: 特殊|особливий|special
+W: 来源|походження, джерело|source
+W: 圆|круглий; юань|round; yuan
+W: 开水|окріп|boiled water
+W: 固定|сталий, закріплений|fixed
+D: 厨师|欢迎光临！两位想吃点什么？|Ласкаво просимо! Що бажаєте?|Welcome! What would you like to eat?
+D: 安娜|您好！我想了解中国的“八大菜系”，它们有什么特色？|Добрий день! Я хочу дізнатися про вісім китайських кухонь. Чим вони особливі?|Hello! I'd like to learn about China's "eight great cuisines." What makes each one special?
+D: 厨师|各地口味不同。四川菜又麻又辣，广东菜较清淡，讲究新鲜。|Смаки в кожному краї різні. Сичуанська кухня пекуча й гостра, кантонська легша, у ній цінують свіжість.|Tastes differ from place to place. Sichuan food is numbing and hot. Cantonese food is lighter, and freshness is what counts.
+D: 安娜|菜单上的菜，炒的炒，烧的烧，我都不知道选什么了。|У меню стільки всього: те смажене, те тушковане, я вже й не знаю, що вибрати.|There's so much on the menu, some stir-fried, some braised. I don't know what to choose.
+D: 厨师|您能吃辣吗？我们的豆腐相当受欢迎。|Ви їсте гостре? Наш тофу доволі популярний.|Can you eat spicy food? Our tofu is quite popular.
+D: 小雨|她能吃一点儿。再来一个炒土豆，一个海鲜汤，主食要米饭。|Вона їсть, але трохи. Ще смажену картоплю, суп із морепродуктів, а до страв рис.|She can eat a little. And stir-fried potatoes, a seafood soup, and rice as the staple.
+D: 安娜|好香！里面含有什么？|Як пахне! А що там усередині?|It smells wonderful! What's in it?
+D: 厨师|豆腐、肉、葱，还有我们自己加工的辣酱。吃不完可以打包！|Тофу, м'ясо, цибуля й гостра паста, яку ми робимо самі. Не доїсте — запакуємо!|Tofu, meat, spring onion and our own chilli sauce. If you can't finish, you can take it away!
+R: Хто що, що яке: A 的 A，B 的 B|Some … some …: A 的 A，B 的 B
+T: Одне слово двічі навколо 的 описує розмаїття або безлад: 大的大，小的小 «одні великі, інші малі».|The same word on both sides of 的 describes variety or disorder: 大的大，小的小, "some big, some small."
+E: 桌子上的菜，咸的咸，淡的淡。|Страви на столі різні: одні солоні, інші прісні.|The dishes on the table vary: some salty, some bland.
+E: 公园里的人，唱的唱，跳的跳。|У парку хто співає, хто танцює.|In the park some are singing and some are dancing.
+R: Доволі: 相当|Quite, rather: 相当
+T: 相当 сильніше за 比较 і слабше за 非常: якість помітна. Воно трохи офіційніше за 挺.|相当 is stronger than 比较 and weaker than 非常: the quality is noticeable. It is a little more formal than 挺.
+E: 这家饭馆的菜相当不错。|У цьому ресторані доволі смачно.|The food at this restaurant is quite good.
+E: 这种水果相当贵。|Ці фрукти доволі дорогі.|This fruit is rather expensive.
+R: Відносно: 较|Comparatively: 较
+T: 较 — коротке книжне 比较: 较高, 较少. А як прийменник означає «порівняно з»: 较去年.|较 is a short, written 比较: 较高, 较少. As a preposition it means "compared with": 较去年.
+E: 南方人 口味较淡。|На півдні люблять прісніше.|People in the south prefer milder food.
+E: 今年的产量较去年增加了一成。|Цьогорічний урожай більший за торішній на десяту частину.|This year's output is a tenth higher than last year's.
+X: 菜系|càixì|кухня, кулінарна школа|cuisine
+X: 四川|Sìchuān|Сичуань|Sichuan
+X: 广东|Guǎngdōng|Гуандун (Кантон)|Guangdong
+X: 麻|má|пекучий, терпкий|numbing
+X: 清淡|qīngdàn|легкий, прісний|light, mild
+X: 葱|cōng|цибуля|spring onion
+X: 酱|jiàng|соус, паста|sauce, paste
+X: 受欢迎|shòu huānyíng|популярний|popular
+X: 光临|guānglín|завітати|to honour with a visit
+X: 菜单|càidān|меню|menu
+X: 一成|yì chéng|десята частина|one tenth
+C: 炒|火 (вогонь) + 少 (звук)|火 (fire) + 少 (the sound)|Ключ 火 мають способи готувати: 炒, 烧, 炸, 烤.|The radical 火 marks ways of cooking: 炒, 烧, 炸, 烤.
+C: 饼|饣 (їжа) + 并 (bìng, звук)|饣 (food) + 并 (bìng, the sound)|Плаский корж. Є і в 月饼, 饼干.|Flat cake. It is also in 月饼 and 饼干.
+K: Вісім шкіл|Eight schools|Вісім кухонь: 川 Сичуань, 粤 (Yuè) Гуандун, 鲁 (Lǔ) Шаньдун, 苏 Цзянсу, 浙 (Zhè) Чжецзян, 闽 (Mǐn) Фуцзянь, 湘 (Xiāng) Хунань і 徽 (Huī) Аньхой. Терпкість 麻 дає сичуанський перець 花椒 (huājiāo), від нього німіє язик. Стіл складають за рівновагою: холодне й гаряче, м'ясо й овочі, гостре й легке. Рибу часто подають цілою, а суп на півдні їдять перед стравами, на півночі після.|The eight cuisines are 川 Sichuan, 粤 (Yuè) Guangdong, 鲁 (Lǔ) Shandong, 苏 Jiangsu, 浙 (Zhè) Zhejiang, 闽 (Mǐn) Fujian, 湘 (Xiāng) Hunan and 徽 (Huī) Anhui. The numbing 麻 comes from Sichuan pepper, 花椒 (huājiāo). A meal is built on balance: cold and hot, meat and vegetables, spicy and mild. Fish is often served whole, and soup comes before the dishes in the south and after them in the north.
+S: 众口难调|Важко догодити всім смакам.|It is hard to season food for every mouth.|Усім одразу не догодиш.|You cannot please everyone.
+B: I Corinthians 10:31|你们或吃或喝，无论做什么，都要为荣耀神而行|коли ви їсте, чи коли ви п'єте, або коли інше що робите, — усе на Божу славу робіть!|whether you eat or drink or whatever you do, do it all to the glory of God
+F: 晚会上，大家唱的___，跳的跳。|唱|歌,说|На вечорі хто співав, хто танцював.|At the party some sang and some danced.
+F: 他的汉语说得___好。|相当|属于,一成|Він говорить китайською доволі добре.|He speaks Chinese quite well.
+F: 牛奶已经___了，不能喝。|过期|过分,加热|Молоко вже прострочене, пити не можна.|The milk is out of date. You can't drink it.
+F: 把土豆___成小块。|切|炒,煮|Поріж картоплю на шматочки.|Cut the potatoes into small pieces.
+O: 这 道 菜 营养 很 丰富 。|Ця страва дуже поживна.|This dish is very nutritious.
+O: 吃不完 的 菜 可以 打包 。|Недоїдене можна забрати із собою.|You can take away what you can't finish.
+X: 块|kuài|шматок|piece
+X: 吃不完|chī bu wán|не доїсти|cannot finish (food)
+
+# b2-14|书法与国画|Каліграфія і живопис|Calligraphy and painting
+G: Опиши картину. V + 有 / 着, 仿佛, ……似的.|Describe a painting. V + 有 / 着, 仿佛, ……似的.
+W: 书法|каліграфія|calligraphy
+W: 国画|китайський живопис|Chinese painting
+W: 图画|малюнок|drawing, picture
+W: 毛笔|пензель для письма|writing brush
+W: 书房|кабінет|study
+W: 书架|книжкова полиця|bookshelf
+W: 架|полиця; лічильне слово для машин|shelf; measure word for machines
+W: 册|том|volume
+W: 图书|книжки|books
+W: 博物馆|музей|museum
+W: 展览|виставка|exhibition
+W: 展出|виставляти|to be on display
+W: 展示|показувати|to show, to display
+W: 展开|розгорнути|to unfold
+W: 展现|виявляти, поставати|to present
+W: 创作|творити; твір|to create; creation
+W: 创造|створювати|to create
+W: 欣赏|насолоджуватися, цінувати|to appreciate, to enjoy
+W: 风格|стиль|style
+W: 色彩|барви|colour
+W: 五颜六色|різнобарвний|of all colours
+W: 灰|сірий; попіл|grey; ash
+W: 灰色|сірий колір|grey
+W: 紫|фіолетовий|purple
+W: 青|синьо-зелений; молодий|blue-green; young
+W: 暗|темний|dark
+W: 浅|світлий; мілкий|light; shallow
+W: 光线|світло, промені|light, ray
+W: 模糊|нечіткий|blurred, vague
+W: 斜|косий|slanting
+W: 弯|кривий, вигнутий|curved
+W: 薄|тонкий|thin
+W: 窄|вузький|narrow
+W: 宽|широкий|wide
+W: 宽度|ширина|width
+W: 长度|довжина|length
+W: 厚度|товщина|thickness
+W: 占{zhàn}|займати|to occupy
+W: 空间|простір|space
+W: 结构|структура|structure
+W: 整体|ціле|whole, entirety
+W: 仿佛|ніби|as if
+W: 似的|наче|like, as if
+W: 如同|як, немов|like, as
+W: 生动|живий, яскравий|vivid
+W: 优美|витончений|graceful
+W: 完美|досконалий|perfect
+W: 描述|описувати|to describe
+W: 形状|форма|shape
+W: 外形|зовнішня форма|outward form
+W: 象征|символ; символізувати|symbol; to symbolize
+W: 虫子|комаха, черв'як|insect, worm
+W: 昆虫|комаха|insect
+W: 蝴蝶|метелик|butterfly
+W: 猴子|мавпа|monkey
+W: 尾巴|хвіст|tail
+W: 翅膀|крило|wing
+W: 龙|дракон|dragon
+W: 墙|стіна|wall
+W: 挥|махати|to wave
+W: 姿势|поза, постава|posture
+W: 手工|ручна робота|handmade; handwork
+W: 工艺|ремесло, технологія|craft, technology
+W: 手指|палець|finger
+W: 装饰|прикрашати|to decorate
+W: 排列|розставити, порядок|to arrange; arrangement
+W: 构成|утворювати, складати|to constitute
+W: 特征|риса, ознака|feature, characteristic
+W: 出自|походити з|to come from
+W: 头{tou}|(суфікс іменників)|(noun suffix)
+W: 身材|статура|figure, build
+W: 结合|поєднувати|to combine
+W: 结|зав'язувати; утворювати|to tie; to form
+D: 先生|这次展览展出了一百多幅国画和书法作品。|На виставці понад сто робіт: живопис і каліграфія.|This exhibition shows more than a hundred paintings and works of calligraphy.
+D: 安娜|这幅画上画着一只蝴蝶，翅膀好像在动似的！|На цій картині метелик, і крильця ніби ворушаться!|There's a butterfly in this painting, and its wings look as if they're moving!
+D: 先生|这就是国画的特点：不追求完全相同的外形，而追求生动。|У цьому й особливість китайського живопису: головне не точна форма, а жива.|That's the point of Chinese painting. It doesn't aim at an exact likeness but at life.
+D: 安娜|画的旁边还写有几行字，是什么意思？|А поруч із малюнком кілька рядків. Що там написано?|There are a few lines written beside the picture. What do they mean?
+D: 先生|那是画家写的诗。诗、书、画结合在一起，构成一个整体。|Це вірш художника. Поезія, каліграфія й живопис утворюють єдине ціле.|That's a poem by the artist. Poetry, calligraphy and painting are joined into one whole.
+D: 安娜|他的字有的浓，有的淡，仿佛在跳舞。|Його знаки то густі, то бліді, ніби танцюють.|Some of his characters are dark, some pale, as if they were dancing.
+D: 先生|你很会欣赏！想不想动手试试？这儿有毛笔和纸。|У вас добре око! Хочете спробувати? Ось пензель і папір.|You have a good eye! Would you like to try? Here are a brush and paper.
+D: 安娜|好啊！……哎呀，我写得又弯又斜，像虫子似的！|Із радістю!… Ой, у мене виходить криво й косо, мов хробачки!|I'd love to!… Oh dear, mine are bent and slanting, like little worms!
+R: Що на чому: V + 着 / V + 有|What is on what: V + 着 / V + 有
+T: 墙上挂着一幅画 — жива мова. 墙上挂有一幅画 — письмова: так пишуть в описах, оголошеннях, інструкціях.|墙上挂着一幅画 is everyday speech. 墙上挂有一幅画 is written style, for descriptions, notices and manuals.
+E: 书架上放着很多图书。|На полиці стоїть багато книжок.|There are many books on the shelf.
+E: 盒子上写有保质期。|На коробці вказано термін придатності.|The shelf life is written on the box.
+R: Ніби: 仿佛|As if: 仿佛
+T: 仿佛 — книжне 好像, слово опису. Далі може йти 一样 або 似的.|仿佛 is a literary 好像, a word for description. 一样 or 似的 can follow.
+E: 他仿佛什么都没听见。|Він ніби нічого не почув.|It was as if he had heard nothing.
+E: 站在这儿，仿佛回到了古代。|Стоїш тут — і ніби повернувся в давнину.|Standing here, it is as if you were back in ancient times.
+R: Мов: ……似的|Like: ……似的
+T: 似的 (shìde) стоїть після порівняння: 像孩子似的. 像 або 好像 можна й пропустити.|似的 (shìde) comes after the comparison: 像孩子似的. 像 or 好像 can be left out.
+E: 她笑得像个孩子似的。|Вона сміється, мов дитина.|She laughs like a child.
+E: 下雪了，地上白得像纸似的。|Випав сніг, на землі біло, як папір.|It has snowed, and the ground is white as paper.
+X: 古代|gǔdài|давнина|ancient times
+X: 画家|huàjiā|художник|painter
+X: 哎呀|āiyā|ой|oh dear
+X: 诗|shī|вірш|poem
+X: 地上|dìshang|на землі|on the ground
+X: 白|bái|білий|white
+C: 画|田 у рамці|田 in a frame|Давній знак: рука з пензлем обводить межі поля.|The old sign: a hand with a brush drawing the borders of a field.
+C: 墨|黑 (hēi, чорний) + 土 (земля)|黑 (hēi, black) + 土 (earth)|Туш роблять із сажі й клею. Її розтирають із водою на камені.|Ink is made of soot and glue and ground with water on a stone.
+K: Чотири скарби кабінету|The four treasures of the study|Пензель 笔, туш 墨 (mò), папір 纸 і камінь для туші 砚 (yàn) звуть 文房四宝 (wénfáng sìbǎo), «чотири скарби кабінету». Почерків п'ять: від давнього печатного 篆书 (zhuànshū) до швидкого 草书 (cǎoshū). Учаться, обводячи й копіюючи майстрів роками. У живописі важлива порожнеча: незафарбоване місце — це туман, вода або небо. Ван Січжи (IV ст.) вважають найкращим каліграфом усіх часів.|The brush 笔, ink 墨 (mò), paper 纸 and ink stone 砚 (yàn) are called 文房四宝 (wénfáng sìbǎo), "the four treasures of the study." There are five scripts, from the ancient seal script 篆书 (zhuànshū) to the fast 草书 (cǎoshū). People learn by tracing and copying the masters for years. In painting, emptiness matters: the unpainted space is mist, water or sky. Wang Xizhi (4th century) is held to be the greatest calligrapher of all.
+S: 画龙点睛|Намалювати дракона й поставити зіниці.|To paint a dragon and dot in its eyes.|За легендою, дракони ожили й полетіли, щойно художник домалював їм очі. Так кажуть про штрих, що оживляє твір.|In the legend the dragons came alive and flew away once the painter added the eyes. It is said of the one touch that brings a work to life.
+B: Ephesians 2:10|我们原是他的工作|Бо ми — Його твориво|For we are God's workmanship
+F: 墙上___着一张老照片。|挂|占,摇|На стіні висить давня світлина.|An old photo hangs on the wall.
+F: 他高兴得像个孩子___。|似的|仿佛,如同|Він радіє, мов дитина.|He is as happy as a child.
+F: 听着这首歌，我___回到了童年。|仿佛|似的,象征|Слухаю цю пісню й ніби повертаюся в дитинство.|Listening to this song, it is as if I were a child again.
+F: 龙是中国文化的___。|象征|描述,装饰|Дракон — символ китайської культури.|The dragon is a symbol of Chinese culture.
+O: 这 幅 画 的 色彩 很 丰富 。|Барви цієї картини дуже багаті.|The colours in this painting are very rich.
+O: 他 的 作品 有 独特 的 风格 。|Його твори мають неповторний стиль.|His works have a style of their own.
+
+# b2-15|京剧和音乐|Пекінська опера й музика|Beijing opera and music
+G: Розкажи про концерт або виставу. 曾经, 连忙, 居然.|Tell about a concert or show. 曾经, 连忙, 居然.
+W: 戏|вистава, п'єса|play, show
+W: 戏剧|драма, театр|drama
+W: 舞台|сцена|stage
+W: 舞蹈|танець|dance
+W: 剧场|театр|theatre
+W: 歌曲|пісня|song
+W: 歌词|слова пісні|lyrics
+W: 曾经|колись, свого часу|once, formerly
+W: 曾|колись|once
+W: 连忙|поспішно|hastily, at once
+W: 居然|уявіть, навіть|unexpectedly
+W: 导演|режисер|director
+W: 男子|чоловік|man
+W: 女子|жінка|woman
+W: 人物|персонаж; постать|character; figure
+W: 黑|чорний|black
+W: 红|червоний; популярний|red; popular
+W: 白|білий; марно|white; in vain
+W: 大众|широкі маси|the public
+W: 享受|насолоджуватися|to enjoy
+W: 娱乐|розвага|entertainment
+W: 乐趣|задоволення|pleasure, joy
+W: 动人|зворушливий|moving
+W: 敏感|чутливий|sensitive
+W: 情感|почуття|emotion
+W: 经典|класичний; класика|classic
+W: 流传|передаватися (з покоління в покоління)|to be handed down
+W: 传播|поширювати|to spread
+W: 传递|передавати|to pass on
+W: 传|передавати|to pass, to spread
+W: 悠久|давній, тривалий|long, age-old
+W: 久远|далекий у часі|far back in time
+W: 风俗|звичай|custom
+W: 除夕|переддень Нового року|New Year's Eve
+W: 年夜饭|новорічна вечеря|New Year's Eve dinner
+W: 压岁钱|новорічні гроші дітям|New Year money for children
+W: 生肖|знак китайського зодіаку|Chinese zodiac sign
+W: 元旦|1 січня|New Year's Day
+W: 国庆|День утворення держави|National Day
+W: 日历|календар|calendar
+W: 开幕|відкриття; відкриватися|opening; to open
+W: 开幕式|церемонія відкриття|opening ceremony
+W: 闭幕式|церемонія закриття|closing ceremony
+W: 训练|тренувати|to train
+W: 灵活|гнучкий, спритний|flexible, nimble
+W: 武术|ушу, бойові мистецтва|martial arts
+W: 激烈|запеклий, інтенсивний|fierce, intense
+W: 强烈|сильний, гострий|strong, intense
+W: 紧密|тісний|close, tight
+W: 配|пасувати; поєднувати|to match
+W: 组合|поєднання; складати|combination; to combine
+W: 队伍|загін, стрій|ranks, troop
+W: 套|комплект; лічильне слово|set (measure word)
+W: 音量|гучність|volume (sound)
+W: 阵|короткий час, порив (лічильне слово)|spell, burst (measure word)
+W: 交换|обмінятися|to exchange
+W: 软|м'який|soft
+W: 硬|твердий|hard
+D: 小雨|安娜，快坐下，戏马上就开始了。|Анно, сідай швидше, вистава зараз почнеться.|Anna, sit down quickly. The show's about to start.
+D: 安娜|舞台上的演员脸上画得五颜六色，真有意思！|В акторів на сцені такі барвисті обличчя, як цікаво!|The actors' faces are painted in so many colours. How interesting!
+D: 爷爷|每种颜色代表一种性格。红脸是忠诚的人物，白脸往往是坏人。|Кожен колір означає вдачу. Червоне обличчя має вірний герой, а біле — здебільшого лиходій.|Each colour stands for a character. A red face is a loyal man, and a white face is usually a villain.
+D: 安娜|您怎么知道这么多？|Звідки ви стільки знаєте?|How do you know so much?
+D: 爷爷|我年轻的时候曾经学过三年京剧。|Замолоду я три роки вчився пекінської опери.|When I was young I once studied Beijing opera for three years.
+D: 小雨|爷爷，您居然从来没告诉过我！|Дідусю, і ви жодного разу мені не сказали!|Grandpa, and you never told me!
+D: 安娜|您能唱一段吗？|А заспіваєте уривок?|Could you sing a bit for us?
+D: 爷爷|（连忙摇手）这儿不行！回家以后，我给你们唱。|(поспішно махає рукою) Тут не можна! Удома вам заспіваю.|(waving his hand hastily) Not here! I'll sing for you when we get home.
+R: Колись: 曾经|Once, formerly: 曾经
+T: 曾经 каже, що так було колись, а тепер ні. Після дієслова зазвичай 过, рідше 了. Заперечення: 从来没……过 або 不曾.|曾经 says that something was once so and is no longer. The verb usually takes 过, less often 了. The negative is 从来没……过 or 不曾.
+E: 我曾经在上海住过两年。|Колись я два роки жив у Шанхаї.|I once lived in Shanghai for two years.
+E: 这里曾经是一个小村子。|Колись тут було маленьке село.|There was once a small village here.
+R: Поспіхом у відповідь: 连忙|Hastily: 连忙
+T: 连忙 — швидка реакція на те, що щойно сталося. Лише про минуле й не в наказах: до когось кажуть 赶快.|连忙 is a quick reaction to what has just happened. It is used only about the past and not in commands, where you say 赶快.
+E: 他说错了，连忙道歉。|Він помилився й поспішно вибачився.|He said the wrong thing and hastily apologized.
+E: 看见老人上车，她连忙站起来。|Побачивши, що заходить літня людина, вона одразу підвелася.|Seeing an old person get on, she quickly stood up.
+R: Уяви собі: 居然|Of all things: 居然
+T: 居然 — те саме, що 竟然, трохи розмовніше: сталося те, чого не чекали.|居然 is the same as 竟然, a little more colloquial: something nobody expected has happened.
+E: 他居然忘了自己的电话号码！|Він забув, уяви, власний номер телефону!|He actually forgot his own phone number!
+E: 这么小的孩子居然会写书法。|Така мала дитина, а вже пише каліграфію.|Such a small child, and she can already do calligraphy.
+X: 忠诚|zhōngchéng|вірний|loyal
+X: 坏人|huàirén|лиходій|bad person
+X: 一段|yí duàn|уривок|a passage
+X: 摇手|yáo shǒu|махати рукою (на знак відмови)|to wave one's hand (no)
+X: 这里|zhèlǐ|тут|here
+X: 村子|cūnzi|село|village
+X: 老人|lǎorén|літня людина|old person
+C: 戏|又 + 戈 (зброя)|又 + 戈 (weapon)|Традиційна форма 戲. Спершу — потішний бій, а потім гра й вистава.|The traditional form is 戲. First a mock fight, then play and drama.
+C: 舞|люди з прикрасами в руках|a dancer holding ornaments|Унизу дві ступні 舛: танцюрист переступає з ноги на ногу.|At the bottom are two feet, 舛: a dancer stepping.
+K: Опера, де все умовне|An opera of signs|У пекінській опері декорацій майже немає. Батіг у руці означає, що герой їде верхи, коло по сцені — далеку дорогу, а прапори з колесами — карету. Ролей чотири типи: чоловічі 生, жіночі 旦 (dàn), розфарбовані 净 (jìng) і блазень 丑. Колись жінок грали чоловіки, і найславетніший серед них — Мей Ланьфан. Глядачі не мовчать: у вдалому місці вигукують 好！|Beijing opera has almost no scenery. A whip in the hand means the hero is riding, a circle round the stage a long journey, and flags with wheels a carriage. There are four types of role: male 生, female 旦 (dàn), painted face 净 (jìng) and clown 丑. Women's parts were once played by men, the most famous of them Mei Lanfang. The audience is not silent: at a fine moment people call out 好！
+S: 外行看热闹，内行看门道|Невіглас дивиться на видовище, а знавець — на майстерність.|The outsider watches the show, the insider the skill.|Щоб оцінити мистецтво, треба його знати.|You need knowledge to appreciate an art.
+B: Psalms 150:4|击鼓跳舞赞美他！|Хваліте Його на бубні та танцем|Praise Him with tambourine and dancing
+F: 他___当过老师，现在是作家。|曾经|连忙,将要|Колись він був учителем, а тепер письменник.|He was once a teacher and is now a writer.
+F: 听到有人敲门，我___去开门。|连忙|曾经,从此|Почувши стукіт, я поспішив відчинити.|Hearing a knock, I hurried to open the door.
+F: 他学了一个月，___就能跟中国人聊天了！|居然|连忙,曾经|Він учився місяць — і вже, уяви, розмовляє з китайцями!|He studied for a month, and he can already chat with Chinese people!
+F: 比赛很___，谁都不想输。|激烈|悠久,软|Змагання запеклі, ніхто не хоче програти.|The match is fierce. Nobody wants to lose.
+O: 这 首 歌曲 的 歌词 非常 动人 。|Слова цієї пісні дуже зворушливі.|The words of this song are very moving.
+O: 京剧 有 悠久 的 历史 。|Пекінська опера має довгу історію.|Beijing opera has a long history.
+
+# b2-16|唐诗入门|Перші вірші доби Тан|First steps in Tang poetry
+G: Прочитай два класичні вірші. Рима й паралелізм, 古今词义, 如 / 如何 / 如此.|Read two classical poems. Rhyme and parallel lines, words then and now, 如 / 如何 / 如此.
+W: 诗|вірш|poem
+W: 诗人|поет|poet
+W: 古代|давнина|ancient times
+W: 古|давній|ancient
+W: 古老|старовинний|age-old
+W: 词汇|лексика|vocabulary
+W: 形容|описувати|to describe
+W: 比喻|метафора, порівняння|metaphor
+W: 思想|думка, ідея|thought, ideology
+W: 故乡|рідний край|native place
+W: 天空|небо|sky
+W: 空中|у повітрі|in the air
+W: 天上|на небі|in the sky
+W: 光明|світлий; світло|bright; light
+W: 灯光|світло лампи|lamplight
+W: 夜间|уночі|at night
+W: 半夜|опівночі|midnight
+W: 傍晚|надвечір|dusk
+W: 雾|туман|fog
+W: 雨水|дощова вода|rainwater
+W: 湖|озеро|lake
+W: 沿|уздовж|along
+W: 响声|звук, шум|sound, noise
+W: 脚步|крок, хода|footstep
+W: 地面|поверхня землі|ground
+W: 石头|камінь|stone
+W: 窗台|підвіконня|windowsill
+W: 情景|сцена, картина|scene
+W: 躲|ховатися|to hide
+W: 摘|зривати|to pick, to pluck
+W: 洒|розсипати, розливати|to sprinkle, to spill
+W: 湿|мокрий|wet
+W: 晒|сушити на сонці|to dry in the sun
+W: 念|читати вголос|to read aloud
+W: 表面|поверхня|surface
+W: 背景|тло, історія|background
+W: 背后|позаду, за спиною|behind
+W: 体现|втілювати, виявляти|to embody
+W: 反映|відображати|to reflect
+W: 表明|засвідчувати|to indicate
+W: 如何|як, яким чином|how
+W: 如今|нині|nowadays
+W: 如|як; якщо|as, like; if
+W: 如此|так, такий|so, such
+W: 从不|ніколи не|never
+W: 往返|туди й назад|to go there and back
+W: 分布|розташування, поширення|distribution
+W: 依然|як і раніше|still, as before
+W: 时刻|мить; повсякчас|moment; always
+W: 时常|часто|often
+W: 早期|ранній період|early period
+W: 年初|початок року|beginning of the year
+W: 期间|упродовж, період|period, during
+W: 初|початок; перший|beginning; first
+W: 作出|зробити (рішення, внесок)|to make (a decision)
+W: 存在|існувати|to exist
+W: 赏|милуватися|to admire, to enjoy
+W: 通常|зазвичай|usually
+W: 降水|опади|rainfall
+W: 预报|прогнозувати; прогноз|to forecast; forecast
+W: 沙子|пісок|sand
+D: 王老师|今天我们读李白的《静夜思》。请大家先听，再念。|Сьогодні читаємо «Думи тихої ночі» Лі Бо. Спершу послухайте, потім прочитайте вголос.|Today we'll read Li Bai's "Quiet Night Thoughts." Listen first, then read aloud.
+D: 王老师|床前明月光，疑是地上霜。|Біля ліжка ясне місячне сяйво. Чи не паморозь це на землі?|Before my bed, bright moonlight. Could it be frost on the ground?
+D: 王老师|举头望明月，低头思故乡。|Підведу голову — дивлюся на ясний місяць, схилю голову — думаю про рідний край.|I raise my head and gaze at the bright moon. I lower it and think of home.
+D: 安娜|只有二十个字，却写出了这么深的感情！|Лише двадцять знаків, а стільки почуття!|Only twenty characters, and so much feeling!
+D: 王老师|对。诗人半夜醒来，看见月光，想起了故乡。|Так. Поет прокинувся серед ночі, побачив місячне світло й згадав рідний край.|Yes. The poet woke at midnight, saw the moonlight and remembered his home.
+D: 小雨|老师，“举头”和“低头”正好相对。|Учителю, «підвести голову» і «схилити голову» саме протиставлені.|Teacher, "raise the head" and "lower the head" are exact opposites.
+D: 王老师|很好！诗歌常常这样安排，念起来也很好听。|Чудово! У поезії часто так будують рядки, і звучить це гарно.|Very good! Poems are often built like this, and they sound beautiful when read aloud.
+D: 安娜|我离家这么远，现在完全明白他的意思了。|Я так далеко від дому, що тепер цілком його розумію.|I'm so far from home that now I understand him completely.
+R: Як збудовано вірш|How a poem is built
+T: У старому вірші рядки мають однакову довжину: п'ять або сім знаків. Рима на кінці парних рядків: 光 guāng, 霜 shuāng, 乡 xiāng. Сусідні рядки часто паралельні: дія проти дії, річ проти речі.|In an old poem the lines are of equal length: five or seven characters. The even lines rhyme: 光 guāng, 霜 shuāng, 乡 xiāng. Neighbouring lines are often parallel: action against action, thing against thing.
+E: 白日依山尽，黄河入海流。|Біле сонце сховалося за гори, Жовта ріка тече до моря.|The white sun sets behind the hills; the Yellow River flows into the sea.
+E: 欲穷千里目，更上一层楼。|Хочеш бачити на тисячу лі — підіймися ще на поверх.|To see a thousand li further, climb one more storey.
+R: Слова тоді й тепер|Words then and now
+T: Поети писали коротко, одним знаком там, де тепер два: 望 = 看, 思 = 想念, 日 = 太阳, 目 = 眼睛, 欲 = 想要. Багато з них живуть у сучасних словах: 希望, 思想, 日出, 目光.|Poets wrote briefly, with one character where there are now two: 望 = 看, 思 = 想念, 日 = 太阳, 目 = 眼睛, 欲 = 想要. Many live on in modern words: 希望, 思想, 日出, 目光.
+E: 日出东方。|Сонце сходить на сході.|The sun rises in the east.
+E: 他的目光很温暖。|У нього теплий погляд.|There is warmth in his eyes.
+R: Як: 如, 如何, 如此|As, how, so: 如, 如何, 如此
+T: 如 — «як, мов»: 如水. 如何 — книжне 怎么 або 怎么样. 如此 — книжне 这样, 这么: 如此美丽.|如 is "as, like": 如水. 如何 is a formal 怎么 or 怎么样. 如此 is a formal 这样 or 这么: 如此美丽.
+E: 这首诗的意思应该如何理解？|Як слід розуміти цей вірш?|How should this poem be understood?
+E: 没想到这里的风景如此优美。|Я не сподівався, що тут такі гарні краєвиди.|I didn't expect the scenery here to be so beautiful.
+X: 唐诗|Tángshī|поезія доби Тан|Tang poetry
+X: 李白|Lǐ Bái|Лі Бо|Li Bai
+X: 床前|chuáng qián|біля ліжка|before the bed
+X: 明月|míngyuè|ясний місяць|bright moon
+X: 光|guāng|світло|light
+X: 疑是|yí shì|здається, ніби|one suspects it is
+X: 地上|dìshang|на землі|on the ground
+X: 霜|shuāng|паморозь|frost
+X: 举头|jǔ tóu|підвести голову|to raise one's head
+X: 望|wàng|дивитися вдалину|to gaze
+X: 思|sī|думати, сумувати за|to think of, to long for
+X: 诗歌|shīgē|поезія|poetry
+X: 月光|yuèguāng|місячне світло|moonlight
+X: 白日|bái rì|ясне сонце|the white sun
+X: 依|yī|притулившись до|leaning on
+X: 尽|jìn|зникнути, закінчитися|to end
+X: 黄河|Huáng Hé|Жовта ріка|Yellow River
+X: 海|hǎi|море|sea
+X: 欲|yù|хотіти|to wish
+X: 穷|qióng|вичерпати; бідний|to exhaust; poor
+X: 目|mù|око|eye
+X: 日出|rì chū|сонце сходить|sunrise
+X: 东方|dōngfāng|схід|the east
+X: 静夜思|Jìng Yè Sī|«Думи тихої ночі»|"Quiet Night Thoughts"
+X: 没想到|méi xiǎngdào|не сподіватися|not to expect
+X: 想起|xiǎngqǐ|згадати|to call to mind
+X: 山|shān|гора|mountain
+C: 诗|讠 (мова) + 寺 (звук)|讠 (speech) + 寺 (the sound)|寺 — храм. Підказка: слова, які вимовляють неквапом, як у храмі.|寺 is a temple. A hint: words spoken slowly, as in a temple.
+C: 晒|日 (сонце) + 西|日 (sun) + 西|Сонце гріє: сушити, засмагати.|The sun is warm: to dry, to sunbathe.
+K: Чому саме Тан|Why Tang|За доби Тан (618–907) уміння писати вірші перевіряли навіть на державних іспитах. Збереглося близько п'ятдесяти тисяч поезій. Лі Бо — вільний мандрівник, Ду Фу — свідок війни й людського горя. Діти в Китаї вчать «Думи тихої ночі» ще до школи. Обидва вірші цього уроку написано у VIII столітті, другий належить Ван Чжихуаню, і його останній рядок бажають тим, хто прагне більшого.|In the Tang dynasty (618–907) the skill of writing poems was tested even in state exams. About fifty thousand poems have survived. Li Bai is the free wanderer, Du Fu the witness of war and human grief. Children in China learn "Quiet Night Thoughts" before they start school. Both poems in this lesson were written in the 8th century. The second is by Wang Zhihuan, and its last line is wished to those who are aiming higher.
+S: 熟读唐诗三百首，不会作诗也会吟|Вивчи триста танських віршів — і навіть не поет зможе читати їх наспів.|Learn three hundred Tang poems by heart, and even if you cannot write one, you can recite.|Читай багато, і вміння прийде.|Read a great deal and the skill will come.
+B: Psalms 8:3|我观看你指头所造的天，并你所陈设的月亮星宿|бачу Твої небеса — діло пальців Твоїх, місяця й зорі, що Ти встановив|I behold Your heavens, the work of Your fingers, the moon and the stars, which You have set in place|Псалом 8:4
+F: 举头望明月，低头思___。|故乡|天空,傍晚|Підведу голову — бачу місяць, схилю — думаю про рідний край.|I raise my head to the bright moon; I lower it and think of home.
+F: 欲穷千里目，更上一层___。|楼|山,床|Хочеш бачити далі — підіймися ще на поверх.|To see further, climb one more storey.
+F: 这个问题___解决？|如何|如此,如今|Як розв'язати цю проблему?|How is this problem to be solved?
+F: 二十年过去了，他___住在这儿。|依然|期间,如何|Минуло двадцять років, а він і досі тут живе.|Twenty years have passed, and he still lives here.
+O: 这 首 诗 反映了 诗人 的 思想 。|Цей вірш відображає думки поета.|This poem reflects the poet's thoughts.
+O: 他 常常 在 傍晚 沿 着 湖边 散步 。|Надвечір він часто гуляє понад озером.|He often walks along the lake at dusk.
+X: 湖边|húbiān|берег озера|lakeside

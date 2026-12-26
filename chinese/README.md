@@ -13,7 +13,7 @@ Page: https://eku279.github.io/chinese/
 | A1 | 1 | 20 | ready: A0 and A1 together teach all 300 HSK 1 words |
 | A2 | 2–3 | 24 | ready: the 700 new words of HSK 2 and 3 |
 | B1 | 4 | 24 | ready: the 1,000 new words of HSK 4 |
-| B2 | 5 | 24 | planned |
+| B2 | 5 | 24 | ready: the 1,600 new words of HSK 5 |
 | C1 | 6 | 24 | planned |
 | C2 | 7–9 | 24 | planned |
 

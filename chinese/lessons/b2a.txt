@@ -1,0 +1,408 @@
+# b2-01|我的专业|Мій фах|My field of study
+G: Розкажи, що й навіщо ти вивчаєш. 从……来看, 由……组成, 以及.|Say what you study and why. 从……来看, 由……组成, 以及.
+W: 化学|хімія|chemistry
+W: 物理|фізика|physics
+W: 地理|географія|geography
+W: 生物|біологія; жива істота|biology; living thing
+W: 哲学|філософія|philosophy
+W: 文学|література|literature
+W: 医学|медицина (наука)|medical science
+W: 美术|образотворче мистецтво|fine art
+W: 语文|китайська мова й література (предмет)|Chinese (school subject)
+W: 计算机|комп'ютер|computer
+W: 学科|навчальна дисципліна|academic subject
+W: 学分|залікова одиниця|academic credit
+W: 学年|навчальний рік|academic year
+W: 学历|освіта (рівень)|educational background
+W: 学术|науковий, академічний|academic
+W: 学者|учений|scholar
+W: 论文|наукова робота, дипломна|thesis, paper
+W: 讲座|лекція (відкрита)|lecture
+W: 教材|підручники, навчальні матеріали|teaching materials
+W: 理论|теорія|theory
+W: 实践|практика|practice
+W: 实验|експеримент|experiment
+W: 实验室|лабораторія|laboratory
+W: 试验|випробування; випробовувати|trial; to test
+W: 系{jì}|зав'язувати, пристібати|to tie, to fasten
+W: 系{xì}|факультет, кафедра|department
+W: 系统|система; системний|system
+W: 领域|галузь|field, area
+W: 概念|поняття|concept
+W: 常识|загальновідомі знання|common knowledge
+W: 分析|аналізувати|to analyse
+W: 结论|висновок|conclusion
+W: 观点|точка зору|viewpoint
+W: 逻辑|логіка|logic
+W: 角度|кут зору|angle, perspective
+W: 深入|глибоко вникати; глибокий|in depth
+W: 深度|глибина|depth
+W: 掌握|опанувати|to master
+W: 擅长|бути сильним у|to be good at
+W: 善于|добре вміти|to be good at (doing)
+W: 熟练|вправний|skilled
+W: 录取|зарахувати (до закладу)|to admit, to enrol
+W: 及格|скласти (іспит)|to pass (an exam)
+W: 试卷|екзаменаційна робота|exam paper
+W: 题目|тема, завдання|topic, question
+W: 提问|ставити запитання|to ask a question
+W: 单元|розділ, блок|unit
+W: 初级|початковий|elementary
+W: 中级|середній (рівень)|intermediate
+W: 高级|високий, просунутий|advanced
+W: 组成|складатися з, утворювати|to make up, to form
+W: 以及|а також|as well as
+W: 综合|комплексний; узагальнити|comprehensive; to synthesize
+W: 宿舍|гуртожиток|dormitory
+W: 铃|дзвінок|bell
+W: 发音|вимова|pronunciation
+W: 原则|принцип|principle
+W: 范围|межі, коло (питань)|scope, range
+D: 教授|同学们好，这学期的“语言学入门”由讲座和讨论两部分组成。|Добрий день! Цього семестру «Вступ до мовознавства» складатиметься з лекцій і дискусій.|Good morning. This term "Introduction to Linguistics" consists of lectures and discussions.
+D: 安娜|老师，我是外国学生，论文可以用英语写吗？|Викладачу, я іноземка. Чи можна писати роботу англійською?|Professor, I'm a foreign student. May I write my paper in English?
+D: 教授|最好用汉语。你要学会用中文表达观点、分析问题。|Краще китайською. Вам треба навчитися висловлювати думки й аналізувати питання цією мовою.|Chinese would be better. You need to learn to express views and analyse problems in it.
+D: 安娜|从我的水平来看，恐怕有点儿难。|Судячи з мого рівня, боюся, буде важкувато.|Judging by my level, I'm afraid that will be rather hard.
+D: 教授|别担心，理论需要实践。你先选一个小题目，再深入研究。|Не хвилюйтеся, теорії потрібна практика. Спершу оберіть вузьку тему, а тоді заглиблюйтеся.|Don't worry. Theory needs practice. First pick a small topic, then go deeper.
+D: 安娜|我想研究汉语和乌克兰语发音的区别，以及学生常见的错误。|Я хотіла б дослідити відмінності китайської та української вимови, а також типові помилки студентів.|I'd like to study the differences between Chinese and Ukrainian pronunciation, as well as common student mistakes.
+D: 教授|很好的角度！实验室里有录音设备，你可以去试试。|Чудовий ракурс! У лабораторії є техніка для запису, спробуйте.|An excellent angle! There is recording equipment in the lab. Go and try it.
+D: 安娜|谢谢您！我马上回宿舍查资料。|Дякую! Зараз же піду до гуртожитку шукати матеріали.|Thank you! I'll go straight back to the dormitory and look for materials.
+R: Якщо судити з: 从……来看|Judging by: 从……来看
+T: Між 从 і 来看 стоїть те, на чому ґрунтується думка: факт, досвід, погляд. Далі йде висновок. Коли йдеться про чийсь погляд, кажуть також 从……的角度来看.|Between 从 and 来看 stands what the opinion rests on: a fact, experience or point of view. The conclusion follows. For a point of view you can also say 从……的角度来看.
+P: 从 + підстава + 来看，+ висновок~从 + basis + 来看，+ conclusion
+E: 从试卷来看，大家掌握得不错。|Судячи з робіт, усі непогано опанували матеріал.|Judging by the exam papers, everyone has mastered it quite well.
+E: 从长远来看，学好基础最重要。|У далекій перспективі найважливіше закласти основу.|In the long run, a good foundation matters most.
+R: Складатися з: 由……组成|To be made up of: 由……组成
+T: 由 вводить частини, а 组成 стоїть у кінці. Так описують будову курсу, команди, речення. Навпаки: 三个部分组成了这本书.|由 brings in the parts and 组成 comes at the end. It describes how a course, a team or a sentence is built.
+E: 这本教材由十二个单元组成。|Цей підручник складається з дванадцяти розділів.|This textbook consists of twelve units.
+E: 我们小组由五个人组成。|Наша група складається з п'ятьох людей.|Our group is made up of five people.
+R: А також: 以及|As well as: 以及
+T: 以及 — книжне «і». Воно стоїть перед останнім членом переліку, часто менш важливим, і може з'єднувати цілі вислови.|以及 is a formal "and." It goes before the last item in a list, often a less important one, and it can join whole phrases.
+E: 他学过化学、物理以及生物。|Він вивчав хімію, фізику, а також біологію.|He has studied chemistry and physics, as well as biology.
+E: 请写清楚姓名、学历以及住址。|Напишіть розбірливо ім'я, освіту, а також адресу.|Please write clearly your name, education and address.
+X: 语言学|yǔyánxué|мовознавство|linguistics
+X: 入门|rùmén|вступ|introduction
+X: 语言|yǔyán|мова|language
+X: 乌克兰语|Wūkèlányǔ|українська мова|Ukrainian (language)
+X: 设备|shèbèi|обладнання|equipment
+X: 表达|biǎodá|висловлювати|to express
+X: 长远|chángyuǎn|далекосяжний|long-range
+X: 姓名|xìngmíng|прізвище та ім'я|full name
+X: 住址|zhùzhǐ|адреса|address
+C: 论|讠 (мова) + 仑 (lún, звук)|讠 (speech) + 仑 (lún, the sound)|Упорядковані слова: обговорювати, доводити.|Words set in order: to discuss, to argue.
+C: 析|木 (дерево) + 斤 (сокира)|木 (wood) + 斤 (axe)|Сокира розколює дерево на частини: аналіз.|An axe splits wood into parts: analysis.
+K: Що таке 双一流|What 双一流 means|Китайські університети мають неофіційні «ліги». До 2017 року говорили про списки 211 і 985, а тепер про 双一流 (Shuāng Yīliú), «подвійний перший клас»: держава особливо підтримує найкращі заклади й дисципліни. Перші в рейтингах — 清华 (Qīnghuá) і 北大 (Běidà) у Пекіні. Студенти живуть у гуртожитку на території, по четверо або шестеро в кімнаті. Заочний ступінь і стаціонар на ринку праці цінують по-різному.|Chinese universities have unofficial "leagues." Until 2017 people spoke of the 211 and 985 lists; now it is 双一流 (Shuāng Yīliú), "double first class," the best schools and subjects, which get special state support. At the top are 清华 (Qīnghuá) and 北大 (Běidà) in Beijing. Students live in dormitories on campus, four or six to a room. Employers value full-time and part-time degrees differently.
+S: 学无止境|Навчання не має межі.|There is no limit to learning.|Скільки б ти не знав, завжди є куди рости.|However much you know, there is always more to learn.
+B: Proverbs 2:6|耶和华赐人智慧；知识和聪明都由他口而出|Господь дає мудрість, з Його уст — знання й розум!|For the LORD gives wisdom; from His mouth come knowledge and understanding.
+F: ___这次考试来看，他进步很大。|从|由,对|Судячи з цього іспиту, він дуже просунувся.|Judging by this exam, he has made great progress.
+F: 这门课由理论和实践两部分___。|组成|分析,掌握|Цей курс складається з теорії й практики.|This course is made up of theory and practice.
+F: 他会说英语、汉语___法语。|以及|不过,因为|Він говорить англійською, китайською, а також французькою.|He speaks English, Chinese and also French.
+F: 这次考试我终于___了！|及格|录取,提问|Цей іспит я нарешті склав!|I've finally passed this exam!
+O: 我 想 从 另 一个 角度 分析 这 个 问题 。|Я хочу проаналізувати це питання з іншого боку.|I want to analyse this question from another angle.
+O: 他 善于 用 简单 的 话 说明 道理 。|Він уміє пояснити суть простими словами.|He is good at explaining things in simple words.
+X: 法语|Fǎyǔ|французька мова|French
+X: 道理|dàolǐ|сенс, істина|reason, sense
+
+# b2-02|毕业以后|Після університету|After graduation
+G: Плануй і зважуй можливості. 一旦……就……, 假如, 万一.|Plan and weigh your options. 一旦……就……, 假如, 万一.
+W: 简历|резюме|CV, résumé
+W: 证书|сертифікат, диплом|certificate
+W: 资格|кваліфікація, право|qualification
+W: 就业|працевлаштуватися|to find employment
+W: 失业|втратити роботу|to be unemployed
+W: 实习|стажуватися|to do an internship
+W: 培训|навчати (фахово)|to train
+W: 聘请|найняти, запросити на роботу|to hire
+W: 行业|галузь, сфера|industry, trade
+W: 行{háng}|ряд; галузь|row; line of business
+W: 事业|справа життя, кар'єра|career, cause
+W: 前途|майбутнє, перспективи|future, prospects
+W: 未来|майбутнє|future
+W: 理由|підстава, причина|reason, grounds
+W: 优势|перевага|advantage
+W: 长处|сильна сторона|strong point
+W: 短处|слабке місце|weakness
+W: 技能|навичка|skill
+W: 本领|уміння, хист|ability, skill
+W: 实力|сила, можливості|strength
+W: 一旦|щойно, якщо вже|once
+W: 假如|якби, якщо|if, supposing
+W: 万一|раптом, у разі чого|just in case; if by any chance
+W: 抓紧|не гаяти часу|to make good use of (time)
+W: 尽快|якомога швидше|as soon as possible
+W: 犹豫|вагатися|to hesitate
+W: 前往|вирушати до|to head for
+W: 选手|учасник змагань|contestant
+W: 争取|добиватися|to strive for
+W: 奋斗|боротися, наполегливо працювати|to strive, to struggle
+W: 追求|прагнути|to pursue
+W: 实现|здійснити|to realize, to achieve
+W: 愿望|бажання|wish
+W: 愿|бажати, хотіти|to be willing, to wish
+W: 挑战|виклик|challenge
+W: 尝试|спробувати|to try
+W: 独立|незалежний|independent
+W: 独自|самотужки|alone, by oneself
+W: 成立|заснувати|to found, to establish
+W: 创业|започаткувати справу|to start a business
+W: 创新|запроваджувати нове|to innovate
+W: 初期|початковий етап|early stage
+W: 中期|середина (періоду)|middle period
+W: 阶段|етап|stage
+W: 短期|короткостроковий|short-term
+W: 长期|довгостроковий|long-term
+W: 长远|далекосяжний|long-range
+W: 担任|обіймати посаду|to hold the post of
+W: 公务员|державний службовець|civil servant
+W: 工程师|інженер|engineer
+W: 工程|інженерна справа; проєкт|engineering; project
+W: 职场|робоче середовище|workplace
+W: 各行各业|усі галузі|all trades and professions
+W: 挣|заробляти|to earn
+W: 待遇|умови (оплата й пільги)|pay and benefits
+W: 合同|договір|contract
+W: 签|підписувати|to sign
+W: 签订|укласти|to sign (a contract)
+W: 成熟|зрілий|mature
+W: 发挥|проявити, розкрити (уміння)|to bring into play
+W: 建立|установити, заснувати|to set up, to build
+D: 小雨|李明，听说你准备辞职去创业？|Лі Міне, кажуть, ти хочеш звільнитися й започаткувати свою справу?|Li Ming, I hear you're going to resign and start your own business?
+D: 李明|对，我犹豫了很久。假如现在不试，将来一定会后悔。|Так, я довго вагався. Якщо не спробую тепер, то потім точно шкодуватиму.|Yes, I hesitated for a long time. If I don't try now, I'll certainly regret it later.
+D: 小雨|万一失败了呢？|А раптом не вийде?|And what if it fails?
+D: 李明|万一失败，我还有技能和经验，可以重新找工作。|Якщо раптом не вийде, то в мене є навички й досвід, знову знайду роботу.|If by any chance it fails, I still have skills and experience. I can look for a job again.
+D: 小雨|你的优势是什么？|А яка в тебе перевага?|What is your advantage?
+D: 李明|我了解这个行业，也认识不少优秀的工程师。|Я знаю цю галузь і знайомий із багатьма чудовими інженерами.|I know the industry, and I know quite a few excellent engineers.
+D: 小雨|我呢，实习快结束了，公司想跟我签长期合同。|А в мене закінчується стажування, і фірма хоче укласти зі мною довгостроковий договір.|As for me, my internship is nearly over, and the company wants to sign a long-term contract with me.
+D: 李明|恭喜你！一旦决定了，就全力去做吧！|Вітаю! Якщо вже вирішила, то берися на повну силу!|Congratulations! Once you've decided, give it everything you've got!
+R: Щойно (якщо вже)…, то: 一旦……，就……|Once…: 一旦……，就……
+T: 一旦 вказує на подію, яка може статися одного дня й усе змінить. У другій частині стоїть 就, а в книжному стилі 便.|一旦 points to something that may happen one day and change everything. The second part has 就, or 便 in formal style.
+E: 一旦养成坏习惯，就很难改变。|Якщо вже засвоїш погану звичку, її важко змінити.|Once you form a bad habit, it is hard to change.
+E: 一旦有机会，我就会抓紧。|Щойно трапиться нагода, я нею скористаюся.|Once I get a chance, I'll seize it.
+R: Якби: 假如|If, supposing: 假如
+T: 假如 — книжніше за 如果. Часто йдеться про вигадану умову: «припустімо». У другій частині 就 або 会.|假如 is more formal than 如果 and often introduces something imagined: "supposing." The second part has 就 or 会.
+E: 假如你是老板，你会聘请他吗？|Якби ти був начальником, ти найняв би його?|If you were the boss, would you hire him?
+E: 假如没有老师的指导，我不会成功。|Без порад учителя я б не досяг успіху.|Without my teacher's guidance I would not have succeeded.
+R: А раптом: 万一|What if: 万一
+T: 万一 дослівно «одне з десяти тисяч»: малоймовірна й небажана подія. 万一……呢？ — «а раптом…?».|万一 is literally "one in ten thousand": something unlikely and unwelcome. 万一……呢？ means "what if…?"
+E: 带上伞吧，万一下雨呢？|Візьми парасольку, а раптом дощ?|Take an umbrella. What if it rains?
+E: 万一找不到路，就给我打电话。|Якщо раптом не знайдеш дороги, телефонуй.|If by any chance you can't find the way, ring me.
+X: 辞职|cízhí|звільнитися|to resign
+X: 老板|lǎobǎn|начальник, власник|boss
+X: 指导|zhǐdǎo|настанови; скеровувати|guidance; to guide
+X: 恭喜|gōngxǐ|вітати|to congratulate
+X: 全力|quánlì|усіма силами|with all one's strength
+C: 职|耳 (вухо) + 只 (zhī, звук)|耳 (ear) + 只 (zhī, the sound)|Уже знайомий знак. Нові слова з ним: 辞职 «звільнитися», 职场 «робоче середовище».|A sign you know. New words with it: 辞职 "to resign," 职场 "workplace."
+C: 签|⺮ (бамбук) + 佥 (звук)|⺮ (bamboo) + 佥 (the sound)|Колись підпис ставили на бамбукових дощечках.|Signatures were once put on slips of bamboo.
+K: Залізна миска для рису|The iron rice bowl|铁饭碗 (tiěfànwǎn), «залізна миска для рису», — так звуть роботу, яку неможливо втратити: на державній службі або у великій державній компанії. Батьки часто радять саме її. А молодь у великих містах працює за графіком 996: з дев'ятої до дев'ятої шість днів на тиждень. 2021 року суд визнав такий графік незаконним. Дехто у відповідь обирає 躺平 (tǎngpíng), «лежати плиском»: не гнатися за кар'єрою.|铁饭碗 (tiěfànwǎn), "iron rice bowl," is a job you cannot lose, in the civil service or a big state company. Parents often recommend it. Young people in big cities may work 996 instead: from nine to nine, six days a week. In 2021 a court ruled that this schedule is illegal. In answer some choose 躺平 (tǎngpíng), "lying flat": not chasing a career.
+S: 有志者事竟成|Хто має волю, той доведе справу до кінця.|Whoever has the will gets it done.|Наполегливість приводить до мети.|Where there is a will, there is a way.
+B: Proverbs 16:9|人心筹算自己的道路；惟耶和华指引他的脚步|Розум людини обдумує путь її, але кроки її наставляє Господь|A man's heart plans his course, but the LORD determines his steps
+F: ___签了合同，就不能随便改。|一旦|虽然,不仅|Щойно підпишеш договір, просто так його не зміниш.|Once you've signed the contract, you can't just change it.
+F: 多带一点儿钱吧，___不够呢？|万一|一旦,虽然|Візьми більше грошей, а раптом не вистачить?|Take more money. What if it isn't enough?
+F: ___我有时间，我一定去看你。|假如|不仅,虽然|Якби я мав час, я б неодмінно тебе провідав.|If I had time, I would certainly visit you.
+F: 他在这家公司___了三个月。|实习|成立,就业|Він три місяці стажувався в цій фірмі.|He was an intern at this company for three months.
+O: 每 个 人 都 有 自己 的 长处 和 短处 。|У кожного є свої сильні й слабкі сторони.|Everyone has strong points and weak points.
+O: 他 终于 实现 了 自己 的 愿望 。|Він нарешті здійснив своє бажання.|He finally made his wish come true.
+
+# b2-03|办公室里|Робочі стосунки|Office life
+G: Залагодь непорозуміння на роботі. 毕竟, 反正, 尽量.|Smooth over trouble at work. 毕竟, 反正, 尽量.
+W: 领导|керівник; керувати|leader; to lead
+W: 主任|завідувач|director, head
+W: 秘书|секретар|secretary
+W: 员工|працівник|staff member
+W: 职工|робітники й службовці|workers and staff
+W: 团队|команда|team
+W: 团|група, колектив|group
+W: 成员|член (групи)|member
+W: 伙伴|партнер, товариш|partner
+W: 伙|група (людей)|group (of people)
+W: 合作|співпрацювати|to cooperate
+W: 配合|узгоджено діяти|to coordinate, to cooperate
+W: 沟通|порозуміватися|to communicate
+W: 相处|уживатися, ладнати|to get along
+W: 处{chù}|місце; відділ|place; office
+W: 处{chǔ}|перебувати, ладнати|to get along; to be situated
+W: 处理|розв'язувати, опрацьовувати|to deal with
+W: 承担|узяти на себе|to take on
+W: 承认|визнати|to admit
+W: 毕竟|зрештою, як-не-як|after all
+W: 反正|однаково, у будь-якому разі|anyway
+W: 尽量|якомога, по змозі|as far as possible
+W: 尽力|докладати всіх сил|to do one's best
+W: 抱怨|нарікати|to complain
+W: 骂|лаяти|to scold
+W: 吵|сваритися; гучний|to quarrel; noisy
+W: 闹|шуміти, бешкетувати|to make a noise
+W: 谨慎|обачний|cautious
+W: 严肃|серйозний, суворий|serious
+W: 虚心|скромний, відкритий до порад|modest, open-minded
+W: 主动|з власної ініціативи|on one's own initiative
+W: 主观|суб'єктивний|subjective
+W: 客观|об'єктивний|objective
+W: 效率|ефективність|efficiency
+W: 忙碌|зайнятий|busy
+W: 熬夜|не спати вночі|to stay up late
+W: 迅速|швидкий|rapid
+W: 急忙|поспіхом|in a hurry
+W: 立刻|негайно|immediately
+W: 立即|негайно (офіційно)|at once
+W: 复制|копіювати|to copy
+W: 键盘|клавіатура|keyboard
+W: 键|клавіша|key (on a keyboard)
+W: 鼠标|миша (комп'ютерна)|mouse (computer)
+W: 屏幕|екран|screen
+W: 软件|програма|software
+W: 硬件|апаратне забезпечення|hardware
+W: 设备|обладнання|equipment
+W: 维修|ремонтувати, обслуговувати|to repair, to maintain
+W: 业务|робота, ділові операції|business, professional work
+W: 客户|клієнт|client
+W: 名片|візитка|business card
+W: 西装|костюм (європейський)|suit
+W: 领带|краватка|tie
+W: 辞职|звільнитися|to resign
+W: 离职|піти з роботи|to leave a job
+W: 退休|вийти на пенсію|to retire
+W: 奖励|заохочувати; винагорода|to reward; reward
+W: 提升|підвищити|to raise, to promote
+W: 操作|працювати з (технікою)|to operate
+W: 录|записувати (звук, відео)|to record
+W: 录音|аудіозапис|recording
+W: 副|заступник; пара (окулярів)|deputy; pair (of glasses)
+D: 小雨|主任，对不起，昨天的资料我发错了客户。|Перепрошую, пані завідувачко, вчора я надіслала матеріали не тому клієнтові.|I'm sorry, I sent yesterday's materials to the wrong client.
+D: 主任|怎么这么不小心？这件事处理了吗？|Як же так необачно? Ви вже це залагодили?|How could you be so careless? Has it been dealt with?
+D: 小雨|我立刻打电话道歉了，对方说没关系。|Я одразу зателефонувала й вибачилася. Там сказали, що нічого страшного.|I phoned at once to apologize. They said it was all right.
+D: 主任|承认错误、主动承担责任，这很好。以后做事要谨慎。|Добре, що ви визнали помилку й самі взяли відповідальність. Надалі будьте обачнішою.|It's good that you admitted the mistake and took responsibility yourself. Be more careful in future.
+D: 小雨|谢谢主任，我一定尽量避免这样的错误。|Дякую. Постараюся такого більше не допускати.|Thank you. I'll do my best to avoid mistakes like this.
+D: 主任|别太紧张，你毕竟刚来三个月。|Не хвилюйтеся так, ви ж тут лише три місяці.|Don't be too nervous. After all, you've only been here three months.
+D: 小雨|那我今晚加班，把文件重新整理一下。|Тоді я сьогодні затримаюся й упорядкую документи наново.|Then I'll stay late tonight and put the documents in order again.
+D: 主任|不用熬夜，反正客户星期三才来。团队合作，大家会帮你的。|Не сидіть допізна, клієнт однаково приїде лише в середу. Ми команда, вам допоможуть.|No need to stay up. The client isn't coming until Wednesday anyway. We're a team, and everyone will help you.
+R: Як-не-як: 毕竟|After all: 毕竟
+T: 毕竟 нагадує про головну обставину, з якою треба рахуватися. Воно стоїть перед дієсловом або на початку речення.|毕竟 reminds us of the basic fact that has to be taken into account. It goes before the verb or at the start of the sentence.
+E: 他毕竟是孩子，别骂他了。|Він же ще дитина, не свари його.|He's only a child, after all. Don't scold him.
+E: 毕竟是老同学，见面特别亲切。|Як-не-як однокласники, зустрілися дуже тепло.|They're old classmates, after all, and they met very warmly.
+R: Однаково: 反正|Anyway: 反正
+T: 反正 каже: хоч би що, висновок той самий. Часто пояснює, чому не варто хвилюватися чи поспішати.|反正 says that whatever happens, the result is the same. It often explains why there is no need to worry or hurry.
+E: 反正来不及了，慢慢走吧。|Однаково вже не встигнемо, ходімо не поспішаючи.|We won't make it anyway, so let's walk slowly.
+E: 你去不去都行，反正我要去。|Хочеш — іди, хочеш — ні, а я однаково піду.|Go or don't go. I'm going anyway.
+R: По змозі: 尽量, 尽力, 尽快|As … as possible: 尽量, 尽力, 尽快
+T: 尽量 — «якомога, по змозі», 尽力 — «докласти всіх сил», 尽快 — «якнайшвидше». 尽量 і 尽快 стоять перед дієсловом, а 尽力 може бути присудком: 我尽力了.|尽量 is "as far as possible," 尽力 "to do one's best" and 尽快 "as soon as possible." 尽量 and 尽快 go before a verb. 尽力 can be the verb itself: 我尽力了.
+E: 请尽快回复客户。|Відповідайте клієнтові якнайшвидше.|Please answer the client as soon as possible.
+E: 我尽量早点儿到。|Постараюся прийти раніше.|I'll try to get there early.
+X: 避免|bìmiǎn|уникати|to avoid
+X: 亲切|qīnqiè|сердечний, теплий|warm, cordial
+X: 今晚|jīnwǎn|сьогодні ввечері|tonight
+X: 老同学|lǎo tóngxué|давній однокласник|old classmate
+C: 尽|尺 + дві крапки|尺 + two dots|Традиційна форма 盡: рука чистить порожню посудину. Звідси «вичерпати, повністю».|The traditional form 盡 shows a hand cleaning an empty vessel, and so "to use up, to the utmost."
+C: 团|囗 (рамка) + 才 (звук)|囗 (frame) + 才 (the sound)|Коло людей, що тримаються разом.|A ring of people who keep together.
+K: Як поводитися з керівником|Working with a Chinese boss|Критику наодинці сприймають краще, ніж при всіх, тож про помилку керівника кажуть натяком і пізніше. На нараді не варто відповідати категоричним «ні»: кажуть 我再想想, «я ще подумаю». Повідомлення в робочому чаті заведено підтверджувати словом 收到, «прийнято». Спільний обід і виїзд командою, 团建 (tuánjiàn), вважають частиною роботи.|Criticism is taken better in private than in front of others, so a boss's mistake is hinted at, and later. In a meeting avoid a flat "no": people say 我再想想, "let me think about it." Messages in a work chat are answered with 收到, "received." Meals together and team outings, 团建 (tuánjiàn), count as part of the job.
+S: 和气生财|Лагідність приносить достаток.|Good humour brings wealth.|У справах і торгівлі приязність вигідніша за сварки.|In business, being friendly pays better than quarrelling.
+B: Colossians 3:13|彼此包容，彼此饶恕|Терпіть один одного, і прощайте собі|Bear with one another and forgive any complaint you may have against someone else
+F: 他___是新来的，你多帮帮他。|毕竟|反正,尽量|Він же новенький, допомагай йому.|He's new, after all. Give him some help.
+F: 不用急，___还有时间。|反正|尽快,毕竟是|Не поспішай, час однаково ще є.|No hurry. There's still time anyway.
+F: 请你___把声音放低一点儿。|尽量|反正,毕竟|Постарайся говорити тихіше.|Please try to keep your voice down.
+F: 出现问题，应该及时___。|处理|抱怨,复制|Якщо виникла проблема, її треба вчасно розв'язати.|When a problem comes up, it should be dealt with in time.
+O: 同事 之间 要 多 沟通 。|Колегам треба більше спілкуватися між собою.|Colleagues should communicate more with one another.
+O: 他 主动 承担 了 全部 责任 。|Він сам узяв на себе всю відповідальність.|He took full responsibility of his own accord.
+
+# b2-04|会议和讨论|Наради й дискусії|Meetings and discussions
+G: Веди розмову до рішення. 总之, 可见, 因而 / 从而.|Lead a discussion to a decision. 总之, 可见, 因而 / 从而.
+W: 主持|вести (захід)|to host, to chair
+W: 主席|голова|chairperson
+W: 主题|тема|theme
+W: 话题|тема розмови|topic
+W: 发言|виступити (зі словом)|to speak, to make a statement
+W: 演讲|промова; виступати з промовою|speech; to give a speech
+W: 讲话|промовляти; промова|to speak; speech
+W: 报告|доповідь; доповідати|report; to report
+W: 出席|бути присутнім|to attend
+W: 召开|скликати, провести|to convene
+W: 代表|представник; представляти|representative; to represent
+W: 方案|план, проєкт|plan, scheme
+W: 项目|проєкт|project
+W: 提起|згадати|to mention
+W: 提交|подати|to submit
+W: 强调|наголосити|to stress
+W: 概括|узагальнити|to summarize
+W: 总之|отже, словом|in short
+W: 总体|загалом|on the whole
+W: 总数|загальна кількість|total number
+W: 总部|головний офіс|headquarters
+W: 可见|звідси видно|it can be seen that
+W: 因而|а тому|thus, as a result
+W: 从而|і таким чином|thereby
+W: 观念|уявлення, погляди|concept, notion
+W: 赞成|бути за|to approve
+W: 批准|затвердити|to approve (officially)
+W: 否定|заперечити|to negate
+W: 否认|не визнавати|to deny
+W: 争|сперечатися, змагатися|to argue, to compete
+W: 矛盾|суперечність|contradiction
+W: 一致|одностайний|unanimous, consistent
+W: 明确|чіткий; уточнити|clear; to make clear
+W: 具体|конкретний|concrete, specific
+W: 确定|визначити; певний|to determine; certain
+W: 确认|підтвердити|to confirm
+W: 记录|записувати; запис|to record; record
+W: 细节|деталь|detail
+W: 环节|ланка, етап|link, step
+W: 程序|процедура; програма|procedure; program
+W: 措施|заходи|measure
+W: 采取|вжити|to adopt, to take
+W: 采用|застосувати|to use, to adopt
+W: 实行|запровадити|to put into practice
+W: 实施|виконувати, впроваджувати|to implement
+W: 执行|виконувати|to carry out
+W: 制订|скласти (план)|to draw up
+W: 制定|розробити (закон, план)|to formulate
+W: 调整|скоригувати|to adjust
+W: 修改|виправити, внести зміни|to revise
+W: 补充|доповнити|to add, to supplement
+W: 保留|зберегти|to keep, to retain
+W: 达成|дійти (згоди)|to reach (an agreement)
+W: 协议|угода|agreement
+W: 打断|перервати|to interrupt
+W: 沉默|мовчати; мовчання|silent; silence
+W: 鼓掌|плескати в долоні|to applaud
+W: 掌声|оплески|applause
+W: 参与|брати участь|to participate
+W: 评价|оцінювати; оцінка|to evaluate; evaluation
+W: 届|раз, скликання (лічильне слово)|session (measure word)
+W: 大会|велике зібрання|conference
+W: 设立|заснувати|to set up
+D: 经理|会议现在开始。今天的主题是新项目的方案，请大家发言。|Починаймо нараду. Сьогоднішня тема — план нового проєкту. Прошу висловлюватися.|Let's begin. Today's topic is the plan for the new project. Please speak.
+D: 李明|我先报告调查结果：百分之七十的人赞成第一个方案。|Спершу доповім про опитування: сімдесят відсотків — за перший варіант.|First let me report the survey: seventy per cent are in favour of the first plan.
+D: 小雨|可见大家更重视价格。不过，质量也不能忽视。|Отже, для людей важливіша ціна. Однак і якістю нехтувати не можна.|So it's clear that people care more about price. But we can't ignore quality either.
+D: 李明|对不起，打断一下。这两点并不矛盾。|Перепрошую, що перебиваю. Ці дві речі не суперечать одна одній.|Sorry to interrupt. Those two points don't contradict each other.
+D: 小雨|请你具体说明。|Поясни докладніше, будь ласка.|Could you be more specific?
+D: 李明|我们可以调整程序，降低成本，从而保证质量。|Можна змінити процедуру, зменшити витрати й так забезпечити якість.|We can adjust the process and lower the cost, and in that way guarantee the quality.
+D: 经理|说得好。总之，我们采用第一个方案，细节再修改。|Добре сказано. Отже, приймаємо перший варіант, а деталі ще виправимо.|Well said. In short, we'll adopt the first plan and revise the details.
+D: 小雨|我来做记录，明天把修改后的方案提交给您。|Я веду протокол і завтра подам вам виправлений план.|I'm taking the minutes and will submit the revised plan to you tomorrow.
+R: Одним словом: 总之|In short: 总之
+T: 总之 підбиває підсумок сказаного. Воно стоїть на початку останнього речення, після нього кома.|总之 sums up what has been said. It opens the last sentence and is followed by a comma.
+E: 总之，我们达成了一致。|Словом, ми дійшли згоди.|In short, we reached agreement.
+E: 有人赞成，有人反对，总之意见不同。|Хтось за, хтось проти, словом, думки різні.|Some are for, some against. In short, opinions differ.
+R: Звідси видно: 可见|It shows that: 可见
+T: 可见 робить висновок із побаченого факту. Перед ним стоїть факт, після нього те, що він доводить.|可见 draws a conclusion from a fact. The fact comes first, and after 可见 comes what it proves.
+E: 他每天练习，可见他很努力。|Він щодня вправляється, отже, дуже старається.|He practises every day, which shows how hard he works.
+E: 掌声这么热烈，可见演讲很成功。|Такі гучні оплески, отже, промова вдалася.|The applause was so warm that the speech was clearly a success.
+R: А тому; і таким чином: 因而, 从而|Therefore; and thereby: 因而, 从而
+T: 因而 — книжне «тому»: причина й наслідок. 从而 показує, до чого привела дія, і підмет той самий: «зробили A і тим досягли B».|因而 is a formal "therefore," linking cause and effect. 从而 shows what an action has achieved, with the same subject: "did A and so achieved B."
+E: 他准备充分，因而很有信心。|Він добре підготувався, тому був упевнений.|He was well prepared and was therefore confident.
+E: 公司采取了新措施，从而提高了效率。|Компанія вжила нових заходів і так підвищила ефективність.|The company took new measures and thereby raised efficiency.
+X: 忽视|hūshì|нехтувати|to ignore
+X: 成本|chéngběn|собівартість|cost
+X: 充分|chōngfèn|достатній, повний|full, ample
+X: 热烈|rèliè|палкий, гучний|warm, enthusiastic
+X: 提高|tígāo|підвищити|to raise
+C: 议|讠 (мова) + 义 (yì, звук і зміст)|讠 (speech) + 义 (yì, sound and sense)|Говорити про те, що слушно: обговорювати.|To speak about what is right: to discuss.
+C: 掌|尚 (звук) + 手 (рука)|尚 (the sound) + 手 (hand)|Долоня. Звідси 鼓掌 «плескати» і 掌握 «опанувати», тобто взяти в руки.|The palm of the hand. From it come 鼓掌 "to applaud" and 掌握 "to master," to take in hand.
+K: Хто де сидить|Who sits where|На офіційній нараді місце каже про посаду. Найстарший сидить у центрі, навпроти дверей, або в центрі довгого боку столу, другий за рангом — ліворуч від нього за китайським звичаєм. Перед кожним стоїть табличка з ім'ям і чашка чаю. Спершу говорить керівник, наприкінці він же підсумовує. Рішення нерідко узгоджують заздалегідь, а нарада його підтверджує.|At a formal meeting your seat shows your rank. The most senior person sits in the centre facing the door, or in the middle of the long side of the table, and by Chinese custom the second in rank sits on their left. Everyone has a name plate and a cup of tea. The leader speaks first and sums up at the end. Decisions are often agreed beforehand, and the meeting confirms them.
+S: 三个臭皮匠，顶个诸葛亮|Троє простих чоботарів варті одного Чжуґе Ляна.|Three humble cobblers equal one Zhuge Liang.|Разом думають краще, ніж поодинці. Чжуґе Лян — славетний мудрий стратег.|Several heads are better than one. Zhuge Liang was a famously wise strategist.
+B: Proverbs 15:22|不先商议，所谋无效；谋士众多，所谋乃成|Ламаються задуми з браку поради, при численності ж радників сповняться|Plans fail for lack of counsel, but with many advisers they succeed
+F: 灯还亮着，___有人在家。|可见|总之,从而|Світло ще горить, отже, хтось удома.|The light is still on, so clearly someone is at home.
+F: 大的、小的、新的，___我都喜欢。|总之|因而,从而|Великі, малі, нові — словом, мені всі подобаються.|Big, small, new: in short, I like them all.
+F: 学校改进了设备，___提高了教学质量。|从而|总之,然而|Школа оновила обладнання й так поліпшила навчання.|The school improved its equipment and so raised the quality of teaching.
+F: 对不起，我可以___你一下吗？|打断|否认,批准|Перепрошую, можна вас перебити?|Sorry, may I interrupt you?
+O: 双方 终于 达成 了 协议 。|Сторони нарешті дійшли згоди.|The two sides finally reached an agreement.
+O: 我 不 赞成 这 个 方案 。|Я не підтримую цього плану.|I don't approve of this plan.
+X: 双方|shuāngfāng|обидві сторони|both sides
+X: 改进|gǎijìn|удосконалити|to improve
