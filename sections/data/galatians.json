@@ -1,0 +1,633 @@
+{
+ "id": "galatians",
+ "n": 48,
+ "en": "Galatians",
+ "uk": "Галатів",
+ "titleEn": "Galatians",
+ "titleUk": "Послання до галатів",
+ "introEn": "Paul’s sharpest letter: nobody can add anything to what Christ has done.",
+ "introUk": "Найгостріший лист Павла: до того, що зробив Христос, нічого не додаси.",
+ "ch": [
+  {
+   "id": "1-1",
+   "r": "1:1–5",
+   "ru": "1:1–5",
+   "en": {
+    "title": "A letter with no small talk",
+    "story": "Paul is worried, and one can hear it from the first line. He says who sent him, he greets the churches, and he tells the whole gospel before the letter has properly begun.",
+    "main": "Jesus gave Himself for our sins to set us free. It was the Father’s will, and the Father confirmed it by raising Him. Paul’s authority comes from this Jesus, and so does the peace that he wishes his readers.",
+    "gospel": "Grace and peace come in this order. Grace is kindness that we haven’t earned; peace is what grows from it when we have been put right with God. You can’t make peace with God first, by being good for a while. Accept what He gives: tell Him your sins, trust His Son who gave Himself for them, and peace will have a ground to stand on.",
+    "step": "Begin one message today with a real wish for the other person before you come to what you need.",
+    "prayer": "Father, it was Your will to rescue, and Your Son was willing. I need this rescue. Forgive my sins, and give me peace that doesn’t depend on the news. To You be the glory. Amen.",
+    "points": [
+     [
+      "Rescued out of what?",
+      "Paul calls our time “the present evil age” (verse 4). He was not naive about his world, and you needn’t be about yours. Jesus doesn’t promise to lift believers out of every trouble now. He breaks the claim that this age has on them, so that they don’t have to live and die by its rules."
+     ],
+     [
+      "Whose idea was it?",
+      "Some people imagine a kind Jesus who has to calm an angry Father. Paul writes that the Son gave Himself “according to the will of our God and Father.” Father and Son wanted this together. The cross didn’t persuade God to love. It shows what His love was ready to do, and what our sins had cost."
+     ]
+    ],
+    "ask": [
+     "Which rule of “this age” wears you out?",
+     "How did you picture God the Father as a child?"
+    ],
+    "v": [
+     [
+      3,
+      "Grace and peace to you from God our Father and the Lord Jesus Christ,"
+     ],
+     [
+      4,
+      "who gave Himself for our sins to rescue us from the present evil age, according to the will of our God and Father,"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Лист без порожніх слів",
+    "story": "Павло стривожений, і це чути з першого рядка. Він каже, хто його послав, вітає церкви й устигає розповісти всю Євангелію, перш ніж лист як слід почався.",
+    "main": "Ісус віддав Себе за наші гріхи, щоб нас визволити. Такою була воля Отця, і Отець підтвердив це, воскресивши Його. Від цього Ісуса Павло має свою владу, і від Нього ж мир, якого він бажає читачам.",
+    "gospel": "Благодать і мир стоять саме в такому порядку. Благодать означає доброту, якої ми не заслужили. Мир виростає з неї, коли між нами й Богом усе гаразд. Не вийде спершу самотужки помиритися з Богом, трохи побувши добрими. Прийми те, що Він дає: назви Йому свої гріхи, довірся Його Синові, Який віддав Себе за них, і мир матиме на чому стояти.",
+    "step": "Почни сьогодні одне повідомлення щирим побажанням, а аж тоді пиши, що тобі потрібно.",
+    "prayer": "Отче, це Ти захотів нас рятувати, і Твій Син погодився. Мені потрібен цей порятунок. Прости мої гріхи й дай мир, який не залежить від новин. Тобі слава. Амінь.",
+    "points": [
+     [
+      "Визволити з чого?",
+      "Павло говорить про «злий сучасний вік» (вірш 4). Він не мав ілюзій щодо свого світу, і тобі не треба мати їх щодо свого. Ісус не обіцяє вже тепер витягти віруючих з кожної біди. Він ламає владу цього віку над ними, щоб їм не доводилося жити й помирати за його правилами."
+     ],
+     [
+      "Чия це була думка?",
+      "Дехто уявляє собі доброго Ісуса, Який мусить заспокоювати сердитого Отця. А Павло пише, що Син віддав Себе «за волею Бога й Отця нашого». Отець і Син хотіли цього разом. Хрест не вмовляв Бога любити. Він показує, на що була готова Його любов і чого коштували наші гріхи."
+     ]
+    ],
+    "ask": [
+     "Яке правило «цього віку» тебе виснажує?",
+     "Який образ Бога Отця лишився в тебе з дитинства?"
+    ],
+    "v": [
+     [
+      3,
+      "благодать вам і мир від Бога, Отця нашого, і Господа Ісуса Христа,"
+     ],
+     [
+      4,
+      "що за наші гріхи дав Самого Себе, щоб від злого сучасного віку нас визволити, за волею Бога й Отця нашого,"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "1-6",
+   "r": "1:6–10",
+   "ru": "1:6–10",
+   "en": {
+    "title": "Almost the same is not the same",
+    "story": "Normally Paul thanks God for his readers at this point. This time he writes, “I am amazed.” Teachers have come who say that Jesus is good but not enough, and the Galatians are listening to them.",
+    "main": "There is one gospel. If anyone changes it, no matter how respected he is, people lose the grace of Christ. Whoever wants to serve Christ can’t make people’s approval his goal.",
+    "gospel": "Paul says that the Galatians are deserting a person, “the One who called you by the grace of Christ.” When we add conditions, we walk away from Him, not just from a teaching. Perhaps you have been trying for years to add something so that God will be satisfied. Stop there. Admit your sin, and rely on Christ alone; God asks for nothing beside Him as the ground of your acceptance.",
+    "step": "Take one religious claim that you often hear and look for it in the Bible. If you can’t find it, write down a question mark.",
+    "prayer": "Lord, I am easily impressed, and I like to be liked. Keep me with the message about Your Son as it was first given. Christ alone, and nothing beside Him. Amen.",
+    "points": [
+     [
+      "How to recognise a changed gospel",
+      "The false teachers didn’t deny Jesus. They put an “and” after Him: Jesus and circumcision, Jesus and our rules. Listen for that little word. A second test: the changed message usually makes someone important, the teacher or the pupil. The true one makes much of what Christ has done."
+     ],
+     [
+      "Even an angel",
+      "Paul includes himself: “even if we or an angel from heaven” (verse 8). So the question is not how impressive the speaker is, how old the tradition or how bright the vision. What counts is whether the message agrees with what the apostles first preached. We can read that today. That protects ordinary readers from great names."
+     ]
+    ],
+    "ask": [
+     "What follows the “Jesus and…” that you have heard?",
+     "What do you sometimes say only so that people will like you?"
+    ],
+    "v": [
+     [
+      7,
+      "which is not even a gospel. Evidently some people are troubling you and trying to distort the gospel of Christ."
+     ],
+     [
+      10,
+      "Am I now seeking the approval of men, or of God? Or am I striving to please men? If I were still trying to please men, I would not be a servant of Christ."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Майже те саме — вже інше",
+    "story": "Зазвичай у цьому місці Павло дякує Богові за читачів. Цього разу він пише: «Дивуюся я». Прийшли вчителі, які кажуть, що Ісус — це добре, але замало, і галати їх слухають.",
+    "main": "Євангелія одна. Якщо хтось її змінює, хоч яким поважним він буде, люди втрачають благодать Христову. А хто хоче служити Христові, той не може ставити собі за мету подобатися людям.",
+    "gospel": "Павло каже, що галати відходять від Того, Хто покликав їх «Христовою благодаттю». Додаючи умови, ми відходимо від Нього Самого. Може, ти вже роками намагаєшся ще щось додати, щоб Бог нарешті був задоволений. Зупинися. Визнай свій гріх і поклади надію на одного Христа. Щоб прийняти тебе, Бог не вимагає нічого поруч із Ним.",
+    "step": "Візьми одне релігійне твердження, яке часто чуєш, і пошукай його в Біблії. Якщо не знайдеш, постав біля нього знак питання.",
+    "prayer": "Господи, мене легко вразити, і я люблю подобатися. Утримай мене при звістці про Твого Сина такій, якою її дано від початку. Тільки Христос, і нічого поруч із Ним. Амінь.",
+    "points": [
+     [
+      "Як розпізнати змінену Євангелію",
+      "Ті вчителі не заперечували Ісуса. Вони ставили після Нього «і»: Ісус і обрізання, Ісус і наші правила. Прислухайся до цього маленького слова. Друга перевірка: змінена звістка зазвичай робить кимось важливим учителя або учня. Справжня звеличує те, що зробив Христос."
+     ],
+     [
+      "Навіть ангел",
+      "Себе Павло теж не виключає: «якби й ми або Ангол із неба» (вірш 8). Отже, не так важливо, наскільки вражає промовець, яка давня традиція чи яке яскраве видіння. Важить, чи звістка збігається з тією, яку спочатку проповідували апостоли. Ми можемо її сьогодні прочитати. Це захищає звичайного читача від гучних імен."
+     ]
+    ],
+    "ask": [
+     "Що стоїть після «Ісус і…», яке ти чуєш найчастіше?",
+     "Що ти іноді кажеш тільки для того, щоб подобатися?"
+    ],
+    "v": [
+     [
+      7,
+      "що не інша вона, але деякі є, що вас непокоять, і хочуть перевернути Христову Євангелію."
+     ],
+     [
+      10,
+      "Бо тепер чи я в людей шукаю признання чи в Бога? Чи людям дбаю я догоджати? Бо коли б догоджав я ще людям, я не був би рабом Христовим."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "1-11",
+   "r": "1:11–24",
+   "ru": "1:11–24",
+   "en": {
+    "title": "The man they were afraid of",
+    "story": "Paul tells how he came to his message. He had tried to destroy the church. Then God showed him His Son, and he went away to Arabia and Damascus; only after three years did he meet Peter in Jerusalem.",
+    "main": "The gospel isn’t a human idea that Paul picked up from others. He received it from Jesus Christ, and his own life is the evidence: a persecutor became a messenger. The credit for that goes to God.",
+    "gospel": "The churches of Judea heard, “The man who formerly persecuted us is now preaching,” and they praised God. They didn’t praise Paul’s courage to change. Grace had gone out to meet an enemy. If you believe that you have done too much harm, look at him. And if you are the one who was harmed, his story doesn’t ask you to trust quickly. God calls people like Paul to repent and to trust in the Son whom they fought.",
+    "step": "Write your life in three sentences so far. Leave a line free where God might take over the sentence.",
+    "prayer": "God, You called Paul when he was running the wrong way. Call me too. Forgive the harm I have done, and give me patience for the quiet years. Let people have a reason to praise You. Amen.",
+    "points": [
+     [
+      "“But when God…”",
+      "Until verse 14 Paul is the subject: I persecuted, I advanced, I was zealous. In verse 15 God takes over the sentence. He had set Paul apart before he was born, and Paul hadn’t noticed any of it while he was running in the other direction. You can’t see from a person’s present what God has in mind."
+     ],
+     [
+      "Three quiet years",
+      "We like quick stories: found faith today, on stage tomorrow. Between Paul’s calling and his first talk with Peter lie three years, and he reports little about them. Nobody has to be a teacher the week after coming to faith. A former enemy also needs time until others trust him, and he can’t demand it."
+     ]
+    ],
+    "ask": [
+     "Whose change would surprise you most?",
+     "What did God perhaps prepare in your life while you weren’t thinking about Him?"
+    ],
+    "v": [
+     [
+      23,
+      "They only heard the account: “The man who formerly persecuted us is now preaching the faith he once tried to destroy.”"
+     ],
+     [
+      24,
+      "And they glorified God because of me."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Чоловік, якого вони боялися",
+    "story": "Павло розповідає, як отримав свою звістку. Він намагався знищити Церкву. А потім Бог показав йому Свого Сина, і Павло пішов до Арабії та Дамаска, а з Петром у Єрусалимі зустрівся аж через три роки.",
+    "main": "Євангелія не є людською думкою, яку Павло десь підхопив. Він отримав її від Ісуса Христа, і доказом є його власне життя: переслідувач став вісником. Слава за це належить Богові.",
+    "gospel": "Церкви Юдеї почули, що їхній колишній переслідувач тепер проповідує, і славили Бога. Вони не вихваляли Павла за сміливість змінитися. Це благодать вийшла назустріч ворогові. Якщо тобі здається, що від тебе було забагато зла, поглянь на нього. А якщо зло робили тобі, його історія не вимагає, щоб ти швидко довіряв кривдникам. Таких, як Павло, Бог кличе покаятися й повірити в Сина, проти Якого вони боролися.",
+    "step": "Опиши своє життя трьома реченнями. Залиши вільний рядок там, де речення міг би продовжити Бог.",
+    "prayer": "Боже, Ти покликав Павла, коли він біг не туди. Поклич і мене. Прости зло, якого я завдаю іншим, і дай терпіння на тихі роки. Нехай у людей буде причина Тебе славити. Амінь.",
+    "points": [
+     [
+      "«Коли ж Бог»",
+      "До вірша 14 головна особа тут Павло: переслідував, руйнував, перевищував інших. У вірші 15 речення переходить до Бога. Бог вибрав Павла ще до народження, а той біг у протилежний бік і нічого не помічав. З того, якою людина є зараз, не видно, що щодо неї задумав Бог."
+     ],
+     [
+      "Три тихі роки",
+      "Ми любимо швидкі історії: сьогодні повірив, завтра на сцені. Між покликанням Павла і його першою розмовою з Петром минуло три роки, і він мало про них розповідає. Ніхто не мусить ставати вчителем через тиждень після навернення. А колишньому ворогові треба часу, щоб йому повірили, і вимагати довіри він не може."
+     ]
+    ],
+    "ask": [
+     "Чия зміна здивувала б тебе найбільше?",
+     "Що Бог, можливо, готував у твоєму житті, поки тобі було не до Нього?"
+    ],
+    "v": [
+     [
+      23,
+      "тільки чули вони, що той, що колись переслідував їх, благовістить тепер віру, що колись руйнував був її."
+     ],
+     [
+      24,
+      "І славили Бога вони через мене!"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2-1",
+   "r": "2:1–10",
+   "ru": "2:1–10",
+   "en": {
+    "title": "A handshake in Jerusalem",
+    "story": "After fourteen years Paul travels to Jerusalem and lays his message before the leading men there. He brings Titus, a Greek believer. Some demand that Titus be circumcised. Paul doesn’t give way, and Peter, James and John give him their hand.",
+    "main": "The apostles preached one and the same gospel, though they were sent to different peoples. Freedom in Christ was defended there, so that it could still be there for the Galatians, and for us.",
+    "gospel": "Titus stood in that room as he was, a foreigner without the sign, and he was received because he belonged to Christ. The truth of the gospel had a face there. If you have the feeling that you come from the wrong background to belong to God, remember Titus. God asks you to turn from sin and to believe in Jesus. He doesn’t ask you to become a different nationality first.",
+    "step": "Do one concrete thing today for someone who has less than you: food, a phone call, a ride, an hour.",
+    "prayer": "Lord Jesus, thank You for those who didn’t give way, so that the good news reached us whole. Show me where to be firm and where to bend. And don’t let me forget the poor. Amen.",
+    "points": [
+     [
+      "Not for a moment",
+      "Paul could be very flexible in things that didn’t matter. But here someone was to be made to do something in order to be a full Christian. So he “did not give in to them for a moment” (verse 5). It is worth learning the difference. Give way about your own comfort, and stay firm where someone wants to add a condition to Christ."
+     ],
+     [
+      "“Remember the poor”",
+      "The agreement had one request in it, and Paul says that he was eager to do it (verse 10). Great men discuss the truth of the gospel, and at the end they talk about people who have no bread. In the New Testament those two never exclude each other. A clear teaching that forgets the hungry has forgotten something."
+     ]
+    ],
+    "ask": [
+     "Where have you given in when you should have stood firm, or stood firm over something small?",
+     "Who in your surroundings is poor in a way that people don’t notice?"
+    ],
+    "v": [
+     [
+      5,
+      "We did not give in to them for a moment, so that the truth of the gospel would remain with you."
+     ],
+     [
+      9,
+      "And recognizing the grace that I had been given, James, Cephas, and John—those reputed to be pillars—gave me and Barnabas the right hand of fellowship, so that we should go to the Gentiles, and they to the circumcised."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Рукостискання в Єрусалимі",
+    "story": "Через чотирнадцять років Павло їде до Єрусалима й викладає свою звістку тамтешнім провідникам. Із ним Тит, віруючий грек. Дехто вимагає, щоб Тита обрізали. Павло не поступається, а Петро, Яків та Іван подають йому руку.",
+    "main": "Апостоли проповідували ту саму Євангелію, хоч були послані до різних народів. Свободу в Христі захистили там, щоб її мали і галати, і ми.",
+    "gospel": "Тит стояв у тій кімнаті таким, яким був, чужинцем без знаку, і його прийняли, бо він належав Христові. У правди Євангелії там було обличчя. Якщо тобі здається, що твоє походження не підходить, щоб належати Богові, згадай Тита. Бог кличе тебе відвернутися від гріха й повірити в Ісуса. Спершу змінити національність Він не просить.",
+    "step": "Зроби сьогодні щось одне для людини, яка має менше за тебе: їжа, дзвінок, поїздка, година часу.",
+    "prayer": "Господи Ісусе, дякую за тих, хто не поступився, і добра звістка дійшла до нас цілою. Покажи, де мені стояти твердо, а де поступитися. І не дай забути про вбогих. Амінь.",
+    "points": [
+     [
+      "Ані на хвилю",
+      "У неважливому Павло вмів бути дуже гнучким. Але тут когось хотіли примусити щось зробити, щоб той став повноцінним християнином. Тому він не послухав їх «ані на хвилю» (вірш 5). Цю різницю варто засвоїти. Поступайся, коли йдеться про твою зручність, і стій твердо, коли хтось додає до Христа ще одну умову."
+     ],
+     [
+      "«Пам’ятали про вбогих»",
+      "В угоді було одне прохання, і Павло каже, що й сам про це дбав (вірш 10). Великі мужі обговорюють правду Євангелії, а наприкінці говорять про людей, які не мають хліба. У Новому Заповіті одне ніколи не виключає другого. Ясне вчення, яке забуло про голодних, забуло щось важливе."
+     ]
+    ],
+    "ask": [
+     "Де ти поступаєшся, хоч треба стояти твердо, або впираєшся через дрібницю?",
+     "Хто довкола тебе бідний так, що люди цього не помічають?"
+    ],
+    "v": [
+     [
+      5,
+      "то ми їх не послухали ані на хвилю, і не піддалися були, щоб тривала в вас правда Євангелії."
+     ],
+     [
+      9,
+      "і, пізнавши ту благодать, що дана мені, Яків, і Кифа, і Іван, що стовпами вважаються, подали мені та Варнаві правиці спільноти, щоб ми для поган працювали, вони ж для обрізаних,"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "2-11",
+   "r": "2:11–21",
+   "ru": "2:11–21",
+   "en": {
+    "title": "When a friend has to say it to your face",
+    "story": "In Antioch Peter stops eating with the non-Jewish believers because he fears certain visitors, and others follow him. Paul contradicts him in front of everyone. Then he explains what is at stake: how a person becomes right with God.",
+    "main": "We are justified through faith in Christ, and not through keeping the law. Paul says it three times in one sentence (verse 16), because it is so easy to agree with it and then to live differently.",
+    "gospel": "Paul’s sentence is very personal: the Son of God “loved me and gave Himself up for me.” He doesn’t say it because he was a better person than you. He says it as someone who trusts Christ. Can you say it? If not, begin with what is certain: He gave Himself for sinners, and He turns away no one who comes to Him. Leave behind what you wanted to earn, and believe in Him.",
+    "step": "Ask someone you trust today: “Is there something you’ve wanted to tell me and haven’t?” Listen without defending yourself.",
+    "prayer": "Son of God, You gave Yourself up. If I could have managed it alone, You would have died for nothing. I give up earning. Let me live by trusting You, also when certain people are watching. Amen.",
+    "points": [
+     [
+      "May one criticise a great leader?",
+      "Peter was an apostle, and he was wrong that day. Paul spoke to him openly, because the damage was public and others were being hurt. He attacked the behaviour and not the man, and later Peter calls him “our beloved brother” (2 Peter 3:15). No leader in the church is above correction. A community where that sentence is forbidden isn’t a safe place."
+     ],
+     [
+      "Doesn’t grace make people careless?",
+      "Someone always asks this, and Paul does it himself in verse 17. If I am accepted without works, may I then live as I like? He answers that the old person who wanted to live without God has died with Christ. Whoever has been loved like that doesn’t look for loopholes. He starts, slowly, to live for God."
+     ]
+    ],
+    "ask": [
+     "Who may tell you the truth to your face?",
+     "In front of whom do you become a different person?"
+    ],
+    "v": [
+     [
+      20,
+      "I have been crucified with Christ, and I no longer live, but Christ lives in me. The life I live in the body, I live by faith in the Son of God, who loved me and gave Himself up for me."
+     ],
+     [
+      21,
+      "I do not set aside the grace of God. For if righteousness comes through the law, Christ died for nothing."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Коли друг каже це просто в очі",
+    "story": "В Антіохії Петро перестає їсти з віруючими-неюдеями, бо боїться декого з гостей, а за ним ідуть інші. Павло перечить йому при всіх. А потім пояснює, про що насправді йдеться: як людина стає праведною перед Богом.",
+    "main": "Нас виправдовує віра в Христа, а не виконання Закону. Павло повторює це тричі в одному вірші (вірш 16), бо дуже легко з цим погодитися, а жити інакше.",
+    "gospel": "Речення Павла дуже особисте: Божий Син «мене полюбив, і видав за мене Самого Себе». Він каже так не тому, що був кращим за тебе. Він каже це, бо довіряє Христові. А ти можеш так сказати? Якщо ні, почни з того, що певне: Він віддав Себе за грішників і нікого, хто до Нього приходить, не проганяє. Залиш те, що тобі хотілося заробити, і повір у Нього.",
+    "step": "Спитай сьогодні в того, кому довіряєш: «Чи є щось, що ти давно хочеш мені сказати?» Слухай і не виправдовуйся.",
+    "prayer": "Сину Божий, Ти віддав Себе. Якби можна було впоратися без Тебе, Твоя смерть була б надаремна. Я більше не хочу заробляти. Дай жити довірою до Тебе й тоді, коли на мене дивляться певні люди. Амінь.",
+    "points": [
+     [
+      "Чи можна критикувати великого провідника?",
+      "Петро був апостолом, і того дня він помилявся. Павло сказав йому про це відкрито, бо шкода була публічною і боляче було іншим. Він говорив про вчинок, а не знищував людину, і згодом Петро називає його улюбленим братом (2 Петра 3:15). Жоден провідник у церкві не вищий за виправлення. Спільнота, де цього не можна сказати, не є безпечним місцем."
+     ],
+     [
+      "Хіба благодать не робить людей недбалими?",
+      "Про це завжди хтось питає, а у вірші 17 питає сам Павло. Якщо мене приймають не за діла, то можна жити, як хочеш? Він відповідає, що стара людина, яка хотіла жити без Бога, померла з Христом. Кого так полюбили, той не шукає лазівок. Він потроху починає жити для Бога."
+     ]
+    ],
+    "ask": [
+     "Хто може сказати тобі правду в очі?",
+     "При кому ти стаєш іншою людиною?"
+    ],
+    "v": [
+     [
+      20,
+      "І живу вже не я, а Христос проживає в мені. А що я живу в тілі тепер, живу вірою в Божого Сина, що мене полюбив, і видав за мене Самого Себе."
+     ],
+     [
+      21,
+      "Божої благодаті я не відкидаю. Бо коли набувається правда Законом, то надармо Христос був умер!"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "3-1",
+   "r": "3:1–14",
+   "ru": "3:1–14",
+   "en": {
+    "title": "Begun by faith, and then?",
+    "story": "Paul asks the Galatians a row of questions. How did it all start with you? You heard, you believed, and God gave you His Spirit. Why do you now want to finish by your own effort? Then he shows that God dealt with Abraham in the same way.",
+    "main": "Faith is not only the entrance to life with God. It is also the way in which one goes on. Whoever wants to live by achievements stands under a rule that he can’t fulfil; Christ has bought believers free from its curse.",
+    "gospel": "Did you once begin with trust, and then slip into counting? Many people do. They believe that Jesus forgives the start, and then they must keep themselves in God’s favour. Paul leads them back to the beginning: Christ was crucified, He bore the curse, and that still holds. Come with today’s failure as you came the first time, or come for the first time now: turn from it, and trust Him.",
+    "step": "Tonight, instead of making a list of what you did well and badly, read verses 13–14 and thank God for one thing in them.",
+    "prayer": "Lord, I began with open hands, and now I’m counting again. Forgive me. Thank You that Christ carried the curse. Let me live today by the same trust that I will need at the end. Amen.",
+    "points": [
+     [
+      "Abraham was first a believer",
+      "“Abraham believed God, and it was credited to him as righteousness” (verse 6). This was before he was circumcised and long before Moses received the law. So God has always received sinners through faith. The people from all nations who believe share in the blessing promised to him. Paul doesn’t say here that God has dropped His promises to Israel."
+     ],
+     [
+      "Everything, always",
+      "Verse 10 quotes the condition: whoever lives by the law must continue in everything that is written. It isn’t enough to be better than average. Think of a chain that you are hanging on: how many links may break? That is why this way isn’t harder than faith but closed."
+     ]
+    ],
+    "ask": [
+     "What do you do to win back God’s favour after a bad day?",
+     "How did you first hear about Jesus?"
+    ],
+    "v": [
+     [
+      3,
+      "Are you so foolish? After starting in the Spirit, are you now finishing in the flesh?"
+     ],
+     [
+      11,
+      "Now it is clear that no one is justified before God by the law, because, “The righteous will live by faith.”"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Почато вірою, а далі?",
+    "story": "Павло засипає галатів питаннями. З чого у вас усе почалося? Ви почули, повірили, і Бог дав вам Свого Духа. То чому тепер хочете закінчити власними зусиллями? А тоді показує, що й з Авраамом Бог повівся так само.",
+    "main": "Віра не є лише входом до життя з Богом. Так само, вірою, і йдуть далі. Хто хоче жити досягненнями, той стоїть під правилом, якого не може виконати. А Христос викупив віруючих від його прокляття.",
+    "gospel": "Буває, що людина починає з довіри, а потім непомітно переходить на підрахунки. Вона вірить, що Ісус прощає початок, а далі треба самотужки втримуватися в Божій ласці. Павло веде назад до початку: Христос був розп’ятий, Він поніс прокляття, і це досі чинне. Прийди із сьогоднішньою невдачею так само, як уперше, або прийди вперше тепер: відвернися від неї й довірся Йому.",
+    "step": "Сьогодні ввечері не складай списку, що вийшло добре, а що погано. Прочитай вірші 13–14 і подякуй Богові за щось одне з них.",
+    "prayer": "Господи, спершу мої долоні були відкриті, а тепер я знову рахую. Прости мене. Дякую, що Христос поніс прокляття. Дай мені прожити цей день тією самою довірою, яка буде потрібна наприкінці. Амінь.",
+    "points": [
+     [
+      "Авраам спершу повірив",
+      "Він «був увірував в Бога, і це залічено за праведність йому» (вірш 6). Це було до обрізання й задовго до того, як Мойсей отримав Закон. Отже, Бог завжди приймав грішників через віру. Люди з усіх народів, які вірують, мають частку в обіцяному Авраамові благословенні. Павло не каже тут, що Бог скасував Свої обітниці Ізраїлеві."
+     ],
+     [
+      "Усе й завжди",
+      "Вірш 10 наводить умову: хто живе Законом, той мусить триматися всього, що написано. Бути кращим за середнього не досить. Уяви ланцюг, на якому ти висиш: скільки ланок може тріснути? Тож ця дорога не важча за віру, вона просто закрита."
+     ]
+    ],
+    "ask": [
+     "Що ти робиш, щоб повернути Божу прихильність після поганого дня?",
+     "Від кого вперше прийшла до тебе звістка про Ісуса?"
+    ],
+    "v": [
+     [
+      3,
+      "Чи ж ви аж такі нерозумні? Духом почавши, кінчите тепер тілом?"
+     ],
+     [
+      11,
+      "А що перед Богом Законом ніхто не виправдується, то це ясно, бо праведний житиме вірою."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "3-15",
+   "r": "3:15–29",
+   "ru": "3:15–29",
+   "en": {
+    "title": "A promise can’t be edited",
+    "story": "A will that has been signed can’t be changed by a neighbour. With this picture Paul explains why the law, which came 430 years after the promise to Abraham, couldn’t cancel it. The law had another task, for a certain time.",
+    "main": "What God promises, He gives; one doesn’t buy it. The promise finds its goal in Christ, the great descendant of Abraham. Everyone who believes in Him is a child of God and an heir.",
+    "gospel": "An inheritance has one condition: that you belong to the family. Nobody receives it by working in the garden for long enough. “You are all sons of God through faith in Christ Jesus.” Men and women share the full right of the heir. If you are still outside, don’t start working for it. Go to the Son, leave with Him what separates you from God, and trust Him.",
+    "step": "When you get dressed tomorrow, say verse 26 aloud, and if you don’t believe in Jesus yet, say instead what still holds you back.",
+    "prayer": "God of Abraham, You keep a promise longer than nations last. I have nothing to pay with. Let me belong to Christ through faith, and teach me to see Your other children without labels. Amen.",
+    "points": [
+     [
+      "Why a law, if there was already a promise?",
+      "Verse 19 says that it was added “because of transgressions”: it made wrong visible as a breaking of God’s command. Paul speaks of being locked up under it (verse 23). A locked door is unpleasant, and it shows a prisoner that he can’t free himself. The law never had the key. It kept watch until the One came who had it."
+     ],
+     [
+      "Dressed in Christ",
+      "Paul reminds them of their baptism: they have “clothed” themselves with Christ. The water didn’t make them God’s children; verse 26 says that this happened through faith. Baptism showed openly whose they now were, like a new garment. Clothes in those days told everyone who was slave and who was master. In this garment you can’t see it any more."
+     ]
+    ],
+    "ask": [
+     "Where do you treat a gift from God as if it were wages?",
+     "What do clothes tell people about you, and what would you like them to see?"
+    ],
+    "v": [
+     [
+      18,
+      "For if the inheritance depends on the law, then it no longer depends on a promise; but God freely granted it to Abraham through a promise."
+     ],
+     [
+      26,
+      "You are all sons of God through faith in Christ Jesus."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Обітницю не можна переписати",
+    "story": "Підписаного заповіту сусід не змінить. Цим прикладом Павло пояснює, чому Закон, який прийшов через 430 років після обітниці Авраамові, не міг її скасувати. У Закону було інше завдання, і на певний час.",
+    "main": "Те, що Бог обіцяє, Він дарує, цього не купують. Обітниця веде до Христа, великого Нащадка Авраама. Кожен, хто в Нього вірує, є Божою дитиною і спадкоємцем.",
+    "gospel": "Спадщина має одну умову: належати до родини. Ніхто не отримує її за те, що досить довго працював у саду. «Бо ви всі сини Божі через віру в Христа Ісуса». Повне право спадкоємця мають і чоловіки, і жінки. Якщо ти ще зовні, не починай на це заробляти. Прийди до Сина, залиш у Нього те, що відділяє тебе від Бога, і довірся Йому.",
+    "step": "Коли завтра вдягатимешся, скажи вголос вірш 26. А якщо ти ще не віриш в Ісуса, скажи, що тебе досі стримує.",
+    "prayer": "Боже Авраамів, Ти дотримуєш обітниці довше, ніж існують держави. Мені нічим платити. Дай мені через віру належати Христові й навчи бачити інших Твоїх дітей без ярликів. Амінь.",
+    "points": [
+     [
+      "Навіщо Закон, якщо вже була обітниця?",
+      "Вірш 19 каже, що його дано «з причини переступів»: він показав, що зло є порушенням Божої заповіді. Павло говорить про замкнених під ним (вірш 23). Замкнені двері неприємні, зате з них в’язень розуміє, що сам не вийде. Ключа Закон ніколи не мав. Він стеріг, доки прийшов Той, у Кого ключ."
+     ],
+     [
+      "Одягнені в Христа",
+      "Павло нагадує їм про хрещення: вони «у Христа зодягнулися». Божими дітьми їх зробила не вода, вірш 26 каже, що це сталося через віру. Хрещення відкрито показало, чиї вони тепер, як новий одяг. Тоді з одягу кожен бачив, хто раб, а хто пан. У цьому одязі цього вже не видно."
+     ]
+    ],
+    "ask": [
+     "Де ти ставишся до Божого подарунка як до зарплати?",
+     "Що твій одяг каже людям про тебе і що тобі хотілося б їм показати?"
+    ],
+    "v": [
+     [
+      18,
+      "Бо коли від Закону спадщина, то вже не з обітниці; Авраамові ж Бог дарував із обітниці."
+     ],
+     [
+      26,
+      "Бо ви всі сини Божі через віру в Христа Ісуса!"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "4-1",
+   "r": "4:1–20",
+   "ru": "4:1–20",
+   "en": {
+    "title": "Why go back?",
+    "story": "A small child who will inherit a big estate has to obey the servants for now. That is how it was with God’s people before Christ came. Then God sent His Son, and those who believe became sons with full rights. Paul can’t understand why they want to return to their old dependence.",
+    "main": "Believers are not slaves any more; they are children and heirs. A religion of fearful observance, with its special days and duties, would be a step backwards. God knows them, and that is greater than all that they know of Him.",
+    "gospel": "“When the time had fully come, God sent His Son.” He wasn’t too early or too late, and He came to redeem, that is, to buy free. Slaves don’t buy themselves. If religion has only frightened you so far, look at what God was after: He wanted children. Give up your slavery to sin and to fear, trust the Son, and the Spirit will teach you to say “Father”.",
+    "step": "Look at one habit you keep only out of fear, and leave it out today or do it for a better reason.",
+    "prayer": "God, You know me better than I know You. Set me free from the fear that hides in my customs. Thank You for sending Your Son at the right time. Make me a child who no longer runs back. Amen.",
+    "points": [
+     [
+      "Slaves of the calendar",
+      "“You are observing special days and months and seasons and years!” (verse 10). Paul isn’t against celebrating. He worries when a date decides whether God is pleased with you. If you live in fear of having done something on the wrong day, or of a broken custom bringing bad luck, this verse shows you the door out."
+     ],
+     [
+      "“Or rather are known by God”",
+      "Paul starts to say, “now that you know God,” and then he turns the sentence round (verse 9). Our knowledge is incomplete, and in sickness or old age it can fade. God’s knowledge of His children doesn’t fade. That comforts everyone who watches a believing mother forget even her prayers."
+     ]
+    ],
+    "ask": [
+     "Which custom are you afraid to break, and why?",
+     "What would you like God to know about you, although He knows it already?"
+    ],
+    "v": [
+     [
+      7,
+      "So you are no longer a slave, but a son; and since you are a son, you are also an heir through God."
+     ],
+     [
+      9,
+      "But now that you know God, or rather are known by God, how is it that you are turning back to those weak and worthless principles? Do you wish to be enslaved by them all over again?"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Навіщо вертатися?",
+    "story": "Мала дитина, яка успадкує великий маєток, поки що мусить слухатися слуг. Так було з Божим народом, доки не прийшов Христос. А тоді Бог послав Свого Сина, і ті, хто вірує, стали синами з повними правами. Павло не може зрозуміти, чому вони хочуть назад у стару залежність.",
+    "main": "Віруючі більше не раби, а діти й спадкоємці. Релігія страху з її особливими днями й обов’язками була б кроком назад. Бог їх знає, і це більше, ніж усе, що вони знають про Нього.",
+    "gospel": "«Як настало ж виповнення часу, Бог послав Свого Сина». Не зарано й не запізно, і прийшов Він, щоб викупити. Раби самі себе не викуповують. Якщо релігія досі тебе тільки лякала, поглянь, чого хотів Бог: Він хотів дітей. Покинь рабство гріха й страху, довірся Синові, і Дух навчить тебе казати «Отче».",
+    "step": "Подумай про одну звичку, якої ти тримаєшся тільки зі страху, і сьогодні обійдися без неї або зроби це з кращої причини.",
+    "prayer": "Боже, Ти знаєш мене краще, ніж я Тебе. Визволь мене від страху, який ховається в моїх звичаях. Дякую, що Ти послав Свого Сина вчасно. Зроби мене дитиною, яка більше не тікає назад. Амінь.",
+    "points": [
+     [
+      "Раби календаря",
+      "«Ви вважаєте пильно на дні та на місяці, і на пори та роки» (вірш 10). Павло не проти свят. Його тривожить, коли дата вирішує, чи задоволений тобою Бог. Якщо ти живеш у страху, що щось зроблено не в той день або що порушений звичай накличе біду, цей вірш для тебе як двері на волю."
+     ],
+     [
+      "«Чи краще як Бог вас пізнав»",
+      "Павло починає казати, що вони пізнали Бога, і тут-таки повертає речення навпаки (вірш 9). Наше знання неповне, а в хворобі чи старості може згаснути. Боже знання про Його дітей не згасає. Це втіха для кожного, хто бачить, як віруюча мама забуває навіть свої молитви."
+     ]
+    ],
+    "ask": [
+     "Який звичай ти боїшся порушити і чому?",
+     "Що тобі хотілося б розповісти Богові про себе, хоч Він це вже знає?"
+    ],
+    "v": [
+     [
+      7,
+      "Тому ти вже не раб, але син. А як син, то й спадкоємець Божий через Христа."
+     ],
+     [
+      9,
+      "А тепер, як пізнали ви Бога, чи краще як Бог вас пізнав, як вертаєтесь знов до слабих та вбогих стихій, яким хочете знов, як давніше, служити?"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "4-21",
+   "r": "4:21–31",
+   "ru": "4:21–31",
+   "en": {
+    "title": "Two mothers and two ways",
+    "story": "Abraham had two sons. Ishmael, the son of the slave Hagar, was born because Abraham and Sarah wanted to help God’s promise along. Isaac was born to old Sarah because God kept His word. Paul uses this family story to show two ways of living with God.",
+    "main": "One way relies on what people can bring about, and it makes them slaves. The other lives from what God has promised. Whoever trusts in Christ is a child of the promise and may not go back into slavery.",
+    "gospel": "“You, like Isaac, are children of promise.” Isaac did nothing for his birth. The new birth doesn’t come from our effort either. God gives it through His Spirit to people who can’t produce it. So stop arranging your own salvation. Confess to God that you can’t do it, turn to Christ, and take Him at His word.",
+    "step": "Name one thing that you can’t bring about yourself, and tell God today that you are waiting for Him in it.",
+    "prayer": "Lord, waiting is hard for me. I would rather arrange things myself. Forgive me. You bring life where nobody expected it. Make me a child of Your promise and keep me free in Christ. Amen.",
+    "points": [
+     [
+      "Is Paul against Hagar?",
+      "No. Paul says himself that he is using the story as an illustration (verse 24). In Genesis God sees Hagar in the desert and hears her crying boy (Genesis 16:13; 21:17). Nobody can draw contempt for a people, a mother or a child from this. Paul’s hard words, “expel the slave woman,” are aimed at a teaching which wants to push out free people."
+     ],
+     [
+      "When we help the promise along",
+      "Abraham was tired of waiting, and that is easy to understand. Religion often begins like that: God takes too long, or His grace sounds too simple, so we arrange something ourselves. The results have to be defended all our life long. Isaac’s name means “he laughs”. He was a gift that nobody could boast of."
+     ]
+    ],
+    "ask": [
+     "Where are you trying at the moment to speed God up?",
+     "What would “being free” mean in your life with God?"
+    ],
+    "v": [
+     [
+      28,
+      "Now you, brothers, like Isaac, are children of promise."
+     ],
+     [
+      31,
+      "Therefore, brothers, we are not children of the slave woman, but of the free woman."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Дві матері, дві дороги",
+    "story": "В Авраама було двоє синів. Ізмаїл, син рабині Аґар, народився, бо Авраам із Сарою хотіли допомогти Божій обітниці. Ісак народився в старої Сари, бо Бог дотримав слова. Цією родинною історією Павло показує два способи жити з Богом.",
+    "main": "Одна дорога покладається на те, чого можуть досягти люди, і робить їх рабами. Друга живе тим, що обіцяв Бог. Хто довіряє Христові, той є дитиною обітниці, і назад у рабство йому не можна.",
+    "gospel": "Павло називає віруючих дітьми обітниці, як Ісак. Для свого народження Ісак нічого не зробив. Нове народження теж не є плодом наших зусиль. Бог дає його Своїм Духом людям, які не можуть створити його самі. Тож перестань улаштовувати своє спасіння. Визнай перед Богом, що не можеш, навернися до Христа й повір Йому на слово.",
+    "step": "Назви одне, чого ти не можеш досягти самотужки, і скажи сьогодні Богові, що чекаєш у цьому на Нього.",
+    "prayer": "Господи, чекати мені важко. Легше влаштувати все по-своєму. Прости мене. Ти даєш життя там, де його ніхто не сподівався. Зроби мене дитиною Своєї обітниці й бережи мою свободу в Христі. Амінь.",
+    "points": [
+     [
+      "Павло проти Аґар?",
+      "Ні. Павло сам каже, що бере цю історію як приклад (вірш 24). У книзі Буття Бог бачить Аґар у пустелі й чує плач її хлопчика (Буття 16:13; 21:17). Зневаги до якогось народу, матері чи дитини звідси вивести не можна. Суворі слова «прожени рабиню» спрямовані проти вчення, яке хоче витіснити вільних."
+     ],
+     [
+      "Коли ми допомагаємо обітниці",
+      "Авраам утомився чекати, і його легко зрозуміти. Релігія часто так і починається: Бог бариться або Його благодать звучить надто просто, тож ми влаштовуємо щось самі. А потім усе життя доводиться це захищати. Ім’я Ісак означає «він сміється». Це був дарунок, яким ніхто не міг хвалитися."
+     ]
+    ],
+    "ask": [
+     "Де ти зараз намагаєшся підганяти Бога?",
+     "Що означало б «бути вільною людиною» у твоєму житті з Богом?"
+    ],
+    "v": [
+     [
+      28,
+      "А ви, браття, діти обітниці за Ісаком!"
+     ],
+     [
+      31,
+      "Тому, браття, не сини ми рабині, але вільної!"
+     ]
+    ]
+   }
+  }
+ ]
+}
