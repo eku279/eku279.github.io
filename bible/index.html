@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><title>Знайти за уривком Біблії</title>
+<meta name="claude:search" content="A finder for free Bible pages by passage, in Ukrainian and English. Type a reference such as John 3:16, or tap a book and a chapter, and see every lesson, question, catechism answer, church word, language lesson and video on that chapter. Deep blue page with coloured book tabs, like a Bible concordance or passage index.">
+<meta name="description" content="Вибери книгу й розділ Біблії та побач усі уроки, запитання, слова й відео про нього.">
+<link rel="canonical" href="https://eku279.github.io/bible/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://eku279.github.io/bible/"><meta property="og:title" content="Знайти за уривком Біблії"><meta property="og:description" content="Вибери книгу й розділ Біблії та побач усі уроки, запитання, слова й відео про нього."><meta property="og:image" content="https://eku279.github.io/share.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Alegreya:wght@700;800&display=swap">
+<style>
+/* Blue cloth cover, white pages, thumb-index tabs in the colours of the parts of the Bible, one coral ribbon */
+:root{color-scheme:light;--cover:#1c3a8a;--deep:#142a66;--page:#fff;--ink:#15193a;--soft:#4d5474;--line:#d5daea;--ribbon:#e4483a}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:12px}
+body{margin:0;background:var(--page);color:var(--ink);font:400 18px/1.45 "Alegreya Sans","Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Alegreya,Georgia,serif;font-weight:800;line-height:1.08;margin:0;text-wrap:balance}p{margin:0}
+button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:var(--cover);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--ribbon);outline-offset:2px}.in{max-width:1160px;margin:auto;padding-inline:max(16px,4vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{background:var(--cover);color:#fff;padding-bottom:26px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:10px}.bar a{color:#fff}
+.lang{display:flex;flex:none;gap:4px}.lang button{background:none;border:0;border-radius:6px;color:#fff;min-height:44px;padding:0 12px}.lang [aria-pressed=true]{background:#fff;color:var(--cover);font-weight:700}
+h1{font-size:clamp(34px,6vw,52px);margin-top:10px}header p{font-size:19px;max-width:58ch;margin-top:8px}
+form{display:flex;gap:8px;margin-top:18px;max-width:620px}#q{flex:1;border:0;border-radius:6px;background:#fff;color:var(--ink);min-height:54px;padding:0 16px;font-size:20px}
+form button{border:0;border-radius:6px;background:var(--ribbon);color:#fff;font-weight:700;min-height:54px;padding:0 22px}#bad{min-height:1.4em;margin-top:6px;font-size:17px}
+</style>
+<header><div class="in"><div class="bar"><a href="https://eku279.github.io/" data-t="all">Усі безкоштовні сторінки</a><div class="lang" role="group" aria-label="Мова / Language"><button type="button" id="uk" lang="uk">Українська</button><button type="button" id="en" lang="en">English</button></div></div>
+<h1 data-t="h1">Знайти за уривком Біблії</h1><p data-t="lead">Напиши уривок або вибери книгу й розділ. Побачиш уроки, запитання, церковні слова й відео про нього.</p>
+<form id="f" role="search"><input id="q" autocomplete="off" enterkeyhint="search" aria-label="Уривок"><button data-t="go">Знайти</button></form><p id="bad" role="status"></p></div></header>
+<style>
+.pick{background:var(--deep);color:#fff;padding-block:18px 22px}.part+.part{margin-top:12px}.part h2{font:500 16px/1.3 "Alegreya Sans",sans-serif;margin-bottom:6px;color:#cdd8ff}
+.tabs{display:flex;flex-wrap:wrap;gap:5px}.tabs button{border:0;border-radius:5px;background:var(--c);color:#101634;font-weight:500;font-size:17px;min-height:44px;padding:4px 11px}
+.tabs button[aria-pressed=true]{background:#fff;box-shadow:inset 0 -5px var(--ribbon);font-weight:700}
+.chs{padding-block:22px 6px}.chs h2{font-size:30px;margin-bottom:10px}#chs{display:flex;flex-wrap:wrap;gap:6px}
+#chs button{border:1px solid var(--line);background:#fff;border-radius:5px;min-width:46px;min-height:44px;padding:2px 8px;color:var(--soft)}#chs .some{background:#dfe7ff;border-color:#b9c8f5;color:var(--ink);font-weight:500}#chs .many{background:#9db5f7;border-color:#9db5f7;color:var(--ink);font-weight:700}
+#chs button[aria-pressed=true]{background:var(--ribbon);border-color:var(--ribbon);color:#fff;font-weight:700}#key{color:var(--soft);font-size:16px;margin-top:10px;max-width:70ch}
+@media(max-width:640px){.tabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-16px;padding:3px 16px}.tabs button{flex:none}}
+</style>
+<nav class="pick" aria-label="Bible"><div class="in" id="parts"></div></nav>
+<main class="in"><section class="chs"><h2 id="bk"></h2><div id="chs"></div><p id="key"></p></section>
+<style>
+#res{padding-block:26px 60px}#res>h2{font-size:clamp(36px,6vw,54px);border-top:6px solid var(--ribbon);padding-top:16px;display:flex;flex-wrap:wrap;gap:6px 22px;align-items:baseline}
+.vid{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 8px}.vid a{background:var(--cover);color:#fff;text-decoration:none;font-weight:700;border-radius:6px;min-height:48px;padding:11px 18px}
+.row{display:grid;grid-template-columns:230px minmax(0,1fr);gap:4px 28px;border-top:1px solid var(--line);padding:18px 0}.row h3{font-size:22px}.row ul{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.row li{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px}.row li a{display:inline-block;padding:5px 0;font-size:19px;font-weight:500}.row li span{color:var(--soft)}.row .hit{background:#ffe4e0;border-radius:4px;padding:0 6px;color:#8c1d12}
+.row.words ul{display:flex;flex-wrap:wrap;gap:2px 24px}@media(max-width:640px){.row{grid-template-columns:minmax(0,1fr)}}
+footer{background:var(--deep);color:#e4eaff;padding-block:26px 44px}footer p{max-width:72ch;margin-bottom:8px;font-size:17px}footer a{color:#fff}
+</style>
+<section id="res" aria-live="polite"></section></main>
+<footer><div class="in"><p data-t="f1">Номери розділів і віршів тут як в англійських Бібліях. У перекладі Огієнка номер псалма здебільшого на один менший: він стоїть у дужках.</p><p data-t="f2">Уроки, переклади й відео створено за допомогою ШІ. Катехизиси, словник і курс китайської ще чернетки. Читай із розгорнутою Біблією і разом зі своєю церквою.</p></div></footer>
+<script>
+{
+const S='https://eku279.github.io',$=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+// Ukrainian name | English name | chapters
+const B=`Буття|Genesis|50
+Вихід|Exodus|40
+Левит|Leviticus|27
+Числа|Numbers|36
+Повторення Закону|Deuteronomy|34
+Ісуса Навина|Joshua|24
+Суддів|Judges|21
+Рут|Ruth|4
+1 Самуїла|1 Samuel|31
+2 Самуїла|2 Samuel|24
+1 Царів|1 Kings|22
+2 Царів|2 Kings|25
+1 Хроніки|1 Chronicles|29
+2 Хроніки|2 Chronicles|36
+Ездри|Ezra|10
+Неемії|Nehemiah|13
+Естер|Esther|10
+Йова|Job|42
+Псалми|Psalms|150
+Приповісті|Proverbs|31
+Екклезіяста|Ecclesiastes|12
+Пісня над піснями|Song of Songs|8
+Ісаї|Isaiah|66
+Єремії|Jeremiah|52
+Плач Єремії|Lamentations|5
+Єзекіїля|Ezekiel|48
+Даниїла|Daniel|12
+Осії|Hosea|14
+Йоіла|Joel|3
+Амоса|Amos|9
+Овдія|Obadiah|1
+Йони|Jonah|4
+Михея|Micah|7
+Наума|Nahum|3
+Авакума|Habakkuk|3
+Софонії|Zephaniah|3
+Огія|Haggai|2
+Захарія|Zechariah|14
+Малахії|Malachi|4
+Матвія|Matthew|28
+Марка|Mark|16
+Луки|Luke|24
+Івана|John|21
+Дії|Acts|28
+Римлян|Romans|16
+1 Коринтян|1 Corinthians|16
+2 Коринтян|2 Corinthians|13
+Галатів|Galatians|6
+Ефесян|Ephesians|6
+Филип’ян|Philippians|4
+Колосян|Colossians|4
+1 Солунян|1 Thessalonians|5
+2 Солунян|2 Thessalonians|3
+1 Тимофія|1 Timothy|6
+2 Тимофія|2 Timothy|4
+Тита|Titus|3
+Филимона|Philemon|1
+Євреїв|Hebrews|13
+Якова|James|5
+1 Петра|1 Peter|5
+2 Петра|2 Peter|3
+1 Івана|1 John|5
+2 Івана|2 John|1
+3 Івана|3 John|1
+Юди|Jude|1
+Об’явлення|Revelation|22`.split('\n').map(x=>x.split('|'));
+const PARTS=[['Закон','Law',1,5,'#f3c969'],['Історія','History',6,17,'#f0a98c'],['Поезія і мудрість','Poetry and wisdom',18,22,'#e9b6d8'],['Пророки','Prophets',23,39,'#b9b3f2'],['Євангелія і Дії','Gospels and Acts',40,44,'#8fd6cf'],['Листи й Об’явлення','Letters and Revelation',45,66,'#a9d58c']];
+const KIND=[[['today'],'Слово на сьогодні','Today’s reading'],[['lesson','study'],'Рости у Христі','Growing in Christ'],[['talk'],'Розмова на кухні','Kitchen Talk'],[['grief'],'Коли болить','When it hurts'],[['catw','catb'],'Катехизиси','Catechisms'],[['word'],'Церковний словник','Church glossary'],[['english'],'Англійська з нуля','English from zero'],[['chinese'],'Китайська з нуля','Chinese from zero']];
+const T={uk:{h1:'Знайти за уривком Біблії',ph:'Івана 3:16',q:'Уривок',go:'Знайти',bad:'Не вдалося розпізнати уривок. Спробуй так: Івана 3:16 або Рим 8.',v:'вірш',vs:'вірші',vuk:'Відео українською',ven:'Відео й подкасти англійською',none:'Про цей розділ ще нічого немає. Спробуй сусідній розділ, його видно за кольором.',key:'Що темніший колір, то більше сторінок і відео є про цей розділ.',fail:'Не вдалося завантажити список. Онови сторінку.',b:'Баптистський катехизис',w:'Вестмінстерський короткий катехизис',main:'головне читання',ua:''},
+en:{h1:'Find by Bible passage',ph:'John 3:16',q:'Passage',go:'Find',bad:'That passage could not be read. Try John 3:16 or Rom 8.',v:'verse',vs:'verses',vuk:'Videos in Ukrainian',ven:'Videos and podcasts in English',none:'There is nothing on this chapter yet. Try a chapter near it: the coloured ones have pages.',key:'The darker the colour, the more pages and videos there are on that chapter.',fail:'The list could not be loaded. Please refresh the page.',b:'Baptist Catechism',w:'Westminster Shorter Catechism',main:'main reading',ua:'in Ukrainian',
+all:'All free pages',lead:'Type a passage, or pick a book and a chapter. You will see the lessons, questions, church words and videos on it.',f1:'Chapters and verses are numbered as in English Bibles.',f2:'The lessons, translations and videos are made with the help of AI. The catechisms, the glossary and the Chinese course are still drafts. Read with an open Bible and alongside your church.'}};
+for(const e of document.querySelectorAll('[data-t]'))T.uk[e.dataset.t]=e.textContent;
+let L='uk',D=null,b=43,c=3,v=0;
+try{const s=localStorage.getItem('site-lang');if(s)L=s=='uk'?'uk':'en'}catch{}
+const t=()=>T[L],nm=i=>B[i-1][L=='uk'?0:1],slug=i=>B[i-1][1].toLowerCase().replace(/ /g,'-');
+// Ohienko's number for an English psalm
+const oh=n=>n<9||n>147?n:n==9||n==10?9:n<114?n-1:n<116?113:n==116?'114–115':n==147?'146–147':n-1;
+const chName=(i,n)=>i==19?(L=='uk'?`Псалом ${n}${oh(n)==n?'':` (${oh(n)})`}`:`Psalm ${n}`):`${nm(i)} ${n}`;
+const norm=s=>s.toLowerCase().replace(/[’ʼ`´]/g,"'").replace(/\./g,' ').replace(/\s+/g,' ').trim();
+const SHORT={мт:40,мк:41,лк:42,ін:43,флп:50,филп:50,повт:5,втор:5,пс:19,псалом:19,псалми:19,psalm:19,пп:22,mt:40,mk:41,lk:42,jn:43,php:50,phlm:57,'song of solomon':22,'1ін':62,'1 ін':62,'1 jn':62,'об':66};
+function find(s){const m=norm(s).match(/^(\d ?)?([^\d]+?) ?(\d+)?(?: ?[:, ] ?(\d+))?(?: ?[–-].*)?$/);if(!m)return;
+ const n=((m[1]||'').trim()+' '+m[2].trim()).trim(),i=SHORT[n]||[0,1].map(k=>B.findIndex(x=>norm(x[k])==n)+1).find(Boolean)||[0,1].map(k=>B.findIndex(x=>norm(x[k]).startsWith(n))+1).find(Boolean);
+ if(i&&B[i-1][2]=='1'&&m[3]&&!m[4])return[i,1,+m[3]]; // Jude 3 is verse 3
+ const ch=+(m[3]||1);return i&&ch>=1&&ch<=+B[i-1][2]?[i,ch,+(m[4]||0)]:0}
+const rows=(i,n)=>D.chapters[i+'.'+n]||[],vids=(i,n)=>D.videos[i+'.'+n]||[0,0];
+const go=(i,n,x=0)=>{const h='#'+slug(i)+'-'+n+(x?'-'+x:'');if(location.hash==h)hash();else location.hash=h};
+function hash(){const m=location.hash.match(/^#([a-z\d-]*?[a-z])-(\d+)(?:-(\d+))?$/),i=m&&B.findIndex((_,k)=>slug(k+1)==m[1])+1;if(i&&+m[2]>=1&&+m[2]<=+B[i-1][2]){[b,c,v]=[i,+m[2],+(m[3]||0)]}draw()}
+function draw(){const x=t();document.documentElement.lang=L;document.title=x.h1;
+ for(const e of document.querySelectorAll('[data-t]'))e.textContent=x[e.dataset.t];for(const l of['uk','en'])$(l).setAttribute('aria-pressed',l==L);
+ $('q').placeholder=x.ph;$('q').setAttribute('aria-label',x.q);$('key').textContent=x.key;
+ $('parts').innerHTML=PARTS.map(p=>`<div class="part" style="--c:${p[4]}"><h2>${p[L=='uk'?0:1]}</h2><div class="tabs">${B.map((_,k)=>k+1).filter(k=>k>=p[2]&&k<=p[3]).map(k=>`<button type="button" data-b="${k}" aria-pressed="${k==b}">${nm(k)}</button>`).join('')}</div></div>`).join('');
+ for(const a of document.querySelectorAll('.tabs [aria-pressed=true]'))a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-60;
+ $('bk').textContent=nm(b);if(!D)return;
+ $('chs').innerHTML=Array.from({length:+B[b-1][2]},(_,k)=>{const n=k+1,w=rows(b,n).length*3+vids(b,n)[0]+vids(b,n)[1];return `<button type="button" data-c="${n}" class="${w>24?'many':w?'some':''}" aria-pressed="${n==c}" aria-label="${esc(chName(b,n))}">${n}${b==19&&L=='uk'&&oh(n)!=n?` <small>(${oh(n)})</small>`:''}</button>`}).join('');
+ const R=rows(b,c),V=vids(b,c),lib=l=>`${S}/reformed-library/#lang=${l}&book=${b}&ch=${c}`,hit=r=>v&&r[1]&&r[1]<=v&&r[2]>=v;
+ // Ukrainian psalm verses can be one off (Ohienko counts the heading), so they show no verse
+ const verse=r=>!r[1]||b==19&&L=='uk'?'':r[1]==r[2]?`${x.v} ${r[1]}`:r[2]==999?`${x.v} ${r[1]}+`:`${x.vs} ${r[1]}–${r[2]}`;
+ let h=`<h2>${esc(chName(b,c)+(v?':'+v:''))}</h2>`;
+ if(V[0]||V[1])h+=`<div class="vid">${[['uk',V[0],x.vuk],['en',V[1],x.ven]].filter(a=>a[1]).sort((p,q)=>(q[0]==L)-(p[0]==L)).map(a=>`<a href="${esc(lib(a[0]))}">${a[2]} (${a[1]})</a>`).join('')}</div>`;
+ for(const [ks,uk,en] of KIND){const g=R.filter(r=>ks.includes(D.entries[r[0]][0])).sort((p,q)=>hit(q)-hit(p)||q[3]-p[3]||p[1]-q[1]);if(!g.length)continue;
+  h+=`<div class="row${ks[0]=='word'?' words':''}"><h3>${L=='uk'?uk:en}</h3><ul>${g.map(r=>{const e=D.entries[r[0]],note=[verse(r),r[3]?x.main:'',e[0]=='catb'?x.b:e[0]=='catw'?x.w:'',L=='en'&&!e[2]?x.ua:''].filter(Boolean).join(', ');
+   return `<li><a href="${esc(S+e[3])}">${esc(L=='en'&&e[2]||e[1])}</a>${note?`<span${hit(r)?' class="hit"':''}>${esc(note)}</span>`:''}</li>`}).join('')}</ul></div>`}
+ $('res').innerHTML=h+(R.length||V[0]||V[1]?'':`<p style="margin-top:16px">${x.none}</p>`)}
+$('f').onsubmit=e=>{e.preventDefault();const r=find($('q').value||t().ph);$('bad').textContent=r?'':t().bad;if(r){go(...r);$('q').blur();$('res').scrollIntoView()}};
+$('parts').onclick=e=>{const k=+e.target.dataset?.b;if(!k)return;const first=Array.from({length:+B[k-1][2]},(_,i)=>i+1).find(n=>rows(k,n).length)||1;go(k,first);document.querySelector('.chs').scrollIntoView()};
+$('chs').onclick=e=>{const k=+e.target.closest('button')?.dataset.c;if(k){go(b,k);$('res').scrollIntoView()}};
+for(const l of['uk','en'])$(l).onclick=()=>{L=l;$('bad').textContent='';draw()};
+addEventListener('hashchange',hash);draw();
+fetch('passages.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j;hash()}).catch(()=>{$('res').textContent=t().fail});
+}
+</script><script src="/next.js" data-page="bible" defer></script></body></html>

@@ -2,14 +2,16 @@
    1. Adds "Where to go next" to the top of the footer. To change a page's links, edit NEXT below.
    2. Remembers the language the reader picked on one page (localStorage "site-lang": uk, en or zh), so the next page opens in it.
       Each page reads that key itself, before it draws.
-   3. Fills <p data-verse="John 3:16" hidden></p> with links to videos on that chapter. bible/chapters.json is written by tools/connect.py.
+   3. Fills <p data-verse="John 3:16" hidden></p> with links to videos on that chapter and to /bible/. bible/chapters.json is written by tools/connect.py.
    Not on /rezume/ and /dokazy/: they promise to store nothing, so their links are in their own HTML and their language comes in the address (?l=en). */
 {
 const LIB = '/reformed-library/#lang=', lib = q => l => LIB + (l === 'uk' ? 'uk' : 'en') + '&' + q;
 const JOHN = ['Невеликий уривок з Євангелія від Івана й молитви на кожен день', 'A short passage from the Gospel of John and prayers for each day'];
 const SERMON = ['Вірші двома мовами, церковні слова й ідіоми поруч із планом проповіді', 'Verses in two languages, church words and idioms beside a sermon outline', '帮助翻译讲道：经文、教会用词和习语（英文、乌克兰文）'];
 const ASK = ['12 чесних запитань про Бога, війну та церкву', '12 honest questions about God, war and the church', '十二个关于信仰的真实问题'];
+const FIND = ['Уроки, запитання, слова й відео про будь-який розділ Біблії', 'Lessons, questions, words and videos on any Bible chapter'];
 const NAME = {
+  bible: ['/bible/', 'Знайти за уривком Біблії', 'Find by Bible passage'],
   today: ['/today/', 'Слово на сьогодні', 'Today’s reading'],
   growing: ['/growing/', 'Рости у Христі', 'Growing in Christ'],
   pytannia: ['/pytannia/', 'Розмова на кухні', 'Kitchen Talk', '餐桌上的真心话'],
@@ -27,16 +29,17 @@ const NAME = {
 };
 /* page: [where, Ukrainian, English, Chinese, another address]. A line shows only in the languages it has. */
 const NEXT = {
-  today: [['pytannia', ...ASK], ['library', 'Усі відео на Євангеліє від Івана', 'All videos and episodes on the Gospel of John', '', lib('book=43')], ['koly', 'Якщо зараз важко: прості поради й слова, які можна сказати Богові', 'If life is hard right now: simple advice and words to pray, in Ukrainian']],
-  growing: [['today', ...JOHN], ['koly', 'Якщо зараз важко: прості поради й слова, які можна сказати Богові', 'If life is hard right now: simple advice and words to pray, in Ukrainian'], ['church', 'Готові запити до ШІ, якщо ти ведеш групу або навчаєш інших', 'Ready-made AI prompts if you lead a group or teach others']],
-  pytannia: [['library', 'Відео про те, хто такий Ісус', 'Videos on who Jesus is', '', lib('topic=christ')], ['catechism', 'Короткі відповіді про основи віри', 'Short answers about the basics of the faith'], ['students', '', '', '签证、住房、安全和学习'], ['glossary', '', '', '四百个教会常用词，中文、英文、乌克兰文对照']],
+  today: [['pytannia', ...ASK], ['library', 'Усі відео на Євангеліє від Івана', 'All videos and episodes on the Gospel of John', '', lib('book=43')], ['bible', ...FIND], ['koly', 'Якщо зараз важко: прості поради й слова, які можна сказати Богові', 'If life is hard right now: simple advice and words to pray, in Ukrainian']],
+  growing: [['today', ...JOHN], ['bible', ...FIND], ['koly', 'Якщо зараз важко: прості поради й слова, які можна сказати Богові', 'If life is hard right now: simple advice and words to pray, in Ukrainian'], ['church', 'Готові запити до ШІ, якщо ти ведеш групу або навчаєш інших', 'Ready-made AI prompts if you lead a group or teach others']],
+  pytannia: [['bible', ...FIND], ['library', 'Відео про те, хто такий Ісус', 'Videos on who Jesus is', '', lib('topic=christ')], ['catechism', 'Короткі відповіді про основи віри', 'Short answers about the basics of the faith'], ['students', '', '', '签证、住房、安全和学习'], ['glossary', '', '', '四百个教会常用词，中文、英文、乌克兰文对照']],
   koly: [ // Ukrainian only
     ['pytannia', 'Якщо Бог є, чому йде війна? Ще 11 чесних запитань', '', '', '/pytannia/#war'], ['library', 'Відео про страждання', '', '', lib('topic=suffering')], ['dokazy', 'Якщо війна пошкодила чи забрала дім', 'If the war damaged or took your home'], ['rezume', 'Якщо потрібна робота', 'If you need work']],
-  catechism: [['today', ...JOHN], ['church', 'Готові запити до ШІ для уроку, вікторини чи оголошення', 'Ready-made AI prompts for a lesson, a quiz or an announcement']],
-  church: [['interpreter', ...SERMON], ['growing', '12 коротких уроків для тих, хто щойно повірив', '12 short lessons for new believers'], ['rezume', 'Для людей у вашій церкві, які шукають роботу', 'For people in your church who are looking for work']],
-  glossary: [['interpreter', ...SERMON], ['growing', 'Короткі уроки, де пояснено 42 із цих слів', '42 of these words, explained inside short lessons', '', '/growing/#words'], ['chinese', 'Безкоштовний курс китайської', 'A free Chinese course'], ['pytannia', '', '', ASK[2]]],
-  interpreter: [['library', 'Відео на будь-який уривок Біблії українською та англійською', 'Videos on any Bible passage, in Ukrainian and English', '', lib('')], ['catechism', 'Основи віри українською та англійською', 'The basics of the faith in Ukrainian and English'], ['church', 'Готові запити до ШІ для уроку, вікторини чи оголошення', 'Ready-made AI prompts for a lesson, a quiz or an announcement']],
-  library: [['growing', '12 коротких уроків для тих, хто щойно повірив', '12 short lessons for new believers'], ['today', ...JOHN], ['pytannia', ...ASK]],
+  catechism: [['bible', ...FIND], ['today', ...JOHN], ['church', 'Готові запити до ШІ для уроку, вікторини чи оголошення', 'Ready-made AI prompts for a lesson, a quiz or an announcement']],
+  church: [['bible', ...FIND], ['interpreter', ...SERMON], ['growing', '12 коротких уроків для тих, хто щойно повірив', '12 short lessons for new believers'], ['rezume', 'Для людей у вашій церкві, які шукають роботу', 'For people in your church who are looking for work']],
+  glossary: [['interpreter', ...SERMON], ['bible', ...FIND], ['growing', 'Короткі уроки, де пояснено 42 із цих слів', '42 of these words, explained inside short lessons', '', '/growing/#words'], ['chinese', 'Безкоштовний курс китайської', 'A free Chinese course'], ['pytannia', '', '', ASK[2]]],
+  interpreter: [['bible', ...FIND], ['library', 'Відео на будь-який уривок Біблії українською та англійською', 'Videos on any Bible passage, in Ukrainian and English', '', lib('')], ['catechism', 'Основи віри українською та англійською', 'The basics of the faith in Ukrainian and English'], ['church', 'Готові запити до ШІ для уроку, вікторини чи оголошення', 'Ready-made AI prompts for a lesson, a quiz or an announcement']],
+  bible: [['library', 'Відео на будь-який уривок Біблії українською та англійською', 'Videos on any Bible passage, in Ukrainian and English', '', lib('')], ['growing', '12 коротких уроків для тих, хто щойно повірив', '12 short lessons for new believers'], ['today', ...JOHN]],
+  library: [['bible', ...FIND], ['growing', '12 коротких уроків для тих, хто щойно повірив', '12 short lessons for new believers'], ['today', ...JOHN], ['pytannia', ...ASK]],
   books: [['today', ...JOHN], ['english', '', 'A free English course for Ukrainian speakers']],
   english: [['today', 'Короткий уривок з Біблії на кожен день українською та англійською', ''], ['chinese', 'Безкоштовний курс китайської з поясненнями українською', ''], ['rezume', 'Допоможе скласти резюме й підготуватися до співбесіди', '']],
   chinese: [['english', 'Безкоштовний курс англійської від A0 до C2', 'A free English course, explained in Ukrainian'], ['glossary', '400 церковних слів українською, англійською та китайською', '400 church words in English, Ukrainian and Chinese'], ['today', ...JOHN]],
@@ -89,10 +92,11 @@ window.siteVideos = async () => {
   if (!all.length) return;
   try { chapters ||= await fetch('/bible/chapters.json').then(r => (r.ok ? r.json() : {})); } catch { return; }
   for (const el of all) {
-    const m = el.dataset.verse.match(/^(.+) (\d+):/), b = m ? BOOKS.indexOf(m[1].replace('Psalms', 'Psalm').replace('Song of Songs', 'Song of Solomon')) + 1 : 0, n = b && chapters[b + '.' + m[2]];
+    const m = el.dataset.verse.match(/^(.+) (\d+):/), b = m ? BOOKS.indexOf(m[1].replace('Psalms', 'Psalm').replace('Song of Songs', 'Song of Solomon')) + 1 : 0, n = b && (chapters[b + '.' + m[2]] || [0, 0]);
     if (!n || el.firstChild) continue;
     const uk = lang() === 'uk', link = (l, k, t) => (n[k] ? [`<a href="${LIB}${l}&book=${b}&ch=${m[2]}" style="color:inherit">${t}</a> (${n[k]})`] : []);
-    el.innerHTML = (uk ? 'Відео й подкасти про цей розділ Біблії: ' : 'Videos and podcasts on this Bible chapter: ') + [...link('uk', 0, uk ? 'українською' : 'in Ukrainian'), ...link('en', 1, uk ? 'англійською' : 'in English')].join(', ');
+    const videos = n[0] + n[1] ? (uk ? 'Відео й подкасти про цей розділ Біблії: ' : 'Videos and podcasts on this Bible chapter: ') + [...link('uk', 0, uk ? 'українською' : 'in Ukrainian'), ...link('en', 1, uk ? 'англійською' : 'in English')].join(', ') + '. ' : '';
+    el.innerHTML = videos + `<a href="/bible/#${BOOKS[b - 1].replace('Psalm', 'Psalms').replace('Solomon', 'Songs').toLowerCase().replace(/ /g, '-')}-${m[2]}" style="color:inherit">${uk ? 'Усе про цей розділ' : 'Everything on this chapter'}</a>`;
     el.hidden = false;
   }
 };

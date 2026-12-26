@@ -1,0 +1,154 @@
+"""Collect every Bible passage the site uses, chapter by chapter, for bible/index.html.
+
+    python3 tools/passages.py            writes bible/passages.json (needs bible/chapters.json from tools/connect.py)
+
+Verse numbers follow English Bibles. "entries" holds each page once: [kind, Ukrainian title, English title, address].
+"chapters" is {"43.3": [[entry, first verse, last verse, 1 if it is the main reading], ...]}: book 43 is John.
+"""
+import html
+import json
+import re
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+EN = "Genesis,Exodus,Leviticus,Numbers,Deuteronomy,Joshua,Judges,Ruth,1 Samuel,2 Samuel,1 Kings,2 Kings,1 Chronicles,2 Chronicles,Ezra,Nehemiah,Esther,Job,Psalm,Proverbs,Ecclesiastes,Song of Songs,Isaiah,Jeremiah,Lamentations,Ezekiel,Daniel,Hosea,Joel,Amos,Obadiah,Jonah,Micah,Nahum,Habakkuk,Zephaniah,Haggai,Zechariah,Malachi,Matthew,Mark,Luke,John,Acts,Romans,1 Corinthians,2 Corinthians,Galatians,Ephesians,Philippians,Colossians,1 Thessalonians,2 Thessalonians,1 Timothy,2 Timothy,Titus,Philemon,Hebrews,James,1 Peter,2 Peter,1 John,2 John,3 John,Jude,Revelation".split(",")
+OSIS = "Gen Exod Lev Num Deut Josh Judg Ruth 1Sam 2Sam 1Kgs 2Kgs 1Chr 2Chr Ezra Neh Esth Job Ps Prov Eccl Song Isa Jer Lam Ezek Dan Hos Joel Amos Obad Jonah Mic Nah Hab Zeph Hag Zech Mal Matt Mark Luke John Acts Rom 1Cor 2Cor Gal Eph Phil Col 1Thess 2Thess 1Tim 2Tim Titus Phlm Heb Jas 1Pet 2Pet 1John 2John 3John Jude Rev".split()
+UK = "Буття,Вихід,Левит,Числа,Повторення Закону,Ісуса Навина,Суддів,Рут,1 Самуїла,2 Самуїла,1 Царів,2 Царів,1 Хроніки,2 Хроніки,Ездри,Неемії,Естер,Йова,Псалом,Приповісті,Екклезіяста,Пісня над піснями,Ісаї,Єремії,Плач Єремії,Єзекіїля,Даниїла,Осії,Йоіла,Амоса,Овдія,Йони,Михея,Наума,Авакума,Софонії,Огія,Захарія,Малахії,Матвія,Марка,Луки,Івана,Дії,Римлян,1 Коринтян,2 Коринтян,Галатів,Ефесян,Филип’ян,Колосян,1 Солунян,2 Солунян,1 Тимофія,2 Тимофія,Тита,Филимона,Євреїв,Якова,1 Петра,2 Петра,1 Івана,2 Івана,3 Івана,Юди,Об’явлення".split(",")
+BOOK = {n.replace(" ", ""): i for names in (EN, OSIS, UK) for i, n in enumerate(names, 1)}
+BOOK.update({"Psalms": 19, "SongofSolomon": 22})
+NAME = "|".join(sorted((re.escape(n) for n in [*EN, "Psalms", "Song of Solomon", *UK]), key=len, reverse=True))
+RANGE = r"(\d+):(\d+)(?:[–-](?:(\d+):)?(\d+))?"
+REF = re.compile(rf"(?<![\w])({NAME})\s({RANGE}(?:; {RANGE})*)")
+entries, chapters, missed = [], {}, []
+
+
+def read(name):
+    return (ROOT / name).read_text(encoding="utf-8")
+
+
+def text(markup):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", markup))).strip()
+
+
+def refs(s):
+    """[(book, first chapter, first verse, last chapter, last verse)]"""
+    out = []
+    for m in REF.finditer(re.sub(r"[\u00a0\s]+", " ", s)):
+        for c, v, c2, v2 in re.findall(RANGE, m[2]):
+            out.append((BOOK[m[1].replace(" ", "")], int(c), int(v), int(c2 or c), int(v2 or v)))
+    return out
+
+
+def add(kind, uk, en, url, found, main=()):
+    n = len(entries)
+    entries.append([kind, uk, en, url])
+    if not found and not main:
+        missed.append(url)
+    best = {}
+    for ref in [*main, *found]:
+        b, c, v, c2, v2 = ref
+        for ch in range(c, c2 + 1):
+            row = [v if ch == c else 1, v2 if ch == c2 else 999, int(ref in main)]
+            old = best.get((b, ch))
+            if old:
+                row = old if old[2] else [min(old[0], row[0]), old[1] if old[1] == row[1] else max(old[1], row[1]), 0]
+            best[b, ch] = row
+    for (b, ch), row in best.items():
+        chapters.setdefault((b, ch), []).append([n, *row])
+
+
+def today():
+    for n, uk, en in re.findall(r"\{n:(\d+),.*?\nua:\{ref:'([^']+)'.*?\nen:\{ref:'([^']+)'", read("today/index.html"), re.S):
+        titles = [re.search(rf"ref:'{re.escape(r)}',title:'((?:[^'\\]|\\.)*)'", read("today/index.html"))[1].replace("\\'", "’") for r in (uk, en)]
+        add("today", *titles, f"/today/#day-{n}", [], refs(en))
+
+
+def growing():
+    page = read("growing/index.html")
+    data, _ = json.JSONDecoder().raw_decode(page[page.index("const D=") + 8:])
+    for i, l in enumerate(data["L"], 1):
+        add("lesson", l["ua"]["t"], l["en"]["t"], f"/growing/#lesson-{i}", refs(json.dumps(l["en"], ensure_ascii=False)), refs(l["en"]["read"][l["m"]][1]))
+    for i, g in enumerate(data["G"], 1):
+        add("study", g["ua"][0], g["en"][0], f"/growing/#study-{i}", refs(json.dumps([g["en"], g["n"]["also"][0], g["n"]["en"]], ensure_ascii=False)), refs(g["n"]["main"][2]))
+
+
+def talks():
+    for name, attrs, body in re.findall(r'<article id="([\w-]+)" class="talk"([^>]*)>(.*?)</article>', read("pytannia/index.html"), re.S):
+        if "lang=" in attrs:   # the Chinese set has its own twin of each question
+            continue
+        title = re.search(r"<h2[^>]*>(.*?)</h2>", body, re.S)[1]
+        uk, en = (text(re.search(rf'<span lang="{l}">(.*?)</span>', title, re.S)[1]) for l in ("uk", "en"))
+        add("talk", uk, en, f"/pytannia/#{name}", refs(" ".join(text(p) for p in re.findall(r'<(?:p|cite|span)[^>]* lang="en"[^>]*>(.*?)</(?:p|cite|span)>', body, re.S))))
+
+
+def psalm(b, c, v, c2, v2):
+    """Ohienko's psalm numbers to English ones. The verse can be one off because he counts the heading, so only the chapter is kept."""
+    if b != 19 or c < 10 or c > 146:
+        return b, c, v, c2, v2
+    return b, c + 1, 0, c + 1, 0
+
+
+def grief():
+    for name, body in re.findall(r'<article id="(\w+)" class="room">(.*?)</article>', read("koly/index.html"), re.S):
+        add("grief", text(re.search(r"<h2[^>]*>(.*?)</h2>", body, re.S)[1]), "", f"/koly/#{name}", [psalm(*r) for r in refs(text(body))])
+
+
+def catechisms():
+    for letter, file in (("w", "westminster-shorter-catechism"), ("b", "baptist-catechism-1695")):
+        for q in json.loads(read(f"catechism/{file}.uk.json"))["questions"]:
+            if q.get("same_as_wsc"):
+                continue
+            found = []
+            for proof in (p["osis"] for s in q["segments"] for p in s["proofs"]):
+                a, _, z = proof.partition("-")
+                b, c, v = (a.split(".") + ["1", "0"])[:3]
+                _, c2, v2 = (z.split(".") + ["1", "0"])[:3] if z else (b, c, v)
+                found.append((BOOK[b], int(c), int(v), int(c2), int(v2)))
+            add("cat" + letter, f"{q['number']}. {q['question']}", f"{q['number']}. {q['question_en']}", f"/catechism/#{letter}{q['number']}", found)
+
+
+def words():
+    for t in json.loads(read("glossary/glossary.json"))["terms"]:
+        if t["verse"]:
+            b, _, cv = t["verse"].rpartition(" ")
+            c, v = map(int, re.match(r"(\d+):(\d+)", cv).groups())
+            add("word", t["uk"], t["en"], f"/glossary/#{t['id']}", [(BOOK[b.replace(" ", "")], c, v, c, v)])
+
+
+def courses():
+    verses = json.loads(read("english/course/verses.json"))
+    for level in "a0 a1 a2 b1 b2 c1 c2".split():
+        path = ROOT / f"english/course/{level}.txt"
+        unit = title = ""
+        for line in path.read_text(encoding="utf-8").splitlines() if path.exists() else []:
+            if line.startswith("=== "):
+                unit = line[4:].split("|")[0].strip()
+            elif line.startswith("read:"):
+                title = [x.strip() for x in line[5:].split("|")]
+            elif line.startswith("verse:"):
+                add("english", f"{title[1]} ({level.upper()})", f"{title[0]} ({level.upper()})", f"/english/{level}/unit-{unit}.html", refs(verses[line[6:].strip()]["en_ref"]))
+    for l in json.loads(read("chinese/data/index.json")):
+        body = json.loads(read(f"chinese/data/{l['lv'].lower()}.json"))[l["id"]]
+        add("chinese", f"{l['uk']} ({l['lv']})", f"{l['en']} ({l['lv']})", f"/chinese/#{l['id']}", refs(body["b"]["re"]))
+
+
+def main():
+    for job in (today, growing, talks, grief, catechisms, words, courses):
+        job()
+    kinds = {}
+    for e in entries:
+        kinds[e[0]] = kinds.get(e[0], 0) + 1
+    least = dict(today=1, lesson=12, study=9, talk=12, grief=10, catw=100, catb=20, word=300, english=40, chinese=70)
+    short = [k for k, n in least.items() if kinds.get(k, 0) < n]
+    if short:   # a page was rebuilt and can't be read any more
+        sys.exit(f"Too few passages found for: {', '.join(short)}. Nothing was changed.")
+    out = {"entries": entries, "chapters": {f"{b}.{c}": rows for (b, c), rows in sorted(chapters.items())}, "videos": json.loads(read("bible/chapters.json"))}
+    (ROOT / "bible/passages.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    print(kinds, f"{len(chapters)} chapters")
+    if missed:
+        print("No passage found in:", ", ".join(missed))
+
+
+if __name__ == "__main__":
+    main()

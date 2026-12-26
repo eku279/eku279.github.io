@@ -17,7 +17,7 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 | `dokazy` | Evidence folder: claims to the Register of Damage for Ukraine (draft, not checked by a lawyer) |
 | `books` | Bible picture books |
 | `odesa` | Guides to Odesa: for Chinese music students, and for Ukrainians from other regions |
-| `bible` | How many videos each Bible chapter has, for the courses |
+| `bible` | Find by Bible passage: everything on the site about a chapter |
 | `tools` | Scripts that GitHub runs every Monday |
 
 `tools/connect.py` links the catechism, the daily reading and the two courses to videos in the [Reformed Library](https://github.com/eku279/reformed-library). To change which videos stand under a catechism question, edit `catechism/videos-map.json`. `tools/check_links.py` looks for broken links.
@@ -29,6 +29,7 @@ Almost every page ends with `<script src="/next.js" data-page="..." defer></scri
 - **Where to go next:** `next.js` writes this block at the top of the footer. Its links are in one list, `NEXT`.
 - **Language:** a choice made on one page is saved as `site-lang` (`uk`, `en` or `zh`), and the other pages read it before they draw.
 - **Bible chapters:** `<p data-verse="John 3:16" hidden></p>` turns into links to videos on that chapter.
+- **Bible passages:** `tools/passages.py` reads the references on every page and writes `bible/passages.json` for the passage page. Run it after adding lessons, or leave it to the Monday check.
 - **Words:** `glossary/glossary.json` is the one word list. After changing it, run `python3 tools/words.py`. That updates the glossary page, the table files and the interpreter's helper, and checks the words in Growing in Christ.
 - The résumé helper and the evidence folder promise to store nothing, so they don't load `next.js`: their links are in their own HTML, and `?l=en` opens them in English.
 - Those two and the Odesa guide link only to practical pages, not to Bible pages.
