@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="uk" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Помічник перекладача проповіді</title>
+<meta name="claude:search" content="Sermon interpreter's helper for English and Ukrainian. Paste a sermon outline and get a two-column sheet with Bible verses in both languages, Ukrainian psalm numbers, church words, hard idioms, names and numbers, plus room for notes. A teal and white working tool, like a glossary and cue sheet for church interpreters.">
+<meta name="description" content="Вставте план проповіді й отримайте аркуш для перекладача: вірші двома мовами, церковні слова, ідіоми, імена й числа. Безкоштовно.">
+<meta property="og:title" content="Помічник перекладача проповіді">
+<meta property="og:description" content="Вставте план проповіді, і поруч із кожним рядком з’являться вірші двома мовами, церковні слова, ідіоми, імена й числа. Безкоштовно.">
+<meta property="og:url" content="https://eku279.github.io/interpreter/">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;600&family=Piazzolla:opsz,wght@8..30,500;8..30,700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b2226);--ink:light-dark(#12282c,#e6f1ef);--deep:#0c4a50;--soft:light-dark(#e8f3f0,#123237);--line:light-dark(#b9d2cd,#2c545a);--quiet:light-dark(#4a6266,#a9c2c1);--link:light-dark(#0c5a62,#8fd6d0);--mark:light-dark(#ffd8c7,#7a3a22);--field:light-dark(#fff,#0b2226);--serif:Piazzolla,Georgia,serif;--k:1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Commissioner,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--link)}button,input,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer}[hidden]{display:none!important}
+:focus-visible{outline:3px solid #f08a5d;outline-offset:2px}
+.in{max-width:1180px;margin:auto;padding:0 max(4vw,16px)}
+h1{font:700 clamp(32px,5.4vw,52px)/1.05 var(--serif);margin:0;text-wrap:balance}
+.b{min-height:44px;border:1px solid var(--line);background:var(--field);border-radius:8px;padding:0 14px}
+.b:hover{background:var(--soft)}.b[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--deep);color:#fff;padding:26px 0 28px}
+.top{display:flex;gap:16px;justify-content:space-between;align-items:start;flex-wrap:wrap}
+.top>div:first-child{flex:1 1 420px}
+header p{max-width:60ch;margin:12px 0 0;font-size:18px}
+.lang{display:flex;gap:4px}.lang button{border:0;background:none;color:#fff;min-height:44px;padding:0 12px;border-radius:8px}
+.lang [aria-pressed=true]{background:#fff;color:#0c4a50;font-weight:600}
+.entry{margin-top:22px}.entry label{display:block;font-weight:600;margin:0 0 6px}
+#text{display:block;width:100%;height:230px;resize:vertical;border:0;border-radius:8px;padding:14px 16px;background:#fff;color:#12282c;font-size:17px;line-height:1.5}
+#text::placeholder{color:#52696d}
+.acts{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:12px}
+.acts button{min-height:44px;border:1px solid #6fa3a6;background:none;color:#fff;border-radius:8px;padding:0 14px}
+.acts button:hover{background:#17606a}.acts span{font-size:15px;color:#d3e7e5}
+.draft{background:var(--mark);padding:12px 0}.draft p{margin:0;max-width:92ch}
+</style>
+<header><div class="in">
+<div class="top"><div><h1 data-t="h1">Помічник перекладача проповіді</h1>
+<p data-t="lead">Вставте план проповіді англійською або українською. Поруч із кожним рядком з’являться вірші двома мовами, церковні слова, ідіоми, імена й числа.</p></div>
+<div class="lang" role="group" aria-label="Мова / Language"><button id="l-uk" type="button">Українська</button><button id="l-en" type="button">English</button></div></div>
+<div class="entry"><label for="text" data-t="label">План проповіді</label>
+<textarea id="text" spellcheck="false"></textarea>
+<div class="acts"><button id="s-en" type="button" data-t="sen">Приклад англійською</button><button id="s-uk" type="button" data-t="suk">Приклад українською</button><button id="clear" type="button" data-t="clear">Очистити</button><button id="undo" type="button" data-t="undo" hidden>Повернути мій текст</button><span id="say" role="status"></span></div></div>
+</div></header>
+<div class="draft"><div class="in"><p data-t="draft">Чернетка. Слова, ідіоми й поради написав ШІ й перевірив інший ШІ. Пастори й носії мови їх ще не перевіряли, тому перегляньте аркуш до служіння.</p></div></div>
+<style>
+.bar{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 0}
+.bar .in{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}.grp{display:flex;gap:4px;flex-wrap:wrap}.sp{flex:1}
+.bar .b{padding:0 12px;font-size:16px}
+#sheet{font-size:calc(17px*var(--k));padding-top:10px;padding-bottom:48px}
+.row{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:8px 34px;padding:18px 0;border-bottom:1px solid var(--line)}
+.say{font:500 1.22em/1.42 var(--serif);margin:0;overflow-wrap:anywhere}
+.row.plain{padding:12px 0}.row.head .say{font-weight:700;font-size:1.42em;line-height:1.2}
+.say u{text-decoration:none;border-bottom:2px solid var(--link)}.say mark{background:var(--soft);color:inherit;border-radius:3px}.say mark.i{background:var(--mark)}
+.v{display:grid;grid-template-columns:1fr 1fr;gap:4px 22px;background:var(--soft);border-radius:8px;padding:12px 14px;margin:0 0 10px}
+.v p{margin:0;white-space:pre-line}.v b{font:700 1.08em/1.25 var(--serif);display:block;margin-bottom:3px}
+.v small,.w small{font-size:max(13px,.84em);color:var(--quiet);display:block}
+.v sup{font-size:.68em;color:var(--quiet);margin-right:2px;line-height:0}
+.v .f{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 18px;align-items:center}
+.lk{border:0;background:none;color:var(--link);text-decoration:underline;padding:0;min-height:44px;font-size:max(14px,.88em);display:inline-flex;align-items:center}
+.v textarea,.nt{width:100%;border:1px solid var(--line);border-radius:6px;background:var(--field);padding:8px 10px;font-size:max(16px,1em);resize:vertical;field-sizing:content;min-height:44px}
+.v.again{display:block;padding:8px 14px}.v.again b{display:inline;margin:0}
+.w{margin:0 0 9px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:0 16px;align-items:baseline}
+.w>b{font-weight:600;overflow-wrap:anywhere}.w>span strong{font:700 1.1em/1.25 var(--serif)}
+.w.i>b{background:var(--mark);border-radius:3px;padding:0 5px;justify-self:start}
+.nt{margin-top:2px;border-width:0 0 1px;border-style:dashed;border-radius:0;background:none;padding-left:0}.nt::placeholder{color:var(--quiet)}
+#lists h2{font:700 1.5em/1.2 var(--serif);margin:28px 0 12px}
+.none{color:var(--quiet);max-width:60ch}
+@media(max-width:760px){.row{grid-template-columns:1fr}.bar{position:static}#text{height:200px}}
+@media(max-width:480px){.v{grid-template-columns:1fr;gap:10px}.w{grid-template-columns:1fr}}
+body.only header,body.only .draft,body.only footer{display:none}body.only .bar{position:sticky}
+</style>
+<div class="bar"><div class="in">
+<div class="grp" role="group" aria-label="view"><button class="b" id="v-order" type="button" data-t="vorder">За планом</button><button class="b" id="v-lists" type="button" data-t="vlists">Списками</button></div>
+<div class="grp" role="group" aria-label="words"><button class="b" id="w-hard" type="button" data-t="whard">Складні слова</button><button class="b" id="w-all" type="button" data-t="wall">Усі слова</button></div>
+<label id="psw" hidden><span data-t="psn">Псалми в українському тексті:</span> <select class="b" id="ps"><option value="oh" data-t="psoh">перший номер, 89 (90)</option><option value="en" data-t="psen">як в англійських Бібліях, 90</option></select></label>
+<span class="sp"></span>
+<div class="grp"><button class="b" id="minus" type="button" aria-label="A−">A−</button><button class="b" id="plus" type="button" aria-label="A+">A+</button><button class="b" id="only" type="button" data-t="only">Тільки аркуш</button><button class="b" id="copy" type="button" data-t="copy">Копіювати</button><button class="b" id="print" type="button" data-t="print">Друкувати</button></div>
+</div></div>
+<main class="in" id="sheet"><p class="none" data-t="wait">Завантажую слова й вірші…</p></main>
+<style>
+footer{background:var(--soft);padding:32px 0 48px}footer h2{font:700 25px/1.2 var(--serif);margin:0 0 8px}
+.foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 44px}footer p{margin:8px 0 0}
+@media print{:root,:root[data-theme]{color-scheme:light}header,.draft,.bar,footer,.f,.nt:placeholder-shown{display:none!important}body{font-size:10.5pt}#sheet{font-size:10.5pt;padding:0;max-width:none}.row{grid-template-columns:4fr 7fr;gap:4px 16px;padding:4pt 0}.keep{break-inside:avoid}.say,.w{break-inside:avoid}.row.head{break-after:avoid}.v textarea{height:auto;font-size:10.5pt;background:none;resize:none}.nt{resize:none}.v small,.w small{font-size:9pt}.w{line-height:1.35}.v.again{border:0;padding:0;background:none}.v p{white-space:normal}.w{margin:0 0 4pt}.v{grid-template-columns:1fr 1fr;border:1px solid #b9d2cd;break-inside:avoid;padding:6pt 8pt}.v textarea,.nt{border:0;padding:0}.v textarea:placeholder-shown{display:none}.w{grid-template-columns:2fr 3fr}@page{margin:14mm}}
+</style>
+<footer><div class="in foot">
+<div><h2 data-t="f1h">Що вміє сторінка</h2><p data-t="f1a">Знаходить посилання на вірші (Rom 5:12, Пс. 89:12) і короткі посилання (v. 12, в. 12). Короткі посилання стосуються першого уривка, згаданого в плані.</p><p data-t="f1b">Показує обидва номери псалма. Огієнко ставить над псалмом два номери, наприклад 89 (90), а онлайн часто лише другий.</p><p data-t="f1c">Не перекладає саму проповідь. Перекладач робить це сам і може записати свій варіант під рядком.</p></div>
+<div><h2 data-t="f2h">Чого в ній немає</h2><p data-t="f2a">Українською тут є Новий Заповіт і Псалми. Для решти Старого Заповіту вставте вірш зі своєї Біблії, і він залишиться на аркуші.</p><p data-t="f2b">Текст проповіді й нотатки зберігаються лише в цьому браузері й нікуди не надсилаються.</p></div>
+<div><h2 data-t="f3h">Джерела</h2><p>Berean Standard Bible (<span data-t="pd">суспільне надбання</span>).</p><p>Новий Завіт і Книга Псалмів, Бібліка® Відкрита Новий Переклад Українською™ © 2022 Biblica, Inc. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. <a href="https://open.bible/">open.bible</a></p><p><span data-t="src">Слова:</span> <a href="https://eku279.github.io/glossary/" data-t="gl">Церковний словник</a>. Edison Wu, <a href="https://www.instagram.com/edi2730/">@edi2730</a></p></div>
+</div></footer>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),nz=s=>s.replace(/[’ʼ`‘]/g,"'").replace(/[“”„]/g,'"').replace(/\u00a0/g,' ');
+const TX={uk:{},en:{h1:'Sermon interpreter’s helper',lead:'Paste a sermon outline in English or Ukrainian. Beside each line you get the verses in both languages, church words, idioms, names and numbers.',label:'Sermon outline',sen:'English sample',suk:'Ukrainian sample',clear:'Clear',undo:'Bring back my text',draft:'Draft. The words, idioms and tips were written by AI and reviewed by a second AI. No pastor or native speaker has checked them yet, so read the sheet through before the service.',vorder:'In sermon order',vlists:'As lists',whard:'Tricky words',wall:'All words',psn:'Psalms in the Ukrainian text:',psoh:'first number, 89 (90)',psen:'as in English Bibles, 90',only:'Sheet only',copy:'Copy',print:'Print',wait:'Loading the words and verses…',f1h:'What the page does',f1a:'It finds verse references (Rom 5:12, Пс. 89:12) and short ones (v. 12, в. 12). Short ones belong to the first passage named in the outline.',f1b:'It gives both psalm numbers. Ohienko puts two numbers above a psalm, such as 89 (90). Online you often see only the second.',f1c:'It does not translate the sermon. The interpreter does that, and can write a version under any line.',f2h:'What it does not have',f2a:'The Ukrainian text covers the New Testament and Psalms. For the rest of the Old Testament, paste the verse from your own Bible and it stays in the sheet.',f2b:'The sermon and your notes are kept only in this browser. They are not sent anywhere.',f3h:'Sources',pd:'public domain',src:'Words:',gl:'Church glossary'}};
+document.querySelectorAll('[data-t]').forEach(e=>TX.uk[e.dataset.t]=e.textContent);
+const D={uk:{note:'Мій переклад або нотатка',own:'Вставити текст зі своєї Біблії',back:'Повернути текст сторінки',paste:'Цього вірша тут немає. Вставте його зі своєї Біблії.',mine:'вставлений текст',above:'текст вище',show:'Показати вірші',hide:'Сховати вірші',bg:'Відкрити переклад Огієнка (Bible Gateway)',diff:'У деяких Бібліях номери віршів у цьому розділі інші. Перевірте у своїй.',openno:'у цьому перекладі',V:'Вірші',I:'Вирази',W:'Слова',N:'Імена',Q:'Числа',empty:'Вставте план проповіді вгорі або відкрийте приклад.',nolist:'У цьому тексті сторінка нічого не знайшла.',copied:'Скопійовано',nocopy:'Не вдалося скопіювати. Виділіть текст аркуша й скопіюйте вручну.',saved:'Зберігається в цьому браузері',fail:'Не вдалося завантажити дані. Оновіть сторінку.',also:'також',verb:'дієслово',nov:'Такого вірша немає. Перевірте посилання.',sample:'Це приклад, написаний для цієї сторінки.'},
+en:{note:'My translation or note',own:'Paste the text from my own Bible',back:'Go back to the page’s text',paste:'This verse is not here in Ukrainian. Paste it from your own Bible.',mine:'pasted text',above:'text above',show:'Show the verses',hide:'Hide the verses',bg:'Open in Ohienko (Bible Gateway)',diff:'Some Bibles number the verses in this chapter differently. Check yours.',openno:'in this translation',V:'Verses',I:'Expressions',W:'Words',N:'Names',Q:'Numbers',empty:'Paste a sermon outline above, or open a sample.',nolist:'The page found nothing in this text.',copied:'Copied',nocopy:'Could not copy. Select the sheet and copy it by hand.',saved:'Kept in this browser',fail:'The data did not load. Please refresh the page.',also:'also',verb:'verb',nov:'There is no such verse. Check the reference.',sample:'This is a sample, written for this page.'}};
+const SAMPLE={en:`Teach us to number our days
+Psalm 90:1–17
+
+1. God is our home (v. 1)
+Moses starts with God, not with death. The mountains look old, but God was there first (v. 2).
+Kings can lose a throne in one night. God has been a dwelling place for His people in every generation.
+
+2. We are dust (vv. 3–6)
+At the end of the day, we all live as if we had a thousand years. We keep putting it off.
+An average life of 73 years is about 26,660 days.
+
+3. Sin is the reason (vv. 7–8)
+We would rather turn a blind eye to this. But death is God’s judgment on sin (Rom 5:12). To dust we return (Gen 3:19).
+
+4. Teach us (v. 12)
+This prayer is a wake-up call. “What will be, will be” is fatalism. Moses asks God for a heart of wisdom.
+
+5. Satisfy us (vv. 14, 17)
+God’s lovingkindness can fill a short life. The wages of sin is death, but God gives eternal life in Christ (Rom 6:23).
+Share the gospel this week, even if you get cold feet. Work done for the Lord is not in vain (1 Cor 15:58).`,
+uk:`Не опускаймо рук
+Гал. 6:7–10
+
+1. Бог бачить (в. 7)
+Що посієш, те й пожнеш. Павло пише це церквам, які втомилися.
+Дехто каже: «Моя хата скраю». Але священник і левит теж пройшли повз (Лк. 10:31–32).
+
+2. Сіймо для Духа (в. 8)
+Благодать не купують. Вічне життя — це дар (Рим. 6:23).
+Господь — мій Пастир (Пс. 22:1), тому навіть у глухому куті ми не самі.
+
+3. Не втомлюймося (в. 9)
+Іноді хочеться опустити руки. У нашому місті 1 000 000 людей, і кожен із них — наш ближній.`};
+/* books: code, English names, Ukrainian name, Ukrainian short forms */
+const BK=`GEN|Genesis|Gen,Gn|Буття|Бут
+EXO|Exodus|Exod,Ex|Вихід|Вих
+LEV|Leviticus|Lev|Левит|Лев
+NUM|Numbers|Num|Числа|Числ,Чис
+DEU|Deuteronomy|Deut,Dt|Повторення Закону|Повт,Втор,Второзаконня
+JOS|Joshua|Josh|Ісус Навин|Ісуса Навина,Іс Нав,Нав
+JDG|Judges|Judg|Книга Суддів|Судді,Суддів,Суд
+RUT|Ruth||Рут|
+1SA|1 Samuel|1 Sam|1 Самуїлова|1 Сам
+2SA|2 Samuel|2 Sam|2 Самуїлова|2 Сам
+1KI|1 Kings|1 Kgs,1 Ki|1 Царів|1 Цар
+2KI|2 Kings|2 Kgs,2 Ki|2 Царів|2 Цар
+1CH|1 Chronicles|1 Chron,1 Chr|1 Хроніки|1 Хронік,1 Хрон,1 Хр
+2CH|2 Chronicles|2 Chron,2 Chr|2 Хроніки|2 Хронік,2 Хрон,2 Хр
+EZR|Ezra||Ездра|Ездри,Езд
+NEH|Nehemiah|Neh|Неемія|Неемії,Неєм,Неем
+EST|Esther|Esth|Естер|Ест
+JOB|Job||Йов|Йова
+PSA|Psalm|Psalms,Pss,Ps,Psa|Псалом|Псалми,Псалма,Псалмі,Псал,Пс
+PRO|Proverbs|Prov|Приповісті|Приповістей,Прип,Притчі,Притч
+ECC|Ecclesiastes|Eccles,Eccl|Екклезіяст|Екклезіаста,Екл,Еккл
+SNG|Song of Songs|Song of Solomon,Song|Пісня над піснями|Пісн
+ISA|Isaiah|Isa|Ісая|Ісаї,Іса,Іс
+JER|Jeremiah|Jer|Єремія|Єремії,Єрем,Єр
+LAM|Lamentations|Lam|Плач Єремії|Плач
+EZK|Ezekiel|Ezek|Єзекіїль|Єзекіїля,Єзек,Єз
+DAN|Daniel|Dan|Даниїл|Даниїла,Дан
+HOS|Hosea|Hos|Осія|Осії,Ос
+JOL|Joel||Йоїл|Йоїла
+AMO|Amos||Амос|Амоса,Ам
+OBA|Obadiah|Obad|Овдій|Овд,Авд
+JON|Jonah|Jon|Йона|Йони
+MIC|Micah|Mic|Михей|Михея,Мих
+NAM|Nahum|Nah|Наум|Наума
+HAB|Habakkuk|Hab|Авакум|Авакума,Авак,Ав
+ZEP|Zephaniah|Zeph|Софонія|Софонії,Соф
+HAG|Haggai|Hag|Огій|Огія,Ог
+ZEC|Zechariah|Zech|Захарія|Захарії,Зах
+MAL|Malachi|Mal|Малахія|Малахії,Мал
+MAT|Matthew|Matt,Mt|Від Матвія|Матвія,Матв,Мат,Мт
+MRK|Mark|Mk|Від Марка|Марка,Мар,Мк
+LUK|Luke|Lk|Від Луки|Луки,Лук,Лк
+JHN|John|Jn|Від Івана|Івана,Іван,Ів,Ін,Йн
+ACT|Acts||Дії|Дій
+ROM|Romans|Rom|До римлян|Римлян,Рим
+1CO|1 Corinthians|1 Cor|1 до коринтян|1 Коринтян,1 Кор
+2CO|2 Corinthians|2 Cor|2 до коринтян|2 Коринтян,2 Кор
+GAL|Galatians|Gal|До галатів|Галатів,Гал
+EPH|Ephesians|Eph|До ефесян|Ефесян,Еф
+PHP|Philippians|Phil|До филип’ян|Филип’ян,Флп,Фил
+COL|Colossians|Col|До колосян|Колосян,Кол
+1TH|1 Thessalonians|1 Thess,1 Th|1 до солунян|1 Солунян,1 Сол,1 Фес
+2TH|2 Thessalonians|2 Thess,2 Th|2 до солунян|2 Солунян,2 Сол,2 Фес
+1TI|1 Timothy|1 Tim|1 до Тимофія|1 Тимофія,1 Тим
+2TI|2 Timothy|2 Tim|2 до Тимофія|2 Тимофія,2 Тим
+TIT|Titus||До Тита|Тита,Тит
+PHM|Philemon|Phlm,Philem|До Филимона|Филимона,Флм,Филим
+HEB|Hebrews|Heb|До євреїв|Євреїв,Євр
+JAS|James|Jas|Якова|Як
+1PE|1 Peter|1 Pet|1 Петра|1 Петр,1 Пет
+2PE|2 Peter|2 Pet|2 Петра|2 Петр,2 Пет
+1JN|1 John|1 Jn|1 Івана|1 Ів,1 Ін
+2JN|2 John|2 Jn|2 Івана|2 Ів,2 Ін
+3JN|3 John|3 Jn|3 Івана|3 Ів,3 Ін
+JUD|Jude||Юди|
+REV|Revelation|Rev|Об’явлення|Об’яв,Об,Одкр`.split('\n').map(l=>{const [c,e,ea,u,ua]=l.split('|');return{c,e,u,en:[e,...ea.split(',')].filter(Boolean),uk:[u,...ua.split(',')].filter(Boolean)}});
+const byC={},look={en:{},uk:{}};BK.forEach(b=>{byC[b.c]=b;for(const l of['en','uk'])b[l].forEach(n=>look[l][nz(n).toLowerCase()]=b)});
+const alt=l=>Object.keys(look[l]).sort((a,b)=>b.length-a.length).map(s=>s.replace(/ /g,'\\s?')).join('|');
+const VS='\\d{1,3}(?:\\s?:\\s?\\d{1,3}(?:\\s?[–—-]\\s?\\d{1,3}(?::\\d{1,3})?)?(?:,\\s?\\d{1,3}(?!\\d|:)(?:\\s?[–-]\\s?\\d{1,3})?)*)?';
+const RX={en:new RegExp(`(?<![A-Za-z])(${alt('en')})\\.?\\s?(${VS}(?:;\\s?\\d{1,3}:\\d[\\d–,: -]*\\d|;\\s?\\d{1,3}:\\d+)*)`,'gi'),uk:new RegExp(`(?<![А-Яа-яІіЇїЄєҐґ'])(${alt('uk')})\\.?\\s?(${VS}(?:;\\s?\\d{1,3}:\\d[\\d–,: -]*\\d|;\\s?\\d{1,3}:\\d+)*)`,'gi')};
+const RL={en:/(?<![A-Za-z])(?:verses?|vv?)\.?\s?(\d{1,3}(?:\s?[–-]\s?\d{1,3})?(?:(?:,|,? and)\s?\d{1,3}(?!\d|:)(?:\s?[–-]\s?\d{1,3})?)*)/gi,uk:/(?<![А-Яа-яІіЇїЄєҐґ'])(?:вірш(?:і|а|ів|ах|ем|ами)?|вв?)\.?\s?(\d{1,3}(?:\s?[–-]\s?\d{1,3})?(?:(?:,| і| й| та)\s?\d{1,3}(?!\d|:)(?:\s?[–-]\s?\d{1,3})?)*)/gi};
+let W,EN={},UK={},rev={},S={lang:'',text:null,view:'order',words:'hard',ps:'oh',k:1,own:{},notes:{},open:{}},old=null;
+const load=()=>{try{return JSON.parse(localStorage.getItem('interp1')||'{}')}catch(e){return{}}},save=()=>{try{localStorage.setItem('interp1',JSON.stringify(S))}catch(e){}};
+const getJ=async p=>{const r=await fetch(p);if(!r.ok)throw Error(p);return r.json()};
+const PF={},part=(l,c)=>{const i=BK.findIndex(b=>b.c==c),n=l+'-'+(c=='PSA'?'psalms':i<5?'law':i<17?'history':i<22?'wisdom':i<39?'prophets':i<44?'gospels':'letters');return PF[n]??=getJ(`bible/${n}.json`)};
+const book=async(l,c)=>{const s=l=='en'?EN:UK;if(c in s)return s[c];if(l=='uk'&&!(c=='PSA'||BK.findIndex(b=>b.c==c)>38))return s[c]=null;Object.assign(s,await part(l,c));if(l=='uk'&&c=='PSA'){const m=s[c];for(const k in m.map){const o=m.oh[k]?[m.oh[k]]:m.map[k];o.forEach(x=>rev[x]??=k)}}return s[c]};
+/* ----- references: always kept in English numbering ----- */
+const lastV=(b,c)=>{const o=EN[b]?.v[c];return o?Math.max(...Object.keys(o)):0};
+function expand(b,spec,sys){ // -> {list:[[c,v]],whole}
+ const out=[];let c=0,whole=false;
+ spec.replace(/\s/g,'').replace(/[—–]/g,'-').split(';').forEach(part=>{
+  const m=part.match(/^(\d+)(?::(.*))?$/);if(!m)return;c=+m[1];
+  if(m[2]==null){whole=true;for(let v=1,n=sys=='oh'?200:lastV(b,c);v<=n;v++)out.push([c,v]);return}
+  m[2].split(',').forEach(r=>{const x=r.match(/^(\d+)(?:-(\d+)(?::(\d+))?)?$/);if(!x)return;let a=+x[1];
+   if(x[3]){const c2=+x[2];for(let q=c;q<=c2&&q-c<4;q++)for(let v=q==c?a:1,n=q==c2?+x[3]:lastV(b,q);v<=n;v++)out.push([q,v])}
+   else for(let v=a,n=x[2]?Math.min(+x[2],a+200):a;v<=n;v++)out.push([c,v])})});
+ let l=out;if(sys=='oh'&&b=='PSA'){const seen={};l=out.map(([c,v])=>rev[c+':'+v]||(v==1||v==2?rev[c+':'+(v+1)]||rev[c+':'+(v+2)]:'')).filter(k=>k&&!seen[k]&&(seen[k]=1)).map(k=>k.split(':').map(Number))}
+ l=l.filter(([c,v])=>EN[b]?.v[c]?.[v]!=null||(b!='PSA'&&UK[b]?.v[c]?.[v]!=null));
+ return{b,list:l,whole}}
+const comp=ks=>{const o=[];let pc=0;ks.forEach(k=>{const [c,v]=k.split(':').map(Number),t=o[o.length-1];if(t&&t.c==c&&v==t.z)return;if(t&&t.c==c&&v==t.z+1)t.z=v;else o.push({c,a:v,z:v})});return o.map(r=>{const s=(r.c==pc?'':(pc?'; ':'')+r.c+':');const j=r.c==pc?', ':'';pc=r.c;return j+s+(r.a==r.z?r.a:r.a+'–'+r.z)}).join('')};
+const uniq=a=>[...new Set(a)];
+const ukKeys=(r,open)=>uniq(r.list.flatMap(([c,v])=>{const k=c+':'+v;if(r.b!='PSA')return[k];const m=UK.PSA;return !open&&m.oh[k]?[m.oh[k]]:m.map[k]||[k]}));
+const names=r=>{const e=r.list.map(x=>x.join(':')),f=r.whole&&uniq(r.list.map(x=>x[0])).length==1;const uo=ukKeys(r),wh=k=>uniq(k.map(x=>x.split(':')[0])).join('–');const ec=uniq(r.list.map(x=>x[0])),uc=uniq(uo.map(x=>x.split(':')[0])),two=r.b=='PSA'&&ec.length==1&&uc.length==1&&ec[0]!=uc[0];return{en:byC[r.b].e+' '+(f?r.list[0][0]:comp(e)),uk:byC[r.b].u+' '+(two?(f?wh(uo):comp(uo)).replace(/^\d+/,m=>m+' ('+ec[0]+')'):f?wh(uo):comp(uo)),open:f?wh(ukKeys(r,1)):comp(ukKeys(r,1)),oh:f?wh(uo):comp(uo),e:comp(e)}};
+/* ----- numbers ----- */
+const pl=(n,a,b,c)=>!Number.isInteger(n)?b.replace(/и$/,'а').replace(/і$/,'і'):(n%10==1&&n%100!=11?a:n%10>1&&n%10<5&&(n%100<12||n%100>14)?b:c);
+const fU=n=>{const [a,b]=String(n).split('.');return(a.length>4?a.replace(/\B(?=(\d{3})+$)/g,'\u00a0'):a)+(b?','+b:'')},fE=n=>{const [a,b]=String(n).split('.');return a.replace(/\B(?=(\d{3})+$)/g,',')+(b?'.'+b:'')};
+const rd=x=>x>=100?Math.round(x):Math.round(x*10)/10;
+const UN=[[/^miles?/i,n=>[rd(n*1.609),'км']],[/^(feet|foot|ft)\b/i,n=>[rd(n*.3048),'м']],[/^inch(es)?/i,n=>[rd(n*2.54),'см']],[/^(pounds?|lbs?)\b/i,n=>[rd(n*.4536),'кг']],[/^(degrees )?(f\b|fahrenheit)/i,n=>[Math.round((n-32)/1.8),'°C']],[/^acres?/i,n=>[rd(n*.4047),'га']],[/^gallons?/i,n=>[rd(n*3.785),'л']]];
+function nums(t,l,busy){const o=[];
+ if(l=='en')for(const m of t.matchAll(/\$?(\d{1,3}(?:,\d{3})+|\d+)(\.\d+)?\s?(%|percent\b|thousand\b|million\b|billion\b|trillion\b)?\s?([a-z°]+ ?[a-z]*)?/gi)){
+  const s=m.index,d=m[0].startsWith('$'),n=parseFloat((m[1]+(m[2]||'')).replace(/,/g,'')),core=m[0].slice(0,m[0].length-(m[4]||'').length).trimEnd();if(busy(s,s+core.length)||/[:.\d]$/.test(t.slice(0,s).trimEnd().slice(-1)&&t[s-1]||'')||t[s+m[1].length]==':')continue;
+  const sc=(m[3]||'').toLowerCase(),u=UN.find(x=>m[4]&&x[0].test(m[4]));if(n<21&&!sc&&!u&&!d)continue;if(/^\s*\d+[.)]\s/.test(t)&&s<3)continue;
+  let r=fU(n),e=core;if(sc=='%'||sc=='percent')r+=' '+(sc=='%'?'%':pl(n,'відсоток','відсотки','відсотків'));else if(sc)r+=' '+({thousand:pl(n,'тисяча','тисячі','тисяч'),million:pl(n,'мільйон','мільйони','мільйонів'),billion:pl(n,'мільярд','мільярди','мільярдів'),trillion:pl(n,'трильйон','трильйони','трильйонів')})[sc];
+  if(d)r+=' '+(sc?'доларів':pl(n,'долар','долари','доларів'));let note='';
+  if(!sc&&!d&&!u&&!/,/.test(m[1])&&n>=1000&&n<=2100&&!m[2])r=n+' '+'рік';
+  if(u){const [x,y]=u[1](n);e+=' '+m[4].match(u[0])[0];r='≈ '+fU(x)+' '+y}
+  if(sc=='billion')note='Not «більйон».';if(r!=e&&!(n>=2000&&/рік/.test(r)))o.push({s,e:s+core.length,t:'Q',a:e,b:r,n:note})}
+ else for(const m of t.matchAll(/(\d{1,3}(?: \d{3})+|\d+)(,\d+)?\s?(%|відсот[а-яі]*|тисяч[а-яі]*|тис\.?|мільйон[а-яі]*|млн|мільярд[а-яі]*|млрд)?/gi)){
+  const s=m.index,n=parseFloat((m[1]+(m[2]||'')).replace(/ /g,'').replace(',','.')),core=m[0].trimEnd();if(busy(s,s+core.length)||t[s-1]==':'||t[s+m[1].length]==':')continue;const sc=(m[3]||'').toLowerCase();if(n<21&&!sc)continue;if(/^\s*\d+[.)]\s/.test(t)&&s<3)continue;
+  let r=/ /.test(m[1])||n<1000||n>2100?fE(n):String(n);r+=sc?({'%':'%','в':' percent','т':' thousand'})[sc[0]]||(/^мільй|^млн/.test(sc)?' million':' billion'):'';if(r!=core)o.push({s,e:s+core.length,t:'Q',a:core,b:r,n:/^мільяр|^млрд/.test(sc)?'Not “milliard”.':''})}
+ return o}
+/* ----- finding words ----- */
+let TE,IE,NE,FM;
+function prep(){const P="(?:my|your|his|her|its|our|their|one's|someone's|people's|[a-z]+'s)",rx=(p,f)=>new RegExp("(?<![A-Za-z'])(?:"+nz(p).replace(/~/g,P).replace(/ /g,'\\s+')+")(?![A-Za-z])",f);
+ TE=W.terms.map(t=>{const cs=[],ci=[];t.p.split(/\|(?![^(]*\))/).forEach(p=>p[0]=='#'?cs.push(p.slice(1)):ci.push(p));return{t,r:[cs.length&&rx(cs.join('|'),'g'),ci.length&&rx(ci.join('|'),'gi')].filter(Boolean)}});
+ IE=W.idiomsEn.map(i=>({i,r:rx(i[0],'gi')}));NE=W.names.map(n=>({n,r:rx(n[0].join('|'),'g')}));
+ FM={};for(const k in W.forms)W.forms[k].forEach(f=>(FM[f]??=new Set).add(k))}
+const seq=(tk,i,ws,gap)=>{let k=i;for(let q=0;q<ws.length;q++){let ok=tk[k]&&(FM[tk[k].w]?.has(ws[q])||tk[k].w==ws[q]);if(!ok&&gap&&q&&tk[k+1]&&(FM[tk[k+1].w]?.has(ws[q])||tk[k+1].w==ws[q])){k++;ok=1}if(!ok)return-1;k++}return k-1};
+function scan(line,main){const t=nz(line),l=(t.match(/[а-яіїєґ]/gi)||[]).length>(t.match(/[a-z]/gi)||[]).length?'uk':'en',o=[];const busy=(s,e)=>o.some(x=>s<x.e&&e>x.s),add=x=>{if(!busy(x.s,x.e))o.push(x)};
+ for(const m of t.matchAll(RX[l])){const nm=m[1].toLowerCase().replace(/^(\d)\s?/,'$1 '),b=look[l][nm.replace(/\s+/g,' ')];if(!b)continue;if(!/[A-ZА-ЯІЇЄҐ\d]/.test(m[1][0])&&!/:/.test(m[2]))continue;if(m[1].length<4&&b.c!='PSA'&&!/:/.test(m[2]))continue;
+  let sp=m[2];if('OBA PHM 2JN 3JN JUD'.includes(b.c)&&!/:/.test(sp))sp='1:'+sp;add({s:m.index,e:m.index+m[0].trimEnd().length,t:'V',b:b.c,sp,sys:l=='uk'&&b.c=='PSA'?S.ps:'en'})}
+ if(main)for(const m of t.matchAll(RL[l])){const c=l=='uk'&&main.b=='PSA'&&S.ps=='oh'?+ukKeys({b:'PSA',list:[main.list[0]]})[0].split(':')[0]:main.list[0][0];add({s:m.index,e:m.index+m[0].length,t:'V',b:main.b,sp:c+':'+m[1].replace(/ and |,? і | й | та /g,','),sys:l=='uk'&&main.b=='PSA'?S.ps:'en',rel:1})}
+ const cand=[];
+ if(l=='en'){IE.forEach(({i,r})=>{for(const m of t.matchAll(r))cand.push({s:m.index,e:m.index+m[0].length,t:'I',a:line.substr(m.index,m[0].length),b:i[2],m:i[1],n:i[3],pr:3})});
+  NE.forEach(({n,r})=>{for(const m of t.matchAll(r))cand.push({s:m.index,e:m.index+m[0].length,t:'N',id:'n'+n[0][0],a:m[0],b:n[1].join(' / '),n:n[2],pr:1})});
+  TE.forEach(({t:g,r})=>r.forEach(r=>{for(const m of t.matchAll(r))cand.push({s:m.index,e:m.index+m[0].length,t:'W',id:g.i,a:g.e,b:g.u,also:g.a,vb:g.vb,n:g.n,pr:2})}))}
+ else{const tk=[...t.matchAll(/[а-яіїєґ][а-яіїєґ'\-]*/gi)].map(m=>({w:m[0].toLowerCase(),s:m.index,e:m.index+m[0].length,up:m[0][0]!=m[0][0].toLowerCase()}));
+  tk.forEach((x,i)=>{W.idiomsUk.forEach(d=>{const z=seq(tk,i,d[4],1);if(z>=0)cand.push({s:x.s,e:tk[z].e,t:'I',a:d[0],b:d[2],m:d[1],n:d[3],pr:3})});
+   if(x.up)W.names.forEach(n=>n[3].forEach(ws=>{const z=seq(tk,i,ws);if(z>=0)cand.push({s:x.s,e:tk[z].e,t:'N',id:'n'+n[1][0],a:n[1].join(' / '),b:uniq(W.names.filter(q=>q[1][0]==n[1][0]).map(q=>q[0][0])).join(' / '),n:n[2],pr:1})}));
+   W.terms.forEach(g=>g.w.forEach((ws,q)=>{if(q&&ws.length==1&&W.terms.some(h=>h!=g&&h.w[0]?.join()==ws.join()))return;const z=seq(tk,i,ws);if(z>=0)cand.push({s:x.s,e:tk[z].e,t:'W',id:g.i,a:[g.u,...g.a][q]||g.u,b:g.e,n:g.n,pr:2})}))})}
+ cand.sort((a,b)=>b.pr-a.pr||(b.e-b.s)-(a.e-a.s)).forEach(add);
+ nums(t,l,busy).forEach(add);
+ if(l=='en')for(const m of t.matchAll(/(?<![a-z])(billions?)(?![a-z])/gi))add({s:m.index,e:m.index+m[0].length,t:'Q',a:m[0],b:'мільярд',n:'Not «більйон».'});
+ return{line,l,hits:o.sort((a,b)=>a.s-b.s)}}
+/* ----- drawing ----- */
+const d=k=>D[S.lang][k],keyOf=r=>r.b+r.list.map(x=>x.join(':')).join(','),hash=s=>{let h=5381;for(const c of s)h=(h*33^c.codePointAt(0))>>>0;return h.toString(36)};
+function verseBox(h,seen){const r=h.r,n=h.n,k=keyOf(r),B=byC[r.b];if(!r.list.length)return`<div class="v again"><b>${esc(B[h.sys=='en'?'e':'u']+' '+h.sp)}</b> <small>${esc(d('nov'))}</small></div>`;
+ if(seen.has(k))return`<div class="v again"><b>${esc(n.en)}</b> · <b>${esc(n.uk)}</b> <small style="display:inline">(${esc(d('above'))})</small></div>`;seen.add(k);
+ const long=r.list.length>12,shown=!long||S.open[k],many=r.list.length>1,u=UK[r.b],own=S.own[k],num=v=>many?`<sup>${v}</sup>`:'';
+ const te=r.list.map(([c,v])=>num(v)+esc(EN[r.b].v[c]?.[v]??'—')).join(' ');
+ const tu=own!=null?'':u?ukKeys(r,1).map(x=>{const [c,v]=x.split(':');return num(v)+esc(u.v[c]?.[v]??'—')}).join(many?'\n':' '):'';
+ const wd=W.ohDiffers.includes(r.b+' '+r.list[0][0]);
+ return`<div class="v"><div><b>${esc(n.en)}</b>${shown?`<p lang="en">${te}</p><small>Berean Standard Bible</small>`:''}</div><div><b>${esc(n.uk)}</b>${shown?(own!=null||!u?`<textarea id="o-${hash(k)}" data-own="${esc(k)}" rows="2" lang="uk" aria-label="${esc(n.uk)}" placeholder="${esc(u?'':d('paste'))}">${esc(own||'')}</textarea>${u?`<small>${esc(d('mine'))}</small>`:''}`:`<p lang="uk">${tu}</p><small>Biblica Open 2022${n.open!=n.oh?` (${esc(d('openno'))} ${esc(n.open)})`:''}</small>`):''}${wd?`<small>${esc(d('diff'))}</small>`:''}</div><div class="f">${long?`<button class="lk" type="button" data-open="${esc(k)}">${esc(d(shown?'hide':'show'))} (${r.list.length})</button>`:''}${u&&shown?`<button class="lk" type="button" data-swap="${esc(k)}">${esc(d(own!=null?'back':'own'))}</button>`:''}<a class="lk" href="https://www.biblegateway.com/passage/?search=${encodeURIComponent(r.b=='PSA'?'Psalm '+r.list[0][0]:n.en.replace(/–/g,'-'))}&version=UKR" target="_blank" rel="noopener">${esc(d('bg'))}</a></div></div>`}
+const item=h=>`<div class="w ${h.t=='I'?'i':''}"><b>${esc(h.a)}</b><span><strong>${esc(h.b)}</strong>${h.also?.length?` <small style="display:inline">${esc(d('also'))}: ${esc(h.also.join(', '))}</small>`:''}${h.vb?`${h.also?.length?';':''} <small style="display:inline">${esc(d('verb'))}: ${esc(h.vb)}</small>`:''}${h.m?`<small>${esc(h.m)}</small>`:''}${h.n?`<small>${esc(h.n)}</small>`:''}</span></div>`;
+const keep=h=>h.t!='W'||S.words=='all'||h.n;
+const paint=x=>{let o='',p=0;x.hits.forEach(h=>{if(h.t=='W'&&!keep(h))return;const s=esc(x.line.slice(h.s,h.e));o+=esc(x.line.slice(p,h.s))+(h.t=='V'?`<u>${s}</u>`:`<mark${h.t=='I'?' class="i"':''}>${s}</mark>`);p=h.e});return o+esc(x.line.slice(p))};
+let R=[],tick=0;
+async function run(){const my=++tick,lines=(S.text||'').split('\n').map(s=>s.trim()).filter(Boolean);
+ const need=new Set;let main=null,first=lines.map(l=>scan(l,null));first.forEach(x=>x.hits.forEach(h=>h.t=='V'&&need.add(h.b)));
+ await Promise.all([...need].flatMap(b=>[book('en',b),book('uk',b)]));if(my!=tick)return;
+ for(const x of first){const h=x.hits.find(h=>h.t=='V');if(h){const r=expand(h.b,h.sp,h.sys);if(r.list.length){main=r;break}}}
+ R=lines.map(l=>scan(l,main));R.forEach(x=>x.hits.forEach(h=>{if(h.t=='V'){h.r=expand(h.b,h.sp,h.sys);h.n=h.r.list.length?names(h.r):{}}}));
+ $('psw').hidden=!R.some(x=>x.l=='uk'&&x.hits.some(h=>h.t=='V'&&h.b=='PSA'));draw()}
+function draw(){const el=$('sheet');document.documentElement.style.setProperty('--k',S.k);
+ for(const [a,b] of[['v-order',S.view=='order'],['v-lists',S.view=='lists'],['w-hard',S.words=='hard'],['w-all',S.words=='all'],['only',document.body.classList.contains('only')],['l-uk',S.lang=='uk'],['l-en',S.lang=='en']])$(a).setAttribute('aria-pressed',b);
+ if(!R.length){el.innerHTML=`<p class="none">${esc(d('empty'))}</p>`;return}
+ const sv=new Set,sw=new Set,once=h=>{if(!keep(h))return 0;const i=h.id||h.t+h.b;if(sw.has(i))return 0;sw.add(i);return 1};
+ let pend=0;if(S.view=='order'){el.innerHTML=R.map((x,i)=>{const v=x.hits.filter(h=>h.t=='V').map(h=>verseBox(h,sv)).join(''),ord='IWNQ',w=x.hits.filter(h=>h.t!='V'&&once(h)).sort((a,b)=>ord.indexOf(a.t)-ord.indexOf(b.t)).map(item).join(''),k=hash(x.line),hd=i==0||/^\d+[.)]\s/.test(x.line);
+  const big=x.hits.some(h=>h.t=='V'&&h.r.list.length>3);let op='';if(hd&&i&&!pend){pend=1;op='<div class="keep">'}if(big&&pend){pend=0;op='</div>'}const cl=!hd&&pend?(pend=0,'</div>'):'';return op+`<section class="row${hd?' head':''}${big?'':' keep'}${v||w?'':' plain'}"><p class="say" lang="${x.l}">${paint(x)}</p><div>${v}${w}<textarea class="nt" id="n-${k}-${i}" rows="1" data-note="${k}" aria-label="${esc(d('note'))}" placeholder="${esc(d('note'))}">${esc(S.notes[k]||'')}</textarea></div></section>`+cl}).join('')}
+ else{const all=R.flatMap(x=>x.hits),li=t=>all.filter(h=>h.t==t&&once(h)).filter((h,i,a)=>a.findIndex(q=>q.a==h.a&&q.b==h.b)==i),vs=all.filter(h=>h.t=='V').filter((h,i,a)=>a.findIndex(q=>keyOf(q.r)==keyOf(h.r))==i);
+  el.innerHTML='<div id="lists">'+([['V',vs.map(h=>verseBox(h,sv)).join('')],...['I','W','N','Q'].map(t=>[t,li(t).map(item).join('')])].filter(x=>x[1]).map(([t,h])=>`<h2>${esc(d(t))}</h2>${h}`).join('')||`<p class="none">${esc(d('nolist'))}</p>`)+'</div>'}}
+function plain(){const sv=new Set,sw=new Set;return R.map(x=>{const o=[x.line];x.hits.forEach(h=>{if(!keep(h))return;if(h.t=='V'){if(!h.r.list.length)return;const k=keyOf(h.r);if(sv.has(k)||h.r.list.length>12){o.push(`  ${h.n.en} = ${h.n.uk}`);return}sv.add(k);const u=UK[h.b],own=S.own[k];o.push(`  ${h.n.en} = ${h.n.uk}`,'  EN: '+h.r.list.map(([c,v])=>EN[h.b].v[c]?.[v]||'').join(' '));const t=own||(u?ukKeys(h.r,1).map(q=>{const [c,v]=q.split(':');return u.v[c]?.[v]||''}).join(' ').replace(/\n/g,' '):'');if(t)o.push('  UA: '+t)}else{const i=h.id||h.t+h.b;if(sw.has(i))return;sw.add(i);o.push(`  ${h.a} = ${h.b}${h.n?` (${h.n})`:''}`)}});const n=S.notes[hash(x.line)];if(n)o.push('  → '+n);return o.join('\n')}).join('\n\n')}
+function lang(l){S.lang=l;document.documentElement.lang=l;document.querySelectorAll('[data-t]').forEach(e=>{e.textContent=TX[l][e.dataset.t]});$('say').textContent=d(Object.values(SAMPLE).includes(S.text)?'sample':'saved')}
+let tm;const setText=(t,rem)=>{if(rem&&S.text&&!Object.values(SAMPLE).includes(S.text)){old=S.text;$('undo').hidden=false}S.text=t;$('text').value=t;save();lang(S.lang);run()};
+const bind=()=>{
+ $('text').addEventListener('input',e=>{S.text=e.target.value;save();clearTimeout(tm);tm=setTimeout(()=>{lang(S.lang);run()},350)});
+ $('s-en').onclick=()=>setText(SAMPLE.en,1);$('s-uk').onclick=()=>setText(SAMPLE.uk,1);$('clear').onclick=()=>{setText('',1);$('text').focus()};$('undo').onclick=()=>{setText(old);$('undo').hidden=true};
+ for(const l of['uk','en'])$('l-'+l).onclick=()=>{lang(l);save();draw()};
+ for(const [i,k,v] of[['v-order','view','order'],['v-lists','view','lists'],['w-hard','words','hard'],['w-all','words','all']])$(i).onclick=()=>{S[k]=v;save();draw()};
+ $('ps').onchange=e=>{S.ps=e.target.value;save();run()};
+ $('minus').onclick=()=>{S.k=Math.max(.8,+(S.k-.1).toFixed(1));save();draw()};$('plus').onclick=()=>{S.k=Math.min(1.8,+(S.k+.1).toFixed(1));save();draw()};
+ $('only').onclick=()=>{document.body.classList.toggle('only');draw();scrollTo(0,0)};
+ $('copy').onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText(plain())}catch(e){ok=0}const b=$('copy'),m=ok?d('copied'):d('nocopy');b.textContent=m;setTimeout(()=>b.textContent=TX[S.lang].copy,ok?1600:5000)};
+ let framed=true;try{framed=self!==top}catch(e){}$('print').hidden=framed;$('print').onclick=()=>print();
+ $('sheet').addEventListener('input',e=>{const t=e.target;if(t.dataset.note){t.value?S.notes[t.dataset.note]=t.value:delete S.notes[t.dataset.note];save()}if(t.dataset.own){S.own[t.dataset.own]=t.value;save()}});
+ $('sheet').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const o=b.dataset.open,w=b.dataset.swap;if(o){S.open[o]=!S.open[o];save();draw()}if(w){if(S.own[w]!=null)delete S.own[w];else S.own[w]='';save();draw();document.querySelector(`[data-own="${CSS.escape(w)}"]`)?.focus()}});
+};
+async function start(h){Object.assign(S,load(),h&&h.S||{});if(!S.lang)S.lang=/^(uk|ru)/i.test(navigator.language||'uk')?'uk':'en';if(S.text==null)S.text=SAMPLE.en;$('text').value=S.text;$('ps').value=S.ps;lang(S.lang);bind();
+ try{W=await getJ('words.json');await book('en','PSA');await book('uk','PSA');prep();await run()}catch(e){console.error(e);$('sheet').innerHTML=`<p class="none">${esc(d('fail'))}</p>`}}
+window.claude?.hot?.snapshot?.(()=>({S}));
+if(window.claude?.hot?.ready)window.claude.hot.ready(start);else start(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>

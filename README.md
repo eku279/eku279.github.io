@@ -11,6 +11,7 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 | `koly` | Коли болить, help for grief and hard times |
 | `catechism` | Two Reformed catechisms in Ukrainian, as open data |
 | `glossary` | Church glossary in English, Ukrainian and Chinese |
+| `interpreter` | Sermon interpreter's helper, English and Ukrainian |
 | `church` | AI helper for churches |
 | `rezume` | Résumé helper for job seekers |
 | `books` | Bible picture books |
