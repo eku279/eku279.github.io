@@ -156,6 +156,11 @@ def pilgrim():
 def games():
     verses = re.findall(r"ref: \['([^']+)', '[^']+'\]", read("games/holy-war/text.js"))
     add("game", "Духовна війна", "The Holy War", "/games/holy-war/", refs(". ".join(verses)))
+    for name in ("fold", "stand", "gaza", "body", "come"):
+        page = read(f"games/bible/{name}.js")
+        main, en, uk = re.search(r"\bref: \['([^']+)', '[^']+'\], title: \['([^']+)', '([^']+)'\]", page).groups()
+        verses = re.findall(r"\br: ?\['([^']+ \d+:\d+(?:–\d+)?)'", page)
+        add("game", f"Пройди уривок: {uk}", f"Walk the passage: {en}", f"/games/bible/#{name}", refs(". ".join(verses)), refs(main))
 
 
 def main():
@@ -164,7 +169,7 @@ def main():
     kinds = {}
     for e in entries:
         kinds[e[0]] = kinds.get(e[0], 0) + 1
-    least = dict(today=1, chapter=17, lesson=12, study=9, talk=12, grief=10, catw=100, catb=20, word=300, english=40, chinese=70, game=13)
+    least = dict(today=1, chapter=17, lesson=12, study=9, talk=12, grief=10, catw=100, catb=20, word=300, english=40, chinese=70, game=18)
     short = [k for k, n in least.items() if kinds.get(k, 0) < n]
     if short:   # a page was rebuilt and can't be read any more
         sys.exit(f"Too few passages found for: {', '.join(short)}. Nothing was changed.")
