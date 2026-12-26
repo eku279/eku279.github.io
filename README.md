@@ -5,6 +5,7 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 | Folder | Page |
 |---|---|
 | `today` | Слово на сьогодні, a passage from John and prayers for each day |
+| `chapters` | Біблія, розділ за розділом: a short devotional on each chapter, added one book at a time. The texts are in `chapters/data`, one file per book; `index.json` is the menu |
 | `pytannia` | Розмова на кухні, honest questions that keep people from believing, linked to the lessons. Ukrainian, English and a Chinese set for students (`#zh`) |
 | `growing` | Рости у Христі, 12 short lessons |
 | `workbook` | Як читати уривок Біблії, a workbook that teaches the six study steps of `growing` on three passages, with a blank sheet and a print version |
@@ -29,7 +30,7 @@ After every change GitHub also runs the tests of `dokazy` and `dopomoha` (`.gith
 
 ## Bible texts and pictures
 
-- `today` goes through a whole book of the Bible, so its English verses are from the Berean Standard Bible (public domain; the text is in `interpreter/bible`). The NASB may not be used there: its publisher allows up to 1,000 verses, but not a whole book.
+- `today` and `chapters` go through whole books of the Bible, so their English verses are from the Berean Standard Bible (public domain; the text is in `interpreter/bible`). The NASB may not be used there: its publisher allows up to 1,000 verses, but not a whole book.
 - `growing`, `workbook`, `pytannia` and `books` quote single passages from the NASB 1995. Keep the notice with the link to www.Lockman.org on those pages.
 - The `share.png` files (1200 × 630) are the pictures people see when someone shares a link.
 

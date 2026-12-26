@@ -64,6 +64,15 @@ def today():
         add("today", *titles, f"/today/#day-{n}", [], refs(en))
 
 
+def by_chapter():
+    for path in sorted((ROOT / "chapters/data").glob("*.json")):
+        if path.stem == "index":
+            continue
+        b = json.loads(path.read_text(encoding="utf-8"))
+        for c in b["ch"]:
+            add("chapter", c["uk"]["title"], c["en"]["title"], f"/chapters/#{b['id']}-{c['c']}", refs(json.dumps(c["en"], ensure_ascii=False)), [(b["n"], c["c"], 1, c["c"], 999)])
+
+
 def growing():
     page = read("growing/index.html")
     data, _ = json.JSONDecoder().raw_decode(page[page.index("const D=") + 8:])
@@ -134,12 +143,12 @@ def courses():
 
 
 def main():
-    for job in (today, growing, talks, grief, catechisms, words, courses):
+    for job in (today, by_chapter, growing, talks, grief, catechisms, words, courses):
         job()
     kinds = {}
     for e in entries:
         kinds[e[0]] = kinds.get(e[0], 0) + 1
-    least = dict(today=1, lesson=12, study=9, talk=12, grief=10, catw=100, catb=20, word=300, english=40, chinese=70)
+    least = dict(today=1, chapter=17, lesson=12, study=9, talk=12, grief=10, catw=100, catb=20, word=300, english=40, chinese=70)
     short = [k for k, n in least.items() if kinds.get(k, 0) < n]
     if short:   # a page was rebuilt and can't be read any more
         sys.exit(f"Too few passages found for: {', '.join(short)}. Nothing was changed.")

@@ -7,12 +7,14 @@
 {
 const LIB = '/reformed-library/#lang=', lib = q => l => LIB + (l === 'uk' ? 'uk' : 'en') + '&' + q;
 const JOHN = ['Невеликий уривок з Євангелія від Івана й молитви на кожен день', 'A short passage from the Gospel of John and prayers for each day'];
+const CHAPTERS = ['Коротке читання на кожен розділ: почни з книги Рут чи Йони, послання до филип’ян або Якова', 'A short reading for each chapter: start with Ruth, Jonah, Philippians or James'];
 const SERMON = ['Вірші двома мовами, церковні слова й ідіоми поруч із планом проповіді', 'Verses in two languages, church words and idioms beside a sermon outline', '帮助翻译讲道：经文、教会用词和习语（英文、乌克兰文）'];
 const ASK = ['12 чесних запитань про Бога, війну та церкву', '12 honest questions about God, war and the church', '十二个关于信仰的真实问题'];
 const FIND = ['Уроки, запитання, слова й відео про будь-який розділ Біблії', 'Lessons, questions, words and videos on any Bible chapter'];
 const NAME = {
   bible: ['/bible/', 'Знайти за уривком Біблії', 'Find by Bible passage'],
   today: ['/today/', 'Слово на сьогодні', 'Today’s reading'],
+  chapters: ['/chapters/', 'Біблія, розділ за розділом', 'The Bible, chapter by chapter'],
   growing: ['/growing/', 'Рости у Христі', 'Growing in Christ'],
   workbook: ['/workbook/', 'Як читати уривок Біблії', 'How to read a Bible passage'],
   pytannia: ['/pytannia/', 'Розмова на кухні', 'Kitchen Talk', '餐桌上的真心话'],
@@ -31,7 +33,8 @@ const NAME = {
 };
 /* page: [where, Ukrainian, English, Chinese, another address]. A line shows only in the languages it has. */
 const NEXT = {
-  today: [['pytannia', ...ASK], ['library', 'Усі відео на Євангеліє від Івана', 'All videos and episodes on the Gospel of John', '', lib('book=43')], ['bible', ...FIND], ['koly', 'Якщо зараз важко: прості поради й слова, які можна сказати Богові', 'If life is hard right now: simple advice and words to pray, in Ukrainian']],
+  today: [['chapters', ...CHAPTERS], ['pytannia', ...ASK], ['library', 'Усі відео на Євангеліє від Івана', 'All videos and episodes on the Gospel of John', '', lib('book=43')], ['bible', ...FIND], ['koly', 'Якщо зараз важко: прості поради й слова, які можна сказати Богові', 'If life is hard right now: simple advice and words to pray, in Ukrainian']],
+  chapters: [['today', ...JOHN], ['growing', '12 коротких уроків про віру в Ісуса', '12 short lessons about faith in Jesus'], ['workbook', 'Як самостійно розібрати уривок, крок за кроком', 'How to study a passage yourself, step by step'], ['bible', ...FIND]],
   growing: [['today', ...JOHN], ['bible', ...FIND], ['koly', 'Якщо зараз важко: прості поради й слова, які можна сказати Богові', 'If life is hard right now: simple advice and words to pray, in Ukrainian'], ['church', 'Готові запити до ШІ, якщо ти ведеш групу або навчаєш інших', 'Ready-made AI prompts if you lead a group or teach others']],
   workbook: [['growing', '12 коротких уроків для тих, хто щойно повірив', '12 short lessons for new believers'], ['today', ...JOHN], ['bible', ...FIND]],
   pytannia: [['bible', ...FIND], ['library', 'Відео про те, хто такий Ісус', 'Videos on who Jesus is', '', lib('topic=christ')], ['catechism', 'Короткі відповіді про основи віри', 'Short answers about the basics of the faith'], ['students', '', '', '签证、住房、安全和学习'], ['glossary', '', '', '四百个教会常用词，中文、英文、乌克兰文对照']],
