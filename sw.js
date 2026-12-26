@@ -8,6 +8,8 @@ const FILES = {
   '/susidy/': ['/susidy/arkushi.pdf', '/susidy/sheets.pdf'],
   '/odesa/power/': [],
   '/chytannia/': ['/chytannia/texts.js', '/chytannia/teksty.pdf'],
+  '/klub/': ['/klub/sessions.js', '/klub/nabir.pdf'],
+  '/uroky/': ['/uroky/lessons.js', '/uroky/zaniattia.pdf'],
   '/ukryttia/': [],
 };
 const PAGE = new URL(self.registration.scope).pathname, NAME = 'offline ' + PAGE;
