@@ -168,7 +168,7 @@ footer{margin-top:clamp(56px,8vw,100px);background:var(--yel);padding-block:40px
 <script src="fields.js"></script>
 <script>
 {
-const $ = i => document.getElementById(i), R = document.documentElement, i = () => (R.lang === 'uk' ? 0 : 1);
+const $ = i => document.getElementById(i), R = document.documentElement, i = () => (R.lang === 'en' ? 1 : 0);
 const T = p => `<u-a>${p[0]}</u-a><e-n>${p[1]}</e-n>`;
 let S = { f: 'econ', k: [], t: [] };
 try { S = { ...S, ...JSON.parse(localStorage.getItem('napriam')) }; } catch {}
@@ -207,7 +207,8 @@ field(); kinds(); words();
 
 function choose(id, scroll) { S.f = id; save(); field(true); $('field').value = id; if (scroll) { scrollTo({ top: 0 }); $('field').focus({ preventScroll: true }); } }
 $('field').onchange = e => choose(e.target.value);
-$('lang').onclick = () => { R.lang = i() ? 'uk' : 'en'; words(); };
+$('lang').onclick = () => { R.lang = i() ? 'uk' : 'en'; };
+new MutationObserver(words).observe(R, { attributeFilter: ['lang'] });   // Chrome's translator changes the language too
 $('print').onclick = () => print();
 $('wipe').onclick = () => { S.t = []; save(); field(); };
 $('weeks').onchange = e => { const t = e.target.dataset.t; S.t = S.t.filter(x => x !== t); if (e.target.checked) S.t.push(t); save(); };
