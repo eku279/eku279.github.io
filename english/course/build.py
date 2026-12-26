@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Builds the course site from a0.txt, a1.txt and map.txt.
+"""Builds the course site from map.txt and the lesson files a0.txt … c2.txt.
+
+A level from map.txt counts as ready when its lesson file exists.
 
     python3 course/build.py
 
@@ -17,10 +19,23 @@ LEVELS = {
     "a0": ("З нуля", "Прочитаєш прості слова, привітаєшся, розкажеш про себе й купиш щось у магазині."),
     "a1": ("Перші розмови", "Розкажеш про свій день, дім і плани, зорієнтуєшся в місті, зробиш замовлення в кафе й розповіси, що сталося вчора."),
 }
+for _l in (HERE / "map.txt").read_text(encoding="utf-8").splitlines():
+    if _l.startswith("@ "):
+        _c, _n, _g = (x.strip() for x in _l[2:].split("|"))
+        if (HERE / f"{_c.lower()}.txt").exists(): LEVELS[_c.lower()] = (_n, _g)
 KEYS = {"goal", "say", "v", "d", "mc", "gap", "ord", "lis", "read", "r", "verse", "write", "model", "culture", "idiom"}
 
 
 # ---------- text ----------
+def many(n, one, few, lots):
+    """1 урок, 3 уроки, 28 уроків"""
+    a, b = n % 10, n % 100
+    return f"{n} " + (one if a == 1 and b != 11 else few if 2 <= a <= 4 and not 12 <= b <= 14 else lots)
+
+def ready():
+    ls = [x.upper() for x in LEVELS]
+    return f"{ls[0]} і {ls[1]}" if len(ls) == 2 else f"від {ls[0]} до {ls[-1]}"
+
 def esc(s):
     return html.escape(s, quote=False)
 
@@ -197,7 +212,7 @@ def main():
     ipa = json.loads((HERE / "words-ipa.json").read_text(encoding="utf-8"))
     verses = json.loads((HERE / "verses.json").read_text(encoding="utf-8"))
     course = {lv: parse(lv) for lv in LEVELS}
-    later = parse_map()
+    later = [l for l in parse_map() if l[0] not in LEVELS]
     missing = sorted({v[0] for us in course.values() for u in us for x in u["lessons"] + [u["wrap"]] for v in x["v"]} - set(ipa))
     if missing: ERR.append(f"no transcription for: {missing}")
     if ERR: print("\n".join(ERR)); sys.exit(1)
@@ -240,7 +255,7 @@ def main():
             page(p, f"Підсумок розділу «{u['ua']}» | Англійська {L}", f"Читання, письмо та вислови до уроків {first}–{last}.", f"""
 <article class="sheet lesson"><p class="crumb"><a href="../{lv}.html">Рівень {L}</a>, розділ {u['n']}, після уроків {first}–{last}</p>
 <h1><span lang="en">{esc(u['en'])}</span><small>Підсумок розділу: {esc(u['ua'])}</small></h1>
-<section><h2>Читання: <span lang="en">{esc(w['read'][0])}</span></h2><p class="note">Біблійна історія «{esc(w['read'][1])}», переказана простою англійською. Спершу переглянь нові слова.</p>
+<section><h2>Читання: <span lang="en">{esc(w['read'][0])}</span></h2><p class="note">Біблійна історія «{esc(w['read'][1])}», переказана {'простою ' if lv in ('a0', 'a1', 'a2', 'b1') else ''}англійською. Спершу переглянь нові слова.</p>
 {vocab(w['v'], ipa)}<div class="reading" lang="en">{text}</div><button type="button" class="btn ghost" data-read>Послухати текст</button>
 <figure class="verse"><blockquote lang="en">{esc(v['en'])}</blockquote><figcaption>{esc(v['en_ref'])}, BSB</figcaption>
 <blockquote>{esc(v['uk'])}</blockquote><figcaption>{esc(v['uk_ref'])}, переклад Івана Огієнка</figcaption></figure></section>
@@ -271,15 +286,15 @@ def main():
     # home
     n_words = len({w[0] for w in words}); n_less = sum(len(u["lessons"]) for us in course.values() for u in us)
     n_ex = sum(len(x["q"]) for us in course.values() for u in us for x in u["lessons"] + [u["wrap"]])
-    covers = "".join(f'<a class="book cover {lv}" href="{lv}.html"><span class="label"><small>Зошит з англійської мови</small><b>{lv.upper()}</b><span>{esc(LEVELS[lv][0])}</span><em data-name></em></span></a>' for lv in LEVELS)
-    spines = "".join(f'<a class="spine cover {lv}" href="{lv}.html"><b>{lv.upper()}</b><span>{esc(name)}</span></a>' for lv, name, _, _ in later)
+    covers = "".join(f'<a class="book cover {lv}" href="{lv}.html"><span class="label"><small>Зошит з англійської мови</small><b>{lv.upper()}</b><span>{esc(LEVELS[lv][0])}</span><em data-name></em></span></a>' for lv in list(LEVELS)[:2])
+    spines = "".join(f'<a class="spine cover {lv}" href="{lv}.html"><b>{lv.upper()}</b><span>{esc(name)}</span></a>' for lv, name in [(l, LEVELS[l][0]) for l in list(LEVELS)[2:]] + [(l[0], l[1]) for l in later])
     total_later = sum(len(u[2]) for l in later for u in l[3])
-    rows = "".join(f'<li class="{lv}"><a href="{lv}.html"><b>{lv.upper()}</b><span><strong>{esc(LEVELS[lv][0])}</strong>{esc(LEVELS[lv][1])}</span><em>{sum(len(u["lessons"]) for u in course[lv])} уроків</em></a></li>' for lv in LEVELS)
+    rows = "".join(f'<li class="{lv}"><a href="{lv}.html"><b>{lv.upper()}</b><span><strong>{esc(LEVELS[lv][0])}</strong>{esc(LEVELS[lv][1])}</span><em>{many(sum(len(u["lessons"]) for u in course[lv]), "урок", "уроки", "уроків")}</em></a></li>' for lv in LEVELS)
     rows += "".join(f'<li class="{lv} off"><a href="{lv}.html"><b>{lv.upper()}</b><span><strong>{esc(name)}</strong>{esc(can)}</span><em>готується</em></a></li>' for lv, name, can, _ in later)
     page("index.html", "Англійська від A0 до C2: безкоштовний курс українською",
-         f"Граматика, слова, вимова, діалоги, читання й письмо. {n_less} уроків рівнів A0 і A1 уже готові, далі до C2.", f"""
+         f"Граматика, слова, вимова, діалоги, читання й письмо. {many(n_less, "урок", "уроки", "уроків")}, рівні {ready()}.", f"""
 <section class="hero"><div class="say-hi"><h1>Англійська від першої літери до C2</h1>
-<p>Безкоштовний курс з поясненнями українською. Готові рівні A0 і A1: {n_less} уроків, {n_words} слів, {n_ex} завдань.</p>
+<p>Безкоштовний курс з поясненнями українською. {"Готові рівні" if later else "Усі рівні"} {ready()}: {many(n_less, "урок", "уроки", "уроків")}, {many(n_words, "слово", "слова", "слів")}, {many(n_ex, "завдання", "завдання", "завдань")}.</p>
 <p><a class="btn" id="go" href="a0/01.html">Почати з першого уроку</a></p>
 <p class="alt">Уже трохи знаєш англійську? <a href="test.html#a0">Пройди тест A0</a>. Якщо буде 80% або більше, починай з A1.</p>
 <label class="sign">Підпиши свій зошит<input id="name" maxlength="24" autocomplete="off" placeholder="Ім’я"></label></div>
@@ -288,7 +303,7 @@ def main():
 <section class="sheet" id="levels"><h2>Сім рівнів</h2><ul class="levels">{rows}</ul></section>
 <section class="sheet how"><h2>Для вчителів і клубів</h2><p>Уроки можна показувати на екрані, друкувати й роздавати учням. Кожен урок має окреме посилання. Для груп підійде план: діалог у парах, вправи разом, письмо вдома.</p></section>""")
 
-    page("words.html", "Слова й картки | Англійська A0–C2", f"{n_words} слів рівнів A0 і A1 з вимовою, перекладом і прикладами.", f"""
+    page("words.html", "Слова й картки | Англійська A0–C2", f"{many(n_words, 'слово', 'слова', 'слів')} рівнів {ready()} з вимовою, перекладом і прикладами.", f"""
 <div class="sheet"><h1>Слова й картки</h1><p>Картка повертається тоді, коли слово починає забуватися: спершу щодня, потім рідше.</p>
 <div class="pick"><label>Набір<select id="deck"></select></label><label>Напрям<select id="dir"><option value="en">англійська → українська</option><option value="ua">українська → англійська</option></select></label></div>
 <div id="card" aria-live="polite"></div><h2>Усі слова набору</h2><label class="find">Знайти слово<input id="find" type="search" placeholder="англійською чи українською"></label><ul class="voc" id="list"></ul></div>""")

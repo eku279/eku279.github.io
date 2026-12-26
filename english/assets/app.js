@@ -154,7 +154,8 @@ if (tbox && window.TESTS) {
     $("#ti").textContent = `${qs.length} завдань з уроків. Щоразу вони інші. Щоб рухатися далі, набери 80%.`;
     quiz(tbox, qs, (end, r, n) => {
       const pct = Math.round(100 * r / n); best("t-" + id, pct);
-      const next = { a0: ["a1.html", "Почати рівень A1"], a1: ["a2.html", "Подивитися, що буде на A2"] }[id];
+      const nl = { a0: "a1", a1: "a2", a2: "b1", b1: "b2", b2: "c1", c1: "c2" }[id];
+      const next = nl && [nl + ".html", (Object.keys(TESTS).some(k => k.startsWith(nl + "-")) ? "Почати рівень " : "Подивитися, що буде на ") + nl.toUpperCase()];
       end.append(el("p", { textContent: `Правильно ${r} з ${n}, це ${pct}%. ` + (pct >= 80 ? "Чудовий результат, рухайся далі!" : "Повтори уроки, у яких були помилки, і спробуй ще раз.") }));
       const row = el("div", { className: "tools" });
       row.append(full && pct >= 80 && next ? el("a", { className: "btn", href: next[0], textContent: next[1] }) : el("a", { className: "btn", href: id.slice(0, 2) + ".html", textContent: "До уроків" }));

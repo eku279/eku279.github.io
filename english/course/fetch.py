@@ -12,9 +12,12 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import build
 HERE = build.HERE
 
-WEAK = {"a": "ə", "an": "ən", "the": "ðə", "of": "əv", "to": "tə", "and": "ənd", "at": "ət", "for": "fər"}
+WEAK = {"a": "ə", "an": "ən", "the": "ðə", "of": "əv", "to": "tə", "and": "ənd", "at": "ət", "for": "fər", "as": "əz", "from": "frəm", "your": "jər"}
 FIX = json.loads((HERE / "ipa-fixes.json").read_text(encoding="utf-8"))
-UK = {"Genesis": "Буття", "Daniel": "Даниїла", "Mark": "Марка", "Luke": "Луки", "John": "Івана"}
+UK = {"Genesis": "Буття", "Exodus": "Вихід", "Ruth": "Рут", "I Samuel": "1 Самуїлова", "II Samuel": "2 Самуїлова", "I Kings": "1 Царів",
+      "Nehemiah": "Неемії", "Esther": "Естер", "Job": "Йова", "Psalms": "Псалом", "Proverbs": "Приповісті", "Ecclesiastes": "Екклезіяста",
+      "Isaiah": "Ісаї", "Daniel": "Даниїла", "Jonah": "Йони", "Matthew": "Матвія", "Mark": "Марка", "Luke": "Луки", "John": "Івана",
+      "Acts": "Дії", "Romans": "Римлян", "I Corinthians": "1 Коринтян", "II Corinthians": "2 Коринтян", "Philippians": "Филип’ян", "Philemon": "Филимона", "James": "Якова"}
 VOW = "aeiouæɑɔəɛɝɪʊʌ"
 
 def norm(s):
@@ -38,7 +41,17 @@ def norm(s):
         k += 1
     t = "".join(out).replace("hw", "w")
     if "ˈ" in t: a, b = t.split("ˈ", 1); t = a + "ˈ" + b.replace("ˌ", "")
-    return t.replace("ˈ", "").replace("ˌ", "") if n == 1 else t
+    if n == 1: return t.replace("ˈ", "").replace("ˌ", "")
+    # small things the source writes in more than one way
+    t = re.sub(r"^ˌ?(r|b|d)iː?ˈ", r"\1ɪˈ", t)          # result, believe, decide
+    t = re.sub(r"^ˌ?(ɪn|ɪm)ˈ", r"\1ˈ", t)               # include, impossible
+    t = re.sub(r"^ˌ?ənˈ", "ʌnˈ", t)                      # until, unhappy
+    t = re.sub(r"(?<=ˈ)(.*[aeiouæɑɔəɛɪʊʌ].*)iː$", r"\1i", t)   # nobody, probably
+    return re.sub(r"ədʒ$", "ɪdʒ", t)                      # luggage
+
+def show(r):
+    """I Samuel 16:7 -> 1 Samuel 16:7"""
+    return re.sub(r"^(I{1,3}) ", lambda m: f"{len(m[1])} ", r).replace("Psalms ", "Psalm ")
 
 def main(ipa_file, en_file, uk_file):
     D = {}
@@ -61,13 +74,14 @@ def main(ipa_file, en_file, uk_file):
                     for p in parts:
                         q = p.replace("’", "'")
                         if len(parts) > 1 and p in WEAK: got.append(WEAK[p])
+                        elif len(parts) > 1 and p in FIX: got.append(FIX[p])
                         elif q in D: got.append(norm(D[q]))
                         else: bad.append(w)
                     ipa[w] = " ".join(got)
             r, _, uk = (s.strip() for s in u["wrap"]["verse"].partition("|"))
             book, cv = r.rsplit(" ", 1)
             uk = uk or cv
-            verses[u["wrap"]["verse"]] = {"en_ref": r, "en": verse(bibles[0], book, cv), "uk_ref": f"{UK[book]} {uk}", "uk": verse(bibles[1], book, uk)}
+            verses[u["wrap"]["verse"]] = {"en_ref": show(r), "en": verse(bibles[0], book, cv), "uk_ref": f"{UK[book]} {uk}", "uk": verse(bibles[1], book, uk)}
     if bad: print("not in the dictionary, add to ipa-fixes.json:", sorted(set(bad)))
     dump = lambda f, x: (HERE / f).write_text(json.dumps(x, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     dump("words-ipa.json", ipa); dump("verses.json", verses)

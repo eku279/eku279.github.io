@@ -9,7 +9,8 @@
 |---|---|---|
 | A0 | 10 | ready |
 | A1 | 28 | ready |
-| A2, B1, B2, C1, C2 | 144 | planned, see `course/map.txt` |
+| A2 | 28 | ready |
+| B1, B2, C1, C2 | 116 | planned, see `course/map.txt` |
 
 The lessons were written with AI help, so mistakes are possible. Corrections are welcome: open an issue, or edit the text files below.
 
@@ -17,8 +18,8 @@ The lessons were written with AI help, so mistakes are possible. Corrections are
 
 Everything is plain text and static pages. No accounts, no tracking; progress stays in the learner's browser.
 
-- `course/a0.txt`, `course/a1.txt`: the lessons
-- `course/map.txt`: the plan for A2 to C2
+- `course/a0.txt`, `course/a1.txt` and so on: the lessons
+- `course/map.txt`: the plan for A2 to C2. A level is built as soon as its lesson file exists
 - `course/build.py`: checks the lessons and writes the pages. Don't edit the `.html` files by hand
 - `course/fetch.py`: looks up transcriptions and Bible verses
 - `assets/`: styles, exercises, flashcards
