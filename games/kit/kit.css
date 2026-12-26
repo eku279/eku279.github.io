@@ -1,0 +1,33 @@
+/* Shared layout. Each game sets its own colours and lettering in its page. */
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--ground);color:var(--ink);font:500 17px/1.42 'Alegreya Sans','Trebuchet MS',Verdana,sans-serif;display:flex;flex-direction:column;overflow:hidden;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#top{display:flex;align-items:center;gap:4px;background:var(--bar);color:var(--onbar);padding:0 6px;min-height:46px;flex:none}
+#top a,#top button{color:inherit;min-height:44px;padding:0 9px;display:inline-flex;align-items:center;font-weight:700;font-size:15px;text-decoration:none;white-space:nowrap}
+#status{flex:1;text-align:center;font-weight:700;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#status:not(:empty)~#lng{display:none}
+#app{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center}
+#stage{position:relative;flex:none;container-type:inline-size;background:var(--bar)}
+#cv{display:block;width:100%;height:100%;touch-action:manipulation}
+h1,h2{font-family:var(--display);font-weight:400;margin:0;line-height:1.08;text-wrap:balance}
+#h1{position:absolute;inset:5% 5% auto;text-align:center;font-size:clamp(34px,12.5cqw,76px);color:var(--titleink);display:none;pointer-events:none}
+:lang(uk) #h1{font-size:clamp(30px,11cqw,68px)}
+[data-mode=title] #h1{display:block}
+#toast{position:absolute;left:8px;right:8px;top:8px;background:var(--bar);color:var(--onbar);padding:7px 12px;font-size:16px;line-height:1.3;pointer-events:none}
+#panel{flex:1;width:100%;max-width:640px;overflow-y:auto;padding:14px 16px max(16px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:11px;overscroll-behavior:contain}
+.wide #app{flex-direction:row;justify-content:center;align-items:center;gap:26px;padding:0 20px}.wide #panel{height:100%;max-width:460px;justify-content:center;justify-content:safe center;font-size:18px}
+#panel p{margin:0}#panel h2{font-size:27px;color:var(--head)}
+.lead{font-size:19px;line-height:1.36}.fine{font-size:14.5px;line-height:1.38;color:var(--soft)}
+[data-report]:empty{display:none}.row{display:flex;flex-wrap:wrap;gap:8px}.main,.btn{min-height:48px;padding:7px 18px;font-weight:700;font-size:18px}.main{background:var(--accent);color:var(--onaccent)}.btn{background:var(--pale)}
+.main:hover{filter:brightness(1.08)}.btn:hover,.opt:hover{background:var(--pale2)}.link{min-height:44px;padding:0 6px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+button:disabled{opacity:.42;cursor:default}
+.story{display:flex;flex-direction:column;gap:11px;flex:1}.wide .story{flex:none}.who{display:flex;align-items:center;gap:12px}.face{width:78px;height:81px;image-rendering:pixelated;flex:none;background:var(--pale)}
+.big{font-size:19px;line-height:1.38}.q{font-weight:700}.opts{display:grid;gap:8px}.opt{background:var(--pale);text-align:start;padding:10px 14px;min-height:50px;font-weight:700;font-size:17.5px;line-height:1.28}
+.foot{margin-top:auto;padding-top:6px;display:flex;justify-content:flex-end;gap:14px;align-items:center}.wide .foot{margin-top:8px}
+blockquote{margin:0;background:var(--pale);padding:12px 15px}blockquote p{font-size:18.5px;line-height:1.38}cite{display:block;margin-top:6px;font-style:normal;font-weight:700;color:var(--head)}
+.links{display:grid;gap:7px}.links a{color:inherit;background:var(--pale);padding:11px 14px;font-weight:700;text-underline-offset:4px}
+@media (max-height:700px) and (max-aspect-ratio:1/1){#panel{padding-top:10px;gap:8px}.face{width:52px;height:54px}.big,.lead{font-size:17.5px}#panel h2{font-size:23px}.opt{min-height:46px;padding:8px 12px;font-size:16.5px}}
+@media (min-aspect-ratio:21/20) and (max-height:520px){.wide #app{gap:14px;padding:0 10px}.wide #panel{font-size:16px;padding-block:8px;justify-content:flex-start}.face{width:52px;height:54px}.big,.lead{font-size:16.5px}}

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Контрабандисти Тіндейла / Tyndale’s Smugglers</title>
+<meta name="description" content="Гра-головоломка: сховай заборонений Новий Завіт 1526 року серед сукна й бочок. Українською та англійською. A free packing puzzle: hide the forbidden New Testament of 1526 among cloth and barrels.">
+<link rel="canonical" href="https://eku279.github.io/games/tyndale/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://eku279.github.io/games/tyndale/"><meta property="og:title" content="Контрабандисти Тіндейла / Tyndale’s Smugglers"><meta property="og:description" content="Гра-головоломка: сховай заборонений Новий Завіт 1526 року серед сукна й бочок. Українською та англійською.">
+<meta property="og:image" content="https://eku279.github.io/games/tyndale/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a32a20'/%3E%3Cpath d='M6 7h9v18H6zM17 7h9v18h-9z' fill='%23e9e6da'/%3E%3C/svg%3E">
+<meta name="claude:search" content="A packing puzzle about William Tyndale's English New Testament of 1526, in pixel art. The player hides bundles of forbidden books among cloth, sacks and barrels in a ship's hold so that the searchers find nothing, over seven voyages from 1525 to 1535, with the true story in between. In English or Ukrainian (Контрабандисти Тіндейла), on phones and computers. A falling-block puzzle without a clock.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700&family=Old+Standard+TT:wght@400;700&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+/* A printed page beside a cold sea: rag paper, printer's black, and the red that printers kept for what matters. The same in both themes. */
+:root{color-scheme:light;--ground:#e9e6da;--ink:#1d2322;--soft:#525c59;--head:#a32a20;--bar:#1f3f42;--onbar:#eef2e6;--accent:#a32a20;--onaccent:#fff;--pale:#cfd6cc;--pale2:#bcc7bd;--titleink:#f4f0dd;--display:'Old Standard TT','Palatino Linotype',Georgia,serif}
+h1{font-weight:700}#h1{text-shadow:0 2px 0 #14282b,0 0 16px #14282b}
+.tray{display:grid;grid-template-columns:repeat(auto-fit,minmax(60px,1fr));gap:6px}.piece{background:var(--pale);min-height:72px;display:grid;place-items:center;padding:5px 3px 3px;font-weight:700;font-size:14.5px;line-height:1.1;position:relative}.piece canvas{image-rendering:pixelated;height:34px;width:auto;max-width:100%;object-fit:contain}.aboard .main{flex:none;white-space:nowrap;padding-inline:14px}.piece.on{background:var(--bar);color:var(--onbar);outline:3px solid var(--accent);outline-offset:-3px}.piece b{position:absolute;right:6px;top:3px;font-size:17px}
+.acts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.acts button{background:var(--pale);min-height:46px;font-weight:700;font-size:15.5px;line-height:1.1;padding:3px 1px}:lang(uk) .acts button{font-size:14.5px}.acts button.on{background:var(--bar);color:var(--onbar)}
+.checks{margin:0;padding:0;list-style:none;display:grid;gap:5px;font-size:16px;line-height:1.27}.checks li{padding-left:24px;position:relative}.checks li::before{content:'';position:absolute;left:3px;top:.38em;width:9px;height:9px;background:var(--head)}.checks li.ok::before{background:#3d7a4a}.checks li.bad{color:var(--head);font-weight:700}.checks li.off{opacity:.45}
+.aboard{display:flex;align-items:center;gap:10px;justify-content:space-between}.aboard p{font-weight:700;line-height:1.25}.phrase{background:var(--bar);color:var(--onbar);padding:14px 16px}.phrase h2{color:#fff!important;font-size:29px!important}.phrase p{margin-top:6px!important}
+</style>
+</head>
+<body data-mode="title">
+<noscript>Контрабандисти Тіндейла / Tyndale’s Smugglers. Гра-головоломка: сховай заборонений Новий Завіт 1526 року серед сукна й бочок. Українською та англійською. A free packing puzzle: hide the forbidden New Testament of 1526 among cloth and barrels. JavaScript.</noscript>
+<!-- The Bible verses in this game: 2 Timothy 2:9; Ephesians 2:8 -->
+<script src="../kit/kit.js"></script>
+<script src="rules.js"></script>
+<script src="text.js"></script>
+<script src="game.js"></script>
+<script src="/next.js" data-page="tyndale" defer></script>
+<script src="/report.js" defer></script>
+</body>
+</html>

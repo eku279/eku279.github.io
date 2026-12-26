@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Мур Неемії / Nehemiah’s Wall</title>
+<meta name="description" content="Гра за книгою Неемії: 52 дні, десять загонів і мур у руїнах. Українською та англійською. A free game on the book of Nehemiah: 52 days, ten teams and a wall in ruins.">
+<link rel="canonical" href="https://eku279.github.io/games/nehemiah/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://eku279.github.io/games/nehemiah/"><meta property="og:title" content="Мур Неемії / Nehemiah’s Wall"><meta property="og:description" content="Гра за книгою Неемії: 52 дні, десять загонів і мур у руїнах. Українською та англійською.">
+<meta property="og:image" content="https://eku279.github.io/games/nehemiah/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d4a66'/%3E%3Cpath d='M4 26V12h4v3h4v-3h4v3h4v-3h4v3h4v11z' fill='%23f4e2b4'/%3E%3C/svg%3E">
+<meta name="claude:search" content="A small strategy game on the book of Nehemiah, in pixel art. The player has 52 days to rebuild the wall of Jerusalem: ten teams build, stand guard or rest, enemies gather outside the gates, and people come with hard questions. In English or Ukrainian (Мур Неемії), on phones and computers. Something like a tiny Age of Empires with no fighting.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700&family=Forum&display=swap">
+<link rel="stylesheet" href="../kit/kit.css">
+<style>
+/* Noon in Jerusalem: limestone for the page, deep sky for the bar and buttons, clay for headings. The same in both themes. */
+:root{color-scheme:light;--ground:#f4e2b4;--ink:#2a2016;--soft:#5f4f38;--head:#8f3a1c;--bar:#1d4a66;--onbar:#fff6df;--accent:#1d5f86;--onaccent:#fff;--pale:#e6cc90;--pale2:#dcbd78;--titleink:#fff3d2;--display:Forum,'Palatino Linotype',Georgia,serif}
+#h1{text-shadow:0 2px 0 #10222e}
+.ctl{display:grid;grid-template-columns:auto auto minmax(0,1fr) minmax(0,1.12fr);gap:8px 9px;align-items:center}
+.sq{background:var(--pale);min-width:48px;min-height:46px;padding:0 10px;font-weight:700}.sq.on{background:var(--accent);color:#fff}
+.m{font-size:15px;font-weight:700;line-height:1.2}.m span{display:flex;justify-content:space-between;gap:6px}.t{height:9px;background:#fff8e2;margin-top:4px}.t i{display:block;height:100%;background:var(--accent)}.t.c i{background:#8f3a1c}.t.low i{background:#c22f1f}
+.gate{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.gate b{font-size:20px;font-variant-numeric:tabular-nums}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:10px}.step{background:var(--pale);display:grid;grid-template-columns:46px minmax(0,1fr) 46px;align-items:center;text-align:center}.step button{min-height:52px;font-size:26px;font-weight:700;background:var(--pale2)}.step span{font-size:15px;font-weight:700;line-height:1.15}.step b{display:block;font-size:20px}
+.team{display:flex;align-items:center;gap:8px;font-size:15.5px;line-height:1.2}.team s{width:13px;height:13px;flex:none}.team .t{width:64px;flex:none;margin:0 0 0 auto;height:7px}
+.warn{background:#8f3a1c;color:#fff;padding:8px 12px;font-weight:700;line-height:1.28}.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}.acts button{background:var(--pale);min-height:48px;padding:6px 10px;font-weight:700;line-height:1.2}.acts button.on{background:var(--accent);color:#fff}
+</style>
+</head>
+<body data-mode="title">
+<noscript>Мур Неемії / Nehemiah’s Wall. Гра за книгою Неемії: 52 дні, десять загонів і мур у руїнах. Українською та англійською. A free game on the book of Nehemiah: 52 days, ten teams and a wall in ruins. JavaScript.</noscript>
+<!-- The Bible verses in this game: Nehemiah 2:18; Nehemiah 4:3; Nehemiah 4:6; Nehemiah 4:9; Nehemiah 4:10; Nehemiah 4:14; Nehemiah 4:17; Nehemiah 4:20; Nehemiah 5:9; Nehemiah 5:12; Nehemiah 6:3; Nehemiah 6:9; Nehemiah 6:11; Nehemiah 6:15; Nehemiah 6:16 -->
+<script src="../kit/kit.js"></script>
+<script src="text.js"></script>
+<script src="game.js"></script>
+<script src="/next.js" data-page="nehemiah" defer></script>
+<script src="/report.js" defer></script>
+</body>
+</html>

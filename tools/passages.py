@@ -187,6 +187,9 @@ def pilgrim():
 def games():
     verses = re.findall(r"ref: \['([^']+)', '[^']+'\]", read("games/holy-war/text.js"))
     add("game", "Духовна війна", "The Holy War", "/games/holy-war/", refs(". ".join(verses)))
+    for name, uk, en in (("nehemiah", "Мур Неемії", "Nehemiah’s Wall"), ("joseph", "Йосип: сім років", "Joseph: Seven Years"), ("tyndale", "Контрабандисти Тіндейла", "Tyndale’s Smugglers")):
+        verses = re.findall(r"\br: \['([^']+ \d+:\d+(?:–\d+)?)', '", read(f"games/{name}/text.js"))
+        add("game", uk, en, f"/games/{name}/", refs(". ".join(verses)))
     for name in ("fold", "stand", "gaza", "body", "come"):
         page = read(f"games/bible/{name}.js")
         main, en, uk = re.search(r"\bref: \['([^']+)', '[^']+'\], title: \['([^']+)', '([^']+)'\]", page).groups()
