@@ -34,6 +34,7 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 | `dopomoha` | What help am I entitled to: payments, subsidies and other help for people on low incomes (draft) |
 | `shahrai` | Це шахраї? / Is this a scam? Ten practice messages and calls, a sheet to print and a ten-minute group plan (draft). The messages are in `Q`, in the page's script; links in them are never real addresses |
 | `dorosle` | Adult life: a manual for Ukrainian university students, with a budget calculator, renting, first job, health and food (draft). Figures and ticks stay in the reader's own browser |
+| `plakaty` | Плакати з QR-кодами / Posters with QR codes: twelve A4 posters with cards to cut out, for churches, shelters and dorms (draft). The words are in `plakaty/posters.json`; `tools/posters.py` makes the PDFs, the previews and the list on the page. Printed codes can't be changed: never move or delete a page that has a poster. Before printing many, check the helpline number on the `koly` poster |
 | `books` | Bible picture books |
 | `pilgrim` | Подорож Пілігрима / The Pilgrim's Progress, a side-scrolling game after John Bunyan's book, in Ukrainian and English (draft). One file; `#stage-6` opens one stage. The links shown after a stage are in `AFTER`, in the page's script. Each stage opens on a picture, `art/stage-1.webp` to `stage-12.webp` (820 × 820), made with Higgsfield. They show no one at the gate or the Interpreter's door and an empty cross: keep it that way. The moving strokes over them (embers, smoke, rays) are in `SCENES`, in the page's script |
 | `games` | A page with all the games. `play.js` and `play.css` are the word games of both courses (`english/games.html`, `chinese/#games`): the road, pairs, words from the sky, spelling, tones. They read the words, sentences and verses from the lessons, so new lessons need no work here. Music and sounds are in `games/audio`: Amazing Grace for English, Mo Li Hua for Chinese. The music steps back while a word is spoken, and the tone game has none |
@@ -79,6 +80,22 @@ Almost every page ends with `<script src="/next.js" data-page="..." defer></scri
 - To add a page: a line in `FILES` in `sw.js`, and `<script src="/offline.js" defer></script>` in the page. Don't add `rezume`, `dokazy` or `dopomoha`: they promise to store nothing.
 - To switch it off: replace the whole of `sw.js` with `self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('offline ')).map(n=>caches.delete(n)))).then(()=>self.registration.unregister())));` and take the `offline.js` line out of the pages. Don't just delete `sw.js`: phones that saved a page would keep the old keeper.
 - `python3 tools/test_offline.py` opens each page, takes the site away and opens it again. GitHub runs it after every change.
+
+## "What do you need today?"
+
+The home page starts with six buttons (`#need` in `index.html`). Each opens a short list of links, written as something a person would say. A new page that answers a need gets a line there as well as its door. Keep each list at six lines or fewer. What people tap is never stored or sent.
+
+## Visit counter
+
+`count.js` counts how often a page is opened, without cookies, through [GoatCounter](https://www.goatcounter.com/). `next.js` loads it. It is off while `CODE` in that file is empty. It sends the page's address without anything after `#` or `?`, and "poster" if someone came from a printed code (`?qr`).
+
+- Never add it to `rezume`, `dokazy` or `dopomoha`: they promise to send nothing. `istoria` and `games/bible` are left out in `SKIP`.
+- Not counting your own visits: open https://eku279.github.io/#nocount once in each browser you use (`#count` undoes it).
+- The lessons of the English course don't load `next.js`, so only its menu, unit and tool pages are counted.
+
+## License
+
+See `LICENSE`: the code is MIT, folders with their own license file follow that file, and the lessons, stories and pictures may be shared unchanged and free of charge.
 
 ## "Found a mistake?" on the draft pages
 
