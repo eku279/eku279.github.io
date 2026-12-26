@@ -5,7 +5,7 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 | Folder | Page |
 |---|---|
 | `today` | Слово на сьогодні, a passage from John and prayers for each day |
-| `start` | З чого почати / Where to start: short reading paths for people who are new to the Bible. They are in `start/paths.json`; the readings themselves are those of `chapters` and `sections` |
+| `start` | З чого почати / Where to start: short reading paths for people who are new to the Bible. «Що в тебе зараз?» (What are you going through?, `#needs`) gives six readings for each of six feelings; what someone picks there is never stored. Both lists are in `start/paths.json`; the readings themselves are those of `chapters` and `sections` |
 | `chapters` | Біблія, розділ за розділом: a short devotional on each chapter, added one book at a time. The texts are in `chapters/data`, one file per book; `index.json` is the menu. How they are written: `chapters/GUIDE.md`; `tools/chapters.py` builds them |
 | `sections` | Біблія, уривок за уривком: the same, but one devotional for each headed passage (where the NASB 1995 begins a new heading; only the verse numbers are taken from it). A passage that is one whole chapter links to `chapters`. Rules: `sections/GUIDE.md`; `tools/sections.py` builds them |
 | `pytannia` | Розмова на кухні, honest questions that keep people from believing, linked to the lessons. Ukrainian, English and a Chinese set for students (`#zh`) |
