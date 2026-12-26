@@ -1,0 +1,166 @@
+name: Mistake reports
+
+# When someone reports a mistake on GitHub, Claude looks at the page and prepares a correction.
+# Nothing goes on the site until Edison approves it. How it works: .github/agent/README.md
+on:
+  issues:
+    types: [opened, reopened]
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: "Number of the report"
+        required: true
+        type: number
+
+permissions: {}
+
+concurrency:
+  group: mistakes-${{ github.event.issue.number || inputs.issue }}
+
+env:
+  NUMBER: ${{ github.event.issue.number || inputs.issue }}
+
+jobs:
+  # 1. Claude reads the report. This job can publish nothing, and Claude can only read and edit files in a copy of the site.
+  look:
+    if: github.event_name == 'workflow_dispatch' || github.event.issue.user.type != 'Bot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      issues: read
+    outputs:
+      go: ${{ steps.ask.outputs.go }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Read the report
+        id: ask
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HAS_KEY: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+        run: |
+          if [ "$HAS_KEY" != true ]; then
+            echo "::notice::The agent is asleep: the secret CLAUDE_CODE_OAUTH_TOKEN has not been added yet."
+            echo "go=no" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          T="$RUNNER_TEMP"
+          gh api "repos/$GITHUB_REPOSITORY/issues/$NUMBER" > "$T/issue.json"
+          gh api "repos/$GITHUB_REPOSITORY/issues?state=all&sort=created&direction=desc&per_page=100" > "$T/recent.json"
+          # Copies out of Claude's reach: the script, the rules and git's own folder are used from here afterwards.
+          cp -r .github/agent "$T/agent"; cp -r .git "$T/git"
+          python3 "$T/agent/agent.py" ask "$T/issue.json" "$T/recent.json" "$GITHUB_REPOSITORY_OWNER" "$T/prompt.txt"
+      - name: Get Claude Code
+        if: steps.ask.outputs.go == 'yes'
+        run: npm install --global --no-fund --no-audit @anthropic-ai/claude-code@2.1.358
+      - name: Claude looks at the page
+        if: steps.ask.outputs.go == 'yes'
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          DISABLE_AUTOUPDATER: "1"
+        run: |
+          claude -p --restricted --strict-mcp-config --no-session-persistence \
+            --tools "Read,Grep,Glob,Edit" --permission-mode acceptEdits \
+            --model sonnet --max-turns 60 \
+            --settings '{"permissions":{"deny":["Edit(.git/**)","Edit(.github/**)","Edit(tools/**)"]}}' \
+            --append-system-prompt-file "$RUNNER_TEMP/agent/rules.md" \
+            --output-format json --json-schema "$(cat "$RUNNER_TEMP/agent/answer-schema.json")" \
+            < "$RUNNER_TEMP/prompt.txt" > "$RUNNER_TEMP/answer.json" || echo "Claude stopped with an error."
+      - name: Save the answer, after looking for leaked keys
+        if: steps.ask.outputs.go == 'yes'
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          GIT_DIR: ${{ runner.temp }}/git
+          GIT_WORK_TREE: ${{ github.workspace }}
+        run: python3 -I "$RUNNER_TEMP/agent/agent.py" pack "$RUNNER_TEMP/answer.json" "$RUNNER_TEMP/out"
+      - uses: actions/upload-artifact@v7
+        if: steps.ask.outputs.go == 'yes'
+        with:
+          name: look
+          path: ${{ runner.temp }}/out
+          retention-days: 7
+
+  # 2. A plain script checks the change. No key and no right to write.
+  check:
+    needs: look
+    if: needs.look.outputs.go == 'yes'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: look
+          path: ${{ runner.temp }}/out
+      - name: Is it a change the agent may make?
+        id: check
+        run: |
+          [ -s "$RUNNER_TEMP/out/change.patch" ] || { echo "ok=no" >> "$GITHUB_OUTPUT"; exit 0; }
+          cp .github/agent/agent.py "$RUNNER_TEMP/agent.py"   # before the change is applied, so a change can't replace its own checker
+          git apply --index "$RUNNER_TEMP/out/change.patch"
+          python3 -I "$RUNNER_TEMP/agent.py" check "$RUNNER_TEMP/out"
+      - name: Rebuild the copies and look for broken links
+        if: steps.check.outputs.ok == 'yes'
+        run: |
+          pip install --quiet --break-system-packages openpyxl
+          python3 tools/words.py
+          python3 dokazy/build.py
+          python3 dopomoha/build.py
+          python3 tools/check_links.py --here
+          git diff HEAD --binary > "$RUNNER_TEMP/out/final.patch"
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: check
+          path: ${{ runner.temp }}/out
+          retention-days: 7
+
+  # 3. Tell Edison and the visitor. This job may write, so it runs nothing that the change touched.
+  tell:
+    needs: [look, check]
+    if: ${{ !cancelled() && (needs.look.outputs.go == 'yes' || needs.look.result == 'failure') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        if: needs.check.result != 'skipped'
+        with:
+          name: check
+          path: ${{ runner.temp }}/out
+      - name: Write the texts
+        id: tell
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          python3 .github/agent/agent.py tell "$RUNNER_TEMP/out" "$NUMBER"
+      - name: Prepare the correction for approval
+        if: steps.tell.outputs.fixed == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          OUT="$RUNNER_TEMP/out"; B="agent/report-$NUMBER"; TITLE="$(cat "$OUT/title.txt")"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$B"
+          git apply --index "$OUT/final.patch"
+          git commit -q -m "$TITLE" -m "Prepared by the AI assistant. Fixes #$NUMBER"
+          git push --force origin "$B"
+          if [ -n "$(gh pr list --head "$B" --state open --json number --jq '.[].number')" ]; then
+            gh pr edit "$B" --title "$TITLE" --body-file "$OUT/pull.md"
+          elif ! gh pr create --base main --head "$B" --title "$TITLE" --body-file "$OUT/pull.md"; then
+            # GitHub's setting "Allow GitHub Actions to create pull requests" is off: give Edison the link instead.
+            { echo; echo "---"; echo; echo "@$GITHUB_REPOSITORY_OWNER To approve the correction, [open this page](https://github.com/$GITHUB_REPOSITORY/compare/main...$B?expand=1) and tap **Create pull request**, then **Merge pull request**."; } >> "$OUT/comment.md"
+          fi
+      - name: Answer the report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh issue comment "$NUMBER" --body-file "$RUNNER_TEMP/out/comment.md"
