@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>План дня за світлом</title>
+<meta name="claude:search" content="A day planner for families living with power cuts, in Ukrainian and English. Pick an outage group or tap the windows of a brick house to mark hours without power, tick what the family needs to do, and get a timed plan: when to charge, cook, wash clothes, heat water and fill bottles. Also known as Plan my day.">
+<meta name="description" content="Виберіть чергу або години без світла, і сторінка складе план дня: коли заряджати, готувати, прати, гріти воду й набирати її. Безкоштовно. A day planner for families in power cuts, with an English version.">
+<link rel="canonical" href="https://eku279.github.io/den/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://eku279.github.io/den/"><meta property="og:title" content="План дня за світлом"><meta property="og:description" content="Коли заряджати, готувати, прати й набирати воду, якщо світло вимикають за графіком."><meta property="og:image" content="https://eku279.github.io/den/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a5472d'/%3E%3Cpath d='M6 6h9v20H6z' fill='%23ffdf94'/%3E%3Cpath d='M17 6h9v20h-9z' fill='%232b1511'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d2226);--ink:light-dark(#14282c,#eef5f3);--mut:light-dark(#4d6468,#a9c0c1);--line:light-dark(#cfdadb,#2c494e);--acc:light-dark(#a33d22,#ff9c7c);--sky:#12373e;--lit:#ffdf94;--off:#2b1511}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0;font-weight:700;text-wrap:balance}h1{font-size:clamp(32px,4.6vw,48px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:19px;line-height:1.25}
+p{margin:0;max-width:66ch}a{color:inherit;text-underline-offset:3px}
+button,select{font:500 16px/1.2 Rubik,system-ui,sans-serif;min-height:44px;border-radius:8px;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}[hidden]{display:none!important}
+.wrap{max-width:1180px;margin:auto;padding-inline:max(16px,4vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{background:linear-gradient(#0c2a30,#1f5159);color:#f3f8f5;padding-block:16px 40px}.top :focus-visible{outline-color:#fff}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;font-size:15px}
+.seg{display:flex;border:1.5px solid #7fa5a8;border-radius:8px;overflow:hidden;flex:none}.seg button{background:none;border:0;border-radius:0;color:inherit;padding:8px 15px}
+.seg button[aria-pressed=true]{background:#f3f8f5;color:#12373e}
+.hero{display:grid;gap:22px 48px}.hero p{color:#d5e4e2;margin-top:12px}
+@media(min-width:860px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-rows:auto 1fr}.house{grid-column:2;grid-row:1/3;align-self:start}.set{grid-column:1}}
+.house{color:#fff}
+.roof{height:34px;background:#5a2115;clip-path:polygon(7% 0,93% 0,100% 100%,0 100%)}
+.wall{background:#a5472d;padding:14px clamp(8px,2vw,20px) 0}
+.floor{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(5px,1.2vw,12px);padding-bottom:9px;margin-bottom:9px;border-bottom:4px solid #c8745a}
+.floor:last-child{border:0;margin:0}
+.w{display:block;border:0;padding:0;background:none;color:#fff;border-radius:4px;min-height:0}
+.w i{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:#f1ded2;padding:3px;border-radius:14px 14px 2px 2px;overflow:hidden}
+.w b{height:clamp(38px,6.4vw,58px);background:var(--lit)}.w b.x{background:var(--off)}
+.w span{display:block;font-size:14px;margin-top:4px;font-variant-numeric:tabular-nums}.w.now span{background:#fff;color:#7c2c18;border-radius:4px;font-weight:700}
+.base{background:#5a2115;padding:12px clamp(8px,2vw,20px);display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:15px}
+.base button{background:none;border:1.5px solid #d9a595;color:#fff;padding:6px 14px}
+.set{display:grid;gap:18px;align-content:start}
+.set label.f{display:grid;gap:6px;font-weight:500}.set select{width:100%;padding:8px 12px;border:1.5px solid #7fa5a8;background:#0c2a30;color:#fff}
+.src{font-size:15px;padding:12px 14px;border-radius:8px;background:#0c2a30;line-height:1.45}.src.warn{background:#ffdf94;color:#2b1511}
+</style>
+<header class="top"><div class="wrap">
+<div class="bar"><span data-t="draft"></span><div class="seg" role="group" aria-label="Мова / Language"><button id="b-uk" type="button">Укр</button><button id="b-en" type="button">Eng</button></div></div>
+<div class="hero">
+<div><h1 data-t="h1"></h1><p data-t="lead"></p></div>
+<div class="house"><div class="roof"></div><div class="wall" id="wall"></div><div class="base"><span data-t="tap" style="flex:1 1 220px"></span><button id="allon" type="button" data-t="allon"></button></div></div>
+<div class="set">
+<div class="seg" role="group" id="days" style="width:max-content;max-width:100%"><button id="d0" type="button"></button><button id="d1" type="button"></button></div>
+<label class="f" for="grp"><span data-t="grp"></span><select id="grp"></select></label>
+<div class="src" id="src" role="status"></div>
+</div></div></div></header>
+
+<style>
+.fam{padding-block:34px 6px;display:grid;gap:24px 48px}@media(min-width:860px){.fam{grid-template-columns:repeat(2,minmax(0,1fr))}}
+fieldset{border:0;margin:0;padding:0}legend{font-weight:700;font-size:19px;padding:0;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chips label{position:relative;display:flex}.chips input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.chips span{display:flex;align-items:center;min-height:44px;padding:8px 14px;border:1.5px solid var(--line);border-radius:8px;line-height:1.25}
+.chips input:checked+span{background:var(--lit);border-color:var(--lit);color:#2b1511;font-weight:500}.chips input:focus-visible+span{outline:3px solid var(--acc);outline-offset:2px}
+.times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}.times label{display:grid;gap:5px;font-size:15px;align-content:end}.times select{padding:8px 10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+</style>
+<form class="wrap fam" id="fam"></form>
+
+<style>
+.act{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2;margin-top:28px}.act .wrap{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding-block:10px}.act h2{margin-right:auto;font-size:22px}
+.go{background:var(--ink);color:var(--bg);border:0;padding:10px 18px}.sec{background:none;border:1.5px solid var(--line);color:var(--ink);padding:10px 18px}
+#plan{padding-block:22px 36px;display:grid;gap:10px}
+.blk{border-radius:10px;padding:14px clamp(14px,2.4vw,26px);background:#ffe9b5;color:#2b1511;color-scheme:light}.blk.no{background:var(--off);color:#fbece6}:root[data-theme=dark] .blk.no{outline:1px solid #6b3a30}@media(prefers-color-scheme:dark){.blk.no{outline:1px solid #6b3a30}}
+.blk header{display:flex;flex-wrap:wrap;gap:2px 14px;align-items:baseline}.blk header b{font-size:21px;font-variant-numeric:tabular-nums}.blk header em{font-style:normal;background:#a33d22;color:#fff;border-radius:4px;padding:1px 8px;font-size:14px}
+.ev{display:grid;grid-template-columns:24px 104px minmax(0,1fr);gap:4px 12px;padding-top:12px;cursor:pointer;align-items:start}.ev input{width:22px;height:22px;margin:1px 0 0;accent-color:#a33d22}
+.ev time{font-weight:500;font-variant-numeric:tabular-nums}.ev p{max-width:70ch}.ev strong{display:block;font-weight:700}.ev:has(:checked) p{opacity:.72;text-decoration:line-through}
+@media(max-width:560px){.ev{grid-template-columns:24px minmax(0,1fr)}.ev p{grid-column:2}}
+.nofit{border:2px solid var(--acc);border-radius:10px;padding:16px clamp(14px,2.4vw,26px)}.nofit ul{margin:8px 0 0;padding-left:20px}
+.med{background:#a11f16;color:#fff;border-radius:10px;padding:16px clamp(14px,2.4vw,26px)}
+.two{display:grid;gap:34px 48px;padding-block:10px 44px}@media(min-width:860px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.two ol,.two ul{margin:14px 0 0;padding-left:22px;display:grid;gap:10px}
+.tel{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:16px}.tel b{font-size:24px;margin-right:6px}
+footer{background:light-dark(#e6efee,#0a1b1e);padding-block:30px 44px;font-size:15px}footer .wrap{display:grid;gap:12px}
+.ph{display:none}
+@media print{@page{margin:13mm}.top,.fam,.act,.two .x{display:none!important}.ph{display:block;margin:0 0 8pt}:root{color-scheme:light!important}body{font-size:11pt}.blk,.blk.no{background:none!important;color:#000!important;border:1.5px solid #000;outline:0!important}.blk.no{border-style:dashed}.blk header em{display:none}.med,footer{background:none;color:#000}.med{border:2px solid #000}.ev,.nofit,.med{break-inside:avoid}#plan,.two{padding-block:0 12pt}.two{gap:12pt}}
+</style>
+<div class="act"><div class="wrap"><h2 id="ph2"></h2><button class="go" id="copy" type="button"></button><button class="sec" id="print" type="button" hidden data-t="print"></button></div></div>
+<h1 class="ph wrap" id="pt"></h1>
+<main><section class="wrap" id="plan"></section><section class="wrap two" id="more"></section></main>
+<footer><div class="wrap" id="foot"></div></footer>
+
+<script>
+/*PLAN*/
+// Half-hour slots: 0 = 00:00, 47 = 23:30. off[i] = true means no power in that half hour.
+const hm=i=>String(i>>1).padStart(2,'0')+(i&1?':30':':00');
+const len=n=>[(n>>1?(n>>1)+' год':'')+(n&1?(n>1?' ':'')+'30 хв':''),(n>>1?(n>>1)+' h':'')+(n&1?(n>1?' ':'')+'30 min':'')];
+function blocks(off){const b=[];for(let i=0;i<48;i++){const l=b.at(-1);l&&l.off===off[i]?l.b=i+1:b.push({off:off[i],a:i,b:i+1})}return b}
+function makePlan(S,off,sun){
+const H=k=>S.home.includes(k),D=k=>S.todo.includes(k),el=S.stove==='el',B=blocks(off),ev=[],no=[],busy=Array(48).fill(false);
+const awake=i=>i>=S.wake&&i<S.bed,home=i=>awake(i)&&!(S.out<S.back&&i>=S.out&&i<S.back);
+// heavy appliances: power is on, someone is home and awake, and power has been back for at least 30 minutes
+const heavy=i=>!off[i]&&home(i)&&!(i>0&&off[i-1]);
+const add=(t,e,k,a,b)=>ev.push({t,e,k,x:a,y:b});
+const free=(s,n,gap)=>{for(let i=s;i<s+n;i++)if(i<0||i>47||!heavy(i)||busy[i])return false;return !gap||s+n>47||!off[s+n]};
+const best=(n,cost,ok)=>{let r=-1,c=1e9;for(let s=0;s+n<=48;s++){if(!ok(s))continue;const v=cost(s);if(v<c){c=v;r=s}}return r};
+const take=(s,n)=>{for(let i=s;i<s+n;i++)busy[i]=true};
+// meals
+const meals=[['br',S.wake+1,1,['Сніданок','Breakfast']]];
+if(home(26))meals.push(['lu',26,2,['Обід','Lunch']]);
+let dn=37;if(S.out<S.back&&dn>=S.out&&dn<S.back+1)dn=S.back+1;dn=Math.min(dn,S.bed-2);
+if(home(dn))meals.push(['di',dn,2,['Вечеря','Dinner']]);
+const fl=(k,T,m,t)=>add(T,null,k,[m[0]+' з термоса',m[1]+' from the flask'],[`Їжте те, що зварили до ${hm(t)}. Їжа має бути ще гарячою. Якщо вона вже ледь тепла, не їжте її: приготоване псується за 2 години в теплі. Про запас майте хліб, консерви й фрукти.`,`Eat what you finished cooking at ${hm(t)}. It should still be hot. If it’s only lukewarm, don’t eat it: cooked food spoils within 2 hours once it’s no longer hot. Keep bread, tins and fruit as a backup.`]);
+for(const[k,T,n,m]of meals){if(!home(T))continue;
+if(!el){const g=best(n,s=>Math.abs(s+n-T)+(off.slice(s,s+n).some(Boolean)?3.5:0),s=>s>=T-n-4&&s<=T&&home(s)&&home(s+n-1)),dark=off.slice(g,g+n).some(Boolean);if(g<0)continue;add(g,g+n,k,m,dark?['Готуйте на газу. Без світла електропідпал не працює, тож запалюйте сірником: спершу піднесіть вогонь, потім відкрийте газ. Якщо плита без світла не подає газ, не намагайтеся обійти захист. Прочиніть вікно: витяжка без світла не працює.','Cook on gas. Electric ignition doesn’t work in a cut, so use a match: light it first, then turn on the gas. If your cooker shuts off the gas without power, don’t try to bypass the safety cut-off. Open a window a little, because the extractor fan is off too.']:['Готуйте на газу як завжди.','Cook on gas as usual.']);continue}
+const s=best(n,s=>Math.abs(s+n-T)+(s+n>T?.5:0),s=>free(s,n)&&s+n<=T+2&&s>=T-12);
+if(s<0){const f=ev.findLast(e=>['br','lu'].includes(e.k)&&e.e&&T-e.e<=10);if(f){f.y=[f.y[0]+` Зваріть одразу й те, що їстимете о ${hm(T)}, і перелийте в харчовий термос, прогрітий окропом. Наповніть його доверху.`,f.y[1]+` Cook what you’ll eat at ${hm(T)} as well, and put it in a food flask warmed with boiling water. Fill it to the top.`];fl(k,T,m,f.e);continue}
+add(T,null,k,[m[0]+' без плити',m[1]+' without the cooker'],['Світла для плити перед цим не буде. Візьміть те, що не треба готувати: хліб, консерви, яблука, банани, горіхи.','There will be no power for the cooker before this meal. Have food that needs no cooking: bread, tins, apples, bananas, nuts.']);continue}
+take(s,n);const early=s+n<T-1;
+add(s,s+n,k,early?[m[0]+': готуємо заздалегідь',m[1]+': cook ahead']:m,early?[`На ${hm(T)} плити не буде. Гарячу страву одразу перелийте в харчовий термос, прогрітий окропом, і наповніть його доверху. Готуйте лише стільки, скільки з’їсте: холодильник під час відключення краще не відчиняти.`,`The cooker won’t be available at ${hm(T)}. Put hot food straight into a food flask warmed with boiling water, and fill it to the top. Cook only what you’ll eat, because the fridge is best kept shut during a cut.`]:['Готуйте на електроплиті, поки є світло.','Cook on the electric cooker while the power is on.']);if(early)fl(k,T,m,s+n)}
+// laundry: ends at least 30 minutes before a cut
+const wash=()=>{if(D('wash')){let n=4,s=best(4,s=>s,s=>free(s,4,1));if(s<0){n=2;s=best(2,s=>s,s=>free(s,2,1))}
+if(s<0)no.push(['Прання: немає вільної години, якщо рахувати пів години після ввімкнення й пів години перед відключенням. Перенесіть на інший день.','Laundry: there is no free hour once you count half an hour after the power returns and half an hour before a cut. Move it to another day.']);
+else{take(s,n);add(s,s+n,'wash',n===4?['Прання','Laundry']:['Прання, коротка програма','Laundry, short programme'],n===4?(off.indexOf(true,s+n)>0?['Беріть програму до 2 годин, щоб машина закінчила до відключення.','Choose a programme of up to 2 hours, so the machine finishes before the cut.']:['Беріть програму до 2 годин.','Choose a programme of up to 2 hours.']):['Довга програма не встигне. Беріть таку, що триває до 1 години.','A long programme won’t finish. Choose one of up to 1 hour.'])}}};
+// water heater
+let hot=-1;const boil=()=>{if(D('boil')){let n=3,late=n=>s=>s+n<=40?40-s:s+n<S.bed-1?s-24:100+s,room=n=>s=>free(s,n)&&(!D('bath')||s+n<S.bed),s=best(3,late(3),room(3));if(s<0){n=2;s=best(2,late(2),room(2))}
+if(s<0)no.push(['Бойлер: немає вільної години, щоб нагріти воду. Нагрійте трохи води на плиті, коли зможете.','Water heater: there is no free hour to heat the water. Warm a little on the cooker when you can.']);
+else{take(s,n);hot=s+n;add(s,s+n,'boil',['Бойлер','Water heater'],['Увімкніть, а потім вимкніть. У баку вода лишається теплою кілька годин.','Switch it on, then off again. Water in the tank stays warm for a few hours.'])}}};
+// a bath needs hot water, so then the water heater goes first
+if(D('bath')){boil();wash()}else{wash();boil()}
+if(D('iron')){const s=best(2,s=>s,s=>s>=16&&s+2<=44&&free(s,2));if(s<0)no.push(['Прасування й прибирання пилососом: між 08:00 і 22:00 немає вільної години. Це може зачекати.','Ironing and vacuuming: there is no free hour between 08:00 and 22:00. This can wait.']);else{take(s,2);add(s,s+2,'iron',['Прасування, прибирання пилососом','Ironing, vacuuming'],['Вмикайте одне після одного, а не разом.','Use them one after the other, not together.'])}}
+if(D('pc')){const ok=n=>s=>{for(let i=s;i<s+n;i++)if(i>47||off[i]||!home(i))return false;return true},at=(k,s,n)=>ev.some(e=>k.includes(e.k)&&s<(e.e||e.t+1)&&s+n>e.t),c=s=>(s>=30?s-30:60-s)+(at(['lu','di'],s,3)?4:0);let n=3,s=best(3,c,ok(3));if(s<0){n=2;s=best(2,c,ok(2))}
+if(s<0)no.push(['Уроки чи робота за комп’ютером: немає години зі світлом. Завантажте потрібне на телефон або робіть на папері.','Homework or work on the computer: there is no full hour with power. Save what you need to a phone or work on paper.']);
+else add(s,s+n,'pc',['Уроки чи робота за комп’ютером','Homework or work on the computer'],['Збережіть файли й завантажте те, що знадобиться без інтернету.','Save your files and download what you’ll need offline.'])}
+const kd=H('kids')?[' Маленьких дітей не залишайте самих біля води.',' Never leave small children alone near water.']:['',''];
+if(D('bath')&&D('boil')&&hot<0)no.push(['Купання: бойлер сьогодні не нагріти. Обмийтеся теплою водою з миски, але спершу перевірте її ліктем.','Bath: the water heater can’t run today. Wash with warm water from a basin, but test it with your elbow first.']);
+else if(D('bath')){const wet=i=>i<48&&home(i)&&!ev.some(e=>['br','lu','di','pc'].includes(e.k)&&i<(e.e||e.t+1)&&i>=e.t)&&(!H('pump')||!off[i]&&!(i>0&&off[i-1]))&&(hot<0||i>=hot);let s=best(1,s=>Math.abs(s-(H('kids')?38:39))+(off[s]?s>=sun[0]&&s<sun[1]?1.5:6:0)+(hot>=0&&s-hot>12?20:0),wet);
+if(s<0)no.push([H('pump')?'Купання: немає часу, коли є і вода, і хтось удома. Залиште теплу воду в термосі, щоб обмитися.':'Купання: немає зручного часу.',H('pump')?'Bath: there is no time with running water and someone at home. Keep warm water in a flask to wash with.':'Bath: there is no good time.']);
+else{const cool=hot>=0&&s-hot>12?[' Бойлер грівся давно, тож вода може бути лише теплою.',' The tank was heated hours ago, so the water may be only lukewarm.']:['',''];const z=off[s]&&(s<sun[0]||s>=sun[1])?['Світла не буде. Візьміть ліхтар на батарейках, не свічку.'+kd[0],'There will be no light. Use a battery lamp, not a candle.'+kd[1]]:H('pump')?['Поки працює насос.'+kd[0],'While the pump works.'+kd[1]]:['Перевірте воду, перш ніж ставати під душ.'+kd[0],'Check the water before you get in.'+kd[1]];add(s,s+1,'bath',['Купання, душ','Bath or shower'],[z[0]+cool[0],z[1]+cool[1]])}}
+// around every cut
+B.forEach((b,j)=>{const nx=B[j+1];
+if(!b.off){let t=-1;for(let i=b.a;i<b.b&&t<0;i++)if(home(i))t=i;
+if(t>=0&&(j>0||nx)){const back=j>0&&t===b.a;const hv=back&&t+1<b.b;add(t,null,'chg',back?['Світло повернулося: заряджаємо','Power is back: charge']:['Заряджаємо','Charge'],[(H('med')?'Найперше медичний прилад. Далі телефони':'Телефони')+', павербанки, ліхтарі, ноутбук. Кладіть їх на тверду поверхню, не на ліжко, і нічим не накривайте.'+(b.b-t<2&&nx?' Часу лише пів години, тож спершу те, що найпотрібніше.':'')+(back&&B[j-1].b-B[j-1].a>8?' Перегляньте холодильник: м’ясо, рибу, яйця, молоко й готові страви після такого відключення краще викинути.':'')+(back?(hv?` Потужні прилади вмикайте від ${hm(t+1)}, по одному.`:' Потужних приладів не вмикайте: світло буде лише пів години.'):''),(H('med')?'The medical device first. Then phones':'Phones')+', power banks, torches, laptop. Keep them on a hard surface, not a bed, and uncovered.'+(b.b-t<2&&nx?' There’s only half an hour, so start with what you need most.':'')+(back&&B[j-1].b-B[j-1].a>8?' Check the fridge: after a cut this long, it’s best to throw out meat, fish, eggs, milk and cooked food.':'')+(back?(hv?` Heavy appliances from ${hm(t+1)}, one at a time.`:' Leave heavy appliances off: power is due for only half an hour.'):'')])}
+if(nx){let p=-1;for(let i=b.b-1;i>=b.a&&p<0;i--)if(home(i))p=i;
+if(p>=0){const uk=[],en=[],q=(u,e)=>{uk.push(u);en.push(e)};
+if(H('pump'))q('Наберіть питної води й відро для туалету.','Fill bottles with drinking water and a bucket for the toilet.');
+const run1=ev.find(e=>e.e&&p>=e.t&&p<e.e&&(['wash','boil','iron'].includes(e.k)||el&&['br','lu','di'].includes(e.k)));
+if(!el||run1&&['br','lu','di'].includes(run1.k))q('Закип’ятіть на плиті воду для термоса.','Boil water for a flask on the cooker.');else if(heavy(p)&&!run1)q('Закип’ятіть воду для термоса.','Boil water for a flask.');
+if(H('heat')&&p===b.b-1&&!el)q('Коли доготуєте на газу, провітріть кухню й лише тоді зачиніть вікна та двері, щоб трималося тепло.','When you’ve finished cooking on gas, air the kitchen, and only then shut the windows and doors to keep the heat in.');else if(H('heat')&&p===b.b-1)q('Зачиніть вікна й двері кімнат, щоб довше трималося тепло.','Shut the windows and the room doors to keep the heat in.');
+if(H('med'))q('Перевірте заряд запасної батареї медичного приладу.','Check the charge of the medical device’s backup battery.');
+D('boil')?q('Наприкінці вимкніть плиту й бойлер, а праску, обігрівач і чайник витягніть із розеток.','Last of all, switch off the cooker and water heater, and unplug the iron, heater and kettle.'):q('Наприкінці вимкніть плиту, а праску, обігрівач і чайник витягніть із розеток.','Last of all, switch off the cooker and unplug the iron, heater and kettle.');
+q((p===b.b-1?`Перед ${hm(b.b)}`:awake(p+1)?'Перед виходом':'Перед сном')+' зніміть усе із зарядки'+(H('med')?', крім медичного приладу, якщо його інструкція це дозволяє.':'.'),(p===b.b-1?`Just before ${hm(b.b)}, take`:awake(p+1)?'Before you leave, take':'Before bed, take')+' everything off charge'+(H('med')?', except the medical device if its manual allows that.':'.'));
+if(H('lift'))q(`Від ${hm(b.b-1)} не заходьте в ліфт.`,`Stay out of the lift from ${hm(b.b-1)}.`);
+q('Покладіть ліхтар на видному місці.','Put a torch where everyone can find it.');
+if(b.b-S.wake<=2)q('Часу мало, тож воду, термос і ліхтар краще приготувати ще звечора.','Time is short, so it’s better to get the water, flask and torch ready the evening before.');
+const why=p===b.b-1?['','']:awake(p+1)?[' (перед виходом з дому)',' (before you leave home)']:[' (перед сном)',' (before bed)'];
+add(p,null,'prep',[`Готуємося: о ${hm(b.b)} вимкнуть світло на ${len(nx.b-nx.a)[0]}${why[0]}`,`Get ready: power goes off at ${hm(b.b)} for ${len(nx.b-nx.a)[1]}${why[1]}`],[uk.join(' '),en.join(' ')])}}
+}else{const day=[],drk=[];for(let i=b.a;i<b.b;i++)if(home(i))(i>=sun[0]&&i<sun[1]?day:drk).push(i);
+const run=m=>{if(!m.length)return 0;let i=1;while(i<m.length&&m[i]===m[i-1]+1)i++;return m[i-1]+1};const L=b.b-b.a,gap=j>1&&B[j-1].b-B[j-1].a<8,fr=L>=8||gap&&L>=4?[' Холодильник не відчиняйте: зачинений тримає холод близько 4 годин.'+(gap?' Перед цим світло було недовго, тож холоду може вистачити на менше.':'')+(L>8?' Через 4 години без світла вже не їжте з нього м’яса, риби, яєць, молока й готових страв.':''),' Keep the fridge shut: closed, it stays cold for about 4 hours.'+(gap?' The power was on only briefly before this, so the cold may not last that long.':'')+(L>8?' After 4 hours without power, don’t eat meat, fish, eggs, milk or cooked food from it.':'')]:['',''];
+if(run(day)-day[0]<2)day.length=0;
+const first=!day.length||drk.length&&drk[0]<day[0],F=(x,i)=>x?fr[i]:'';
+if(day.length)add(day[0],run(day),'day',['Справи без світла','Things to do without power'],['Поки надворі видно: прогулянка, магазин, прибирання, уроки на папері.'+F(!first,0),'While it’s light outside: a walk, shopping, tidying, homework on paper.'+F(!first,1)]);
+if(drk.length){const h=H('heat')?[' Зберіться в одній кімнаті й одягніться тепліше.',' Gather in one room and dress warmly.']:['',''];const two=drk.at(-1)-drk[0]+1>drk.length;const m=two?drk.filter(i=>i>=sun[1]):drk;const am=m[0]<sun[0];if(m.length)add(m[0],run(m),'dark',am?['Збираємося при лампі','Get ready by lamplight']:['Час разом','Time together'],am?['Увімкніть лампу на батарейках і бережіть заряд телефонів.'+h[0]+F(first,0),'Use a battery lamp and save the phones’ charge.'+h[1]+F(first,1)]:[(H('kids')?'Читання вголос, настільні ігри, розмови при лампі.':'Читання, настільні ігри, розмови при лампі.')+h[0]+F(first,0),(H('kids')?'Read aloud, play board games, talk by lamplight.':'Read, play board games, talk by lamplight.')+h[1]+F(first,1)])}}});
+const ba=ev.find(e=>e.k==='bath');let t=Math.min(S.bed-1,42);if(ba&&t>=ba.t&&t<ba.e)t=ba.e<S.bed?ba.e:ba.t-1;while(t>S.wake&&!home(t))t--;const night=off.slice(S.bed-1).some(Boolean)||off.slice(0,S.wake).some(Boolean);
+add(Math.max(t,S.wake),null,'eve',['План на завтра','Plan for tomorrow'],['Перевірте графік на завтра. Якщо зранку не буде світла, вже зараз приготуйте воду, одяг і ліхтар.'+(night?' Перед сном вимкніть плиту й витягніть із розеток праску та обігрівач: світло може повернутися, коли ви спите.':''),'Check tomorrow’s schedule. If there’s no power in the morning, get water, clothes and a torch ready now.'+(night?' Before bed, switch off the cooker and unplug the iron and heater: power may come back while you sleep.':'')]);
+const o=['chg','prep'];ev.sort((a,b)=>a.t-b.t||(o.includes(b.k)-o.includes(a.k)));return{ev,no,B}}
+/*END*/
+{
+let lang='uk';const L=a=>Array.isArray(a)?a[lang==='uk'?0:1]:a,$=i=>document.getElementById(i);
+const T={draft:['Чернетка для відгуків','Draft for feedback'],h1:['План дня за світлом','Plan your day around the power'],
+lead:['Позначте, коли у вас немає світла і що треба встигнути. Сторінка підкаже, коли заряджати, готувати, прати й набирати воду.','Mark when your power is off and what the family needs to do. The page works out when to charge, cook, wash clothes and fill water bottles.'],
+tap:['Одне вікно — одна година. Торкніться, щоб змінити: темне вікно означає, що світла немає, темна половинка — пів години.','One window is one hour. Tap to change it: a dark window means no power, a dark half means half an hour.'],
+allon:['Увімкнути всі','All on'],grp:['Ваша черга в Одесі та області','Your outage group in Odesa and the region'],print:['Друкувати','Print'],copy:['Копіювати для родини','Copy for the family'],ok:['Скопійовано','Copied'],bad:['Не вдалося скопіювати','Could not copy'],
+on:['Світло є','Power on'],off:['Світла немає','No power'],now:['зараз','now']};
+const Q=[['home',1,['Як у вас удома?','What is your home like?'],[['pump',['Без світла зникає вода','No water when the power is off']],['heat',['Без світла холонуть батареї','No heating when the power is off']],['lift',['Є ліфт','There is a lift']],['kids',['Є діти','There are children']],['med',['Є медичний прилад, що працює від мережі','Someone uses an electric medical device']]]],
+['todo',1,['Що треба встигнути?','What needs doing?'],[['wash',['Прання','Laundry']],['boil',['Нагріти воду в бойлері','Heat water in the water heater']],['pc',['Уроки чи робота за комп’ютером','Homework or computer work']],['bath',['Купання, душ','Bath or shower']],['iron',['Прасування, прибирання пилососом','Ironing, vacuuming']]]],
+['stove',0,['На чому готуєте?','What do you cook on?'],[['el',['Електрична плита','Electric cooker']],['gas',['Газова плита','Gas cooker']]]]];
+const TM=[['wake',['Прокидаємося','We get up'],10,20],['bed',['Лягаємо спати','We go to bed'],40,48],['out',['Усі йдуть з дому','Everyone leaves home'],12,40],['back',['Перший повертається','The first one is back'],14,46]];
+const ex=()=>{const a=Array(48).fill(false);for(let i=0;i<48;i++)if((i>=4&&i<9)||(i>=20&&i<27)||(i>=34&&i<39))a[i]=true;return a};
+let S={home:['pump','lift','kids'],todo:['wash','pc','bath'],stove:'el',wake:14,bed:45,out:0,back:0,off:ex(),from:'ex',grp:'',hand:'',done:{}},day=0,data=null,load='';
+try{const o=JSON.parse(localStorage.getItem('light-day'));if(o&&Array.isArray(o.off)&&o.off.length===48&&Array.isArray(o.home)&&Array.isArray(o.todo))S={...S,...o};const g=new URLSearchParams(location.search).get('l')||localStorage.getItem('site-lang');if(g==='en'||g==='uk')lang=g}catch(e){}
+const save=()=>{try{localStorage.setItem('light-day',JSON.stringify(S))}catch(e){}};
+// the calendar and the clock follow Kyiv, wherever the phone is
+const part=(d,o)=>new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Kyiv',...o}).format(d),ymd=d=>part(d,{year:'numeric',month:'2-digit',day:'2-digit'});
+const dkey=n=>{const[y,m,d]=ymd(new Date()).split('-').map(Number);return new Date(Date.UTC(y,m-1,d+n,12)).toISOString().slice(0,10)};
+const dname=n=>new Date(dkey(n)+'T12:00Z').toLocaleDateString(lang==='uk'?'uk-UA':'en-GB',{weekday:'short',day:'numeric',month:'long',timeZone:'UTC'});
+const nowSlot=()=>{const[h,m]=part(new Date(),{hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).split(':').map(Number);return h*2+(m>=30?1:0)};
+function sun(k){const d=new Date(k+'T12:00Z'),n=(d-Date.UTC(d.getUTCFullYear(),0,0))/864e5,r=Math.PI/180,b=2*Math.PI*(n-81)/364,eq=9.87*Math.sin(2*b)-7.53*Math.cos(b)-1.5*Math.sin(b),dc=23.45*r*Math.sin(b),la=46.48*r;
+const w=Math.acos((Math.sin(-.833*r)-Math.sin(la)*Math.sin(dc))/(Math.cos(la)*Math.cos(dc)))/r/15,tz=+new Intl.DateTimeFormat('en',{timeZone:'Europe/Kyiv',hour:'numeric',hourCycle:'h23'}).format(d)-12,c=12+tz-30.73/15-eq/60;return[Math.ceil((c-w)*2),Math.floor((c+w)*2)]}
+// open data: github.com/uapowerguardkit/outage-data-ua
+const sched=()=>{if(!data||!S.grp)return null;const f=data.fact&&data.fact.data||{};for(const t in f)if(ymd(new Date(t*1000))===dkey(day)){const g=f[t]['GPV'+S.grp];if(!g)return null;const a=[];for(let h=1;h<=24;h++){const v=g[h];if(!['yes','no','first','second','maybe','mfirst','msecond'].includes(v))return null;a.push(/^(no|maybe|m?first)$/.test(v),/^(no|maybe|m?second)$/.test(v))}return a}return null};
+async function get(){if(!S.grp)return;load='wait';draw();try{const r=await fetch('https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/odesa.json',{cache:'no-cache'});if(!r.ok)throw 0;data=await r.json();load='ok'}catch(e){load='bad';data=null}use();draw()}
+function use(){const a=sched();if(a){S.off=a;S.from='grp'}else if(S.from==='grp'){S.from='old'}save()}
+
+function chips(){const o=(v,s,z)=>`<option value="${v}"${v===s?' selected':''}>${z}</option>`;
+$('fam').innerHTML=Q.map(([k,m,q,a])=>`<fieldset><legend>${L(q)}</legend><div class="chips">${a.map(([v,t])=>`<label><input type="${m?'checkbox':'radio'}" name="${k}" id="${k}-${v}" value="${v}"${(m?S[k].includes(v):S[k]===v)?' checked':''}><span>${L(t)}</span></label>`).join('')}</div></fieldset>`).join('')+
+`<fieldset><legend>${L(['Ваш день','Your day'])}</legend><div class="times">${TM.map(([k,t,a,b])=>{let h=k==='out'||k==='back'?o(0,S[k],k==='out'?L(['ніхто не йде','no one leaves']):'—'):'';for(let i=a;i<=b;i++)h+=o(i,S[k],hm(i));return`<label for="t-${k}">${L(t)}<select id="t-${k}" data-k="${k}">${h}</select></label>`}).join('')}</div></fieldset>`}
+
+function draw(){document.documentElement.lang=lang;document.title=L(T.h1);
+document.querySelectorAll('[data-t]').forEach(e=>e.textContent=L(T[e.dataset.t]));$('copy').textContent=L(T.copy);
+for(const l of['uk','en'])$('b-'+l).setAttribute('aria-pressed',l===lang);
+[0,1].forEach(n=>{$('d'+n).textContent=L([['Сьогодні','Today'],['Завтра','Tomorrow']][n]);$('d'+n).setAttribute('aria-pressed',n===day)});
+$('days').setAttribute('aria-label',L(['День','Day']));
+$('grp').innerHTML=`<option value="">${L(['Не знаю, введу години вручну','I don’t know, I’ll enter the hours by hand'])}</option>`+[1,2,3,4,5,6].flatMap(a=>[1,2].map(b=>`<option${S.grp===a+'.'+b?' selected':''}>${a}.${b}</option>`)).join('');
+const now=day?-1:nowSlot();
+if(!$('wall').children.length)$('wall').innerHTML=[0,1,2,3].map(r=>`<div class="floor">${[0,1,2,3,4,5].map(c=>`<button class="w" type="button" id="w${r*6+c}" data-h="${r*6+c}"><i><b></b><b></b></i><span>${r*6+c}:00</span></button>`).join('')}</div>`).join('');
+for(let h=0;h<24;h++){const w=$('w'+h),a=S.off[2*h],b=S.off[2*h+1],p=w.querySelectorAll('b');p[0].className=a?'x':'';p[1].className=b?'x':'';w.classList.toggle('now',now>>1===h&&now>=0);
+w.setAttribute('aria-label',`${h}:00–${h+1}:00: `+L(a&&b?T.off:!a&&!b?T.on:a?['світла немає перші пів години','no power in the first half hour']:['світла немає другі пів години','no power in the second half hour']))}
+const url='<a href="https://www.dtek-oem.com.ua/ua/shutdowns">'+L(['сайті ДТЕК','DTEK’s site'])+'</a>';let m,warn=1;
+if(load==='wait')m=L(['Завантажуємо графік…','Loading the schedule…']);
+else if(S.from==='ex'&&load!=='bad'){m=L(['Години в будинку — приклад. ','The hours shown are an example. '])+L([`Виберіть свою чергу або торкніться вікон. Чергу за адресою показують на ${url}.`,`Choose your group or tap the windows. ${url} shows the group for your address.`])}
+else if(S.from==='grp'){warn=0;const u=new Date(data&&data.lastUpdated);const w=isNaN(u)?'':u.toLocaleString(lang==='uk'?'uk-UA':'en-GB',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Kyiv'});
+const st=data&&data.lastUpdateStatus&&data.lastUpdateStatus.ok===false;warn=st;
+m=(S.off.some(Boolean)?L([`Графік черги ${S.grp}, ${dname(day)}.`,`Schedule for group ${S.grp}, ${dname(day)}.`]):L([`Для черги ${S.grp} на ${dname(day)} відключень за графіком немає. Екстрені все одно можливі.`,`No scheduled cuts for group ${S.grp} on ${dname(day)}. Emergency cuts are still possible.`]))+(w?' '+L([`Останні зміни: ${w}.`,`Last changed: ${w}.`]):'')+(st?' '+L(['Дані можуть бути застарілі.','The data may be out of date.']):'')+' '+L([`Звірте на ${url}.`,`Check it on ${url}.`])}
+else if(S.from==='hand'){const old=S.hand&&S.hand!==dkey(day);warn=old;m=old?L(['Ці години ви ввели для іншого дня. Звірте їх із графіком.','You entered these hours for another day. Check them against the schedule.']):L(['Години ввели ви.','You entered these hours.'])}
+else m=L(['Це не графік на вибраний день, а години, які були тут раніше. Введіть свої.','These hours are left over from before. They are not the schedule for this day, so enter your own.']);
+if(S.grp&&load==='bad')m=L([`Графік не завантажився. Подивіться його на ${url} і торкніться вікон. `,`The schedule didn’t load. Look it up on ${url} and tap the windows. `])+m,warn=1;
+else if(S.grp&&load==='ok'&&S.from!=='grp'&&!sched())m=L([`Графіка черги ${S.grp} на ${dname(day)} ще немає. `,`There is no schedule for group ${S.grp} on ${dname(day)} yet. `])+m,warn=1;
+$('src').innerHTML=m;$('src').classList.toggle('warn',!!warn);
+
+const P=makePlan(S,S.off,sun(dkey(day))),dk=dkey(day),done=S.done[dk]||[];
+const cap=L(['План: ','Plan: '])+dname(day);$('ph2').textContent=cap;$('pt').textContent=cap;
+const bad=S.out&&S.back&&S.back<=S.out||!!S.out!==!!S.back;
+$('plan').innerHTML=(bad?`<div class="nofit">${L(['Вкажіть, коли всі йдуть і коли хтось повертається. Поки що план рахує, що хтось завжди вдома.','Set both when everyone leaves and when someone is back. For now the plan assumes someone is always home.'])}</div>`:'')+
+(S.home.includes('med')?`<div class="med"><h3>${L(['Медичний прилад','Medical device'])}</h3><p>${L(['Не покладайтеся на графік: світло можуть вимкнути будь-коли. Уже зараз запитайте лікаря, скільки людина може бути без приладу, яка запасна батарея потрібна і куди їхати, якщо вона сідає. Якщо стає гірше, дзвоніть 103.','Don’t rely on the schedule: power can go off at any time. Ask the doctor now how long the person can be without the device, what backup battery it needs, and where to go if that runs low. If they get worse, call 103.'])}</p></div>`:'')+
+(P.no.length?`<div class="nofit"><h3>${L(['Не вміщується в цей день','Doesn’t fit into this day'])}</h3><ul>${P.no.map(x=>`<li>${L(x)}</li>`).join('')}</ul></div>`:'')+
+P.B.map((b,j)=>`<section class="blk${b.off?' no':''}"><header><b>${hm(b.a)}–${hm(b.b)}</b><span>${L(b.off?T.off:T.on)}, ${L(len(b.b-b.a))}</span>${now>=b.a&&now<b.b?`<em>${L(T.now)}</em>`:''}</header>${P.ev.filter(e=>e.t>=b.a&&e.t<b.b).map(e=>{const id=e.k+e.t;return`<label class="ev"><input type="checkbox" id="e-${id}" data-e="${id}"${done.includes(id)?' checked':''}><time>${hm(e.t)}${e.e&&e.e>e.t+0?'–'+hm(e.e):''}</time><p><strong>${L(e.x)}</strong>${L(e.y)}</p></label>`}).join('')}</section>`).join('');
+$('more').innerHTML=`<div><h2>${L(['Світло дали не за графіком?','Power came on off schedule?'])}</h2><p style="margin-top:10px">${L(['Під час екстрених відключень графік не діє, і невідомо, на скільки дали світло. Робіть у такому порядку:','During emergency cuts the schedule doesn’t apply, and no one knows how long the power will last. Work in this order:'])}</p><ol>${[
+['Медичний прилад, якщо він є, потім телефони, павербанки й ліхтарі.','The medical device if there is one, then phones, power banks and torches.'],
+['Питна вода і вода для туалету.','Drinking water, and water for the toilet.'],
+['Через пів години: гаряча їжа, а потім окріп у термос. По одному.','After half an hour: hot food, then boiling water for a flask. One at a time.'],
+['Якщо світло тримається, то бойлер, а потім прання. По одному.','If the power holds, the water heater, then laundry. One at a time.']].map(x=>`<li>${L(x)}</li>`).join('')}</ol></div>
+<div><h2>${L(['Безпека вдома','Keep everyone safe'])}</h2><ul>${[
+['Не грійтеся газовою плитою. Не вмикайте генератор і не паліть вугілля в квартирі, на балконі, у під’їзді чи підвалі. Чадний газ не має запаху й убиває.','Don’t heat your home with the gas cooker. Never run a generator or burn charcoal in a flat, on a balcony, in a stairwell or a basement. Carbon monoxide has no smell, and it kills.'],
+['Генератор ставте лише надворі, щонайменше за 6 метрів від вікон і дверей.','A generator must stand outdoors, at least 6 metres from windows and doors.'],
+['Пральну машину, плиту, обігрівач і зарядку не залишайте без нагляду. Тому план ставить їх лише на час, коли хтось удома й не спить.','Don’t leave a washing machine, cooker, heater or charger unattended. That’s why the plan uses only hours when someone is home and awake.'],
+['Лампа на батарейках безпечніша за свічку. Свічку ставте на стійку негорючу підставку, подалі від штор, не залишайте без нагляду й не давайте дітям.','A battery lamp is safer than a candle. Stand a candle in a steady holder that can’t burn, away from curtains. Never leave it unattended or give one to children.'],
+['Окріп і гарячий термос тримайте там, де діти не дістануть. Перед купанням перевірте воду ліктем.','Keep boiling water and hot flasks out of children’s reach. Before a bath, test the water with your elbow.'],
+['Чуєте запах газу? Нічого не вмикайте й не вимикайте, не запалюйте вогню, не дзвоніть із квартири й не заходьте в ліфт. Виведіть усіх сходами надвір і звідти дзвоніть 104 або 112.','Smell gas? Don’t switch anything on or off and don’t light a flame, phone from the flat or take the lift. Get everyone out by the stairs and call 104 or 112 from outside.'],
+['Під час повітряної тривоги вимкніть плиту, праску й обігрівач, загасіть свічки та йдіть в укриття. Ліфтом не користуйтеся. План зачекає.','In an air-raid alert, switch off the cooker, iron and heater, put out candles and go to the shelter. Don’t use the lift. The plan can wait.']].map(x=>`<li>${L(x)}</li>`).join('')}</ul><div class="tel"><span><b>112</b>${L(['екстрена допомога','any emergency'])}</span><span><b>101</b>${L(['пожежа','fire'])}</span><span><b>103</b>${L(['швидка','ambulance'])}</span><span><b>104</b>${L(['запах газу','gas smell'])}</span></div></div>`;
+$('foot').innerHTML=[
+L(['Тривалість справ приблизна: прання до 2 годин, вечеря година, бойлер півтори. Схід і захід сонця пораховано для Одеси. «Можливе відключення» план рахує як відключення.','Task times are estimates: laundry up to 2 hours, dinner an hour, the water heater an hour and a half. Sunrise and sunset are worked out for Odesa. The plan treats a “possible cut” as a cut.']),
+L(['Звідки поради: ','Where the advice comes from: '])+[['https://www.kmu.gov.ua/news/rekomendaciyi-dsns-yak-vberegtisya-pid-chas-avarijnih-vidklyuchen-elektroenergiyi-ta-zberegti-majno',['ДСНС: зачекати пів години й вмикати прилади поетапно','State Emergency Service: wait half an hour and switch on in stages']],['https://www.kmu.gov.ua/news/vidklyuchennya-elektroenergiyi-ubezpechte-sebe-blizkih-i-zhitlo-vid-pozhezhi',['ДСНС: генератор за 6 метрів, свічки, прилади без нагляду','State Emergency Service: generators 6 metres away, candles, unattended appliances']],['https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html',['CDC: холодильник тримає холод 4 години','CDC: a closed fridge stays cold for 4 hours']]].map(([u,t])=>`<a href="${u}">${L(t)}</a>`).join('; ')+'.',
+L(['Графік: ','Schedule: '])+`<a href="https://github.com/uapowerguardkit/outage-data-ua">outage-data-ua</a>`+L([', відкриті дані з сайту ДТЕК (ліцензія MIT). Це не офіційна сторінка ДТЕК.',', open data taken from DTEK’s site (MIT licence). This is not an official DTEK page.']),
+L(['Те, що ви вводите, лишається у вашому браузері. Сторінка нікуди цього не надсилає.','What you enter stays in your browser. The page sends it nowhere.']),
+L(['Сторінку допоміг зробити ШІ (Claude), а інший ШІ (Gemini) її перечитав. Електрик чи рятувальник її ще не перевіряв. Це чернетка: про помилки пишіть в Instagram ','This page was made with help from AI (Claude), and another AI (Gemini) reviewed it. No electrician or emergency worker has checked it yet. It is a draft: report mistakes on Instagram, '])+'<a href="https://www.instagram.com/edi2730/">@edi2730</a>.'].map(x=>`<p>${x}</p>`).join('');
+return P}
+
+function text(){const P=makePlan(S,S.off,sun(dkey(day)));return L(['План: ','Plan: '])+dname(day)+(S.from==='ex'?L([' (приклад)',' (example)']):S.from==='old'?L([' (години не з графіка на цей день)',' (hours not from this day’s schedule)']):'')+'\n'+P.B.map(b=>`\n${hm(b.a)}–${hm(b.b)} ${L(b.off?T.off:T.on).toUpperCase()}\n`+P.ev.filter(e=>e.t>=b.a&&e.t<b.b).map(e=>`• ${hm(e.t)}${e.e?'–'+hm(e.e):''} ${L(e.x)}. ${L(e.y)}\n`).join('')).join('')+(P.no.length?'\n'+L(['Не вміщується:','Doesn’t fit:'])+'\n'+P.no.map(x=>'• '+L(x)+'\n').join(''):'')+'\n'+L(['Світло можуть вимкнути й поза графіком.','Power can also go off outside the schedule.'])}
+const setLang=l=>{lang=l;try{localStorage.setItem('site-lang',l)}catch(e){}chips();draw()};
+$('b-uk').onclick=()=>setLang('uk');$('b-en').onclick=()=>setLang('en');
+[0,1].forEach(n=>$('d'+n).onclick=()=>{day=n;if(S.from==='grp'||S.from==='old')use();draw()});
+$('wall').onclick=e=>{const w=e.target.closest('.w');if(!w)return;const h=+w.dataset.h*2,a=S.off[h],b=S.off[h+1];[S.off[h],S.off[h+1]]=!a&&!b?[true,true]:a&&b?[true,false]:a?[false,true]:[false,false];S.from='hand';S.hand=dkey(day);save();draw()};
+$('allon').onclick=()=>{S.off=Array(48).fill(false);S.from='hand';S.hand=dkey(day);save();draw()};
+$('grp').onchange=e=>{S.grp=e.target.value;if(!S.grp){load='';if(S.from==='grp')S.from='hand',S.hand=dkey(day);save();draw();return}S.from=S.from==='hand'?'old':S.from;save();get()};
+$('fam').onchange=e=>{const t=e.target,k=t.name||t.dataset.k;if(t.dataset.k)S[k]=+t.value;else if(t.type==='radio')S[k]=t.value;else S[k]=t.checked?[...S[k],t.value]:S[k].filter(x=>x!==t.value);save();draw()};$('fam').onsubmit=e=>e.preventDefault();
+$('plan').onchange=e=>{const id=e.target.dataset.e;if(!id)return;const k=dkey(day),d=S.done[k]||[];S.done=Object.fromEntries(Object.entries({...S.done,[k]:e.target.checked?[...d,id]:d.filter(x=>x!==id)}).filter(([x])=>x>=dkey(0)));save()};
+$('copy').onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText(text())}catch(e){ok=0}$('copy').textContent=L(ok?T.ok:T.bad);setTimeout(()=>$('copy').textContent=L(T.copy),1800)};
+let framed=true;try{framed=self!==top}catch(e){}if(!framed){$('print').hidden=false;$('print').onclick=()=>print()}
+let seen=Date.now(),dk0=dkey(0);const tick=()=>{if(document.hidden)return;if(dkey(0)!==dk0){dk0=dkey(0);if(S.from==='grp')use()}if(S.grp&&Date.now()-seen>9e5){seen=Date.now();get()}else if(!$('plan').contains(document.activeElement))draw()};
+document.addEventListener('visibilitychange',tick);setInterval(tick,6e4);
+if(S.from==='grp')S.from='old';chips();draw();if(S.grp)get();
+}</script>
+<script src="/next.js" data-page="den" defer></script>
+</body></html>
