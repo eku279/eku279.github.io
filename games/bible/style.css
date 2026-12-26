@@ -1,0 +1,67 @@
+/* The look of Growing in Christ: leaf green, ripe gold, poppy, white. */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1f14);--ink:light-dark(#13281b,#eef5e9);--soft:light-dark(#4d6153,#a9bfae);--pale:light-dark(#e6f1dc,#17351f);--leaf:#14482c;--gold:#f4c443;--poppy:light-dark(#c93a20,#ff8a6b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.5 Geologica,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.1;margin:0;text-wrap:balance}p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--poppy);outline-offset:3px}
+
+/* start page */
+#home{max-width:1120px;margin:auto;padding:16px max(18px,4vw) 60px}
+.top{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:center}
+.top a{color:inherit;padding:10px 0}
+.lang{display:flex;gap:4px}.lang button{border:0;background:none;padding:10px 12px;border-radius:99px}.lang [aria-pressed=true]{background:var(--leaf);color:#fff}
+#home h1{font-size:clamp(34px,7vw,56px);margin:28px 0 10px}
+#lead{max-width:56ch;font-size:19px}
+#list{list-style:none;margin:30px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+#list li{grid-column:span 2}#list li:nth-child(-n+2){grid-column:span 3}
+#list button{display:block;width:100%;height:100%;text-align:left;border:0;padding:0;border-radius:18px;overflow:hidden;background:var(--pale)}
+#list canvas{display:block;width:100%;aspect-ratio:2/1}
+#list div{padding:14px 18px 18px}#list h2{font-size:24px}#list small{font-size:15px;color:var(--soft)}#list p{margin-top:6px;font-size:16px}
+#list .done{font-weight:600;color:var(--poppy);font-size:15px}
+footer{margin-top:44px}#more{margin-top:40px;display:flex;flex-wrap:wrap;gap:12px 48px}#more h2{flex-basis:100%;font-size:26px}#more p{flex:1 1 280px;max-width:440px}#more a{color:var(--poppy);font-weight:600;font-size:19px;display:inline-block;padding:6px 0}
+#foot{margin-top:36px;color:var(--soft);font-size:15px;max-width:72ch;display:grid;gap:8px}#foot a{color:inherit}
+@media(max-width:760px){#list{grid-template-columns:minmax(0,1fr)}#list li,#list li:nth-child(-n+2){grid-column:auto}}
+
+/* playing */
+#play{position:fixed;inset:0;background:#0f2417;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#stage{position:relative;overflow:hidden;background:#13281b;flex:none}
+#cv{display:block;width:100%;height:100%}
+#hud{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;gap:10px;padding:max(10px,env(safe-area-inset-top)) 12px 0;pointer-events:none}
+#goal{display:inline-block;background:rgba(12,31,20,.82);padding:6px 13px;border-radius:12px;font-size:15px;line-height:1.35;font-weight:600;max-width:40ch}#goal:empty{display:none}
+#tools{display:flex;flex:none;gap:6px;align-self:flex-start;pointer-events:auto}#tools button{flex:none;display:grid;place-items:center;border:0;border-radius:12px;background:rgba(12,31,20,.82);color:#fff;min-width:44px;height:44px;padding:0 11px;font-size:14px;font-weight:600;white-space:nowrap}
+#meters{margin-top:6px;display:grid;gap:5px;width:max-content;max-width:100%}#meters div{background:rgba(12,31,20,.82);border-radius:10px;padding:5px 11px;font-size:13px;font-weight:600;display:grid;gap:3px}
+#meters span{display:block;width:150px;height:8px;border-radius:9px;background:#ffffff33;overflow:hidden}#meters i{display:block;height:100%;background:var(--gold);border-radius:9px;transition:width .4s}
+#toast{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);width:max-content;max-width:88%;background:rgba(12,31,20,.88);padding:9px 16px;border-radius:14px;font-size:16px;line-height:1.35;text-align:center;opacity:0;transition:opacity .3s;pointer-events:none;text-wrap:balance}#toast.on{opacity:1}
+#under{width:100%}
+#keys{text-align:center;padding:12px;font-size:15px;color:#cfe0d2}#keys kbd{font:600 14px Geologica,sans-serif;border:1.5px solid #6f9a7c;border-radius:7px;padding:2px 8px;margin:0 5px 0 14px}
+#pad{display:none;justify-content:space-between;gap:16px;padding:14px max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));touch-action:none}
+#walk{display:grid;grid-template-columns:1fr 1fr;width:46%;height:104px;border-radius:22px;overflow:hidden;background:#1d5a3a;touch-action:none}
+#walk i{display:grid;place-items:center;font-style:normal;font-size:26px}#walk i+i{border-left:2px solid #0f2417}#walk .dn{background:#3f8558}
+#btns{display:flex;gap:10px;width:50%;height:104px}#btns button{flex:1;border:0;border-radius:22px;background:#1d5a3a;font-weight:600;font-size:16px;padding:0 4px;touch-action:none;overflow-wrap:anywhere;line-height:1.15}
+#btns [data-k=jump]{background:#2c6848}#btns .near{background:var(--gold);color:#13281b}#btns .off{opacity:.4}#btns .dn{outline:3px solid #fff}
+#dlg{position:absolute;left:50%;transform:translateX(-50%);bottom:max(18px,3vh);width:min(760px,94%);max-height:72%;overflow:auto;background:#fff;color:#13281b;border-radius:20px;padding:18px 22px 20px;box-shadow:0 10px 40px #0006}
+#who{font-weight:800;color:#b5331b;font-size:16px}#who:empty{display:none}
+#say{font-size:19px;line-height:1.42}q{quotes:none}cite{display:block;font-style:normal;font-size:.84em;font-weight:400;opacity:.82;margin-top:2px}#say q{font-weight:600}#say cite{display:block;font-style:normal;font-size:15px;color:#4d6153;margin-top:4px}#say p+p{margin-top:8px}
+#opts{display:grid;gap:9px;margin-top:14px}#opts button{border:0;border-radius:14px;min-height:48px;padding:10px 16px;text-align:left;font-size:17px;line-height:1.35;background:#e6f1dc;color:#13281b}
+#opts .next{justify-self:end;background:#14482c;color:#fff;font-weight:600;padding-inline:24px}#opts .no{opacity:.45}#opts :focus-visible{outline-color:#c93a20}
+#card{position:absolute;inset:0;overflow:auto;background:rgba(12,31,20,.93);display:grid;place-content:safe center;padding:28px max(20px,5vw)}
+#card>div{max-width:640px;display:grid;gap:14px}#card h2{font-size:clamp(32px,7vw,50px)}#card p{font-size:18px}#card .k{color:var(--gold);font-weight:600;font-size:16px}
+#card blockquote{margin:0;font-size:20px;font-weight:600;line-height:1.4}#card cite{display:block;font-style:normal;font-weight:400;font-size:16px;margin-top:4px;color:#cfe0d2}#card .n{font-size:15px;color:#cfe0d2}
+#card .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:4px}#card .acts>*{border:0;border-radius:14px;min-height:50px;padding:12px 20px;font-size:17px;font-weight:600;background:#2c6848;color:#fff;text-decoration:none;display:inline-grid;place-items:center}#card .acts .go{background:var(--gold);color:#13281b}
+/* phone upright: the picture on top, buttons or words below */
+.port #play,#play.port{justify-content:flex-start}
+#play.port #under{flex:1;display:flex;flex-direction:column;justify-content:center}
+#play.touch #pad{display:flex}#play.touch #keys{display:none}
+#play.port #walk,#play.port #btns{height:min(130px,18vh)}
+#play.port .three #walk,#play.port .three #btns{height:min(170px,24vh)}#play.port .three #btns{display:grid;grid-template-columns:1fr 1fr}#play.port .three [data-k=jump]{grid-column:span 2}
+#play.port #dlg{left:0;right:0;transform:none;width:auto;top:var(--top);bottom:0;max-height:none;border-radius:20px 20px 0 0;padding:16px 18px max(16px,env(safe-area-inset-bottom))}
+#play.port #say{font-size:18px}
+#play.port #goal{font-size:14px}
+/* phone sideways: buttons lie over the corners */
+#play.land #under{position:absolute;inset:auto 0 0}#play.land #pad{pointer-events:none}
+#play.land #walk{width:190px;height:88px;opacity:.86;pointer-events:auto}#play.land #btns{width:270px;height:88px;opacity:.88;pointer-events:auto}
+#play.land.talk #pad{visibility:hidden}#play.land #dlg{max-height:86%;padding:12px 18px 14px}#play.land #say{font-size:17px}#play.land #toast{bottom:auto;top:74px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

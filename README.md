@@ -28,6 +28,7 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 | `books` | Bible picture books |
 | `pilgrim` | Подорож Пілігрима / The Pilgrim's Progress, a side-scrolling game after John Bunyan's book, in Ukrainian and English (draft). One file; `#stage-6` opens one stage. The links shown after a stage are in `AFTER`, in the page's script |
 | `games` | A page with all the games. `play.js` and `play.css` are the word games of both courses (`english/games.html`, `chinese/#games`): the road, pairs, words from the sky, spelling, tones. They read the words, sentences and verses from the lessons, so new lessons need no work here |
+| `games/bible` | Пройди уривок / Walk the passage, five short games on Bible passages, in Ukrainian and English (draft). Each opens from the end of one lesson of `growing`: `#fold` (5), `#stand` (9), `#gaza` (10), `#body` (11), `#come` (12). `engine.js` runs all five, `art.js` draws, and each game’s words are in its own file, as [English, Ukrainian] |
 | `games/holy-war` | Духовна війна / The Holy War, a tower defense game after John Bunyan’s book, in Ukrainian and English. `text.js` holds all the words, `art.js` the drawings, `game.js` the rules. No voices; the music was made with Gemini, the sounds are CC0. Linked from the home page, lesson 9 of `growing` and the passage finder |
 | `odesa` | Guides to Odesa: for Chinese music students, for Ukrainians from other regions, and for English speakers from abroad |
 | `odesa/power` | Blackout basics for newcomers in Odesa, in Chinese and English (draft) |
@@ -42,6 +43,7 @@ After every change GitHub also runs the tests of `dokazy` and `dopomoha` (`.gith
 
 - `today`, `chapters` and `sections` go through whole books of the Bible, so their English verses are from the Berean Standard Bible (public domain; the text is in `interpreter/bible`). The NASB may not be used there: its publisher allows up to 1,000 verses, but not a whole book.
 - `growing`, `workbook`, `pytannia` and `books` quote single passages from the NASB 1995. Keep the notice with the link to www.Lockman.org on those pages.
+- `games/bible` quotes single verses: NASB 1995 in English (keep the notice on its start page), Огієнко in Ukrainian. It never pictures God, Jesus or an angel: the Shepherd in John 10 is only heard, and only in words from that chapter.
 - `games/holy-war` quotes seven single verses: Berean Standard Bible in English, Огієнко in Ukrainian. It never pictures Emmanuel, only his banners and people around him: keep it that way.
 - The `share.png` files (1200 × 630) are the pictures people see when someone shares a link.
 
