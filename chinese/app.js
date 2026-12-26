@@ -52,7 +52,9 @@ const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { cons
 const ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
 let slow = false;
 const voices = () => (self.speechSynthesis ? speechSynthesis.getVoices() : []);
-const voice = () => { const v = voices().filter(x => /^(zh|cmn)/i.test(x.lang) && !/HK|TW|yue/i.test(x.lang)); return v.find(x => /CN|Hans/i.test(x.lang)) || v[0]; };
+// natural voices first; Apple's Eddy, Flo and the like only if there is nothing else
+const rank = v => (/Eddy|Flo\b|Grandma|Grandpa|Reed|Rocko|Sandy|Shelley/i.test(v.name) ? 9 : /premium|enhanced|natural|siri/i.test(v.name) ? 0 : /ting-?ting|li-?li|xiaoxiao|yunxi/i.test(v.name) ? 1 : /google/i.test(v.name) ? 2 : 3) + (/CN|Hans/i.test(v.lang) ? 0 : 0.5);
+const voice = () => voices().filter(x => /^(zh|cmn)/i.test(x.lang) && !/HK|TW|MO|yue/i.test(x.lang)).sort((a, b) => rank(a) - rank(b))[0];
 let told = false;
 function speak(list) {
   if (!self.speechSynthesis) return;
