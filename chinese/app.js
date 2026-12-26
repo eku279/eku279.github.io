@@ -1,10 +1,10 @@
 // Chinese from zero: a static course. data/index.json has titles and words, data/a0.json … the lessons (built from lessons/*.txt).
 const T = {
   uk: {
-    name: 'Китайська з нуля', lead: 'Безкоштовні уроки: граматика, слова, ієрогліфи й культура. Рівні A0, A1 і A2 уже готові, план веде до C2.',
+    name: 'Китайська з нуля', lead: 'Безкоштовні уроки: граматика, слова, ієрогліфи й культура. Рівні A0, A1, A2 і B1 уже готові, план веде до C2.',
     start: 'Почати з першого уроку', go: 'Продовжити', trace: 'Напиши 学 («вчитися») пальцем або мишкою', again: 'Показати ще раз',
     nav: { home: 'Уроки', words: 'Слова', characters: 'Ієрогліфи', review: 'Повторення', plan: 'План до C2', about: 'Про курс' },
-    a0: 'Звуки, тони, перші ієрогліфи й речення', a1: 'Усі 300 слів і основна граматика HSK 1', a2: 'Ще 700 слів і граматика HSK 2 і 3', lessons: 'уроків', done: 'пройдено', test: 'Перевірка рівня',
+    a0: 'Звуки, тони, перші ієрогліфи й речення', a1: 'Усі 300 слів і основна граматика HSK 1', a2: 'Ще 700 слів і граматика HSK 2 і 3', b1: 'Ще 1000 слів і граматика HSK 4', lessons: 'уроків', done: 'пройдено', test: 'Перевірка рівня',
     draft: 'Це чернетка. Тексти написав ШІ (Claude), і їх ще не перевіряв носій китайської мови. Знайдеш помилку — напиши @edi2730 в Instagram.',
     dlg: 'Діалог', words: 'Слова', gram: 'Граматика', chars: 'Ієрогліфи', cult: 'Китай і китайці', say: 'Прислів’я', verse: 'Вірш із Біблії', prac: 'Вправи',
     py: 'Піньїнь', tr: 'Переклад', all: 'Слухати все', slow: 'Повільно', tap: 'Торкнися слова, щоб побачити переклад.', extra: 'поза списком HSK',
@@ -13,16 +13,16 @@ const T = {
     right: 'Правильно!', wrong: 'Правильна відповідь: ', score: 'Результат', more: 'Нові запитання', search: 'Слово, піньїнь або переклад', every: 'Усі уроки', found: 'слів',
     chLead: 'Ієрогліфи зі слів кожного рівня. Натисни на ієрогліф, щоб побачити порядок рисок і написати його.', inw: 'У словах', close: 'Закрити', well: 'Чудово написано!',
     rev: 'Картки', revLead: 'Картки беруться з пройдених уроків. Що краще знаєш слово, то рідше воно повертається.', none: 'На сьогодні все. Пройди новий урок або повернися завтра.', noless: 'Познач хоча б один урок як пройдений, і тут з’являться його слова.', flip: 'Показати відповідь', know: 'Знаю', dont: 'Ще ні', left: 'Залишилося',
-    plan: 'Від A0 до C2', planLead: 'Кожен рівень має 20–24 уроки (A0 має 10). A0, A1 і A2 можна проходити вже зараз. Решту додаватимемо рівень за рівнем.', ready: 'готово', soon: 'у плані', cum: 'слів загалом', gp: 'граматичних тем у переліку HSK',
+    plan: 'Від A0 до C2', planLead: 'Кожен рівень має 20–24 уроки (A0 має 10). A0, A1, A2 і B1 можна проходити вже зараз. Решту додаватимемо рівень за рівнем.', ready: 'готово', soon: 'у плані', cum: 'слів загалом', gp: 'граматичних тем у переліку HSK',
     map: 'Відповідність між HSK і CEFR приблизна: її вибрали для цього курсу, офіційної таблиці тут немає.',
     novoice: 'На цьому пристрої не знайдено китайського голосу. Додай китайську (спрощену) в налаштуваннях озвучення тексту.', pass: 'Рівень пройдено! Можна йти далі.', fail: 'Повтори слова й спробуй ще раз. Для переходу далі потрібно 80%.',
     testLead: 'Двадцять запитань зі слів і граматики рівня. 80% — добрий знак, що можна йти далі.', load: 'Завантаження…', err: 'Не вдалося завантажити уроки. Онови сторінку.', saveNote: 'Поступ зберігається лише в цьому браузері.',
   },
   en: {
-    name: 'Chinese from zero', lead: 'Free lessons in grammar, words, characters and culture. Levels A0, A1 and A2 are ready, and the plan goes up to C2.',
+    name: 'Chinese from zero', lead: 'Free lessons in grammar, words, characters and culture. Levels A0, A1, A2 and B1 are ready, and the plan goes up to C2.',
     start: 'Start with lesson one', go: 'Continue', trace: 'Write 学 ("to learn") with your finger or mouse', again: 'Show it again',
     nav: { home: 'Lessons', words: 'Words', characters: 'Characters', review: 'Review', plan: 'Plan to C2', about: 'About' },
-    a0: 'Sounds, tones, first characters and sentences', a1: 'All 300 words and the core grammar of HSK 1', a2: '700 more words and the grammar of HSK 2 and 3', lessons: 'lessons', done: 'done', test: 'Level check',
+    a0: 'Sounds, tones, first characters and sentences', a1: 'All 300 words and the core grammar of HSK 1', a2: '700 more words and the grammar of HSK 2 and 3', b1: '1,000 more words and the grammar of HSK 4', lessons: 'lessons', done: 'done', test: 'Level check',
     draft: 'This is a draft. The texts were written by AI (Claude), and no native speaker of Chinese has checked them yet. If you find a mistake, write to @edi2730 on Instagram.',
     dlg: 'Dialogue', words: 'Words', gram: 'Grammar', chars: 'Characters', cult: 'China and its people', say: 'Saying', verse: 'Bible verse', prac: 'Practice',
     py: 'Pinyin', tr: 'Translation', all: 'Play all', slow: 'Slow', tap: 'Tap a word to see what it means.', extra: 'not on the HSK list',
@@ -31,7 +31,7 @@ const T = {
     right: 'Correct!', wrong: 'Correct answer: ', score: 'Score', more: 'New questions', search: 'Word, pinyin or meaning', every: 'All lessons', found: 'words',
     chLead: 'The characters in the words of each level. Tap a character to see its stroke order and write it.', inw: 'In words', close: 'Close', well: 'Well written!',
     rev: 'Flashcards', revLead: 'Cards come from the lessons you have marked as done. The better you know a word, the less often it returns.', none: 'That is all for today. Do a new lesson or come back tomorrow.', noless: 'Mark at least one lesson as done and its words will appear here.', flip: 'Show the answer', know: 'I know it', dont: 'Not yet', left: 'Left',
-    plan: 'From A0 to C2', planLead: 'Each level has 20 to 24 lessons (A0 has 10). You can study A0, A1 and A2 now. The rest will be added level by level.', ready: 'ready', soon: 'planned', cum: 'words in total', gp: 'grammar points on the HSK list',
+    plan: 'From A0 to C2', planLead: 'Each level has 20 to 24 lessons (A0 has 10). You can study A0, A1, A2 and B1 now. The rest will be added level by level.', ready: 'ready', soon: 'planned', cum: 'words in total', gp: 'grammar points on the HSK list',
     map: 'The match between HSK and CEFR is approximate. It was chosen for this course and is not an official table.',
     novoice: 'No Chinese voice was found on this device. Add Chinese (Simplified) in the text-to-speech settings.', pass: 'Level passed! You can move on.', fail: 'Review the words and try again. You need 80% to move on.',
     testLead: 'Twenty questions on the words and grammar of the level. A score of 80% is a good sign that you can move on.', load: 'Loading…', err: 'The lessons could not be loaded. Please refresh the page.', saveNote: 'Your progress is saved only in this browser.',
@@ -73,7 +73,8 @@ const say = z => `<button class="say" data-say="${esc(z)}" aria-label="▶ ${esc
 /* Text helpers */
 const plain = tk => tk.map(x => x[0]).join('');
 const pin = tk => tk.map(x => x[1]).filter(Boolean).join(' ');
-const zh = tk => `<span lang="zh">` + tk.map(([z, p]) => p ? `<ruby class="t" data-w="${esc(z)}" data-p="${esc(p)}">${esc(z)}<rt>${esc(p)}</rt></ruby>` : esc(z)).join('') + '</span>';
+// <wbr> before each word, so that a line breaks between words and never inside one
+const zh = tk => `<span lang="zh">` + tk.map(([z, p]) => p ? `<wbr><ruby class="t" data-w="${esc(z)}" data-p="${esc(p)}">${esc(z)}<rt>${esc(p)}</rt></ruby>` : esc(z)).join('') + '</span>';
 const rich = s => esc(s).replace(/\{([^|{}]+)\|([^}]*)\}/g, (m, z, p) => p ? `<ruby lang="zh">${z}<rt>${p}</rt></ruby>` : `<span lang="zh">${z}</span>`);
 function pop(el) {
   const w = el.dataset.w, i = ix(), P = $('#pop'), p0 = el.dataset.p, cur = lessonOf(location.hash.slice(1));

@@ -70,6 +70,9 @@ def firsttone(py):
     return 0
 def tok(s,li=None,where='',quiet=False):
     """-> list of [zh,pinyin or '']; longest match over the course dictionary"""
+    # inside explanations, ignore words of higher levels, so earlier lessons stay the same
+    lvr=['A0','A1','A2','B1','B2','C1','C2'].index
+    ok=lambda w:w in D and (not quiet or li is None or lvr(L[D[w][3]]['lv'])<=max(1,lvr(L[li]['lv'])))
     out=[];i=0
     while i<len(s):
         if s[i]==' ':i+=1;continue
@@ -78,7 +81,7 @@ def tok(s,li=None,where='',quiet=False):
             while j<len(s) and s[j]!=' ' and not re.match(f'[{HAN}]',s[j]):j+=1
             if re.match(r'[A-Za-z]',s[i:j]) or True:out.append([s[i:j],'']);i=j;continue
         # words the learner already knows come first, then later ones
-        ns=[n for n in range(mx,0,-1) if len(s[i:i+n])==n and s[i:i+n] in D]
+        ns=[n for n in range(mx,0,-1) if len(s[i:i+n])==n and ok(s[i:i+n])]
         if li is not None:ns=[n for n in ns if D[s[i:i+n]][3]<=li] or ns
         for n in ns[:1]:
             w=s[i:i+n]
@@ -91,7 +94,7 @@ def tok(s,li=None,where='',quiet=False):
                 out.append([w,D[w][0]]);i+=n;break
         else:
             j=i+1
-            while j<len(s) and re.match(f'[{HAN}]',s[j]) and not any(s[j:j+n] in D for n in range(1,mx+1)):j+=1
+            while j<len(s) and re.match(f'[{HAN}]',s[j]) and not any(ok(s[j:j+n]) for n in range(1,mx+1)):j+=1
             w=s[i:j]
             py=''.join(x[0] for x in pinyin(w,style=Style.TONE))
             if li is not None and not quiet:warn.append(f"{L[li]['id']} {where}: unknown {w} ({py}) «{s}»")
@@ -107,7 +110,7 @@ def tok(s,li=None,where='',quiet=False):
     for a in range(len(m)):
         z,p=m[a]
         if z in('上','里') and a and m[a-1][0] in('桌子','房间','杯子','公园','冰箱','碗','手','教室','照片','本子','黑板','箱子','包'):m[a][1]={'上':'shang','里':'li'}[z]
-        if a and len(z)==1 and z==m[a-1][0] and z in '看想尝聊听说试写读问等走坐':
+        if a and len(z)==1 and z==m[a-1][0] and z in '看想尝聊听说试写读问等走坐谈':
             import unicodedata as U;m[a][1]=U.normalize('NFC',''.join(c for c in U.normalize('NFD',p) if c not in '\u0304\u0301\u030c\u0300'))
         if z=='喂':m[a][1]='wéi'
         nx=m[a+1][1] if a+1<len(m) else '';nz=m[a+1][0] if a+1<len(m) else '';pv=m[a-1][0] if a else ''
@@ -135,7 +138,7 @@ def rich(t,li):
         q=tok(z,li,'text',True);
         return '{'+z+'|'+' '.join(p for _,p in q)+'}'
     return re.sub(f'[{HAN}][{HAN}，]*[{HAN}]|[{HAN}]',f,t)
-BK={'Genesis':('Буття','Genesis','创世记'),'I Thessalonians':('1 Солунян','1 Thessalonians','帖撒罗尼迦前书'),'Ephesians':('Ефесян','Ephesians','以弗所书'),'John':('Івана','John','约翰福音'),'Psalms':('Псалом','Psalm','诗篇'),'Matthew':('Матвія','Matthew','马太福音'),'Isaiah':('Ісаї','Isaiah','以赛亚书'),'James':('Якова','James','雅各书'),'Philippians':('Филип’ян','Philippians','腓立比书'),'I John':('1 Івана','1 John','约翰一书'),'Ecclesiastes':('Екклезіяст','Ecclesiastes','传道书'),'Joshua':('Ісус Навин','Joshua','约书亚记'),'Proverbs':('Приповісті','Proverbs','箴言'),'Jeremiah':('Єремії','Jeremiah','耶利米书'),'Song of Solomon':('Пісня над піснями','Song of Songs','雅歌'),'I Peter':('1 Петра','1 Peter','彼得前书'),'Hebrews':('Євреїв','Hebrews','希伯来书'),'Romans':('Римлян','Romans','罗马书'),'Luke':('Луки','Luke','路加福音'),'II Corinthians':('2 Коринтян','2 Corinthians','哥林多后书'),'I Corinthians':('1 Коринтян','1 Corinthians','哥林多前书'),'Colossians':('Колосян','Colossians','歌罗西书'),'I Timothy':('1 Тимофія','1 Timothy','提摩太前书'),'Revelation of John':('Об’явлення','Revelation','启示录')}
+BK={'Genesis':('Буття','Genesis','创世记'),'I Thessalonians':('1 Солунян','1 Thessalonians','帖撒罗尼迦前书'),'Ephesians':('Ефесян','Ephesians','以弗所书'),'John':('Івана','John','约翰福音'),'Psalms':('Псалом','Psalm','诗篇'),'Matthew':('Матвія','Matthew','马太福音'),'Isaiah':('Ісаї','Isaiah','以赛亚书'),'James':('Якова','James','雅各书'),'Philippians':('Филип’ян','Philippians','腓立比书'),'I John':('1 Івана','1 John','约翰一书'),'Ecclesiastes':('Екклезіяст','Ecclesiastes','传道书'),'Joshua':('Ісус Навин','Joshua','约书亚记'),'Proverbs':('Приповісті','Proverbs','箴言'),'Jeremiah':('Єремії','Jeremiah','耶利米书'),'Song of Solomon':('Пісня над піснями','Song of Songs','雅歌'),'I Peter':('1 Петра','1 Peter','彼得前书'),'Hebrews':('Євреїв','Hebrews','希伯来书'),'Romans':('Римлян','Romans','罗马书'),'Luke':('Луки','Luke','路加福音'),'II Corinthians':('2 Коринтян','2 Corinthians','哥林多后书'),'I Corinthians':('1 Коринтян','1 Corinthians','哥林多前书'),'Colossians':('Колосян','Colossians','歌罗西书'),'I Timothy':('1 Тимофія','1 Timothy','提摩太前书'),'II Thessalonians':('2 Солунян','2 Thessalonians','帖撒罗尼迦后书'),'I Samuel':('1 Самуїлова','1 Samuel','撒母耳记上'),'II Timothy':('2 Тимофія','2 Timothy','提摩太后书'),'Acts':('Дії','Acts','使徒行传'),'Mark':('Марка','Mark','马可福音'),'Amos':('Амоса','Amos','阿摩司书'),'Revelation of John':('Об’явлення','Revelation','启示录')}
 import unicodedata
 VERSES=json.load(open(H+'tools/verses.json',encoding='utf-8'))
 norm=lambda s:re.sub(r'[\s"“”„«»‘’\'ʼ]','',unicodedata.normalize('NFC',s.replace('\u0301','')).lower())

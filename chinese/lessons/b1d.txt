@@ -1,0 +1,328 @@
+# b1-13|不是他，而是我|Не він, а я|Not him but me
+G: Уточнюй і виправляй. 不是……而是……, 不是……就是……, 否则.|Correct and make clear. 不是……而是……, 不是……就是……, 否则.
+W: 而|а, проте|but, while
+W: 否则|інакше|otherwise
+W: 正确|правильний|correct
+W: 错误|помилка; помилковий|mistake; wrong
+W: 准确|точний|accurate
+W: 实际|дійсність; реальний|reality; actual
+W: 实际上|насправді|in fact
+W: 真正|справжній; справді|real; truly
+W: 就是|саме; просто; навіть якщо|exactly; just; even if
+W: 相反|навпаки|on the contrary
+W: 相同|однаковий|identical
+W: 同样|такий самий; так само|same; likewise
+W: 区别|різниця|difference
+W: 判断|судити, визначати|to judge
+W: 证|посвідка, документ|certificate, permit
+W: 证明|довести; довідка|to prove; certificate
+W: 说明|пояснювати; пояснення|to explain; explanation
+W: 指|вказувати; мати на увазі|to point; to refer to
+W: 指出|зазначити|to point out
+W: 例子|приклад|example
+W: 例如|наприклад|for example
+W: 举|піднімати; наводити (приклад)|to raise; to give (an example)
+W: 举例|навести приклад|to give an example
+W: 完全|цілком|completely
+W: 全|увесь; повністю|whole; entirely
+W: 全部|усе|all
+W: 全都|усі геть|all, every one
+W: 仅|лише|only
+W: 仅仅|усього лише|merely
+W: 任何|будь-який|any
+W: 各|кожен|each, every
+W: 各个|кожен окремо|each one
+W: 各地|різні місця|various places
+W: 各位|усі присутні (звертання)|everybody (address)
+W: 各种|різні|all kinds of
+W: 多样|різноманітний|diverse
+W: 基本|основний; в основному|basic; basically
+W: 基本上|загалом|on the whole
+W: 基础|основа|foundation
+W: 部分|частина|part
+W: 部|лічильне слово для фільмів; частина|measure word for films; part
+W: 步|крок|step
+W: 另|інший|another
+W: 另外|крім того; інший|besides; another
+W: 此|цей (книжне)|this (written)
+W: 此外|крім цього|in addition
+W: 此次|цього разу|this time
+W: 符合|відповідати (вимогам)|to match, to accord with
+W: 算|рахувати; вважатися|to count; to be regarded as
+W: 假|несправжній|fake, false
+D: 王老师|这篇作业是谁写的？完全正确，没有任何错误！|Чия це робота? Усе правильно, жодної помилки!|Whose work is this? It's completely correct, without a single mistake!
+D: 小雨|不是我，而是安娜写的。|Не моя, а Аннина.|Not mine. Anna wrote it.
+D: 王老师|真的？安娜，你进步真大！|Справді? Анно, як ти просунулася!|Really? Anna, what progress you've made!
+D: 安娜|谢谢老师。实际上，小雨也帮了我，否则我写不完。|Дякую. Насправді Сяоюй теж допомогла, інакше я б не дописала.|Thank you. In fact Xiaoyu helped me too, otherwise I couldn't have finished.
+D: 王老师|她怎么帮你的？|Як саме?|How did she help?
+D: 安娜|我不懂的部分，她给我举了很多例子，说明每个词的区别。|Там, де я не розуміла, вона наводила багато прикладів і пояснювала, чим слова різняться.|Where I didn't understand, she gave me lots of examples and explained how the words differ.
+D: 小雨|她每天不是读课文，就是写汉字，基础非常好。|Вона щодня то читає тексти, то пише ієрогліфи. Основа в неї дуже добра.|Every day she's either reading texts or writing characters. Her foundation is very good.
+D: 王老师|这证明了一件事：努力不会没有结果。|Це доводить одне: старання не минають марно.|That proves one thing: hard work always brings results.
+R: Не A, а B: 不是……，而是……|Not A but B: 不是……，而是……
+T: Перше відкидаємо, друге стверджуємо. Частини мають однакову будову: дві людини, дві причини, дві дії.|You reject the first and affirm the second. The two parts have the same shape: two people, two reasons or two actions.
+E: 他不是老师，而是学生。|Він не вчитель, а студент.|He is not a teacher but a student.
+E: 我不是不想去，而是没有时间。|Не те щоб я не хотів іти, просто немає часу.|It's not that I don't want to go. I have no time.
+R: Або A, або B: 不是……，就是……|Either A or B: 不是……，就是……
+T: Одне слово міняє зміст. З 就是 правдиве одне з двох, третього немає.|One word changes the meaning. With 就是 one of the two is true, and there is no third choice.
+E: 他周末不是看书，就是睡觉。|На вихідних він або читає, або спить.|At weekends he is either reading or sleeping.
+E: 不是你去，就是我去。|Піде або ти, або я.|Either you go or I do.
+R: Інакше: 否则|Otherwise: 否则
+T: Перша частина — порада чи умова, а після 否则 — що буде, якщо її не виконати. У розмові кажуть 不然.|The first part gives advice or a condition. After 否则 comes what will happen if it is not met. In speech people say 不然.
+E: 快走吧，否则来不及了。|Ходімо швидше, інакше не встигнемо.|Let's go, otherwise we won't make it.
+E: 你要多练习，否则会忘。|Треба більше вправлятися, інакше забудеш.|You need to practise more, otherwise you'll forget.
+X: 篇|piān|лічильне слово для текстів|measure word for texts
+X: 进步|jìnbù|поступ; робити успіхи|progress; to make progress
+X: 结果|jiéguǒ|результат|result
+C: 指|扌 (рука) + 旨 (звук)|扌 (hand) + 旨 (the sound)|Палець і жест пальцем: показувати.|A finger and what it does: to point.
+C: 步|дві ступні|two feet|Угорі одна ступня, внизу друга: крок.|One foot above and one below: a step.
+K: «Приблизно» і чому це зручно|The useful "more or less"|Китайці часто кажуть 差不多, «майже так». 1919 року вчений Ху Ши написав жартівливу розповідь про пана Чабудо, для якого десять і тисяча — «майже те саме». Письменник закликав до точності. А в побуті м'які слова допомагають не ображати: замість «ви помилилися» скажуть 好像不太对, «здається, не зовсім так».|People in China often say 差不多, "more or less." In 1919 the scholar Hu Shi wrote a humorous sketch about Mr Chabuduo, for whom ten and a thousand were "about the same." He was calling for precision. In daily life soft words help you not to offend: instead of "you're wrong" people say 好像不太对, "it doesn't seem quite right."
+S: 不是一家人，不进一家门|Якби не одна родина, не ввійшли б в одні двері.|Those who are not one family do not come through one door.|Рідні й подружжя зазвичай схожі між собою.|Family members, and couples too, tend to be alike.
+B: John 15:16|不是你们拣选了我，是我拣选了你们|Не ви Мене вибрали, але Я вибрав вас|You did not choose Me, but I chose you
+F: 他不是医生，___护士。|而是|就要,否则|Він не лікар, а медбрат.|He is not a doctor but a nurse.
+F: 多穿一点儿，___会感冒。|否则|因此,而是|Вдягнися тепліше, інакше застудишся.|Dress warmly, otherwise you'll catch a cold.
+F: 她每天不是看电影，___看小说。|就是|而且,还是|Вона щодня то дивиться фільми, то читає романи.|Every day she's either watching films or reading novels.
+F: 这两个词有什么___？|区别|基础,任何|Чим різняться ці два слова?|What is the difference between these two words?
+O: 我 不 是 不 懂 ， 而 是 没 听清楚 。|Не те щоб я не розумів, просто не розчув.|It's not that I don't understand. I didn't hear clearly.
+O: 他 的 回答 完全 正确 。|Його відповідь цілком правильна.|His answer is completely correct.
+X: 小说|xiǎoshuō|роман|novel
+X: 听清楚|tīng qīngchu|розчути|to hear clearly
+
+# b1-14|把话说清楚|Скажи зрозуміло|Make yourself clear
+G: Дай чіткі вказівки з 把. 把……V一V, 把……V了, 把……V + кількість.|Give clear instructions with 把. 把……V一V, 把……V了, 把……V + amount.
+W: 课程|курс, навчальна програма|course
+W: 课堂|клас, урок|classroom
+W: 教学|викладання|teaching
+W: 教育|освіта; виховувати|education; to educate
+W: 功课|домашні завдання; предмет|homework; school subject
+W: 口语|розмовна мова|spoken language
+W: 听力|аудіювання|listening skills
+W: 阅读|читати; читання|to read; reading
+W: 作文|твір|composition, essay
+W: 词语|слова й вирази|words and phrases
+W: 预习|готуватися до уроку|to prepare for a lesson
+W: 自习|самопідготовка|self-study period
+W: 自学|вчитися самостійно|to teach oneself
+W: 总结|підсумувати; підсумок|to sum up; summary
+W: 答|відповідати|to answer
+W: 答案|відповідь, ключ|answer, key
+W: 试题|екзаменаційне завдання|exam question
+W: 高考|вступний іспит до університету|university entrance exam
+W: 考生|екзаменований|exam candidate
+W: 报考|подаватися на іспит|to apply for an exam
+W: 报名|записатися|to sign up
+W: 学费|плата за навчання|tuition fee
+W: 奖学金|стипендія|scholarship
+W: 学院|інститут, факультет|college, institute
+W: 入学|вступити до школи|to start school
+W: 期|період; номер (журналу)|period; issue
+W: 期中|середина семестру|mid-term
+W: 期末|кінець семестру|end of term
+W: 点名|робити перекличку|to call the roll
+W: 重{chóng}|знову, ще раз|again
+W: 重新|наново|anew, again
+W: 重点|головне|main point, focus
+W: 知识|знання|knowledge
+W: 熟悉|добре знати|to be familiar with
+W: 乱|безладний; абияк|messy; at random
+W: 弄|робити, «зробити щось із»|to do, to handle
+W: 擦|витирати|to wipe
+W: 敲|стукати|to knock
+W: 挂|вішати|to hang
+W: 寒假|зимові канікули|winter holidays
+W: 暑假|літні канікули|summer holidays
+W: 食堂|їдальня|canteen
+W: 院长|директор (лікарні, інституту)|director, dean
+W: 专门|спеціально|specially
+D: 王老师|快期末考试了，我们把学过的语法总结一下。|Скоро семестровий іспит, підсумуймо вивчену граматику.|The final exam is coming, so let's sum up the grammar we've learned.
+D: 安娜|老师，考试的重点是什么？|Учителю, а що на іспиті найголовніше?|Teacher, what's the main focus of the exam?
+D: 王老师|听力、阅读和作文。大家先把课文读两遍，再把生词写一写。|Аудіювання, читання й твір. Спершу двічі прочитайте тексти, потім попишіть нові слова.|Listening, reading and an essay. First read the texts twice, then practise writing the new words.
+D: 李明|老师，我把练习本弄丢了……|Учителю, я загубив робочий зошит…|Teacher, I've lost my exercise book…
+D: 王老师|那你把重点抄在新的本子上，别乱写。|Тоді перепиши головне в новий зошит, тільки не абияк.|Then copy the main points into a new one, and write neatly.
+D: 安娜|寒假我想自学，您有什么好办法？|Я хочу вчитися сама на зимових канікулах. Що порадите?|I want to study on my own in the winter holidays. What do you suggest?
+D: 王老师|把每天的事用汉语写下来，知识就熟悉了。|Щодня записуй китайською, що робила, і все закріпиться.|Write down in Chinese what you do each day, and it will become familiar.
+D: 小雨|今天该我擦黑板。老师，我把黑板擦干净了！|Сьогодні моя черга витирати дошку. Учителю, я вже все витерла!|It's my turn to wipe the board today. Teacher, I've wiped it clean!
+R: Легка спроба: 把……V一V|A quick go: 把……V一V
+T: Подвоєне дієслово з 一 або 一下 робить прохання м'яким: 把桌子擦一擦 = 把桌子擦一下.|A doubled verb with 一, or 一下, makes the request sound light: 把桌子擦一擦 = 把桌子擦一下.
+E: 请把窗户擦一擦。|Протри, будь ласка, вікно.|Please give the window a wipe.
+E: 你把这个句子再读一读。|Прочитай це речення ще раз.|Have another go at reading this sentence.
+R: Річ зникла: 把……V了|Gone: 把……V了
+T: З 忘, 丢, 吃, 喝, 卖 досить самого 了: дія вже означає, що речі не стало.|With 忘, 丢, 吃, 喝 and 卖, 了 is enough by itself: the verb already means that the thing is gone.
+E: 他把密码忘了。|Він забув пароль.|He forgot his password.
+E: 谁把我的面包吃了？|Хто з'їв мій хліб?|Who ate my bread?
+R: Скільки разів і як довго: 把……V + кількість|How often and how long: 把……V + amount
+T: Після дієслова може стояти кількість разів або час: 把课文读三遍.|After the verb you can put a number of times or a length of time: 把课文读三遍.
+P: 把 + річ + дієслово + кількість~把 + thing + verb + amount
+E: 我把这个电影看了三遍。|Я тричі передивився цей фільм.|I've watched this film three times.
+E: 老师把他批评了一顿。|Учитель насварив його.|The teacher gave him a telling-off.
+X: 生词|shēngcí|нове слово|new word
+X: 弄丢|nòngdiū|загубити|to lose
+X: 丢|diū|губити|to lose
+X: 抄|chāo|переписувати|to copy out
+X: 卖|mài|продавати|to sell
+X: 批评|pīpíng|критикувати, сварити|to criticize
+C: 课|讠 (мова) + 果 (kè ← guǒ, звук)|讠 (speech) + 果 (kè ← guǒ, the sound)|Урок — це слова вчителя, тому ліворуч 讠.|A lesson is made of a teacher's words, so 讠 is on the left.
+C: 弄|王 (нефрит) + 廾 (дві руки)|王 (jade) + 廾 (two hands)|Дві руки перебирають шматочок нефриту: гратися, щось робити з річчю.|Two hands turning over a piece of jade: to play with, to do something with a thing.
+K: Гаокао: три дні, до яких готуються роками|Gaokao: the exam of a lifetime|Щороку на початку червня понад десять мільйонів випускників складають 高考 (gāokǎo). Від балів залежить, до якого університету вступиш. У ці дні біля шкіл стихає рух, поліція допомагає тим, хто спізнюється, а мами вдягають 旗袍, бо вислів 旗开得胜 (qí kāi dé shèng) означає «перемога з першої спроби». Кілька балів різниці можуть змінити місто й фах.|Every year in early June more than ten million school-leavers sit the 高考 (gāokǎo). The score decides which university you can enter. On those days traffic near schools falls quiet, the police help latecomers, and mothers wear a 旗袍, because the saying 旗开得胜 (qí kāi dé shèng) means "victory at the first try." A few points can change your city and your subject.
+S: 书山有路勤为径，学海无涯苦作舟|На гору книг веде стежка старанності, через безмежне море знань везе човен праці.|Diligence is the path up the mountain of books; hard work is the boat on the boundless sea of learning.|Знання даються працею.|Learning takes hard work.
+B: Psalms 119:11|我将你的话藏在心里|Я в серці своїм заховав Твоє слово|I have hidden Your word in my heart
+F: 请你___这个问题说清楚。|把|被,对|Поясни, будь ласка, це питання чітко.|Please explain this question clearly.
+F: 我把这首歌听了十___。|遍|顿,趟|Я прослухав цю пісню десять разів.|I've listened to this song ten times.
+F: 我想___参加汉语班。|报名|点名,入学|Я хочу записатися на курс китайської.|I want to sign up for a Chinese class.
+F: 对不起，我把你的生日___了。|忘|挂,敲|Вибач, я забув про твій день народження.|I'm sorry, I forgot your birthday.
+O: 请 把 你 的 名字 写 清楚 。|Напиши, будь ласка, розбірливо своє ім'я.|Please write your name clearly.
+O: 他 把 作文 又 写了 一 遍 。|Він переписав твір ще раз.|He wrote the essay out once more.
+X: 首|shǒu|лічильне слово для пісень|measure word for songs
+
+# b1-15|中国的节日|Китайські свята|Chinese festivals
+G: Розкажи про свято у своїй родині. 于是, 仍然, 为了……而…….|Tell about a holiday in your family. 于是, 仍然, 为了……而…….
+W: 庆祝|святкувати|to celebrate
+W: 祝贺|вітати|to congratulate
+W: 月饼|місячний пряник|mooncake
+W: 红包|червоний конверт (із грошима)|red envelope
+W: 亲戚|родич|relative
+W: 家庭|родина, сім'я|family
+W: 家长|батьки (учня)|parent
+W: 父母|батьки|parents
+W: 父亲|батько|father
+W: 母亲|мати|mother
+W: 父子|батько й син|father and son
+W: 父女|батько й дочка|father and daughter
+W: 母子|мати й син|mother and son
+W: 母女|мати й дочка|mother and daughter
+W: 孙子|онук|grandson
+W: 孙女|онука|granddaughter
+W: 兄弟|брати|brothers
+W: 老家|рідні місця|old home, home town
+W: 馒头|парова булочка|steamed bun
+W: 饼干|печиво|biscuit
+W: 葡萄|виноград|grape
+W: 葡萄酒|вино|wine
+W: 白酒|байцзю, горілка|baijiu, white spirit
+W: 干杯|до дна; будьмо!|cheers!
+W: 热闹|жвавий, гамірний|lively, bustling
+W: 于是|і тоді, тож|so, and then
+W: 日子|день; життя|day; life
+W: 日期|дата|date
+W: 月份|місяць (календарний)|month
+W: 年底|кінець року|end of the year
+W: 末|кінець|end
+W: 举行|проводити (подію)|to hold (an event)
+W: 举办|організувати|to organize, to host
+W: 演出|виступ; виступати|performance; to perform
+W: 烤|пекти, смажити на вогні|to roast, to bake
+W: 汤|суп|soup
+W: 仍|усе ще|still
+W: 仍然|усе ще, як і раніше|still
+W: 表示|виражати, означати|to express, to show
+D: 小雨|安娜，中秋节快乐！来，吃月饼！|Анно, зі Святом середини осені! Пригощайся місячним пряником!|Anna, happy Mid-Autumn Festival! Here, have a mooncake!
+D: 安娜|谢谢！这个节日是庆祝什么的？|Дякую! А що святкують?|Thank you! What does this festival celebrate?
+D: 小雨|这一天月亮最圆，全家人要在一起。你看，父母、兄弟、孙子孙女都来了。|Цього дня місяць найповніший, і вся родина має бути разом. Бачиш, приїхали всі: батьки, брати, онуки.|On this day the moon is at its roundest and the whole family should be together. Look, everyone has come: parents, brothers and grandchildren.
+D: 安娜|真热闹！你们每年都举行这样的聚会吗？|Як гамірно й весело! Ви щороку так збираєтеся?|How lively! Do you have a gathering like this every year?
+D: 小雨|对。以前我们都住在老家，后来大家去了不同的城市，于是中秋节成了见面的日子。|Так. Колись усі жили в рідних місцях, потім роз'їхалися по різних містах, і це свято стало днем зустрічі.|Yes. We used to live in our home town. Later we moved to different cities, and so this festival became the day we meet.
+D: 爷爷|安娜，来，喝一杯葡萄酒，干杯！|Анно, ходи сюди, випий келих вина. Будьмо!|Anna, come and have a glass of wine. Cheers!
+D: 安娜|祝爷爷身体健康！我仍然不习惯喝白酒，葡萄酒正好。|Здоров'я Вам, дідусю! До байцзю я все ще не звикла, а вино якраз.|Good health to you, Grandpa! I'm still not used to baijiu, but wine is just right.
+D: 爷爷|好！明年春节也来我们家！|Чудово! Приїзди до нас і на Новий рік!|Good! Come to us for Spring Festival as well!
+R: І тоді: 于是|And so: 于是
+T: Друга подія випливає з першої: сталося одне, тож зробили інше. Кажуть про минуле. Для висновку чи правила вживають 因此 або 所以.|The second event follows from the first: something happened, and so something was done. It is used about the past. For a conclusion or rule use 因此 or 所以.
+E: 下雨了，于是我们回家了。|Пішов дощ, і ми повернулися додому.|It started to rain, and so we went home.
+E: 他听说这儿很美，于是来旅行。|Він почув, що тут гарно, і приїхав у подорож.|He heard it was beautiful here, and so he came to visit.
+R: Усе ще: 仍然|Still: 仍然
+T: 仍然 — книжний варіант 还 або 还是: стан не змінився. Коротке 仍 трапляється на письмі.|仍然 is a more formal 还 or 还是: the state has not changed. The short 仍 is found in writing.
+E: 八十岁了，他仍然每天工作。|Йому вісімдесят, а він і досі щодня працює.|He is eighty and still works every day.
+E: 十年以后，这儿仍然没有变化。|За десять років тут так нічого й не змінилося.|After ten years nothing here has changed.
+R: Робити заради: 为了……而……|To do something for: 为了……而……
+T: 为了 називає мету, а 而 з'єднує її з дією. Це урочистий, книжний стиль.|为了 names the purpose and 而 links it to the action. The style is solemn and written.
+E: 他为了家庭而努力工作。|Він наполегливо працює заради родини.|He works hard for his family.
+E: 人们为了幸福而努力。|Люди стараються заради щастя.|People strive for happiness.
+X: 中秋节|Zhōngqiū Jié|Свято середини осені|Mid-Autumn Festival
+X: 春节|Chūnjié|Свято весни, китайський Новий рік|Spring Festival
+X: 成|chéng|стати|to become
+X: 圆|yuán|круглий|round
+X: 不同|bù tóng|різний|different
+X: 见面|jiàn miàn|зустрічатися|to meet
+X: 爷爷|yéye|дідусь|grandfather
+X: 美|měi|гарний|beautiful
+C: 庆|广 (дах) + 大|广 (roof) + 大|Традиційна форма 慶 має 心, «серце»: зі святом вітають від серця.|The traditional form 慶 contains 心, "heart": you congratulate from the heart.
+C: 孙|子 (дитина) + 小 (малий)|子 (child) + 小 (small)|Дитина дитини: онук.|A child's child: a grandson.
+K: Чотири великі свята|Four great festivals|春节 (Chūnjié) відкриває рік. На 清明节 (Qīngmíng Jié), у квітні, прибирають могили рідних. На 端午节 (Duānwǔ Jié) змагаються човни-дракони і їдять рис у листі, 粽子 (zòngzi). На 中秋节 (Zhōngqiū Jié) дивляться на повний місяць. Старі свята, крім Цінміну, рахують за місячним календарем, тому дата щороку інша. На свята старші дають дітям 红包.|春节 (Chūnjié) opens the year. At 清明节 (Qīngmíng Jié), in April, families tidy the graves of their relatives. At 端午节 (Duānwǔ Jié) dragon boats race and people eat rice wrapped in leaves, 粽子 (zòngzi). At 中秋节 (Zhōngqiū Jié) they look at the full moon. Apart from Qingming, the old festivals follow the lunar calendar, so the date changes every year. At New Year elders give children 红包.
+S: 每逢佳节倍思亲|На кожне свято вдвічі більше сумуєш за рідними.|At every festival we miss our family twice as much.|Рядок поета Ван Вея (VIII ст.) для тих, хто далеко від дому.|A line by the poet Wang Wei (8th century) for those far from home.
+B: Psalms 133:1|看哪，弟兄和睦同居是何等地善，何等地美！|Оце яке добре та гарне яке, — щоб жити братам однокупно!|Behold, how good and pleasant it is when brothers live together in harmony!
+F: 商店没有月饼了，___我们自己做了一些。|于是|仍然,否则|У крамниці вже не було місячних пряників, тож ми зробили самі.|The shop had no mooncakes left, so we made our own.
+F: 他病了，但是___去上班。|仍然|于是,从来|Він захворів, але все одно пішов на роботу.|He was ill but still went to work.
+F: 他们为了孩子___努力。|而|却,并|Вони стараються заради дітей.|They work hard for their children.
+F: 晚会下个星期___。|举行|表示,祝贺|Вечір відбудеться наступного тижня.|The party will be held next week.
+O: 他 仍然 住 在 老家 。|Він досі живе в рідних місцях.|He still lives in his home town.
+O: 我们 一起 庆祝 春节 。|Ми разом святкуємо Новий рік.|We celebrate Spring Festival together.
+
+# b1-16|送礼的学问|Мистецтво дарувати|The art of giving gifts
+G: Вибери подарунок і подаруй його. 选……当 / 做……, 与, 等, ……之一.|Choose a gift and give it. 选……当 / 做……, 与, 等, ……之一.
+W: 鲜花|живі квіти|fresh flowers
+W: 当|бути (кимось); коли|to be (a teacher…); when
+W: 成为|стати|to become
+W: 与|і; з|and; with
+W: 等|тощо|etc.
+W: 之|(книжна частка, як 的)|(written particle like 的)
+W: 巧克力|шоколад|chocolate
+W: 特点|особливість|feature
+W: 感谢|дякувати|to thank
+W: 友好|дружній|friendly
+W: 友情|дружба|friendship
+W: 友谊|дружба (офіційне)|friendship (formal)
+W: 尊重|поважати|to respect
+W: 重视|надавати ваги|to attach importance to
+W: 随便|як завгодно, недбало|casual, as one likes
+W: 普通|звичайний|ordinary
+W: 普遍|поширений|widespread, common
+W: 国际|міжнародний|international
+W: 亚洲|Азія|Asia
+W: 交|віддавати, здавати; дружити|to hand over; to make (friends)
+W: 交流|спілкуватися, обмінюватися|to exchange, to communicate
+W: 建议|радити; порада|to suggest; suggestion
+W: 美|гарний, прекрасний|beautiful
+W: 美好|прекрасний, добрий|good, happy
+W: 美丽|красивий|beautiful
+W: 纸巾|паперова серветка|tissue
+W: 毛巾|рушник|towel
+W: 表扬|хвалити|to praise
+W: 批评|критикувати|to criticize
+W: 鼓励|підбадьорити|to encourage
+W: 收听|слухати (радіо)|to listen to (radio)
+W: 值|коштувати, бути вартим|to be worth
+D: 安娜|小雨，朋友请我去他家吃饭，我应该送什么？|Сяоюй, друг запросив мене на обід. Що подарувати?|Xiaoyu, a friend has asked me to dinner. What should I take?
+D: 小雨|水果、鲜花、巧克力等都可以。|Можна фрукти, живі квіти, шоколад тощо.|Fruit, fresh flowers, chocolate and so on are all fine.
+D: 安娜|我想选一个有乌克兰特点的礼物。|Я хочу щось по-справжньому українське.|I'd like to choose something typically Ukrainian.
+D: 小雨|好主意！中国人很重视送礼，礼物表示尊重和友谊。|Гарна ідея! Китайці надають подаркам великої ваги: це знак поваги й дружби.|Good idea! Gifts matter a great deal in China. They show respect and friendship.
+D: 安娜|有什么不能送？|А чого не можна дарувати?|Is there anything you can't give?
+D: 小雨|别送钟和伞。还有，不要随便问“多少钱”。|Годинників і парасольок. А ще не питай просто так «скільки коштує».|Don't give a clock or an umbrella. And don't casually ask, "How much was it?"
+D: 安娜|我建议大家选我当“送礼老师”，我已经学会了！|Пропоную обрати мене «вчителькою подарунків», я вже все вивчила!|I suggest you all choose me as your "gift teacher." I've learned it all!
+D: 小雨|哈哈，你是我最好的学生之一！|Ха-ха, ти одна з моїх найкращих учениць!|Ha ha, you're one of my best students!
+R: Обрати кимось: 选……当 / 做……|To choose someone as: 选……当 / 做……
+T: Одна людина стоїть між двома дієсловами: її обирають, і вона кимось стає. Так само: 请他当老师, 收他做学生.|One person stands between two verbs: someone is chosen and becomes something. Likewise 请他当老师, 收他做学生.
+P: 选 + людина + 当 / 做 + ким~选 + person + 当 / 做 + role
+E: 同学们选她当班长。|Однокласники обрали її старостою.|The class chose her as monitor.
+E: 我们请他当导游。|Ми попросили його бути нашим гідом.|We asked him to be our guide.
+R: І, з: 与|And, with: 与
+T: 与 — книжний варіант 和 та 跟. Його побачиш у назвах, заголовках і офіційних текстах. У розмові вистачить 和.|与 is the written form of 和 and 跟. You will see it in titles, headlines and formal texts. In speech 和 is enough.
+E: 友谊与爱|Дружба й любов|Friendship and love
+E: 这件事与我没有关系。|Ця справа мене не стосується.|This has nothing to do with me.
+R: Тощо і «один із»: 等, ……之一|Etc. and "one of": 等, ……之一
+T: 等 стоїть у кінці переліку: приклади названо, але не всі. ……之一 теж стоїть у кінці: 最有名的城市之一.|等 goes at the end of a list that is not complete. ……之一 also goes at the end: 最有名的城市之一.
+E: 我去过北京、上海等城市。|Я був у Пекіні, Шанхаї та інших містах.|I have been to Beijing, Shanghai and other cities.
+E: 他是中国最有名的作家之一。|Він один із найвідоміших письменників Китаю.|He is one of the most famous writers in China.
+X: 学问|xuéwen|знання, наука|learning, art
+X: 送礼|sòng lǐ|дарувати подарунки|to give gifts
+X: 钟|zhōng|годинник (настінний, настільний)|clock
+X: 班长|bānzhǎng|староста класу|class monitor
+X: 关系|guānxi|зв'язок, стосунки|relation, connection
+X: 之一|zhī yī|один із|one of
+C: 友|дві руки поруч|two hands together|Давній знак: дві праві руки, що тягнуться одна до одної.|The old sign: two right hands reaching towards each other.
+C: 美|羊 (вівця) + 大 (великий)|羊 (sheep) + 大 (big)|За давнім поясненням, велика вівця — добра їжа, а звідси «гарний». Інші бачать тут людину в прикрасі з рогів.|By an old explanation a big sheep is good food, and so "beautiful." Others see a person wearing a headdress.
+K: Що означає подарунок|What a gift says|Подарунок дають і беруть двома руками. Розгортати його при гостях не заведено, тому не дивуйся, якщо його відкладуть. Годинник не дарують, бо 送钟 (sòng zhōng) звучить як «проводжати в останню путь». Парасолька 伞 нагадує 散 (sàn), «розійтися». Червоний папір — на щастя, а білий і чорний — для жалоби. Парна кількість краща за непарну, але не чотири.|Give and receive a gift with both hands. It is not usual to unwrap it in front of the guest, so do not be surprised if it is put aside. Clocks are not given, because 送钟 (sòng zhōng) sounds like "to see someone off at death." An umbrella, 伞, sounds like 散 (sàn), "to part." Red paper is for good luck; white and black are for mourning. Even numbers are better than odd, but not four.
+S: 千里送鹅毛，礼轻情意重|За тисячу лі принесли гусяче перо: дарунок легкий, а почуття вагоме.|A goose feather sent a thousand li: the gift is light, but the feeling is weighty.|Важить увага, а не ціна.|It is the thought that counts.
+B: Acts 20:35|施比受更为有福|Блаженніше давати, ніж брати!|It is more blessed to give than to receive.
+F: 大家选他___队长。|当|等,与|Усі обрали його капітаном.|Everyone chose him as captain.
+F: 我喜欢吃苹果、香蕉___水果。|等|之,与|Я люблю яблука, банани та інші фрукти.|I like apples, bananas and other fruit.
+F: 长城是世界上最有名的地方___。|之一|之,等|Велика стіна — одне з найвідоміших місць світу.|The Great Wall is one of the most famous places in the world.
+F: 我___你早点儿买票。|建议|成为,交流|Раджу тобі купити квитки заздалегідь.|I suggest you buy the tickets early.
+O: 他 是 我 最 好 的 朋友 之一 。|Він один із моїх найкращих друзів.|He is one of my best friends.
+O: 感谢 你 对 我 的 帮助 。|Дякую тобі за допомогу.|Thank you for helping me.
