@@ -24,7 +24,7 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 | `dopomoha` | What help am I entitled to: payments, subsidies and other help for people on low incomes (draft) |
 | `dorosle` | Adult life: a manual for Ukrainian university students, with a budget calculator, renting, first job, health and food (draft). Figures and ticks stay in the reader's own browser |
 | `books` | Bible picture books |
-| `games/holy-war` | Духовна війна / The Holy War, a tower defense game after John Bunyan’s book, in Ukrainian and English. `text.js` holds all the words, `art.js` the drawings, `game.js` the rules. No voices; the music was made with Gemini, the sounds are CC0 |
+| `games/holy-war` | Духовна війна / The Holy War, a tower defense game after John Bunyan’s book, in Ukrainian and English. `text.js` holds all the words, `art.js` the drawings, `game.js` the rules. No voices; the music was made with Gemini, the sounds are CC0. Linked from the home page, lesson 9 of `growing` and the passage finder |
 | `odesa` | Guides to Odesa: for Chinese music students, for Ukrainians from other regions, and for English speakers from abroad |
 | `bible` | Find by Bible passage: everything on the site about a chapter |
 | `tools` | Scripts that GitHub runs every Monday |

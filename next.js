@@ -22,6 +22,7 @@ const NAME = {
   library: ['', 'Реформатська бібліотека', 'Reformed Library'],
   catechism: ['/catechism/', 'Катехизиси українською', 'Catechisms in Ukrainian'],
   church: ['/church/', 'ШІ-помічник для церкви', 'AI helper for your church'],
+  holywar: ['/games/holy-war/', 'Духовна війна: гра', 'The Holy War: a game'],
   glossary: ['/glossary/', 'Церковний словник', 'Church glossary', '教会词汇表'],
   interpreter: ['/interpreter/', 'Помічник перекладача проповіді', 'Sermon interpreter’s helper', '讲道翻译助手'],
   english: ['/english/', 'Англійська з нуля', 'English from zero'],
@@ -39,7 +40,7 @@ const NAME = {
 const NEXT = {
   today: [['chapters', ...CHAPTERS], ['pytannia', ...ASK], ['library', 'Усі відео на Євангеліє від Івана', 'All videos and episodes on the Gospel of John', '', lib('book=43')], ['bible', ...FIND], ['koly', 'Якщо зараз важко: прості поради й слова, які можна сказати Богові', 'If life is hard right now: simple advice and words to pray, in Ukrainian']],
   chapters: [['today', ...JOHN], ['growing', '12 коротких уроків про віру в Ісуса', '12 short lessons about faith in Jesus'], ['workbook', 'Як самостійно розібрати уривок, крок за кроком', 'How to study a passage yourself, step by step'], ['bible', ...FIND]],
-  growing: [['today', ...JOHN], ['bible', ...FIND], ['koly', 'Якщо зараз важко: прості поради й слова, які можна сказати Богові', 'If life is hard right now: simple advice and words to pray, in Ukrainian'], ['church', 'Готові запити до ШІ, якщо ти ведеш групу або навчаєш інших', 'Ready-made AI prompts if you lead a group or teach others']],
+  growing: [['today', ...JOHN], ['bible', ...FIND], ['holywar', 'Захисти місто Мансоул і його п’ять брам. За книжкою Джона Буньяна', 'Defend the town of Mansoul and its five gates. After John Bunyan’s book'], ['koly', 'Якщо зараз важко: прості поради й слова, які можна сказати Богові', 'If life is hard right now: simple advice and words to pray, in Ukrainian'], ['church', 'Готові запити до ШІ, якщо ти ведеш групу або навчаєш інших', 'Ready-made AI prompts if you lead a group or teach others']],
   workbook: [['growing', '12 коротких уроків для тих, хто щойно повірив', '12 short lessons for new believers'], ['today', ...JOHN], ['bible', ...FIND]],
   pytannia: [['bible', ...FIND], ['library', 'Відео про те, хто такий Ісус', 'Videos on who Jesus is', '', lib('topic=christ')], ['catechism', 'Короткі відповіді про основи віри', 'Short answers about the basics of the faith'], ['students', '', '', '签证、住房、安全和学习'], ['glossary', '', '', '四百个教会常用词，中文、英文、乌克兰文对照']],
   koly: [ // Ukrainian only
