@@ -11,9 +11,13 @@
 | A1 | 28 | ready |
 | A2 | 28 | ready |
 | B1 | 32 | ready |
-| B2, C1, C2 | 84 | planned, see `course/map.txt` |
+| B2 | 32 | ready |
+| C1 | 28 | ready |
+| C2 | 24 | ready |
 
-The lessons were written with AI help, so mistakes are possible. Corrections are welcome: open an issue, or edit the text files below.
+182 lessons in 45 units. Each unit ends with a Bible story retold at that level, a writing task, idioms and a culture note.
+
+The lessons were written by Claude (Anthropic), and Gemini reviewed A0 to B1, most of B2 and the start of C1 for mistakes in English and Ukrainian. Its review of the rest is still to come. No teacher or native-speaking editor has checked the whole course yet, so mistakes are possible. Corrections are welcome: open an issue, or edit the text files below.
 
 ## How it is built
 

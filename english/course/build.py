@@ -251,7 +251,7 @@ def main():
             for x, ua, e in w["v"]: words.append([x, ipa[x], ua, e, lv, u["n"]])
             v = verses[w["verse"]]
             first, last = u["lessons"][0]["i"], u["lessons"][-1]["i"]
-            text = "".join(f"<p>{esc(x)}</p>" for x in w["r"])
+            text = "".join(f"<p>{rich(x)}</p>" for x in w["r"])
             page(p, f"Підсумок розділу «{u['ua']}» | Англійська {L}", f"Читання, письмо та вислови до уроків {first}–{last}.", f"""
 <article class="sheet lesson"><p class="crumb"><a href="../{lv}.html">Рівень {L}</a>, розділ {u['n']}, після уроків {first}–{last}</p>
 <h1><span lang="en">{esc(u['en'])}</span><small>Підсумок розділу: {esc(u['ua'])}</small></h1>
@@ -261,7 +261,7 @@ def main():
 <blockquote>{esc(v['uk'])}</blockquote><figcaption>{esc(v['uk_ref'])}, переклад Івана Огієнка</figcaption></figure></section>
 <section><h2>Чи все зрозуміло?</h2><div class="quiz" data-id="{lv}-u{u['n']}"></div></section>
 <section><h2>Письмо</h2><p>{esc(w['write'])}</p><textarea lang="en" rows="7" data-draft="{lv}-u{u['n']}" aria-label="Твій текст" placeholder="Write here…"></textarea>
-<p class="note">Текст зберігається лише в цьому браузері.</p><details><summary>Показати приклад</summary><p lang="en">{esc(w['model'])}</p></details></section>
+<p class="note">Текст зберігається лише в цьому браузері.</p><details><summary>Показати приклад</summary><p lang="en">{rich(w['model'])}</p></details></section>
 <section><h2>Вислови</h2><ul class="ex">{''.join(f'<li>{say_btn(a)}<span lang="en"><b>{esc(a)}</b></span><span class="ua">{esc(b)}</span><span class="egg" lang="en">{esc(c)}</span></li>' for a, b, c in w['idiom'])}</ul></section>
 <section><h2>Культура: {rich(w['culture'][0])}</h2><p>{rich(w['culture'][1])}</p></section>
 <p><a class="btn ghost" href="../test.html#{lv}-{u['n']}">Тест розділу {u['n']}</a></p>{nextprev(p)}</article>""", lv, w["q"])
@@ -296,10 +296,10 @@ def main():
 <section class="hero"><div class="say-hi"><h1>Англійська від першої літери до C2</h1>
 <p>Безкоштовний курс з поясненнями українською. {"Готові рівні" if later else "Усі рівні"} {ready()}: {many(n_less, "урок", "уроки", "уроків")}, {many(n_words, "слово", "слова", "слів")}, {many(n_ex, "завдання", "завдання", "завдань")}.</p>
 <p><a class="btn" id="go" href="a0/01.html">Почати з першого уроку</a></p>
-<p class="alt">Уже трохи знаєш англійську? <a href="test.html#a0">Пройди тест A0</a>. Якщо буде 80% або більше, починай з A1.</p>
+<p class="alt">Уже знаєш англійську? Пройди тест свого рівня: {", ".join(f'<a href="test.html#{l}">{l.upper()}</a>' for l in LEVELS)}. Якщо буде 80% або більше, переходь на наступний.</p>
 <label class="sign">Підпиши свій зошит<input id="name" maxlength="24" autocomplete="off" placeholder="Ім’я"></label></div>
 <div class="shelf"><div class="books">{covers}</div><div class="spines">{spines}</div></div></section>
-<section class="sheet how"><h2>Як проходити урок</h2><p>Один урок забирає 20–30 хвилин. Прочитай правило, послухай слова й діалог, повтори вголос і зроби вправи. Після кожного розділу є біблійна історія простою англійською, письмо й тест. Слова повторюй на <a href="words.html">картках</a>: вони самі нагадають, що вже час згадати.</p><p>Основа курсу — американська англійська. Де британці кажуть чи пишуть інакше, є примітка.</p></section>
+<section class="sheet how"><h2>Як проходити урок</h2><p>Один урок забирає 20–30 хвилин. Прочитай правило, послухай слова й діалог, повтори вголос і зроби вправи. Після кожного розділу є біблійна історія англійською твого рівня, письмо й тест. Слова повторюй на <a href="words.html">картках</a>: вони самі нагадають, що вже час згадати.</p><p>Основа курсу — американська англійська. Де британці кажуть чи пишуть інакше, є примітка.</p></section>
 <section class="sheet" id="levels"><h2>Сім рівнів</h2><ul class="levels">{rows}</ul></section>
 <section class="sheet how"><h2>Для вчителів і клубів</h2><p>Уроки можна показувати на екрані, друкувати й роздавати учням. Кожен урок має окреме посилання. Для груп підійде план: діалог у парах, вправи разом, письмо вдома.</p></section>""")
 
