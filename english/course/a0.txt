@@ -1,0 +1,531 @@
+=== 1 | First sounds and words | Перші звуки й слова
+
+== The alphabet | Алфавіт
+goal: Назвеш усі 26 літер і продиктуєш своє ім’я по літерах.
+# 26 літер
+В англійській мові 26 літер. Кожна літера має назву, і ця назва часто не збігається зі звуком у слові. Назви потрібні, коли диктуєш ім’я, пошту чи адресу.
+Найлегше вчити літери групами: у кожній групі назви звучать схоже.
+| Звук у назві | Літери |
+| /eɪ/ як у *name* | A, H, J, K |
+| /iː/ як у *see* | B, C, D, E, G, P, T, V, Z |
+| /ɛ/ як у *yes* | F, L, M, N, S, X |
+| /aɪ/ як у *my* | I, Y |
+| /oʊ/ як у *no* | O |
+| /uː/ як у *you* | Q, U, W |
+| /ɑːr/ як у *car* | R |
+Літеру Z американці називають *zee* /ziː/, а британці *zed* /zɛd/. Обидва варіанти правильні.
+# Як продиктувати ім’я
+Запитання звучить так: *How do you spell it?* Це означає «Як це пишеться по літерах?». Назви літери по одній.
++ My name is Ira. I, R, A. | Мене звати Іра. I, R, A.
++ How do you spell it? | Як це пишеться?
++ T, A, R, A, S. | T, A, R, A, S.
+x E = /ɛ/ | E = /iː/ | Назва літери E звучить як довге «і», а назва літери I звучить як «ай». Їх плутають найчастіше.
+say: Голосні A, E, I, O, U називаються /eɪ/, /iː/, /aɪ/, /oʊ/, /juː/. Послухай їх і повтори вголос тричі.
+v: letter | літера | A is a letter.
+v: word | слово | It is a word.
+v: name | ім’я | My name is Ira.
+v: yes | так | Yes, it is.
+v: no | ні | No, it is not.
+v: English | англійська мова | I like English.
+v: Ukraine | Україна | I am from Ukraine.
+v: phone | телефон | It is my phone.
+v: book | книжка | It is a book.
+v: spell | називати по літерах | How do you spell it?
+d: Clerk | What is your name? | Як вас звати?
+d: Taras | Taras. | Тарас.
+d: Clerk | How do you spell it? | Як це пишеться?
+d: Taras | T, A, R, A, S. | T, A, R, A, S.
+d: Clerk | Thank you, Taras. | Дякую, Тарасе.
+mc: Скільки літер в англійській абетці? | 26* | 33 | 24 // В українській абетці 33 літери, в англійській 26.
+mc: Як називається літера E? | /iː/* | /ɛ/ | /aɪ/ // Назва E звучить як довге «і».
+mc: Як називається літера I? | /aɪ/* | /iː/ | /eɪ/ // Назва I звучить як «ай», так само як займенник I (я).
+mc: Яка літера має назву, що звучить як слово you? | U* | W | Y
+lis: G | G* | J | H
+lis: A | A* | E | I
+lis: W | W* | V | U
+gap: How do you ___ it? (назвати по літерах) | spell
+ord: What is your name? | Як тебе звати?
+
+== Reading short words | Читаємо короткі слова
+goal: Прочитаєш прості слова на зразок cat, pen, fish.
+# Короткі голосні
+У коротких словах, де голосна стоїть між приголосними, вона читається коротко.
+| Літера | Звук | Приклади |
+| a | /æ/ | *cat, bag, map* |
+| e | /ɛ/ | *pen, bed, ten* |
+| i | /ɪ/ | *big, sit, fish* |
+| o | /ɑː/ | *dog, box, hot* |
+| u | /ʌ/ | *cup, sun, bus* |
+Звук /æ/ у слові *cat* ширший за українське «е»: відкрий рот, як для «а», і скажи «е». Британці вимовляють *o* в *hot* коротше й округліше: /ɒ/.
+# Дві літери, один звук
+Деякі пари літер читаються як один звук.
+| Пара | Звук | Приклади |
+| sh | /ʃ/ | *fish, shop* |
+| ch | /tʃ/ | *lunch, chair* |
+| ck | /k/ | *black, clock* |
+| ee | /iː/ | *see, green* |
+| oo | /uː/ | *food, school* |
+| th | /θ/ або /ð/ | *three, this* |
+Звуку th в українській немає. Постав кінчик язика між зубами й видихни. Для *three* голос мовчить, для *this* звучить.
++ The cat is on the bed. | Кіт на ліжку.
++ It is a big red bus. | Це великий червоний автобус.
++ The fish is in the box. | Риба в коробці.
+x sree | three | Не замінюй th на «с» чи «з». Язик має торкатися зубів.
+say: Порівняй коротке /ɪ/ і довге /iː/: *sit* (сидіти) і *seat* (місце), *ship* (корабель) і *sheep* (вівця). Довжина й положення язика змінюють значення.
+v: cat | кіт | The cat is big.
+v: dog | собака | It is a dog.
+v: pen | ручка | It is a red pen.
+v: bag | сумка | My bag is black.
+v: cup | чашка | It is my cup.
+v: fish | риба | The fish is small.
+v: bus | автобус | It is a bus.
+v: shop | магазин | The shop is big.
+v: chair | стілець | It is a chair.
+v: sun | сонце | The sun is hot.
+v: food | їжа | The food is good.
+v: school | школа | It is my school.
+d: Mom | What is it? | Що це?
+d: Max | It is a cat. | Це кіт.
+d: Mom | Is it big? | Він великий?
+d: Max | Yes. It is a big black cat. | Так. Це великий чорний кіт.
+lis: ship | ship* | sheep
+lis: seat | sit | seat*
+lis: pen | pan | pen*
+lis: cup | cup* | cap
+lis: three | tree | three*
+mc: Яке слово має звук /ʃ/? | shop* | chair | school // sh читається /ʃ/. У слові school літери ch читаються /k/.
+mc: Яка літера пропущена? «Сонце»: s_n | u* | a | o
+mc: Як читається ck у слові black? | /k/* | /tʃ/ | /ʃ/
+gap: It is a c_t. (кіт, напиши все слово) | cat
+
+== Hello! | Привіт!
+goal: Привітаєшся, познайомишся й попрощаєшся.
+# Вітаємося
+*Hi* і *Hello* підходять будь-коли. *Hi* звучить простіше, його кажуть друзям. Протягом дня є ще такі привітання:
+| Коли | Що кажуть |
+| зранку, до полудня | *Good morning* |
+| після полудня | *Good afternoon* |
+| увечері | *Good evening* |
+| коли прощаєшся на ніч | *Good night* |
+# Знайомимося
+Про ім’я питають *What is your name?* Скорочено: *What’s your name?* Відповідь починається з *My name is…* або *I’m…*
++ What’s your name? | Як тебе звати?
++ My name is Olha. | Мене звати Ольга.
++ I’m Max. | Я Макс.
++ Nice to meet you. | Приємно познайомитися.
+У відповідь на *Nice to meet you* кажуть *Nice to meet you too*. *Too* тут означає «теж».
+x Good night! (коли заходиш увечері) | Good evening! | Good night означає «На добраніч». Увечері вітаються словами Good evening.
+x Me name is Max. | My name is Max. | My означає «моє», me означає «мене» або «мені».
+say: *What’s your name?* звучить як одне слово: /wʌts jər neɪm/. Апостроф показує, що літера *i* випала: *what is* стало *what’s*.
+v: hello | привіт, добрий день | Hello, Ira!
+v: hi | привіт | Hi, Max!
+v: good morning | доброго ранку | Good morning, Anna!
+v: good evening | добрий вечір | Good evening!
+v: good night | на добраніч | Good night, Mom!
+v: goodbye | до побачення | Goodbye, Taras!
+v: bye | бувай | Bye, Max!
+v: my | мій, моя, моє | My name is Olha.
+v: your | твій, твоя, твоє; ваш | What is your name?
+v: too | теж, також | Nice to meet you too.
+v: friend | друг, подруга | Max is my friend.
+v: thank you | дякую | Thank you, Ira.
+d: Olha | Hello! What’s your name? | Привіт! Як тебе звати?
+d: Max | Hi! I’m Max. And you? | Привіт! Я Макс. А тебе?
+d: Olha | My name is Olha. | Мене звати Ольга.
+d: Max | Nice to meet you, Olha. | Приємно познайомитися, Ольго.
+d: Olha | Nice to meet you too. | Мені теж приємно.
+mc: Зараз 8 ранку. Що ти скажеш? | Good morning* | Good evening | Good night
+mc: Ти йдеш спати. Що ти скажеш? | Good evening | Good night* | Hello // Good night кажуть, коли прощаються на ніч.
+mc: – Nice to meet you. – … | Nice to meet you too.* | Goodbye. | My name is Max.
+gap: ___ name is Olha. (моє) | My
+gap: What’s ___ name? (твоє) | your
+gap: I’___ Max. (= I am Max) | m // I’m = I am.
+ord: Nice to meet you too | Мені теж приємно познайомитися
+ord: My name is Taras | Мене звати Тарас
+lis: Good evening | Good morning | Good evening* | Good night
+
+== I am, you are | Я є, ти є
+goal: Скажеш, хто ти, звідки ти і як справи.
+# Дієслово to be
+Українською ми кажемо «Я Марко» без дієслова. В англійському реченні дієслово є завжди: *I am Marko*. Слово *am* означає «є».
+| Повна форма | Коротка форма | Переклад |
+| *I am* | *I’m* | я (є) |
+| *you are* | *you’re* | ти (є), ви (є) |
+| *we are* | *we’re* | ми (є) |
+*I* завжди пишеться з великої літери, навіть усередині речення. *You* означає і «ти», і «ви».
+# Заперечення й запитання
+Для заперечення додай *not*. Для запитання постав *are* на перше місце.
++ I’m from Ukraine. | Я з України.
++ I’m not from Poland. | Я не з Польщі.
++ Are you a student? | Ти студент?
++ Yes, I am. / No, I’m not. | Так. / Ні.
++ We are friends. | Ми друзі.
+# Як справи?
++ How are you? | Як справи?
++ I’m fine, thanks. | Добре, дякую.
+x I from Odesa. | I am from Odesa. | Українською дієслово не потрібне, а англійською без am речення неповне.
+x Yes, I’m. | Yes, I am. | У короткій ствердній відповіді скорочення не вживають.
+say: *You’re* і *your* звучать майже однаково, /jʊr/. Відрізняй їх за змістом: *you’re* = ти є, *your* = твій.
+v: I | я | I am Anna.
+v: you | ти, ви | You are my friend.
+v: we | ми | We are from Odesa.
+v: from | з, із (звідки) | I’m from Kyiv.
+v: student | студент, студентка | I’m a student.
+v: teacher | учитель, учителька | You are a teacher.
+v: fine | добре (про справи) | I’m fine, thanks.
+v: tired | втомлений, втомлена | I’m tired.
+v: happy | щасливий, щаслива | I’m happy.
+v: here | тут | We are here.
+v: thanks | дякую (коротко) | Thanks, Max!
+v: where | де, куди | Where are you from?
+d: Anna | Hi, Ivan! How are you? | Привіт, Іване! Як справи?
+d: Ivan | I’m fine, thanks. And you? | Добре, дякую. А в тебе?
+d: Anna | I’m tired. | Я втомилася.
+d: Ivan | Where are you from, Anna? | Звідки ти, Анно?
+d: Anna | I’m from Lviv. Are you from Lviv too? | Я зі Львова. Ти теж зі Львова?
+d: Ivan | No, I’m not. I’m from Odesa. | Ні. Я з Одеси.
+mc: I ___ from Ukraine. | am* | are | is
+mc: You ___ my friend. | am | are* | is
+mc: – Are you a student? – Yes, ___ | I am.* | I’m. | you are. // Коротка відповідь «так» завжди з повною формою: Yes, I am.
+mc: – How are you? – … | I’m fine, thanks.* | I’m from Kyiv. | My name is Ivan.
+gap: We ___ friends. | are // We are, скорочено we’re.
+gap: I’m ___ from Poland. (не) | not
+gap: ___ are you from? (звідки) | Where
+ord: Where are you from? | Звідки ти?
+ord: I am not a teacher | Я не вчитель
+lis: We are here. | You are here. | We are here.*
+
+== Numbers 0–20 | Числа 0–20
+goal: Порахуєш до двадцяти, скажеш свій вік і номер телефону.
+# Числа
+| 0–6 | 7–13 | 14–20 |
+| 0 *zero* | 7 *seven* | 14 *fourteen* |
+| 1 *one* | 8 *eight* | 15 *fifteen* |
+| 2 *two* | 9 *nine* | 16 *sixteen* |
+| 3 *three* | 10 *ten* | 17 *seventeen* |
+| 4 *four* | 11 *eleven* | 18 *eighteen* |
+| 5 *five* | 12 *twelve* | 19 *nineteen* |
+| 6 *six* | 13 *thirteen* | 20 *twenty* |
+Від 13 до 19 числа закінчуються на *-teen*. Зверни увагу на *thirteen* і *fifteen*: корінь змінюється.
+# Скільки тобі років?
+Англійською вік «є», а не «мається»: *I am ten* дослівно «я є десять».
++ How old are you? | Скільки тобі років?
++ I’m nineteen. | Мені дев’ятнадцять.
++ I’m nineteen years old. | Мені дев’ятнадцять років.
+# Номер телефону
+Номер диктують по одній цифрі. Нуль часто називають *oh*, як літеру O.
++ What’s your phone number? | Який у тебе номер телефону?
++ It’s five five five, oh one two three. | 555 0123.
+x I have 20 years. | I am 20 (years old). | Про вік говорять з дієсловом to be: I am, you are.
+x I’m 20 years. | I’m 20. / I’m 20 years old. | Або лише число, або число + years old.
+say: У числах на *-teen* наголос чути в кінці: *thirTEEN*. Це допоможе відрізнити 13 від 30 (*THIRty*).
+v: number | число, номер | My number is ten.
+v: one | один | One cat.
+v: two | два | Two cups.
+v: three | три | Three friends.
+v: five | п’ять | I’m five.
+v: eight | вісім | Eight books.
+v: ten | десять | Ten pens.
+v: eleven | одинадцять | I’m eleven.
+v: twelve | дванадцять | Twelve letters.
+v: twenty | двадцять | She is twenty.
+v: old | старий; … років | How old are you?
+v: year | рік | I’m ten years old.
+d: Doctor | What’s your name? | Як тебе звати?
+d: Ira | Ira Koval. | Іра Коваль.
+d: Doctor | How old are you, Ira? | Скільки тобі років, Іро?
+d: Ira | I’m sixteen. | Мені шістнадцять.
+d: Doctor | And your phone number? | А твій номер телефону?
+d: Ira | Five five five, oh one four seven. | 555 0147.
+mc: 12 = | twelve* | twenty | eleven
+mc: 15 = | fiveteen | fifteen* | fifty // Five змінюється на fif-: fifteen.
+mc: – How old are you? – … | I am twenty.* | I have twenty. | I have twenty years.
+gap: 8 = ___ (словом) | eight
+gap: 13 = ___ (словом) | thirteen
+gap: How ___ are you? – I’m ten. | old
+lis: thirteen | thirteen* | thirty
+lis: seven | eleven | seven*
+ord: I am nineteen years old | Мені дев’ятнадцять років
+ord: What is your phone number? | Який у тебе номер телефону?
+
+--- wrap
+read: I am | Я є
+r: Hello! My name is Marko. I am from Odesa. I am eighteen.
+r: I am a student. You are my friend. We are here.
+r: In the Bible, Jesus says His name too. He says: “I am.” I am the bread of life. I am the light of the world. I am the good shepherd.
+r: A good shepherd loves his sheep. He gives his life for the sheep. Jesus is the good shepherd.
+v: Bible | Біблія | It is my Bible.
+v: bread | хліб | The bread is good.
+v: light | світло | The light is here.
+v: shepherd | пастух, пастир | He is a good shepherd.
+v: sheep | вівця, вівці | The sheep are here.
+v: life | життя | Life is good.
+verse: John 10:11
+mc: How old is Marko? | 18* | 8 | 80
+mc: Where is Marko from? | Kyiv | Odesa* | Lviv
+mc: Jesus says: “I am the good ___.” | shepherd* | student | number
+mc: The good shepherd gives his ___ for the sheep. | life* | bread | light
+write: Напиши 4 речення про себе: ім’я, звідки ти, скільки тобі років, хто ти (студент, учителька, друг).
+model: Hello! My name is Olha. I’m from Lviv. I’m twenty years old. I’m a student.
+culture: «How are you?» | В англомовних країнах це запитання часто буває просто частиною привітання. Продавець у магазині чекає короткого *Good, thanks. And you?* Розповідати про всі справи треба лише тоді, коли питає близька людина.
+idiom: Long time no see! | Давно не бачилися! | Hi, Max! Long time no see!
+idiom: See you! | Побачимося! Бувай! | Bye, Ira! See you!
+
+=== 2 | Things and people around me | Речі й люди довкола
+
+== What’s this? A or an | Що це? Артикль a / an
+goal: Назвеш речі навколо й поставиш правильний артикль.
+# Маленьке слово перед предметом
+Перед одним предметом англійська ставить *a* або *an*. Дослівно це «один, якийсь». Українською ми цього слова не перекладаємо.
+| Перед яким звуком | Артикль | Приклади |
+| приголосний | *a* | *a pen, a book, a table* |
+| голосний | *an* | *an apple, an egg, an umbrella* |
+Дивися на звук, а не на літеру. *Hour* (година) починається зі звука /aʊ/, тому *an hour*. *University* починається зі звука /j/, тому *a university*.
+# Запитуємо
++ What’s this? | Що це?
++ It’s a key. | Це ключ.
++ Is it an orange? | Це апельсин?
++ Yes, it is. / No, it isn’t. | Так. / Ні.
+*It* означає «це, воно». Так говорять про речі, і рід значення не має: ключ, книжка й вікно для англійської всі *it*.
+x It’s book. | It’s a book. | Один предмет без артикля залишати не можна.
+x a apple | an apple | Перед голосним звуком потрібне an.
+say: Артиклі звучать слабко: *a* = /ə/, *an* = /ən/. Зливай їх зі словом: *an apple* вимовляй як «ə-næpl».
+v: table | стіл | It’s a table.
+v: apple | яблуко | It’s an apple.
+v: egg | яйце | It’s an egg.
+v: orange | апельсин | It’s an orange.
+v: key | ключ | It’s a key.
+v: door | двері | It’s a door.
+v: window | вікно | It’s a window.
+v: umbrella | парасолька | It’s an umbrella.
+v: computer | комп’ютер | It’s a computer.
+v: house | будинок, дім | It’s a house.
+v: hour | година | An hour is sixty minutes.
+v: what | що, який | What is it?
+d: Ira | What’s this? | Що це?
+d: Taras | It’s a phone. | Це телефон.
+d: Ira | Is it an old phone? | Це старий телефон?
+d: Taras | Yes, it is. And what’s this? | Так. А це що?
+d: Ira | It’s an umbrella. | Це парасолька.
+mc: It’s ___ egg. | a | an* | – 
+mc: It’s ___ window. | a* | an | –
+mc: It’s ___ hour. | a | an* | – // Літера h тут не звучить, слово починається з голосного звука.
+mc: – Is it a key? – No, it ___. | isn’t* | is | not
+gap: ___ this? – It’s a pen. (Що це) | What’s / What is
+gap: It’s ___ umbrella. | an
+gap: It’s ___ chair. | a
+ord: It is an old house | Це старий будинок
+lis: It’s an orange. | It’s an orange.* | It’s a door.
+
+== This, that and plurals | Цей, той і множина
+goal: Покажеш на річ поруч або далеко й скажеш про кілька речей.
+# Множина
+Коли предметів кілька, додай *-s*. Артикль *a / an* зникає.
+| Правило | Один | Кілька |
+| зазвичай + s | *a book* | *books* |
+| після s, sh, ch, x + es | *a box, a bus* | *boxes, buses* |
+| приголосна + y → ies | *a baby* | *babies* |
+| особливі слова | *a man, a woman, a child* | *men, women, children* |
+# Близько чи далеко
+| | Один | Кілька |
+| поруч | *this* (цей, ця, це) | *these* (ці) |
+| далі | *that* (той, та, те) | *those* (ті) |
++ This is my bag. | Це моя сумка.
++ That is your bag. | То твоя сумка.
++ These are my children. | Це мої діти.
++ Those are old houses. | То старі будинки.
+x This are my books. | These are my books. | З множиною вживай these / those і are.
+x two womans | two women | Man, woman, child мають особливу множину.
+say: Закінчення *-s* звучить /s/ після глухих (*books*), /z/ після дзвінких і голосних (*pens, keys*), /ɪz/ після s, sh, ch, x (*boxes*). *Women* читається /ˈwɪmɪn/.
+v: this | цей, ця, це | This is my house.
+v: that | той, та, те | That is a school.
+v: these | ці | These are apples.
+v: those | ті | Those are your keys.
+v: box | коробка | The boxes are big.
+v: man | чоловік | He is a good man.
+v: woman | жінка | This woman is a doctor.
+v: child | дитина | The children are happy.
+v: baby | немовля | The baby is small.
+v: people | люди | These people are my friends.
+v: car | машина | Those cars are new.
+v: tree | дерево | That tree is old.
+d: Anna | Are these your keys? | Це твої ключі?
+d: Max | No. Those are my keys, there. | Ні. Мої ключі он там.
+d: Anna | And this bag? | А ця сумка?
+d: Max | Yes, that’s my bag. Thank you! | Так, це моя сумка. Дякую!
+mc: Множина слова child: | childs | children* | childrens
+mc: Множина слова bus: | buses* | buss | busies
+mc: Книжки поруч: ___ are my books. | This | These* | That
+mc: Одне дерево далеко: ___ is an old tree. | That* | These | Those
+gap: one baby, two ___ | babies
+gap: one woman, three ___ | women
+gap: These ___ my friends. | are
+ord: Those are your keys | То твої ключі
+ord: This is a good book | Це хороша книжка
+lis: these | this | these*
+
+== He, she, it, they: my family | Він, вона, вони: моя сім’я
+goal: Розкажеш, хто є хто у твоїй сім’ї.
+# Хто є хто
+| Хто | Займенник | to be |
+| чоловік | *he* | *he is, he’s* |
+| жінка | *she* | *she is, she’s* |
+| річ, тварина | *it* | *it is, it’s* |
+| кілька людей або речей | *they* | *they are, they’re* |
+Про домашню тварину, яку знають на ім’я, часто кажуть *he* або *she*.
+# Усі форми to be разом
+*I am. You are. He / she / it is. We are. They are.* Вивчи це як віршик: форма *is* лише в *he, she, it*.
++ This is my mother. She is a doctor. | Це моя мама. Вона лікарка.
++ He isn’t my brother. | Він мені не брат.
++ Are they your parents? | Це твої батьки?
++ Who is he? – He’s my father. | Хто він? – Це мій тато.
+x My sister he is five. | My sister is five. | Або сестра, або she. Удвох вони не потрібні.
+x My parents is here. | My parents are here. | Батьки – це «вони», отже are.
+say: *He’s* /hiːz/ і *his* /hɪz/ (його) різняться довжиною голосного. *She* починається з м’якого /ʃ/, як у *shop*.
+v: family | сім’я, родина | My family is big.
+v: mother | мати | My mother is here.
+v: father | батько | My father is a teacher.
+v: parents | батьки | My parents are from Kyiv.
+v: brother | брат | My brother is ten.
+v: sister | сестра | She is my sister.
+v: son | син | This is my son.
+v: daughter | донька | My daughter is five.
+v: grandmother | бабуся | My grandmother is old.
+v: grandfather | дідусь | My grandfather is seventy.
+v: husband | чоловік (у шлюбі) | He is my husband.
+v: wife | дружина | She is my wife.
+v: who | хто | Who is she?
+d: Olha | Who is this? | Хто це?
+d: Ivan | This is my wife, Marta. She’s a teacher. | Це моя дружина Марта. Вона вчителька.
+d: Olha | And are they your children? | А це ваші діти?
+d: Ivan | Yes. He’s seven and she’s three. | Так. Йому сім, а їй три.
+d: Olha | You are a happy family! | Ви щаслива родина!
+mc: My brother is ten. ___ is a student. | He* | She | It
+mc: My parents ___ from Odesa. | is | are* | am
+mc: This is my phone. ___ is new. | He | She | It* // Про речі говоримо it.
+mc: – ___ is she? – She’s my sister. | What | Who* | Where
+gap: She ___ my grandmother. | is // Або скорочено she’s.
+gap: They ___ my friends. | are
+gap: My mother’s mother is my ___. | grandmother
+ord: He is not my brother | Він мені не брат
+ord: Are they your parents? | Це твої батьки?
+lis: She is my daughter. | He is my father. | She is my daughter.*
+
+== Colors and adjectives | Кольори та ознаки
+goal: Опишеш річ: який колір, велика чи мала, нова чи стара.
+# Прикметник не змінюється
+Англійський прикметник має одну форму для всіх родів і для множини: *a new car, a new house, new books*.
+| Місце | Приклад |
+| перед іменником | *a red apple* (червоне яблуко) |
+| після to be | *The apple is red.* (Яблуко червоне.) |
+Перед прикметником артикль теж залежить від звука: *an apple*, але *a red apple*; *a car*, але *an old car*.
+# Питаємо про ознаки
++ What color is your bag? | Якого кольору твоя сумка?
++ It’s blue. | Синя.
++ Is it new or old? | Вона нова чи стара?
++ They are very good books. | Це дуже хороші книжки.
+Американці пишуть *color*, британці *colour*. Звучить слово майже однаково.
+x two reds cars | two red cars | Прикметник ніколи не має закінчення -s.
+x It’s a car old. | It’s an old car. | Прикметник стоїть перед предметом.
+say: У слові *color* наголос на першому складі: /ˈkʌlər/. У *orange* також: /ˈɔːrɪndʒ/. *White* читається /waɪt/, літера h мовчить.
+v: color | колір | What color is it?
+v: red | червоний | A red apple.
+v: blue | синій, блакитний | The sea is blue.
+v: yellow | жовтий | The sun is yellow.
+v: green | зелений | The tree is green.
+v: black | чорний | A black cat.
+v: white | білий | The door is white.
+v: big | великий | A big house.
+v: small | маленький | A small room.
+v: new | новий | My phone is new.
+v: good | добрий, хороший | It’s a good book.
+v: bad | поганий | It’s a bad day.
+v: beautiful | гарний, красивий | Odesa is beautiful.
+v: very | дуже | It’s very big.
+d: Woman | Excuse me, where is my bag? | Перепрошую, де моя сумка?
+d: Man | What color is it? | Якого вона кольору?
+d: Woman | It’s green. It’s small and very old. | Зелена. Маленька й дуже стара.
+d: Man | Is this your bag? | Це ваша сумка?
+d: Woman | Yes, it is! Thank you! | Так! Дякую!
+mc: Як правильно? | two blue cups* | two blues cups | two cups blue
+mc: It’s ___ old book. | a | an*
+mc: The flag of Ukraine is blue and ___. | yellow* | red | white
+mc: Протилежне до big: | small* | old | good
+gap: What ___ is it? – It’s black. | color / colour
+gap: Протилежне до new: ___ | old
+ord: It is a very good car | Це дуже хороша машина
+ord: What color is your phone? | Якого кольору твій телефон?
+lis: a white door | a white door* | a red door
+
+== In a shop: how much? | У магазині: скільки коштує?
+goal: Купиш щось просте й зрозумієш ціну.
+# Десятки
+| Число | Слово | Число | Слово |
+| 20 | *twenty* | 60 | *sixty* |
+| 30 | *thirty* | 70 | *seventy* |
+| 40 | *forty* | 80 | *eighty* |
+| 50 | *fifty* | 90 | *ninety* |
+Інші числа складаємо через дефіс: 25 = *twenty-five*, 99 = *ninety-nine*. 100 = *a hundred* або *one hundred*. У слові *forty* літери u немає.
+# Ввічливе прохання
+*Can I have…, please?* означає «Можна мені…?». Слово *please* (будь ласка) робить прохання ввічливим, тож не забувай про нього.
++ Can I have a coffee, please? | Можна каву, будь ласка?
++ How much is it? | Скільки це коштує?
++ It’s two pounds fifty. | Два фунти п’ятдесят.
++ How much are these apples? | Скільки коштують ці яблука?
++ Here you are. – Thank you. | Ось, прошу. – Дякую.
+Один предмет: *How much **is**…?* Кілька: *How much **are**…?*
+x Give me water. | Can I have some water, please? | Речення з Give me звучить як наказ.
+x Please! (коли даєш щось) | Here you are! | Коли подаєш річ, кажи Here you are. Please потрібне лише для прохання.
+say: Наголос відрізняє 13 і 30: *thirTEEN*, але *THIRty*. *Please* має довге /iː/ і дзвінке /z/ наприкінці: /pliːz/.
+v: please | будь ласка (прохання) | Water, please.
+v: water | вода | Can I have water, please?
+v: coffee | кава | A coffee, please.
+v: tea | чай | Tea or coffee?
+v: money | гроші | How much money?
+v: price | ціна | The price is ten euros.
+v: hundred | сто | It’s a hundred hryvnias.
+v: shopping | покупки | I like shopping.
+v: excuse me | перепрошую (щоб звернутися) | Excuse me, how much is this?
+v: sorry | вибач, вибачте | Sorry, I’m late.
+v: open | відчинений | The shop is open.
+v: closed | зачинений | The shop is closed.
+d: Taras | Good morning! Can I have a tea, please? | Доброго ранку! Можна чай, будь ласка?
+d: Seller | Of course. Is that all? | Звісно. Це все?
+d: Taras | How much is this cake? | Скільки коштує це тістечко?
+d: Seller | It’s forty-five hryvnias. | Сорок п’ять гривень.
+d: Taras | OK. The tea and the cake, please. | Добре. Чай і тістечко, будь ласка.
+d: Seller | Here you are. | Ось, прошу.
+d: Taras | Thank you. Goodbye! | Дякую. До побачення!
+mc: 40 = | fourty | forty* | fourteen // Four має літеру u, а forty її не має.
+mc: How much ___ these books? | is | are*
+mc: Подаєш комусь каву. Що скажеш? | Please. | Here you are.* | Excuse me.
+mc: Хочеш звернутися до незнайомої людини: | Excuse me!* | Sorry you! | Here you are!
+gap: Can I ___ a coffee, please? | have
+gap: 35 = thirty-___ | five
+gap: How ___ is it? – Ten euros. | much
+lis: thirty | thirteen | thirty*
+lis: sixty | sixteen | sixty*
+ord: How much are these apples? | Скільки коштують ці яблука?
+
+--- wrap
+read: Very good | Дуже добре
+r: This is the first story in the Bible. God makes the world.
+r: The light is good. The sea is blue. The trees are green. The sun is yellow and the moon is white. The fish are big and small. It is all good.
+r: And who are these people? They are Adam and Eve. He is a man and she is a woman. They are the first family. They are not alone. God is with them.
+r: Is the world good? Yes, it is. It is very good.
+v: God | Бог | God is good.
+v: world | світ | The world is big.
+v: first | перший | This is my first book.
+v: moon | місяць (на небі) | The moon is white.
+v: all | усе, усі | It is all good.
+v: with | з, із (разом) | My friend is with me.
+verse: Genesis 1:31
+mc: What color are the trees? | blue | green* | white
+mc: Who are Adam and Eve? | the first family* | two friends from Odesa | teachers
+mc: Is the world bad in this story? | Yes, it is. | No, it isn’t. It’s very good.*
+mc: The fish are ___. | big and small* | old | closed
+write: Опиши своїми словами родину або кімнату: 5 речень зі словами this, these, he або she та двома прикметниками.
+model: This is my family. This is my brother. He is ten. These are my parents. They are teachers. Our house is small but very good.
+culture: Please і Thank you | Українською ми часто показуємо ввічливість голосом. Англійською її показують словами, і *please* та *thank you* чути в кожній дрібній розмові. Без *please* навіть приязне прохання може прозвучати різко.
+idiom: a piece of cake | дуже легко, «раз плюнути» | English is a piece of cake!
+idiom: No problem! | Нема за що! Без проблем! | Thank you! – No problem!
