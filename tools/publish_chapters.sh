@@ -5,12 +5,13 @@
 set -e
 cd "$(dirname "$0")/.."
 msg="$1"; shift
+git fetch -q origin main
+git cat-file -e origin/main:chapters/index.html 2>/dev/null || { echo "The page is not on main yet. Nothing was changed; try again later."; exit 2; }
 keep=$(mktemp -d)
 for b in "$@"; do cp "chapters/data/$b.json" "$keep/"; done
 for try in 1 2 3 4 5 6; do
   git fetch -q origin main
   git checkout -q -B main origin/main -f
-  [ -f chapters/index.html ] || { cp "$keep"/*.json chapters-waiting/ 2>/dev/null || true; echo "The page is not on main yet. Nothing was published; the books are in $keep"; exit 2; }
   cp "$keep"/*.json chapters/data/
   python3 tools/chapters.py --index
   python3 tools/passages.py
