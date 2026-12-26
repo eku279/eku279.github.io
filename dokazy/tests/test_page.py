@@ -60,6 +60,8 @@ with sync_playwright() as p:
         pg.goto(url); answer(q)
         got = " ".join(pg.locator(".cat > b").all_inner_texts()); ok(name, got == want, f"{got!r} != {want!r}")
 
+    pg.goto(url); ok("Diia report comes first", "Спершу повідомте про це в Дії" in pg.inner_text(".first") and pg.locator('.first a[href="https://diia.gov.ua/services/poshkodzhene-majno"]').count() == 1)
+    answer(CASES[1][1]); pg.click("#tab4"); ok("tenant isn't told to report in Diia", "Ще не повідомляли" not in pg.inner_text("#sheet"))
     # full run: tenant family with files, amounts, folder
     pg.goto(url); answer(CASES[0][1]); pg.click('.nav .main')
     pg.fill("#f_addr", "Одеса, <img src=x onerror=alert(1)>"); pg.fill("#f_date", "2023-11-08"); pg.select_option("#f_type", "shell")
@@ -89,6 +91,7 @@ with sync_playwright() as p:
     pg.click("#tab4"); s = pg.inner_text("#sheet")
     ok("warns: owner after the event", "уже після події" in s); ok("warns: price is not a number", "стоїть не число: 1" in s)
     ok("warns: files to check", "треба перевірити: 7" in s, s[:900]); ok("reminds: each family member files", "подає свою заяву A3.3" in s)
+    ok("owner is reminded to report in Diia", "Ще не повідомляли про пошкодження в Дії" in s)
     ok("typed text is never run as code", pg.locator("#sheet img").count() == 0)
     ok("calculation text", "3 × 14 500,5 грн = 43 501,5 грн (кошторис чи оцінка)" in norm(pg.inner_text("#t_A31")), pg.inner_text("#t_A31"))
     with pg.expect_download() as d: pg.click('[data-do="zip"]')
