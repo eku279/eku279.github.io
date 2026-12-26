@@ -14,7 +14,7 @@ Page: https://eku279.github.io/chinese/
 | A2 | 2–3 | 24 | ready: the 700 new words of HSK 2 and 3 |
 | B1 | 4 | 24 | ready: the 1,000 new words of HSK 4 |
 | B2 | 5 | 24 | ready: the 1,600 new words of HSK 5 |
-| C1 | 6 | 24 | planned |
+| C1 | 6 | 24 | ready: the 1,800 new words of HSK 6 |
 | C2 | 7–9 | 24 | planned |
 
 The match between HSK and CEFR is approximate and was chosen for this course.
