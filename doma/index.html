@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Школа вдома</title>
+<meta name="claude:search" content="A free homeschool page for families in Ukraine, in Ukrainian with an English switch. Pick a child's age by tapping one of four children on a yellow wall and get ready lessons with answers in eight subjects, a sample week, maths worksheets made fresh each time, a library of free courses and books, and the steps for registering home education. Also known as a home education hub, homeschool curriculum or lesson plans.">
+<meta name="description" content="Готові уроки, тиждень за віком, аркуші з математики й бібліотека безкоштовних матеріалів для навчання вдома. Free homeschool lessons in Ukrainian and English, ages 3 to 18.">
+<link rel="canonical" href="https://eku279.github.io/doma/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://eku279.github.io/doma/"><meta property="og:title" content="Школа вдома"><meta property="og:description" content="Готові уроки з відповідями для дітей 3–18 років. Безкоштовно, українською та англійською."><meta property="og:image" content="https://eku279.github.io/doma/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23ffc933'/%3E%3Cpath d='M6 26V14l10-8 10 8v12z' fill='%23241748'/%3E%3Cpath d='M13 26v-8h6v8z' fill='%23d9381e'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600&family=Montserrat+Alternates:wght@700;800&display=swap">
+<script>try{var q=new URLSearchParams(location.search).get('l')||localStorage.getItem('site-lang');if(q&&q!=='uk')document.documentElement.lang='en'}catch(e){}</script>
+<style>
+:root{color-scheme:light dark;--sun:#ffc933;--dk:#241748;--bg:light-dark(#fff,#171028);--ink:light-dark(#241748,#f3eefc);--soft:light-dark(#5b5273,#bdb2d6);--tint:light-dark(#fff3cf,#251a40);--line:light-dark(#e2d9c0,#463a66);--red:light-dark(#c42d15,#ff8a70)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+html:not([lang=en]) e-n,html[lang=en] u-a,[hidden]{display:none!important}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}h1,h2{font-family:"Montserrat Alternates","Golos Text",sans-serif;font-weight:800;line-height:1.08;letter-spacing:-.02em;text-wrap:balance}h2{font-size:clamp(28px,4.2vw,44px)}h3{font-size:19px;line-height:1.3;font-weight:600}
+p{max-width:66ch}a{color:inherit;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:4px}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.in{max-width:1180px;margin:auto;padding-inline:max(18px,4vw)}section{padding-block:clamp(40px,6vw,76px)}.tint{background:var(--tint)}
+.lead{margin-top:12px;font-size:clamp(17px,2vw,19px)}.s{font-size:15px;color:var(--soft)}
+.btn{min-height:46px;padding:8px 18px;border:2px solid var(--ink);background:none;border-radius:4px;font-weight:600}.btn.on{background:var(--ink);color:var(--bg)}.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media print{header,.ages,footer,.btn,.noprint,section{display:none!important}body{color:#000;background:#fff;font-size:13pt}body[data-print=les] #lessons,body[data-print=sheet] #sheets{display:block!important;padding:0;background:#fff}body[data-print=les] #lessons>.in>:not(#list),body[data-print=les] #list details:not(.pr),body[data-print=sheet] #sheets .hide{display:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--sun);color:var(--dk)}header :focus-visible{outline-color:var(--dk)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:8px;font-size:15px}#lang{border:0;background:none;min-height:44px;padding:0;text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(16px,3vw,48px);align-items:end}
+.say{padding-block:clamp(12px,3vw,48px) clamp(20px,4vw,64px)}h1{font-size:clamp(36px,5.4vw,60px)}.say p{margin-top:14px;font-size:clamp(17px,2vw,20px);max-width:40ch}
+.kids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:end;position:relative}
+.kids button{border:0;background:none;padding:0;display:flex;flex-direction:column;justify-content:flex-end;color:var(--dk)}
+.kids svg{display:block;width:100%;height:auto;overflow:visible}.kids b{order:-1;display:block;font-size:clamp(14px,1.7vw,18px);border-bottom:3px solid var(--dk);margin:0 6% 10px;padding-bottom:2px;line-height:1.25}
+.kids [aria-pressed=true] b{border-color:#d9381e;border-width:6px}
+.floor{height:clamp(14px,2vw,24px);background:#a8571d;border-top:4px solid #7d3d10}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);gap:0}.say{padding-block:6px 14px}}
+.ages{position:sticky;top:0;z-index:5;background:var(--dk);color:#fff}.ages .in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:1180px}
+.ages button{border:0;background:none;color:#fff;min-height:52px;padding:4px;font-weight:600;font-size:clamp(14px,2vw,17px)}.ages [aria-pressed=true]{background:var(--sun);color:var(--dk)}.ages :focus-visible{outline-color:#fff;outline-offset:-4px}
+</style>
+<header>
+ <div class="in bar"><a href="/">eku279.github.io</a><button id="lang" type="button" lang="en">English</button></div>
+ <div class="in hero">
+  <div class="say">
+   <h1><u-a>Школа вдома</u-a><e-n>School at home</e-n></h1>
+   <p><u-a>Готові уроки з відповідями, приклад тижня, аркуші з математики та безкоштовна бібліотека для дітей 3–18 років. Оберіть вік дитини.</u-a><e-n>Ready lessons with answers, a sample week, maths sheets and a free library for ages 3 to 18. Choose your child’s age.</e-n></p>
+  </div>
+  <div class="kids" id="kids"></div>
+ </div>
+ <div class="floor"></div>
+</header>
+<nav class="ages" id="ages" aria-label="Вік / Age"><div class="in"></div></nav>
+
+<style>
+.jump{display:flex;flex-wrap:wrap;gap:6px 22px;padding-block:18px 0;font-weight:600}.jump a{min-height:44px;display:flex;align-items:center}
+#list{margin-top:26px;border-bottom:2px solid var(--ink)}#list details{border-top:2px solid var(--ink)}
+#list summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:16px 0;align-items:center}#list summary::-webkit-details-marker{display:none}
+#list summary span{font-size:15px;color:var(--soft)}#list summary strong{font-size:clamp(19px,2.3vw,24px);line-height:1.25;font-weight:600;grid-column:1}#list summary i{grid-area:1/2/3/3;font-style:normal;font-size:32px;line-height:1}#list summary i::before{content:"+"}#list [open]>summary i::before{content:"−"}
+#list .done summary strong::after{content:" ✓";color:var(--red)}
+.les{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:26px clamp(28px,5vw,72px);padding:4px 0 30px}@media(max-width:760px){.les{grid-template-columns:minmax(0,1fr)}}
+.les ol{padding-left:26px;margin-top:8px}.les li{margin-top:9px;padding-left:4px}.les li::marker{font-weight:600;color:var(--red)}
+.qa{margin-top:8px}.qa>div{padding:10px 0;border-top:1px solid var(--line)}.qa .an{margin-top:4px;color:var(--red);font-weight:600}
+#list .faith{border:0;background:var(--tint);margin-top:20px;padding:0 16px}#list .faith summary{padding:12px 0;font-weight:600;display:block}#list .faith p{padding-bottom:14px}
+</style>
+<main>
+<section id="lessons"><div class="in">
+ <h2 id="lh"></h2>
+ <p class="lead"><u-a>По одному уроку з восьми предметів. Відкрийте урок, прочитайте кроки й починайте. Відповіді є під кожним.</u-a><e-n>One lesson in each of eight subjects. Open a lesson, read the steps and begin. Each one has answers.</e-n></p>
+ <div class="jump"><a href="#week"><u-a>Приклад тижня</u-a><e-n>Sample week</e-n></a><a href="#sheets"><u-a>Аркуші з математики</u-a><e-n>Maths sheets</e-n></a><a href="#library"><u-a>Бібліотека</u-a><e-n>Library</e-n></a><a href="#official"><u-a>Як оформити</u-a><e-n>Making it official</e-n></a></div>
+ <div id="list"></div>
+ <div class="row"><button class="btn" id="rec" type="button"></button></div>
+ <p class="s" id="recmsg" role="status" style="margin-top:10px"></p>
+ <textarea id="rectext" hidden readonly rows="6" aria-label="Portfolio" style="width:100%;margin-top:10px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink)"></textarea>
+</div></section>
+
+<style>
+#days{margin-top:26px;display:grid;gap:20px}#days .d{display:flex;justify-content:space-between;gap:12px;font-weight:600}
+.stk{display:flex;height:34px;margin:6px 0;gap:2px}.stk i{display:block}
+</style>
+<section id="week" class="tint"><div class="in">
+ <h2 id="wh"></h2>
+ <p class="lead"><u-a>Це відправна точка, а не норма. Дивіться на дитину: якщо увага зникла, зупиніться й вийдіть надвір.</u-a><e-n>This is a starting point, not a rule. Watch your child: when attention is gone, stop and go outside.</e-n></p>
+ <div id="days"></div>
+ <p class="s" style="margin-top:22px"><u-a>Під час тривоги урок чекає. Тримайте в сумці для укриття книжку для читання вголос, папір і олівці.</u-a><e-n>During an air raid alert, the lesson can wait. Keep a read-aloud book, paper and pencils in your shelter bag.</e-n></p>
+</div></section>
+
+<style>
+#probs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px;margin:24px 0 0;padding:0;list-style:none;counter-reset:n}@media(max-width:760px){#probs{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}}
+#probs li{border-bottom:2px solid var(--line);padding:14px 0 12px;font-size:clamp(17px,2.2vw,21px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}#probs b{color:var(--red);display:block}#probs .dots{font-size:22px;letter-spacing:3px;line-height:1.2;color:var(--red)}
+</style>
+<section id="sheets"><div class="in">
+ <h2><u-a>Аркуш з математики</u-a><e-n>Maths sheet</e-n></h2>
+ <p class="lead hide"><u-a>Щоразу нові 12 завдань. Рівень можна змінити.</u-a><e-n>Twelve new problems each time. You can change the level.</e-n></p>
+ <div class="row hide" id="lv"></div>
+ <ol id="probs"></ol>
+ <div class="row hide"><button class="btn on" id="new" type="button"></button><button class="btn" id="ans" type="button"></button><button class="btn" id="psheet" type="button" hidden></button></div>
+</div></section>
+
+<style>
+#lib{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(28px,5vw,72px);margin-top:28px}@media(max-width:760px){#lib{grid-template-columns:minmax(0,1fr)}}#lib a{font-size:20px;font-weight:600}#lib p{margin-top:4px}
+</style>
+<section id="library" class="tint"><div class="in">
+ <h2><u-a>Безкоштовна бібліотека</u-a><e-n>Free library</e-n></h2>
+ <p class="lead" id="libn"></p>
+ <div id="lib"></div>
+ <div class="row"><button class="btn" id="all" type="button"></button></div>
+</div></section>
+
+<style>
+.steps{list-style:none;counter-reset:k;margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(28px,5vw,72px)}@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps li{counter-increment:k;display:grid;grid-template-columns:44px minmax(0,1fr)}.steps li::before{content:counter(k);font:800 34px/1 "Montserrat Alternates",sans-serif;color:var(--red)}.steps p{margin-top:4px}
+.know{margin-top:36px;padding-top:24px;border-top:2px solid var(--ink);display:grid;gap:14px}
+</style>
+<section id="official"><div class="in">
+ <h2><u-a>Як оформити навчання вдома в Україні</u-a><e-n>Making home education official in Ukraine</e-n></h2>
+ <p class="lead"><u-a>Закон називає це сімейною (домашньою) формою. Навчання організовують батьки, а школа зараховує дитину й оцінює.</u-a><e-n>The law calls it the family (home) form. Parents organise the learning; a school enrols and assesses the child.</e-n></p>
+ <ol class="steps">
+  <li><div><h3><u-a>Оберіть школу</u-a><e-n>Choose a school</e-n></h3><p><u-a>Школу обирають батьки. Школа, на території обслуговування якої ви живете, не може відмовити в зарахуванні на сімейну форму.</u-a><e-n>Parents choose the school. The school that serves your address can’t refuse to enrol a child in the family form.</e-n></p></div></li>
+  <li><div><h3><u-a>Подайте заяву вчасно</u-a><e-n>Apply in time</e-n></h3><p><u-a>Зазвичай до початку навчального року. Серед року теж можна, але не пізніше ніж за три місяці до річного оцінювання. Дату оцінювання запитайте в школі.</u-a><e-n>Usually before the school year starts. You can also move during the year, but no later than three months before the annual assessment. Ask the school for that date.</e-n></p></div></li>
+  <li><div><h3><u-a>Домовтеся про план</u-a><e-n>Agree the plan</e-n></h3><p><u-a>Попросіть індивідуальний навчальний план, перелік питань для оцінювання, підручники з бібліотеки та години консультацій.</u-a><e-n>Ask for the individual study plan, the list of questions for assessment, library textbooks and times for consultations.</e-n></p></div></li>
+  <li><div><h3><u-a>Проходьте оцінювання</u-a><e-n>Take the assessments</e-n></h3><p><u-a>Підсумкове оцінювання є кожного семестру, а з нього складається річне. У початковій школі його проводять разом із кимось із батьків, і це може бути у звичному для дитини місці.</u-a><e-n>There is a final assessment each semester, and the annual result is based on these. In primary school a parent takes part, and it can be held in a place the child knows.</e-n></p></div></li>
+ </ol>
+ <div class="know">
+  <p><u-a><b>Школа повідомить службу у справах дітей.</b> Так вимагає положення щодо кожної дитини на сімейній формі. Це звичайна процедура.</u-a><e-n><b>The school will inform the children’s service.</b> The regulation requires this for every child in the family form. It is routine.</e-n></p>
+  <p><u-a><b>Коли дитину можуть повернути до школи.</b> Якщо результати на початковому рівні або річне оцінювання пропущено без поважної причини, педагогічна рада може перевести її на іншу форму навчання.</u-a><e-n><b>When a child can be moved back to school.</b> If results are at the lowest level, or the annual assessment is missed without good reason, the teachers’ council can move the child to another form of study.</e-n></p>
+  <p><u-a><b>Збирайте портфоліо.</b> Положення прямо дозволяє батькам вести його. Позначайте пройдені уроки, і кнопка під уроками збере з них список.</u-a><e-n><b>Keep a portfolio.</b> The regulation expressly allows parents to use one. Mark lessons as done, and the button under the lessons will turn them into a list.</e-n></p>
+  <p><u-a><b>Випускникам.</b> На 26 грудня 2026 року ми не знайшли офіційного календаря НМТ-2027. Стежте за <a href="https://testportal.gov.ua/">сайтом УЦОЯО</a>.</u-a><e-n><b>For school leavers.</b> As of 26 December 2026 we found no official calendar for the 2027 entrance test (NMT). Watch the <a href="https://testportal.gov.ua/">testing centre’s site</a>.</e-n></p>
+  <p class="s"><u-a>Джерело: <a href="https://zakon.rada.gov.ua/laws/show/z0184-16">Положення про індивідуальну форму здобуття повної загальної середньої освіти</a>, наказ МОН № 8, редакція від 28.10.2025. Прочитано 26.12.2026. Це не юридична консультація: перш ніж подавати заяву, перевірте чинну редакцію.</u-a><e-n>Source: <a href="https://zakon.rada.gov.ua/laws/show/z0184-16">the regulation on individual forms of school education</a>, Ministry of Education order No. 8, version of 28 October 2025, read on 26 December 2026. This is not legal advice: check the current version before you apply.</e-n></p>
+ </div>
+</div></section>
+</main>
+<style>footer{background:var(--dk);color:#fff;padding-block:32px 48px}footer p+p{margin-top:10px}footer a{text-decoration-color:var(--sun)}</style>
+<footer><div class="in">
+ <p><u-a><b>Це чернетка.</b> Уроки написано за допомогою штучного інтелекту, учитель їх ще не перевіряв. Вони доповнюють шкільну програму, але не замінюють її.</u-a><e-n><b>This is a draft.</b> The lessons were written with the help of AI and no teacher has checked them yet. They add to the school curriculum but don’t replace it.</e-n></p>
+ <p><u-a>Псалми в українському тексті пронумеровано за перекладом Івана Огієнка; у деяких інших перекладах номер на один більший. Позначки про пройдені уроки зберігаються лише у вашому браузері.</u-a><e-n>In the Ukrainian text, psalms are numbered as in Ivan Ohienko’s translation, mostly one lower than in English Bibles. Your marks for finished lessons are kept only in your own browser.</e-n></p>
+</div></footer>
+
+<script src="lessons.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),R=document.documentElement,en=()=>R.lang==='en',L=x=>x[en()?1:0],D=document;
+const AGE=[['3–6 років','Ages 3–6'],['6–10 років','Ages 6–10'],['10–15 років','Ages 10–15'],['15–18 років','Ages 15–18']],HASH=['age-3','age-6','age-10','age-15'];
+const COL={ukr:'#2456c9',mat:'#d9381e',eng:'#7a3fc4',sci:'#2f8a3b',his:'#a8571d',art:'#e0559b',lif:'#0f8b8d',bib:'#ffc933',read:'#6f88c9',out:'#8fc04b'};
+let S={a:1,done:{}},lib=false,open=null;
+try{const o=JSON.parse(localStorage.getItem('doma')||'{}');if(o&&typeof o==='object')S={a:[0,1,2,3].includes(o.a)?o.a:1,done:o.done&&typeof o.done==='object'?o.done:{}}}catch(e){}
+const save=()=>{try{localStorage.setItem('doma',JSON.stringify(S))}catch(e){}};
+const key=l=>l.a+l.s;
+/* ---- the four children ---- */
+const KID=[
+ {h:150,top:'#d9381e',leg:'#2456c9',hair:'#6b3410',girl:0},
+ {h:205,top:'#fff',leg:'#d9381e',hair:'#c9781f',girl:1},
+ {h:262,top:'#2f8a3b',leg:'#3a2a6b',hair:'#241748',girl:0},
+ {h:300,top:'#7a3fc4',leg:'#241748',hair:'#7a2c12',girl:1}];
+function kid(k,i){const y=320-k.h,r=24+i*1.2,cy=y+r+4,sh=cy+r-2,bw=20+i*3,leg=320-k.h*.3,sk='#f3c39c';
+ const item=[`<rect x="36" y="${sh+34}" width="28" height="28" rx="3" fill="#2456c9"/><path d="M50 ${sh+40}l7 14h-14z" fill="#ffc933"/>`,
+  `<path d="M28 ${sh+36}l22 6 22-6v32l-22 6-22-6z" fill="#2456c9"/><path d="M50 ${sh+42}v32" stroke="#fff" stroke-width="2"/>`,
+  `<circle cx="50" cy="${sh+62}" r="20" fill="#4aa3e0"/><path d="M38 ${sh+52}q10-8 14 2t-8 12zM54 ${sh+68}q10-8 12-2t-8 10z" fill="#8fc04b"/>`,
+  `<path d="M24 ${sh+50}h52v32h-52z" fill="#d6d3e4"/><path d="M18 ${sh+82}h64v5h-64z" fill="#8f89ab"/><circle cx="50" cy="${sh+66}" r="4" fill="#8f89ab"/>`][i];
+ return `<svg viewBox="0 ${y-6} 100 ${326-y}" aria-hidden="true"><ellipse cx="54" cy="318" rx="34" ry="5" fill="#d99e12"/>
+ ${k.girl?`<path d="M${50-r-3} ${cy}q-3 ${r+22} 6 ${r+24}h${2*r-6}q9-2 6-${r+24}z" fill="${k.hair}"/>`:''}
+ <path d="M${50-bw+4} ${leg-6}h${bw-6}v${314-leg}h-${bw-6}zM${52} ${leg-6}h${bw-6}v${314-leg}h-${bw-6}z" fill="${k.leg}"/>
+ <path d="M${50-bw} 306h${bw-1}v10h-${bw+3}q0-8 4-10zM51 306h${bw-1}q4 2 4 10h-${bw+3}z" fill="#241748"/>
+ <path d="M50 ${sh}c${bw+6} 0 ${bw+4} 12 ${bw+5} ${leg-sh}h-${2*bw+10}c1-${leg-sh-12} 0-${leg-sh} ${bw+5}-${leg-sh}z" fill="${k.top}"/>
+ <path d="M50 ${sh}c${bw+6} 0 ${bw+4} 12 ${bw+5} ${leg-sh}h-${bw-4}z" fill="#24174822"/>
+ ${item}
+ <path d="M${50-bw} ${sh+14}q-10 26 ${bw-12} 42M${50+bw} ${sh+14}q10 26 -${bw-12} 42" fill="none" stroke="${k.top==='#fff'?'#e9e2d2':k.top}" stroke-width="11" stroke-linecap="round"/>
+ <circle cx="${38-i}" cy="${sh+57}" r="6" fill="${sk}"/><circle cx="${62+i}" cy="${sh+57}" r="6" fill="${sk}"/>
+ <circle cx="50" cy="${cy}" r="${r}" fill="${sk}"/><path d="M${50-r-1} ${cy-1}a${r+1} ${r+1} 0 0 1 ${2*r+2} 0q-${r*.7}-${r*.2}-${r}-${r*.55}q-${r*.5} ${r*.5}-${r+2} ${r*.55}z" fill="${k.hair}"/>
+ <circle cx="42" cy="${cy+5}" r="2.4" fill="#241748"/><circle cx="58" cy="${cy+5}" r="2.4" fill="#241748"/><path d="M43 ${cy+12}q7 6 14 0" fill="none" stroke="#241748" stroke-width="2.2" stroke-linecap="round"/></svg>`}
+/* ---- maths sheets ---- */
+const LV=[['Лічба до 10','Counting to 10'],['Додавання до 20','Adding to 20'],['Таблиця множення','Times tables'],['Відсотки','Percentages'],['Рівняння','Equations'],['Квадратні рівняння','Quadratics']],DEF=[0,2,3,5];
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),sg=n=>n<0?'− '+-n:'+ '+n,mi=n=>String(n).replace('-','−');
+function prob(v){
+ if(v===0){const n=rnd(1,10);return{q:'●'.repeat(n),a:String(n),dots:1}}
+ if(v===1){if(rnd(0,1)){const a=rnd(2,18),b=rnd(1,20-a);return{q:`${a} + ${b} =`,a:String(a+b)}}const a=rnd(5,20),b=rnd(1,a);return{q:`${a} − ${b} =`,a:String(a-b)}}
+ if(v===2){const a=rnd(2,9),b=rnd(2,9);return rnd(0,2)?{q:`${a} × ${b} =`,a:String(a*b)}:{q:[`${a*b} : ${a} =`,`${a*b} ÷ ${a} =`],a:String(b)}}
+ if(v===3){const p=[5,10,20,25,50,75][rnd(0,5)],n=rnd(2,45)*20;return{q:[`${p} % від ${n} =`,`${p}% of ${n} =`],a:String(p*n/100)}}
+ if(v===4){const x=rnd(-9,12),a=rnd(2,9),b=rnd(1,20)*(rnd(0,1)?1:-1);return{q:`${a}x ${sg(b)} = ${mi(a*x+b)}`,a:`x = ${mi(x)}`}}
+ const r=rnd(-7,7),s=rnd(-7,7),b=-(r+s),c=r*s,lo=Math.min(r,s),hi=Math.max(r,s);
+ return{q:`x²${b?` ${b<0?'−':'+'} ${Math.abs(b)===1?'':Math.abs(b)}x`:''}${c?' '+sg(c):''} = 0`,a:lo===hi?`x = ${mi(lo)}`:`x = ${mi(lo)}; ${mi(hi)}`}}
+function make(v){const o=[],seen=new Set;let g=0;while(o.length<12){const p=prob(v),k=JSON.stringify(p.q);if(seen.has(k)&&g++<300)continue;seen.add(k);o.push(p)}return o}
+let lv=DEF[S.a],sheet=make(lv),show=false;
+function drawSheet(){$('lv').innerHTML=LV.map((x,i)=>`<button type="button" class="btn${i===lv?' on':''}" aria-pressed="${i===lv}" data-lv="${i}">${L(x)}</button>`).join('');
+ $('probs').innerHTML=sheet.map(p=>`<li>${p.dots?`<span class="dots">${p.q}</span>`:Array.isArray(p.q)?L(p.q):p.q}${show?`<b>${p.a}</b>`:''}</li>`).join('');
+ $('new').textContent=L(['Новий аркуш','New sheet']);$('ans').textContent=show?L(['Сховати відповіді','Hide answers']):L(['Показати відповіді','Show answers']);$('psheet').textContent=L(['Надрукувати','Print'])}
+/* ---- lessons ---- */
+const own=self===top;
+function drawLessons(){const g=LESSONS.filter(l=>l.a===S.a);
+ $('lh').textContent=L(['Уроки: ','Lessons: '])+L(AGE[S.a]).toLowerCase();
+ $('list').innerHTML=g.map(l=>{const k=key(l),dn=S.done[k];return `<details data-k="${k}" class="${dn?'done':''}"${open===k?' open':''}><summary><span>${L(SUBJ[l.s])}, ${l.m} ${L(['хв','min'])}</span><strong>${L(l.t)}</strong><i></i></summary>
+ <div class="les"><div><p><b>${L(['Потрібно:','You need:'])}</b> ${L(l.n)}</p><ol>${L(l.d).map(x=>`<li>${x}</li>`).join('')}</ol></div>
+ <div><h3>${L(['Перевірте разом','Check together'])}</h3><div class="qa">${l.q.map(([q,a])=>`<div>${L(q)}<p class="an">${L(a)}</p></div>`).join('')}</div>
+ ${l.f?`<details class="faith"><summary>${L(['Зв’язок із вірою (за бажанням)','Faith connection (optional)'])}</summary><p>${L(l.f)}</p></details>`:''}
+ ${l.l?`<p style="margin-top:16px"><a href="${l.l[0]}">${L(l.l[1])}</a></p>`:''}
+ <div class="row"><button class="btn${dn?' on':''}" type="button" data-done="${k}" aria-pressed="${!!dn}">${dn?L(['Пройдено ✓','Done ✓']):L(['Позначити пройденим','Mark as done'])}</button>${own?`<button class="btn" type="button" data-pr="${k}">${L(['Надрукувати урок','Print lesson'])}</button>`:''}</div></div></div></details>`}).join('');
+ $('rec').textContent=L(['Скопіювати список для портфоліо','Copy the list for a portfolio'])}
+function record(){const r=LESSONS.filter(l=>S.done[key(l)]).map(l=>`${S.done[key(l)]}  ${L(SUBJ[l.s])}: ${L(l.t)} (${l.m} ${L(['хв','min'])})`);return r.sort().join('\n')}
+/* ---- week ---- */
+function drawWeek(){const w=WEEK[S.a],nm=k=>{const s=L(EXTRA[k]||SUBJ[k]);return k==='bib'||(en()&&/ukr|eng/.test(k))?s:s.toLowerCase()};$('wh').textContent=L(['Приклад тижня: ','Sample week: '])+L(AGE[S.a]).toLowerCase();
+ const dn=L([['Понеділок','Вівторок','Середа','Четвер','П’ятниця'],['Monday','Tuesday','Wednesday','Thursday','Friday']]);
+ const all=w.days.map(d=>[['bib',w.bib],...w.every,d]),sum=x=>x.reduce((a,b)=>a+b[1],0),mx=Math.max(...all.map(sum));
+ $('days').innerHTML=all.map((x,i)=>{const t=sum(x),h=Math.floor(t/60),m=t%60;return `<div><div class="d"><span>${dn[i]}</span><span>${h?h+L([' год ',' h ']):''}${m?m+L([' хв',' min']):''}</span></div><div class="stk" style="width:${t/mx*100}%">${x.map(b=>`<i style="flex:${b[1]};background:${COL[b[0]]}"></i>`).join('')}</div><p class="s">${x.map(b=>`${nm(b[0])} ${b[1]}${L([' хв',' min'])}`).join(', ')}</p></div>`}).join('')}
+/* ---- library ---- */
+function drawLib(){const x=LIB.filter(b=>lib||b.g.includes(S.a));$('libn').textContent=lib?L(['Усе для всіх вікових груп.','Everything for every age.']):L(['Підібрано для віку: ','Chosen for: '])+L(AGE[S.a]).toLowerCase()+'.';
+ $('lib').innerHTML=x.map(b=>`<div><a href="${b.u}">${L(b.t)}</a><p>${L(b.d)}</p></div>`).join('');$('all').textContent=lib?L(['Лише для обраного віку','Only the chosen age']):L(['Показати для всіх','Show all ages'])}
+function ages(){const on=i=>`type="button" data-a="${i}" aria-pressed="${i===S.a}"`;
+ $('kids').innerHTML=KID.map((k,i)=>`<button ${on(i)}><b>${L(AGE[i])}</b>${kid(k,i)}</button>`).join('');
+ $('ages').firstElementChild.innerHTML=AGE.map((a,i)=>`<button ${on(i)}>${L(a).replace(/ років|Ages /,'')}</button>`).join('')}
+function draw(){ages();drawLessons();drawWeek();drawSheet();drawLib();$('lang').textContent=en()?'Українською':'English';$('lang').lang=en()?'uk':'en';D.title=L(['Школа вдома','School at home'])}
+function setAge(i){S.a=i;open=null;lv=DEF[i];show=false;sheet=make(lv);save();draw()}
+function fromHash(){const i=HASH.indexOf(location.hash.slice(1));if(i>=0&&i!==S.a)setAge(i)}
+function say(t){$('recmsg').textContent=t}
+function print1(k){D.body.dataset.print=k;window.print();delete D.body.dataset.print}
+D.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(d.a){const hero=b.closest('#kids');setAge(+d.a);try{history.replaceState(null,'','#'+HASH[S.a])}catch(x){}
+  if(hero)$('lessons').scrollIntoView();else D.querySelector(`#ages [data-a="${S.a}"]`).focus({preventScroll:true})}
+ else if(d.done){const t=new Date;if(S.done[d.done])delete S.done[d.done];else S.done[d.done]=`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;save();open=d.done;drawLessons();D.querySelector(`[data-done="${d.done}"]`).focus({preventScroll:true})}
+ else if(d.pr){const x=D.querySelector(`[data-k="${d.pr}"]`);x.classList.add('pr');print1('les');x.classList.remove('pr')}
+ else if(d.lv){lv=+d.lv;show=false;sheet=make(lv);drawSheet();D.querySelector(`[data-lv="${lv}"]`).focus({preventScroll:true})}
+ else if(b.id==='new'){show=false;sheet=make(lv);drawSheet()}
+ else if(b.id==='ans'){show=!show;drawSheet()}
+ else if(b.id==='psheet')print1('sheet');
+ else if(b.id==='all'){lib=!lib;drawLib()}
+ else if(b.id==='lang'){R.lang=en()?'uk':'en';try{localStorage.setItem('site-lang',R.lang)}catch(x){}say('');$('rectext').hidden=true;draw()}
+ else if(b.id==='rec'){const t=record();if(!t)return say(L(['Ще немає пройдених уроків. Відкрийте урок і натисніть «Позначити пройденим».','No finished lessons yet. Open a lesson and press "Mark as done".']));
+  try{await navigator.clipboard.writeText(t);say(L(['Скопійовано. Вставте в документ або повідомлення.','Copied. Paste it into a document or message.']))}catch(x){$('rectext').value=t;$('rectext').hidden=false;$('rectext').select();say(L(['Скопіюйте текст нижче.','Copy the text below.']))}}});
+$('list').addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k)open=e.target.open?k:open===k?null:open},true);
+addEventListener('hashchange',fromHash);
+$('psheet').hidden=!own;draw();fromHash();
+}
+</script>
+<script src="/next.js" data-page="doma" defer></script><script src="/report.js" defer></script>
+</body>
+</html>
