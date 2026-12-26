@@ -44,7 +44,7 @@ d: Danylo | I don’t know. She always asks difficult questions. | Не знаю
 d: Rita | You’re always worrying! You’ve prepared everything. | Ти вічно хвилюєшся! Ти ж усе підготував.
 d: Danylo | True. I’ve been preparing for two weeks. | Правда. Два тижні готувався.
 d: Rita | Then why are you wearing slippers? | То чому ти в капцях?
-mc: He isn’t usually selfish, but he ___ selfish today. | is being* | is | has been being
+mc: He isn’t usually selfish, but he ___ selfish today. | is being* | is been | has been being
 mc: What ___ about the plan? Is it a good one? | do you think* | are you thinking that | do you be thinking
 mc: Sorry about the mess. I ___ the kitchen. | ’ve been painting* | ’ve painted already | paint
 mc: You ___ my pens! Buy your own! | ’re always taking* | always are taking | have always take
@@ -52,7 +52,7 @@ gap: This suitcase ___ (weigh) twenty kilos. | weighs
 gap: Be quiet! I ___ (try) to listen. | ’m trying / am trying
 gap: I’ve ___ (write) three emails and I’m going home. | written
 ord: He is always complaining about something | Він вічно на щось скаржиться
-ord: I am seeing the doctor at ten | О десятій я маю прийом у лікаря
+ord: I am seeing the doctor at ten / At ten I am seeing the doctor | О десятій я маю прийом у лікаря
 
 == Future Continuous and Future Perfect | Future Continuous і Future Perfect
 goal: Скажеш, що саме триватиме в певну мить майбутнього і що до неї вже буде зроблено.
@@ -92,15 +92,15 @@ d: Wife | And the kids will have grown up. | І діти виростуть.
 d: Husband | We’ll be traveling around the world. | Ми мандруватимемо світом.
 d: Wife | Will we? I thought we’d be sleeping. | Справді? А я думала, відсипатимемося.
 d: Bank clerk | Ma’am, by that time you’ll have been awake for ten years. | Пані, на той час ви вже десять років не спатимете.
-mc: Don’t call at seven. We ___ dinner. | ’ll be having* | ’ll have had | have
+mc: Don’t call at seven. We ___ dinner. | ’ll be having* | ’ll have had | having
 mc: By the time the movie ends, the buses ___. | will have stopped* | will be stopping by | stop
 mc: In May I ___ here for five years. | ’ll have been working* | ’ll be working | work
 mc: ___ the car this evening? I need it. | Will you be using* | Will you have used | Do you using
 gap: By midnight she’ll have ___ (write) the whole report. | written
 gap: This time tomorrow I’ll be ___ (fly) over the ocean. | flying
 gap: By the time he ___ (arrive), we’ll have eaten everything. | arrives
-ord: I will have finished the book by Sunday | До неділі я дочитаю книжку
-ord: What will you be doing at noon tomorrow | Що ти робитимеш завтра опівдні?
+ord: I will have finished the book by Sunday / By Sunday I will have finished the book | До неділі я дочитаю книжку
+ord: What will you be doing at noon tomorrow / What will you be doing tomorrow at noon | Що ти робитимеш завтра опівдні?
 
 == Future in the past: was going to | Майбутнє в минулому: was going to
 goal: Розкажеш про плани, які були тоді, навіть якщо з них нічого не вийшло.
@@ -132,7 +132,7 @@ v: last-minute | в останню хвилину | It was a last-minute decisio
 v: change of plans | зміна планів | There’s been a change of plans.
 v: destiny | доля, призначення | She believed it was her destiny.
 v: never to return | щоб більше не повернутися | He left, never to return.
-v: excuse for | виправдання для | There’s no excuse for lying.
+v: excuse for | виправдання (чомусь) | There’s no excuse for lying.
 v: good intentions | добрі наміри | He’s full of good intentions.
 d: Sister | You were going to bring the cake! | Ти ж мав принести торт!
 d: Brother | I was about to buy it when the store closed. | Я саме збирався купити, як крамниця зачинилася.
@@ -145,9 +145,9 @@ mc: We ___ to the beach, but the car broke down. | were going to go* | are going
 mc: He promised he ___ late. | wouldn’t be* | won’t to be | isn’t
 mc: I was ___ to leave when the phone rang. | about* | going for | almost for
 mc: They met in 1950. They ___ married two years later. | were to get* | are to get | will be getting
-gap: I knew it ___ rain, so I took an umbrella. | would / ’d / was going to
-gap: You ___ supposed to be here at eight! | were
-gap: I was ___ to tell you, but I forgot. | going / about / supposed / planning / meaning
+gap: I knew it ___ rain, so I took an umbrella. | would / ’d / was going to / might / could / was about to / was supposed to
+gap: You ___ supposed to be here an hour ago! | were
+gap: I was ___ to tell you, but I forgot. | going / about / supposed / planning / meaning / hoping / intending
 ord: I was just about to call you | Я саме збирався тобі подзвонити
 ord: She said she would never forget it | Вона сказала, що ніколи цього не забуде
 
@@ -182,7 +182,7 @@ v: humid | вологий (про повітря) | It’s hot and humid.
 v: settle in | обжитися | Have you settled in yet?
 v: nostalgic | ностальгійний | The song made me nostalgic.
 v: look back on | згадувати, озиратися на | I look back on those days with joy.
-v: strange at first | спершу дивний | It felt strange at first.
+v: strange at first | спочатку дивний | It felt strange at first.
 d: Mei | Are you used to Ukrainian winters yet? | Ти вже звикла до українських зим?
 d: Lan | I’m getting used to them. I used to wear two coats! | Звикаю. Раніше я ходила у двох пальтах!
 d: Mei | And the food? | А їжа?
@@ -194,15 +194,15 @@ mc: She’s a nurse. She’s used to ___ at night. | working* | work | worked
 mc: I ___ play the drums when I was in school. | used to* | was used to | got used to
 mc: It took me a year to get used to ___ on the left. | driving* | drive | drove
 mc: Де would не підходить? | We used to have a cat.* | We used to climb that tree. | He used to sing to us.
-gap: Moving was hard, but I soon ___ used to the new city. | got
+gap: Moving was hard, but I soon ___ used to the new city. | got / became / grew
 gap: I’m not used to ___ (speak) in public. | speaking
-gap: Did you ___ to share a room with your brother? | use
+gap: Did you ___ to share a room with your brother? (бувало) | use
 ord: I am not used to getting up so early | Я не звик вставати так рано
-ord: You will soon get used to living here | Ти скоро звикнеш тут жити
+ord: You will soon get used to living here / Soon you will get used to living here / You will get used to living here soon | Ти скоро звикнеш тут жити
 
 --- wrap
 read: Jonah’s change of plans | Як Йона змінив плани
-r: God told Jonah to go to Nineveh, the great city in the east, and warn its people. Jonah was not used to disobeying God. He was a prophet, after all. But the Assyrians were cruel enemies, and he had no intention of helping them. He went down to the port and bought a ticket for a ship that was going west.
+r: God told Jonah to go to Nineveh, the great city in the east, and warn its people. Jonah was a prophet, and he was used to speaking for God. But the Assyrians were cruel enemies, and he had no intention of helping them. He went down to the port and bought a ticket for a ship that was going west.
 r: While he was sleeping below deck, a violent storm hit. The sailors, who were used to bad weather, were terrified. When Jonah admitted that he was running away from God, they asked what they should do. “Throw me in,” he said. They tried hard to row back to land instead, but the sea grew wilder. In the end they threw him overboard, and the sea grew calm.
 r: The Lord had prepared a great fish, and Jonah spent three days and three nights inside it. He had been running from God; now, at last, he prayed. The fish spat him out on dry land, and he went to Nineveh.
 r: “In forty days Nineveh will be destroyed!” he shouted. The whole city, from the king down, stopped doing evil and begged for mercy. God did not do what he had said he would. And Jonah was furious.
@@ -213,6 +213,7 @@ v: violent | шалений, насильницький | A violent storm hit th
 v: overboard | за борт | A man fell overboard!
 v: beg | благати | I beg you, don’t go.
 v: furious | розлючений | My boss was furious.
+v: spit out | виплюнути | The fish spat him out.
 v: gracious | милостивий, ласкавий | God is gracious.
 v: resurrection | воскресіння | Easter celebrates the resurrection.
 verse: Jonah 4:2
@@ -266,7 +267,7 @@ d: Serhii | It was. But I would have done it on purpose if I’d thought of it! 
 mc: If it ___, we would have had the picnic. | hadn’t rained* | didn’t rain | wouldn’t have rained
 mc: She ___ the job if she had applied. | would have gotten* | would get had | had gotten
 mc: If they’d left earlier, they ___ the plane. | might have caught* | might catch had | may catch
-mc: «Він не вдягнув шолома й тому забився» → | If he had worn a helmet, he wouldn’t have been hurt.* | If he wore a helmet, he won’t be hurt. | If he had worn a helmet, he would have been hurt.
+mc: «Він не вдягнув шолома й тому травмувався» → | If he had worn a helmet, he wouldn’t have been hurt.* | If he wore a helmet, he won’t be hurt. | If he had worn a helmet, he would have been hurt.
 gap: If I had ___ (see) you, I’d have said hello. | seen
 gap: We would have ___ (win) if he hadn’t been ill. | won
 gap: What would you ___ done in my place? | have
@@ -310,10 +311,10 @@ mc: If I ___ my wallet, I wouldn’t be broke now. | hadn’t lost* | didn’t l
 mc: If she ___ English, she would have understood the sign. | spoke* | speaks | would speak
 mc: If you’d taken the medicine, you ___ better now. | would feel* | would have felt | will feel
 mc: We wouldn’t be lost if you ___ a map. | had brought* | would bring | have brought
-gap: If I had gone to bed earlier, I ___ be so tired today. (не) | wouldn’t / would not
+gap: If I had gone to bed earlier, I ___ be so tired today. (не) | wouldn’t / would not / might not
 gap: If he ___ so lazy, he would have finished yesterday. (не був) | weren’t / wasn’t / were not / was not
 gap: If they had stayed, they’d ___ here with us now. | be
-ord: If I had listened to you I would be rich now / I would be rich now if I had listened to you | Якби я тебе послухав, був би тепер багатий
+ord: If I had listened to you I would be rich now / I would be rich now if I had listened to you / If I had listened to you I would now be rich / I would now be rich if I had listened to you | Якби я тебе послухав, був би тепер багатий
 ord: If I were brave I would have told her / I would have told her if I were brave | Якби я був сміливий, то сказав би їй
 
 == Wish, if only, it’s time | Wish, if only, it’s time
@@ -411,10 +412,10 @@ mc: You can borrow my bike ___ you bring it back tonight. | provided* | unless |
 mc: ___ he’s eighty, he swims every morning. | Even though* | Even if | Provided
 mc: ___ the traffic, we would have been on time. | But for* | Unless | If not that
 mc: ___ you had three wishes. What would you choose? | Suppose* | Provided | Otherwise
-gap: Take a jacket. ___ you’ll be cold. (інакше) | Otherwise
+gap: Take a jacket. ___ you’ll be cold. (інакше) | Otherwise / Or / Or else
 gap: I’m going whether ___ not you like it. | or
 gap: He agreed on ___ that we never told anyone. | condition
-ord: You can stay as long as you are quiet | Можеш лишитися, якщо поводитимешся тихо
+ord: You can stay as long as you are quiet / As long as you are quiet you can stay | Можеш лишитися, якщо поводитимешся тихо
 ord: But for your help I would have failed / I would have failed but for your help | Якби не твоя допомога, мені б не вдалося
 
 --- wrap
@@ -425,7 +426,7 @@ r: “Your brother will rise again,” Jesus told her. “I know,” said Martha
 r: Mary came and fell at his feet with the very same words: “If you had been here…” When Jesus saw her weeping, he wept too. Some of the crowd whispered, “He opened the eyes of the blind. Couldn’t he have kept this man from dying?”
 r: At the tomb he told them to move the stone away. Martha objected: “Lord, by now there will be a smell.” He prayed, and then he called in a loud voice, “Lazarus, come out!” And the dead man came out, still wrapped in linen. The sisters had wished for a healing. They were given something they would never have dared to ask for.
 v: whatever | усе, що; хай би що | Take whatever you need.
-v: whoever | хто б не, кожен, хто | Whoever comes is welcome.
+v: whoever | хто б не; кожен, хто | Whoever comes is welcome.
 v: weep | плакати, ридати | She began to weep.
 v: wept | плакав | Jesus wept.
 v: wrap | загортати | Wrap it in paper.
@@ -480,7 +481,7 @@ d: Guide | These walls were built without machines. | Ці стіни збудо
 d: Tourist | They must have had thousands of workers. | Мабуть, у них були тисячі робітників.
 d: Guide | Look at this mark. A child must have stepped here while the brick was wet. | Гляньте на цей слід. Тут, певно, наступила дитина, поки цегла була мокра.
 d: Tourist | Two thousand years ago! It could have been a dog, though. | Дві тисячі років тому! Хоча це міг бути й собака.
-d: Guide | It can’t have been. Look: that’s a sandal. | Не міг. Дивіться: це сандаль.
+d: Guide | It can’t have been. Look: that’s a sandal. | Не міг. Дивіться: це слід від сандалі.
 d: Tourist | Its mother must have been furious. | Мати, мабуть, розлютилася.
 mc: The lights are off. They ___ to bed. | must have gone* | must went | can’t have gone
 mc: You ___ Olha yesterday. She’s been in Canada since May. | can’t have seen* | must have seen | might saw
@@ -582,7 +583,7 @@ mc: She apologized ___ late. | for being* | to be | that being
 mc: They warned us ___ the water. | not to drink* | to not drinking | don’t drink
 mc: He insisted ___ for everyone. | on paying* | to pay | paying
 mc: “You stole my bike!” → She ___ him of stealing her bike. | accused* | blamed | denied
-gap: He denied ___ (see) anything. | seeing
+gap: He denied ___ (see) anything. | seeing / having seen
 gap: She offered ___ (drive) us home. | to drive
 gap: They blamed me ___ losing the match. | for
 ord: He refused to answer my question | Він відмовився відповідати на моє запитання
@@ -633,7 +634,7 @@ mc: I’m sorry ___ you. | for interrupting* | for interrupt | about to interrup
 mc: Щире вибачення: | I’m sorry that I lied to you.* | I’m sorry if you feel bad. | I’m sorry, but you started it.
 mc: I apologized ___ her ___ my mistake. | to … for* | – … for | at … about
 mc: Хочеш пройти повз людей у залі: | Excuse me.* | I regret. | I apologize to you.
-gap: I regret ___ (say) that. | saying
+gap: I regret ___ (say) that yesterday. | saying / having said
 gap: It wasn’t an accident. He did it on ___. | purpose
 gap: I ___ you an apology. (винен) | owe
 ord: I should not have said that | Не слід було мені цього казати
@@ -644,7 +645,8 @@ read: Before the rooster crowed | Перш ніж проспівав півен�
 r: “Even if everyone else leaves you, I never will,” Peter had insisted at supper. Jesus had warned him that before the rooster crowed, he would deny three times that he knew him. Peter must have been hurt. He couldn’t have imagined it.
 r: That same night soldiers arrested Jesus, and Peter followed at a distance. He sat down by a fire in the courtyard. A servant girl looked at him closely. “This man was with him too.” “I don’t know him,” said Peter. A little later someone else accused him of being one of the disciples. He denied it. An hour passed, and a third man insisted, “He must have been with him. His accent gives him away!”
 r: “I don’t know what you’re talking about!” said Peter, and while he was still speaking, the rooster crowed. The Lord turned and looked straight at him. Peter went outside and wept bitterly.
-r: He could have run away for good. Weeks later, after the resurrection, Jesus stood on the shore of the lake one morning and had breakfast ready over a fire. He didn’t say, “You should have been stronger.” He asked, three times, “Do you love me?” Once for each denial. “Lord, you know everything,” said Peter. “You know that I love you.” And Jesus trusted him with the most precious thing he had: “Feed my sheep.”
+r: He could have run away for good. But after the resurrection Jesus stood on the shore of the lake one morning and had breakfast ready over a fire. He didn’t say, “You should have been stronger.” He asked, three times, “Do you love me?” Once for each denial. “Lord, you know everything,” said Peter. “You know that I love you.” And Jesus trusted him with the most precious thing he had: “Feed my sheep.”
+v: supper | вечеря | We had supper at six.
 v: rooster | півень | The rooster crowed at dawn.
 v: crow | співати (про півня); ворона | I heard a rooster crow.
 v: arrest | заарештувати; арешт | They arrested him at night.
@@ -660,7 +662,7 @@ mc: What happened right after the third denial? | The rooster crowed.* | The sol
 mc: Why might Jesus have asked the same question three times? | Peter had denied him three times.* | Peter hadn’t heard him. | There were three disciples.
 mc: What does the story say Jesus did NOT do? | criticize Peter for being weak* | make breakfast | trust Peter
 write: Напиши лист людині, перед якою тобі варто вибачитися (справжній чи вигаданій): що сталося, чого не слід було робити, чому шкодуєш, як хочеш виправити. 150–180 слів.
-model: Dear Sofiia, I should have written this letter years ago. When we were fifteen, you trusted me with a secret, and I told it to the whole class. You must have known it was me, but you never said a word. I could have admitted it. Instead, I denied everything and even blamed your brother for telling people. I shouldn’t have done that, and there is no excuse. I was jealous, because everyone liked you, and I wanted to feel important for five minutes. I can’t imagine how lonely you must have felt that spring. I’m sorry for breaking your trust and for lying about it afterward. I don’t expect you to answer. But if you’re willing to meet, I would like to say this to your face. I’ve also written to your brother, since I owe him an apology too. You were a better friend than I deserved. If I had been braver, we might still have been laughing together today. Will you forgive me? With love and regret, Hanna
+model: Dear Sofiia, I should have written this letter years ago. When we were fifteen, you trusted me with a secret, and I told it to the whole class. You must have known it was me, but you never said a word. I could have admitted it. Instead, I denied everything and even blamed your brother for telling people. I shouldn’t have done that, and there is no excuse. I was jealous, because everyone liked you, and I wanted to feel important for five minutes. I can’t imagine how lonely you must have felt that spring. I’m sorry for breaking your trust and for lying about it afterward. I don’t expect you to answer. But if you’re willing to meet, I would like to say this to your face. I’ve also written to your brother, since I owe him an apology too. You were a better friend than I deserved. If I had been braver, we might still be laughing together today. Will you forgive me? With love and regret, Hanna
 culture: Sorry, eh? | Канадці славляться тим, що вибачаються за все. У провінції Онтаріо діє *Apology Act* (2009): за цим законом сказане *I’m sorry* не вважають у суді визнанням провини. Подібні закони мають й інші провінції та чимало штатів США.
 idiom: to bury the hatchet | закопати сокиру війни, помиритися | Let’s bury the hatchet.
 idiom: to clear the air | з’ясувати стосунки, зняти напругу | We need to talk and clear the air.
@@ -763,7 +765,7 @@ gap: ___ (see) from the sea, the city looks white. | Seen
 gap: The woman ___ (sit) by the window is my aunt. | sitting
 gap: Having ___ (lose) his job, he moved back home. | lost
 ord: Not knowing the answer he said nothing / He said nothing not knowing the answer | Не знаючи відповіді, він нічого не сказав
-ord: The bridge built last year is already closed | Міст, збудований торік, уже закрито
+ord: The bridge built last year is already closed / The bridge built last year is closed already | Міст, збудований торік, уже закрито
 
 == Cleft sentences: what I need is… | Розщеплені речення: what I need is…
 goal: Виділиш головне слово будовою речення, а не самим лише голосом.
@@ -811,7 +813,7 @@ mc: Нейтральне I love your honesty → з наголосом: | What I
 gap: It was in Odesa ___ they met. | that
 gap: ___ I want is a quiet evening. (усе, що) | All
 gap: The ___ I’m late is that the bus broke down. | reason
-ord: What matters most is your health | Найважливіше — твоє здоров’я
+ord: What matters most is your health / Your health is what matters most | Найважливіше — твоє здоров’я
 ord: It was my brother who broke the window | Це мій брат розбив вікно
 
 == Relative clauses with prepositions | Підрядні з прийменниками
@@ -822,7 +824,7 @@ goal: Поставиш прийменник там, де він звучить �
 | *the house (that) we live **in*** | *the house **in which** we live* |
 | *the topic (that) he’s writing **about*** | *the topic **about which** he is writing* |
 Після прийменника лише *whom* (люди) і *which* (речі): ні *that*, ні *who* там не стоять.
-У місці й часі *in which* замінюємо на *where, when*: *the year **in which** / **when** I was born*.
+Коли йдеться про місце чи час, *in which* замінюємо на *where, when*: *the year **in which** / **when** I was born*.
 # Кількість
 ***some of whom, many of which, none of whom, both of which***: *I have three brothers, **two of whom** live abroad. He told us five stories, **none of which** was true.*
 # Whose для речей
@@ -839,7 +841,7 @@ v: to whom | кому, до якого | The man to whom I spoke was kind.
 v: colleague of mine | один мій колега | She’s a colleague of mine.
 v: charity | благодійна організація; милосердя | She works for a charity.
 v: donate | жертвувати, дарувати | They donated blood.
-v: orphanage | сирітський притулок | He grew up in an orphanage.
+v: orphanage | сиротинець, дитячий будинок | He grew up in an orphanage.
 v: volunteer work | волонтерська робота | I do volunteer work on Saturdays.
 v: community | громада, спільнота | It’s a small community.
 v: rely on | покладатися на | You can rely on me.
@@ -864,10 +866,12 @@ ord: This is the house in which he was born | Це дім, у якому він 
 
 --- wrap
 read: To an unknown god | Невідомому богові
-r: Waiting for his friends in Athens, Paul walked through a city that was said to have more gods than people. What he saw troubled him deeply: there were altars on every corner. It was on one of these that he found the strangest inscription of all: TO AN UNKNOWN GOD.
+r: Waiting for his friends in Athens, Paul walked through a city that was said to have more gods than people. What he saw troubled him deeply: the city was full of idols. It was on one of the altars that he found the strangest inscription of all: TO AN UNKNOWN GOD.
 r: Some philosophers, most of whom enjoyed nothing more than discussing new ideas, brought him to the Areopagus and asked him to explain his teaching. Standing before them, Paul began not with an accusation but with that altar. “What you worship as something unknown, I am going to make known to you.”
 r: “The God who made the world does not live in temples built by human hands,” he told them. “He isn’t served by us as if he needed anything. It is he who gives everyone life and breath. He made the nations so that they would seek him and perhaps find him, though he is not far from any one of us. ‘In him we live and move and have our being.’ Some of your own poets have said it: ‘We are his children.’”
-r: Having spoken in words they knew, he came to something they had never heard: God had set a day on which he would judge the world through a man whom he had raised from the dead. Hearing this, some laughed. Others said politely that they would like to hear more another time. But a few believed, among them a member of the council, Dionysius, and a woman named Damaris.
+r: Having spoken in words they knew, he came to something they had never heard: God had set a day on which he would judge the world through a man whom he had raised from the dead. Hearing this, some laughed. Others said that they would like to hear more another time. But some believed, among them a member of the council, Dionysius, and a woman named Damaris.
+v: unknown | невідомий | The author is unknown.
+v: idol | ідол | The city was full of idols.
 v: altar | вівтар, жертовник | There was an altar in the temple.
 v: inscription | напис | The inscription is in Greek.
 v: philosopher | філософ | Socrates was a philosopher.
@@ -881,7 +885,7 @@ verse: Acts 17:27
 mc: How did Paul begin his speech? | with an altar the listeners knew* | with an accusation | with a story about Rome
 mc: According to Paul, why does God not need temples? | He gives life to everyone and needs nothing.* | He prefers mountains. | The temples were too old.
 mc: What made some of the listeners laugh? | the resurrection* | the poets | the altar
-mc: Which statement is true? | A few people believed.* | Everyone believed. | Nobody wanted to hear more.
+mc: Which statement is true? | Some people believed.* | Everyone believed. | Nobody wanted to hear more.
 write: Напиши статтю для місцевої газети про людину, місце чи подію. Використай безособовий пасив, один зворот, одне розщеплене речення й одне підрядне з прийменником. 160–190 слів.
 model: A lighthouse with a heart. Built in 1954, the Vorontsov Lighthouse is one of the most photographed places in Odesa. What few visitors know is that a cat used to live there. Named Admiral by the workers, he is said to have arrived on a boat from Turkey, hidden in a box of lemons. The keeper with whom he shared his supper was an old sailor, Stepan, who had lost his wife the same winter. “It was the cat who saved me,” he told our newspaper many years ago. “Having nobody to cook for, I had stopped eating.” On stormy nights Admiral is believed to have slept next to the lamp, which was the warmest place in the building. When Stepan retired, the two of them moved to an apartment from which they could see the light. No official document mentions Admiral, and some historians suspect that he never existed. But last month, while the lighthouse was being repaired, workers found a small tin plate behind the stairs. One word had been scratched into it by hand. What the word was, you can probably guess.
 culture: Mars Hill | Пагорб, де говорив Павло, зветься Ареопагом (*Areopagus*), а в давніших англійських перекладах *Mars’ Hill*. Саме тому стільки церков і видань в англомовних країнах мають у назві *Mars Hill*: це знак готовності говорити із сучасною культурою.
@@ -935,7 +939,7 @@ gap: In ___ of the cold, they swam every day. | spite
 gap: Despite ___ (be) late, he stopped for coffee. | being
 gap: Despite the ___ that he lied, she forgave him. | fact
 ord: Although it was late nobody wanted to leave / Nobody wanted to leave although it was late | Хоча було пізно, ніхто не хотів іти
-ord: She came to work in spite of being ill | Вона прийшла на роботу, попри хворобу
+ord: She came to work in spite of being ill / In spite of being ill she came to work | Вона прийшла на роботу попри хворобу
 
 == Cause, result and purpose | Причина, наслідок, мета
 goal: Поясниш, чому щось сталося, до чого призвело й навіщо було зроблено.
@@ -984,8 +988,8 @@ mc: ___ everyone is here, let’s begin. | Since* | Due to | So that
 gap: She spoke quietly so ___ not to wake the children. | as
 gap: The accident resulted ___ three injuries. | in
 gap: ___ to your help, we finished on time. (завдяки) | Thanks
-ord: I wrote it down so that I would not forget | Я записав, щоб не забути
-ord: The road was closed because of the flood | Дорогу перекрили через повінь
+ord: I wrote it down so that I would not forget / So that I would not forget I wrote it down | Я записав, щоб не забути
+ord: The road was closed because of the flood / Because of the flood the road was closed | Дорогу перекрили через повінь
 
 == Essay: for and against | Есе «за» і «проти»
 goal: Зважиш обидва боки в есе й дійдеш обґрунтованого висновку.
@@ -1023,8 +1027,8 @@ v: controversial | суперечливий | It’s a controversial topic.
 v: a widely held view | поширена думка | It’s a widely held view.
 v: drawback | недолік | The main drawback is the cost.
 d: Tutor | Your essay is balanced, but where’s the conclusion? | Есе врівноважене, але де висновок?
-d: Zlata | I couldn’t decide. Both sides are right! | Я не змогла вирішити. Обидва боки мають рацію!
-d: Tutor | Then say when each side is right. | То й напиши, коли котрий з них має рацію.
+d: Zlata | I couldn’t decide. Both sides are right! | Я не змогла вирішити. Обидві сторони мають рацію!
+d: Tutor | Then say when each side is right. | То й напиши, коли котра з них має рацію.
 d: Zlata | “On balance, homework is useful, provided it is short”? | «Зваживши все, домашні завдання корисні за умови, що вони короткі»?
 d: Tutor | Excellent. That’s a real conclusion. | Чудово. Оце справжній висновок.
 d: Zlata | Does that mean ours will be shorter? | То й наші стануть коротші?
@@ -1082,7 +1086,7 @@ mc: It’s worth ___ a new system. | installing* | to install | install
 mc: Пропозиція зазвичай закінчується: | очікуваним результатом* | жартом | вибаченням
 mc: Для звіту: | The majority of visitors were satisfied.* | Everybody loved it! | I guess it was okay.
 gap: We ___ out a survey of 200 people. (провели) | carried
-gap: If the proposal ___ accepted, work will begin in June. | is
+gap: If the proposal ___ accepted, work will begin in June. | is / gets
 gap: I would recommend ___ (extend) the opening hours. | extending
 ord: The aim of this report is to present our findings | Мета цього звіту — представити наші результати
 ord: It would be worth asking the visitors | Варто було б запитати відвідувачів
@@ -1091,11 +1095,15 @@ ord: It would be worth asking the visitors | Варто було б запита
 read: Songs at midnight | Пісні опівночі
 r: In Philippi, Paul and Silas freed a slave girl from an evil spirit. Because of this, her owners could no longer make money from her fortune-telling. Furious, they dragged the two men before the judges, who had them beaten and thrown into prison. The jailer was ordered to guard them carefully; consequently, he put them in the inner cell and locked their feet in the stocks.
 r: Despite their pain, Paul and Silas were praying and singing hymns at midnight, and the other prisoners were listening. Suddenly there was a violent earthquake. The doors flew open, and everyone’s chains came loose.
-r: The jailer woke up. Seeing the open doors, he assumed that the prisoners had escaped, and he drew his sword to kill himself, since he would have paid for it with his life anyway. “Don’t harm yourself!” Paul shouted. “We are all here!”
+r: The jailer woke up. Seeing the open doors, he assumed that the prisoners had escaped, and he drew his sword to kill himself, since he would have paid for it with his life anyway. “Don’t hurt yourself!” Paul shouted. “We are all here!”
 r: Trembling, the man fell down before them and asked the question on which everything depends: “Sirs, what must I do to be saved?” They did not hand him a list of rules. “Believe in the Lord Jesus, and you will be saved, you and your household.”
 r: That same hour of the night he washed their wounds, and he and his whole family were baptized. Whereas he had begun the night as the man with the keys, he ended it as the one who had been set free.
 v: slave | раб, рабиня | Slaves had no rights.
 v: drag | тягти, волочити | They dragged him outside.
+v: fortune-telling | ворожіння | She made money from fortune-telling.
+v: cell | камера (у в’язниці) | They put him in a small cell.
+v: stocks | колодки (для ніг) | Their feet were in the stocks.
+v: draw a sword | вихопити меч | He drew his sword.
 v: jailer | тюремник | The jailer had the keys.
 v: hymn | церковний гімн | We sang an old hymn.
 v: earthquake | землетрус | The earthquake shook the city.
@@ -1139,7 +1147,7 @@ goal: З одного знайомого слова утвориш ще п’я�
 x He’s very unpolite. | He’s very impolite. | Перед p стоїть im-.
 x I have a lot of responsible. | I have a lot of responsibility. | Потрібен іменник: responsibility.
 x She’s useless today, she helps everyone. | She’s so helpful today. | Useless означає «марний, від якого немає користі».
-say: Суфікси *-tion, -ity, -ic, -ian* пересувають наголос на склад перед собою: *INform → inforMAtion, ACtive → acTIVity, MUsic → muSIcian*. Суфікси *-ness, -ful, -less, -er* наголосу не чіпають.
+say: Суфікси *-tion, -ity, -ic, -ian* пересувають наголос на склад перед собою: *inFORM → inforMAtion, ACtive → acTIVity, MUsic → muSIcian*. Суфікси *-ness, -ful, -less, -er* наголосу не чіпають.
 v: prefix | префікс | “Un-” is a prefix.
 v: suffix | суфікс | “-ness” is a suffix.
 v: illegal | незаконний | It’s illegal.
@@ -1160,7 +1168,7 @@ d: Student | So my last test was unforgettable. | Отже, моя останн�
 d: Teacher | For me too. You invented eleven new words. | Для мене теж. Ти вигадав одинадцять нових слів.
 mc: The opposite of “legal” is ___. | illegal* | unlegal | dislegal
 mc: He gave me a lot of ___. | encouragement* | encourage | encouraging to
-mc: Without a map we were ___. | hopeless and lost* | hopeful less | unhope
+mc: Without a map we were ___. | hopelessly lost* | hopeful less | unhope
 mc: She wants to be a ___. | musician* | musicer | musicist
 gap: Thank you for your ___ (kind). | kindness
 gap: That answer is ___ (correct): try again. | incorrect
@@ -1173,7 +1181,7 @@ goal: Складеш точні слова з двох коротких, як ц
 # Іменник + іменник
 Перший описує другий і зазвичай стоїть в однині: *a **shoe** store, a **toothbrush**, a **ten-dollar** bill*.
 Пишемо разом (*bedroom*), окремо (*bus stop*) або через дефіс (*mother-in-law*). Правила немає: перевіряй у словнику.
-Порядок важить: *a **race horse*** — кінь для перегонів, *a **horse race*** — кінні перегони.
+Порядок важить: *a **racehorse*** — кінь для перегонів, *a **horse race*** — кінні перегони.
 # Складні прикметники через дефіс
 | Модель | Приклади |
 | число + іменник **в однині** | *a five-year-old boy, a two-hour film* |
@@ -1200,7 +1208,7 @@ v: toothbrush | зубна щітка | I forgot my toothbrush.
 v: part-time | на неповний день | I have a part-time job.
 v: second-hand | уживаний | It’s a second-hand car.
 d: Buyer | I’m looking for a second-hand coat. | Я шукаю вживане пальто.
-d: Seller | This long-sleeved one is hand-made. | Оце, з довгими рукавами, пошите вручну.
+d: Seller | This long-sleeved one is handmade. | Оце, з довгими рукавами, пошите вручну.
 d: Buyer | It’s a bit old-fashioned. | Трохи старомодне.
 d: Seller | It belonged to a well-known actress. | Воно належало відомій акторці.
 d: Buyer | Really? Which one? | Справді? Котрій?
@@ -1208,7 +1216,7 @@ d: Seller | My kind-hearted, hard-working, ninety-year-old mother-in-law. | Мо
 mc: They have a ___ daughter. | three-year-old* | three-years-old | three year’s old
 mc: He works in a ___ factory. | shoe* | shoes | shoe’s
 mc: He’s left-___. He writes with his left hand. | handed* | hand | handing
-mc: Кінні перегони: | a horse race* | a race horse | a horses race
+mc: Кінні перегони: | a horse race* | a racehorse | a horses race
 gap: It’s a ___ (ten minutes) walk from here. | ten-minute / 10-minute
 gap: Writing by hand is very time-___ (consume). | consuming
 gap: She’s a well-___ (know) scientist. | known
@@ -1262,7 +1270,7 @@ gap: I expect you ___ (be) on time. | to be
 gap: They let us ___ (stay) up late. | stay
 gap: This app enables people ___ (learn) for free. | to learn
 ord: I want you to know the truth | Я хочу, щоб ти знав правду
-ord: She taught me to read and write | Вона навчила мене читати й писати
+ord: She taught me to read and write / She taught me to write and read | Вона навчила мене читати й писати
 
 == Dependent prepositions | Керування: які прийменники з якими словами
 goal: Перестанеш перекладати прийменники дослівно.
@@ -1323,6 +1331,10 @@ r: The narrator allows himself a gentle joke. The tower was supposed to touch he
 r: But turn the page. To one childless man, Abram, God said: “I will make your name great, and all the families of the earth will be blessed through you.” What the builders had tried to achieve by themselves, God gave as an undeserved gift, not for one city but for every nation and language.
 v: plain | рівнина; простий | They lived on a wide plain.
 v: brick | цегла | The house is made of brick.
+v: heaven | небо | The tower didn’t reach heaven.
+v: image | образ, зображення | God made people in his image.
+v: bricklayer | муляр | The bricklayer needs more bricks.
+v: mistrust | недовіра | Lies lead to mistrust.
 v: scatter | розсіяти | The wind scattered the leaves.
 v: determined | рішучий, сповнений рішучості | She was determined to win.
 v: greatness | велич | True greatness is service.
@@ -1336,7 +1348,7 @@ mc: What is the “gentle joke” in the story? | God had to come down to see th
 mc: What stopped the work? | People could no longer understand each other.* | a flood | a lack of bricks
 mc: What did Abram receive that the builders had wanted? | a great name* | a tall tower | a new language
 write: Напиши про непорозуміння, яке сталося через мову чи культуру: що сталося, до чого призвело, чого навчило. Ужий щонайменше вісім слів із префіксами чи суфіксами й п’ять слів зі «своїм» прийменником. 160–190 слів.
-model: My first week in Birmingham was an unforgettable lesson in misunderstanding. I was staying with an elderly, kind-hearted couple, and on the first evening the husband asked me, “Are you all right?” Unaware of the local custom, I assumed I looked ill. I explained in detail that I had been suffering from a headache, that I was homesick, and that I was afraid of using the shower. He looked at his wife for help. The next morning he said it again, and again I gave him an honest medical report. By Thursday he had begun avoiding me in the hallway. It was his wife who finally came to my rescue. “Dear,” she said gently, “he’s only saying hello.” My embarrassment was indescribable. In my language, a question is a question. In theirs, it was a small act of friendliness, a way of saying “I’ve noticed you.” Since then I have been more careful with unfamiliar phrases, and more forgiving when others misuse mine. On my last day I met him in the hallway. “Are you all right?” I asked. “My knee is terrible,” he said, and we both burst out laughing.
+model: My first week in Birmingham was an unforgettable lesson in misunderstanding. I was staying with an elderly, kind-hearted couple, and on the first evening the husband asked me, “Are you all right?” Unaware of the local custom, I assumed I looked ill. I explained in detail that I had been suffering from a headache, that I was homesick, and that I was afraid of using the shower. He looked at his wife for help. The next morning he said it again, and again I gave him an honest medical report. By Thursday he had begun avoiding me in the hallway. It was his wife who came to my rescue. “Dear,” she said gently, “he’s only saying hello.” My embarrassment was indescribable. In my language, a question is a question. In theirs, it was a small act of friendliness, a way of saying “I’ve noticed you.” Since then I have been more careful with unfamiliar phrases, and more forgiving when others misuse mine. On my last day I met him in the hallway. “Are you all right?” I asked. “My knee is terrible,” he said, and we burst out laughing.
 culture: Babel в англійській | Від назви *Babel* в англійській є вислів *a babel of voices*: гамір, у якому нічого не розібрати. А ось *to babble* (белькотіти), хоч і схоже, найімовірніше, має інше походження: воно наслідує дитячий лепет.
 idiom: to call a spade a spade | називати речі своїми іменами | Let’s call a spade a spade: it was a lie.
 idiom: It’s all Greek to me | для мене це китайська грамота | I tried to read the contract, but it’s all Greek to me.
@@ -1506,10 +1518,10 @@ mc: Найофіційніше: | We regret to inform you that the event has bee
 mc: Formal word for “buy”: | purchase* | grab | get
 mc: I am writing ___ your advertisement. | regarding* | about of | regards
 mc: Другові: | Can you give me a hand?* | I would be grateful for your assistance. | Kindly assist.
-gap: I would be ___ if you could reply by Monday. (вдячний) | grateful / thankful
+gap: I would be ___ if you could reply by Monday. (вдячний) | grateful / thankful / obliged
 gap: Please contact us at your ___. (коли зручно) | convenience
 gap: For ___ information, visit our website. (додаткова) | further / more / additional
-ord: I would be grateful if you could send me the details | Буду вдячний, якщо ви надішлете мені подробиці
+ord: I would be grateful if you could send me the details / If you could send me the details I would be grateful | Буду вдячний, якщо ви надішлете мені подробиці
 ord: We regret to inform you that the flight has been canceled | З жалем повідомляємо, що рейс скасовано
 
 == Fast speech: how sounds disappear | Швидка мова: як зникають звуки
@@ -1572,6 +1584,8 @@ r: On the day of Pentecost, fifty days after the Passover festival, Jerusalem wa
 r: A crowd came running. “Aren’t these men from Galilee?” people asked. (Galileans were known for their country accent, and nobody expected much of them.) “Then how come we hear them, each of us, in the language we were born into?” People from Mesopotamia, Egypt, Rome and Arabia were all hearing about the wonders of God in the words their mothers had used at home.
 r: Some couldn’t come up with a better explanation than this: “They’ve had too much wine.” Peter stood up. “It’s only nine in the morning!” he said, and then he told them who Jesus was. The words went straight to their hearts, and about three thousand people were baptized that day.
 r: At Babel one language had become many, and people were driven apart. In Jerusalem many languages carried one message, and strangers became a family. God did not make everyone speak the same tongue. He spoke in theirs.
+v: Pentecost | П’ятдесятниця | It happened on the day of Pentecost.
+v: Holy Spirit | Святий Дух | They were filled with the Holy Spirit.
 v: packed | переповнений, набитий | The train was packed.
 v: follower | послідовник, підписник | Jesus had many followers.
 v: tongue | язик; мова | Her mother tongue is Polish.
@@ -1664,7 +1678,7 @@ goal: Поговориш про самопочуття, втому й підтр
 + I’ve been feeling overwhelmed lately. | Останнім часом мені всього забагато.
 + It’s OK not to be OK. | Нормально, коли тобі погано.
 + She’s seeing a counselor, and it’s helping. | Вона ходить до психолога-консультанта, і це допомагає.
-Якщо комусь небезпечно лишатися на самоті, не чекай: дзвоніть разом до служби допомоги. В Україні «Людина в біді»: 0 800 210 160.
+Якщо комусь небезпечно лишатися на самоті, не чекай: дзвоніть разом до служби допомоги. В Україні цілодобово й безкоштовно відповідає лінія «Людина в біді»: 0 800 210 160. Якщо життя під загрозою просто зараз, дзвоніть 103.
 x I have a stress. | I’m stressed. / I’m under stress. | Stress незлічуване.
 x I feel myself bad. | I don’t feel well. / I feel sick. | Без myself. I feel bad часто означає «мені шкода, соромно».
 x He has depression because of the rain. (просто сумує) | The rain makes him feel down. | Depression — назва хвороби.
@@ -1696,7 +1710,7 @@ mc: I ___ well today. | don’t feel* | don’t feel myself | am not feel
 mc: Too much work can lead to ___. | burnout* | a burnt | burning out of
 gap: I try to work ___ twice a week. (тренуватися) | out
 gap: The medicine has no ___ effects. (побічні ефекти) | side
-gap: She feels ___ before every exam. (тривожно) | anxious
+gap: She feels ___ before every exam. (тривожно) | anxious / nervous
 ord: Do you want to talk about it | Хочеш про це поговорити?
 ord: It takes time to recover from grief | Щоб оговтатися від горя, потрібен час
 
@@ -1748,7 +1762,7 @@ mc: What’s your ___ on this? | take* | make | have
 gap: I’m ___ I have to disagree. | afraid / sorry
 gap: Let’s agree to ___. | disagree
 gap: You have a ___ there. (маєш рацію) | point
-ord: I see what you mean but I am not convinced | Розумію тебе, але мене це не переконує
+ord: I see what you mean but I am not convinced / I am not convinced but I see what you mean | Розумію тебе, але мене це не переконує
 ord: Let’s get back to the point | Повернімося до суті
 
 == Presenting data and trends | Описуємо дані й тенденції
@@ -1802,7 +1816,7 @@ mc: Prices ___ at $90 in June and then fell. | peaked* | topped up | leveled
 gap: There has been a rise ___ unemployment. | in
 gap: The price fell ___ $40 to $25. | from
 gap: Sales increased ___ (gradual). | gradually
-ord: Prices rose sharply and then leveled off | Ціни різко зросли, а потім вирівнялися
+ord: Prices rose sharply and then leveled off / Prices sharply rose and then leveled off | Ціни різко зросли, а потім вирівнялися
 ord: Two thirds of the visitors were satisfied | Дві третини відвідувачів були задоволені
 
 --- wrap
@@ -1818,6 +1832,7 @@ v: bush | кущ | A bird was singing in the bush.
 v: response | відповідь, реакція | There was no response.
 v: lecture | лекція; повчання | I don’t need a lecture.
 v: tear apart | розірвати | The wind tore the tent apart.
+v: companion | супутник, товариш | He needed a companion.
 v: powerful | могутній | It was a powerful speech.
 v: correct | виправляти; правильний | Correct me if I’m wrong.
 verse: I Kings 19:12
