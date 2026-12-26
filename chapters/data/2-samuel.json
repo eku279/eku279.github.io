@@ -1,0 +1,556 @@
+{
+ "id": "2-samuel",
+ "n": 10,
+ "en": "2 Samuel",
+ "uk": "2 Самуїла",
+ "titleEn": "2 Samuel",
+ "titleUk": "2 Самуїла",
+ "introEn": "David is king at last. God makes him a promise that reaches to Jesus, and David also learns how much one sin can destroy.",
+ "introUk": "Давид нарешті цар. Бог дає йому обіцянку, яка сягає аж до Ісуса, а Давид дізнається, скільки може зруйнувати один гріх.",
+ "ch": [
+  {
+   "c": 1,
+   "en": {
+    "title": "How the mighty have fallen",
+    "story": "A man comes running from the battlefield. He says that he has killed Saul, and he brings David the crown. He is expecting a reward. David tears his clothes and weeps until evening. The man is put to death for what he says he has done. Then David writes a song of mourning for Saul and Jonathan and has it taught to the people.",
+    "main": "The enemy who hunted him for years is dead, and David doesn’t celebrate. He mourns for a king God had appointed, for his best friend and for the soldiers of his people. The way to the throne is free, and he sits down and cries.",
+    "gospel": "Jesus wept too, over Jerusalem, the city that would kill Him (Luke 19:41–42). He didn’t rejoice over the end of His enemies. He died for them, and one day He will wipe away the tears of those who belong to Him. If you have someone on your side who weeps like that, you can trust Him with your grief and also with your guilt.",
+    "step": "Write down the name of one person who has died. Add three things you loved about them.",
+    "prayer": "Lord, how the mighty have fallen, and how many who were not mighty. I weep for them. Keep me from being glad at anyone’s death. Jesus, You wept. Stay beside me until You wipe away every tear. Amen.",
+    "points": [
+     [
+      "News that is no good news",
+      "The messenger had thought: he will be glad. People who understand only power can’t imagine tears for an opponent. His story doesn’t even agree with what we read before; he was probably lying to win favour. David doesn’t want a crown from such hands."
+     ],
+     [
+      "Giving sorrow words",
+      "David names names. He speaks of eagles and lions, of dresses Saul gave to women, of a friendship that was worth more to him than anything. He leaves out what Saul did to him. There is a time to speak of that, and it isn’t at the grave. Those who mourn may need a song more than an explanation."
+     ]
+    ],
+    "ask": [
+     "For whom have you not yet really mourned?",
+     "Of whom could you leave out, today, what they did to you?"
+    ],
+    "v": [
+     [
+      25,
+      "How the mighty have fallen in the thick of battle! Jonathan lies slain on your heights."
+     ],
+     [
+      26,
+      "I grieve for you, Jonathan, my brother. You were delightful to me; your love to me was extraordinary, surpassing the love of women."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Ой, попадали лицарі",
+    "story": "З поля бою прибігає чоловік. Він каже, що вбив Саула, і приносить Давидові корону. Він чекає нагороди. Давид роздирає одежу і плаче до вечора. Чоловіка страчують за те, що він, за його словами, зробив. Потім Давид складає жалобну пісню за Саулом і Йонатаном і велить навчити її людей.",
+    "main": "Помер ворог, який роками на нього полював, а Давид не святкує. Він оплакує царя, якого поставив Бог, найкращого друга і воїнів свого народу. Дорога до престолу вільна, а він сідає і плаче.",
+    "gospel": "Ісус теж плакав, над Єрусалимом, містом, яке Його вб’є (Луки 19:41–42). Він не радів кінцеві Своїх ворогів. Він помер за них, і одного дня Він обітре сльози тих, хто Йому належить. Тому, Хто так плаче, можна довірити своє горе і свою провину теж.",
+    "step": "Напиши ім’я однієї людини, яка померла. Додай три речі, які ти в ній любиш.",
+    "prayer": "Господи, попадали лицарі, і скільки тих, хто лицарем не був. Я плачу за ними. Не дай мені радіти чиїйсь смерті. Ісусе, Ти плакав. Будь поруч, поки не обітреш кожну сльозу. Амінь.",
+    "points": [
+     [
+      "Новина, яка не радує",
+      "Посланець думав, що Давид зрадіє. Хто розуміє лише владу, той не уявляє сліз за противником. Його розповідь навіть не збігається з тим, що ми читали раніше; мабуть, він брехав, щоб сподобатися. Корони з таких рук Давид не хоче."
+     ],
+     [
+      "Дати горю слова",
+      "Давид називає імена. Він говорить про орлів і левів, про вбрання, яке Саул дарував жінкам, про дружбу, дорожчу йому за все. Про те, що Саул зробив йому, він не згадує. Для цього є свій час, і він не біля могили. Тим, хто сумує, пісня часом потрібніша за пояснення."
+     ]
+    ],
+    "ask": [
+     "За ким ти ще по-справжньому не плачеш, а треба?",
+     "Про кого ти можеш сьогодні не згадувати, що вони тобі зробили?"
+    ],
+    "v": [
+     [
+      25,
+      "Ой, попадали лицарі посеред бою!... Йонатан на пагірках твоїх ось забитий!"
+     ],
+     [
+      26,
+      "Скорблю по тобі, Йонатане, мій брате! Ти для мене був вельми улюблений, кохання твоє розкішніше для мене було від кохання жіночого!"
+     ]
+    ]
+   }
+  },
+  {
+   "c": 2,
+   "en": {
+    "title": "Must the sword devour for ever?",
+    "story": "David asks God where he should go. In Hebron the tribe of Judah makes him king. He thanks the men of Jabesh for burying Saul. But Abner, Saul’s general, makes Saul’s son Ish-bosheth king over the rest of Israel. The two sides meet at a pool. A contest between young men becomes a battle. Joab’s brother Asahel is killed. In the evening Abner calls out for it to stop, and they stop.",
+    "main": "God has promised David the kingdom, and he receives a small part of it. For seven and a half years there are two kings and a war between brothers. God’s promises often come true more slowly, and through more pain, than we had thought.",
+    "gospel": "“Do you not realize that this will only end in bitterness?” People haven’t been able to answer this question for good. God sent His Son, whom Isaiah calls the Prince of Peace (Isaiah 9:6). He makes peace first between God and those who trust in Him, by His own blood. One day He will rule, and swords will become ploughs. Until then His people may be the ones who call out first.",
+    "step": "Send one message today that doesn’t answer an attack but offers to stop.",
+    "prayer": "Lord, where should I go? I want to ask You again. Must the sword devour for ever? Put an end to war. Comfort the mothers on both sides. Prince of Peace, rule in me first. Amen.",
+    "points": [
+     [
+      "He asks first",
+      "After all the wrong turns of the last years, David begins again with a simple question: “Should I go up?” He even asks where. It isn’t too late to start asking God again. You don’t need to explain first why you stopped."
+     ],
+     [
+      "“How long before you tell them to stop?”",
+      "The day began like a game and ended with twenty dead on one side and 360 on the other. Each had a mother. It was the losing general who called out, and it still was right. Someone has to say the word first. The war went on afterwards, but on that evening men went home who would otherwise have died."
+     ]
+    ],
+    "ask": [
+     "About what have you stopped asking God?",
+     "In which quarrel could you be the first to say, “How long?”"
+    ],
+    "v": [
+     [
+      1,
+      "Some time later, David inquired of the LORD, “Should I go up to one of the towns of Judah?” “Go up,” the LORD answered. Then David asked, “Where should I go?” “To Hebron,” replied the LORD."
+     ],
+     [
+      26,
+      "Then Abner called out to Joab: “Must the sword devour forever? Do you not realize that this will only end in bitterness? How long before you tell the troops to stop pursuing their brothers?”"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Чи завжди меч буде жерти?",
+    "story": "Давид питає Бога, куди йому йти. У Хевроні плем’я Юди ставить його царем. Він дякує людям Явешу, що поховали Саула. Але Саулів воєначальник Авнер ставить царем над рештою Ізраїля Саулового сина Іш-Бошета. Дві сторони зустрічаються біля ставу. Змагання юнаків переростає в битву. Гине Асаїл, брат Йоава. Увечері Авнер гукає, щоб спинилися, і вони спиняються.",
+    "main": "Бог обіцяв Давидові царство, а він отримує малу його частину. Сім з половиною років є два царі і війна між братами. Божі обіцянки часто збуваються повільніше і через більший біль, ніж ми думали.",
+    "gospel": "«Чи ти не знаєш, що гіркота буде наостанку?» Відповісти на це остаточно люди так і не змогли. Бог послав Свого Сина, Якого Ісая називає Князем миру (Ісаї 9:6). Своєю кров’ю Він дає мир насамперед між Богом і тими, хто Йому довіряється. Одного дня Він царюватиме, і мечі стануть плугами. А доти Його люди можуть бути тими, хто гукає першим.",
+    "step": "Надішли сьогодні одне повідомлення, яке не відповідає на напад, а пропонує спинитися.",
+    "prayer": "Господи, куди мені йти? Хочу знову питати Тебе. Чи завжди меч буде жерти? Поклади край війні. Потіш матерів з обох боків. Князю миру, царюй спершу в мені. Амінь.",
+    "points": [
+     [
+      "Він спершу питає",
+      "Після всіх хибних поворотів останніх років Давид починає з простого запитання, чи йти йому. Він навіть питає, куди саме. Почати знову питати Бога не пізно. Спершу пояснювати, чому була перерва, не треба."
+     ],
+     [
+      "«Аж доки?»",
+      "День почався, як гра, а закінчився двадцятьма загиблими з одного боку і трьомастами шістдесятьма з другого. Кожен мав матір. Гукнув воєначальник, який програвав, і все одно це було правильно. Хтось мусить сказати перше слово. Війна потім тривала, але того вечора додому пішли люди, які інакше загинули б."
+     ]
+    ],
+    "ask": [
+     "Про що ти вже не питаєш Бога?",
+     "У якій сварці ти можеш першим чи першою сказати: «Аж доки?»"
+    ],
+    "v": [
+     [
+      1,
+      "І сталося потому, і запитався Давид Господа, говорячи: Чи йти мені в одне з Юдиних міст? А Господь відказав йому: Іди! І сказав Давид: Куди я піду? А Він відказав: У Хеврон!"
+     ],
+     [
+      26,
+      "І кликнув Авнер до Йоава й сказав: Чи завжди меч буде жерти? Чи ти не знаєш, що гіркота буде наостанку? І аж доки ти не скажеш народові спинитися в гонитві за своїми братами?"
+     ]
+    ]
+   }
+  },
+  {
+   "c": 3,
+   "en": {
+    "title": "The king behind the coffin",
+    "story": "The war lasts long. Abner quarrels with his weak king and offers to bring all Israel over to David. David demands his first wife Michal back, and her second husband walks after her weeping. Abner leaves in peace. Then Joab, whose brother Abner killed in the battle, lures him aside and murders him. David is horrified. He walks behind the coffin and weeps aloud, and the people see that he didn’t want this.",
+    "main": "Peace was within reach, and one man destroys it for the sake of his private account. David can’t undo it. He can only call it wrong in front of everybody and refuse to profit from it.",
+    "gospel": "David was innocent of this blood and said so. Jesus was innocent of everything, and He took the guilt of others on Himself. Where Abner’s blood cried for revenge, the blood of Jesus speaks a better word: forgiveness for everyone who comes to God through Him (Hebrews 12:24). He is also strong enough to repay what we can’t put right.",
+    "step": "Say openly today that something is wrong, though it was done “for our side”. Say it calmly and once.",
+    "prayer": "Lord, a private grudge can kill a peace. Take mine from me. See the people over whom history rolls. I am weak, though I ought to act. Repay evil in Your time. Thank You for the blood that speaks better. Amen.",
+    "points": [
+     [
+      "A man who weeps on the road",
+      "Nobody asks Michal, and nobody asks Paltiel. He walks behind her as far as Bahurim until an officer sends him home. The Bible gives him one verse. It is enough to show that great politics runs over small people. God had it written down."
+     ],
+     [
+      "Weak, though a king",
+      "“These men are too fierce for me,” says David about his own nephews. He doesn’t punish Joab, and this will cost him a lot later. It is honest, and it is also a failure. We know both: seeing something clearly and not daring to act. He puts it into God’s hands."
+     ]
+    ],
+    "ask": [
+     "Who is walking along weeping while others make big decisions?",
+     "What wrong do you see clearly and don’t dare to touch?"
+    ],
+    "v": [
+     [
+      31,
+      "Then David ordered Joab and all the people with him, “Tear your clothes, put on sackcloth, and mourn before Abner.” And King David himself walked behind the funeral bier."
+     ],
+     [
+      38,
+      "Then the king said to his servants, “Do you not realize that a great prince has fallen today in Israel?"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Цар іде за марами",
+    "story": "Війна триває довго. Авнер свариться зі своїм слабким царем і пропонує Давидові перевести на його бік усього Ізраїля. Давид вимагає повернути свою першу дружину Мелхолу, а її другий чоловік іде за нею і плаче. Авнер відходить у мирі. Тоді Йоав, чийого брата Авнер убив у бою, заманює його вбік і вбиває. Давид вражений. Він іде за марами, тобто за тілом загиблого, і голосно плаче, і народ бачить, що він цього не хотів.",
+    "main": "Мир був зовсім близько, і одна людина руйнує його заради особистого рахунку. Повернути цього Давид не може. Він може лише перед усіма назвати це злом і відмовитися мати з нього користь.",
+    "gospel": "Давид не був винен у цій крові й сказав про це. Ісус не був винен ні в чому, а взяв на Себе провину інших. Кров Авнера кликала до помсти, а кров Ісуса промовляє краще: прощення кожному, хто через Нього приходить до Бога (Євреїв 12:24). І Він досить сильний, щоб відплатити за те, чого ми не можемо виправити.",
+    "step": "Скажи сьогодні відкрито, що щось є неправильним, хоча це зробили «наші». Скажи спокійно і один раз.",
+    "prayer": "Господи, особиста образа може вбити мир. Забери мою. Поглянь на людей, по яких котиться історія. Моя слабкість велика, а діяти треба. Відплати за зло у Свій час. Дякую за кров, яка промовляє краще. Амінь.",
+    "points": [
+     [
+      "Чоловік, який плаче на дорозі",
+      "Мелхоли ніхто не питає, і Палтіїла ніхто не питає. Він іде за нею аж до Бахуріму, поки військовий не відсилає його додому. Біблія дає йому один вірш. Цього досить, щоб побачити, як велика політика проходить по малих людях. Бог велів це записати."
+     ],
+     [
+      "Слабкий, хоча й цар",
+      "Давид каже про власних племінників, що вони для нього засильні. Він не карає Йоава, і пізніше це йому дорого обійдеться. Це чесно, і це водночас невдача. Нам знайоме і те, й інше: ясно бачити і не наважитися діяти. Він віддає це в Божі руки."
+     ]
+    ],
+    "ask": [
+     "Хто йде і плаче, поки інші приймають великі рішення?",
+     "Яке зло ти ясно бачиш, а торкнутися його боїшся?"
+    ],
+    "v": [
+     [
+      31,
+      "І сказав Давид до Йоава та до всього народу, що був з ним: Роздеріть вашу одежу, і опережіться веретищем, та й голосіть за Авнером! А цар Давид ішов за марами."
+     ],
+     [
+      38,
+      "І сказав цар своїм слугам: Ото ж знайте, що вождь та великий муж упав цього дня!"
+     ]
+    ]
+   }
+  },
+  {
+   "c": 4,
+   "en": {
+    "title": "A murder that was meant as a present",
+    "story": "After Abner’s death King Ish-bosheth loses courage. Two of his officers slip into his house at midday, kill him in his bed and bring his head to David. They say that the LORD has given him revenge. David has them put to death. In the middle of the chapter stands a short note: Jonathan’s five-year-old son was dropped by his nurse as they fled, and since then he can’t walk.",
+    "main": "For the third time someone brings David a death and expects thanks. For the third time he refuses. He says who has helped him so far: “The LORD has redeemed my life from all distress.” So he has no need of murderers.",
+    "gospel": "David’s throne is built without the help of those who murder for him. How much more is that true of Jesus. He told His friend to put away the sword (John 18:11). His kingdom came because He gave His life and took nobody else’s. He has redeemed those who trust in Him from every distress. You don’t have to help Him with crooked means.",
+    "step": "If you know a child who had to flee, give them ten minutes of your full attention today.",
+    "prayer": "Lord, You have pulled me out of so much. Keep me from wanting success at any price. Look at children who were hurt on the day of flight, and at those who couldn’t hold them. Carry them, for Jesus’ sake. Amen.",
+    "points": [
+     [
+      "God’s name on a bloody bag",
+      "The two men are sure that religion will make their gift acceptable. David looks at what they did: a man killed in his own house, on his own bed. When somebody says “God gave us this”, it is right to ask how it was done."
+     ],
+     [
+      "The child who was dropped",
+      "One sentence about a nurse and a boy. She wanted to save him, and in her hurry she fell with him or let him fall. She must have thought about it all her life. Many children carry something from the day of flight. The writer remembers Mephibosheth, and later the king will too."
+     ]
+    ],
+    "ask": [
+     "From whom would you not accept a present, because of how it was obtained?",
+     "What happened to you as a child that you still carry?"
+    ],
+    "v": [
+     [
+      9,
+      "But David answered Rechab and his brother Baanah, the sons of Rimmon the Beerothite, “As surely as the LORD lives, who has redeemed my life from all distress,"
+     ],
+     [
+      11,
+      "How much more, when wicked men kill a righteous man in his own house and on his own bed, shall I not now require his blood from your hands and remove you from the earth!”"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Убивство як подарунок",
+    "story": "Після смерті Авнера цар Іш-Бошет занепадає духом. Двоє його начальників опівдні прослизають у дім, убивають його на постелі й приносять Давидові його голову. Кажуть, що це Господь помстився за нього. Давид велить їх стратити. Посеред розділу стоїть коротка примітка: п’ятирічного Йонатанового сина нянька впустила під час утечі, і відтоді він не ходить.",
+    "main": "Утретє хтось приносить Давидові чиюсь смерть і чекає подяки. Утретє він відмовляється. Він каже, хто досі йому допомагав: Господь визволив його душу від усякого утиску. Тож убивці йому не потрібні.",
+    "gospel": "Давидів престол стоїть без допомоги тих, хто за нього вбиває. Тим більше це правда про Ісуса. Він сказав Своєму другові сховати меч (Івана 18:11). Його царство прийшло, бо Він віддав Своє життя, а чужого не взяв ні в кого. Тих, хто Йому довіряється, Він визволив від найбільшої біди. Допомагати Йому кривими шляхами не треба.",
+    "step": "Якщо знаєш дитину, якій довелося тікати, подаруй їй сьогодні десять хвилин повної уваги.",
+    "prayer": "Господи, Ти витягнув мене з багатьох бід. Не дай мені хотіти успіху за всяку ціну. Поглянь на дітей, яких поранив день утечі, і на тих, хто не зміг їх утримати. Неси їх, заради Ісуса. Амінь.",
+    "points": [
+     [
+      "Боже ім’я на закривавленій торбі",
+      "Ті двоє певні, що релігія зробить їхній подарунок прийнятним. Давид дивиться на те, що вони зробили: людину вбито у власному домі, на власній постелі. Коли хтось каже: «Це дав нам Бог», варто запитати, як саме це сталося."
+     ],
+     [
+      "Дитина, яку впустили",
+      "Одне речення про няньку і хлопчика. Вона хотіла його врятувати, і в поспіху він упав. Мабуть, вона думала про це все життя. Багато дітей несуть у собі щось від дня втечі. Біблія пам’ятає про Мефівошета, а згодом згадає і цар."
+     ]
+    ],
+    "ask": [
+     "Від кого ти не візьмеш подарунка через те, як його здобуто?",
+     "Що сталося з тобою в дитинстві, а ти носиш це й досі?"
+    ],
+    "v": [
+     [
+      9,
+      "І відповів Давид Рехавові та братові його Баані, синам бееротеянина Ріммона, і сказав їм: Як живий Господь, що визволив душу мою від усякого утиску,"
+     ],
+     [
+      11,
+      "тим більше, коли люди несправедливі вбили справедливого чоловіка в домі його на постелі його! А тепер чи я не пошукаю його крови з вашої руки, і не вигублю вас із Краю?"
+     ]
+    ]
+   }
+  },
+  {
+   "c": 5,
+   "en": {
+    "title": "For the sake of his people",
+    "story": "All the tribes come to David: “We are your own flesh and blood.” After seven and a half years in Hebron, at thirty-seven, he is made king over the whole country. He takes Jerusalem, whose defenders had said that the blind and the lame could keep him out. He builds a house and takes even more wives. When the Philistines attack, he asks God twice, and twice he receives a different answer. God goes ahead of him.",
+    "main": "About twenty years lie between the oil on the shepherd boy’s head and this day. David understands why God has done it: not for David’s sake only, but “for the sake of His people Israel”. Power is lent to him so that others may be better off.",
+    "gospel": "“You will shepherd My people Israel.” When Jesus was born, the priests quoted words like these about the ruler from Bethlehem (Matthew 2:6). He is the shepherd-king who uses His power wholly for others: He laid down His life for the sheep. The blind and the lame, whom people mocked here, came to Him, and He healed them. Whoever comes to Him in trust is never turned away from His gate.",
+    "step": "Before a task you do every day, stop and ask God, “How today?”",
+    "prayer": "Lord, what I have comes from You, and it isn’t only for me. Show me for whom. I ask You again, although I think I know the way. Go before me. Thank You for Jesus, the good shepherd. Amen.",
+    "points": [
+     [
+      "The same enemy, another way",
+      "The first time God says, “Go.” The second time, against the same army in the same valley, He says, “Do not march straight up.” David could have used last time’s recipe. He asks again. We get used to our own successes and stop asking. God isn’t a formula."
+     ],
+     [
+      "Between the lines",
+      "The writer mentions the many wives without comment. The law had warned kings about exactly this (Deuteronomy 17:17), and we’ll see what comes out of that house. The Bible’s best king has a weak place already on his best day. It isn’t embarrassed to say so."
+     ]
+    ],
+    "ask": [
+     "For whose good has God given you what you have?",
+     "Where are you relying on last time’s recipe?"
+    ],
+    "v": [
+     [
+      10,
+      "And David became greater and greater, for the LORD God of Hosts was with him."
+     ],
+     [
+      12,
+      "And David realized that the LORD had established him as king over Israel and had exalted his kingdom for the sake of His people Israel."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Заради свого народу",
+    "story": "Усі племена приходять до Давида: «Ми кість твоя та тіло твоє». Після семи з половиною років у Хевроні, у тридцять сім, він стає царем над усім краєм. Він здобуває Єрусалим, захисники якого казали, що його не впустять навіть сліпі та криві. Він будує дім і бере ще більше жінок. Коли нападають филистимляни, він двічі питає Бога і двічі отримує різну відповідь. Бог іде попереду.",
+    "main": "Між олією на голові пастушка і цим днем близько двадцяти років. Давид розуміє, навіщо Бог це зробив: не лише заради Давида, а заради Свого народу Ізраїля. Владу йому позичено, щоб іншим стало краще.",
+    "gospel": "«Ти будеш пасти народа Мого, Ізраїля». Коли народився Ісус, священники навели подібні слова про володаря з Віфлеєму (Матвія 2:6). Він Цар-Пастир, Який усю Свою владу віддає для інших: Він поклав життя за овець. Сліпі й криві, з яких тут кепкували, приходили до Нього, і Він їх зціляв. Хто йде до Нього з довірою, того ніколи не проженуть від Його брами.",
+    "step": "Перед справою, яку ти робиш щодня, зупинися і запитай Бога: «А як сьогодні?»",
+    "prayer": "Господи, те, що я маю, від Тебе, і не тільки для мене. Покажи, для кого. Питаю Тебе знову, хоча мені здається, що дорогу я знаю. Іди попереду. Дякую за Ісуса, доброго Пастиря. Амінь.",
+    "points": [
+     [
+      "Той самий ворог, інша дорога",
+      "Першого разу Бог каже: «Виходь». Другого разу, проти того самого війська в тій самій долині, Він каже: «Не виходь, оточи їх». Давид міг скористатися минулим рецептом. А він питає знову. Ми звикаємо до власних успіхів і перестаємо питати. Бог — не формула."
+     ],
+     [
+      "Поміж рядками",
+      "Про багатьох жінок сказано без коментарів. Закон застерігав царів саме від цього (Повторення Закону 17:17), і ми ще побачимо, що вийде з того дому. Найкращий цар Біблії має слабке місце навіть у свій найкращий день. Біблія не соромиться про це сказати."
+     ]
+    ],
+    "ask": [
+     "Для чийого добра Бог дав тобі те, що ти маєш?",
+     "Де ти покладаєшся на минулий рецепт?"
+    ],
+    "v": [
+     [
+      10,
+      "І Давид ставав усе більшим, а Господь, Бог Саваот, був із ним."
+     ],
+     [
+      12,
+      "І пересвідчився Давид, що Господь поставив його міцно царем над Ізраїлем, і що Він підніс царство його ради народу Свого Ізраїля."
+     ]
+    ]
+   }
+  },
+  {
+   "c": 6,
+   "en": {
+    "title": "Dancing and dread",
+    "story": "David wants to bring the ark, the chest that stood for God’s presence, to Jerusalem. They put it on a cart. When the oxen stumble, Uzzah takes hold of the ark, and he dies. David is angry and afraid. Three months later he tries again, and this time men carry it, as God had said. David dances with all his might. His wife Michal sees it from the window and despises him.",
+    "main": "Fear and joy belong to the same God. The first time everything was beautiful, with music and thirty thousand people, and nobody had looked up what God wanted. The second time they carry it step by step, and the joy is greater.",
+    "gospel": "“How can the ark of the LORD ever come to me?” That is a good question for sinful people. The answer isn’t that God lowered His holiness. In Jesus He Himself came to us, and people could touch Him and were healed. He bore what would have killed us. Those who trust in Him may come near with reverence and with joy (Hebrews 12:28), and they may even dance.",
+    "step": "Put on a song of thanks today and sing along, even if somebody can hear you.",
+    "prayer": "Holy God, I am afraid of You, and You make me glad. Forgive me when I treat You carelessly. Thaw cold marriages and bitter hearts. Thank You that through Jesus I may come close. I want to be glad before You. Amen.",
+    "points": [
+     [
+      "Why Uzzah?",
+      "It troubles us, and it troubled David. God had said clearly that nobody may touch the ark and that Levites must carry it on poles (Numbers 4:15). A cart was how the Philistines had done it. Good intentions don’t make God harmless. The chapter isn’t about ordinary accidents. If someone dear to you died suddenly, don’t read a judgment out of this."
+     ],
+     [
+      "Michal at the window",
+      "She has been given away, taken back and never asked. Now she sees her husband happy in the street. Her words are bitter, and his answer isn’t gentle either. The Bible lets us see a marriage in which nobody listens to the other any more. The feast outside is loud, and inside it is cold."
+     ]
+    ],
+    "ask": [
+     "Do you know God more as someone to dance before or to tremble before?",
+     "Whose joy annoys you, and why?"
+    ],
+    "v": [
+     [
+      9,
+      "That day David feared the LORD and asked, “How can the ark of the LORD ever come to me?”"
+     ],
+     [
+      14,
+      "And David, wearing a linen ephod, danced with all his might before the LORD,"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Танець і страх",
+    "story": "Давид хоче перенести до Єрусалима ковчег, скриню, знак Божої присутності. Її ставлять на віз. Коли худоба спотикається, Узза хапається за ковчег і помирає. Давид гнівається і боїться. Через три місяці він пробує знову, і цього разу ковчег несуть люди, як велів Бог. Давид щосили танцює. Його дружина Мелхола бачить це з вікна і гордує ним.",
+    "main": "Страх і радість належать тому самому Богові. Першого разу все було гарно, з музикою і тридцятьма тисячами людей, і ніхто не поцікавився, чого хоче Бог. Другого разу несуть крок за кроком, і радість більша.",
+    "gospel": "«Як увійде до мене Господній ковчег?» Для грішних людей це добре запитання. Відповідь не в тому, що Бог поступився Своєю святістю. В Ісусі Він Сам прийшов до нас, і люди могли Його торкнутися й ставали здоровими. Він узяв на Себе те, що нас убило б. Хто Йому довіряється, той може наближатися з пошаною і з радістю (Євреїв 12:28), навіть танцювати.",
+    "step": "Увімкни сьогодні пісню подяки і підспівуй, навіть якщо хтось почує.",
+    "prayer": "Боже Святий, я боюся Тебе, і Ти даєш мені радість. Прости, коли я поводжуся з Тобою недбало. Зігрій холодні подружжя і гіркі серця. Дякую, що через Ісуса мені можна підійти близько. Хочу радіти перед Тобою. Амінь.",
+    "points": [
+     [
+      "Чому Узза?",
+      "Нас це непокоїть, непокоїло й Давида. Бог ясно сказав, що торкатися ковчега не можна і що нести його мають Левити на держаках (Числа 4:15). На возі його возили филистимляни. Добрі наміри не роблять Бога безпечним. Розділ не про звичайні нещасні випадки. Якщо твоя близька людина раптово померла, не вичитуй звідси вироку."
+     ],
+     [
+      "Мелхола біля вікна",
+      "Її віддали, забрали назад і жодного разу не спитали. Тепер вона бачить свого чоловіка щасливим на вулиці. Її слова гіркі, та й відповідь його нелагідна. Біблія показує подружжя, у якому вже ніхто нікого не слухає. Свято надворі гучне, а в домі холодно."
+     ]
+    ],
+    "ask": [
+     "Ти знаєш Бога більше як Того, перед Ким танцюють, чи як Того, перед Ким тремтять?",
+     "Чия радість тебе дратує, і чому?"
+    ],
+    "v": [
+     [
+      9,
+      "І Давид злякався Господа того дня та й сказав: Як увійде до мене Господній ковчег?"
+     ],
+     [
+      14,
+      "А Давид танцював перед Господнім лицем зо всієї сили. І Давид був оперезаний лляним ефодом."
+     ]
+    ]
+   }
+  },
+  {
+   "c": 7,
+   "en": {
+    "title": "God wants to build the house",
+    "story": "David lives in a palace and is ashamed that God’s ark is in a tent. He wants to build Him a house. The prophet Nathan likes the idea. But in the night God says: I have never asked for one. You won’t build Me a house, I will build one for you. He means a family. A son of David will build the temple, and David’s throne will stand for ever. David sits down before God and is amazed.",
+    "main": "This is one of the most important promises in the Old Testament. It is about more than Solomon. No ordinary king reigns for ever. From this night on Israel waits for a Son of David whose kingdom will not end.",
+    "gospel": "An angel said to Mary about Jesus, “The Lord God will give Him the throne of His father David, and He will reign over the house of Jacob forever” (Luke 1:32–33). God has kept part of it: the Son has come, died for sins and risen. The promise to David and to Israel stands, and Jesus will come again and reign. Already now, whoever submits to Him in trust belongs to a King whom nobody can depose.",
+    "step": "Sit down for five minutes today, do nothing, and say to God only: “Who am I, that You have brought me this far?”",
+    "prayer": "Lord GOD, who am I? You have brought me this far. Take my plans; You see further. Thank You for the Son of David, whose kingdom has no end. Rule over me, and come. Amen.",
+    "points": [
+     [
+      "A no that is bigger than a yes",
+      "David had meant it well, and God refuses. Many know this: a good plan, for God even, and the door stays shut. The no may not be a rejection. God had something in mind that David would never have thought of asking for."
+     ],
+     [
+      "“Who am I?”",
+      "David was used to asking what he could do for God. Now he sits still and lets himself be given something. God reminds him where he found him: behind the sheep. Sitting before God and being amazed is also prayer. It may be the best prayer of a busy person."
+     ]
+    ],
+    "ask": [
+     "Which “no” from God do you still not understand?",
+     "What do you want to do for God, and what does He want to give you?"
+    ],
+    "v": [
+     [
+      12,
+      "And when your days are fulfilled and you rest with your fathers, I will raise up your descendant after you, who will come from your own body, and I will establish his kingdom."
+     ],
+     [
+      13,
+      "He will build a house for My Name, and I will establish the throne of his kingdom forever."
+     ],
+     [
+      16,
+      "Your house and kingdom will endure forever before Me, and your throne will be established forever.”"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Дім хоче збудувати Бог",
+    "story": "Давид живе в палаці, і йому незручно, що Божий ковчег стоїть у наметі. Він хоче збудувати для Бога дім. Пророкові Натану ця думка подобається. Але вночі Бог каже: Я ніколи про це не просив. Не ти збудуєш Мені дім, а Я тобі. Ідеться про родину. Син Давида збудує храм, а престол Давидів стоятиме вічно. Давид сідає перед Богом і дивується.",
+    "main": "Це одна з найважливіших обіцянок Старого Заповіту. Вона більша за Соломона. Жоден звичайний цар не царює вічно. Від тієї ночі Ізраїль чекає на Сина Давидового, чиє царство не скінчиться.",
+    "gospel": "Ангол сказав Марії про Ісуса, що Господь Бог дасть Йому престол Його батька Давида і що Він повік царюватиме в домі Якова (Луки 1:32–33). Частину Бог уже виконав: Син прийшов, помер за гріхи й воскрес. Обіцянка Давидові й Ізраїлеві лишається в силі, і Ісус прийде знову і царюватиме. А вже тепер кожен, хто з довірою Йому підкоряється, належить Цареві, Якого ніхто не скине.",
+    "step": "Сядь сьогодні на п’ять хвилин, нічого не роби і скажи Богові тільки одне: «Хто я, що Ти привів мене аж сюди?»",
+    "prayer": "Господи Боже, хто я? Ти привів мене аж сюди. Візьми мої плани, Ти бачиш далі. Дякую за Сина Давидового, чиєму царству немає кінця. Царюй наді мною і прийди. Амінь.",
+    "points": [
+     [
+      "«Ні», більше за «так»",
+      "Давид хотів добра, а Бог відмовляє. Це знають багато хто: добрий план, навіть для Бога, а двері зачинені. Таке «ні» не обов’язково означає, що тебе відкинуто. Бог мав на думці те, про що Давид ніколи б не додумався попросити."
+     ],
+     [
+      "«Хто я?»",
+      "Давид звик питати, що він може зробити для Бога. Тепер він сидить тихо і дозволяє, щоб давали йому. Бог нагадує, де Він його знайшов: за отарою. Сидіти перед Богом і дивуватися — теж молитва. Для зайнятої людини, може, найкраща."
+     ]
+    ],
+    "ask": [
+     "Якого Божого «ні» ти досі не розумієш?",
+     "Що ти хочеш зробити для Бога, і що Він хоче дати тобі?"
+    ],
+    "v": [
+     [
+      12,
+      "Коли виповняться твої дні, і ти ляжеш із своїми батьками, то Я поставлю по тобі насіння твоє, що вийде з утроби твоєї, і зміцню його царство."
+     ],
+     [
+      13,
+      "Він збудує дім для Ймення Мого, а Я зміцню престола його царства навіки."
+     ],
+     [
+      16,
+      "І буде певним твій дім та царство твоє аж навіки перед тобою. Престол твій буде міцно стояти аж навіки!"
+     ]
+    ]
+   }
+  },
+  {
+   "c": 8,
+   "en": {
+    "title": "Victories, and what they are for",
+    "story": "David defeats the Philistines, Moab, Aram and Edom. The old promise that Israel would have rest from its enemies begins to come true. The list is long and in one place terrible: of the captured Moabites two out of three are killed. David brings gold and silver, his share of the victories, to God. At the end stands what a king is for: “He administered justice and righteousness for all his people.”",
+    "main": "Twice the writer says the same sentence: “The LORD made David victorious wherever he went.” This isn’t advertising for David. It tells the reader whom he has to thank. And the aim isn’t the map with the conquered countries. It is a land in which people receive justice.",
+    "gospel": "David’s justice had limits, as we have seen. The Son promised to him will judge with perfect righteousness, and His peace will have no end (Isaiah 9:7). He brings God no captured gold. He offered Himself. At His cross justice and mercy meet, so that God can be just and still declare righteous everyone who has faith in Jesus. Under this King you can begin to live now.",
+    "step": "Do one small thing correctly today that nobody checks: a bill, a promise, a form.",
+    "prayer": "Lord, every victory comes from You. Keep me from being proud, and keep the strong from being cruel. Give our land honest judges and clean records. Come, just King, and let Your peace have no end. Amen.",
+    "points": [
+     [
+      "What we can’t explain",
+      "Why David was so harsh to Moab, the land of his great-grandmother Ruth, we aren’t told. The Bible reports it and doesn’t praise it. We should not make a virtue of it. God’s help for a king doesn’t mean that everything he did was good. And nobody may use these verses for the treatment of prisoners today."
+     ],
+     [
+      "The last lines",
+      "After the battles come names of officials: a secretary, a man who keeps records, priests, a head of the guard. It sounds dull. But whoever has lived under lawlessness knows what it is worth when somebody keeps honest records and a court can be trusted."
+     ]
+    ],
+    "ask": [
+     "Whom do you thank when something succeeds?",
+     "Where in your surroundings is someone waiting for justice?"
+    ],
+    "v": [
+     [
+      6,
+      "Then he placed garrisons in Aram of Damascus, and the Arameans became subject to David and brought him tribute. So the LORD made David victorious wherever he went."
+     ],
+     [
+      15,
+      "Thus David reigned over all Israel and administered justice and righteousness for all his people:"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Перемоги і для чого вони",
+    "story": "Давид перемагає филистимлян, Моав, Арам і Едом. Починає збуватися давня обіцянка, що Ізраїль матиме спокій від ворогів. Список довгий, а в одному місці страшний: із полонених моавітян убивають двох із трьох. Золото і срібло, здобуте в перемогах, Давид віддає Богові. А наприкінці сказано, для чого потрібен цар: «І чинив Давид суд та справедливість для всього народу свого».",
+    "main": "Двічі повторено те саме: Господь допомагав Давидові в усьому, де він ходив. Це не реклама Давида. Так читачеві кажуть, кому дякувати. І мета тут не карта зі здобутими країнами. Мета — край, у якому люди знаходять справедливість.",
+    "gospel": "Давидова справедливість мала межі, і ми це бачили. Обіцяний йому Син судитиме з досконалою правдою, і мирові Його не буде кінця (Ісаї 9:7). Він не приносить Богові здобутого золота. Він приніс Себе. На Його хресті зустрілися справедливість і милосердя, тож Бог лишається справедливим і водночас виправдовує кожного, хто вірить в Ісуса. Під рукою цього Царя можна почати жити вже тепер.",
+    "step": "Зроби сьогодні чесно одну дрібницю, якої ніхто не перевірить: рахунок, обіцянку, бланк.",
+    "prayer": "Господи, кожна перемога від Тебе. Вбережи мене від гордощів, а сильних від жорстокості. Дай нашому краєві чесних суддів і чисті документи. Прийди, справедливий Царю, і нехай Твоєму мирові не буде кінця. Амінь.",
+    "points": [
+     [
+      "Чого ми не можемо пояснити",
+      "Чому Давид повівся так жорстоко з Моавом, краєм своєї прабабусі Рути, ми не знаємо. Біблія про це повідомляє, але не хвалить. Не робімо з цього чесноти. Божа допомога цареві не означає, що все, зроблене ним, було добрим. І ніхто не має права виправдовувати цими віршами поводження з полоненими сьогодні."
+     ],
+     [
+      "Останні рядки",
+      "Після битв ідуть імена урядовців: писар, канцлер, священники, начальник сторожі. Звучить нудно. Але хто жив серед беззаконня, той знає, чого варті чесні записи і суд, якому можна вірити."
+     ]
+    ],
+    "ask": [
+     "Кому ти дякуєш, коли щось вдається?",
+     "Хто поруч із тобою чекає на справедливість?"
+    ],
+    "v": [
+     [
+      6,
+      "І настановив Давид залоги в дамаському Арамі, і став Арам для Давида за рабів, що приносили данину йому, а Господь допомагав Давидові в усьому, де він ходив."
+     ],
+     [
+      15,
+      "І царював Давид над усім Ізраїлем, і чинив Давид суд та справедливість для всього народу свого."
+     ]
+    ]
+   }
+  }
+ ]
+}
