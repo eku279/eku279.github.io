@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="uk" data-lang="uk" translate="no">
+<head>
+<meta charset="utf-8">
+<title>Папка доказів</title>
+<meta name="claude:search" content="A free Ukrainian page that helps a family prepare property and home claims for the Register of Damage for Ukraine: which claims fit, what happened, evidence files with checks, amounts and a finished folder. Looks like a manila paper folder with tabs. Also known as an evidence folder or damage claim checklist.">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Безкоштовна сторінка, яка допомагає зібрати докази для заяви до Реєстру збитків: яку заяву подавати, які документи знайти, як порахувати суму.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<style>
+:root{color-scheme:light dark;--desk:light-dark(#e6c27c,#4a3718);--desk2:light-dark(#d3a957,#36270f);--dink:light-dark(#2a1f0c,#fbeed2);--bg:light-dark(#fff,#1b1711);--ink:light-dark(#231d12,#f4ecdc);--pen:light-dark(#1a3fc4,#a9bcff);--fill:light-dark(#1a3fc4,#3452cc);--soft:light-dark(#f7efdf,#2a2319);--line:light-dark(#a8925f,#7d6a45);--bad:light-dark(#a3210f,#ffb09f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance}h2{font-size:clamp(24px,4vw,32px)}h3{font-size:19px}
+p{margin:8px 0 0;max-width:68ch}a{color:var(--pen)}ul{padding-left:22px;margin:8px 0}
+.band{padding:clamp(22px,3.4vw,44px) max(5vw,16px)}.in{max-width:1080px;margin:auto}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--pen);outline-offset:2px}
+html:not([data-lang=en]) e-n,html[data-lang=en] u-a,[hidden]{display:none!important}
+.main{border:0;border-radius:8px;background:var(--fill);color:#fff;font-weight:650;padding:10px 20px;min-height:52px}
+.sec,label.sec{border:1.5px solid var(--line);border-radius:8px;background:none;padding:8px 16px;font-weight:500}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--desk2);color:var(--dink);padding-bottom:0!important}
+.top{display:flex;gap:16px;justify-content:space-between;align-items:start}
+h1{font-size:clamp(32px,5.4vw,50px);font-weight:750;letter-spacing:-.01em}
+header p{font-size:18px}header .draft{border:1.5px dashed;border-radius:8px;padding:8px 14px;font-size:16px;margin-top:14px}
+.plain{background:none;border:0;border-bottom:1.5px solid;padding:0 2px;font-size:16px;flex:none}
+.tabs{display:flex;gap:4px;margin-top:24px}
+.tabs button{border:0;border-radius:10px 10px 0 0;padding:8px 18px;background:light-dark(#dcb669,#403014);color:inherit;font-weight:600}
+.tabs [aria-selected=true]{background:var(--desk);box-shadow:0 -3px 0 var(--pen)}
+.folder{background:var(--desk);padding-block:14px clamp(24px,4vw,48px)}
+.sheet{background:var(--bg);border-radius:4px;box-shadow:0 2px 0 rgba(60,40,0,.25),0 14px 30px rgba(60,40,0,.22);padding:clamp(18px,3.6vw,40px)}
+@media(max-width:720px){.tabs{flex-wrap:wrap;gap:6px;padding-bottom:12px}.tabs button{border-radius:8px;padding:6px 12px;font-size:16px}.folder{padding-inline:10px}}
+</style>
+<header class="band"><div class="in">
+<div class="top"><h1><u-a>Папка доказів</u-a><e-n>Evidence folder</e-n></h1><button class="plain" id="lang" type="button">English</button></div>
+<p><u-a>Війна пошкодила або забрала ваш дім? Тут можна спокійно підготувати заяву до міжнародного Реєстру збитків: зрозуміти, які заяви подавати, зібрати докази й порахувати суму.</u-a><e-n>Did the war damage or take your home? Prepare here, at your own pace, for a claim to the international Register of Damage: see which claims to file, gather the evidence and work out the amount.</e-n></p>
+<p><b><u-a>Усе залишається на вашому пристрої. Сторінка нічого не надсилає і не зберігає.</u-a><e-n>Everything stays on your device. The page sends nothing and saves nothing.</e-n></b></p>
+<p class="draft"><u-a><b>Це чернетка.</b> Її ще не перевірили юрист і редактор, для якого українська рідна. Важливе звіряйте з порталом Дія.</u-a><e-n><b>This is a draft.</b> A lawyer and a native Ukrainian editor haven't checked it yet. Check anything important on the Diia portal.</e-n></p>
+<div class="tabs" role="tablist" id="tabs"></div>
+</div></header>
+
+<style>
+.q{margin:22px 0 0}.q>b{display:block;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips button{border:1.5px solid var(--line);border-radius:8px;background:var(--bg);padding:8px 14px;text-align:left;line-height:1.35}
+.chips [aria-pressed=true]{background:var(--fill);border-color:var(--fill);color:#fff}
+.note{background:var(--soft);border-radius:8px;padding:12px 16px;margin-top:16px;max-width:none}
+.note p:first-child{margin:0}
+.warn{border:2px solid var(--bad)}
+.res{margin-top:28px;border-top:2px solid var(--ink);padding-top:20px}
+.cat{display:grid;grid-template-columns:72px minmax(0,1fr);gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.cat>b{font-size:22px;color:var(--pen)}.cat p{margin:4px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:4px 18px;margin-top:14px;align-items:end}
+label,.lab{display:block;font-weight:600;font-size:16px;margin-top:12px}label small,small{font-weight:400;font-size:15px;display:block}
+input:not([type=file]):not([type=checkbox]),textarea,select{display:block;width:100%;margin-top:5px;padding:9px 12px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);min-height:46px;font-weight:400}
+textarea{min-height:96px;resize:vertical}
+.g{margin-top:28px;border-top:2px solid var(--ink);padding-top:16px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.tri{display:flex}.tri button{border:1.5px solid var(--line);background:var(--bg);padding:4px 12px;font-size:15px;margin-left:-1.5px}
+.tri button:first-child{border-radius:8px 0 0 8px}.tri button:last-child{border-radius:0 8px 8px 0}
+.tri [aria-pressed=true]{background:var(--fill);color:#fff;border-color:var(--fill)}
+@media(max-width:640px){.item{grid-template-columns:minmax(0,1fr)}.tri button{flex:1}}
+.pick{display:inline-flex;align-items:center;margin-top:14px;min-height:48px;cursor:pointer}.pick input{position:absolute;opacity:0;width:1px;height:1px}.pick:focus-within{outline:3px solid var(--pen);outline-offset:2px}
+.file{background:var(--soft);border-radius:8px;padding:12px 14px;margin-top:10px}.file b{overflow-wrap:anywhere}
+.file ul{margin:4px 0;font-size:16px}.bad{color:var(--bad);font-weight:600}
+.row{display:grid;grid-template-columns:minmax(0,2.4fr) minmax(0,.7fr) minmax(0,1.1fr) minmax(0,1.6fr) 44px;gap:0 10px;align-items:end;border-bottom:1px solid var(--line);padding:4px 0 12px}
+.row label{font-size:15px;margin-top:8px}.row .wide{grid-column:1/-2}.del{border:0;background:none;font-size:24px;color:var(--bad);padding:0;width:44px}
+@media(max-width:720px){.row{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 44px}.row .nm{grid-column:1/-1}.row .bs{grid-column:1/3}.row .wide{grid-column:1/-1}}
+.sum{font-size:22px;font-weight:700;margin-top:14px;font-variant-numeric:tabular-nums}
+.nav{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;align-items:center}
+.todo li{margin:6px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:16px/1.5 inherit;font-family:inherit;margin:8px 0;max-width:none}
+footer{background:var(--desk2);color:var(--dink)}footer a{color:inherit}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:8px;max-width:90vw}
+#print{display:none}
+@media print{body>*:not(#print){display:none!important}#print{display:block;color:#000}body{background:#fff}@page{margin:16mm}}
+</style>
+<main class="folder band"><div class="in"><div class="sheet" id="sheet" tabindex="-1"></div></div></main>
+
+<footer class="band"><div class="in">
+<p><u-a>Це неофіційна волонтерська сторінка. Вона не пов'язана з Реєстром збитків чи Дією і не є юридичною консультацією. Правила звірено з офіційними формами 26 грудня 2026 року; якщо вони відрізняються, правильні ті, що на порталі.</u-a><e-n>This is an unofficial volunteer page. It isn't connected with the Register of Damage or Diia and isn't legal advice. The rules were checked against the official forms on 26 December 2026; if they differ, go by the portal.</e-n></p>
+<p id="src"></p>
+<p><u-a>Відкритий код, ліцензія MIT, © 2026 Edison Wu.</u-a><e-n>Open source, MIT licence, © 2026 Edison Wu.</e-n> <a href="https://github.com/eku279/eku279.github.io/tree/main/dokazy" target="_blank" rel="noopener noreferrer"><u-a>Код і правила</u-a><e-n>Code and rules</e-n></a> · <a href="https://github.com/eku279/eku279.github.io/issues" target="_blank" rel="noopener noreferrer"><u-a>Повідомити про помилку</u-a><e-n>Report a mistake</e-n></a> <u-a>(повідомлення бачать усі, не пишіть там особистих даних)</u-a><e-n>(everyone can see reports, so leave out personal details)</e-n></p>
+</div></footer>
+<div id="toast" role="status" hidden></div>
+<div id="print"></div>
+
+<script type="application/json" id="rules">/*RULES*/</script>
+<script>
+{
+const R=JSON.parse(document.getElementById('rules').textContent),$=i=>document.getElementById(i);
+const en=()=>document.documentElement.dataset.lang==='en',T=(u,e)=>en()?e:u,P=a=>en()?a[1]:a[0];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>(Math.round(n*100)/100).toLocaleString('uk-UA',{maximumFractionDigits:2})+' грн';
+const parse=s=>{let t=String(s??'').replace(/[\s\u00a0\u202f']/g,'').replace(/(грн|₴)\.?$/i,'');if(/^[1-9]\d{0,2}([.,]\d{3})+$/.test(t))t=t.replace(/[.,]/g,'');t=t.replace(',','.');return /^\d+(\.\d+)?$/.test(t)?+t:NaN}; /* 14.500 and 14,500 are 14 500 */
+const num=s=>parse(s)||0,wrong=s=>!!String(s??'').trim()&&isNaN(parse(s));
+const fresh=()=>({v:1,step:0,q:{state:[]},f:{},ev:{},sums:[],sample:false});
+let S=fresh(),F={},dirty=false,id=1;
+
+const Q=[
+['when',['Коли це сталося?','When did it happen?'],[['yes','24 лютого 2022 року або пізніше','On or after 24 February 2022'],['no','Раніше','Earlier']]],
+['kind',['Про яке майно йдеться?','What property is this about?'],[['res','Квартира, будинок, кімната','Flat, house, room'],['non','Гараж, господарська будівля, інше приміщення','Garage, outbuilding, other premises'],['land','Земельна ділянка','Plot of land']]],
+['own',['Ви власник або співвласник?','Are you the owner or a co-owner?'],[['yes','Так','Yes'],['no','Ні','No']]],
+['state',['Що сталося з майном? Можна вибрати кілька.','What happened to it? You can choose several.'],[['dmg','Пошкоджене або знищене','Damaged or destroyed'],['util','Стало непридатним, бо зникли світло, тепло, вода чи каналізація','Unusable because electricity, heating, water or sewerage was lost'],['occ','Воно на окупованій території, доступу немає','It is in occupied territory and out of reach']],1],
+['home',['Чи втратили ви через це свій дім, хоча б на певний час?','Did you lose your home because of this, even for a time?'],[['yes','Так, я там жив або жила','Yes, I lived there'],['no','Ні','No']]],
+['moved',['Чи довелося вам переїхати через війну?','Did the war force you to move?'],[['no','Ні','No'],['in','Так, у межах України','Yes, within Ukraine'],['out','Так, за кордон','Yes, abroad']]],
+['valu',['Чи втратили ви авто або дуже цінні, рідкісні речі?','Did you lose a vehicle or very valuable, rare items?'],[['yes','Так','Yes'],['no','Ні','No']]]
+];
+const STEPS=[['Які заяви','Which claims'],['Що сталося','What happened'],['Докази','Evidence'],['Сума','Amount'],['Готова папка','Finished folder']];
+const BASIS=[['receipt','чек або договір','receipt or contract'],['estimate','кошторис чи оцінка','estimate or valuation'],['market','ціна подібної речі зараз','price of a similar item now'],['memory','приблизно, з пам\'яті','roughly, from memory']];
+const ITEMS=[['Кухня','Kitchen',['Холодильник','Плита','Мікрохвильова піч','Посуд','Кухонні меблі','Стіл і стільці']],['Кімнати','Rooms',['Диван','Ліжко з матрацом','Шафа','Телевізор','Комп\'ютер','Килим','Книги']],['Ванна й побут','Bathroom and household',['Пральна машина','Бойлер','Пилосос','Праска']],['Одяг і діти','Clothes and children',['Зимовий одяг і взуття','Літній одяг і взуття','Дитячі речі','Коляска','Іграшки']],['Інше','Other',['Інструменти','Велосипед','Ліки й медичні прилади']]];
+const BLD=()=>cats().includes('A3.2')&&!cats().includes('A3.1')?'A3.2':'A3.1';
+const SECS=[
+['fix',()=>BLD(),['Ремонт або вартість знищеного майна','Repair, or the value of what was destroyed'],['Якщо майно пошкоджене, запишіть ремонт. Якщо знищене, запишіть його вартість.','If it was damaged, list the repairs. If it was destroyed, enter its value.'],['Вікна','Двері','Дах','Стіни й стеля','Підлога','Електрика','Опалення','Вартість знищеного майна']],
+['val',()=>'A3.6',['Вартість майна, до якого немає доступу','Value of the property you can\'t reach'],['Беріть вартість до 24 лютого 2022 року.','Use its value before 24 February 2022.'],['Вартість майна до 24.02.2022']],
+['things',()=>'A3.3',['Звичайні особисті речі','Ordinary belongings'],['Пройдіться подумки кімнатами. Дуже цінні речі й авто сюди не записуйте: для них є категорія A3.7.','Walk through the rooms in your mind. Leave out very valuable items and vehicles: they belong in category A3.7.'],null],
+['move',()=>'A3.3',['Переїзд','Moving'],['',''],['Перевезення речей','Пальне','Квитки']],
+['rent',()=>'A3.3',['Нове житло','New housing'],['Для оренди в полі «Кількість» запишіть, скільки місяців ви платили. Якщо витрати спільні для родини, домовтеся, хто їх заявить, щоб не вказати їх двічі.','For rent, put the number of months you paid in the "Quantity" field. If the family shared these costs, agree who will claim them so they aren\'t counted twice.'],['Оренда (місяців)','Комунальні платежі (місяців)','Послуги рієлтора']]
+];
+
+function cats(){const q=S.q,r=[];if(q.when!=='yes')return r;const d=q.state.includes('dmg')||q.state.includes('util'),o=q.state.includes('occ');
+ if(q.own==='yes'){if(d&&q.kind==='res')r.push('A3.1');if(d&&q.kind==='non')r.push('A3.2');if(o)r.push('A3.6')}
+ if(q.kind==='res'&&q.home==='yes')r.push('A3.3');
+ if(q.moved==='in')r.push('A1.1');if(q.moved==='out')r.push('A1.2');if(q.valu==='yes')r.push('A3.7');return r}
+const prep=()=>cats().filter(c=>R.categories[c].prepare);
+const groups=()=>R.evidence.filter(g=>g.cats.some(c=>prep().includes(c)));
+const secs=()=>SECS.filter(s=>prep().includes(s[1]()));
+const rows=s=>S.sums.filter(x=>x.s===s),tot=x=>num(String(x.n??'').trim()||'1')*num(x.p);
+const catSum=c=>S.sums.filter(x=>{const s=SECS.find(z=>z[0]===x.s);return s&&s[1]()===c}).reduce((a,x)=>a+tot(x),0);
+
+const fld=(k,u,e,o={})=>`<label for="f_${k}">${T(u,e)}${o.h?`<small>${T(...o.h)}</small>`:''}${o.area?`<textarea id="f_${k}" data-f="${k}">${esc(S.f[k])}</textarea>`:o.sel?`<select id="f_${k}" data-f="${k}"><option value=""></option>${o.sel.map(x=>`<option value="${x[0]}"${S.f[k]===x[0]?' selected':''}>${T(x[1],x[2])}</option>`).join('')}</select>`:`<input id="f_${k}" data-f="${k}" type="${o.type||'text'}"${o.type==='date'?' max="'+today()+'"':''}${o.num?' inputmode="decimal"':''} autocomplete="off" value="${esc(S.f[k])}">`}</label>`;
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const ua=d=>/^\d{4}-\d\d-\d\d$/.test(d||'')?d.split('-').reverse().join('.'):'';
+const next=(u,e)=>`<div class="nav"><button class="main" type="button" data-go="${S.step+1}">${T(u,e)}</button></div>`;
+const EVT=[['shell','Обстріл або вибух','Shelling or explosion'],['fire','Пожежа через обстріл','Fire caused by shelling'],['flood','Затоплення','Flooding'],['occ','Окупація','Occupation'],['util','Зникли світло, тепло, вода чи каналізація','Loss of utilities'],['other','Інше','Other']];
+const LEGAL=[['own','власник або співвласник','owner or co-owner'],['rent','за договором оренди','under a lease'],['fam','у родичів','with relatives'],['other','інше','other']];
+const need=()=>`<h2>${P(STEPS[S.step])}</h2><p>${T('Спершу дайте відповіді на першій вкладці: від них залежить, що збирати.','First answer the questions on the first tab: they decide what to collect.')}</p><div class="nav"><button class="main" type="button" data-go="0">${T('До запитань','Go to the questions')}</button></div>`;
+
+const V=[
+()=>{const c=cats(),q=S.q,all=q.when&&q.kind&&q.own&&q.state.length&&q.home;
+ return `<h2>${T('Які заяви вам подавати?','Which claims should you file?')}</h2>
+<p>${T('Одна папка потрібна для однієї людини й одного об\'єкта. Для іншого майна чи іншого члена сім\'ї зробіть окрему.','One folder is for one person and one property. Make another for other property or another family member.')}</p>
+<div class="note warn"><p><b>${T('Ви зараз на окупованій території?','Are you in occupied territory now?')}</b> ${T('Не заповнюйте цю сторінку й не тримайте таких файлів на телефоні: під час перевірки це небезпечно. Заяву можна подати пізніше: зараз граничного строку немає.','Don\'t fill in this page or keep such files on your phone: it is dangerous if the phone is searched. You can file later: at present there is no deadline.')}</p></div>
+${Q.map(([k,t,o,m])=>`<div class="q" role="group" aria-labelledby="q_${k}"><b id="q_${k}">${P(t)}</b><div class="chips">${o.map(x=>`<button type="button" data-q="${k}" data-v="${x[0]}"${m?' data-m="1"':''} aria-pressed="${m?q[k].includes(x[0]):q[k]===x[0]}">${T(x[1],x[2])}</button>`).join('')}</div></div>`).join('')}
+<div class="res" aria-live="polite">${q.when==='no'?`<h3>${T('Реєстр не приймає заяв про події до 24 лютого 2022 року','The Register doesn\'t accept claims about events before 24 February 2022')}</h3><p>${T('Порадьтеся з безоплатною правничою допомогою про інші можливості.','Ask free legal aid about other options.')}</p>`
+:c.length?`<h3>${T('За вашими відповідями підходять такі заяви','Based on your answers, these claims fit')}</h3>${c.map(x=>{const k=R.categories[x];return `<div class="cat"><b>${x}</b><div><h3>${P(k.name)}</h3><p>${P(k.who)}</p><a href="${k.url}" target="_blank" rel="noopener noreferrer">${T('Офіційне пояснення','Official explanation')}</a></div></div>`}).join('')}`
+:all?`<h3>${T('За цими відповідями жодна заява про майно чи житло не підходить','With these answers, no property or home claim fits')}</h3><p>${T('Перевірте відповіді або перегляньте повний список категорій.','Check your answers or see the full list of categories.')} <a href="${R.forms}" target="_blank" rel="noopener noreferrer">${T('Усі категорії','All categories')}</a></p>`
+:`<p>${T('Дайте відповіді вище, і тут з\'явиться список заяв.','Answer above and the list of claims will appear here.')}</p>`}
+${q.kind==='land'?`<div class="note"><p>${T('Станом на березень 2026 року заяв про пошкоджені земельні ділянки (A3.2) портал ще не приймав. Перевірте, чи це змінилося. Якщо ділянка на окупованій території, спитайте в безоплатній правничій допомозі, чи підходить для неї заява A3.6. Документи збережіть.','As of March 2026 the portal did not yet accept claims for damaged plots of land (A3.2). Check whether that has changed. If the plot is in occupied territory, ask free legal aid whether claim A3.6 covers it. Keep your documents.')}</p></div>`:''}</div>
+<div class="note"><p><b>${T('Загибель близької людини, поранення, полон, катування','Death of a loved one, injury, captivity, torture')}</b><br>${T('Для цього є окремі заяви. Не записуйте такого тут: подивіться офіційний список і зверніться по безоплатну правничу допомогу.','There are separate claims for these. Don\'t write about them here: see the official list and contact free legal aid.')} <a href="${R.forms}" target="_blank" rel="noopener noreferrer">${T('Список категорій','List of categories')}</a> · <a href="${R.legal_aid}" target="_blank" rel="noopener noreferrer">${T('Правнича допомога','Legal aid')}</a></p></div>
+<div class="note"><p><b>${T('Власник помер? Подаєте за дитину чи підопічного? Маєте громадянство РФ?','Has the owner died? Filing for a child or someone in your care? Do you hold Russian citizenship?')}</b><br>${T('Для цих випадків є окремі правила. За дитину подає її представник. Заяву громадянина РФ приймуть, тільки якщо він доведе, що має ще й інше громадянство. Спершу порадьтеся з безоплатною правничою допомогою.','These cases have their own rules. A representative files for a child. A claim by a Russian citizen is accepted only if they prove they also hold another citizenship. Ask free legal aid first.')} <a href="${R.legal_aid}" target="_blank" rel="noopener noreferrer">${T('Правнича допомога','Legal aid')}</a></p></div>
+${prep().length?next('Далі: що сталося','Next: what happened'):''}`},
+()=>{if(!prep().length)return need();const c=prep(),o=c.some(x=>x!=='A3.3'),h=c.includes('A3.3');return `<h2>${T('Що сталося','What happened')}</h2>
+<p>${T('Пишіть тільки те, що знаєте напевно. Чого не знаєте, залиште порожнім. ПІБ, паспорт і податковий номер тут не потрібні: їх питає портал.','Write only what you know for certain. Leave blank what you don\'t. Name, passport and tax number aren\'t needed here: the portal asks for them.')}</p>
+<div class="grid">${fld('addr','Адреса майна','Address of the property')}${fld('area','Площа, м²','Area, m²',{num:1})}${S.q.kind==='non'?fld('use','Для чого використовували','What it was used for'):''}${S.q.kind==='res'?fld('rooms','Скільки кімнат','Number of rooms',{num:1})+fld('floor','Поверх','Floor',{num:1}):''}
+${o?fld('since','Коли майно стало вашим','When it became yours',{type:'date'})+fld('share','Ваша частка, якщо майно спільне','Your share, if co-owned')+fld('coown','Інші співвласники та їхні частки','Other co-owners and their shares')+fld('reg','Чи є право в Державному реєстрі прав?','Is ownership in the State Register?',{sel:[['yes','Так','Yes'],['no','Ні','No'],['ref','Подавали, але відмовили','Applied, but refused']]}):''}
+${h?fld('lived','Відколи ви там жили','Living there since',{type:'date'})+fld('legal','На якій підставі жили','On what basis you lived there',{sel:LEGAL})+fld('with','Хто жив разом з вами','Who lived with you')+fld('prop','Чи були там зареєстровані?','Were you registered there?',{sel:[['yes','Так','Yes'],['no','Ні','No']]})+fld('newaddr','Куди переїхали','Where you moved'):''}</div>
+<div class="g"><h3>${T('Подія','The event')}</h3><div class="grid">${fld('type','Що це було','What it was',{sel:EVT})}${fld('date','Дата','Date',{type:'date'})}${fld('datenote','Якщо точної дати не знаєте','If you don\'t know the exact date',{h:['наприклад: між 5 і 12 березня 2022 року','for example: between 5 and 12 March 2022']})}</div>
+${fld('what','Що сталося?','What happened?',{area:1,h:['Коли, куди влучило або як ви втратили доступ, хто це бачив.','When, what was hit or how you lost access, who saw it.']})}
+${fld('harm','Що саме пошкоджено, знищено або втрачено?','What exactly was damaged, destroyed or lost?',{area:1,h:['Пройдіться кімнатами: дах, стіни, вікна, двері, труби, електрика.','Go room by room: roof, walls, windows, doors, pipes, wiring.']})}
+${fld('after','Що було далі?','What happened next?',{area:1,h:['Кого викликали, куди зверталися, чи ремонтували, куди переїхали.','Whom you called, where you applied, whether you repaired, where you moved.']})}</div>
+<div class="g"><h3>${T('Звернення до держави','What you filed with the state')}</h3><p>${T('Подавали на «єВідновлення»? До Реєстру збитків теж можна, тільки вкажіть це в заяві.','Applied to eRecovery? You can still file with the Register of Damage; just say so in the claim.')}</p><div class="grid">${fld('rpzm','Номер у Реєстрі пошкодженого та знищеного майна','Number in the Register of Damaged and Destroyed Property')}${fld('act','Акт обстеження: номер і дата','Inspection report: number and date')}${fld('comp','Призначена компенсація, грн','Compensation awarded, UAH',{num:1})}${fld('compgot','З неї вже отримано, грн','Of that, already received, UAH',{num:1})}${fld('crim','Номер кримінального провадження','Criminal case number')}</div></div>${next('Далі: докази','Next: evidence')}`},
+()=>{if(!prep().length)return need();return `<h2>${T('Докази','Evidence')}</h2><p>${T('Для заяв про майно й житло обов\'язкового переліку доказів немає. Позначте, що маєте і що ще можна дістати. Не чекайте ідеального набору документів.','Property and home claims have no mandatory list of evidence. Mark what you have and what you can still get. Don\'t wait for a perfect set of documents.')}</p>
+<div class="note"><p>${T('Додані файли сторінка тільки перевіряє й складає в папку. Самі файли вона не змінює: дата зйомки та місце залишаються.','The page only checks the files you add and sorts them into the folder. It doesn\'t change them: the date and place of the photo stay in.')}</p></div>
+${groups().map(g=>`<section class="g"><h3>${P(g.title)}</h3><small>${T('Для заяв','For claims')}: ${g.cats.filter(c=>prep().includes(c)).join(', ')}</small>
+${g.items.map((t,i)=>{const k=g.id+i;return `<div class="item"><span>${P(t)}</span><div class="tri" role="group">${[['have','Маю','Have it'],['get','Дістану','Will get'],['no','Немає','None']].map(x=>`<button type="button" data-ev="${k}" data-v="${x[0]}" aria-pressed="${S.ev[k]===x[0]}">${T(x[1],x[2])}</button>`).join('')}</div></div>`}).join('')}
+<p>${P(g.tip)}</p><label class="sec pick">${T('Додати файли','Add files')}<input type="file" multiple data-g="${g.id}" id="file_${g.id}"></label>
+${(F[g.id]||[]).map(fileCard).join('')}</section>`).join('')}
+<div class="g"><h3>${T('Свідчення сусіда','A neighbour\'s statement')}</h3><p>${T('Роздрукуйте зразок. Людина має написати сама й тільки те, що бачила або знає.','Print the sample. The person should write it themselves, and only what they saw or know.')}</p><button class="sec" type="button" data-do="witness">${T('Роздрукувати зразок','Print the sample')}</button></div>${next('Далі: сума','Next: amount')}`},
+()=>{if(!prep().length)return need();return `<h2>${T('Орієнтовна сума','Approximate amount')}</h2><p>${T('У заяві треба вказати приблизну суму й коротко пояснити, як ви її порахували. Точність до гривні не потрібна, але напишіть, звідки взялася кожна цифра.','The claim asks for an approximate amount and a short explanation of how you worked it out. It needn\'t be exact, but each figure needs a reason.')}</p>
+${secs().map(([k,c,t,h,sug])=>`<section class="g"><h3>${P(t)} <span style="font-weight:400">· ${c()}</span></h3>${h[0]?`<p>${P(h)}</p>`:''}
+${sug?`<div class="chips">${sug.map(x=>`<button type="button" data-add="${k}" data-n="${esc(x)}">+ ${esc(x)}</button>`).join('')}</div>`:ITEMS.map(g=>`<div class="lab">${T(g[0],g[1])}</div><div class="chips">${g[2].map(x=>`<button type="button" data-add="${k}" data-n="${esc(x)}">+ ${esc(x)}</button>`).join('')}</div>`).join('')}
+<div>${rows(k).map(rowHtml).join('')}</div><div class="nav"><button class="sec" type="button" data-add="${k}" data-n="">${T('Додати свій рядок','Add your own line')}</button></div></section>`).join('')}
+<div class="g" id="totals">${totals()}</div>${next('Далі: готова папка','Next: finished folder')}`},
+()=>{if(!prep().length)return need();const t=todo(),p=prep();return `<h2>${T('Готова папка','Finished folder')}</h2>
+${t.bad.length?`<div class="g"><h3 class="bad">${T('Виправте перед поданням','Fix before you file')}</h3><ul class="todo">${t.bad.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
+${t.soft.length?`<div class="g"><h3>${T('Добре б додати','Worth adding')}</h3><p>${T('Без цього теж можна подати, якщо більше нічого немає.','You can still file without these if there is nothing more to add.')}</p><ul class="todo">${t.soft.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}
+${!t.bad.length&&!t.soft.length?`<div class="note"><p><b>${T('Усе основне зібрано.','The main things are in place.')}</b></p></div>`:''}
+<div class="g"><h3>${T('Збережіть папку','Save the folder')}</h3><p>${T('У ній зведення, перелік речей і ваші файли, розкладені за темами. Це робочі матеріали. На портал завантажуйте файли окремо, не архівом, і перевірте там обмеження на їхній розмір.','It holds a summary, the list of items and your files sorted by topic. These are your working papers. Upload the files to the portal one by one, not as an archive, and check its limit on file size.')}</p>
+<div class="nav"><button class="main" type="button" data-do="zip">${T('Завантажити папку (ZIP)','Download the folder (ZIP)')}</button><button class="sec" type="button" data-do="print">${T('Роздрукувати зведення','Print the summary')}</button></div></div>
+<div class="g"><h3>${T('Тексти для порталу','Texts for the portal')}</h3><p>${T('Їх складено лише з ваших слів. Прочитайте й виправте перед тим, як вставляти.','They use only your own words. Read and correct them before pasting.')}</p>
+<div class="note"><b>${T('Опис події та пошкоджень','Description of the event and damage')}</b><pre id="t_desc">${esc(desc())||'—'}</pre><button class="sec" type="button" data-copy="t_desc">${T('Копіювати','Copy')}</button></div>
+${p.map(c=>`<div class="note"><b>${T('Як пораховано суму','How the amount was worked out')}, ${c}</b><pre id="t_${c.replace('.','')}">${esc(calc(c))||'—'}</pre><button class="sec" type="button" data-copy="t_${c.replace('.','')}">${T('Копіювати','Copy')}</button></div>`).join('')}</div>
+<div class="g"><h3>${T('Подання','Filing')}</h3><ul><li>${T('Подають через вебпортал Дія, а не через застосунок. На комп\'ютері зручніше. Знадобиться електронний підпис.','File through the Diia web portal, not the app. A computer is easier. You\'ll need an electronic signature.')}</li><li>${T('Заяву можна зберегти як чернетку й дописати пізніше. Після підпису змінити дані не можна, але можна додати матеріали або відкликати заяву й подати нову.','You can save a draft and finish it later. After signing you can\'t change the details, but you can add materials, or withdraw the claim and file a new one.')}</li><li>${T('Подання безкоштовне. Реєстр лише записує збитки: це ще не виплата. Нікому не платіть за «гарантовану компенсацію».','Filing is free. The Register only records damage; this is not yet a payment. Don\'t pay anyone for "guaranteed compensation".')}</li><li>${T('Зберігайте оригінали всіх документів, фото й відео.','Keep the originals of all documents, photos and videos.')}</li></ul>
+<p><a href="${R.portal}" target="_blank" rel="noopener noreferrer">${T('Відкрити Реєстр збитків на порталі Дія','Open the Register of Damage on the Diia portal')}</a> · <a href="${R.legal_aid}" target="_blank" rel="noopener noreferrer">${T('Безоплатна правнича допомога','Free legal aid')}</a></p></div>`}
+];
+const fileCard=x=>`<div class="file"><div class="top"><b>${esc(x.file.name)}</b><button class="plain" type="button" data-rm="${x.id}">${T('Прибрати','Remove')}</button></div><ul>${x.msg.map(m=>`<li${m[2]?' class="bad"':''}>${T(m[0],m[1])}</li>`).join('')}</ul><label for="n_${x.id}">${T('Що тут видно','What this shows')}<input id="n_${x.id}" data-note="${x.id}" value="${esc(x.note)}" autocomplete="off"></label></div>`;
+const rowHtml=x=>`<div class="row"><label class="nm" for="r_${x.id}n">${T('Назва','Item')}<input id="r_${x.id}n" data-r="${x.id}" data-k="t" value="${esc(x.t)}" autocomplete="off"></label><label for="r_${x.id}q">${T('Кількість','Quantity')}<input id="r_${x.id}q" data-r="${x.id}" data-k="n" inputmode="decimal" value="${esc(x.n)}" autocomplete="off"></label><label for="r_${x.id}p">${T('Ціна, грн','Price, UAH')}<input id="r_${x.id}p" data-r="${x.id}" data-k="p" inputmode="decimal" value="${esc(x.p)}" autocomplete="off"></label><label class="bs" for="r_${x.id}b">${T('Як визначили ціну','How priced')}<select id="r_${x.id}b" data-r="${x.id}" data-k="b"><option value=""></option>${BASIS.map(b=>`<option value="${b[0]}"${x.b===b[0]?' selected':''}>${T(b[1],b[2])}</option>`).join('')}</select></label><button class="del" type="button" data-del="${x.id}" aria-label="${T('Прибрати рядок','Remove line')}">×</button><label class="wide" for="r_${x.id}w">${T('Пояснення: рік купівлі, стан, посилання','Note: year bought, condition, link')}<input id="r_${x.id}w" data-r="${x.id}" data-k="w" value="${esc(x.w)}" autocomplete="off"></label></div>`;
+const totals=()=>prep().map(c=>`<div class="sum">${c}: ${money(catSum(c))}</div>`).join('')+`<p>${T('Це різні заяви, тому загальної суми немає. Не рахуйте ту саму річ двічі.','These are separate claims, so there is no grand total. Don\'t count the same thing twice.')}${num(S.f.comp)||num(S.f.compgot)?' '+T('Компенсацію від держави вкажіть у заяві окремо, тут її не відняли.','Enter state compensation separately in the claim; it hasn\'t been subtracted here.'):''}</p>`+((S.f.share||'').trim()&&prep().some(c=>c!=='A3.3')?`<div class="note"><p>${T('Майно спільне. У заяві про майно вказуйте вартість тільки своєї частки','The property is co-owned. In the property claim, state the amount for your own share only')}: ${esc(S.f.share)}.</p></div>`:'');
+
+function desc(){const f=S.f,e=EVT.find(x=>x[0]===f.type),d=ua(f.date)||f.datenote;return [d&&'Дата: '+d+(ua(f.date)&&f.datenote?' ('+f.datenote+')':''),e&&'Подія: '+e[1],f.addr&&'Адреса: '+f.addr,f.what&&'\nЩо сталося\n'+f.what,f.harm&&'\nЩо пошкоджено, знищено або втрачено\n'+f.harm,f.after&&'\nЩо було далі\n'+f.after].filter(Boolean).join('\n').trim()}
+function calc(c){const o=[];for(const s of SECS){if(s[1]()!==c)continue;const r=rows(s[0]).filter(x=>x.t||num(x.p));if(!r.length)continue;o.push(s[2][0]+':');for(const x of r){const b=BASIS.find(z=>z[0]===x.b);o.push(`- ${x.t||'(без назви)'}: ${num(x.n||'1')===1?money(tot(x)):`${num(x.n||'1').toLocaleString('uk-UA')} × ${money(num(x.p))} = ${money(tot(x))}`}${b||x.w?' ('+[b&&b[1],x.w].filter(Boolean).join('; ')+')':''}`)}}
+ if(o.length)o.push('Орієнтовна сума: '+money(catSum(c)));return o.join('\n')}
+function todo(){const bad=[],soft=[],f=S.f,p=prep(),B=(u,e)=>bad.push(T(u,e)),W=(u,e)=>soft.push(T(u,e));
+ if(f.date&&f.date<R.start)B('Дата події раніша за 24 лютого 2022 року. Реєстр такої заяви не прийме.','The event date is before 24 February 2022. The Register won\'t accept such a claim.');
+ if(f.date&&f.date>today())B('Дата події ще не настала.','The event date is in the future.');
+ if(f.date&&f.since&&f.since>f.date&&p.some(c=>c!=='A3.3'))B('За вашими датами, майно стало вашим уже після події. Подати може той, хто був власником під час пошкодження.','By your dates, the property became yours after the event. The person who owned it when the damage happened is the one who can file.');
+ if(!f.addr)B('Не вказано адреси.','The address is missing.');
+ if(!f.date&&!f.datenote)B('Не вказано дати, навіть приблизної.','There is no date, not even an approximate one.');
+ if(!(f.what||'').trim())B('Немає опису того, що сталося.','There is no description of what happened.');
+ for(const c of p){if(!catSum(c))B(`Для заяви ${c} немає орієнтовної суми.`,`Claim ${c} has no approximate amount.`)}
+ const live=secs().map(s=>s[0]),r=S.sums.filter(x=>live.includes(x.s)),un=r.filter(x=>wrong(x.p)||wrong(x.n)).length,nob=r.filter(x=>tot(x)&&!x.b&&!x.w).length,nop=r.filter(x=>!x.p).length;
+ if(un)B(`Рядків, де в ціні чи кількості стоїть не число: ${un}.`,`Lines where the price or quantity isn't a number: ${un}.`);
+ const fl=groups().flatMap(g=>F[g.id]||[]),fb=fl.filter(x=>x.msg.some(m=>m[2])).length;
+ if(fb)B(`Файлів, які треба перевірити: ${fb}. Вони позначені на вкладці «Докази».`,`Files to check: ${fb}. They are marked on the Evidence tab.`);
+ if(nop)W(`Рядків, де не вказано ціни: ${nop}.`,`Lines without a price: ${nop}.`);
+ if(nob)W(`Рядків, де не вказано, як визначили ціну: ${nob}.`,`Lines that don't say where the price comes from: ${nob}.`);
+ if(!(f.harm||'').trim())W('Опишіть, що саме пошкоджено, знищено або втрачено.','Describe what exactly was damaged, destroyed or lost.');
+ for(const g of groups()){const h=g.items.some((_,i)=>S.ev[g.id+i]==='have')||(F[g.id]||[]).length;if(!h&&g.id!=='val'&&g.id!=='cost')W(`Поки немає доказів: ${g.title[0].toLowerCase()}.`,`No evidence yet: ${g.title[1].toLowerCase()}.`)}
+ const get=groups().flatMap(g=>g.items.filter((_,i)=>S.ev[g.id+i]==='get'));
+ for(const t of get)W(`Дістати: ${t[0]}.`,`Get: ${t[1]}.`);
+ if(p.some(c=>c!=='A3.3')&&f.reg==='no')W('Право власності не зареєстроване. Спробуйте зареєструвати або збережіть доказ, що пробували.','Ownership isn\'t registered. Try to register it, or keep proof that you tried.');
+ if(p.includes('A3.3')&&(f.with||'').trim())W('Кожен, хто жив разом з вами, подає свою заяву A3.3.','Everyone who lived with you files their own A3.3 claim.');
+ return{bad,soft}}
+
+function summary(){const f=S.f,p=prep(),pair=(k,v)=>v?`<tr><th>${k}</th><td>${esc(v)}</td></tr>`:'',sel=(k,l)=>(l.find(x=>x[0]===f[k])||[])[1],yn={yes:'так',no:'ні',ref:'подавали, відмовили'};
+ return `<h1>Зведення для заяви до Реєстру збитків</h1><p>Робочий документ, не заява. Складено ${ua(today())}.${S.sample?' <b>Приклад: вигадана родина.</b>':''}</p>
+<h2>Заяви</h2><ul>${cats().map(c=>`<li><b>${c}</b> ${esc(R.categories[c].name[0])}${p.includes(c)?': '+money(catSum(c)):' (окрема заява, тут не підготовлена)'}</li>`).join('')}</ul>
+<h2>Майно</h2><table>${pair('Адреса',f.addr)}${pair('Площа, м²',f.area)}${pair('Кімнат',f.rooms)}${pair('Поверх',f.floor)}${pair('Право власності з',ua(f.since))}${pair('Частка',f.share)}${pair('Інші співвласники',f.coown)}${pair('Використання',f.use)}${pair('Запис у Державному реєстрі прав',yn[f.reg])}${pair('Проживання з',ua(f.lived))}${pair('Підстава проживання',sel('legal',LEGAL))}${pair('Жили разом',f.with)}${pair('Зареєстровані за адресою',yn[f.prop])}${pair('Адреса після переїзду',f.newaddr)}${pair('Номер у Реєстрі пошкодженого та знищеного майна',f.rpzm)}${pair('Акт обстеження',f.act)}${pair('Призначена компенсація',num(f.comp)?money(num(f.comp)):'')}${pair('Отримана компенсація',num(f.compgot)?money(num(f.compgot)):'')}${pair('Кримінальне провадження',f.crim)}</table>
+<h2>Подія</h2><pre>${esc(desc())}</pre>
+<h2>Докази</h2>${groups().map(g=>`<h3>${esc(g.title[0])}</h3><ul>${g.items.map((t,i)=>S.ev[g.id+i]==='have'?`<li>Є: ${esc(t[0])}</li>`:S.ev[g.id+i]==='get'?`<li>Дістати: ${esc(t[0])}</li>`:'').join('')}${(F[g.id]||[]).map(x=>`<li>Файл: ${esc(x.file.name)}${x.note?' — '+esc(x.note):''}${x.shot?' (дата зйомки '+esc(x.shot)+')':''}</li>`).join('')||''}</ul>`).join('')}
+<h2>Суми</h2>${p.map(c=>`<h3>${c}</h3><pre>${esc(calc(c))||'Не заповнено'}</pre>`).join('')}`}
+const DOC='h1{font-size:22pt}h2{font-size:15pt;margin:18pt 0 4pt}h3{font-size:12pt;margin:10pt 0 2pt}table{border-collapse:collapse}th,td{text-align:left;vertical-align:top;padding:3pt 10pt 3pt 0}pre{white-space:pre-wrap;font:inherit;margin:0}li{margin:2pt 0}';
+const WIT=()=>{const l=n=>'<p style="border-bottom:1px solid #000;height:22pt;margin:0;max-width:none"></p>'.repeat(n);return `<style>${DOC}#print{font:12pt/1.5 serif}#print p{max-width:none}</style><h1>Письмове свідчення</h1><p>Неофіційний зразок. Пишіть від руки, тільки те, що бачили самі або знаєте напевно.</p><p>Я, (прізвище, ім'я, по батькові)</p>${l(1)}<p>Моя адреса і телефон</p>${l(2)}<p>Кого я знаю і ким ця людина мені доводиться (сусід, знайомий, родич)</p>${l(2)}<p>За якою адресою ця людина жила або мала майно, і відколи</p>${l(2)}<p>Що сталося з цим житлом чи майном, коли, і звідки я це знаю</p>${l(8)}<p>Я розумію, що це свідчення можуть додати до заяви в Реєстр збитків.</p><p>Дата ____________________ &nbsp;&nbsp; Підпис ____________________</p>`};
+
+/* files: check without changing */
+async function exif(file){const b=new DataView(await file.slice(0,262144).arrayBuffer());if(b.byteLength<12||b.getUint16(0)!==0xffd8)return null;let p=2;
+ while(p+10<b.byteLength){const m=b.getUint16(p),n=b.getUint16(p+2);if((m&0xff00)!==0xff00||m===0xffda)break;
+  if(m===0xffe1&&b.getUint32(p+4)===0x45786966){const t=p+10,le=b.getUint16(t)===0x4949,u2=o=>b.getUint16(t+o,le),u4=o=>b.getUint32(t+o,le),r={};
+   const ifd=(o,cb)=>{const c=u2(o);for(let i=0;i<c;i++){const e=o+2+i*12;cb(u2(e),e+8,u4(e+4))}};
+   const str=(e,n)=>{let s='',o=n>4?u4(e):e;for(let i=0;i<n-1;i++)s+=String.fromCharCode(b.getUint8(t+o+i));return s};
+   try{let x=0,g=0,alt='';ifd(u4(4),(k,e,n)=>{if(k===0x8769)x=u4(e);if(k===0x8825)g=u4(e);if(k===0x0132)alt=str(e,n)});
+    if(x)ifd(x,(k,e,n)=>{if(k===0x9003)r.date=str(e,n)});if(!r.date)r.date=alt;if(g)ifd(g,(k,e,n)=>{if(k===2&&n===3)r.gps=true})}catch{}return r}
+  p+=2+n}return{}}
+async function check(file){const m=[],h=new Uint8Array(await file.slice(0,16).arrayBuffer()),a=String.fromCharCode(...h),mb=file.size/1048576;let shot='',ph=false;
+ const add=(u,e,b)=>m.push([u,e,b?1:0]);
+ if(!file.size){add('Файл порожній. Збережіть його ще раз.','The file is empty. Save it again.',1);return{msg:m,shot}}
+ add(`${mb<1?Math.max(1,Math.round(file.size/1024))+' КБ':mb.toFixed(1).replace('.',',')+' МБ'}`,`${mb<1?Math.max(1,Math.round(file.size/1024))+' KB':mb.toFixed(1)+' MB'}`);
+ if(a.startsWith('%PDF')){const t=new TextDecoder('latin1').decode(await file.slice(Math.max(0,file.size-65536)).arrayBuffer());
+  if(!t.includes('%%EOF'))add('PDF, схоже, обрізаний. Завантажте його ще раз.','The PDF looks cut off. Download it again.',1);
+  else if(t.includes('/Encrypt'))add('PDF захищений. Збережіть копію без пароля.','The PDF is protected. Save a copy without a password.',1);else add('PDF, формат підходить','PDF, the format is suitable')}
+ else if(h[0]===0xff&&h[1]===0xd8){ph=true;let ok=true;try{(await createImageBitmap(file)).close()}catch{ok=false}
+  if(!ok)add('Фото не відкривається. Знайдіть іншу копію.','The photo doesn\'t open. Find another copy.',1);else{add('JPEG, формат підходить','JPEG, the format is suitable');const x=await exif(file).catch(()=>null)||{},d=/^(\d{4}):(\d\d):(\d\d)/.exec(x.date||'');
+   if(d&&+d[1]>1990){shot=`${d[3]}.${d[2]}.${d[1]}`;add('Дата зйомки: '+shot,'Taken on '+shot);const iso=`${d[1]}-${d[2]}-${d[3]}`;if(S.f.date&&iso<S.f.date)add('Зняте до події: покаже, як було раніше.','Taken before the event: it shows how things were.')}
+   else add('Дати зйомки у файлі немає. Так буває після пересилання в месенджері. Якщо є оригінал на телефоні, додайте його.','The file has no date taken. This happens after sending through a messenger. If the original is on your phone, add that.');
+   if(x.gps)add('Місце зйомки записане у файлі','The place is recorded in the file')}}
+ else if(a.slice(4,8)==='ftyp'){const b=a.slice(8,12);if(/^(hei|hev|mif|msf)/.test(b))add('Фото у форматі HEIC (iPhone). Портал може його не прийняти: збережіть оригінал і додайте ще копію в JPEG.','HEIC photo (iPhone). The portal may not accept it: keep the original and add a JPEG copy too.',1);
+  else if(b.startsWith('qt'))add('Відео у форматі MOV. Портал може його не прийняти: збережіть оригінал і додайте ще копію в MP4.','MOV video. The portal may not accept it: keep the original and add an MP4 copy too.',1);else add('MP4, формат підходить','MP4, the format is suitable')}
+ else add('Незвичний формат. Найкраще підходять PDF, JPEG і MP4: збережіть оригінал і додайте копію в одному з них.','Unusual format. PDF, JPEG and MP4 work best: keep the original and add a copy in one of them.',1);
+ return{msg:m,shot}}
+
+/* zip: files are stored byte for byte, without compression */
+const CT=new Uint32Array(256).map((_,n)=>{for(let k=0;k<8;k++)n=n&1?0xedb88320^(n>>>1):n>>>1;return n>>>0});
+async function crc(blob){let c=0xffffffff;const S=4194304;for(let o=0;o<blob.size;o+=S){const b=new Uint8Array(await blob.slice(o,o+S).arrayBuffer());for(let i=0;i<b.length;i++)c=CT[(c^b[i])&255]^(c>>>8)}return(c^0xffffffff)>>>0}
+async function zip(list){const out=[],cen=[];let off=0;const te=new TextEncoder();
+ for(const x of list){const n=te.encode(x.name),c=await crc(x.blob),d=new Date(x.time||Date.now()),y=Math.max(1980,d.getFullYear()),tm=d.getHours()<<11|d.getMinutes()<<5|d.getSeconds()>>1,dt=(y-1980)<<9|(d.getMonth()+1)<<5|d.getDate();
+  const L=new DataView(new ArrayBuffer(30));L.setUint32(0,0x504b0304);L.setUint16(4,20,1);L.setUint16(6,0x800,1);L.setUint16(10,tm,1);L.setUint16(12,dt,1);L.setUint32(14,c,1);L.setUint32(18,x.blob.size,1);L.setUint32(22,x.blob.size,1);L.setUint16(26,n.length,1);
+  const C=new DataView(new ArrayBuffer(46));C.setUint32(0,0x504b0102);C.setUint16(4,20,1);C.setUint16(6,20,1);C.setUint16(8,0x800,1);C.setUint16(12,tm,1);C.setUint16(14,dt,1);C.setUint32(16,c,1);C.setUint32(20,x.blob.size,1);C.setUint32(24,x.blob.size,1);C.setUint16(28,n.length,1);C.setUint32(42,off,1);
+  out.push(L.buffer,n,x.blob);cen.push(C.buffer,n);off+=30+n.length+x.blob.size}
+ const cs=cen.reduce((a,b)=>a+b.byteLength,0),E=new DataView(new ArrayBuffer(22));E.setUint32(0,0x504b0506);E.setUint16(8,list.length,1);E.setUint16(10,list.length,1);E.setUint32(12,cs,1);E.setUint32(16,off,1);
+ return new Blob([...out,...cen,E.buffer],{type:'application/zip'})}
+const safe=n=>n.replace(/[\\/:*?"<>|\u0000-\u001f]/g,'_').replace(/^\.+/,'_')||'file';
+const cell=s=>{s=String(s??'');return'"'+(/^[=+\-@\t\r]/.test(s)?"'":'')+s.replace(/"/g,'""')+'"'};
+const draft=()=>JSON.stringify({app:'papka-dokaziv',...S},null,1);
+async function folder(){const l=[],B=(n,t,s)=>l.push({name:n,blob:new Blob([s],{type:t})});
+ B('Зведення.html','text/html',`<!DOCTYPE html><html lang="uk"><meta charset="utf-8"><title>Зведення</title><style>body{font:12pt/1.5 sans-serif;max-width:190mm;margin:20px auto;padding:0 16px;color:#111;background:#fff}${DOC}</style>${summary()}</html>`);
+ B('Перелік і суми.csv','text/csv','\ufeff'+[['Заява','Розділ','Назва','Кількість','Ціна, грн','Разом, грн','Як визначили ціну','Пояснення'],...secs().flatMap(s=>rows(s[0]).map(x=>[s[1](),s[2][0],x.t,x.n||'1',x.p,String(tot(x)).replace('.',','),(BASIS.find(b=>b[0]===x.b)||[])[1],x.w]))].map(r=>r.map(cell).join(';')).join('\r\n'));
+ B('Чернетка.json','application/json',draft());
+ for(const g of groups()){const seen={};for(const x of F[g.id]||[]){const n=safe(x.file.name),k=n.toLowerCase();seen[k]=(seen[k]||0)+1;l.push({name:g.folder+'/'+(seen[k]>1?'Копія '+seen[k]+'/':'')+n,blob:x.file,time:x.file.lastModified})}}
+ return l}
+let dl=null;window.claude?.use?.('downloads').then(x=>dl=x,()=>{}); /* only inside a claude.ai preview */
+async function save(blob,name){if(window.claude){if(!dl)throw 0;return dl.save({filename:name,data:blob})}const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+let tt;const toast=s=>{$('toast').textContent=s;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,5000)};
+const print_=h=>{if(window.claude)return save(new Blob(['<!DOCTYPE html><meta charset="utf-8"><div id="print">'+h+'</div>'],{type:'text/html'}),'druk.html').catch(()=>toast('—'));$('print').innerHTML=h;window.print()};
+
+const SAMPLE={v:1,step:0,sample:true,q:{when:'yes',kind:'res',own:'yes',state:['dmg'],home:'yes',moved:'in',valu:'no'},f:{addr:'вул. Прикладна, 5, кв. 12, м. Зразкове',area:'54',rooms:'2',floor:'3',since:'2014-06-20',reg:'yes',lived:'2014-07-01',legal:'own',with:'дружина, син',prop:'yes',type:'shell',date:'2023-11-08',what:'Близько 6:20 снаряд влучив у двір. Вибухова хвиля вибила вікна й вхідні двері. Удома нікого не було, бо ми ночували в укритті. Це бачила сусідка з квартири 14.',harm:'У двох кімнатах і на кухні немає вікон, двері вирвано з коробки, на стелі тріщини. Водою з розбитої батареї залило підлогу й меблі у вітальні.',after:'Викликали поліцію та ДСНС. За три дні комісія склала акт. З листопада до березня винаймали квартиру в іншому місті.'},ev:{own0:'have',live1:'have',dmg0:'have',dmg1:'have',dmg3:'get',dmg6:'get',val2:'have',cost0:'have'},sums:[{id:901,s:'fix',t:'Вікна',n:'3',p:'14500',b:'estimate',w:'кошторис від 20.11.2023'},{id:902,s:'fix',t:'Вхідні двері',n:'1',p:'18000',b:'receipt',w:''},{id:903,s:'things',t:'Диван',n:'1',p:'16000',b:'market',w:'купили 2020 року, був у доброму стані'},{id:904,s:'things',t:'Килим',n:'1',p:'4000',b:'memory',w:''},{id:905,s:'rent',t:'Оренда (місяців)',n:'4',p:'9000',b:'receipt',w:'листопад 2023 – березень 2024'},{id:906,s:'move',t:'Перевезення речей',n:'1',p:'3500',b:'',w:''}]};
+
+function clean(o){const n=fresh(),str=(v,l)=>typeof v==='string'?v.slice(0,l):'';if(!o||o.app!=='papka-dokaziv'||o.v!==1)throw 0;
+ for(const[k,,opt,m]of Q){const ok=opt.map(x=>x[0]);if(m)n.q[k]=Array.isArray(o.q?.[k])?o.q[k].filter(x=>ok.includes(x)):[];else if(ok.includes(o.q?.[k]))n.q[k]=o.q[k]}
+ for(const[k,v]of Object.entries(o.f||{}))if(/^[a-z]{1,12}$/.test(k))n.f[k]=str(v,8000);
+ for(const[k,v]of Object.entries(o.ev||{}))if(/^[a-z]+\d+$/.test(k)&&['have','get','no'].includes(v))n.ev[k]=v;
+ if(Array.isArray(o.sums))n.sums=o.sums.slice(0,1000).filter(x=>x&&SECS.some(s=>s[0]===x.s)).map(x=>({id:id++,s:x.s,t:str(x.t,300),n:str(x.n,20),p:str(x.p,20),b:BASIS.some(b=>b[0]===x.b)?x.b:'',w:str(x.w,500)}));
+ n.sample=o.sample===true;return n}
+
+function render(focus){const a=document.activeElement?.id;
+ $('tabs').innerHTML=STEPS.map((s,i)=>`<button type="button" role="tab" id="tab${i}" aria-controls="sheet" aria-selected="${i===S.step}" data-go="${i}">${P(s)}</button>`).join('');
+ $('sheet').innerHTML=(S.sample?`<div class="note" style="margin:0 0 20px"><p><b>${T('Це приклад: вигадана родина.','This is an example: a made-up family.')}</b> <button class="plain" type="button" data-do="clear">${T('Почати свою папку','Start your own folder')}</button></p></div>`:'')+V[S.step]()+
+ `<div class="nav" style="border-top:1px solid var(--line);padding-top:16px"><button class="sec" type="button" data-do="draft">${T('Зберегти чернетку','Save draft')}</button><label class="sec pick" style="margin:0">${T('Відкрити чернетку','Open draft')}<input type="file" accept=".json" id="open"></label>${S.sample?'':`<button class="sec" type="button" data-do="sample">${T('Показати приклад','Show an example')}</button><button class="sec" type="button" data-do="clear">${T('Очистити все','Clear everything')}</button>`}</div>
+ <small>${T('Чернетка зберігає відповіді на вашому пристрої, але без доданих файлів. Не зберігайте її на чужому комп\'ютері.','A draft saves your answers on your device, but not the files you added. Don\'t save it on someone else\'s computer.')}</small>`;
+ $('src').innerHTML=T('Джерела: ','Sources: ')+R.sources.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener noreferrer">${esc(s[0])}</a>`).join(' · ');
+ $('lang').textContent=en()?'Українська':'English';
+ if(focus){$('sheet').focus({preventScroll:true});$('tabs').scrollIntoView({block:'start'})}else if(a)$(a)?.focus({preventScroll:true})}
+
+let armed=0;
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+ if(b.id==='lang'){document.documentElement.dataset.lang=document.documentElement.lang=en()?'uk':'en';return render()}
+ if(d.go){S.step=+d.go;return render(1)}
+ if(d.q){dirty=true;if(d.m){const a=S.q[d.q],i=a.indexOf(d.v);i<0?a.push(d.v):a.splice(i,1)}else S.q[d.q]=d.v;const s=`[data-q="${d.q}"][data-v="${d.v}"]`;render();return document.querySelector(s)?.focus({preventScroll:true})}
+ if(d.ev){dirty=true;S.ev[d.ev]===d.v?delete S.ev[d.ev]:S.ev[d.ev]=d.v;for(const x of b.parentNode.children)x.setAttribute('aria-pressed',S.ev[d.ev]===x.dataset.v);return}
+ if(d.add){dirty=true;const x={id:id++,s:d.add,t:d.n,n:'1',p:'',b:'',w:''};S.sums.push(x);render();return $('r_'+x.id+(d.n?'p':'n')).focus()}
+ if(d.del){dirty=true;S.sums=S.sums.filter(x=>x.id!=d.del);return render()}
+ if(d.rm){dirty=true;for(const g in F)F[g]=F[g].filter(x=>x.id!=d.rm);return render()}
+ if(d.copy){try{await navigator.clipboard.writeText($(d.copy).textContent);toast(T('Скопійовано','Copied'))}catch{const r=document.createRange();r.selectNodeContents($(d.copy));getSelection().removeAllRanges();getSelection().addRange(r);toast(T('Текст виділено, скопіюйте його','Text selected; copy it'))}return}
+ if(d.do==='draft'){await save(new Blob([draft()],{type:'application/json'}),'chernetka-dokaziv.json');dirty=false;return}
+ if(d.do==='sample'){if(dirty&&armed!==b){armed=b;b.textContent=T('Замінити мої відповіді прикладом?','Replace my answers with the example?');return}S=structuredClone(SAMPLE);F={};dirty=false;return render(1)}
+ if(d.do==='clear'){if((!S.sample||dirty)&&armed!==b){armed=b;b.textContent=T('Справді стерти все?','Really erase everything?');return}S=fresh();F={};dirty=false;return render(1)}
+ if(d.do==='print')return print_(`<style>${DOC}#print{font:11pt/1.45 sans-serif}#print p{max-width:none}</style>`+summary());
+ if(d.do==='witness')return print_(WIT());
+ if(d.do==='zip'){const l=await folder(),sz=l.reduce((a,x)=>a+x.blob.size,0);if(sz>3.9e9)return toast(T('Файлів більше ніж на 3,9 ГБ. Приберіть великі відео й збережіть їх окремо.','The files are over 3.9 GB. Remove large videos and keep them separately.'));
+  b.disabled=true;toast(T('Складаю папку…','Putting the folder together…'));try{await save(await zip(l),'papka-dokaziv.zip');dirty=false;toast(T('Папку завантажено','Folder downloaded'))}catch{toast(T('Не вдалося прочитати один із файлів. Додайте файли ще раз.','One of the files couldn\'t be read. Add the files again.'))}b.disabled=false}
+});
+document.addEventListener('input',e=>{const t=e.target,d=t.dataset;if(d.f){S.f[d.f]=t.value;dirty=true}
+ if(d.r){const x=S.sums.find(x=>x.id==d.r);if(x){x[d.k]=t.value;dirty=true;$('totals').innerHTML=totals()}}
+ if(d.note)for(const g in F)for(const x of F[g])if(x.id==d.note){x.note=t.value;dirty=true}});
+document.addEventListener('change',async e=>{const t=e.target;
+ if(t.dataset.g){const g=t.dataset.g,l=[...t.files];for(const file of l){const c=await check(file).catch(()=>({msg:[['Файл не вдалося прочитати.','The file couldn\'t be read.',1]],shot:''}));
+   if(Object.values(F).flat().some(x=>x.file.name===file.name&&x.file.size===file.size))c.msg.push(['Схоже, такий файл уже додано.','This file seems to be added already.',0]);
+   (F[g]=F[g]||[]).push({id:id++,file,note:'',...c})}dirty=dirty||l.length>0;render()}
+ if(t.id==='open'&&t.files[0]){if(dirty&&armed!=='open'){armed='open';t.value='';return toast(T('Ви ще не зберегли свої відповіді. Щоб замінити їх, виберіть чернетку ще раз.','You haven\'t saved your answers yet. To replace them, choose the draft again.'))}armed=0;try{S=clean(JSON.parse(await t.files[0].text()));F={};dirty=false;render(1);toast(T('Чернетку відкрито. Файли додайте ще раз.','Draft opened. Add the files again.'))}catch{toast(T('Це не чернетка з цієї сторінки.','This isn\'t a draft from this page.'))}}});
+addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+render();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,346 @@
+{
+ "checked": "2026-12-26",
+ "note": "Unofficial. Plain-language summary of the Register of Damage for Ukraine (RD4U) forms for property and home claims by individuals. Every text is [Ukrainian, English].",
+ "start": "2022-02-24",
+ "portal": "https://diia.gov.ua/reparatsii-mizhnarodnyi-reiestr-zbytkiv",
+ "forms": "https://rd4u.coe.int/uk/submit-a-claim",
+ "legal_aid": "https://rd4u.coe.int/uk/free-legal-aid-system",
+ "categories": {
+  "A3.1": {
+   "name": [
+    "Пошкоджене або знищене житло",
+    "Damaged or destroyed home"
+   ],
+   "who": [
+    "Подає власник: про вартість зруйнованого житла або ремонту. Ви мали бути власником тоді, коли сталося пошкодження. Кожен співвласник подає окрему заяву на свою частку, згода інших не потрібна.",
+    "Filed by the owner, for the value of the destroyed home or its repair. You must have owned it when the damage happened. Each co-owner files separately for their own share; the others don't have to agree."
+   ],
+   "prepare": true,
+   "form": "RD4U-Board(2024)08-Rev1",
+   "url": "https://rd4u.coe.int/uk/a3.1-damage-or-destruction-of-residential-immovable-property"
+  },
+  "A3.2": {
+   "name": [
+    "Пошкоджене або знищене нежитлове майно",
+    "Damaged or destroyed non-residential property"
+   ],
+   "who": [
+    "Подає власник гаража, господарської будівлі чи іншого нежитлового приміщення. Кожен співвласник подає окрему заяву на свою частку.",
+    "Filed by the owner of a garage, outbuilding or other non-residential building. Each co-owner files separately for their own share."
+   ],
+   "prepare": true,
+   "form": "RD4U-Board(2024)19",
+   "url": "https://rd4u.coe.int/uk/a3.2-damage-or-destruction-of-non-residential-immovable-property1"
+  },
+  "A3.3": {
+   "name": [
+    "Втрата дому",
+    "Loss of home"
+   ],
+   "who": [
+    "Подає кожен, хто тут жив: власник, орендар, родич. Кожен член сім'ї подає окрему заяву. Сюди входять звичайні особисті речі, переїзд і витрати на нове житло.",
+    "Filed by everyone who lived there: owner, tenant or relative. Each family member files separately. It covers ordinary belongings, moving, and the cost of new housing."
+   ],
+   "prepare": true,
+   "form": "RD4U-Board(2024)36",
+   "url": "https://rd4u.coe.int/uk/claims-category-a3.3-loss-of-housing-or-residence"
+  },
+  "A3.6": {
+   "name": [
+    "Втрата доступу до майна на окупованій території",
+    "Loss of access to property in occupied territory"
+   ],
+   "who": [
+    "Подає власник: про вартість майна, до якого немає доступу через окупацію. Знати, чи воно вціліло, не обов'язково. Якщо доступ повернеться, заяву треба буде оновити.",
+    "Filed by the owner, for the value of property out of reach because of the occupation. You don't need to know whether it survived. If access returns, the claim has to be updated."
+   ],
+   "prepare": true,
+   "form": "RD4U-Board(2024)39",
+   "url": "https://rd4u.coe.int/uk/a3.6-loss-of-access-or-control-of-immovable-property-in-the-temporarily-occupied-territories"
+  },
+  "A1.1": {
+   "name": [
+    "Вимушений переїзд у межах України",
+    "Forced move within Ukraine"
+   ],
+   "who": [
+    "Окрема заява про сам переїзд. Ця сторінка її не готує.",
+    "A separate claim about the move itself. This page doesn't prepare it."
+   ],
+   "prepare": false,
+   "url": "https://rd4u.coe.int/uk/a1.1-involuntary-internal-displacement"
+  },
+  "A1.2": {
+   "name": [
+    "Вимушений виїзд за кордон",
+    "Forced move abroad"
+   ],
+   "who": [
+    "Окрема заява. Перевірте на порталі, чи цю категорію вже відкрито.",
+    "A separate claim. Check on the portal whether this category is open yet."
+   ],
+   "prepare": false,
+   "url": "https://rd4u.coe.int/uk/a1.2-involuntary-displacement-outside-of-ukraine"
+  },
+  "A3.7": {
+   "name": [
+    "Інші економічні втрати: авто, цінні речі",
+    "Other economic losses: vehicles, valuables"
+   ],
+   "who": [
+    "Авто, рідкісні й дуже цінні речі йдуть окремо від звичайних. Сюди належать і деякі інші витрати, наприклад на поховання. Перевірте на порталі, чи цю категорію вже відкрито, а докази збирайте зараз.",
+    "Vehicles, rare and very valuable items are claimed apart from ordinary belongings. Some other costs belong here too, such as burial costs. Check on the portal whether this category is open yet, and collect the evidence now."
+   ],
+   "prepare": false,
+   "url": "https://rd4u.coe.int/uk/submit-a-claim"
+  }
+ },
+ "evidence": [
+  {
+   "id": "own",
+   "cats": [
+    "A3.1",
+    "A3.2",
+    "A3.6"
+   ],
+   "folder": "1 Право власності",
+   "title": [
+    "Що майно ваше",
+    "That the property is yours"
+   ],
+   "tip": [
+    "Право не зареєстроване? Спробуйте зареєструвати. Якщо відмовили, збережіть рішення про відмову: заяву все одно можна подати.",
+    "Ownership not registered? Try to register it. If you were refused, keep the refusal: you can still file."
+   ],
+   "items": [
+    [
+     "Витяг із Державного реєстру речових прав",
+     "Extract from the State Register of Real Property Rights"
+    ],
+    [
+     "Договір купівлі, дарування чи міни або свідоцтво про спадщину",
+     "Purchase, gift or exchange contract, or inheritance certificate"
+    ],
+    [
+     "Свідоцтво про право власності або технічний паспорт",
+     "Ownership certificate or technical passport"
+    ],
+    [
+     "Рішення суду про право власності",
+     "Court decision on ownership"
+    ],
+    [
+     "Рішення про відмову в реєстрації права",
+     "Decision refusing registration"
+    ],
+    [
+     "Письмові свідчення сусідів чи представника ЖЕКу",
+     "Written statements from neighbours or the housing office"
+    ]
+   ]
+  },
+  {
+   "id": "live",
+   "cats": [
+    "A3.3"
+   ],
+   "folder": "2 Проживання",
+   "title": [
+    "Що ви там жили",
+    "That you lived there"
+   ],
+   "tip": [
+    "Не були там зареєстровані? Подати заяву можна, але знадобиться більше доказів, що це був ваш дім.",
+    "Not registered there? You can still file, but you'll need more proof that it was your home."
+   ],
+   "items": [
+    [
+     "Договір оренди або документ про право власності",
+     "Lease or ownership document"
+    ],
+    [
+     "Рахунки за цією адресою на ваше ім'я",
+     "Bills in your name at this address"
+    ],
+    [
+     "Підтвердження доставок на цю адресу",
+     "Proof of deliveries to this address"
+    ],
+    [
+     "Податкові документи з цією адресою",
+     "Tax documents showing this address"
+    ],
+    [
+     "Письмові свідчення сусідів чи представника ЖЕКу",
+     "Written statements from neighbours or the housing office"
+    ]
+   ]
+  },
+  {
+   "id": "dmg",
+   "cats": [
+    "A3.1",
+    "A3.2",
+    "A3.3"
+   ],
+   "folder": "3 Подія і пошкодження",
+   "title": [
+    "Що сталося і що пошкоджено",
+    "What happened and what was damaged"
+   ],
+   "tip": [
+    "Обов'язкового переліку немає. Додайте все, що маєте. Якщо фото немає, допоможуть акти, повідомлення в медіа та свідчення сусідів.",
+    "There is no mandatory list. Add whatever you have. If there are no photos, official reports, media reports and neighbours' statements help."
+   ],
+   "items": [
+    [
+     "Фото й відео пошкоджень, зняті з кількох боків",
+     "Photos and videos of the damage from several angles"
+    ],
+    [
+     "Акт обстеження або дані з Реєстру пошкодженого та знищеного майна",
+     "Inspection report or data from the Register of Damaged and Destroyed Property"
+    ],
+    [
+     "Документ ДСНС про пожежу чи руйнування",
+     "State Emergency Service report on the fire or damage"
+    ],
+    [
+     "Витяг з Єдиного реєстру досудових розслідувань",
+     "Extract from the Unified Register of Pre-trial Investigations"
+    ],
+    [
+     "Акт місцевої ради чи військової адміністрації",
+     "Report by the local council or military administration"
+    ],
+    [
+     "Повідомлення в медіа чи телеграм-каналах про цю подію",
+     "Reports of the event in the media or Telegram channels"
+    ],
+    [
+     "Письмові свідчення сусідів",
+     "Written statements from neighbours"
+    ]
+   ]
+  },
+  {
+   "id": "occ",
+   "cats": [
+    "A3.6"
+   ],
+   "folder": "4 Втрата доступу",
+   "title": [
+    "Що доступу до майна немає",
+    "That you can't reach the property"
+   ],
+   "tip": [
+    "Офіційні правила не вимагають певного виду доказів. Почніть із власного пояснення: коли й через що ви втратили доступ.",
+    "The official rules don't require any particular kind of evidence. Start with your own account of when and why you lost access."
+   ],
+   "items": [
+    [
+     "Ваше письмове пояснення, коли й як ви втратили доступ",
+     "Your written account of when and how you lost access"
+    ],
+    [
+     "Підтвердження, що ця місцевість є в офіційному переліку окупованих територій",
+     "Proof that the place is on the official list of occupied territories"
+    ],
+    [
+     "Письмові свідчення людей, які це знають",
+     "Written statements from people who know"
+    ],
+    [
+     "Повідомлення в медіа чи документи органів влади",
+     "Media reports or documents from the authorities"
+    ]
+   ]
+  },
+  {
+   "id": "val",
+   "cats": [
+    "A3.1",
+    "A3.2",
+    "A3.6"
+   ],
+   "folder": "5 Вартість",
+   "title": [
+    "Скільки це коштувало або коштує ремонт",
+    "What it was worth, or what the repair costs"
+   ],
+   "tip": [
+    "Експертна оцінка не обов'язкова. Уже зробили ремонт? Заяву все одно можна подати: додайте чеки й фото.",
+    "An expert valuation isn't required. Already repaired it? You can still file: add receipts and photos."
+   ],
+   "items": [
+    [
+     "Договір купівлі або інший документ про вартість до 24 лютого 2022 року",
+     "Purchase contract or other document showing the value before 24 February 2022"
+    ],
+    [
+     "Звіт про оцінку або висновок експерта, якщо він уже є",
+     "Valuation report or expert opinion, if you already have one"
+    ],
+    [
+     "Кошторис, договір або акт виконаних робіт",
+     "Repair estimate, contract or certificate of completed work"
+    ],
+    [
+     "Чеки на матеріали та фото ремонту",
+     "Receipts for materials and photos of the repair"
+    ],
+    [
+     "Рішення про компенсацію від держави, якщо воно є",
+     "Decision on state compensation, if there is one"
+    ]
+   ]
+  },
+  {
+   "id": "cost",
+   "cats": [
+    "A3.3"
+   ],
+   "folder": "6 Витрати на переїзд і нове житло",
+   "title": [
+    "Витрати на переїзд і нове житло",
+    "Costs of moving and new housing"
+   ],
+   "tip": [
+    "Повернулися за кілька місяців? Можна заявити про час, коли ви були без дому, і про витрати за цей час.",
+    "Came back after a few months? You can claim for the time you were without your home and the costs of that time."
+   ],
+   "items": [
+    [
+     "Договір оренди нового житла та квитанції",
+     "Lease and payment receipts for the new housing"
+    ],
+    [
+     "Чеки за перевезення речей і пальне",
+     "Receipts for moving and fuel"
+    ],
+    [
+     "Чеки чи фото втрачених речей",
+     "Receipts for or photos of lost belongings"
+    ]
+   ]
+  }
+ ],
+ "sources": [
+  [
+   "Форми та правила подання заяв, Реєстр збитків для України",
+   "https://rd4u.coe.int/uk/submit-a-claim"
+  ],
+  [
+   "Поширені запитання, категорія A3.1",
+   "https://rd4u.coe.int/uk/a3.1-damage-or-destruction-of-residential-immovable-property"
+  ],
+  [
+   "Поширені запитання, категорія A3.3",
+   "https://rd4u.coe.int/uk/claims-category-a3.3-loss-of-housing-or-residence"
+  ],
+  [
+   "Посібник Project Expedite Justice та ВАР, березень 2026",
+   "https://nizhynrada.gov.ua/files/2026-04-06/BjSTcNOUDW.pdf"
+  ]
+ ]
+}
