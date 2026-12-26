@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Церква без світла</title>
+<meta name="claude:search" content="A blackout plan builder for churches, in Ukrainian and English. A pastor taps what the church has (battery, generator, lamps, Starlink) and gets a one-page plan: what to do before, during and after a power outage, what to power first, who does what, messages to send and what to buy. Dark plum street scene whose church lights up as items are ticked.">
+<meta name="description" content="Позначте, що є у вашій церкві, і отримайте план: що підготувати, як провести служіння без світла, що живити спочатку і як прийняти сусідів. Безкоштовно. A blackout plan for churches, with an English version.">
+<link rel="canonical" href="https://eku279.github.io/svitlo/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://eku279.github.io/svitlo/"><meta property="og:title" content="План церкви на випадок відключення світла"><meta property="og:description" content="Що підготувати, як провести служіння без світла, що живити спочатку і як прийняти сусідів."><meta property="og:image" content="https://eku279.github.io/svitlo/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23371d3c'/%3E%3Cpath d='M5 28V16L16 7l11 9v12z' fill='%23c98f86'/%3E%3Cpath d='M12 28v-8q4-5 8 0v8z' fill='%23ffe3a3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@600;700&family=Golos+Text:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1d1021);--ink:light-dark(#241327,#f6ecf2);--soft:light-dark(#f7edf2,#2c1a31);--mut:light-dark(#6a5269,#c9b2c6);--line:light-dark(#dcc8d6,#513755);--acc:light-dark(#b3261e,#ff9d8f);--bar:light-dark(#7a3b74,#c98bc1);--night:#371d3c;--lamp:#ffe3a3}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Geologica,"Golos Text",sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,50px)}h2{font-size:clamp(24px,3.2vw,34px)}h3{font-size:19px;line-height:1.25}
+p{margin:0;max-width:68ch}a{color:inherit;text-underline-offset:3px}
+button{font:600 16px/1.2 "Golos Text",sans-serif;min-height:44px;padding:10px 18px;border-radius:8px;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1180px;margin:auto;padding-inline:max(16px,4vw)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{background:var(--night);color:#fff5f0;padding-block:18px 40px}
+.top :focus-visible{outline-color:var(--lamp)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px;font-size:15px}
+.lang{display:flex;border:1px solid #8d6c92;border-radius:8px;overflow:hidden;flex:none}
+.lang button{background:none;color:#fff5f0;border-radius:0;padding:8px 14px;font-size:15px}
+.lang button[aria-pressed=true]{background:#fff5f0;color:var(--night)}
+.hero{display:grid;gap:22px 44px;grid-template-areas:"t" "s" "c"}
+.t{grid-area:t}.t p{margin-top:14px;font-size:17px;color:#f0dfe9}
+.s{grid-area:s;margin-inline:calc(-1*max(16px,4vw))}.s svg{display:block;width:100%;height:auto}
+.c{grid-area:c;display:grid;gap:20px}
+fieldset{border:0;margin:0;padding:0}legend{font-weight:600;font-size:17px;padding:0;margin-bottom:9px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;display:flex}
+.chips input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.chips span{display:flex;align-items:center;min-height:44px;padding:8px 14px;border:1.5px solid #8d6c92;border-radius:8px;line-height:1.25;font-size:16px}
+.chips input:checked+span{background:var(--lamp);border-color:var(--lamp);color:#2b1530;font-weight:600}
+.chips input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+.note{font-size:14px;color:#e3cddc}
+@media(min-width:900px){.hero{grid-template-columns:1fr 1fr;grid-template-areas:"t s" "c s";grid-template-rows:auto 1fr}.s{margin:0;align-self:start;position:sticky;top:20px}.s svg{border-radius:14px}}
+.sv text{font:600 18px "Golos Text",sans-serif;fill:#fff5f0}
+.sv .on{opacity:0;transition:opacity .35s}.sv.lamp .g-lamp,.sv.sat .g-sat,.sv.gen .g-gen,.sv.nb .g-nb,.sv.bat .g-bat{opacity:1}
+</style>
+<header class="top"><div class="wrap">
+<div class="bar"><span data-t="draft"></span><div class="lang" role="group" aria-label="Мова / Language"><button id="b-uk" type="button">Укр</button><button id="b-en" type="button">Eng</button></div></div>
+<div class="hero">
+<div class="t"><h1 data-t="h1"></h1><p data-t="lead"></p></div>
+<div class="s"><svg id="scene" class="sv" viewBox="0 0 520 400" role="img">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b1433"/><stop offset="1" stop-color="#7d4468"/></linearGradient>
+<linearGradient id="lt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3a3" stop-opacity=".75"/><stop offset="1" stop-color="#ffe3a3" stop-opacity="0"/></linearGradient></defs>
+<rect width="520" height="400" fill="url(#sky)"/>
+<g fill="#fbe7ee"><circle cx="48" cy="46" r="1.6"/><circle cx="118" cy="84" r="1.2"/><circle cx="196" cy="34" r="1.5"/><circle cx="330" cy="40" r="1.3"/><circle cx="408" cy="70" r="1.7"/><circle cx="478" cy="30" r="1.3"/><circle cx="80" cy="120" r="1"/></g>
+<path d="M392 34a20 20 0 1 0 19 27a16 16 0 0 1-19-27z" fill="#f7dfe6" transform="translate(52 6)"/>
+<g fill="#5d3357"><path d="M0 176h74v150H0z"/><path d="M82 140h58v186H82z"/><path d="M396 150h64v176h-64z"/><path d="M466 190h54v136h-54z"/></g>
+<g fill="#48264a" id="dark"></g>
+<path d="M0 318h520v82H0z" fill="#2a1430"/><path d="M0 318h520v10H0z" fill="#3d2042"/>
+<path d="M138 194 258 112l120 82v128H138z" fill="#c98f86"/><path d="M258 112l120 82v128H306V146z" fill="#a96f72"/>
+<path d="M124 198 258 104l134 94-9 11L258 122 133 209z" fill="#4a2338"/>
+<path d="M254 52h8v14h13v8h-13v32h-8V74h-13v-8h13z" fill="#fff0e6"/>
+<g fill="#3a1d3f"><path d="M160 226q14-22 28 0v48h-28z"/><path d="M328 226q14-22 28 0v48h-28z"/><path d="M230 322v-74q28-34 56 0v74z"/><circle cx="258" cy="176" r="15"/></g>
+<g class="on g-lamp"><g fill="#ffe3a3"><path d="M160 226q14-22 28 0v48h-28z"/><path d="M328 226q14-22 28 0v48h-28z"/><path d="M230 322v-74q28-34 56 0v74z"/><circle cx="258" cy="176" r="15"/></g>
+<path d="M230 322h56l44 78H186z" fill="url(#lt)"/>
+<g stroke="#b98a55" stroke-width="2.5" fill="none"><path d="M174 214v60M160 244h28M342 214v60M328 244h28M258 161v30M243 176h30"/></g></g>
+<g class="on g-bat"><rect x="236" y="296" width="44" height="28" rx="4" fill="#2b1530"/><rect x="241" y="301" width="20" height="11" rx="2" fill="#9fe0c0"/><path d="M246 296v-6h24v6" stroke="#2b1530" stroke-width="4" fill="none"/></g>
+<g class="on g-sat"><path d="M318 134v-22" stroke="#e9dde6" stroke-width="4"/><path d="M296 104l46-14 7 13-46 14z" fill="#fff5f0"/><path d="M296 104l7 13 46-14v4l-46 14-9-13z" fill="#b99fb4"/><text x="352" y="92">Starlink</text></g>
+<g class="on g-gen"><rect x="456" y="318" width="50" height="30" rx="4" fill="#d6463c"/><path d="M452 314h58v5h-58zM452 347h58v5h-58z" fill="#f3e6ea"/><circle cx="472" cy="333" r="8" fill="#6f1d1a"/><path d="M382 362h70M382 356v12M452 356v12" stroke="#fff5f0" stroke-width="2.5"/><text x="417" y="386" text-anchor="middle" data-t="m6"></text></g>
+<g class="on g-nb"><g fill="#efc5b0"><circle cx="104" cy="312" r="10"/><circle cx="136" cy="318" r="9"/><circle cx="72" cy="326" r="7"/></g><path d="M90 366v-28q14-20 28 0v28z" fill="#7fb7c4"/><path d="M124 368v-26q12-18 25 0v26z" fill="#e8b45c"/><path d="M63 368v-20q9-14 18 0v20z" fill="#d6463c"/><text x="106" y="392" text-anchor="middle" data-t="nbs"></text></g>
+</svg></div>
+<form class="c" id="f"></form>
+</div></div></header>
+
+<style>
+.act{position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+.act .wrap{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding-block:10px}
+.act b{font-family:Geologica,sans-serif;font-size:18px;margin-right:auto}
+.go{background:var(--ink);color:var(--bg)}.sec{background:none;border:1.5px solid var(--line);color:var(--ink)}
+#plan{padding-block:34px 20px;display:grid;gap:44px}
+ul.do{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+ul.do li{display:grid;grid-template-columns:20px 1fr;gap:12px;align-items:start;max-width:76ch}
+ul.do li::before{content:"";width:18px;height:18px;border:2px solid var(--ink);border-radius:3px;margin-top:4px}
+.three{display:grid;gap:28px 36px}@media(min-width:900px){.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.hrs{display:grid;gap:12px;margin-top:18px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:baseline}
+.row i{grid-column:1/-1;height:14px;background:var(--soft);border-radius:3px;overflow:hidden}.row i b{display:block;height:100%;background:var(--bar)}
+.row span:nth-child(2){font-weight:600;white-space:nowrap}.row small{color:var(--mut);font-size:14px}
+.sm{color:var(--mut);font-size:14.5px;margin-top:12px}
+.stop{background:#8f1d18;color:#fff;padding:clamp(20px,3.4vw,36px);border-radius:12px}
+.stop .two{display:grid;gap:22px 40px;margin-top:18px}@media(min-width:800px){.stop .two{grid-template-columns:1fr 1fr}}
+.stop ol,.stop ul{margin:8px 0 0;padding-left:20px;display:grid;gap:7px}
+.tel{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:20px;font-weight:600}.tel b{font:700 26px Geologica,sans-serif;margin-right:7px}
+.who{width:100%;border-collapse:collapse;margin-top:16px}.who td{border-bottom:1px solid var(--line);padding:12px 12px 12px 0;vertical-align:top}.who td:last-child{width:38%;vertical-align:bottom;color:var(--mut);font-size:14px;padding-right:0}
+.who u{display:block;text-decoration:none;border-bottom:2px solid var(--ink);height:24px;margin-bottom:4px}
+.msgs{display:grid;gap:16px;margin-top:16px}@media(min-width:900px){.msgs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.msg{background:var(--soft);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}.msg p{white-space:pre-line}.msg button{margin-top:auto}
+footer{background:var(--soft);padding-block:32px 48px;font-size:15px}footer .wrap{display:grid;gap:12px}
+.ph{display:none}
+@media print{@page{margin:14mm}.ph{display:block;margin-bottom:12pt}.row i{border:1px solid #000}.row i b{print-color-adjust:exact;-webkit-print-color-adjust:exact;background:#555}.top,.act,.msg button,.stop .x{display:none!important}:root{color-scheme:light!important}body{font-size:11pt}#plan{gap:16pt;padding:0}.stop{background:none;color:#000;border:2px solid #000}li,tr,.msg,.stop{break-inside:avoid}.three{grid-template-columns:1fr}footer{background:none;padding:12pt 0}}
+</style>
+<div class="act"><div class="wrap"><b data-t="yours"></b><button class="go" id="copy" type="button"></button><button class="sec" id="print" type="button" hidden data-t="print"></button></div></div>
+<h1 class="ph" data-t="h1"></h1>
+<main id="plan" class="wrap"></main>
+<footer><div class="wrap" id="foot"></div></footer>
+
+<script>{
+let lang='uk';const L=a=>Array.isArray(a)?a[lang==='uk'?0:1]:a,$=i=>document.getElementById(i);
+const T={
+draft:['Чернетка для відгуків','Draft for feedback'],
+h1:['План церкви на випадок відключення світла','A blackout plan for your church'],
+lead:['Позначте, що є у вашій церкві. Сторінка складе план: що зробити заздалегідь, як провести служіння без світла і як прийняти сусідів.','Tick what your church has. The page builds a plan: what to prepare, how to hold a service without power, and how to welcome neighbors.'],
+yours:['Ваш план','Your plan'],print:['Друкувати','Print'],m6:['6 м','6 m'],nbs:['сусіди','neighbors'],
+copy:['Копіювати план','Copy the plan'],ok:['Скопійовано','Copied'],bad:['Не вдалося скопіювати','Could not copy']};
+const Q=[
+{k:'has',multi:1,q:['Що вже є?','What do you already have?'],o:[['lamp',['Ліхтарі або лампи на батареях','Battery lamps or flashlights']],['bat',['Зарядна станція','Portable power station']],['gen',['Генератор','Generator']],['pb',['Павербанки','Power banks']],['sat',['Starlink','Starlink']],['co',['Датчик чадного газу','Carbon monoxide detector']],['wat',['Запас води','Stored water']],['aid',['Аптечка','First-aid kit']],['ext',['Вогнегасник','Fire extinguisher']]]},
+{k:'wh',q:['Яка ємність станції?','How big is the power station?'],o:[['500',['до 500 Вт·год','up to 500 Wh']],['1000',['близько 1000','about 1000']],['2000',['близько 2000','about 2000']],['3600',['3600 і більше','3600 or more']]]},
+{k:'heat',q:['Що гріє будівлю?','What heats the building?'],o:[['cen',['Централізоване опалення','District heating']],['boi',['Свій котел: газ, дрова чи вугілля','Our own gas, wood or coal boiler']],['ele',['Електрообігрівачі або електрокотел','Electric heaters or boiler']],['sto',['Піч або камін','Wood stove or fireplace']]]},
+{k:'size',q:['Скільки людей буває на служінні?','How many people attend?'],o:[['s',['до 30','up to 30']],['m',['30–100','30–100']],['l',['понад 100','over 100']]]},
+{k:'nb',q:['Чи хочете приймати сусідів?','Do you want to welcome neighbors?'],o:[['no',['Поки ні','Not yet']],['yes',['Так: зарядити телефон, зігрітися','Yes: to charge phones and warm up']]]}];
+let S={has:['lamp','bat','pb'],wh:'1000',heat:'cen',size:'m',nb:'yes',ex:1};
+try{const o=JSON.parse(localStorage.getItem('blackout-plan'));if(o&&Array.isArray(o.has))S={...S,...o};const g=new URLSearchParams(location.search).get('l')||localStorage.getItem('site-lang');if(g==='en'||g==='uk')lang=g}catch(e){}
+const save=()=>{try{localStorage.setItem('blackout-plan',JSON.stringify(S))}catch(e){}};
+const H=k=>S.has.includes(k);
+
+function build(){
+const power=H('bat')||H('gen'),warm=S.heat==='sto',maybe=S.heat==='cen'||S.heat==='boi',P={};
+P.before=[
+[['Подивіться графік відключень вашого обленерго ввечері напередодні та вранці.','Check your power company’s outage schedule the evening before and again in the morning.']],
+H('bat')&&[['Зарядіть станцію до 100% у теплому приміщенні: на морозі її заряджати не можна. Відповідальний за живлення перевіряє це ввечері.','Charge the power station to 100% in a warm room, never in freezing temperatures. The person in charge of power checks it that evening.']],
+H('pb')&&[['Зарядіть павербанки й покладіть їх в одне відоме всім місце.','Charge the power banks and keep them in one place everyone knows.']],
+H('gen')&&[['Перевірте кабелі, рівень оливи та пальне. Потім запустіть генератор надворі на 10 хвилин.','Check the cables, oil level and fuel. Then run the generator outdoors for 10 minutes.']],
+H('lamp')?[['Перевірте лампи. Поставте їх біля сцени, виходів, сходів і туалету.','Test the lamps. Place them by the stage, the exits, the stairs and the restroom.']]:[['Попросіть кількох людей принести ліхтарі. Без світла біля виходів і на сходах зал не відкривайте.','Ask several people to bring flashlights. Don’t open the hall without light at the exits and on the stairs.']],
+[['Роздрукуйте уривок Писання, порядок служіння та цей план.','Print the Scripture passage, the order of service and this plan.']],
+S.heat==='boi'&&power&&[['Запитайте майстра, чи можна живити котел і насос від вашого резервного джерела. Багатьом котлам потрібні заземлення, чиста синусоїда і правильне під’єднання фази та нуля.','Ask a technician whether your backup source can run the boiler and pump. Many boilers need grounding, a pure sine wave, and the live and neutral wires connected the right way around.']],
+S.heat==='boi'&&[['Попросіть майстра до початку холодів перевірити котел, димохід і вентиляцію.','Ask a specialist to check the boiler, chimney and ventilation before the cold season.']],
+S.heat==='ele'&&[['Прогрійте зал, доки є світло. Після відключення він холонутиме.','Warm the hall while the power is on. It will cool down in an outage.']],
+S.heat==='sto'&&[['Попросіть майстра перевірити димохід і тягу до початку холодів. Не залишайте вогонь без нагляду.','Ask a specialist to check the chimney and draft before the cold season. Never leave the fire unattended.']],
+H('co')&&[['Натисніть кнопку тесту на датчику чадного газу й перевірте батарейки.','Press the test button on the carbon monoxide detector and check its batteries.']],
+H('ext')&&[['Перевірте вогнегасник: термін придатності, цілу пломбу, стрілку манометра в зеленій зоні. Покажіть помічникам, де він висить і як ним користуватися.','Check the fire extinguisher: expiration date, intact seal, gauge needle in the green. Show helpers where it hangs and how to use it.']],
+S.heat==='cen'&&[['Дізнайтеся, чи тепло у вашій будівлі залежить від електричного насоса. Якщо так, після відключення зал холоне.','Find out whether your building’s heating depends on an electric pump. If it does, the hall cools down in an outage.']],
+[['Домовтеся, хто і до котрої години вирішує: проводити служіння, скоротити чи перенести.','Agree who decides, and by what time, whether to hold, shorten or move the service.']]];
+P.first=[
+[['Ведучий спокійно каже: «Світло вимкнули. Залишайтеся на місцях, зараз буде світло».','The leader says calmly: “The power is out. Please stay seated. We’ll have some light in a moment.”']],
+H('lamp')?[['Служителі вмикають лампи біля виходів і сходів, потім біля сцени.','Helpers light the exits and stairs first, then the stage.']]:[['Служителі світять телефонами чи ліхтарями на виходи й сходи. Ніхто не йде в темряві.','Helpers light the exits and stairs with phones or flashlights. No one walks in the dark.']],
+[['Хтось одразу йде до дітей і до тих, кому важко ходити.','Someone goes straight to the children and to anyone who has trouble walking.']],
+[['Вимкніть із розеток обігрівачі, чайник, проєктор і підсилювач. Коли світло повернеться, увімкнений обігрівач може спричинити пожежу, а стрибок напруги зіпсує техніку.','Unplug heaters, the kettle, projector and amplifier. When power returns, a heater left on can start a fire, and a surge can damage equipment.']],
+[['Одна людина стежить за повітряною тривогою: у телефоні, а якщо зв’язок зник, через радіо на батарейках. Сирени без світла можуть не працювати.','One person watches for air-raid alerts: on a phone or, if the signal is gone, on a battery radio. Sirens may fail without power.']],
+H('bat')&&[['Увімкніть зарядну станцію і під’єднайте лише те, що перше у списку нижче. Поставте її на сухому, нічим не накривайте й не вмикайте один подовжувач в інший.','Turn on the power station and connect only what comes first in the list below. Keep it dry and uncovered, and don’t plug one power strip into another.']],
+H('gen')&&[['Генератор запускає тільки відповідальна людина, тільки надворі.','Only the person in charge starts the generator, and only outdoors.']]];
+P.service=[
+[['Якщо зал холоне, скоротіть служіння. Літнім людям і немовлятам холод шкодить найбільше.','If the hall gets cold, shorten the service. Cold is hardest on older people and babies.']],
+[['Посадіть людей ближче до сцени, щоб краще чути.','Seat people near the front so they can hear better.']],
+S.size==='l'&&!power?[['Понад 100 людей без підсилення не почують. Візьміть колонку на акумуляторі чи мегафон або розділіться на менші групи.','Over 100 people won’t hear without amplification. Use a battery-powered speaker or megaphone, or split into smaller groups.']]:S.size==='l'?[['На понад 100 людей голосу може не вистачити. Залиште живлення для одного мікрофона й однієї колонки.','With over 100 people, a voice may not carry. Save power for one microphone and one speaker.']]:[['Проповідник говорить без мікрофона, а Писання читає людина з гучним голосом.','The preacher speaks without a microphone, and someone with a strong voice reads Scripture.']],
+[['Співайте знайомі пісні під гітару, піаніно або без інструментів. Слова на екрані не знадобляться.','Sing familiar songs with guitar, piano or no instruments, so no one needs words on a screen.']],
+[['Лампи на батареях безпечніші за свічки. Якщо свічки все ж потрібні, ставте їх на стійкі негорючі підставки, подалі від дітей, штор і проходів. Гасіть їх, коли виходите із залу, зокрема в укриття.','Battery lamps are safer than candles. If you do need candles, use steady holders that can’t burn, away from children, curtains and aisles. Put them out whenever you leave the hall, including to go to the shelter.']],
+[['Тримайте проходи й виходи вільними. Двері не замикайте.','Keep aisles and exits clear. Leave the doors unlocked.']],
+[['Під час повітряної тривоги всі йдуть в укриття. Шлях туди має бути освітлений. Візьміть ліхтарі, воду, аптечку й павербанки. Не затримуйтеся через генератор чи піч.','In an air-raid alert, everyone goes to the shelter. The way there must be lit. Take flashlights, water, the first-aid kit and power banks. Don’t stay behind for a generator or stove.']],
+[['Коли світло повернеться, зачекайте кілька хвилин і вмикайте прилади по одному.','When power returns, wait a few minutes and switch devices back on one by one.']]];
+P.nb=S.nb==='yes'?[
+[['Почніть з малого: два дні на тиждень по дві години. Напишіть години на дверях.','Start small: two days a week, two hours each. Post the hours on the door.']],
+[['Завершуйте так, щоб люди встигли додому до комендантської години.','Close early enough for people to get home before curfew.']],
+power?[['Поставте один стіл для заряджання. Підпишіть кабелі та попросіть людей не залишати телефони без нагляду. Не вмикайте один подовжувач в інший і тримайте воду та чай подалі.','Set up one charging table. Label the cables and ask people not to leave phones unattended. Don’t plug one power strip into another, and keep water and tea away.']]:[['Без станції чи генератора заряджати телефони ніде. Почніть із гарячого чаю та розмови.','Without a power station or generator you can’t charge phones. Start with hot tea and conversation.']],
+!warm&&(maybe?[['Перевірте, чи зал лишається теплим без світла. Якщо так, допишіть у запрошення слово «зігрітися».','Check that the hall stays warm without power. If it does, add “warm up” to the invitation.']]:[['Без світла ваш зал не гріється, тож не обіцяйте людям тепла. Скажіть їм, де найближчий Пункт незламності.','Your hall has no heat without power, so don’t promise people warmth. Tell them where the nearest Point of Invincibility is.']]),
+S.heat==='ele'&&H('gen')&&[['Переносний генератор зазвичай не нагріє весь зал. Звірте потужність обігрівачів із номінальною потужністю генератора.','A portable generator usually can’t heat a whole hall. Compare the heaters’ wattage with the generator’s rated power.']],
+[['Приготуйте гарячу воду, доки є світло, і тримайте її в термосах.','Boil water while the power is on and keep it in thermoses.']],
+[['Перевірте, чи працює туалет без світла.','Check that the restroom works without power.']],
+H('wat')?[['Тримайте питну воду окремо від технічної та підпишіть ємності.','Keep drinking water apart from water for washing, and label the containers.']]:[['Запасіть воду для пиття і змивання.','Store water for drinking and flushing.']],
+[['На кожній зміні мають бути щонайменше двоє дорослих. Діти залишаються з батьками.','Have at least two adults on every shift. Children stay with their parents.']],
+[['Скажіть одразу, що все безкоштовно і приходити на служіння не обов’язково.','Say up front that everything is free and no one has to attend a service.']]]:null;
+P.buy=[
+!H('ext')&&[['Порошковий або вуглекислотний вогнегасник. Електроприлади й пальне водою гасити не можна','A dry-powder or CO₂ fire extinguisher. Never use water on electrical or fuel fires']],
+!H('lamp')&&[['Лампи на батареях для виходів, сходів і туалету','Battery lamps for the exits, stairs and restroom']],
+!H('co')&&[['Датчик чадного газу. Без нього газ не помітити: він не має ні запаху, ні кольору','A carbon monoxide detector. Without one you can’t notice the gas: it has no smell or color']],
+!H('aid')&&[['Аптечка у відомому всім місці','A first-aid kit in a place everyone knows']],
+!H('wat')&&[['Запас питної води','Stored drinking water']],
+[['Радіо на батарейках, якщо його ще немає','A battery radio, if you don’t have one yet']],
+!H('pb')&&[['Два-три павербанки для телефонів служителів','Two or three power banks for the helpers’ phones']],
+!power&&[['Зарядна станція приблизно на 1000 Вт·год. Вона тиха й не виділяє чадного газу, тож підходить для залу','A power station of about 1000 Wh. It is quiet and gives off no carbon monoxide, so it can stand in the hall']]];
+for(const k in P)if(P[k])P[k]=P[k].filter(Boolean).map(x=>L(x[0]));
+P.roles=[
+[['Рішення','Decisions'],['Проводити, скоротити чи перенести. Пише людям.','Hold, shorten or move the service. Messages the church.']],
+[['Світло і живлення','Light and power'],['Лампи, ліхтарі та все резервне живлення.','Lamps, flashlights and all backup power.']],
+[['Двері та проходи','Doors and aisles'],['Виходи, сходи, шлях до укриття.','Exits, stairs, the way to the shelter.']],
+[['Тривога і зв’язок','Alerts and contact'],['Стежить за тривогою, телефонує 101, 103, 104 або 112.','Watches for alerts, calls 101, 103, 104 or 112.']],
+[['Діти й літні люди','Children and older people'],['Знає, хто прийшов без супроводу.','Knows who came alone.']],
+H('gen')&&[['Генератор','Generator'],['Запуск, пальне, відстань 6 метрів.','Starting it, fuel, the 6-meter distance.']],
+S.nb==='yes'&&[['Гостинність','Hospitality'],power?['Чай, стіл для заряджання, зустріч сусідів.','Tea, the charging table, greeting neighbors.']:['Чай і зустріч сусідів.','Tea and greeting neighbors.']]].filter(Boolean);
+P.msgs=[
+[['Служіння буде','The service is on'],['Дорогі друзі, у неділю можливе відключення світла. Служіння відбудеться о ____. Одягніться тепло й візьміть ліхтарик. Якщо комусь потрібно допомогти дістатися, напишіть: ____.','Dear friends, the power may be out on Sunday. The service will take place at ____. Dress warmly and bring a flashlight. If anyone needs help getting here, write to ____.']],
+[['Служіння переносимо','The service is moved'],['Дорогі друзі, сьогодні в залі немає світла, тому служіння переносимо на ____ о ____. Подзвоніть сьогодні комусь, хто живе сам. Якщо вам потрібна допомога, пишіть: ____.','Dear friends, the hall has no power today, so we are moving the service to ____ at ____. Please call someone who lives alone today. If you need help, write to ____.']],
+S.nb==='yes'&&[['Запрошення сусідам','Invitation to neighbors'],[`Сусіди, під час відключень світла в нас можна ${[warm&&'зігрітися',power&&'зарядити телефон','випити гарячого чаю'].filter(Boolean).join(', ').replace(/, (?=[^,]*$)/,' та ')}. Адреса: ____. Дні та години: ____. Усе безкоштовно, приходьте з дітьми.`,`Neighbors, during power outages you can come here to ${[warm&&'warm up',power&&'charge your phone','have some hot tea'].filter(Boolean).join(', ').replace(/, (?=[^,]*$)/,' and ')}. Address: ____. Days and hours: ____. Everything is free, and children are welcome.`]]].filter(Boolean);
+return P}
+
+function loads(){return[
+[['Світло: 5 ламп','Light: 5 lamps'],50],
+S.heat==='boi'&&[['Котел і насос','Boiler and pump'],100],
+[['Мікрофон і одна колонка','Microphone and one speaker'],150],
+[H('sat')?['Інтернет через Starlink','Starlink internet']:['Інтернет: роутер і оптичний термінал','Internet: router and fiber terminal'],H('sat')?75:15],
+[['Заряджання 10 телефонів','Charging 10 phones'],100],
+[['Проєктор','Projector'],300]].filter(Boolean)}
+const hr=h=>{const v=h>=10?Math.round(h):Math.round(h*10)/10,s=String(v);return lang==='uk'?s.replace('.',',')+' год':s+' h'};
+const X={
+before:['Напередодні','The day before'],first:['Перші 5 хвилин','The first 5 minutes'],service:['Служіння без світла','The service without power'],
+pow:['Що живити спочатку','What to power first'],nb:['Як приймати сусідів','Welcoming neighbors'],who:['Хто за що відповідає','Who does what'],name:['ім’я, телефон','name, phone'],
+msgs:['Готові повідомлення','Messages ready to send'],buy:['Що придбати, від найважливішого','What to get, most important first']};
+function powerNote(){
+const g=L(['Для генератора: вмикайте прилади по одному згори вниз. Сума не має перевищувати його номінальну потужність.','For the generator: switch devices on one by one from the top. The total must stay below its rated power.']),t=L(['Потужність приладів орієнтовна, тож звірте її з наклейками на ваших.','The wattages are typical, so check the labels on yours.']),n=L(['Коли приймаєте сусідів, замість мікрофона й проєктора вмикайте заряджання телефонів.','When you host neighbors, charge phones instead of running the microphone and projector.']);
+if(H('bat'))return L(['На скільки годин приблизно вистачить зарядної станції, якщо додавати прилади по одному згори вниз.','Roughly how long the power station lasts as you add devices one by one from the top.'])+' '+t+(H('gen')?' '+g:'')+(S.nb==='yes'?' '+n:'');
+if(H('gen'))return g+' '+t+(S.nb==='yes'?' '+n:'');
+return L(['Резервного джерела поки немає. Якщо з’явиться станція, вмикайте прилади в такому порядку.','You have no backup source yet. If you get a power station, switch devices on in this order.'])+' '+t}
+function rows(){let w=0;const wh=+S.wh*.85,a=loads().map(([n,p])=>{w+=p;return{n:L(n),p,w,h:wh/w}}),m=a[0].h;return a.map(r=>({...r,v:H('bat')?hr(r.h):`${r.w} ${lang==='uk'?'Вт':'W'}`,pc:H('bat')?r.h/m*100:r.w/w*100}))}
+const CO={t:['Чадний газ убиває непомітно','Carbon monoxide kills without warning'],
+r:['Щоб цього не сталося','To prevent it'],rl:[
+['Генератор працює лише надворі, не ближче ніж за 6 метрів від вікон, дверей і вентиляції. Ніколи не в тамбурі, підвалі, гаражі чи на балконі. Вихлоп спрямуйте від будівлі.','Run a generator only outdoors, at least 6 meters from windows, doors and vents. Never in an entryway, basement or garage, or on a balcony. Point the exhaust away from the building.'],
+['Тримайте генератор сухим, під навісом, відкритим з боків. Не торкайтеся його мокрими руками.','Keep the generator dry, under a canopy with open sides. Don’t touch it with wet hands.'],
+['Не доливайте пальне, доки двигун працює або гарячий. Зберігайте пальне надворі в каністрі для пального, не в залі й не біля виходів.','Don’t refuel while the engine is running or hot. Store fuel outdoors in a fuel can, never in the hall or near the exits.'],
+['До мережі будівлі генератор під’єднує лише електрик. Ніколи не подавайте струм у розетку кабелем із двома вилками.','Only an electrician connects a generator to the building’s wiring. Never feed power into a wall outlet with a cable that has two plugs.'],
+['Не грійте зал газовою плитою. Не закривайте заслінку печі, доки жар повністю не згас.','Don’t heat the hall with a gas stove. Don’t close a wood stove’s damper until the embers are completely out.']],
+s:['Головний біль, нудота, запаморочення, раптова слабкість','Headache, nausea, dizziness, sudden weakness'],sl:[
+['Негайно виведіть усіх на свіже повітря. Відчиняйте двері дорогою, але не затримуйтеся.','Get everyone out into fresh air at once. Open doors on the way, but don’t stop.'],
+['Зателефонуйте 103 і 101 або 112. Якщо в будівлі є газ, зателефонуйте й 104.','Call 103 and 101, or 112. If the building has gas, call 104 too.'],
+['Генератор надворі вимикає той, хто за нього відповідає. До печі чи котла не повертайтеся.','The person in charge switches off the generator outside. Don’t go back for a stove or boiler.'],
+['Назад заходьте лише з дозволу рятувальників.','Go back in only when rescuers say it is safe.']],
+g:['Чути запах газу? Не вмикайте й не вимикайте світло та прилади, не запалюйте вогню. Вийдіть і телефонуйте 104 знадвору.','Smell gas? Don’t switch lights or devices on or off, and don’t light anything. Get out and call 104 from outside.']};
+const TEL=[['101',['рятувальники','rescuers']],['103',['швидка','ambulance']],['104',['газова служба','gas emergency']],['112',['єдиний номер','all services']]];
+const ul=a=>`<ul class="do">${a.map(x=>`<li><span>${x}</span></li>`).join('')}</ul>`;
+let P;
+function plan(){P=build();const r=rows(),b=(k)=>`<section><h2>${L(X[k])}</h2>${ul(P[k])}</section>`;
+$('plan').innerHTML=`<div class="three">${b('before')}${b('first')}${b('service')}</div>
+<section class="stop"><h2>${L(CO.t)}</h2><div class="two"><div><h3>${L(CO.r)}</h3><ul>${CO.rl.map(x=>`<li>${L(x)}</li>`).join('')}</ul></div><div><h3>${L(CO.s)}</h3><ol>${CO.sl.map(x=>`<li>${L(x)}</li>`).join('')}</ol></div></div><p style="margin-top:18px;font-weight:600">${L(CO.g)}</p><div class="tel">${TEL.map(([n,x])=>`<span><b>${n}</b>${L(x)}</span>`).join('')}</div></section>
+<section><h2>${L(X.pow)}</h2><p style="margin-top:10px">${powerNote()}</p><div class="hrs">${r.map((x,i)=>`<div class="row"><span>${i?'+ ':''}${x.n} <small>${x.p} ${lang==='uk'?'Вт':'W'}</small></span><span>${x.v}</span><i><b style="width:${x.pc}%"></b></i></div>`).join('')}</div>
+<p class="sm">${L(['Чайник і обігрівач беруть по 1500–2000 Вт кожен. Перед тим як увімкнути такий прилад, знайдіть на станції чи генераторі номінальну потужність у ватах (Вт). Це не ємність у ват-годинах (Вт·год). Якщо вона менша, не вмикайте. Не вмикайте чайник і обігрівач разом. Подовжувач має бути розрахований на таку потужність, інакше він може загорітися. Розмотуйте його повністю, надворі беріть призначений для вулиці, тримайте подалі від води й проходів.','A kettle or heater draws 1500–2000 W each. Before you plug one in, find the rated power in watts (W) on your station or generator. That is not the capacity in watt-hours (Wh). If it’s lower, don’t plug it in. Never run a kettle and heater together. The extension cord must be rated for that much power too, or it can catch fire. Unroll it fully, use an outdoor-rated one outside, and keep it away from water and aisles.'])}</p></section>
+${P.nb?b('nb'):''}
+<section><h2>${L(X.who)}</h2>${S.size==='s'?`<p style="margin-top:10px">${L(['У малій церкві одна людина може взяти на себе дві ролі, але не генератор і дітей разом.','In a small church one person can take two roles, but not the generator and the children together.'])}</p>`:''}<table class="who"><tbody>${P.roles.map(([a,d])=>`<tr><td><b>${L(a)}</b><br>${L(d)}</td><td><u></u>${L(X.name)}</td></tr>`).join('')}</tbody></table></section>
+<section><h2>${L(X.msgs)}</h2><div class="msgs">${P.msgs.map(([a,m],i)=>`<div class="msg"><h3>${L(a)}</h3><p>${L(m)}</p><button class="sec" type="button" data-m="${i}">${L(['Копіювати','Copy'])}</button></div>`).join('')}</div></section>
+${P.buy.length?b('buy'):''}
+<section><h2>${L(['Якщо хочете стати Пунктом незламності','If you want to become a Point of Invincibility'])}</h2><p style="margin-top:12px">${L(['Це офіційний статус. Пункт можна відкрити і в приватному приміщенні з ініціативи власника або орендаря. Для цього потрібні, зокрема, генератор із пальним, автономне опалення, запас води, туалет, зв’язок для виклику екстрених служб та інтернет через xPON або Starlink. Почніть із розмови з місцевою владою. До того називайте своє місце інакше, наприклад «Теплий зал».','This is an official status. A point can open in private premises too, on the initiative of the owner or tenant. Among other things, it needs a generator with fuel, its own heating, stored water, a restroom, a way to call emergency services, and internet by xPON fiber or Starlink. Start by talking with your local authorities. Until then, call your place something else, such as “Warm Hall.”'])}</p></section>`;
+document.querySelectorAll('[data-m]').forEach(e=>e.onclick=()=>cp(L(P.msgs[+e.dataset.m][1]),e,L(['Копіювати','Copy'])))}
+function text(){const o=[L(T.h1).toUpperCase()],a=(h,l)=>o.push('',h.toUpperCase(),...l.map(x=>'☐ '+x));
+for(const k of['before','first','service'])a(L(X[k]),P[k]);
+o.push('',L(CO.t).toUpperCase(),...CO.rl.map(x=>'• '+L(x)),L(CO.s)+':',...CO.sl.map((x,i)=>`${i+1}. ${L(x)}`),L(CO.g),TEL.map(([n,x])=>`${n} ${L(x)}`).join(' · '));
+o.push('',L(X.pow).toUpperCase(),powerNote(),...rows().map((x,i)=>`${i+1}. ${x.n}, ${x.p} ${lang==='uk'?'Вт':'W'} → ${x.v}`));
+if(P.nb)a(L(X.nb),P.nb);a(L(X.who),P.roles.map(([n])=>`${L(n)}: ____________`));if(P.buy.length)a(L(X.buy),P.buy);return o.join('\n')}
+const cp=async(t,e,back)=>{let r;try{await navigator.clipboard.writeText(t);r=T.ok}catch(x){r=T.bad}e.textContent=L(r);setTimeout(()=>e.textContent=back,1800)};
+function form(){$('f').innerHTML=Q.map(q=>`<fieldset id="q-${q.k}"><legend>${L(q.q)}</legend><div class="chips">${q.o.map(([v,n])=>`<label><input id="i-${q.k}-${v}" type="${q.multi?'checkbox':'radio'}" name="${q.k}" value="${v}" ${(q.multi?S.has.includes(v):S[q.k]===v)?'checked':''}><span>${L(n)}</span></label>`).join('')}</div></fieldset>`).join('')+`<p class="note" id="ex">${L(['Зараз позначено приклад. Змініть його на те, що є у вас.','An example is ticked now. Change it to what you have.'])}</p><p class="note">${L(['Позначки зберігаються лише у вашому браузері.','Your ticks stay in your own browser.'])}</p>`}
+function scene(){const c=$('scene').classList;c.toggle('lamp',H('lamp')||H('bat')||H('gen'));for(const k of['bat','sat','gen'])c.toggle(k,H(k));c.toggle('nb',S.nb==='yes');
+$('scene').setAttribute('aria-label',L(['Церква на темній вулиці. Її вікна світяться, коли є резервне світло','A church on a dark street. Its windows glow when it has backup light']));$('q-wh').hidden=!H('bat');$('ex').hidden=!S.ex}
+function all(){document.documentElement.lang=lang;document.title=L(['Церква без світла','Church without power']);document.querySelectorAll('[data-t]').forEach(e=>e.textContent=L(T[e.dataset.t]));$('copy').textContent=L(T.copy);for(const l of['uk','en'])$('b-'+l).setAttribute('aria-pressed',l===lang);form();scene();plan();
+$('foot').innerHTML=`<p>${L(['Основні правила безпеки взято зі сторінок','The main safety rules come from the'])} <a href="https://moz.gov.ua/uk/11-vipadkiv-otruyen-chadnim-gazom-z-grudnya-nagaduyemo-yak-ne-dopustiti-otruyennya-ta-yak-dopomogti-postrazhdalim">${L(['Міністерства охорони здоров’я','Ministry of Health'])}</a> ${L(['та','and'])} <a href="https://www.kmu.gov.ua/news/heneratory-ta-bezpeka-kliuchovi-porady">${L(['уряду України','Government of Ukraine'])}</a>${L([', перевірено 26 грудня 2026 року.',' pages, checked December 26, 2026.'])}</p><p>${L(['Вимоги до Пунктів незламності:','Requirements for Points of Invincibility:'])} <a href="https://news.dtkt.ua/society/community/80704-uriad-zatverdiv-vimogi-do-punktiv-nezlamnosti">${L(['порядок','the rules'])}</a>, <a href="https://thepage.ua/ua/news/generator-opalennya-ta-internet-matime-kozhen-punkt-nezlamnosti-postanova-uryadu">${L(['обладнання','equipment'])}</a>, <a href="https://dev.ua/news/chy-matymut-punkty-nezlamnosti-harantovanyi-internet-cherez-xpon-abo-starlink-shcho-kazhe-pro-tse-postanova-uriadu-chy-dopomozhe-tse-pid-chas-blekautiv-1768283508">${L(['інтернет','internet'])}</a>.</p><p>${L(['План не замінює порад електрика та пожежного інспектора. Попросіть їх оглянути вашу будівлю.','This plan doesn’t replace advice from an electrician or fire inspector. Ask them to look at your building.'])}</p>`}
+$('f').addEventListener('change',e=>{const i=e.target;if(i.name==='has')S.has=[...document.querySelectorAll('[name=has]:checked')].map(x=>x.value);else S[i.name]=i.value;S.ex=0;save();scene();plan()});
+$('f').addEventListener('submit',e=>e.preventDefault());
+for(const l of['uk','en'])$('b-'+l).onclick=()=>{lang=l;try{localStorage.setItem('site-lang',l)}catch(e){}all()};
+$('copy').onclick=()=>cp(text(),$('copy'),L(T.copy));
+let framed=true;try{framed=self!==top}catch(e){}if(!framed){$('print').hidden=false;$('print').onclick=()=>print()}
+$('dark').innerHTML=[[12,190,3,6],[92,156,2,8],[406,166,3,7],[476,206,2,5]].map(([x,y,c,r])=>Array.from({length:c*r},(_,i)=>`<rect x="${x+i%c*19}" y="${y+Math.floor(i/c)*20}" width="10" height="11"/>`).join('')).join('');
+all();
+}</script>
+<script src="/next.js" data-page="svitlo" defer></script>
+</body></html>

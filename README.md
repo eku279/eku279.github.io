@@ -17,6 +17,7 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 | `glossary` | Church glossary in English, Ukrainian and Chinese |
 | `interpreter` | Sermon interpreter's helper, English and Ukrainian |
 | `church` | AI helper for churches |
+| `svitlo` | A blackout plan for churches: what to prepare, a service without power, what to power first (draft) |
 | `rezume` | Résumé helper for job seekers |
 | `napriam` | Find your direction: for Ukrainian university students, what AI changes in 15 fields and a plan for one month (draft) |
 | `dokazy` | Evidence folder: claims to the Register of Damage for Ukraine (draft, not checked by a lawyer) |

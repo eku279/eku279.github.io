@@ -32,6 +32,7 @@ const NAME = {
   dopomoha: ['/dopomoha/', 'Яка допомога мені належить?', 'What help am I entitled to?'],
   dorosle: ['/dorosle/', 'Доросле життя', 'Adult life'],
   napriam: ['/napriam/', 'Свій напрям', 'Find your direction'],
+  svitlo: ['/svitlo/', 'Церква без світла', 'Church without power'],
   students: ['/odesa/', '', '', '敖德萨音乐留学生指南'],
 };
 /* page: [where, Ukrainian, English, Chinese, another address]. A line shows only in the languages it has. */
@@ -44,7 +45,8 @@ const NEXT = {
   koly: [ // Ukrainian only
     ['pytannia', 'Якщо Бог є, чому йде війна? Ще 11 чесних запитань', '', '', '/pytannia/#war'], ['library', 'Відео про страждання', '', '', lib('topic=suffering')], ['dokazy', 'Якщо війна пошкодила чи забрала дім', 'If the war damaged or took your home'], ['dopomoha', 'Якщо не вистачає грошей на життя', 'If there isn’t enough to live on'], ['rezume', 'Якщо потрібна робота', 'If you need work']],
   catechism: [['bible', ...FIND], ['today', ...JOHN], ['church', 'Готові запити до ШІ для уроку, вікторини чи оголошення', 'Ready-made AI prompts for a lesson, a quiz or an announcement']],
-  church: [['bible', ...FIND], ['interpreter', ...SERMON], ['growing', '12 коротких уроків для тих, хто щойно повірив', '12 short lessons for new believers'], ['rezume', 'Для людей у вашій церкві, які шукають роботу', 'For people in your church who are looking for work'], ['dopomoha', 'Для людей у вашій церкві, яким не вистачає грошей', 'For people in your church who are short of money']],
+  church: [['bible', ...FIND], ['svitlo', 'План на випадок відключення світла: що підготувати й що живити спочатку', 'A blackout plan: what to prepare and what to power first'], ['interpreter', ...SERMON], ['growing', '12 коротких уроків для тих, хто щойно повірив', '12 short lessons for new believers'], ['rezume', 'Для людей у вашій церкві, які шукають роботу', 'For people in your church who are looking for work'], ['dopomoha', 'Для людей у вашій церкві, яким не вистачає грошей', 'For people in your church who are short of money']],
+  svitlo: [['church', 'Готові запити до ШІ для уроку, вікторини чи оголошення', 'Ready-made AI prompts for a lesson, a quiz or an announcement'], ['dopomoha', 'Для людей у вашій церкві, яким не вистачає грошей', 'For people in your church who are short of money'], ['interpreter', ...SERMON]],
   glossary: [['interpreter', ...SERMON], ['bible', ...FIND], ['growing', 'Короткі уроки, де пояснено 42 із цих слів', '42 of these words, explained inside short lessons', '', '/growing/#words'], ['chinese', 'Безкоштовний курс китайської', 'A free Chinese course'], ['pytannia', '', '', ASK[2]]],
   interpreter: [['bible', ...FIND], ['library', 'Відео на будь-який уривок Біблії українською та англійською', 'Videos on any Bible passage, in Ukrainian and English', '', lib('')], ['catechism', 'Основи віри українською та англійською', 'The basics of the faith in Ukrainian and English'], ['church', 'Готові запити до ШІ для уроку, вікторини чи оголошення', 'Ready-made AI prompts for a lesson, a quiz or an announcement']],
   napriam: [ // practical pages only
