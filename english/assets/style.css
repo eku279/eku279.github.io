@@ -69,6 +69,9 @@ summary{cursor:pointer;color:var(--blue);min-height:44px;display:flex;align-item
 .q .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.q .row .btn{min-height:44px;padding:6px 18px}
 .line{min-height:62px;margin-top:10px;padding:7px 0;border-bottom:2px solid var(--blue);display:flex;flex-wrap:wrap;gap:8px}.bank{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;min-height:46px}
 .fb{margin-top:10px;font-weight:400!important}.fb.ok{color:var(--good)}.fb.no{color:var(--red)}.fb b{font-family:var(--en)}
+.opts.col{flex-direction:column;align-items:stretch}.opts .ukr,.opts .idk{font-family:var(--ua);font-size:17px}.opts .idk{border-style:dashed;color:var(--soft)}
+#place h1:focus,#place p:focus{outline:none}#place>*+*{margin-top:18px}.ask{font-size:23px;line-height:1.4}
+.log{padding-left:26px}.log li{padding:8px 0}.log .ok{color:var(--good)}.log .no{color:var(--red)}.log small{display:block;color:var(--soft);font-size:15px}
 .score{padding-top:20px;font-size:19px}.score .btn{margin-top:12px}
 
 /* covers */

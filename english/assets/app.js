@@ -10,7 +10,8 @@ const KEY = "english-a0-c2";
 let S = { name: "", done: {}, box: {}, draft: {} };
 try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
-const best = (id, pct) => { S.done[id] = Math.max(S.done[id] || 0, pct); save(); };
+// Once a lesson is done, the home page goes on from there and the placement result is no longer needed.
+const best = (id, pct) => { S.done[id] = Math.max(S.done[id] || 0, pct); if (/^[abc]\d-\d+$/.test(id)) delete S.place; save(); };
 
 // ---------- voice ----------
 const synth = window.speechSynthesis;
@@ -135,7 +136,9 @@ $$("[data-prog]").forEach(e => {
 });
 if (window.ORDER && $("#go")) {
   const last = ORDER.map(o => S.done[o[0]] != null).lastIndexOf(true), next = ORDER[last + 1];
-  if (last >= 0 && next) { $("#go").href = next[1]; $("#go").textContent = "Продовжити: " + next[2]; }
+  const first = S.place && ORDER.find(o => o[0] === S.place + "-01");
+  if (first) { $("#go").href = first[1]; $("#go").textContent = "Почати рівень " + S.place.toUpperCase(); }
+  else if (last >= 0 && next) { $("#go").href = next[1]; $("#go").textContent = "Продовжити: " + next[2]; }
 }
 
 // ---------- tests ----------
@@ -164,6 +167,69 @@ if (tbox && window.TESTS) {
     });
   };
   addEventListener("hashchange", load); load();
+}
+
+// ---------- placement: which level to start from ----------
+// Up to five questions a level: four right answers lead a level up, two wrong ones a level down.
+// The course starts at the lowest level that was not passed.
+const pl = $("#place");
+if (pl && data) {
+  const LV = data.levels, N = LV.length, name = i => LV[i][0].toUpperCase();
+  const show = (...k) => { pl.replaceChildren(...k); pl.firstChild.tabIndex = -1; pl.firstChild.focus({ preventScroll: true }); scrollTo(0, 0); };
+  const opts = list => { const o = el("div", { className: "opts col" }); list.forEach(([t, f, c]) => o.append(el("button", { type: "button", textContent: t, onclick: f, className: c || (/[а-яіїєґ]/i.test(t) ? "ukr" : "") }))); return o; };
+  const intro = () => {
+    pl.replaceChildren(
+      el("h1", { textContent: "З якого рівня почати?" }),
+      el("p", { textContent: "Дай відповідь на кілька запитань. Вони стають легшими або важчими залежно від твоїх відповідей. Зазвичай їх 10–20, це приблизно 5 хвилин." }),
+      el("h2", { textContent: "Що ти вже вмієш англійською?" }),
+      opts([
+        ["Поки нічого, починаю з нуля", () => result(-1, 0, [])],
+        ["Знаю окремі слова й фрази", () => ask(0)],
+        ["Можу розповісти про себе й поставити просте запитання", () => ask(1)],
+        ["Розмовляю на щоденні теми, хоч і з помилками", () => ask(2)],
+        ["Вільно читаю, дивлюся відео й розмовляю", () => ask(4)],
+      ]));
+  };
+  const ask = start => {
+    const pool = LV.map(l => shuffle(data.q[l[0]])), log = [];
+    let lo = -1, hi = N, cur = start, r = 0, w = 0;
+    const next = () => {
+      const q = pool[cur].pop(), order = shuffle(q.o.map((t, k) => k));
+      const pick = k => {
+        log.push([q, k]);
+        if (k === q.a) r++; else w++;
+        if (r === 4) { lo = cur; cur++; r = w = 0; } else if (w === 2) { hi = cur; cur--; r = w = 0; }
+        if (hi - lo === 1) result(lo, hi, log); else next();
+      };
+      const ua = t => /[а-яіїєґ]/i.test(t);
+      show(el("p", { className: "crumb", textContent: `Запитання ${log.length + 1}` }), ua(q.q) ? el("p", { className: "ask", textContent: q.q }) : en("p", q.q, "ask"),
+        opts([...order.map(k => [q.o[k] === "–" ? "без артикля" : q.o[k], () => pick(k)]), ["Не знаю", () => pick(-1), "idk"]]));
+    };
+    next();
+  };
+  const result = (lo, hi, log) => {
+    const i = Math.min(hi, N - 1), [id, title, can] = LV[i], link = (k, t) => el("a", { href: LV[k][0] + ".html", textContent: t });
+    S.place = id; save();
+    const why = hi === N ? "Тобі вдалися завдання всіх рівнів, навіть C2. В уроках C2 багато риторики, історії слів і літератури, тож вибирай те, що цікаво."
+      : lo >= 0 ? `Завдання рівня ${name(lo)} тобі вдалися, а на ${name(i)} вже є чого навчитися.` : "";
+    const note = el("p", { className: "note" }, log.length ? "Це приблизна оцінка: запитання перевіряють граматику й слова, а не вимову, слухання чи розмову. " : "");
+    if (i < N - 1) note.append("Якщо перші уроки будуть залегкі, перейди на ", link(i + 1, name(i + 1)), i ? ", а якщо заважкі, повернися на " : ".");
+    else note.append("Якщо перші уроки будуть заважкі, повернися на ");
+    if (i) note.append(link(i - 1, name(i - 1)), ".");
+    const again = el("button", { type: "button", className: "btn ghost", textContent: log.length ? "Пройти ще раз" : "Усе-таки відповісти на запитання", onclick: () => { intro(); scrollTo(0, 0); } });
+    const box = [el("h1", { textContent: `Починай з рівня ${name(i)}` }), el("p", { className: "goal", textContent: `${title}. ${can}` })];
+    if (why) box.push(el("p", { textContent: why }));
+    box.push(el("div", { className: "tools" }, el("a", { className: "btn", href: id + "/01.html", textContent: "Почати рівень " + name(i) }), el("a", { className: "btn ghost", href: id + ".html", textContent: "Усі уроки рівня" })), note);
+    if (log.length) {
+      const ol = el("ol", { className: "log" }), word = (q, k) => q.o[k] === "–" ? "без артикля" : q.o[k];
+      log.forEach(([q, k]) => ol.append(el("li", {}, el("span", { textContent: q.q }), " ", el("b", { className: k === q.a ? "ok" : "no", textContent: word(q, q.a) }),
+        el("small", { textContent: (k === q.a ? "Правильно." : k < 0 ? "Твоя відповідь: не знаю." : `Твоя відповідь: ${word(q, k)}.`) + (q.w ? " " + q.w : "") }))));
+      box.push(el("details", {}, el("summary", { textContent: `Мої відповіді: правильно ${log.filter(([q, k]) => k === q.a).length} з ${log.length}` }), ol));
+    }
+    box.push(el("p", {}, again));
+    show(...box);
+  };
+  intro();
 }
 
 // ---------- flashcards ----------

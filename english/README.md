@@ -26,6 +26,7 @@ Everything is plain text and static pages. No accounts, no tracking; progress st
 - `course/a0.txt`, `course/a1.txt` and so on: the lessons
 - `course/map.txt`: the plan for A2 to C2. A level is built as soon as its lesson file exists
 - `course/build.py`: checks the lessons and writes the pages. Don't edit the `.html` files by hand
+- `course/placement.txt`: which lesson exercises the "Який у мене рівень?" page (`placement.html`) may ask. It gives up to five a level, moves up after four right answers and down after two wrong ones, and suggests the lowest level that was not passed
 - `course/fetch.py`: looks up transcriptions and Bible verses
 - `assets/`: styles, exercises, flashcards
 

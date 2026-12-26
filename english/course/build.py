@@ -142,6 +142,20 @@ def parse_map():
         elif line.startswith("- "): lv[-1][3][-1][2].append(cells(line[2:], 2, "map"))
     return lv
 
+def placement(course):
+    """placement.txt names lesson exercises by how they begin; the exercises stay in the level files."""
+    out, lv = {}, None
+    for n, line in enumerate((HERE / "placement.txt").read_text(encoding="utf-8").splitlines(), 1):
+        line = line.strip()
+        if not line or line.startswith("#"): continue
+        if line.startswith("@ "): lv = line[2:]; out[lv] = []; continue
+        hits = [q for u in course[lv] for l in u["lessons"] for q in l["q"] if q["t"] == "mc" and q["q"].startswith(line)]
+        if len(hits) != 1: ERR.append(f"placement.txt:{n}: {len(hits)} exercises begin with: {line}")
+        else: out[lv].append({k: hits[0][k] for k in ("q", "o", "a", "w")})
+    for lv in course:
+        if len(out.get(lv, [])) < 8: ERR.append(f"placement.txt: {lv} needs at least 8 questions")
+    return out
+
 
 # ---------- HTML ----------
 ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='2' width='24' height='28' rx='3' "
@@ -214,6 +228,7 @@ def main():
     ipa = json.loads((HERE / "words-ipa.json").read_text(encoding="utf-8"))
     verses = json.loads((HERE / "verses.json").read_text(encoding="utf-8"))
     course = {lv: parse(lv) for lv in LEVELS}
+    place = placement(course)
     later = [l for l in parse_map() if l[0] not in LEVELS]
     missing = sorted({v[0] for us in course.values() for u in us for x in u["lessons"] + [u["wrap"]] for v in x["v"]} - set(ipa))
     if missing: ERR.append(f"no transcription for: {missing}")
@@ -297,8 +312,8 @@ def main():
          f"Граматика, слова, вимова, діалоги, читання й письмо. {many(n_less, 'урок', 'уроки', 'уроків')}, рівні {ready()}.", f"""
 <section class="hero"><div class="say-hi"><h1>Англійська від першої літери до C2</h1>
 <p>Безкоштовний курс з поясненнями українською. {"Готові рівні" if later else "Усі рівні"} {ready()}: {many(n_less, "урок", "уроки", "уроків")}, {many(n_words, "слово", "слова", "слів")}, {many(n_ex, "завдання", "завдання", "завдань")}.</p>
-<p><a class="btn" id="go" href="a0/01.html">Почати з першого уроку</a></p>
-<p class="alt">Уже знаєш англійську? Пройди тест свого рівня: {", ".join(f'<a href="test.html#{l}">{l.upper()}</a>' for l in LEVELS)}. Якщо буде 80% або більше, переходь на наступний.</p>
+<p class="tools"><a class="btn" id="go" href="a0/01.html">Почати з першого уроку</a><a class="btn ghost" href="placement.html">Який у мене рівень?</a></p>
+<p class="alt">Є й докладні тести кожного рівня: {", ".join(f'<a href="test.html#{l}">{l.upper()}</a>' for l in LEVELS)}. Якщо буде 80% або більше, переходь на наступний.</p>
 <label class="sign">Підпиши свій зошит<input id="name" maxlength="24" autocomplete="off" placeholder="Ім’я"></label></div>
 <div class="shelf"><div class="books">{covers}</div><div class="spines">{spines}</div></div></section>
 <section class="sheet how"><h2>Як проходити урок</h2><p>Один урок забирає 20–30 хвилин. Прочитай правило, послухай слова й діалог, повтори вголос і зроби вправи. Після кожного розділу є біблійна історія англійською твого рівня, письмо й тест. Слова повторюй на <a href="words.html">картках</a>: вони самі нагадають, що вже час згадати.</p><p>Основа курсу — американська англійська. Де британці кажуть чи пишуть інакше, є примітка.</p></section>
@@ -310,6 +325,8 @@ def main():
 <div class="pick"><label>Набір<select id="deck"></select></label><label>Напрям<select id="dir"><option value="en">англійська → українська</option><option value="ua">українська → англійська</option></select></label></div>
 <div id="card" aria-live="polite"></div><h2>Усі слова набору</h2><label class="find">Знайти слово<input id="find" type="search" placeholder="англійською чи українською"></label><ul class="voc" id="list"></ul></div>""")
     page("test.html", "Тест | Англійська A0–C2", "Перевір себе після розділу або рівня.", '<div class="sheet"><h1 id="tt">Тест</h1><p id="ti"></p><div id="test"></div></div>')
+    page("placement.html", "Який у мене рівень англійської? | Англійська A0–C2", "Кілька запитань, і ти знатимеш, з якого рівня курсу почати.", '<div class="sheet"><div id="place"></div></div>',
+         data={"levels": [[lv, *LEVELS[lv]] for lv in course], "q": place})
 
     unit_names = {f"{lv}-{u['n']}": u["ua"] for lv, us in course.items() for u in us}
     order = [[f"{lv}-{l['i']:02d}", f"{lv}/{l['i']:02d}.html", l["ua"]] for lv, us in course.items() for u in us for l in u["lessons"]]

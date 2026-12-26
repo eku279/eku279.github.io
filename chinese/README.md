@@ -26,6 +26,7 @@ Each lesson has a dialogue, words, grammar with examples, two or three character
 - `index.html`, `app.js`: the site. No framework and no build step.
 - `lessons/*.txt`: the lessons as plain text. **Edit these.**
 - `lessons/c2-more.txt`: the HSK 7–9 words that no lesson uses (`word|uk|en`, with `{reading}` when a word has two).
+- `lessons/placement.txt`: which lesson questions the "What is my level?" page (`#level`) may ask. It gives up to five a level, moves up after four right answers and down after two wrong ones, and suggests the lowest level that was not passed.
 - `lessons/roadmap.txt`: the plan the levels were written from.
 - `data/*.json`: made from the lessons by `tools/build.py`. Don't edit by hand.
 - `lib/`: Hanzi Writer.

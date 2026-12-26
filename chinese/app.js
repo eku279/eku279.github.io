@@ -13,6 +13,10 @@ const T = {
     right: 'Правильно!', wrong: 'Правильна відповідь: ', score: 'Результат', more: 'Нові запитання', search: 'Слово, піньїнь або переклад', every: 'Усі уроки', found: 'слів',
     chLead: 'Ієрогліфи зі слів кожного рівня. Натисни на ієрогліф, щоб побачити порядок рисок і написати його.', inw: 'У словах', close: 'Закрити', well: 'Чудово написано!',
     rev: 'Картки', revLead: 'Картки беруться з пройдених уроків. Що краще знаєш слово, то рідше воно повертається.', none: 'На сьогодні все. Пройди новий урок або повернися завтра.', noless: 'Познач хоча б один урок як пройдений, і тут з’являться його слова.', flip: 'Показати відповідь', know: 'Знаю', dont: 'Ще ні', left: 'Залишилося',
+    lvQ: 'Який у мене рівень?', lvT: 'З якого рівня почати?', lvLead: 'Дай відповідь на кілька запитань. Вони стають легшими або важчими залежно від твоїх відповідей. Зазвичай їх 10–20, це приблизно 5 хвилин.', lvZh: 'Речення написано ієрогліфами, без піньїню. Якщо розмовляєш китайською, але ще не читаєш ієрогліфів, починай з A0 або A1.',
+    lvAsk: 'Що ти вже вмієш китайською?', lvOpt: ['Поки нічого, починаю з нуля', 'Знаю піньїнь і кілька слів', 'Можу прочитати прості речення про себе й свій день', 'Спілкуюся й читаю на щоденні теми, хоч і з помилками', 'Вільно розмовляю й читаю статті'],
+    lvN: 'Запитання', lvIdk: 'Не знаю', lvGo: 'Почати рівень', lvRes: 'Починай з рівня', lvAll: 'Тобі вдалися завдання всіх рівнів, навіть C2. Подивись уроки C2 й вибирай те, що цікаво.', lvWhy: (a, b) => `Завдання рівня ${a} тобі вдалися, а на ${b} вже є чого навчитися.`,
+    lvNote: 'Це приблизна оцінка: запитання перевіряють граматику, слова й читання, а не вимову, слухання чи розмову.', lvUp: 'Якщо перші уроки будуть залегкі, перейди на', lvDown: 'Якщо перші уроки будуть заважкі, повернися на', lvMine: (r, n) => `Мої відповіді: правильно ${r} з ${n}`, lvYou: 'Твоя відповідь', lvAgain: 'Пройти ще раз', lvStill: 'Усе-таки відповісти на запитання',
     plan: 'Від A0 до C2', planLead: 'Кожен рівень має 20–24 уроки (A0 має 10). Проходити можна всі. На рівні C2 уроки подають понад 900 найважливіших слів, а решту переліку HSK 7–9 шукай у розділі «Слова» й учи картками.', ready: 'готово', soon: 'у плані', cum: 'слів загалом', gp: 'граматичних тем у переліку HSK',
     map: 'Відповідність між HSK і CEFR приблизна: її вибрали для цього курсу, офіційної таблиці тут немає.',
     novoice: 'На цьому пристрої не знайдено китайського голосу. Додай китайську (спрощену) в налаштуваннях озвучення тексту.', pass: 'Рівень пройдено! Можна йти далі.', fail: 'Повтори слова й спробуй ще раз. Для переходу далі потрібно 80%.',
@@ -31,6 +35,10 @@ const T = {
     right: 'Correct!', wrong: 'Correct answer: ', score: 'Score', more: 'New questions', search: 'Word, pinyin or meaning', every: 'All lessons', found: 'words',
     chLead: 'The characters in the words of each level. Tap a character to see its stroke order and write it.', inw: 'In words', close: 'Close', well: 'Well written!',
     rev: 'Flashcards', revLead: 'Cards come from the lessons you have marked as done. The better you know a word, the less often it returns.', none: 'That is all for today. Do a new lesson or come back tomorrow.', noless: 'Mark at least one lesson as done and its words will appear here.', flip: 'Show the answer', know: 'I know it', dont: 'Not yet', left: 'Left',
+    lvQ: 'What is my level?', lvT: 'Which level should I start with?', lvLead: 'Answer a few questions. They get easier or harder depending on your answers. Most people get 10 to 20 questions, about 5 minutes.', lvZh: 'The sentences are in characters, without pinyin. If you speak Chinese but do not read characters yet, start with A0 or A1.',
+    lvAsk: 'What can you already do in Chinese?', lvOpt: ['Nothing yet, I am starting from zero', 'I know pinyin and a few words', 'I can read simple sentences about myself and my day', 'I can talk and read about everyday topics, with some mistakes', 'I speak freely and read articles'],
+    lvN: 'Question', lvIdk: 'I don’t know', lvGo: 'Start level', lvRes: 'Start with level', lvAll: 'You passed the questions of every level, even C2. Look through the C2 lessons and pick what interests you.', lvWhy: (a, b) => `You passed the ${a} questions, and ${b} has new things for you to learn.`,
+    lvNote: 'This is a rough estimate. The questions check grammar, words and reading, not pronunciation, listening or conversation.', lvUp: 'If the first lessons are too easy, move to', lvDown: 'If the first lessons are too hard, go back to', lvMine: (r, n) => `My answers: ${r} of ${n} correct`, lvYou: 'Your answer', lvAgain: 'Take it again', lvStill: 'Answer the questions anyway',
     plan: 'From A0 to C2', planLead: 'Each level has 20 to 24 lessons (A0 has 10). All of them are ready to study. At C2 the lessons teach over 900 key words; the rest of the HSK 7–9 list is under Words and in the flashcards.', ready: 'ready', soon: 'planned', cum: 'words in total', gp: 'grammar points on the HSK list',
     map: 'The match between HSK and CEFR is approximate. It was chosen for this course and is not an official table.',
     novoice: 'No Chinese voice was found on this device. Add Chinese (Simplified) in the text-to-speech settings.', pass: 'Level passed! You can move on.', fail: 'Review the words and try again. You need 80% to move on.',
@@ -160,8 +168,9 @@ const nDone = lv => L.filter(l => l.lv === lv && S.done[l.id]).length;
 const li = l => `<li><a href="#${l.id}"><span class="n">${+l.id.slice(3)}</span><span><b lang="zh">${esc(l.zh)}</b><small>${esc(l[S.lang])}</small></span><span class="ok">${S.done[l.id] ? '✓' : ''}</span></a></li>`;
 const P = {
   home() {
-    const nx = L.find(l => !S.done[l.id]) || L[0], any = Object.keys(S.done).length;
-    app.innerHTML = `<section class="hero"><div class="in"><div><h1>${t().name}</h1><p>${t().lead}</p><div class="row"><a class="btn" href="#${nx.id}">${any ? t().go + ': ' + esc(nx[S.lang]) : t().start}</a><a class="btn two" href="#plan">${t().nav.plan}</a></div></div>
+    // after the placement questions, go on from the level they suggested
+    const from = S.place ? L.findIndex(l => l.lv === S.place) : 0, nx = L.slice(Math.max(0, from)).find(l => !S.done[l.id]) || L.find(l => !S.done[l.id]) || L[0], any = Object.keys(S.done).length, fresh = S.place && nx.id === S.place.toLowerCase() + '-01';
+    app.innerHTML = `<section class="hero"><div class="in"><div><h1>${t().name}</h1><p>${t().lead}</p><div class="row"><a class="btn" href="#${nx.id}">${fresh ? t().lvGo + ' ' + S.place : any ? t().go + ': ' + esc(nx[S.lang]) : t().start}</a><a class="btn two" href="#level">${t().lvQ}</a><a class="btn two" href="#plan">${t().nav.plan}</a></div></div>
       <figure><div class="grid" id="hero"></div><figcaption>${t().trace}<br><button class="lnk" style="color:#fff" data-anim="hero">${t().again}</button></figcaption></figure></div></section>
       ${levels().map(v => `<div class="in"><div class="lv"><b>${v}</b><span>${t()[v.toLowerCase()]} · ${t().done} ${nDone(v)} / ${L.filter(l => l.lv === v).length}</span></div><ul class="list">${L.filter(l => l.lv === v).map(li).join('')}</ul><p style="margin-top:18px"><a class="btn two" href="#test-${v.toLowerCase()}">${t().test} ${v}</a></p></div>`).join('')}
       <div class="in"><div class="note"><p>${t().draft}</p></div></div>`;
@@ -185,7 +194,7 @@ const P = {
     const qz = () => quiz($('#qz'), [...wordQ(l.w, Math.min(6, l.w.length), L.slice(k > 29 ? k - 12 : 0, Math.max(k + 1, 4)).flatMap(x => x.w)), ...l.f.map(fillQ), ...l.o.map(ordQ)]);
     qz(); $('#moreq').onclick = () => { qz(); $('#qz').scrollIntoView(); };
     $('#all').onclick = () => speak(l.d.map(d => plain(d[1])));
-    $('#done').onclick = e => { if (S.done[l.id]) delete S.done[l.id]; else S.done[l.id] = 1; save(); e.target.textContent = S.done[l.id] ? t().finished : t().finish; e.target.classList.toggle('two', !!S.done[l.id]); };
+    $('#done').onclick = e => { if (S.done[l.id]) delete S.done[l.id]; else { S.done[l.id] = 1; if (S.place && l.lv < S.place) S.place = l.lv; } save(); e.target.textContent = S.done[l.id] ? t().finished : t().finish; e.target.classList.toggle('two', !!S.done[l.id]); };
   },
   async words() {
     const all = [...WL, ...await more()]; if (location.hash.slice(1) !== 'words') return;
@@ -224,8 +233,41 @@ const P = {
     const go = () => quiz($('#qz'), [...wordQ(ls.flatMap(l => l.w), 10, ls.flatMap(l => l.w)), ...shuffle(ls.flatMap(l => l.f)).slice(0, 6).map(fillQ), ...shuffle(ls.flatMap(l => l.o)).slice(0, 4).map(ordQ)], (g, n, s) => { s.textContent += '. ' + (g / n >= 0.8 ? t().pass : t().fail); });
     go(); $('#moreq').onclick = () => { go(); scrollTo(0, 0); };
   },
+  // Up to five questions a level: four right answers lead a level up, two wrong ones a level down.
+  // The course starts at the lowest level that was not passed.
+  async level() {
+    const bank = await placement(); if (location.hash.slice(1) !== 'level') return;
+    const V = LV.map(x => x[0]), N = V.length, i = ix(), draw = () => { P.level().catch(() => toast(t().err)); scrollTo(0, 0); };
+    const opts = list => `<div class="opts" style="flex-direction:column">${list.map(([x, k, z]) => `<button data-k="${k}"${z ? ' lang="zh" style="font-size:22px"' : ''}>${esc(x)}</button>`).join('')}</div>`;
+    const again = x => `<p style="margin-top:18px"><button class="btn two" id="again">${x}</button></p>`;
+    if (!PT) {
+      app.innerHTML = `<div class="in"><h1>${t().lvT}</h1><p style="margin-top:14px">${t().lvLead}</p><p>${t().lvZh}</p><h2 style="margin-top:26px">${t().lvAsk}</h2>${opts(t().lvOpt.map((x, k) => [x, k]))}</div>`;
+      $('.opts').onclick = e => { const k = e.target.dataset.k; if (k === undefined) return; PT = { lo: -1, hi: k === '0' ? 0 : N, cur: [0, 0, 1, 2, 4][k], r: 0, w: 0, log: [], pool: V.map(v => shuffle(bank[v]).map(q => ({ ...q, o: shuffle([q.a, ...q.w]) }))) }; draw(); };
+    } else if (PT.hi - PT.lo > 1) {
+      const q = PT.pool[PT.cur][0];
+      app.innerHTML = `<div class="in"><h1 style="font-size:18px;font-weight:400;color:var(--quiet)" tabindex="-1" id="qh">${t().lvN} ${PT.log.length + 1}</h1><p class="big" style="margin-top:10px"${/[A-Za-zА-яІіЇїЄє]/.test(q.q[i]) ? '' : ' lang="zh"'}>${esc(q.q[i])}</p>${opts([...q.o.map((x, k) => [x, k, 1]), [t().lvIdk, -1]])}</div>`;
+      $('#qh').focus({ preventScroll: true });
+      $('.opts').onclick = e => {
+        const k = e.target.dataset.k; if (k === undefined) return; const x = q.o[k] || '';
+        PT.pool[PT.cur].shift(); PT.log.push([q, x]);
+        if (x === q.a) PT.r++; else PT.w++;
+        if (PT.r === 4) { PT.lo = PT.cur++; PT.r = PT.w = 0; } else if (PT.w === 2) { PT.hi = PT.cur--; PT.r = PT.w = 0; }
+        if (PT.hi - PT.lo === 1) { S.place = V[Math.min(PT.hi, N - 1)]; save(); }
+        draw();
+      };
+    } else {
+      const n = Math.min(PT.hi, N - 1), v = V[n], g = PT.log, go = k => `<a href="#${V[k].toLowerCase()}-01">${V[k]}</a>`; S.place = v; save();
+      app.innerHTML = `<div class="in"><h1>${t().lvRes} ${v}</h1><p style="margin-top:14px;font-size:20px">${t()[v.toLowerCase()]}.</p>${PT.hi === N ? `<p>${t().lvAll}</p>` : PT.lo >= 0 ? `<p>${t().lvWhy(V[PT.lo], v)}</p>` : ''}
+        <div class="row" style="margin:18px 0"><a class="btn" href="#${v.toLowerCase()}-01">${t().lvGo} ${v}</a></div>
+        <div class="note"><p>${g.length ? t().lvNote + ' ' : ''}${n < N - 1 ? `${t().lvUp} ${go(n + 1)}. ` : ''}${n ? `${t().lvDown} ${go(n - 1)}.` : ''}</p></div>
+        ${g.length ? `<details style="margin-top:14px"><summary>${t().lvMine(g.filter(([q, x]) => x === q.a).length, g.length)}</summary><ol style="padding-left:28px">${g.map(([q, x]) => { const s = esc(q.q[i]), b = `<b lang="zh" style="color:var(--${x === q.a ? 'ok' : 'redtext'})">${esc(q.a)}</b>`; return `<li style="padding:8px 0"><span style="font-size:20px">${s.replace('___', b)}</span><small style="display:block;font-size:15px;color:var(--quiet)">${esc(q.t[i])}<br>${x === q.a ? t().right : `${t().lvYou}: ${x ? `<span lang="zh">${esc(x)}</span>` : t().lvIdk.toLowerCase()}`}</small></li>`; }).join('')}</ol></details>` : ''}${again(g.length ? t().lvAgain : t().lvStill)}</div>`;
+      $('#again').onclick = () => { PT = null; draw(); };
+    }
+  },
   about() { app.innerHTML = `<div class="in"><h1>${t().nav.about}</h1><div style="margin-top:14px">${ABOUT[S.lang]}</div></div>`; },
 };
+let PT = null, BANK; // the placement run, kept while the reader switches language
+const placement = () => BANK = BANK || fetch('data/placement.json').then(r => { if (!r.ok) throw 0; return r.json(); }).catch(e => { BANK = null; throw e; });
 const word = (w, all) => `<div class="word">${say(w[0])}<div><span class="zh" lang="zh">${esc(w[0])}</span><i>${esc(w[1])}</i><small>${esc(w[2 + ix()])}</small>${w[4] ? '' : `<em>${t().extra}</em>`}</div></div>`;
 const ABOUT = {
   uk: `<p>«Китайська з нуля» — безкоштовний курс стандартної китайської (普通话, спрощене письмо) для тих, хто говорить українською або англійською. Його упорядкував Едісон Ву в Одесі.</p>

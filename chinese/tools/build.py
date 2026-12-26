@@ -202,6 +202,14 @@ def main():
     # light index with titles and words; lesson bodies one file per level
     J([{k:l[k] for k in('id','lv','zh','uk','en','w')} for l in L],'index.json')
     for lv in dict.fromkeys(l['lv'] for l in L):J({l['id']:{k:v for k,v in l.items() if k not in('lv','zh','uk','en','w')} for l in L if l['lv']==lv},lv.lower()+'.json')
+    # questions of the "My level" page: named in lessons/placement.txt, taken from the lessons
+    BY={l['id']:l for l in L};PQ={}
+    for n,l in enumerate(open(H+'lessons/placement.txt',encoding='utf-8'),1):
+        if l.startswith('#') or not l.strip():continue
+        i,a=l.strip().split('|');c=[f for f in BY[i]['f'] if f['a']==a] if i in BY else []
+        if len(c)!=1:warn.append(f'placement:{n} {len(c)} questions in {i} with the answer {a}');continue
+        PQ.setdefault(BY[i]['lv'],[]).append(c[0])
+    J(PQ,'placement.json')
     CHP={};first={}
     ODD={'子':'zǐ','宜':'yí','得':'dé, de, děi','觉':'jué, jiào','便':'biàn, pián','欢':'huān','还':'hái, huán','长':'cháng, zhǎng','过':'guò, guo','地':'dì, de','乐':'lè, yuè','只':'zhī, zhǐ','教':'jiāo, jiào','假':'jià, jiǎ','行':'xíng, háng','发':'fā, fà','种':'zhǒng, zhòng','为':'wèi, wéi','干':'gān, gàn','着':'zhe, zháo'}
     def cpy(c):
