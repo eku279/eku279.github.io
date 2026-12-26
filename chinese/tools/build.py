@@ -3,19 +3,23 @@
     pip install pypinyin jieba
     python tools/build.py
 
-It adds pinyin, checks that all 300 HSK 1 words are taught, warns when a sentence
+It adds pinyin, checks that every HSK word of a level is taught, warns when a sentence
 uses a word before its lesson, and compares every Bible verse with tools/verses.json.
-For characters without stroke data, set STROKES to a hanzi-writer-data folder.
+For new characters, set STROKES to the hanzi-writer-data folder (npm i hanzi-writer-data).
 """
 import csv,json,re,sys,os
 from pypinyin import pinyin,Style
 H=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+'/'
-hsk=dict(csv.reader(open(H+'tools/hsk1.csv',encoding='utf-8')))
+MAXL={'A0':1,'A1':1,'A2':3,'B1':4,'B2':5,'C1':6,'C2':7}
+FILES=sorted(f[:-4] for f in os.listdir(H+'lessons') if re.fullmatch(r'[abc][012][a-z]?\.txt',f))
+hskrows=[(w,p,int(l)) for w,p,l in csv.reader(open(H+'tools/hsk.csv',encoding='utf-8'))]
+HSK={}
+for w,p,l in hskrows:HSK.setdefault(w,[]).append((p,l))
 HAN=r'\u4e00-\u9fff'
 warn=[]
 OV=json.load(open(H+'tools/pinyin_overrides.json')) if os.path.exists(H+'tools/pinyin_overrides.json') else {}
 L=[];cur=None
-for f in('a0','a1a','a1b'):
+for f in FILES:
     for n,l in enumerate(open(f'{H}lessons/{f}.txt'),1):
         l=l.rstrip('\n')
         if not l.strip():continue
@@ -24,12 +28,16 @@ for f in('a0','a1a','a1b'):
             cur=dict(id=p[0],lv=p[0][:2].upper(),zh=p[1],uk=p[2],en=p[3],w=[],d=[],r=[],c=[],f=[],o=[]);L.append(cur);continue
         k=k[0]
         need=dict(G=2,W=3,X=4,D=4,R=2,T=2,P=1,E=3,C=5,K=4,S=5,B=4,F=5,O=3)
-        if k in need and len(p)!=need[k]:warn.append(f'{f}:{n} {k} has {len(p)} fields: {l[:70]}');continue
+        if k in need and len(p)!=need[k] and not(k=='B' and len(p)==5):warn.append(f'{f}:{n} {k} has {len(p)} fields: {l[:70]}');continue
         if k=='G':cur['g']=p
         elif k=='W':
-            if p[0] not in hsk:warn.append(f'{f}:{n} not HSK1 {p[0]}')
-            cur['w'].append([p[0],hsk.get(p[0],'?'),p[1],p[2],1])
-        elif k=='X':cur['w'].append([p[0],p[1],p[2],p[3],1 if p[0] in hsk else 0])
+            z,_,py=p[0].rstrip('}').partition('{');mx_=MAXL[cur['lv']]
+            c=[x for x in HSK.get(z,[]) if not py or x[0].lower()==py]
+            if not c or min(x[1] for x in c)>mx_:warn.append(f'{f}:{n} not in HSK {mx_}: {p[0]} {HSK.get(z)}')
+            ps={x[0] for x in c if x[1]<=mx_}
+            if len(ps)>1:warn.append(f'{f}:{n} two readings, give one: {z} {ps}')
+            cur['w'].append([z,py or (min(c,key=lambda x:x[1])[0] if c else '?'),p[1],p[2],min([x[1] for x in c] or [0])])
+        elif k=='X':cur['w'].append([p[0],p[1],p[2],p[3],min([x[1] for x in HSK.get(p[0],[]) if x[1]<=MAXL[cur['lv']] and x[0].lower()==p[1].lower()] or [0])])
         elif k=='D':cur['d'].append(p)
         elif k=='R':cur['r'].append(dict(t=p,x=None,p=None,y=[],e=[]))
         elif k=='T':cur['r'][-1]['x']=p
@@ -49,7 +57,7 @@ for i,le in enumerate(L):
     for w in le['w']:
         D.setdefault(w[0],(w[1],w[2],w[3],i,w[4]))
 mx=max(map(len,D))
-T4='àèìòùǜ';NUM='零一二三四五六七八九十百千两'
+T4='àèìòùǜ';NUM='零一二三四五六七八九十百千万两'
 def tone(s):
     for t,cs in enumerate(('āēīōūǖ','áéíóúǘ','ǎěǐǒǔǚ',T4),1):
         if any(c in s for c in cs):return t
@@ -69,9 +77,16 @@ def tok(s,li=None,where='',quiet=False):
             j=i
             while j<len(s) and s[j]!=' ' and not re.match(f'[{HAN}]',s[j]):j+=1
             if re.match(r'[A-Za-z]',s[i:j]) or True:out.append([s[i:j],'']);i=j;continue
-        for n in range(mx,0,-1):
+        # words the learner already knows come first, then later ones
+        ns=[n for n in range(mx,0,-1) if len(s[i:i+n])==n and s[i:i+n] in D]
+        if li is not None:ns=[n for n in ns if D[s[i:i+n]][3]<=li] or ns
+        for n in ns[:1]:
             w=s[i:i+n]
-            if len(w)==n and w in D:
+            if 1:
+                if s[i+n:i+n+1]=='{':
+                    e=s.index('}',i+n);py=s[i+n+1:e]
+                    if not any(x[0]==w and x[1]==py for l_ in L[:(len(L) if li is None else li+1)] for x in l_['w']):warn.append(f"{L[li]['id'] if li is not None else ''} reading {w}{{{py}}} not taught yet")
+                    out.append([w,py]);i=e+1;break
                 if li is not None and D[w][3]>li:warn.append(f"{L[li]['id']} {where}: {w} is only taught in {L[D[w][3]]['id']}  «{s}»")
                 out.append([w,D[w][0]]);i+=n;break
         else:
@@ -91,7 +106,9 @@ def tok(s,li=None,where='',quiet=False):
     # spoken tone of 不 and 一
     for a in range(len(m)):
         z,p=m[a]
-        if z in('上','里') and a and m[a-1][0] in('桌子','房间','杯子','公园'):m[a][1]={'上':'shang','里':'li'}[z]
+        if z in('上','里') and a and m[a-1][0] in('桌子','房间','杯子','公园','冰箱','碗','手','教室','照片','本子','黑板','箱子','包'):m[a][1]={'上':'shang','里':'li'}[z]
+        if a and len(z)==1 and z==m[a-1][0] and z in '看想尝聊听说试写读问等走坐':
+            import unicodedata as U;m[a][1]=U.normalize('NFC',''.join(c for c in U.normalize('NFD',p) if c not in '\u0304\u0301\u030c\u0300'))
         if z=='喂':m[a][1]='wéi'
         nx=m[a+1][1] if a+1<len(m) else '';nz=m[a+1][0] if a+1<len(m) else '';pv=m[a-1][0] if a else ''
         if z=='不' and firsttone(nx)==4:m[a][1]='bú'
@@ -102,6 +119,7 @@ def tok(s,li=None,where='',quiet=False):
 def pyphr(s):
     """pinyin for verses, sayings and names, with overrides"""
     if s in OV:return OV[s]
+    warn.append('pinyin guessed, check: '+s)
     r=[]
     import jieba;jieba.setLogLevel(60)
     for w in jieba.cut(s):
@@ -117,7 +135,7 @@ def rich(t,li):
         q=tok(z,li,'text',True);
         return '{'+z+'|'+' '.join(p for _,p in q)+'}'
     return re.sub(f'[{HAN}][{HAN}，]*[{HAN}]|[{HAN}]',f,t)
-BK={'Genesis':('Буття','Genesis','创世记'),'I Thessalonians':('1 Солунян','1 Thessalonians','帖撒罗尼迦前书'),'Ephesians':('Ефесян','Ephesians','以弗所书'),'John':('Івана','John','约翰福音'),'Psalms':('Псалом','Psalm','诗篇'),'Matthew':('Матвія','Matthew','马太福音'),'Isaiah':('Ісаї','Isaiah','以赛亚书'),'James':('Якова','James','雅各书'),'Philippians':('Филип’ян','Philippians','腓立比书'),'I John':('1 Івана','1 John','约翰一书'),'Ecclesiastes':('Екклезіяст','Ecclesiastes','传道书'),'Joshua':('Ісус Навин','Joshua','约书亚记'),'Proverbs':('Приповісті','Proverbs','箴言'),'Jeremiah':('Єремії','Jeremiah','耶利米书'),'Revelation of John':('Об’явлення','Revelation','启示录')}
+BK={'Genesis':('Буття','Genesis','创世记'),'I Thessalonians':('1 Солунян','1 Thessalonians','帖撒罗尼迦前书'),'Ephesians':('Ефесян','Ephesians','以弗所书'),'John':('Івана','John','约翰福音'),'Psalms':('Псалом','Psalm','诗篇'),'Matthew':('Матвія','Matthew','马太福音'),'Isaiah':('Ісаї','Isaiah','以赛亚书'),'James':('Якова','James','雅各书'),'Philippians':('Филип’ян','Philippians','腓立比书'),'I John':('1 Івана','1 John','约翰一书'),'Ecclesiastes':('Екклезіяст','Ecclesiastes','传道书'),'Joshua':('Ісус Навин','Joshua','约书亚记'),'Proverbs':('Приповісті','Proverbs','箴言'),'Jeremiah':('Єремії','Jeremiah','耶利米书'),'Song of Solomon':('Пісня над піснями','Song of Songs','雅歌'),'I Peter':('1 Петра','1 Peter','彼得前书'),'Hebrews':('Євреїв','Hebrews','希伯来书'),'Romans':('Римлян','Romans','罗马书'),'Luke':('Луки','Luke','路加福音'),'II Corinthians':('2 Коринтян','2 Corinthians','哥林多后书'),'I Corinthians':('1 Коринтян','1 Corinthians','哥林多前书'),'Colossians':('Колосян','Colossians','歌罗西书'),'I Timothy':('1 Тимофія','1 Timothy','提摩太前书'),'Revelation of John':('Об’явлення','Revelation','启示录')}
 import unicodedata
 VERSES=json.load(open(H+'tools/verses.json',encoding='utf-8'))
 norm=lambda s:re.sub(r'[\s"“”„«»‘’\'ʼ]','',unicodedata.normalize('NFC',s.replace('\u0301','')).lower())
@@ -137,11 +155,11 @@ for li,le in enumerate(L):
     le['c']=nc
     le['k']=le['k'][:2]+[rich(t,li) for t in le['k'][2:]]
     le['s']=[le['s'][0],pyphr(le['s'][0])]+[rich(t,li) for t in le['s'][1:]]
-    ref,z,u,e=le['b'];b,cv=ref.rsplit(' ',1);c,v=map(int,cv.split(':'))
-    src=VERSES[ref];uc=src['uk_chapter']
+    ref,z,u,e=le['b'][:4];b,cv=ref.rsplit(' ',1);c,v=map(int,cv.split(':'))
+    src=VERSES[ref];uc,uv=src['uk_place'].split(':')
     for name,frag,full in(('zh',z,src['zh']),('uk',u,src['uk']),('en',e,src['en'])):
         if norm(frag) not in norm(full):warn.append(f'{I} VERSE {name} differs: {frag} // {full}')
-    le['b']=dict(z=z,p=pyphr(z),uk=u,en=e,ru=f'{BK[b][0]} {uc}:{v}',re=f'{BK[b][1]} {c}:{v}',rz=f'{BK[b][2]} {c}:{v}')
+    le['b']=dict(z=z,p=pyphr(z),uk=u,en=e,ru=f'{BK[b][0]} {uc}:{uv}',re=f'{BK[b][1]} {c}:{v}',rz=f'{BK[b][2]} {c}:{v}')
     nf=[]
     for q,a,wr,u,e in le['f']:
         s=q.split('~');nf.append(dict(q=[s[0],s[-1]],a=a,w=wr.split(','),t=[u,e]))
@@ -151,42 +169,52 @@ for li,le in enumerate(L):
     le['f']=nf
     no=[]
     for z,u,e in le['o']:
-        parts=z.split(' ');tk=tok(z.replace(' ',''),li,'order');no.append([parts,u,e,' '.join(p for _,p in tk if p)])
+        parts=[re.sub(r'\{.*?\}','',x) for x in z.split(' ')];tk=tok(z,li,'order');no.append([parts,u,e,' '.join(p for _,p in tk if p)])
     le['o']=no
     for w in le['w']:
         if w[4]:chars|=set(re.findall(f'[{HAN}]',w[0]))
-hw=[w for w in hsk if w not in D or not D[w][4]]
-if __name__=='__main__':
-    print(len(L),'lessons;',sum(1 for w in D.values() if w[4]),'HSK 1 words; missing',hw,'; chars',len(chars))
-    # plan, characters with pinyin, stroke data
+
+def main():
+    for lv in dict.fromkeys(l['lv'] for l in L):
+        n={}
+        for w,p,h in hskrows:
+            lo={'A1':1,'A2':2,'B1':4,'B2':5,'C1':6,'C2':7}.get(lv)
+            if lo and lo<=h<=MAXL[lv]:n[w,p.lower()]=n.get((w,p.lower()),0)+1
+        have={(w[0],w[1].lower()) for l in L for w in l['w'] if MAXL[l['lv']]<=MAXL[lv]}
+        if n:print(lv,'HSK words:',sum(n.values()),'missing:',[k for k in n if k not in have])
+    S=H+'data/'
     PL=[]
     for l in open(H+'lessons/roadmap.txt'):
         p=l.rstrip('\n').split('|')
         if len(p)==3:PL.append(dict(lv=p[0],hsk=p[1],gp=int(p[2]),l=[]))
         elif len(p)==4:PL[-1]['l'].append(p)
-    S=H+'data/'
-    json.dump(PL,open(S+'plan.json','w'),ensure_ascii=False,separators=(',',':'))
-    CHP={}
-    order=[]
-    for le in L:
-        for w in le['w']:order+=re.findall(f'[{HAN}]',w[0]) if w[4] else []
-    for le in L:order+=[c[0] for c in le['c']]
+    J=lambda o,f:json.dump(o,open(S+f,'w',encoding='utf-8'),ensure_ascii=False,separators=(',',':'))
+    J([p for p in PL if p['lv'] not in {l['lv'] for l in L}],'plan.json')
+    # light index with titles and words; lesson bodies one file per level
+    J([{k:l[k] for k in('id','lv','zh','uk','en','w')} for l in L],'index.json')
+    for lv in dict.fromkeys(l['lv'] for l in L):J({l['id']:{k:v for k,v in l.items() if k not in('lv','zh','uk','en','w')} for l in L if l['lv']==lv},lv.lower()+'.json')
+    CHP={};first={}
+    ODD={'子':'zǐ','宜':'yí','得':'dé, de, děi','觉':'jué, jiào','便':'biàn, pián','欢':'huān','还':'hái, huán','长':'cháng, zhǎng','过':'guò, guo','地':'dì, de','乐':'lè, yuè','只':'zhī, zhǐ','教':'jiāo, jiào','假':'jià, jiǎ','行':'xíng, háng','发':'fā, fà','种':'zhǒng, zhòng','为':'wèi, wéi','干':'gān, gàn','着':'zhe, zháo'}
     def cpy(c):
+        if c in ODD:return ODD[c]
         if c in D:return D[c][0]
         for w in D:
             if c in w:
-                q=pinyin(w,style=Style.TONE)
-                return q[w.index(c)][0]
+                q=pinyin(w,style=Style.TONE);return q[w.index(c)][0]
         return pinyin(c)[0][0]
-    for c in order:CHP.setdefault(c,cpy(c))
-    CHP.update({'子':'zǐ','宜':'yí','得':'dé','觉':'jué, jiào','便':'biàn, pián','欢':'huān'})
-    json.dump(CHP,open(S+'chars.json','w'),ensure_ascii=False,separators=(',',':'))
-    st=json.load(open(S+'strokes.json',encoding='utf-8')) if os.path.exists(S+'strokes.json') else {}
-    for c in CHP:
-        if c in st:continue
-        if os.environ.get('STROKES'):st[c]=json.load(open(f"{os.environ['STROKES']}/{c}.json",encoding='utf-8'))
-        else:warn.append(f'no stroke data for {c}: set STROKES')
-    json.dump(st,open(S+'strokes.json','w'),ensure_ascii=False,separators=(',',':'))
-    json.dump(L,open(S+'lessons.json','w'),ensure_ascii=False,separators=(',',':'))
-    print(len(CHP),'characters')
-    print(*[w for w in warn if ' text: ' not in w],sep='\n')
+    for l in L:
+        for c in [c for w in l['w'] if w[4] for c in re.findall(f'[{HAN}]',w[0])]+[c[0] for c in l['c']]:
+            CHP.setdefault(c,[cpy(c),'a1' if l['lv'] in('A0','A1') else l['lv'].lower()])
+    J(CHP,'chars.json')
+    for g in dict.fromkeys(v[1] for v in CHP.values()):
+        old=json.load(open(S+f'strokes-{g}.json',encoding='utf-8')) if os.path.exists(S+f'strokes-{g}.json') else {}
+        st={}
+        for c,v in CHP.items():
+            if v[1]!=g:continue
+            if c in old:st[c]=old[c]
+            elif os.environ.get('STROKES'):st[c]={k:x for k,x in json.load(open(f"{os.environ['STROKES']}/{c}.json",encoding='utf-8')).items()}
+            else:warn.append(f'no stroke data for {c}: set STROKES')
+        J(st,f'strokes-{g}.json')
+    print(len(L),'lessons;',{g:sum(v[1]==g for v in CHP.values()) for g in dict.fromkeys(v[1] for v in CHP.values())},'characters')
+    print(*[w for w in dict.fromkeys(warn) if ' text: ' not in w],sep='\n')
+main()

@@ -1,0 +1,769 @@
+# a2-13|我每天跑步半个小时|Я щодня бігаю пів години|I run for half an hour every day
+G: Говори про звички і про те, скільки щось триває.|Talk about habits and how long things last.
+W: 一直|весь час; прямо|all along; straight
+W: 经常|часто|often
+W: 常|часто|often
+W: 常常|часто|often
+W: 有时|іноді|sometimes
+W: 总是|завжди|always
+W: 总|завжди, постійно|always
+W: 一般|зазвичай; звичайний|usually; ordinary
+W: 平时|у звичайні дні|normally
+W: 习惯|звичка; звикати|habit; to be used to
+W: 洗|мити|to wash
+W: 洗澡|купатися, приймати душ|to take a shower
+W: 刷|чистити щіткою|to brush
+W: 牙|зуб|tooth
+W: 牙刷|зубна щітка|toothbrush
+W: 脸|обличчя|face
+W: 半天|пів дня; дуже довго|half a day; ages
+W: 刻|чверть години|quarter of an hour
+W: 久|довго|long (time)
+W: 好久|дуже довго|a long time
+W: 不久|незабаром|soon, before long
+W: 周|тиждень|week
+W: 周末|вихідні|weekend
+W: 工作日|робочий день|working day
+W: 身体|тіло; здоров'я|body; health
+W: 健康|здоров'я; здоровий|health; healthy
+W: 上网|бути в інтернеті|to go online
+W: 网上|в інтернеті|on the internet
+W: 网站|вебсайт|website
+D: 小雨|好久不见！你身体怎么样？|Давно не бачились! Як здоров'я?|Long time no see! How are you?
+D: 李明|很健康！我每天跑步半个小时。|Чудово! Щодня бігаю пів години.|Very well! I run for half an hour every day.
+D: 小雨|你一般几点起床？|А о котрій ти зазвичай встаєш?|What time do you usually get up?
+D: 李明|工作日六点一刻。我一 起床就刷牙、洗脸，然后去跑步。|У робочі дні чверть на сьому. Щойно встану, чищу зуби, умиваюся і йду бігати.|A quarter past six on working days. As soon as I get up I brush my teeth, wash my face and go running.
+D: 小雨|周末也这么早吗？|І на вихідних так рано?|That early at the weekend too?
+D: 李明|周末我有时睡到九点。你呢？|На вихідних іноді сплю до дев'ятої. А ти?|At the weekend I sometimes sleep until nine. What about you?
+D: 小雨|我的习惯不好，晚上总是上网，常常十二点才睡觉。|У мене погана звичка: щовечора сиджу в інтернеті й часто лягаю аж о дванадцятій.|I have a bad habit. I'm always online in the evening, and I often don't go to bed until twelve.
+D: 李明|早睡早起身体好！|Хто рано лягає й рано встає, той здоровий!|Early to bed, early to rise keeps you healthy!
+X: 然后|ránhòu|потім|then
+X: 不见|bújiàn|не бачитися; зникнути|not to meet; to disappear
+X: 起|qǐ|підніматися|to rise, to get up
+X: 才|cái|лише, аж|only, not until
+R: Скільки триває дія|How long an action lasts
+T: Тривалість стоїть після дієслова. Якщо є додаток, вона йде між дієсловом і додатком: 学了两年汉语. А два 了 означають, що дія триває досі: 学了两年汉语了, «уже два роки вчу».|The length of time comes after the verb. With an object it goes in between: 学了两年汉语. Two 了 mean it is still going on: 学了两年汉语了, "have been studying for two years."
+P: дієслово + (了) + час + (的) + що + (了)~verb + (了) + time + (的) + what + (了)
+E: 我看了一个小时书。|Я читав годину.|I read for an hour.
+E: 她在北京住了三个月了。|Вона вже три місяці живе в Пекіні.|She has been living in Beijing for three months.
+R: 一…就…: щойно…, одразу…|一…就…: as soon as
+T: Дві дії відбуваються одна за одною без паузи. Підмет, якщо він спільний, називають один раз.|Two actions follow each other with no pause. If they share a subject, say it once.
+P: A + 一 + дія 1，就 + дія 2~A + 一 + action 1，就 + action 2
+E: 我一 下课 就回家。|Щойно закінчуються уроки, я йду додому.|I go home as soon as class ends.
+E: 他一喝酒就脸红。|Щойно він вип'є, одразу червоніє.|He goes red as soon as he drinks.
+R: Як часто|How often
+T: 总是, 经常, 常常, 有时 стоять після підмета й перед дієсловом. «Не часто» — 不常, а не 不常常.|总是, 经常, 常常 and 有时 go after the subject and before the verb. "Not often" is 不常, not 不常常.
+E: 她总是很早就到教室。|Вона завжди рано приходить до аудиторії.|She always gets to the classroom early.
+E: 我不常看电视。|Я нечасто дивлюся телевізор.|I don't often watch TV.
+X: 红|hóng|червоний|red
+C: 洗|氵 (вода) + 先 (xiān, звук)|氵 (water) + 先 (xiān, the sound)|Усе, що миють, миють водою, тому ліворуч 氵.|Washing takes water, so 氵 is on the left.
+C: 牙|зуби, що змикаються|teeth that close together|Окремий знак, а в інших ієрогліфах він дає звук ya.|A character of its own, which gives the sound ya in others.
+K: Гаряча вода й термос|Hot water and the flask|Багато китайців носять із собою термос і наповнюють його гарячою водою: кулери з окропом стоять на вокзалах, у поїздах і школах. Літні люди часто починають день о шостій у парку: 太极拳, танці або ходіння спиною вперед. А ввечері після вечері всі виходять на прогулянку, це 散步 (sànbù).|Many people in China carry a flask and fill it with hot water: there are hot water taps in stations, trains and schools. Older people often start the day at six in the park with 太极拳, dancing or walking backwards. After dinner everyone goes out for a stroll, called 散步 (sànbù).
+S: 饭后百步走，活到九十九|Після їжі сто кроків — і доживеш до дев'яноста дев'яти.|A hundred steps after a meal and you will live to ninety-nine.|Приказка про користь прогулянки.|A saying about the benefits of a walk.
+B: I Thessalonians 5:17|不住地祷告|Безперестанку моліться|Pray without ceasing
+F: 我一下课___回家。|就|才,都|Щойно закінчаться уроки, я йду додому.|I go home as soon as class ends.
+F: 我学汉语学了一年___。|了|的,过|Я вже рік вчу китайську.|I've been learning Chinese for a year.
+F: 现在七点一___。|刻|半,周|Зараз чверть на восьму.|It's a quarter past seven.
+O: 他 每天 跑步 半 个 小时 。|Він щодня бігає пів години.|He runs for half an hour every day.
+O: 我 有时 在 网上 买 东西 。|Я іноді купую речі в інтернеті.|I sometimes buy things online.
+
+# a2-14|祝你生日快乐！|З днем народження!|Happy birthday!
+G: Дві дії водночас, послідовність; вечірка.|Two things at once, first and then; a party.
+W: 一边|водночас (робити)|at the same time
+W: 一起|разом|together
+W: 先|спершу|first
+W: 然后|потім|then
+W: 又|і… і…; знову|both… and…; again
+W: 音乐|музика|music
+W: 聊|розмовляти|to chat
+W: 聊天儿|балакати|to chat
+W: 节目|номер, програма|programme, act
+W: 晚会|вечірка, вечір|evening party
+W: 故事|історія, оповідь|story
+W: 讲|розповідати, пояснювати|to tell, to explain
+W: 对话|діалог; розмовляти|dialogue
+W: 咖啡|кава|coffee
+W: 奶茶|чай із молоком|milk tea
+W: 红茶|чорний чай|black tea
+W: 绿茶|зелений чай|green tea
+W: 饮料|напій|drink
+W: 啤酒|пиво|beer
+W: 酒|алкоголь, вино|alcohol, wine
+W: 蛋糕|торт|cake
+W: 生日|день народження|birthday
+W: 客人|гість|guest
+W: 做客|бути в гостях|to be a guest
+W: 请客|пригощати|to treat (someone)
+W: 开心|веселий, щасливий|happy
+W: 快乐|радісний|joyful
+W: 新闻|новини|news
+W: 游戏|гра|game
+W: 耳机|навушники|headphones
+D: 大家|安娜，祝你生日快乐！|Анно, з днем народження!|Happy birthday, Anna!
+D: 安娜|谢谢大家来我家做客！你们想喝什么饮料？|Дякую всім, що прийшли в гості! Що питимете?|Thank you all for coming! What would you like to drink?
+D: 小雨|我要奶茶。李明，你喝咖啡还是喝绿茶？|Мені чай із молоком. Лі Міне, ти будеш каву чи зелений чай?|Milk tea for me. Li Ming, coffee or green tea?
+D: 李明|绿茶吧。安娜，我们先吃蛋糕，然后唱歌，怎么样？|Зелений чай. Анно, спершу торт, а потім заспіваємо, гаразд?|Green tea. Anna, shall we have the cake first and then sing?
+D: 安娜|好！我们可以一边吃一边聊天儿。|Добре! Можна їсти й водночас балакати.|Good! We can eat and chat at the same time.
+D: 小雨|这个蛋糕又大又好吃！|Торт і великий, і смачний!|This cake is big and delicious!
+D: 李明|小雨，你会讲故事，给大家讲一个吧。|Сяоюй, ти вмієш розповідати історії, розкажи нам якусь.|Xiaoyu, you're good at telling stories. Tell us one.
+D: 安娜|今天真开心！下次我请客，咱们去看表演！|Сьогодні так весело! Наступного разу пригощаю я, підемо на виставу!|What a happy day! Next time it's my treat. Let's go to a show!
+X: 祝|zhù|бажати (щастя тощо)|to wish
+R: 一边…一边…: водночас|一边…一边…: at the same time
+T: Одна людина робить дві дії одразу. Кожне 一边 стоїть перед своїм дієсловом.|One person does two things at once. Each 一边 goes before its own verb.
+P: A + 一边 + дія 1 + 一边 + дія 2~A + 一边 + action 1 + 一边 + action 2
+E: 他一边走路一边听音乐。|Він іде й слухає музику.|He listens to music while he walks.
+E: 别一边吃饭一边看手机。|Не дивися в телефон під час їжі.|Don't look at your phone while you eat.
+R: 先…，再 / 然后…|先…，再 / 然后…
+T: Порядок дій: 先 «спершу», 再 або 然后 «потім». Підмет стоїть перед 先.|The order of actions: 先 "first," 再 or 然后 "then." The subject goes before 先.
+P: A + 先 + дія 1，然后 / 再 + дія 2~A + 先 + action 1，然后 / 再 + action 2
+E: 我先洗澡，再睡觉。|Спершу я прийму душ, а потім ляжу спати.|I'll take a shower first and then go to bed.
+E: 你先听，然后回答问题。|Спершу послухай, потім дай відповідь.|Listen first, then answer the question.
+R: 又…又…: і…, і…|又…又…: both… and…
+T: Дві якості або дії разом. Зазвичай обидві добрі або обидві погані: 又便宜又好吃. Для двох речей кажуть 和.|Two qualities or actions together. Usually both are good or both are bad: 又便宜又好吃. For two things use 和.
+P: 又 + якість 1 + 又 + якість 2~又 + quality 1 + 又 + quality 2
+E: 他又高又瘦。|Він високий і худий.|He is tall and thin.
+E: 孩子们又唱又跳。|Діти і співали, і танцювали.|The children sang and danced.
+C: 乐|інструмент зі струнами|a stringed instrument|Традиційна форма 樂. Читаємо lè у 快乐 і yuè у 音乐.|The traditional form is 樂. It is read lè in 快乐 and yuè in 音乐.
+C: 酒|氵 (вода) + 酉 (глек)|氵 (water) + 酉 (jar)|酉 — малюнок глека для вина.|酉 is a picture of a wine jar.
+K: Локшина на день народження|Birthday noodles|На день народження в Китаї їдять 长寿面 (chángshòumiàn), «локшину довголіття»: довгу, яку краще не перекушувати. Торт прийшов із Заходу, але тепер його купують майже всі. Найбільше святкують круглі дати літніх людей, наприклад шістдесят. Подарунок зі словом «груша» (梨, lí) не дуже вдалий: ділити грушу — 分梨, звучить як «розлука», 分离.|On birthdays people in China eat 长寿面 (chángshòumiàn), "long-life noodles," long strands that you should try not to bite through. Cake came from the West, but now nearly everyone buys one. The biggest celebrations are for the round birthdays of older people, such as sixty. Pears (梨, lí) are not a great gift: "to share a pear," 分梨, sounds like "to separate," 分离.
+S: 酒逢知己千杯少|Із другом, який тебе розуміє, і тисячі чарок мало.|With a true friend, even a thousand cups are too few.|З близьким другом час летить непомітно.|Time flies with someone who understands you.
+B: Proverbs 17:17|朋友乃时常亲爱|Правдивий друг любить за всякого часу|A friend loves at all times
+F: 他一边走路，___听音乐。|一边|然后,一起|Він іде й слухає музику.|He listens to music while he walks.
+F: 我们___吃饭，然后去看电影。|先|一边,还是|Спершу поїмо, потім підемо в кіно.|We'll eat first and then go to the cinema.
+F: 这个菜又便宜___好吃。|又|先,一边|Ця страва і дешева, і смачна.|This dish is cheap and tasty.
+O: 我 先 洗澡 ， 再 睡觉 。|Спершу я прийму душ, потім ляжу спати.|I'll shower first and then go to bed.
+O: 祝 你 生日 快乐 ！|З днем народження!|Happy birthday!
+
+# a2-15|把菜放在桌子上|Постав страви на стіл|Put the dishes on the table
+G: Речення з 把: що зробити з річчю. Кухня й ресторан.|把 sentences: doing something with a thing. Kitchen and restaurant.
+W: 把|показник прямого додатка|marks the object being handled
+W: 放|класти, ставити|to put
+W: 冰箱|холодильник|fridge
+W: 洗衣机|пральна машина|washing machine
+W: 空调|кондиціонер|air conditioner
+W: 灯|лампа, світло|lamp, light
+W: 盘子|тарілка|plate
+W: 碗|миска|bowl
+W: 筷子|палички|chopsticks
+W: 勺子|ложка|spoon
+W: 瓶子|пляшка|bottle
+W: 打扫|прибирати|to clean (a room)
+W: 扫|підмітати|to sweep
+W: 矿泉水|мінеральна вода|mineral water
+W: 肉|м'ясо|meat
+W: 鸡|курка|chicken
+W: 糖|цукор; цукерка|sugar; sweet
+W: 西瓜|кавун|watermelon
+W: 香蕉|банан|banana
+W: 冰激凌|морозиво|ice cream
+W: 新鲜|свіжий|fresh
+W: 甜|солодкий|sweet
+W: 加|додавати|to add
+W: 尝|куштувати|to taste
+W: 饿|голодний|hungry
+W: 饱|ситий|full
+W: 渴|спраглий|thirsty
+W: 饭馆|ресторанчик|restaurant
+W: 菜单|меню|menu
+W: 点|замовляти (страви)|to order (food)
+W: 方便面|локшина швидкого приготування|instant noodles
+W: 外卖|їжа з доставкою|takeaway, delivery food
+D: 小雨|安娜，我饿了！中午吃什么？|Анно, я голодна! Що на обід?|Anna, I'm hungry! What's for lunch?
+D: 安娜|别点外卖了，我们自己做吧。你把鸡肉拿出来。|Не замовляймо доставку, приготуймо самі. Дістань курятину.|Let's not order in. Let's cook. Take the chicken out.
+D: 小雨|好。冰箱里还有新鲜的西瓜。|Добре. У холодильнику ще є свіжий кавун.|OK. There's fresh watermelon in the fridge too.
+D: 安娜|先把菜洗干净，再把肉放在碗里。|Спершу добре помий овочі, а м'ясо поклади в миску.|First wash the vegetables, then put the meat in a bowl.
+D: 小雨|要 不 要加糖？|Цукру додати?|Should I add sugar?
+D: 安娜|加一点儿。你尝尝，甜不甜？|Трошки. Покуштуй, солодко?|A little. Taste it. Is it sweet?
+D: 小雨|不太甜，很好吃！我把筷子和盘子放在桌子上。|Не дуже, але смачно! Я поставлю на стіл тарілки й палички.|Not too sweet. It's delicious! I'll put the chopsticks and plates on the table.
+D: 安娜|吃饱以后，我们把房间打扫一下。|А як наїмося, приберемо в кімнаті.|When we're full, let's clean the room.
+X: 自己|zìjǐ|сам, себе|oneself
+R: 把: що ми робимо з річчю|把: what we do with a thing
+T: Звичайний порядок — «я поставив книжку». З 把 річ виходить наперед, а в кінці — що з нею сталося: «я 把 книжку поставив на стіл». Річ має бути конкретна, а після дієслова обов'язково щось є: місце, напрямок, результат або 了.|The usual order is "I put the book." With 把 the thing moves forward, and the end tells what became of it: "I 把 book put on-table." The thing must be a definite one, and something must follow the verb: a place, a direction, a result or 了.
+P: A + 把 + річ + дієслово + що сталося~A + 把 + thing + verb + what happened
+E: 请把门关上。|Зачини, будь ласка, двері.|Please close the door.
+E: 我把作业写完了。|Я зробив домашнє завдання.|I have finished my homework.
+E: 她把衣服洗干净了。|Вона випрала одяг.|She washed the clothes clean.
+R: 把 … 在 / 到 / 给|把 … 在 / 到 / 给
+T: Коли річ опиняється в новому місці або в іншої людини, 把 майже обов'язкове: 放在 «поставити в», 拿到 «принести до», 送给 «подарувати комусь».|When the thing ends up in a new place or with another person, 把 is almost always needed: 放在 "put in," 拿到 "take to," 送给 "give to."
+P: A + 把 + річ + дієслово + 在 / 到 / 给 + кінцева точка~A + 把 + thing + verb + 在 / 到 / 给 + end point
+E: 把水果放在冰箱里吧。|Поклади фрукти в холодильник.|Put the fruit in the fridge.
+E: 我把书还{huán}给老师了。|Я повернув книжку вчителеві.|I gave the book back to the teacher.
+R: 不, 没, 别 — перед 把|不, 没, 别 go before 把
+T: Заперечення і слова на зразок 想, 可以, 要 стоять перед 把, а не перед дієсловом.|Negatives and words such as 想, 可以 and 要 go before 把, not before the verb.
+E: 别把手机放在水旁边。|Не клади телефон біля води.|Don't put your phone next to the water.
+E: 我没把瓶子打开。|Я не відкрив пляшку.|I didn't open the bottle.
+C: 筷|⺮ (бамбук) + 快 (kuài, звук)|⺮ (bamboo) + 快 (kuài, the sound)|Колись палички звали 箸 (zhù). Човнярам це нагадувало 住, «зупинитися», тож їх перейменували на «швидкі».|Chopsticks used to be called 箸 (zhù). To boatmen that sounded like 住, "to stop," so people renamed them "quick ones."
+C: 饿|饣 (їжа) + 我 (wǒ, звук)|饣 (food) + 我 (wǒ, the sound)|Їжа і «я»: легко запам'ятати, коли хочеться їсти.|Food and "me": easy to remember when you are hungry.
+K: Один стіл, спільні страви|One table, shared dishes|У ресторані замовляють на всіх, приблизно по страві на людину і ще одну. На круглому столі часто є обертове скло, щоб кожен дістав до кожної тарілки. Офіціанта кличуть уголос: 服务员！ (fúwùyuán), це ввічливо. Чайових у материковому Китаї зазвичай не лишають. Рештки можна забрати додому, це 打包 (dǎbāo).|In a restaurant you order for everyone, about one dish per person plus one. A round table often has a turning glass plate so that everyone can reach every dish. You call the waiter aloud, 服务员！ (fúwùyuán), and that is polite. In mainland China people usually do not tip. You can take the leftovers home: 打包 (dǎbāo).
+S: 巧妇难为无米之炊|І вправна господиня без рису не зварить.|Even a clever wife cannot cook without rice.|Без потрібного не зробиш нічого, хоч який ти вправний.|Without the means, even skill cannot help.
+B: Psalms 51:10|神啊，求你为我造清洁的心|Серце чисте створи мені, Боже|Create in me a clean heart, O God|Псалом 50:12
+F: 请___门关上。|把|给,在|Зачини, будь ласка, двері.|Please close the door.
+F: 我把水果放___冰箱里了。|在|给,把|Я поклав фрукти в холодильник.|I put the fruit in the fridge.
+F: 我___了，想吃饭。|饿|饱,渴|Я голодний, хочу їсти.|I'm hungry and want to eat.
+O: 她 把 书 还{huán} 给 我 了 。|Вона повернула мені книжку.|She gave the book back to me.
+O: 我们 把 房间 打扫 干净 了 。|Ми прибрали в кімнаті.|We cleaned the room.
+
+# a2-16|我的手机被拿走了|Мій телефон забрали|My phone was taken
+G: Пасив із 被, пригоди й турботи.|The passive with 被, mishaps and worries.
+W: 被|показник пасиву|marks the passive: by
+W: 丢|загубити|to lose
+W: 不见|зникнути; не бачитися|to disappear; not to meet
+W: 坏|зламаний; поганий|broken; bad
+W: 卡|картка|card
+W: 银行卡|банківська картка|bank card
+W: 信用卡|кредитна картка|credit card
+W: 护照|паспорт|passport
+W: 行李|багаж|luggage
+W: 发现|виявити|to discover, to notice
+W: 发生|статися|to happen
+W: 突然|раптом; несподіваний|suddenly; sudden
+W: 生气|сердитися|to get angry
+W: 难过|засмучений|sad
+W: 担心|хвилюватися|to worry
+W: 放心|бути спокійним|to rest easy
+W: 害怕|боятися|to be afraid
+W: 怕|боятися|to fear
+W: 解决|вирішувати|to solve
+W: 办法|спосіб, вихід|way, method
+W: 怎么办|що робити|what to do
+W: 奇怪|дивний|strange
+W: 小孩儿|дитина|child
+W: 好像|здається, наче|it seems, as if
+W: 带|брати із собою, приносити|to bring, to carry
+W: 面前|перед (кимось)|in front of
+W: 身边|поруч (із кимось)|at one's side
+W: 得到|отримати|to get, to obtain
+D: 安娜|小雨，怎么办？我的包不见了！|Сяоюй, що робити? Моя сумка зникла!|Xiaoyu, what shall I do? My bag has disappeared!
+D: 小雨|别着急！里面有什么？|Не хвилюйся! Що в ній було?|Don't panic! What was in it?
+D: 安娜|护照、银行卡，还有手机。会不会被人拿走了？|Паспорт, картка і телефон. А раптом її хтось забрав?|My passport, my bank card and my phone. Could someone have taken it?
+D: 小雨|你最后一次看见它是在哪儿？|Де ти бачила її востаннє?|Where did you last see it?
+D: 安娜|在咖啡店。我接了一个电话，然后发现包没了。|У кав'ярні. Я відповіла на дзвінок, а потім бачу — сумки немає.|In the café. I took a call, and then I noticed the bag was gone.
+D: 小雨|我打你的手机……喂？您好！哦，太好了！|Дзвоню на твій телефон… Алло? Добрий день! О, чудово!|I'll ring your phone… Hello? Oh, that's great!
+D: 安娜|谁接的？|Хто відповів?|Who answered?
+D: 小雨|咖啡店的人。你的包被一个小孩儿发现了，在他们那儿。放心吧！|З кав'ярні. Твою сумку знайшла якась дитина, вона в них. Можеш не хвилюватися!|The people at the café. A child found your bag, and they have it. You can relax!
+X: 最后|zuìhòu|останній; нарешті|last; finally
+X: 接|jiē|приймати (дзвінок), зустрічати|to answer (a call), to meet
+X: 咖啡店|kāfēidiàn|кав'ярня|café
+R: 被: з річчю щось зробили|被: something was done to it
+T: Річ на початку, потім 被, потім той, хто це зробив (його можна не називати), потім дієслово з результатом. Найчастіше йдеться про неприємне. Заперечення 没 стоїть перед 被.|The thing comes first, then 被, then the doer (who can be left out), then the verb with its result. It is mostly used for something unwelcome. 没 goes before 被.
+P: річ + 被 + (хто) + дієслово + результат~thing + 被 + (who) + verb + result
+E: 我的自行车被弟弟骑走了。|Мій велосипед забрав брат.|My bike was taken by my brother.
+E: 蛋糕被吃完了。|Торт з'їли.|The cake has all been eaten.
+E: 他没被老师看见。|Учитель його не помітив.|He wasn't seen by the teacher.
+R: 把 і 被: дві сторони однієї події|把 and 被: two sides of one event
+T: 把 — хто що зробив, 被 — із чим це сталося. 弟弟把杯子打坏了 = 杯子被弟弟打坏了.|把 tells what someone did, 被 what happened to the thing. 弟弟把杯子打坏了 = 杯子被弟弟打坏了.
+E: 他把我的书拿走了。|Він забрав мою книжку.|He took my book.
+E: 我的书被他拿走了。|Мою книжку забрав він.|My book was taken by him.
+R: 好像: здається|好像: it seems
+T: 好像 робить твердження непевним. Воно стоїть перед дієсловом або на початку речення.|好像 makes a statement less certain. It goes before the verb or at the start of the sentence.
+E: 她好像生气了。|Вона, здається, розсердилася.|She seems to be angry.
+E: 好像要下雨了。|Схоже, буде дощ.|It looks like rain.
+C: 怕|忄 (серце) + 白 (bái, звук)|忄 (heart) + 白 (bái, the sound)|Підказка: від страху біліють.|A hint: people turn white with fear.
+C: 坏|土 (земля) + 不|土 (earth) + 不|Підказка: земля, яка «не», тобто зіпсована.|A hint: earth that is "not," that is, spoiled.
+K: Де шукати загублене|Where to look for lost things|Загублене в Китаї шукають у 失物招领处 (shīwù zhāolǐng chù), столі знахідок: він є на вокзалах, у метро й великих магазинах. Поліція — 110, швидка — 120, пожежники — 119. Якщо зник паспорт, іноземцеві спершу потрібна довідка з поліції, а тоді вже консульство. Тому варто тримати копію паспорта в телефоні.|Lost things in China end up at a 失物招领处 (shīwù zhāolǐng chù), a lost and found office, in stations, the metro and large shops. The police are 110, an ambulance 120 and the fire service 119. If a passport is lost, a foreigner first needs a police report and then goes to the consulate. It helps to keep a copy of your passport on your phone.
+S: 车到山前必有路|Доїдеш до гори — дорога знайдеться.|When the cart reaches the mountain, there will be a road.|Не хвилюйся наперед: вихід буде.|Do not worry ahead of time; a way will open.
+B: Luke 15:6|我失去的羊已经找着了|знайшов я вівцю свою тую загублену|I have found my lost sheep
+F: 我的词典___同学借走了。|被|把,让我|Мій словник узяв одногрупник.|My dictionary was borrowed by a classmate.
+F: ___，包在咖啡店，没丢。|放心|害怕,难过|Не хвилюйся, сумка в кав'ярні, вона не загубилася.|Don't worry, the bag is in the café. It isn't lost.
+F: 她___生气了，没跟我说话。|好像|怎么办,被|Вона, здається, розсердилася: не розмовляє зі мною.|She seems angry; she hasn't spoken to me.
+O: 我 的 护照 不见 了 。|Мій паспорт зник.|My passport has disappeared.
+O: 蛋糕 被 孩子们 吃完 了 。|Торт з'їли діти.|The cake was eaten up by the children.
+
+# a2-17|如果放假，我们就去旅游|Якщо будуть вихідні, поїдемо в подорож|If we have a holiday, let's travel
+G: Умови й плани на канікули.|Conditions and holiday plans.
+W: 如果|якщо|if
+W: 的话|якщо (в кінці умови)|if (at the end of the clause)
+W: 只要|якщо тільки, досить|as long as
+W: 只有|тільки якщо|only if
+W: 才|лише тоді; аж|only then; not until
+W: 假期|канікули, відпустка|holiday
+W: 放假|мати вихідні, канікули|to have a holiday
+W: 休假|бути у відпустці|to be on leave
+W: 请假|відпроситися|to ask for leave
+W: 打算|планувати; план|to plan; plan
+W: 决定|вирішувати; рішення|to decide; decision
+W: 出发|вирушати|to set out
+W: 票|квиток|ticket
+W: 机票|квиток на літак|plane ticket
+W: 门票|вхідний квиток|entrance ticket
+W: 检票|перевіряти квитки|to check tickets
+W: 宾馆|готель|hotel
+W: 酒店|готель|hotel
+W: 选|вибирати|to choose
+W: 选择|вибирати; вибір|to choose; choice
+W: 地点|місце (події)|place, venue
+W: 节|свято; лічильне слово для уроків|festival; measure word for lessons
+W: 节日|свято|festival, holiday
+W: 过节|святкувати|to celebrate a festival
+W: 礼物|подарунок|gift
+W: 送|дарувати; проводжати|to give (a gift); to see off
+W: 离开|покидати|to leave
+W: 经过|проходити повз; через|to pass by; after
+W: 机会|нагода, можливість|chance
+D: 李明|快放假了，你们有什么打算？|Скоро вихідні, які плани?|The holiday is coming. What are your plans?
+D: 小雨|如果天气好，我们就去西安。|Якщо буде гарна погода, поїдемо до Сіаня.|If the weather is good, we'll go to Xi'an.
+D: 李明|西安很有意思！票买了吗？|Сіань — цікаве місто! Квитки купили?|Xi'an is very interesting! Have you bought tickets?
+D: 安娜|还没决定。坐飞机快，可是机票太贵了。|Ще не вирішили. Літаком швидко, але квитки надто дорогі.|We haven't decided yet. Flying is fast, but the tickets are too expensive.
+D: 李明|你们坐高铁吧。只要早一点儿买票，就不贵。|Їдьте швидкісним потягом. Якщо купити квитки заздалегідь, виходить недорого.|Take the high-speed train. As long as you buy early, it isn't expensive.
+D: 小雨|好主意！宾馆呢？|Гарна думка! А готель?|Good idea! What about a hotel?
+D: 李明|节日的时候人很多，只有早点儿选，才有好的。|На свята людно. Гарний знайдеш, тільки якщо обирати заздалегідь.|It's crowded at holidays. You'll only get a good one if you choose early.
+D: 安娜|那我们今天就决定！回来的时候给你带礼物。|То вирішимо сьогодні! Привеземо тобі подарунок.|Then let's decide today! We'll bring you back a present.
+X: 早点儿|zǎodiǎnr|раніше, трохи раніше|a bit earlier
+X: 西安|Xī'ān|Сіань|Xi'an
+X: 主意|zhǔyi|ідея|idea
+R: 如果…，就…: якщо…, то…|如果…，就…: if… then…
+T: 如果 стоїть на початку умови, 就 — у другій частині після підмета. У розмові додають 的话 або кажуть лише його: 下雨的话，我就不去.|如果 begins the condition, and 就 comes in the second part after the subject. In speech people add 的话, or use it alone: 下雨的话，我就不去.
+P: 如果 + умова + (的话)，A + 就 + наслідок~如果 + condition + (的话)，A + 就 + result
+E: 如果你有 时间，就来我家玩吧。|Якщо матимеш час, приходь у гості.|If you have time, come over to my place.
+E: 明天下雨的话，我们就不去了。|Якщо завтра буде дощ, ми не поїдемо.|If it rains tomorrow, we won't go.
+R: 只要…就… і 只有…才…|只要…就… and 只有…才…
+T: 只要 — цього досить: «якщо тільки…, то вже…». 只有 — без цього ніяк: «тільки якщо…». Пари сталі: 只要 з 就, 只有 з 才.|只要 means that this is enough: "as long as." 只有 means that nothing else will do: "only if." The pairs are fixed: 只要 with 就, 只有 with 才.
+P: 只要 + умова，就 …； 只有 + умова，才 …~只要 + condition，就 …； 只有 + condition，才 …
+E: 只要努力，就能学会。|Якщо старатися, то навчишся.|As long as you work hard, you can learn it.
+E: 只有坐飞机，才能今天到。|Потрапити туди сьогодні можна тільки літаком.|Only by plane can you get there today.
+R: 就 чи 才: рано чи пізно|就 or 才: early or late
+T: 就 — раніше, ніж чекали: 八点就来了. 才 — пізніше, ніж чекали: 十点才来. Після 才 зазвичай немає 了.|就 means earlier than expected: 八点就来了. 才 means later than expected: 十点才来. There is usually no 了 with 才.
+E: 他六点就走了，我八点才起床。|Він пішов уже о шостій, а я встав аж о восьмій.|He left as early as six, and I didn't get up until eight.
+E: 我昨天才知道这件事。|Я дізнався про це лише вчора.|I only found out about it yesterday.
+C: 票|覀 + 示|覀 + 示|Знак 票 входить до 漂亮, де підказує вимову: 漂 (piào).|票 is part of 漂亮, where it gives the sound: 漂 (piào).
+C: 节|艹 + 卩|艹 + 卩|Традиційна форма 節 має бамбук ⺮: колінце бамбука. Звідси «частина часу, свято».|The traditional form 節 has bamboo, ⺮: a joint of bamboo. From that came "a section of time, a festival."
+K: Коли не варто подорожувати|When not to travel|Двічі на рік країна рушає в дорогу: на Свято весни та на 国庆节 (Guóqìng Jié), День КНР 1 жовтня. Вихідні тривають близько тижня, квитки розлітаються, а на Великій стіні стоять черги. За це дні перед і після свят іноді роблять робочими, навіть якщо це субота. У Сіані бачать теракотове військо імператора Цінь Шихуана, яке 1974 року знайшли селяни, коли копали колодязь.|Twice a year the whole country sets off: at Spring Festival and at 国庆节 (Guóqìng Jié), National Day, on 1 October. Each holiday lasts about a week, tickets sell out, and there are queues on the Great Wall. In exchange, a weekend day before or after may become a working day. In Xi'an people go to see the terracotta army of the emperor Qin Shi Huang, which farmers found in 1974 while digging a well.
+S: 机不可失，时不再来|Нагоди не можна втратити, час не повернеться.|Do not miss the chance; the moment will not come again.|Користуйся слушною миттю.|Seize the right moment.
+B: James 4:15|主若愿意，我们就可以活着，也可以做这事|Як схоче Господь та будемо живі, то зробимо це|If the Lord is willing, we will live and do this
+F: 如果下雨，我们___不去公园了。|就|才,还|Якщо піде дощ, ми не підемо в парк.|If it rains, we won't go to the park.
+F: 只有努力学习，___能得到好成绩。|才|就,也|Гарну оцінку дістанеш, лише якщо старанно вчитимешся.|Only if you study hard will you get good marks.
+F: 我们打算去旅游，___还没买。|机票|节日,假期|Ми плануємо подорож, а квитків на літак ще не купили.|We are planning a trip, but we haven't bought the plane tickets yet.
+O: 只要 有 时间 ， 我 就 去 。|Якщо матиму час, то піду.|As long as I have time, I'll go.
+O: 他 昨天 十点 才 回家 。|Учора він повернувся додому аж о десятій.|He didn't get home until ten yesterday.
+X: 公园|gōngyuán|парк|park
+
+# a2-18|天气越来越冷|Стає дедалі холодніше|It's getting colder and colder
+G: Розкажи, як щось змінюється.|Describe how things change.
+W: 越|що більше… то…|the more… the more
+W: 变|змінюватися, ставати|to change, to become
+W: 变成|перетворюватися на|to turn into
+W: 变化|зміна|change
+W: 发展|розвиватися; розвиток|to develop
+W: 影响|впливати; вплив|to influence; influence
+W: 受|зазнавати|to suffer, to be subject to
+W: 受到|зазнати, отримати|to receive, to be affected by
+W: 环境|довкілля, умови|environment
+W: 方便|зручний|convenient
+W: 安全|безпечний; безпека|safe; safety
+W: 安静|тихий|quiet
+W: 万|десять тисяч|ten thousand
+W: 好多|дуже багато|a great many
+W: 差不多|майже; приблизно однаковий|almost; about the same
+W: 大概|приблизно, мабуть|roughly, probably
+W: 几乎|майже|almost
+W: 特别|особливо; особливий|especially; special
+W: 极|надзвичайно|extremely
+W: 挺|доволі|quite
+W: 差|поганий; бракувати|poor; to lack
+W: 满意|задоволений|satisfied
+W: 了解|знати, розуміти|to know well, to understand
+W: 以上|понад, вище|over, above
+W: 以下|нижче, до|under, below
+W: 最近|останнім часом|recently
+W: 花{huā}|витрачати; квітка|to spend; flower
+D: 阿姨|安娜，你来北京快半年了，习惯了吗？|Анно, ти в Пекіні майже пів року. Звикла?|Anna, you've been in Beijing for nearly half a year. Have you got used to it?
+D: 安娜|习惯了！我越来越喜欢这儿。|Звикла! Мені тут подобається дедалі більше.|Yes! I like it here more and more.
+D: 阿姨|大概二十年前，这个地方几乎没有高楼。|Років двадцять тому тут майже не було висотних будинків.|About twenty years ago there were hardly any tall buildings here.
+D: 安娜|变化真大！现在有好多人住在这儿。|Які великі зміни! Тепер тут живе дуже багато людей.|What a change! So many people live here now.
+D: 阿姨|有两万人以上。买东西特别方便，环境也不错。|Понад двадцять тисяч. Купувати все дуже зручно, та й довкола гарно.|Over twenty thousand. Shopping is very convenient, and the surroundings are nice too.
+D: 安娜|就是最近天气变冷了。|От тільки останнім часом похолоднішало.|It's just that it has turned cold recently.
+D: 阿姨|是啊，越冷越要多穿衣服！|Так, що холодніше, то тепліше треба вдягатися!|Yes. The colder it is, the more you should wear!
+D: 安娜|您说得对，我又买了一件大衣，挺满意的。|Ваша правда, я купила ще одне пальто, і воно мені дуже подобається.|You're right. I bought another coat, and I'm quite happy with it.
+X: 啊|a|а, так (частка)|particle: ah, you know
+R: 越来越 + прикметник|越来越 + adjective
+T: «Дедалі більш…». 很 і 非常 тут не вживають. У кінці часто стоїть 了.|"More and more…" Do not add 很 or 非常. There is often a 了 at the end.
+P: A + 越来越 + прикметник + (了)~A + 越来越 + adjective + (了)
+E: 你的汉语越来越好了。|Твоя китайська дедалі краща.|Your Chinese is getting better and better.
+E: 学汉语的人越来越多。|Китайську вчить дедалі більше людей.|More and more people are learning Chinese.
+R: 越…越…: що…, то…|越…越…: the more… the more…
+T: Перше 越 — причина, друге — наслідок. Підмети можуть бути різні: 天气越冷，人越少.|The first 越 is the cause and the second the result. The subjects can differ: 天气越冷，人越少.
+P: 越 + A + 越 + B
+E: 雨越下越大。|Дощ дедалі сильніший.|It's raining harder and harder.
+E: 我越看越喜欢。|Що довше дивлюся, то більше подобається.|The more I look, the more I like it.
+R: Надзвичайно й приблизно|Extremely and roughly
+T: Після прикметника 极了 означає «надзвичайно»: 好极了！ Перед числом 大概 і 差不多 — «приблизно». Великі числа рахують десятками тисяч: 20 000 — 两万, 100 000 — 十万.|After an adjective, 极了 means "extremely": 好极了！ Before a number, 大概 and 差不多 mean "about." Large numbers are counted in ten thousands: 20,000 is 两万 and 100,000 is 十万.
+E: 这儿的菜好吃极了！|Тут неймовірно смачно!|The food here is absolutely delicious!
+E: 这件衣服差不多花了三百块。|Ця річ коштувала майже триста юанів.|This piece of clothing cost almost three hundred yuan.
+C: 变|亦 + 又|亦 + 又|Традиційна форма 變 складніша: 23 риски проти восьми.|The traditional form 變 is more complex: 23 strokes against eight.
+C: 静|青 (qīng, звук) + 争|青 (qīng, the sound) + 争|青 дає вимову ще в 请, 晴, 清: одна родина звучання.|青 also gives the sound in 请, 晴 and 清: one family of sounds.
+K: Шеньчжень: з містечка в мегаполіс|Shenzhen: from small town to megacity|Наприкінці 1970-х Шеньчжень біля Гонконгу був містечком серед рибальських сіл. 1980 року там створили особливу економічну зону. Тепер у місті понад 17 мільйонів мешканців, а міські автобуси перевели на електрику ще 2017 року. За такими змінами китайці старшого віку розповідають про своє життя: «до» і «після».|In the late 1970s Shenzhen, next to Hong Kong, was a small town among fishing villages. In 1980 it became a special economic zone. Today it has more than 17 million people, and its city buses had all gone electric by the end of 2017. Older people in China often tell their life stories through such changes: "before" and "after."
+S: 女大十八变，越变越好看|Дівчина росте — вісімнадцять разів міняється, і щоразу кращає.|A growing girl changes eighteen times, prettier each time.|Жартівливий комплімент дівчині, яку давно не бачили.|A playful compliment for a girl you have not seen for a long time.
+B: II Corinthians 5:17|旧事已过，都变成新的了|стародавнє минуло, ото сталось нове|The old has passed away. Behold, the new has come
+F: 天气越___越冷了。|来|去,多|Стає дедалі холодніше.|It is getting colder and colder.
+F: 汉语我越学___喜欢。|越|更,很|Що довше вчу китайську, то більше вона мені подобається.|The more I learn Chinese, the more I like it.
+F: 30 000 = 三___|万|千,百|тридцять тисяч|thirty thousand
+O: 你 的 汉语 越来越 好 了 。|Твоя китайська дедалі краща.|Your Chinese is getting better and better.
+O: 雨 越 下 越 大 。|Дощ дедалі сильніший.|It's raining harder and harder.
+X: 越来越|yuè lái yuè|дедалі більш|more and more
+
+# a2-19|谁都知道|Усі це знають|Everyone knows
+G: «Будь-хто», «нічого», «ні слова»; говоримо про думки.|"Anyone," "nothing," "not a word"; talking about opinions.
+W: 自己|сам, себе|oneself
+W: 别人|інші люди|other people
+W: 别的|інший, інше|other, another
+W: 其他|інші|other, the rest
+W: 只{zhǐ}|тільки|only
+W: 只是|лише; просто|just, only
+W: 只能|можна тільки|can only
+W: 其实|насправді|actually
+W: 认为|вважати|to think, to believe
+W: 以为|думати (помилково)|to think (wrongly)
+W: 相信|вірити|to believe
+W: 愿意|бути готовим, хотіти|to be willing
+W: 需要|потребувати; потреба|to need; need
+W: 懂得|розуміти, тямити|to understand
+W: 感到|відчувати|to feel
+W: 心里|на душі, у серці|in one's heart
+W: 大人|дорослий|adult
+W: 老人|літня людина|elderly person
+W: 老|старий; давній|old
+W: 男人|чоловік|man
+W: 女人|жінка|woman
+W: 有用|корисний|useful
+W: 常见|поширений|common
+W: 常用|часто вживаний|commonly used
+W: 比如|наприклад|for example
+W: 怎样|як, який|how
+W: 这样|так, такий|like this, so
+W: 那样|так, такий (як той)|like that
+W: 啊|а, так (частка)|particle: ah, you know
+D: 小雨|安娜，你怎么了？今天一句话也不说。|Анно, що з тобою? Сьогодні ти ані слова не кажеш.|Anna, what's the matter? You haven't said a word today.
+D: 安娜|没什么，只是有点儿想家。|Нічого, просто трохи сумую за домом.|It's nothing. I just miss home a little.
+D: 小雨|谁都会想家，这很常见。|Кожен сумує за домом, це звичайна річ.|Everyone gets homesick. It's very common.
+D: 安娜|我以为只有我这样。别人看起来都很开心。|А я думала, що так тільки зі мною. Усі інші здаються веселими.|I thought it was only me. The others all look happy.
+D: 小雨|其实别人也一样，只是不说。|Насправді з іншими так само, просто вони не кажуть.|Actually the others are the same. They just don't say so.
+D: 安娜|跟你聊聊，心里舒服多了。|Побалакала з тобою, і на душі набагато легше.|I feel much better after talking to you.
+D: 小雨|你什么时候需要我，都可以给我打电话。|Телефонуй мені, коли тільки буде потрібно.|You can call me any time you need me.
+D: 安娜|谢谢！我相信，时间久了就好了。|Дякую! Вірю, що з часом минеться.|Thank you! I believe it will get better with time.
+X: 看起来|kàn qǐlái|здаватися, мати вигляд|to look, to seem
+X: 舒服|shūfu|зручно, добре (самопочуття)|comfortable, well
+X: 话|huà|слова, мова|words, speech
+R: 谁都, 什么都: будь-хто, усе|谁都, 什么都: anyone, everything
+T: Питальне слово разом із 都 або 也 вже не питає: 谁都 — «кожен», 什么都 — «усе», 哪儿都 — «усюди». Із запереченням — «ніхто», «нічого», «ніде».|A question word with 都 or 也 no longer asks: 谁都 is "everyone," 什么都 "everything," 哪儿都 "everywhere." With a negative it becomes "no one," "nothing," "nowhere."
+P: 谁 / 什么 / 哪儿 / 怎么 + 都 / 也 + (不 / 没) + дія~谁 / 什么 / 哪儿 / 怎么 + 都 / 也 + (不 / 没) + action
+E: 他什么都不想吃。|Він нічого не хоче їсти.|He doesn't want to eat anything.
+E: 周末我哪儿也没去。|На вихідних я нікуди не ходив.|I didn't go anywhere at the weekend.
+R: 一…也 / 都 + 不 / 没: жодного|一…也 / 都 + 不 / 没: not even one
+T: «Жоден», «ані краплі»: 一 + лічильне слово + іменник стоять перед 也 або 都, а дієслово з запереченням у кінці. Про якість кажуть 一点儿也不.|"Not a single one": 一 + measure word + noun goes before 也 or 都, with the negative verb at the end. For a quality say 一点儿也不.
+P: A + 一 + лічильне слово + що + 也 / 都 + 不 / 没 + дія~A + 一 + measure word + what + 也 / 都 + 不 / 没 + action
+E: 我一个人也不认识。|Я не знаю тут нікого.|I don't know a single person.
+E: 考试一点儿也不难。|Іспит зовсім не складний.|The exam wasn't hard at all.
+R: 以为 чи 认为|以为 or 认为
+T: 认为 — «вважаю», серйозна думка. 以为 — «думав», але помилився. Так українською інтонацією натякаємо: «А я думав, що…».|认为 is "I consider," a serious opinion. 以为 is "I thought," and it turned out to be wrong.
+E: 我以为今天是星期五，其实是星期四。|Я думав, що сьогодні п'ятниця, а насправді четвер.|I thought today was Friday, but it's actually Thursday.
+E: 我认为这个办法很好。|Я вважаю, що це добрий спосіб.|I think this is a good way.
+C: 信|亻 (людина) + 言 (слово)|亻 (person) + 言 (word)|Людина стоїть біля свого слова: вірити, довіряти. А ще «лист».|A person standing by their word: to believe, to trust. It also means "a letter."
+C: 自|ніс|a nose|Давній малюнок носа. Кажучи про себе, китайці й тепер показують на ніс.|An old picture of a nose. People in China still point at their nose when they mean themselves.
+K: Обличчя, яке не хочуть втратити|Saving face|面子 (miànzi), «обличчя», — це повага, яку людина має в очах інших. Прилюдно критикувати когось означає змусити його «втратити обличчя», 丢脸 (diūliǎn). Тому незгоду часто кажуть обережно: 可能不太方便, «можливо, це не дуже зручно», — це, як правило, ввічливе «ні». Похвалити людину перед іншими — «дати їй обличчя», 给面子.|面子 (miànzi), "face," is the respect a person has in the eyes of others. To criticize someone in public is to make them "lose face," 丢脸 (diūliǎn). So people often disagree carefully: 可能不太方便, "it may not be very convenient," is usually a polite no. To praise someone in front of others is to "give them face," 给面子.
+S: 路遥知马力，日久见人心|Далека дорога покаже силу коня, а час — серце людини.|A long road shows a horse's strength, and time shows a person's heart.|Справжній друг пізнається з роками.|It takes time to know a true friend.
+B: Romans 8:31|神若帮助我们，谁能敌挡我们呢|Коли за нас Бог, то хто проти нас|If God is for us, who can be against us
+F: 这件事谁___知道。|都|只,才|Про це знають усі.|Everyone knows about this.
+F: 我一个字___没写。|也|就,才|Я не написав ані літери.|I haven't written a single character.
+F: 我___他是老师，其实他是学生。|以为|认为,相信|Я думав, що він учитель, а він студент.|I thought he was a teacher, but he's actually a student.
+O: 他 什么 都 不 想 吃 。|Він нічого не хоче їсти.|He doesn't want to eat anything.
+O: 这 个 题 一点儿 也 不 难 。|Це завдання зовсім не складне.|This question is not hard at all.
+
+# a2-20|我听不清楚|Мені погано чути|I can't hear clearly
+G: Можу чи не можу: чути, зрозуміти, знайти. Дзвінки й листи.|Can or can't: hear, understand, find. Calls and messages.
+W: 声音|звук, голос|sound, voice
+W: 声|звук; раз (про звук)|sound; measure word for sounds
+W: 耳朵|вухо|ear
+W: 难听|неприємний на слух|unpleasant to hear
+W: 号码|номер|number (phone, room)
+W: 关机|вимкнути (пристрій)|to switch off
+W: 开机|увімкнути (пристрій)|to switch on
+W: 电|електрика|electricity
+W: 发|надсилати|to send
+W: 邮件|електронний лист|email
+W: 邮箱|поштова скринька|mailbox
+W: 信|лист; вірити|letter; to believe
+W: 封|лічильне слово для листів|measure word for letters
+W: 用|користуватися|to use
+W: 收|отримувати|to receive
+W: 收到|отримати|to have received
+W: 接|приймати (дзвінок); зустрічати|to answer (a call); to meet
+W: 起|підніматися|to rise, to get up
+W: 换|міняти|to change, to exchange
+W: 终于|нарешті|at last
+W: 最后|останній; нарешті|last; finally
+W: 直到|аж до|until
+W: 图书馆|бібліотека|library
+W: 报纸|газета|newspaper
+W: 电子书|електронна книжка|e-book
+W: 纸|папір|paper
+W: 页|сторінка|page
+W: 段|уривок, відрізок|passage, section
+D: 妈妈|喂，安娜，你听得见吗？|Алло, Анно, ти мене чуєш?|Hello, Anna, can you hear me?
+D: 安娜|妈妈，声音太小，我听不清楚！|Мамо, звук дуже тихий, мені погано чути!|Mum, the sound is too low. I can't hear clearly!
+D: 妈妈|我换一个手机。现在呢？|Візьму інший телефон. А тепер?|I'll change phones. How about now?
+D: 安娜|现在听清楚了！昨天我给你打电话，你关机了。|Тепер добре! Учора я телефонувала, а в тебе був вимкнений телефон.|Now I can hear you! I rang yesterday but your phone was off.
+D: 妈妈|没电了。你发的邮件我收到了，照片真好看！|Сів акумулятор. Твій лист я отримала, фото чудові!|The battery was dead. I got your email. The photos are lovely!
+D: 安娜|中文书你看得懂吗？|А китайську книжку ти можеш прочитати?|Can you read the Chinese book?
+D: 妈妈|我一页也看不懂！但是我终于学会了一句：“我爱你！”|Жодної сторінки! Зате я нарешті вивчила одне речення: 我爱你!|Not a single page! But at last I've learned one sentence: 我爱你!
+D: 安娜|妈妈，你说得真好听！|Мамо, як гарно в тебе виходить!|Mum, you say it beautifully!
+R: Можу чи не можу: 得 / 不|Can or can't: 得 / 不
+T: Постав 得 або 不 між дієсловом і результатом. 听得懂 — «можу зрозуміти», 听不懂 — «не можу зрозуміти». Це не 不能听懂: ідеться про те, чи вийде, а не про дозвіл.|Put 得 or 不 between the verb and its result. 听得懂 is "can understand," 听不懂 "cannot understand." The question is whether it works out, not whether it is allowed.
+P: дієслово + 得 / 不 + результат~verb + 得 / 不 + result
+E: 黑板上的字你看得清楚吗？|Тобі видно, що написано на дошці?|Can you see the writing on the board clearly?
+E: 东西太多，我拿不了。|Речей забагато, я не донесу.|There are too many things. I can't carry them.
+E: 今天的作业我做不完。|Я не встигну зробити сьогоднішні завдання.|I can't finish today's homework.
+R: Дієслово + 到 / 住 / 见|Verb + 到 / 住 / 见
+T: 到 — мети досягнуто: 找到 «знайти», 买到 «дістати, купити», 收到 «отримати». 住 — закріпилося: 记住 «запам'ятати». Сюди теж вставляють 得 і 不: 找不到.|到 means that the goal is reached: 找到 "find," 买到 "manage to buy," 收到 "receive." 住 means that it stays fixed: 记住 "remember." You can insert 得 and 不 here too: 找不到.
+E: 我找不到我的耳机。|Не можу знайти навушників.|I can't find my headphones.
+E: 这么多词，你记 得 住吗？|Стільки слів, ти їх запам'ятаєш?|So many words. Can you remember them all?
+R: 终于 і 最后|终于 and 最后
+T: 终于 — «нарешті»: чекали, і сталося. 最后 — «наприкінці», «останній» за порядком.|终于 is "at last": you waited and it happened. 最后 is "in the end" or "last" in order.
+E: 他终于来了！|Він нарешті прийшов!|He has come at last!
+E: 请看这本书的最后一页。|Подивись останню сторінку цієї книжки.|Please look at the last page of this book.
+X: 不了|bu liǎo|не в змозі|to be unable to
+C: 声|верх каменя-дзвона|the top of a stone chime|Традиційна форма 聲 має внизу 耳, «вухо», а зліва вгорі підвішений кам'яний дзвін.|The traditional form 聲 has 耳, "ear," at the bottom and a hanging stone chime at the top left.
+C: 纸|纟 (шовк) + 氏|纟 (silk) + 氏|До паперу писали на шовку й бамбуку. Ключ нагадує про шовк.|Before paper people wrote on silk and bamboo. The radical recalls the silk.
+K: Число 520 означає «я тебе люблю»|520 means "I love you"|Китайські слова часто звучать схоже, тому числа стають повідомленнями. 520 (wǔ èr líng) нагадує 我爱你, і 20 травня стало ще одним днем закоханих. 88 (bābā) — це «бай-бай», а 666 — «круто!». Сміх в інтернеті пишуть як 哈哈哈 або 233.|Many Chinese words sound alike, so numbers turn into messages. 520 (wǔ èr líng) recalls 我爱你, and 20 May has become another day for couples. 88 (bābā) is "bye-bye," and 666 means "awesome!" Laughter online is written 哈哈哈 or 233.
+S: 百闻不如一见，百见不如一干|Краще раз побачити, ніж сто разів почути, а краще раз зробити, ніж сто разів побачити.|Seeing once beats hearing a hundred times, and doing once beats seeing a hundred times.|Навчишся тоді, коли спробуєш.|You learn by doing.
+B: John 10:27|我的羊听我的声音|Мого голосу слухають вівці Мої|My sheep listen to My voice
+F: 声音太小，我听___清楚。|不|没有,别|Дуже тихо, мені погано чути.|It's too quiet. I can't hear clearly.
+F: 我找___我的手机了！|到|住,完|Я знайшов свій телефон!|I've found my phone!
+F: 我给她写了一___信。|封|本,件|Я написав їй листа.|I wrote her a letter.
+O: 你 听得懂 我 的 话 吗 ？|Ти розумієш, що я кажу?|Can you understand what I'm saying?
+O: 我 终于 收到 你 的 邮件 了 。|Я нарешті отримав твій лист.|I've received your email at last.
+X: 听得懂|tīng de dǒng|(можу) зрозуміти на слух|can understand (by listening)
+
+# a2-21|他不但认真，而且很热情|Він не лише старанний, а й привітний|He is not only careful but also warm
+G: Додавай і підсилюй; робота й наради.|Add and strengthen; work and meetings.
+W: 不但|не лише|not only
+W: 而且|а й; до того ж|but also; moreover
+W: 除了|крім|except, besides
+W: 以外|поза, крім|apart from
+W: 服务|обслуговувати; послуга|to serve; service
+W: 热情|привітний, щирий|warm, enthusiastic
+W: 经理|менеджер, керівник|manager
+W: 员|працівник (суфікс)|person whose job is…
+W: 会{huì}|нарада, збори|meeting
+W: 会议|нарада, конференція|meeting, conference
+W: 开会|проводити нараду|to hold a meeting
+W: 办|робити, влаштовувати|to do, to arrange
+W: 干{gàn}|робити, працювати|to do, to work
+W: 方法|метод, спосіб|method
+W: 要求|вимагати; вимога|to require; requirement
+W: 主要|головний; переважно|main; mainly
+W: 重要|важливий|important
+W: 名|лічильне слово для людей (за фахом)|measure word for people (by job)
+W: 位|лічильне слово для людей (ввічливо)|measure word for people (polite)
+W: 名单|список імен|list of names
+W: 关系|зв'язок, стосунки|relationship, connection
+W: 关心|піклуватися|to care about
+W: 关注|стежити, приділяти увагу|to follow, to pay attention to
+W: 关于|про, щодо|about, concerning
+W: 有关|пов'язаний; щодо|related to; about
+W: 根据|згідно з, на підставі|according to
+W: 刚刚|щойно|just now
+W: 正|саме (зараз)|just (now), in the middle of
+D: 李明|小雨，听说你找到工作了，在公司上班？|Сяоюй, кажуть, ти знайшла роботу, працюєш у фірмі?|Xiaoyu, I hear you've found a job. You work at a company?
+D: 小雨|对，刚刚开始上班。这儿的人不但认真，而且很热情。|Так, щойно почала. Люди тут не лише старанні, а й привітні.|Yes, I've only just started. The people here are not only careful but also very friendly.
+D: 李明|你主要做什么？|А що ти переважно робиш?|What do you mainly do?
+D: 小雨|除了写邮件以外，还要准备会议。|Крім листування, ще готую наради.|Besides writing emails, I also prepare meetings.
+D: 李明|经理怎么样？|А керівник який?|What's the manager like?
+D: 小雨|她要求很高，但是很关心我们。|Вона вимоглива, але піклується про нас.|She expects a lot, but she cares about us.
+D: 李明|对你来说，工作难不难？|А робота для тебе складна?|Is the work difficult for you?
+D: 小雨|有点儿难，不过我觉得这个机会非常重要。|Трохи, але я вважаю, що це дуже важлива нагода.|A bit, but I think this is a very important chance.
+X: 不过|búguò|але, проте|but, however
+X: 对…来说|duì … lái shuō|для (когось)|for (someone)
+X: 来说|lái shuō|(для когось) якщо говорити про|as far as … is concerned
+R: 不但…，而且…|不但…，而且…
+T: «Не лише…, а й…». Якщо підмет спільний, він стоїть перед 不但. У другій частині можуть бути 还 або 也.|"Not only… but also…" If the subject is shared, it goes before 不但. The second part may also have 还 or 也.
+P: A + 不但 + X，而且 + (还 / 也) + Y
+E: 他不但会说汉语，而且说得很好。|Він не лише говорить китайською, а й говорить добре.|He not only speaks Chinese, he speaks it well.
+E: 这个饭馆不但便宜，而且服务也好。|У цьому ресторані не лише дешево, а й добре обслуговують.|This restaurant is not only cheap; the service is good too.
+R: 除了…以外|除了…以外
+T: Зверни увагу на друге слово. 除了…，还 / 也… — «крім цього, ще й»: додаємо. 除了…，都… — «усі, крім»: вилучаємо. 以外 можна пропустити.|Watch the second word. 除了…，还 / 也… means "besides," adding. 除了…，都… means "except," taking away. You can drop 以外.
+P: 除了 + X + (以外)，还 / 也 / 都 …
+E: 除了汉语，我还会说英语。|Крім китайської, я ще говорю англійською.|Besides Chinese, I can also speak English.
+E: 除了他，大家都来了。|Прийшли всі, крім нього.|Everyone came except him.
+R: 对…来说|对…来说
+T: «Для когось», «з погляду когось». Зазвичай стоїть на початку речення.|"For someone," "from someone's point of view." It usually stands at the start.
+P: 对 + людина + 来说，…~对 + person + 来说，…
+E: 对我来说，写汉字比较难。|Для мене писати ієрогліфи досить важко.|For me, writing characters is rather difficult.
+E: 对孩子来说，玩很重要。|Для дітей гра дуже важлива.|Play is very important for children.
+X: 英语|Yīngyǔ|англійська мова|English (language)
+C: 员|口 + 贝 (мушля)|口 + 贝 (shell)|Наприкінці слова означає працівника: 服务员 «офіціант», 运动员 «спортсмен».|At the end of a word it means a person with that job: 服务员 waiter, 运动员 athlete.
+C: 办|力 (сила) + дві крапки|力 (strength) + two dots|Сила, що працює по обидва боки: братися до справи.|Strength at work on both sides: getting a thing done.
+K: Стосунки, без яких не обійтися|The connections that matter|关系 (guānxi) — це мережа зв'язків: родичі, однокласники, земляки, колеги. Їм допомагають і чекають допомоги у відповідь. На першій зустрічі візитку подають і беруть двома руками. До керівника звертаються за посадою: 王经理, «менеджер Ван». Велика справа нерідко починається зі спільного обіду, а не з договору.|关系 (guānxi) is a person's network: relatives, classmates, people from the same town, colleagues. You help them and expect help in return. At a first meeting you give and take a business card with both hands. You address a manager by title: 王经理, "Manager Wang." Big business often begins with a shared meal rather than a contract.
+S: 众人拾柴火焰高|Коли всі носять хмиз, полум'я високе.|When everyone gathers wood, the flames rise high.|Разом зробимо більше.|Together we achieve more.
+B: Colossians 3:23|都要从心里做|робіть від душі|work at it with your whole being
+F: 他___会唱歌，而且会跳舞。|不但|除了,虽然|Він не лише співає, а й танцює.|He can not only sing but also dance.
+F: 除了星期天，我每天___上班。|都|还,而且|Я працюю щодня, крім неділі.|I work every day except Sunday.
+F: 对我___，这件事很重要。|来说|以外,关于|Для мене це дуже важливо.|This is very important to me.
+O: 除了 汉语 ， 他 还 会 说 英语 。|Крім китайської, він ще говорить англійською.|Besides Chinese, he can also speak English.
+O: 经理 正在 开会 。|Керівник саме на нараді.|The manager is in a meeting.
+
+# a2-22|你应该多休息|Тобі треба більше відпочивати|You should rest more
+G: Поради й обов'язки; у лікаря.|Advice and duties; at the doctor's.
+W: 应该|слід, треба|should
+W: 该|слід; пора|should; it is time to
+W: 得{děi}|мусити|must, have to
+W: 必须|обов'язково|must
+W: 不用|не треба|no need to
+W: 最好|найкраще (зробити)|had better
+W: 一定|неодмінно, точно|definitely
+W: 可能|можливо; можливий|maybe; possible
+W: 感冒|застуда; застудитися|cold; to catch a cold
+W: 发烧|мати температуру|to have a fever
+W: 头|голова|head
+W: 疼|боліти|to hurt
+W: 药|ліки|medicine
+W: 药店|аптека|pharmacy
+W: 检查|перевіряти, обстежувати|to check, to examine
+W: 舒服|зручний; добре (самопочуття)|comfortable, well
+W: 脚|стопа|foot
+W: 腿|нога|leg
+W: 嘴|рот|mouth
+W: 注意|звертати увагу|to pay attention
+W: 病人|хворий, пацієнт|patient
+W: 住院|лягти в лікарню|to be in hospital
+W: 出院|виписатися з лікарні|to leave hospital
+W: 照顾|доглядати|to look after
+W: 照|світити; фотографувати|to shine; to take (a photo)
+W: 养|тримати (тварин), доглядати|to keep (animals), to raise
+D: 医生|你好，哪儿不舒服？|Добрий день, що турбує?|Hello, what's the problem?
+D: 安娜|医生，我头疼，可能感冒了。|Лікарю, болить голова. Мабуть, застудилася.|Doctor, I have a headache. Maybe I've caught a cold.
+D: 医生|发烧吗？|Температура є?|Do you have a fever?
+D: 安娜|昨天晚上有点儿发烧，今天好 多了。|Учора ввечері була невелика, а сьогодні вже краще.|I had a slight fever last night, but I'm much better today.
+D: 医生|我检查一下。嘴张开，说“啊”。……没什么问题，不用住院。|Оглянемо. Відкрийте рот і скажіть «а». …Нічого серйозного, у лікарню лягати не треба.|Let me check. Open your mouth and say "ah." … Nothing serious. You don't need to go into hospital.
+D: 安娜|我得{děi}吃药吗？|А ліки пити мушу?|Do I have to take medicine?
+D: 医生|你应该多喝水、多休息，最好明天别去上课。|Вам слід більше пити й відпочивати, а завтра краще не ходити на уроки.|You should drink a lot and rest a lot. You'd better not go to class tomorrow.
+D: 安娜|好，我一定注意。谢谢您！|Добре, я неодмінно подбаю про себе. Дякую!|All right, I'll be careful. Thank you!
+X: 张开|zhāngkāi|відкрити (рот)|to open (the mouth)
+R: 应该, 得, 必须|应该, 得, 必须
+T: 应该 — порада: «слід». 得 (děi) — розмовне «мушу». 必须 — суворе «обов'язково». «Не треба» — 不用, а не 不得 чи 不必须.|应该 is advice: "should." 得 (děi) is the everyday "have to." 必须 is a strict "must." "No need to" is 不用, not 不得 or 不必须.
+P: A + 应该 / 得 / 必须 + дія~A + 应该 / 得 / 必须 + action
+E: 你应该早点儿睡觉。|Тобі слід лягати раніше.|You should go to bed earlier.
+E: 太晚了，我得{děi}走了。|Уже пізно, мушу йти.|It's late. I have to go.
+E: 你不用担心。|Не треба хвилюватися.|You don't need to worry.
+R: 该…了: пора|该…了: it's time to
+T: 该 + дія + 了 — «пора». Згадай 要…了: там подія наближається сама, а тут настав її час.|该 + action + 了 means "it's time to." With 要…了 the event is coming by itself; here the time has come for it.
+P: (A) + 该 + дія + 了~(A) + 该 + action + 了
+E: 十点了，该睡觉了。|Десята година, пора спати.|It's ten o'clock, time for bed.
+E: 你该吃药了。|Тобі пора пити ліки.|It's time for your medicine.
+R: 多 / 少 + дієслово|多 / 少 + verb
+T: Щоб порадити «більше» чи «менше», постав 多 або 少 перед дієсловом: 多喝水, 少喝酒.|To advise "more" or "less," put 多 or 少 before the verb: 多喝水, 少喝酒.
+E: 多吃水果，少吃糖。|Їж більше фруктів і менше солодкого.|Eat more fruit and less sugar.
+E: 学外语要多听多说。|Щоб вивчити мову, треба більше слухати й говорити.|To learn a language you need to listen and speak a lot.
+C: 药|艹 (трава) + 约 (yuē, звук)|艹 (grass) + 约 (yuē, the sound)|Ліки робили з трав, тому зверху 艹.|Medicine was made from herbs, so 艹 is on top.
+C: 疼|疒 (хвороба) + 冬 (зима)|疒 (illness) + 冬 (winter)|Ключ 疒 уже траплявся в 病. 冬 дає приблизний звук.|You met the radical 疒 in 病. 冬 gives an approximate sound.
+K: Дві медицини поруч|Two kinds of medicine side by side|У Китаї поруч існують 西医 (xīyī), сучасна медицина, і 中医 (zhōngyī), традиційна: пульс, трави, голкотерапія. У багатьох лікарнях є обидва відділення. 2015 року Ту Юю дістала Нобелівську премію за артемізинін, ліки від малярії. Підказку вона знайшла в трактаті Ґе Хуна, написаному в IV столітті.|In China 西医 (xīyī), modern medicine, exists beside 中医 (zhōngyī), traditional medicine with its pulse reading, herbs and acupuncture. Many hospitals have departments for both. In 2015 Tu Youyou received a Nobel Prize for artemisinin, a drug against malaria. She found a clue in a handbook by Ge Hong from the fourth century.
+S: 病从口入，祸从口出|Хвороба входить через рот, біда виходить із рота.|Illness enters by the mouth, and trouble comes out of it.|Зважай, що їси і що кажеш.|Watch what you eat and what you say.
+B: I Corinthians 6:19|你们的身子就是圣灵的殿|ваше тіло — то храм Духа Святого|your body is a temple of the Holy Spirit
+F: 你感冒了，___多喝水。|应该|不用,被|У тебе застуда, треба більше пити.|You have a cold. You should drink a lot of water.
+F: 十一点了，___睡觉了。|该|被,比|Одинадцята, пора спати.|It's eleven. Time for bed.
+F: 病人已经好了，今天可以___。|出院|住院,发烧|Хворий уже одужав, сьогодні його випишуть.|The patient is well again and can leave hospital today.
+O: 你 应该 早点儿 休息 。|Тобі слід раніше лягати відпочивати.|You should rest earlier.
+O: 妈妈 在 医院 照顾 奶奶 。|Мама доглядає бабусю в лікарні.|Mum is looking after Grandma in hospital.
+
+# a2-23|一共多少钱？|Скільки разом?|How much is it altogether?
+G: Банк, покупки, вага й мета.|The bank, shopping, weights and purpose.
+W: 银行|банк|bank
+W: 为{wèi}|для, заради|for
+W: 为了|щоб, заради|in order to, for the sake of
+W: 商场|торговельний центр|shopping centre
+W: 角|цзяо, 0,1 юаня; кут|0.1 yuan; corner
+W: 毛|мао, 0,1 юаня (розмовне); шерсть|0.1 yuan (spoken); hair
+W: 斤|цзінь, 500 г|jin, 500 g
+W: 公斤|кілограм|kilogram
+W: 一共|разом, усього|altogether
+W: 种{zhǒng}|вид, сорт|kind, sort
+W: 大小|розмір|size
+W: 卫生间|туалет, ванна кімната|bathroom
+W: 不行|не можна; не годиться|no good; not allowed
+W: 看来|схоже, видно|it seems, evidently
+W: 分开|окремо; розділяти|separately; to separate
+W: 外地|інша місцевість|another part of the country
+W: 子|суфікс іменників|noun suffix
+D: 安娜|您好，这种苹果多少钱一斤？|Добрий день, скільки коштує цзінь цих яблук?|Hello, how much is a jin of these apples?
+D: 先生|六块五毛一斤，很甜。您要几斤？|Шість п'ятдесят за цзінь, дуже солодкі. Скільки вам?|Six yuan fifty a jin. They're very sweet. How many jin would you like?
+D: 安娜|两公斤吧，就是四斤。还要一斤香蕉。|Два кілограми, тобто чотири цзіні. І цзінь бананів.|Two kilos, so four jin. And a jin of bananas.
+D: 先生|一共三十块。分开放还是放在一起？|Разом тридцять юанів. Покласти окремо чи разом?|Thirty yuan altogether. Separate bags or together?
+D: 安娜|放在一起。可以用银行卡吗？|Разом. Можна карткою?|Together. Can I use a bank card?
+D: 先生|不行，只能用手机或者现金。|Ні, тільки телефоном або готівкою.|No, only by phone or cash.
+D: 安娜|看来我得{děi}去一下银行。附近有吗？|Схоже, мушу сходити до банку. Є поблизу?|It looks like I need to go to the bank. Is there one nearby?
+D: 先生|有，就在商场里边，卫生间旁边。|Є, просто в торговельному центрі, біля туалету.|Yes, right inside the shopping centre, next to the toilets.
+X: 现金|xiànjīn|готівка|cash
+R: 为了: мета|为了: purpose
+T: 为了 називає мету й найчастіше стоїть на початку: 为了学好汉语，她来到中国. 为 коротше й означає «для когось»: 为大家服务.|为了 names a purpose and most often comes first: 为了学好汉语，她来到中国. 为 is shorter and means "for someone": 为大家服务.
+P: 为了 + мета，A + дія~为了 + purpose，A + action
+E: 为了身体健康，他每天跑步。|Щоб бути здоровим, він щодня бігає.|He runs every day for his health.
+E: 妈妈为我们做饭。|Мама готує для нас їжу.|Mum cooks for us.
+R: Гроші повністю|Money in full
+T: 1 块 = 10 毛. На цінниках і в банку пишуть 元 і 角, а кажуть 块 і 毛. Останнє слово часто пропускають: 六块五.|1 块 = 10 毛. Price tags and banks use 元 and 角; people say 块 and 毛. The last word is often dropped: 六块五.
+E: 十二块三毛|12,30 юаня|12.30 yuan
+E: 一共九十八块五。|Разом дев'яносто вісім п'ятдесят.|That's 98.50 altogether.
+R: Приблизні числа|Rough numbers
+T: 多 після числа — «понад»: 二十多个人, «двадцять із чимось людей». Два сусідні числа — «десь стільки»: 三四个, «три-чотири».|多 after a number means "over": 二十多个人, "twenty-odd people." Two neighbouring numbers mean "about": 三四个, "three or four."
+P: число + 多 + лічильне слово + що~number + 多 + measure word + what
+E: 这儿有三十多种茶。|Тут понад тридцять видів чаю.|There are more than thirty kinds of tea here.
+E: 他在外地住了五六年。|Він прожив в іншому місті років п'ять-шість.|He lived in another city for five or six years.
+C: 种|禾 (зерно) + 中 (zhōng, звук)|禾 (grain) + 中 (zhōng, the sound)|Спершу «насіння», а звідси «вид, сорт». Із четвертим тоном zhòng — «сіяти».|First "seed," and from that "kind, sort." With the fourth tone, zhòng, it means "to plant."
+C: 银|钅 (метал) + 艮|钅 (metal) + 艮|Срібло. 银行 — «срібний дім»: колись платили сріблом.|Silver. 银行 is "silver house": people once paid in silver.
+K: Перші паперові гроші|The first paper money|Паперові гроші вперше з'явилися в Китаї: близько X–XI століття купці провінції Сичуань користувалися розписками 交子 (jiāozǐ) замість важких залізних монет, а 1024 року їх почала випускати держава. Назва юаня на купюрах — 人民币 (rénmínbì), «народні гроші», скорочено RMB. Тепер готівку бачать дедалі рідше.|Paper money first appeared in China: around the tenth and eleventh centuries merchants in Sichuan used notes called 交子 (jiāozǐ) instead of heavy iron coins, and in 1024 the state began to issue them. The currency on the notes is 人民币 (rénmínbì), "the people's money," or RMB for short. Today you see cash less and less.
+S: 便宜没好货，好货不便宜|Дешеве недобре, а добре недешеве.|Cheap things are not good, and good things are not cheap.|Так кажуть, коли хтось женеться лише за ціною.|People say this about someone who looks only at the price.
+B: I Timothy 6:10|贪财是万恶之根|корень усього лихого — то грошолюбство|the love of money is the root of all kinds of evil
+F: 苹果二十块，香蕉八块，___二十八块。|一共|看来,分开|Яблука двадцять, банани вісім, разом двадцять вісім.|Apples twenty, bananas eight, twenty-eight altogether.
+F: ___学好汉语，他每天听录音。|为了|关于,离|Щоб добре вивчити китайську, він щодня слухає записи.|He listens to recordings every day in order to learn Chinese well.
+F: 一公斤是两___。|斤|毛,角|Один кілограм — це два цзіні.|One kilogram is two jin.
+O: 为了 健康 ， 她 每天 运动 。|Заради здоров'я вона щодня займається спортом.|She exercises every day for her health.
+O: 这 种 茶 多少 钱 一 斤 ？|Скільки коштує цзінь цього чаю?|How much is a jin of this tea?
+X: 录音|lùyīn|запис (звуку)|recording
+
+# a2-24|我的家乡|Моє рідне місто|My home town
+G: Розкажи про своє місто; повторення рівня A2.|Describe your home town; a review of A2.
+W: 市|місто (адміністративно)|city, municipality
+W: 来自|походити з|to come from
+W: 喜爱|любити|to love, to be fond of
+W: 园|сад, парк|garden, park
+W: 公园|парк|park
+W: 花园|сад, квітник|garden
+W: 校园|шкільне подвір'я, кампус|campus
+W: 校长|директор школи, ректор|head teacher, principal
+W: 学期|семестр|term, semester
+W: 草地|галявина|lawn, grassland
+W: 地{dì}|земля, підлога|ground, floor
+W: 中|середина; у процесі|middle; in, among
+W: 得{dé}|отримувати|to get
+X: 家乡|jiāxiāng|рідний край|home town
+D: 校长|这学期的晚会现在开始！第一个节目：《我的家乡》。安娜，请！|Починаємо вечір цього семестру! Перший номер: «Мій рідний край». Анно, прошу!|This term's evening now begins! The first item is "My home town." Anna, please!
+D: 安娜|大家好！我来自乌克兰，我的家乡是敖德萨市。|Усім привіт! Я з України, моє рідне місто — Одеса.|Hello everyone! I come from Ukraine, and my home town is the city of Odesa.
+D: 安娜|敖德萨在海边，比北京小，但是非常漂亮。|Одеса стоїть біля моря. Вона менша за Пекін, але дуже гарна.|Odesa is by the sea. It's smaller than Beijing, but very beautiful.
+D: 安娜|夏天，海边到处都是人；春天，公园里开着白色的花。|Улітку на узбережжі повно людей, а навесні в парках цвітуть білі квіти.|In summer the seaside is full of people, and in spring white flowers bloom in the parks.
+D: 安娜|从我家到海边，走路只要一刻钟。|Від мого дому до моря лише чверть години пішки.|It's only a quarter of an hour's walk from my home to the sea.
+D: 安娜|虽然我现在离家很远，但是我心里一直想着它。|Хоч я зараз далеко від дому, я весь час про нього думаю.|Although I'm far from home now, it is always in my heart.
+D: 安娜|如果你们有机会，一定要来敖德萨看看！|Якщо матимете нагоду, неодмінно приїжджайте до Одеси!|If you have the chance, you must come and see Odesa!
+D: 小雨|安娜，你讲得好极了！你的汉语越来越好了！|Анно, ти чудово розповіла! Твоя китайська дедалі краща!|Anna, that was wonderful! Your Chinese is getting better and better!
+X: 海边|hǎibiān|узбережжя|seaside
+X: 一刻钟|yí kè zhōng|чверть години|a quarter of an hour
+R: 在…上 / 中 / 下|在…上 / 中 / 下
+T: Слова місця працюють і в переносному значенні: 在学习上 «у навчанні», 在生活中 «у житті», 在老师的帮助下 «з допомогою вчителя».|Place words also work in a figurative sense: 在学习上 "in one's studies," 在生活中 "in life," 在老师的帮助下 "with the teacher's help."
+P: 在 + … + 上 / 中 / 下
+E: 在生活中，朋友很重要。|У житті важливі друзі.|Friends are important in life.
+E: 在大家的帮助下，我学会了。|Завдяки допомозі всіх я навчився.|With everyone's help I learned it.
+R: Довгий опис перед іменником|A long description before the noun
+T: Збери опис по черзі: чиє — коли й де — скільки — яке — іменник: 我昨天买的那两本中文书, «ті дві китайські книжки, які я вчора купив».|Build the description in order: whose, when and where, how many, what kind, then the noun: 我昨天买的那两本中文书, "those two Chinese books I bought yesterday."
+E: 那是我去年在海边照的照片。|Це фото, яке я зробив торік біля моря.|That is a photo I took by the sea last year.
+E: 穿着黄色衣服的那个女孩儿是我同学。|Дівчина в жовтому — моя одногрупниця.|The girl in yellow is my classmate.
+R: Що ти вже вмієш|What you can already do
+T: Порівнювати (比), розповідати про досвід (过) і подробиці (是…的), описувати дію (得) та її результат (完, 到, 见), пересувати речі (把), пояснювати причини й умови (因为, 如果). Перевір себе тестом рівня A2.|Compare (比), talk about experience (过) and details (是…的), describe an action (得) and its result (完, 到, 见), move things (把), and give reasons and conditions (因为, 如果). Check yourself with the A2 test.
+E: 我是今年来的，已经去过五个城市了。|Я приїхав цього року і вже побував у п'яти містах.|I came this year and have already been to five cities.
+E: 如果每天都练习，你一定会说得很好。|Якщо вправлятимешся щодня, неодмінно говоритимеш добре.|If you practise every day, you will certainly speak well.
+C: 园|囗 (огорожа) + 元 (yuán, звук)|囗 (enclosure) + 元 (yuán, the sound)|Обгороджене місце з деревами. Рамка та сама, що й у 国.|A fenced place with trees. The frame is the same as in 国.
+C: 海|氵 (вода) + 每|氵 (water) + 每|Море. Назва міста 上海 дослівно означає «на морі».|The sea. The city name 上海 literally means "on the sea."
+K: 老乡: земляк на чужині|老乡: someone from home|У великому місті китайця часто питають 你老家在哪儿？ (Nǐ lǎojiā zài nǎr?), «Звідки твоя родина?». 老家 — це не місце проживання, а рідне село чи місто, інколи навіть дідове. Людину звідти звуть 老乡 (lǎoxiāng), і до неї одразу тепліше ставлення. На Свято весни мільйони людей їдуть саме в 老家.|In a big city people often ask 你老家在哪儿？ (Nǐ lǎojiā zài nǎr?), "Where is your family from?" 老家 is not where you live now but your home village or town, sometimes your grandfather's. Someone from there is a 老乡 (lǎoxiāng), and gets a warmer welcome at once. At Spring Festival millions of people travel to their 老家.
+S: 金窝银窝，不如自己的草窝|Золоте гніздо, срібне гніздо, а власне солом'яне краще.|A gold nest or a silver nest is not as good as your own nest of straw.|Скрізь добре, а вдома найкраще.|There is no place like home.
+B: Hebrews 11:16|他们却羡慕一个更美的家乡|бажають вони тепер кращої, цебто небесної|they were longing for a better country, a heavenly one
+F: 我___乌克兰。|来自|出来,起来|Я з України.|I come from Ukraine.
+F: 在老师的帮助___，我学会了。|下|里,外|Я навчився з допомогою вчителя.|I learned it with the teacher's help.
+F: 春天，公园里开___很多花。|着|得,地|Навесні в парку цвіте багато квітів.|In spring many flowers are in bloom in the park.
+O: 我 的 家乡 比 北京 小 。|Моє рідне місто менше за Пекін.|My home town is smaller than Beijing.
+O: 你们 一定 要 来 看看 ！|Неодмінно приїжджайте подивитися!|You must come and see it!
