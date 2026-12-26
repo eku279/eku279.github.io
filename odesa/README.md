@@ -26,6 +26,14 @@ The same page holds a third guide, for English speakers coming from abroad to li
 
 **https://eku279.github.io/odesa/en/**
 
+## 敖德萨停电指南 / Blackout basics
+
+单独一页，中文和英文：通知里的乌克兰语、时间表怎么看、停电前后做什么、给别人看的句子。草稿，欢迎指正。
+
+A separate page in Chinese and English: the words in outage notices, how to read the schedule, what to do before, during and after a cut, and phrases to show. A draft; corrections are welcome.
+
+**https://eku279.github.io/odesa/power/** (English: https://eku279.github.io/odesa/power/?l=en)
+
 ## 内容 / Contents
 
 - 来之前：该不该来、签证和文件、行李、路线 / Before you come: deciding, visa and papers, packing, the route

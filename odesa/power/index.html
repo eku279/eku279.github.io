@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-l="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>停电指南 Blackout basics</title>
+<meta name="claude:search" content="A phone guide to power cuts in Odesa for newcomers, in Chinese with an English switch. A cutaway apartment building shows what stops when the power goes off. Below: what the Ukrainian outage words mean, how to read the daily schedule, what to do before, during and after, a stuck lift, gas safety, and large Ukrainian phrases to show people.">
+<meta name="description" content="敖德萨停电指南：通知里的乌克兰语是什么意思，停电前、停电时、来电后做什么，困在电梯里怎么办，给别人看的乌克兰语。中文和英文。Blackout basics for newcomers in Odesa, in Chinese and English.">
+<link rel="canonical" href="https://eku279.github.io/odesa/power/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://eku279.github.io/odesa/power/"><meta property="og:title" content="敖德萨停电指南 · Blackout basics for Odesa"><meta property="og:description" content="通知里的词、停电前后做什么、给别人看的乌克兰语。What the notices mean, what to do, and phrases to show."><meta property="og:image" content="https://eku279.github.io/odesa/power/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2559'/%3E%3Cpath d='M18 4 8 18h7l-2 10 11-15h-7z' fill='%23ffe27a'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#14172b);--ink:light-dark(#1b1f3b,#e9ebf7);--quiet:light-dark(#565b7a,#aab0d0);--line:light-dark(#d5d8e8,#363b5e);--soft:light-dark(#f0f2fa,#1f2340);--link:light-dark(#2c3fa8,#aebbff);--red:light-dark(#b3261e,#ff9d92);--redbg:light-dark(#fdecea,#421a1c);--mark:light-dark(#ffe27a,#6b5310);--deep:#1f2559}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+[data-l=en] body{line-height:1.55}[data-l=zh] [lang=en],[data-l=en] [lang|=zh]{display:none!important}
+.in{max-width:1120px;margin:auto;padding:0 max(4vw,18px)}p{margin:0;max-width:44em}
+h1{font-size:clamp(34px,6.4vw,56px);line-height:1.12;margin:0;text-wrap:balance}h2{font-size:clamp(25px,4vw,33px);line-height:1.25;margin:0 0 14px;text-wrap:balance}h3{font-size:19px;margin:0 0 6px;line-height:1.35}
+a{color:var(--link);text-underline-offset:3px}button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border-radius:8px}
+:focus-visible{outline:3px solid #e39a00;outline-offset:2px}[hidden]{display:none!important}
+section{padding:44px 0 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+.top{background:var(--deep);color:#fff;padding:14px 0 0}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:20px;font-size:15px}.bar a{color:#fff}
+.lang{display:flex;gap:4px;flex:none}.lang button{border:0;background:none;color:#fff;padding:0 13px}.lang [aria-pressed=true]{background:#fff;color:#1f2559;font-weight:600}
+.hero{display:grid;gap:20px 40px}.hero p{margin-top:14px;font-size:18px;color:#dfe3fb}
+.sw{display:flex;gap:0;margin-top:20px;border:1.5px solid #8f9be6;border-radius:10px;width:max-content;overflow:hidden}.sw button{border:0;border-radius:0;background:none;color:#fff;padding:0 20px;font-weight:600}.sw [aria-pressed=true]{background:#ffe27a;color:#1b1f3b}
+#say{min-height:3.4em}
+.pic{margin:0 calc(-1*max(4vw,18px))}.pic svg{display:block;width:100%;height:auto}
+@media(min-width:860px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center}.pic{margin:0}}
+#b text{font:600 16px "PingFang SC","Noto Sans SC",system-ui,sans-serif;fill:#fff}#b .lit{transition:fill .3s}
+#b .t{fill:#1b1f3b}#b .tag{fill:#ffe27a}
+#b:not(.off) .o,#b.off .n{display:none}
+</style>
+<header class="top"><div class="in">
+<div class="bar"><a href="/odesa/#power" id="back"><span lang="zh-CN">敖德萨指南</span><span lang="en">Odesa guide</span></a><div class="lang" role="group" aria-label="语言 Language"><button id="l-zh" type="button">中文</button><button id="l-en" type="button">English</button></div></div>
+<div class="hero"><div>
+<h1><span lang="zh-CN">敖德萨停电指南</span><span lang="en">Blackout basics for Odesa</span></h1>
+<p><span lang="zh-CN">刚来的人最需要知道的：通知上的词是什么意思，停电前、停电时、来电后做什么，需要帮忙时给别人看哪句话。</span><span lang="en">What a newcomer needs first: what the words in a notice mean, what to do before, during and after a cut, and which phrase to show when you need help.</span></p>
+<div class="sw" role="group" aria-label="楼里 The building"><button type="button" id="on"><span lang="zh-CN">有电</span><span lang="en">Power on</span></button><button type="button" id="off"><span lang="zh-CN">停电</span><span lang="en">Power off</span></button></div>
+<p id="say" aria-live="polite"></p>
+</div><div class="pic"><svg id="b" class="off" viewBox="0 0 560 470" role="img" aria-label="居民楼剖面图：停电时电梯、水泵和路由器会停 / A cutaway apartment building: the lift, water pump and router stop when the power goes off"></svg></div></div>
+</div></header>
+<main class="in">
+
+<style>
+.w{list-style:none;margin:20px 0 0;padding:0}.w li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:6px 28px;padding:16px 0;border-top:1px solid var(--line)}
+.w b{font-size:21px;line-height:1.3;display:block;overflow-wrap:break-word;hyphens:auto}.w i{font-style:normal;color:var(--quiet);font-size:15px}.w p+p{margin-top:4px}
+.w .k{background:var(--mark);padding:1px 7px;border-radius:4px;font-weight:600}
+@media(max-width:620px){.w li{grid-template-columns:1fr}}
+.day{display:grid;grid-template-columns:repeat(24,1fr);gap:2px;margin-top:18px}.day i{height:52px;background:var(--soft);display:grid;grid-template-columns:1fr 1fr}.day i u{display:block}.day .x{background:#2b2f55}.day .m{background:repeating-linear-gradient(45deg,#8b90b5 0 4px,transparent 4px 9px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .day .x{background:#ff9d92}}:root[data-theme=dark] .day .x{background:#ff9d92}
+.hr{display:flex;justify-content:space-between;font-size:14px;color:var(--quiet);margin-top:4px;font-variant-numeric:tabular-nums}
+.leg{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}.leg li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start}.leg .sq{height:28px;margin-top:3px;background:var(--soft);outline:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr}.leg b{display:block;line-height:1.35}
+.sm{font-size:15px;color:var(--quiet);margin-top:12px}
+</style>
+<section id="words"><h2><span lang="zh-CN">通知里的词是什么意思</span><span lang="en">What the words in a notice mean</span></h2>
+<p><span lang="zh-CN">最要紧的是分清两种：按时间表停，还是时间表已经作废。</span><span lang="en">The main thing is to tell two cases apart: a cut that follows the schedule, or a schedule that no longer applies.</span></p>
+<ul class="w" id="w"></ul></section>
+
+<section id="day"><h2><span lang="zh-CN">怎么看一天的时间表</span><span lang="en">How to read the daily schedule</span></h2>
+<p><span lang="zh-CN">先找到你家的分组（черга），再看那一行。一格是一小时，半格是30分钟。下面是一个例子，不是今天的时间表。</span><span lang="en">Find your group (черга), then read its row. One box is an hour, half a box is 30 minutes. This is an example, not today’s schedule.</span></p>
+<div class="day" id="d" role="img" aria-label="例子：8:00–11:30停电，17:30–21:00停电，21:00–22:00可能停电 / Example: off 8:00–11:30 and 17:30–21:00, possibly off 21:00–22:00"></div><div class="hr"><span>0:00</span><span>6:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
+<ul class="leg" id="leg"></ul>
+<p class="sm"><span lang="zh-CN">时间表当天可能改几次，早上和出门前各看一次：<a href="https://www.dtek-oem.com.ua/ua/shutdowns">dtek-oem.com.ua</a>，或者Telegram机器人<a href="https://t.me/DTEKOdeskiElektromerezhiBot">DTEKOdeskiElektromerezhiBot</a>。</span><span lang="en">The schedule can change several times a day. Check it in the morning and before you go out: <a href="https://www.dtek-oem.com.ua/ua/shutdowns">dtek-oem.com.ua</a>, or the Telegram bot <a href="https://t.me/DTEKOdeskiElektromerezhiBot">DTEKOdeskiElektromerezhiBot</a>.</span></p></section>
+
+<style>
+.st{display:grid;gap:30px 40px}@media(min-width:760px){.st{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ck{list-style:none;margin:10px 0 0;padding:0}.ck label{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);cursor:pointer}.ck input{width:22px;height:22px;margin:4px 0 0;accent-color:#3a4bb8}.ck :checked+span{color:var(--quiet);text-decoration:line-through}
+.dots{margin:10px 0 0;padding:0;list-style:none}.dots li{padding:10px 0;border-top:1px solid var(--line)}
+.warn{background:var(--redbg);border-radius:12px;padding:20px clamp(18px,3vw,30px);margin-top:44px}.warn h2{color:var(--red)}.warn p+p{margin-top:12px}.warn b{color:var(--red)}
+.two{display:grid;gap:36px 48px}@media(min-width:820px){.two{grid-template-columns:1fr 1fr}}.two section{padding-top:44px}
+.tel{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:14px}.tel b{font-size:25px;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:6px;white-space:nowrap}
+</style>
+<section id="do"><h2><span lang="zh-CN">停电前、停电时、来电后</span><span lang="en">Before, during and after</span></h2><div class="st" id="st"></div></section>
+
+<div class="two">
+<section id="lift"><h2><span lang="zh-CN">困在电梯里</span><span lang="en">Stuck in the lift</span></h2><ul class="dots" id="lf"></ul></section>
+<section id="only"><h2><span lang="zh-CN">时间表上有电，家里却没电</span><span lang="en">The schedule says on, but you have no power</span></h2><ul class="dots" id="on2"></ul></section>
+</div>
+
+<div class="warn" id="gas"><h2><span lang="zh-CN">这几件事会要命</span><span lang="en">These can kill you</span></h2>
+<p><span lang="zh-CN"><b>一氧化碳没有气味。</b>不要在室内、阳台、楼道、地下室或车库里用发电机、炭火或露营炉，开着窗也不行。放在楼外的发电机，离门窗和通风口至少要6米。不要用煤气灶取暖。头痛、恶心、头晕或突然没力气，马上叫所有人出去，到外面打112或103。</span><span lang="en"><b>Carbon monoxide has no smell.</b> Never use a generator, charcoal or a camping stove in a room, stairwell, basement or garage or on a balcony, even with the windows open. A generator outside must stand at least 6 metres from doors, windows and vents. Don’t heat a room with the gas cooker. If you get a headache, feel sick, dizzy or suddenly weak, get everyone outside at once and call 112 or 103 from there.</span></p>
+<p><span lang="zh-CN"><b>闻到煤气味：</b>不要开关电灯和电器，不要点火，不要按门铃，不要坐电梯，也不要在屋里打电话。马上走楼梯出去，路上敲门提醒邻居，到外面打104或112。</span><span lang="en"><b>If you smell gas:</b> don’t switch lights or devices on or off, and don’t light anything. Don’t ring doorbells, take the lift or phone from inside. Leave by the stairs, knock to warn neighbours, and call 104 or 112 from outside.</span></p>
+<p><span lang="zh-CN"><b>蜡烛会引起火灾。</b>用手电筒或充电灯。实在要点，就放在稳当、不会着火的台面上，远离窗帘和纸。出门或睡觉前一定要灭掉。</span><span lang="en"><b>Candles start fires.</b> Use a torch or a rechargeable lamp. If you must light one, stand it on a steady surface that can’t burn, away from curtains and paper. Put it out before you go out or sleep.</span></p>
+<p style="margin-top:18px"><span lang="zh-CN"><b>不会说乌克兰语，先打112。</b>部分接线员会说英语，一个电话可以叫来救护车、消防和煤气抢修。先说地址，再说出了什么事。</span><span lang="en"><b>No Ukrainian? Call 112 first.</b> Some operators speak English, and one call can bring an ambulance, the fire service or the gas service. Give the address first, then say what happened.</span></p>
+<div class="tel"><span><b>112</b><span lang="zh-CN">所有紧急情况，部分接线员会英语</span><span lang="en">any emergency, some English</span></span><span><b>101</b><span lang="zh-CN">火警、救援</span><span lang="en">fire and rescue</span></span><span><b>103</b><span lang="zh-CN">急救</span><span lang="en">ambulance</span></span><span><b>104</b><span lang="zh-CN">煤气</span><span lang="en">gas</span></span></div></div>
+
+<style>
+.ad{margin-top:16px;display:block;max-width:34em}.ad input{display:block;width:100%;min-height:48px;margin-top:6px;border:1px solid var(--quiet);border-radius:8px;background:var(--bg);padding:0 12px;font-size:18px}
+.ph{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr))}
+.ph li{background:var(--soft);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}.ph b{font-size:25px;line-height:1.3;overflow-wrap:anywhere}.ph i{font-style:normal;color:var(--quiet);font-size:15px}
+.ph button{margin-top:auto;border:1.5px solid var(--quiet);background:none;padding:0 14px;font-size:15px}
+footer{background:var(--soft);margin-top:56px;padding:32px 0 48px;font-size:15px}footer .in{display:grid;gap:12px}footer ul{margin:0;padding-left:1.2em}
+</style>
+<section id="show"><h2><span lang="zh-CN">给别人看的乌克兰语</span><span lang="en">Ukrainian phrases to show</span></h2>
+<p><span lang="zh-CN">说不出来就把手机递过去。拉丁字母是大概的读音，带符号的音节重读。</span><span lang="en">If you can’t say it, hold out your phone. The Latin letters give a rough pronunciation, with the stressed syllable marked.</span></p>
+<label class="ad"><span lang="zh-CN">你的地址，用乌克兰语写（会填进下面第一句，只保存在你的浏览器里）</span><span lang="en">Your address in Ukrainian (fills the first phrase below; saved only in your browser)</span><input id="addr" autocomplete="off" placeholder="вул. …, буд. …, під’їзд …"></label>
+<ul class="ph" id="ph"></ul></section>
+</main>
+<footer><div class="in" id="foot"></div></footer>
+
+<script>{
+const $=i=>document.getElementById(i),R=document.documentElement,get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const t=([z,e])=>`<span lang="zh-CN">${z}</span><span lang="en">${e}</span>`;
+const W=[
+['Черга 4.2','chérha',['你家的分组','Your outage group'],['几乎每个地址都属于一组，从1.1到6.2。看时间表只看自己那一组。抢修以后分组可能会变。','Nearly every address belongs to a group, from 1.1 to 6.2. Read only your own group’s row. Your group can change after repairs.']],
+['Графік погодинних відключень','hráfik pohodýnnykh vidkliúchen',['按小时停电的时间表','Hourly outage schedule'],['也写成ГПВ。知道几点停、几点来，可以照着安排一天。','Also written ГПВ. You know when the power goes and comes back, so you can plan around it.']],
+['Стабілізаційні відключення','stabilizatsíini vidkliúchennia',['为了稳住电网而停电','Cuts to keep the grid stable'],['也是按时间表停。','These follow the schedule too.']],
+['Екстрені відключення','ékstreni vidkliúchennia',['紧急停电','Emergency cuts'],['<span class="k">时间表作废。</span>随时可能停，也说不准什么时候来。多半在遭到袭击以后。','<span class="k">The schedule no longer applies.</span> Power can go at any time, and no one can say when it returns. This often follows an attack.']],
+['Аварійні відключення','avaríini vidkliúchennia',['事故停电，或电力突然不够','A breakdown, or a sudden shortage'],['<span class="k">事先没有通知，或只提前很短时间。</span>时间表这时也不算数。也可能只有你们楼或你们街停电。','<span class="k">Little or no warning.</span> The schedule doesn’t count then either. Or it may be only your building or street.']],
+['Планові ремонтні роботи','plánovi remóntni robóty',['计划检修','Planned repair work'],['跟分组无关，只停写明的地址，有时一停就是大半天。','Not linked to your group. Only the listed addresses lose power, sometimes for most of the day.']],
+['Орієнтовний час відновлення','oriientóvnyi chas vidnóvlennia',['预计来电时间','Estimated time of return'],['只是估计，常常会改。','Only an estimate, and it often changes.']]];
+$('w').innerHTML=W.map(([u,l,m,d])=>`<li><div><b lang="uk">${u}</b><i>${l}</i></div><div><h3>${t(m)}</h3><p>${t(d)}</p></div></li>`).join('');
+const D=Array(48).fill('');for(let i=16;i<23;i++)D[i]='x';for(let i=35;i<42;i++)D[i]='x';D[42]=D[43]='m';
+$('d').innerHTML=Array.from({length:24},(_,h)=>`<i><u class="${D[h*2]}"></u><u class="${D[h*2+1]}"></u></i>`).join('');
+$('leg').innerHTML=[['','','Світло є',['有电','Power on']],['x','x','Світла немає',['停电','Power off']],['x','','Світла не буде перші 30 хв.',['前30分钟停电','Off for the first 30 minutes']],['','x','Світла не буде другі 30 хв.',['后30分钟停电','Off for the last 30 minutes']],['m','m','Можливе відключення',['可能停电，先当会停来准备','Possibly off, so plan as if it will be']]].map(([a,b,u,m])=>`<li class="day" style="margin:0;gap:12px;grid-template-columns:40px 1fr"><span class="sq"><u class="${a}"></u><u class="${b}"></u></span><span><b lang="uk">${u}</b>${t(m)}</span></li>`).join('');
+const ST=[
+[['停电前','Before a cut'],1,[
+['手机、充电宝、电脑、手电筒充满电','Charge your phone, power bank, laptop and torch'],
+['烧一壶开水倒进保温瓶，饭先做好','Boil water for a thermos and cook your meal'],
+['存好饮用水，再接一桶水冲厕所','Store drinking water, and fill a bucket for the toilet'],
+['停电前30到40分钟就不要再坐电梯','Stop using the lift 30–40 minutes before'],
+['带好钥匙和现金：门禁和刷卡机可能用不了','Take your keys and cash: door codes and card machines may not work'],
+['装好官方应用“112 Ukraine”并注册，没有手机信号但有Wi-Fi时也能求助','Install the official “112 Ukraine” app and register, so you can call for help over Wi-Fi when there is no phone signal'],
+['下载地图、词典和文件，没有网也能看','Download maps, a dictionary and your documents to use offline']]],
+[['停电时','During a cut'],0,[
+['电熨斗、取暖器、电炉都关掉，能拔的插头都拔掉。来电时你可能不在家。','Switch off the iron, heater and electric stove, and unplug what you can. You may be out when the power returns.'],
+['尽量不要开冰箱门。一直关着，冷藏的食物大约能放4小时；冷冻室装满时约48小时，半满约24小时。','Keep the fridge closed. Food stays safe for about 4 hours in a closed fridge, about 48 hours in a full freezer, and about 24 hours in a half-full one.'],
+['煤气灶的电子打火会失灵：先划火柴，再开煤气。开一点窗，人不要走开。露营气炉只能在室外用，更不要放在电炉上：来电时电炉会发热，气罐可能爆炸。','The spark on a gas cooker won’t work: light the match first, then turn on the gas. Open a window a little and stay with it. Use a camping stove outdoors only, and never stand it on an electric hob: when the power returns, the hob can heat the gas canister until it explodes.'],
+['手机开省电模式，留着电听空袭警报。信号弱时先发短信。','Put your phone on power saving and keep it for air raid alerts. If the signal is weak, send a text message.'],
+['晚上出门带手电筒，穿浅色衣服或戴反光条。红绿灯可能不亮，看清楚两边再过马路。有轨电车和无轨电车可能停运。','At night take a torch and wear light colours or a reflector. Traffic lights may be out, so look carefully before you cross. Trams and trolleybuses may stop.'],
+['冷了或手机快没电了，去“坚不可摧点”（Пункт незламності）：有暖气、插座和网络，免费。提前在官方地图<a href="https://nezlamnist.gov.ua">nezlamnist.gov.ua</a>（乌克兰语）上查好最近的一个，或者问邻居。','If you are cold or your phone is dying, go to a Point of Invincibility (Пункт незламності) for heat, sockets and internet. It is free. Find the nearest one in advance on the official map, <a href="https://nezlamnist.gov.ua">nezlamnist.gov.ua</a> (in Ukrainian), or ask a neighbour.']]],
+[['来电以后','When it comes back'],0,[
+['先开灯。等电稳定一会儿，再一样一样地打开电器，热水器、水壶、取暖器放在最后，不要同时开。','Turn on a light first. Give the power time to settle, then switch devices on one by one. Leave the boiler, kettle and heater until last, and never start them together.'],
+['先给充电宝和手机充电，再烧水做饭。下一次停电可能很快就来。','Charge the power bank and phone first, then boil water and cook. The next cut may come soon.'],
+['停水后水发黄，先放一会儿。喝的水要用瓶装水或净水点的水。','If the water comes back yellow, let it run. Drink bottled water or water from a purified water point.'],
+['停电超过4小时，冰箱里的肉、鱼、蛋、牛奶和剩菜要扔掉。冷冻的食物还有冰碴，就可以做熟或重新冷冻。不要靠尝来判断。','After more than 4 hours, throw away meat, fish, eggs, milk and leftovers from the fridge. Frozen food that still has ice crystals can be cooked or refrozen. Don’t taste food to check it.']]]];
+$('st').innerHTML=ST.map(([h,c,a],i)=>`<div><h3>${t(h)}</h3><ul class="${c?'ck':'dots'}">${a.map((x,j)=>c?`<li><label><input type="checkbox" id="c${j}"><span>${t(x)}</span></label></li>`:`<li>${t(x)}</li>`).join('')}</ul></div>`).join('');
+const dots=(i,a)=>$(i).innerHTML=a.map(x=>`<li>${t(x)}</li>`).join('');
+dots('lf',[['别慌，也不要跳、不要扒门。电梯停在两层中间时，自己爬出来最危险。','Stay calm. Don’t jump or force the doors. Climbing out between floors is the most dangerous thing you can do.'],
+['按呼叫键，或打电梯里贴的维修电话。平时先把这个号码拍下来。','Press the call button, or ring the repair number posted in the lift. Take a photo of that number beforehand.'],
+['没人接，或来不了，就打112（部分接线员会英语）或101，把下面第一句话念给对方或发给邻居。','If no one answers or can come, call 112 (some operators speak English) or 101. Read out the first phrase below, or send it to a neighbour.'],
+['手机没信号就敲门喊人：Допоможіть!（dopomozhít，帮帮我）。','No signal? Knock and shout: Допоможіть! (dopomozhít, “help”)']]);
+dots('on2',[['看楼道和邻居家有没有灯。','See whether the stairwell and your neighbours have light.'],
+['只有你家没电：看看自己的配电箱（电闸）。跳闸了，手和周围又都是干的，就推上去一次。又跳，或有焦味，就别再碰，找房东或电工。','Only your flat is dark: check your fuse box. If a switch has tripped, and your hands and the box are dry, reset it once. If it trips again or smells burnt, leave it alone and call your landlord or an electrician.'],
+['整栋楼都没电：先在网站或机器人里查你的地址，没有登记就报修。','The whole building is dark: look up your address on the site or in the bot. If no fault is listed, report it.'],
+['供电公司24小时电话（乌克兰语）：<a href="tel:0800409090" style="white-space:nowrap">0 800 409 090</a>，免费。停电多的时候常常打不通，用机器人更快。','Power company, 24 hours, in Ukrainian: <a href="tel:0800409090" style="white-space:nowrap">0 800 409 090</a>, free. The line is often busy during outages, so the bot is faster.']]);
+const PH=[
+[a=>`Ліфт зупинився, я всередині. Адреса: ${a||'______'}. Допоможіть, будь ласка!`,'lift zupynývsia, ia vserédyni. adrésa … dopomozhít, bud láska',['电梯停了，我在里面。地址是……请帮帮我！','The lift has stopped and I’m inside. The address is … Please help!']],
+['У вас є світло?','u vas ie svítlo?',['你家有电吗？','Do you have power?']],
+['Коли буде світло?','kolý búde svítlo?',['什么时候来电？','When will the power be back?']],
+['Яка в нашому будинку черга відключень?','iaká v náshomu budýnku chérha vidkliúchen?',['我们楼属于哪个停电组？','Which outage group is our building in?']],
+['Де найближчий Пункт незламності?','de naiblýzhchyi punkt nezlámnosti?',['最近的“坚不可摧点”在哪里？','Where is the nearest Point of Invincibility?']],
+['Можна тут зарядити телефон?','mózhna tut zariadýty telefón?',['可以在这里给手机充电吗？','May I charge my phone here?']],
+['У вас є вода?','u vas ie vodá?',['你家有水吗？','Do you have running water?']],
+['Тут пахне газом!','tut pákhne házom!',['这里有煤气味！','I can smell gas here!']],
+['Можна заплатити готівкою?','mózhna zaplatýty hotívkoiu?',['可以付现金吗？','Can I pay in cash?']]];
+const txt=p=>typeof p[0]==='function'?p[0]($('addr').value.trim()):p[0];
+$('ph').innerHTML=PH.map((p,i)=>`<li><span>${t(p[2])}</span><b lang="uk" id="p${i}"></b><i>${p[1]}</i><button type="button" data-i="${i}">${t(['复制','Copy'])}</button></li>`).join('');
+const fill=()=>PH.forEach((p,i)=>$('p'+i).textContent=txt(p));
+$('addr').value=get('basics.addr')||'';fill();$('addr').oninput=()=>{set('basics.addr',$('addr').value);fill()};
+document.querySelectorAll('[data-i]').forEach(b=>{const h=b.innerHTML;b.onclick=async()=>{let m;try{await navigator.clipboard.writeText(txt(PH[b.dataset.i]));m=['已复制','Copied']}catch(e){m=['请长按文字复制','Press and hold the text to copy']}b.innerHTML=t(m);setTimeout(()=>b.innerHTML=h,1600)}});
+document.querySelectorAll('.ck input').forEach(c=>{c.checked=get('basics.'+c.id)==='1';c.onchange=()=>set('basics.'+c.id,c.checked?'1':'0')});
+$('foot').innerHTML=`<p>${t(['核对日期：2026年12月26日。停电的安排变得很快，以供电公司当天的通知为准。本页由AI（Claude）协助整理。另一个AI（Gemini）审读过；还没有经过电工或救援人员审核。这是草稿，发现错误请在Instagram上告诉<a href="https://www.instagram.com/edi2730/">@edi2730</a>。整理：Edison Wu，敖德萨。','Checked on 26 December 2026. Outage plans change fast, so follow the power company’s notice for the day. Put together with the help of AI (Claude) and critiqued by a second AI (Gemini). No electrician or rescuer has checked it yet. This is a draft: if you find a mistake, tell <a href="https://www.instagram.com/edi2730/">@edi2730</a> on Instagram. Compiled by Edison Wu, Odesa.'])}</p><p>${t(['来源：','Sources:'])}</p><ul>${[
+['https://github.com/uapowerguardkit/outage-data-ua',['敖德萨时间表的用词（公开数据）','Wording of the Odesa schedule (open data)']],
+['https://www.kyivpost.com/uk/amp/post/32950',['按时间表停电和突然停电的区别，Kyiv Post','Scheduled and sudden cuts compared, Kyiv Post']],
+['https://espreso.tv/u-kievi-oblasti-ta-odesi-trivayut-stabilizatsiyni-vidklyuchennya-u-dnipri-ekstreni',['紧急停电时时间表作废，Espreso','Schedules suspended during emergency cuts, Espreso']],
+['https://kyivcity.gov.ua/bezpeka_ta_pravoporiadok/pam_yatky/scho_robiti_pid_chas_zupinki_liftovo_kabini/',['困在电梯里怎么办，基辅市政府','What to do in a stuck lift, Kyiv city authorities']],
+['https://www.dtek-oem.com.ua/ua/contacts',['供电公司电话，DTEK','Power company phone numbers, DTEK']],
+['https://www.foodsafety.gov/food-safety-charts/food-safety-during-power-outage',['停电时的食品安全，FoodSafety.gov','Food safety in a power cut, FoodSafety.gov']],
+['https://mvs.gov.ua/news/v-odesi-zastupnik-ministra-vnutrisnix-sprav-ukrayini-leonid-timcenko-oznaiomivsia-z-robotoiu-centru-sluzbi-112',['112敖德萨中心和会说英语的接线员，乌克兰内务部','The 112 centre in Odesa and its English-speaking operators, Ministry of Internal Affairs']],
+['https://nezlamnist.gov.ua',['“坚不可摧点”官方地图','Official map of Points of Invincibility']],
+['https://yug.today/yak-na-odeshchyni-pratsiuie-zastosunok-112-ukraine/',['112 Ukraine应用在敖德萨州','The 112 Ukraine app in Odesa region']],
+['https://moz.gov.ua/uk/11-vipadkiv-otruyen-chadnim-gazom-z-grudnya-nagaduyemo-yak-ne-dopustiti-otruyennya-ta-yak-dopomogti-postrazhdalim',['一氧化碳，乌克兰卫生部','Carbon monoxide, Ministry of Health of Ukraine']]].map(([u,m])=>`<li><a href="${u}">${t(m)}</a></li>`).join('')}</ul>`;
+
+/* the building */
+const V=(x,y,w,h)=>`<rect class="lit" x="${x}" y="${y}" width="${w}" height="${h}" rx="2" data-room/>`;
+const tag=(x,y,z,e,c)=>{const l=R.dataset.l==='zh'?z:e,w=l.length*(R.dataset.l==='zh'?17:9.2)+20;return`<g class="${c||''}"><rect class="tag" x="${x}" y="${y}" width="${w}" height="27" rx="5"/><text class="t" x="${x+9}" y="${y+19}">${l}</text></g>`};
+let off=1;
+function draw(){const L=off?'#2a2f5c':'#ffe9ae',wall=off?'#3b4279':'#d9a679',fl=off?'#4d5592':'#b98258';
+const room=(x,y)=>`<rect x="${x}" y="${y}" width="150" height="86" fill="${L}"/>`;
+$('b').classList.toggle('off',!!off);
+$('b').innerHTML=`<rect width="560" height="470" fill="${off?'#151a45':'#39428c'}"/>
+<g fill="${off?'#1d2354':'#4b56a8'}"><path d="M0 170h58v250H0zM500 130h60v290h-60z"/></g>
+<g fill="#fff" opacity=".8"><circle cx="40" cy="50" r="1.6"/><circle cx="520" cy="60" r="1.6"/><circle cx="470" cy="28" r="1.3"/><circle cx="90" cy="24" r="1.3"/><circle cx="20" cy="120" r="1.2"/></g>
+<rect x="70" y="60" width="420" height="360" fill="${wall}"/><path d="M58 48h444v14H58z" fill="${fl}"/>
+${[72,172,272].map(y=>room(82,y)+room(328,y)).join('')}
+<rect x="82" y="372" width="150" height="48" fill="${off?'#20254f':'#c9b18c'}"/><rect x="328" y="372" width="150" height="48" fill="${off?'#20254f':'#c9b18c'}"/>
+<rect x="244" y="72" width="72" height="348" fill="${off?'#191e47':'#8d6a4d'}"/><path d="M280 72v${off?142:242}" stroke="#aab0d0" stroke-width="2"/>
+<g transform="translate(252 ${off?214:314})"><rect width="56" height="72" rx="3" fill="${off?'#6b72a8':'#f4f5fb'}"/><path d="M28 0v72" stroke="${off?'#4d5592':'#b9bedb'}" stroke-width="2"/><circle cx="28" cy="27" r="8" fill="#e7b89a"/><path d="M15 64V48q13-15 26 0v16z" fill="#d6463c"/></g>
+<g stroke="${off?'#565d92':'#5a4632'}" stroke-width="2.5" fill="none"><path d="M157 72v14M403 72v14M157 172v14M403 172v14M157 272v14M403 272v14"/></g><g fill="${off?'#565d92':'#fff'}"><path d="M145 97l12-13 12 13zM391 97l12-13 12 13zM145 197l12-13 12 13zM391 197l12-13 12 13zM145 297l12-13 12 13zM391 297l12-13 12 13z"/></g>
+<g><rect x="92" y="126" width="62" height="32" rx="4" fill="#5b63a8"/><path d="M92 126h62v10H92z" fill="#8f9be6"/><circle cx="196" cy="118" r="9" fill="#e7b89a"/><path d="M182 158v-20q14-16 28 0v20z" fill="#7fb7c4"/>${off?'<path d="M205 138l-60-30v44z" fill="#ffe27a" opacity=".35"/><rect x="203" y="135" width="13" height="7" rx="2" fill="#ffe27a"/>':''}</g>
+<g><rect x="438" y="104" width="32" height="54" rx="3" fill="#e9ebf7"/><path d="M438 124h32M443 112v6M443 130v10" stroke="#8b90b5" stroke-width="2.5"/></g>
+<g><path d="M98 226h50v32H98z" fill="#cfd4ee"/><path d="M132 226v-16h-14v6" stroke="#cfd4ee" stroke-width="5" fill="none"/>${off?'<circle cx="118" cy="221" r="2" fill="#7fb7ff"/>':'<path d="M118 217v11" stroke="#7fb7ff" stroke-width="4"/>'}</g>
+<g><path d="M338 240h40v18h-40z" fill="#e9ebf7"/><path d="M346 240v-14M370 240v-14" stroke="#e9ebf7" stroke-width="3"/>${off?'':'<path d="M348 220q10-10 20 0M352 214q6-6 12 0" stroke="#3a4bb8" stroke-width="2.5" fill="none"/>'}<circle cx="364" cy="249" r="2.5" fill="${off?'#b3261e':'#2e9e5b'}"/></g>
+<g><rect x="96" y="318" width="54" height="40" rx="3" fill="#cfd4ee"/><path d="M103 318h12M130 318h12" stroke="#1b1f3b" stroke-width="3"/><path d="M106 316q3-9 6 0M133 316q3-9 6 0" fill="#5fa8ff"/></g>
+<g><rect x="336" y="382" width="50" height="30" rx="5" fill="${off?'#565d92':'#3a86c8'}"/><path d="M386 397h30v-315" stroke="${off?'#565d92':'#3a86c8'}" stroke-width="5" fill="none" opacity=".75"/></g>
+<path d="M0 420h560v50H0z" fill="${off?'#0f1335':'#262d66'}"/>
+${off?tag(238,184,'电梯停了','Lift stops')+tag(340,182,'路由器断网','Router off')+tag(82,182,'水压变低','Low pressure')+tag(336,76,'冰箱约4小时','Fridge: 4 h')+tag(82,282,'煤气灶多半能用','Gas often works')+tag(322,428,'水泵停了','Water pump stops')+tag(82,80,'灯灭了','No light'):tag(256,284,'电梯','Lift')+tag(330,182,'路由器','Router')+tag(82,182,'水压正常','Water')+tag(372,76,'冰箱','Fridge')+tag(82,282,'煤气灶','Gas cooker')+tag(322,428,'水泵','Water pump')}`;
+$('on').setAttribute('aria-pressed',!off);$('off').setAttribute('aria-pressed',!!off);
+$('say').innerHTML=t(off?['停电时，没有电池的电器都会停。楼越高，水停得越快，因为水要靠水泵送上去。','In a cut, every electrical device without a battery stops. The higher you live, the sooner the water goes, because a pump pushes it up.']:['有电的时候，把下一次停电要用的都准备好。','While the power is on, get everything ready for the next cut.'])}
+function lang(l){R.dataset.l=l;R.lang=l==='zh'?'zh-CN':'en';document.title=l==='zh'?'敖德萨停电指南':'Blackout basics for Odesa';for(const k of['zh','en'])$('l-'+k).setAttribute('aria-pressed',k===l);draw()}
+for(const k of['zh','en'])$('l-'+k).onclick=()=>{lang(k);set('site-lang',k)};
+$('on').onclick=()=>{off=0;draw()};$('off').onclick=()=>{off=1;draw()};
+$('back').onclick=()=>{if(R.dataset.l==='en')$('back').href='/odesa/?l=en#power'};
+let q=null;try{q=new URLSearchParams(location.search).get('l')}catch(e){}q=q||get('site-lang');lang(q==='en'||q==='uk'?'en':'zh');
+}</script>
+</body></html>
