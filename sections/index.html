@@ -45,7 +45,7 @@ footer{background:var(--pale);padding-block:28px 40px}footer .in{display:grid;ga
 </style></head><body>
 <header class="hero">
 <div class="in bar"><a href="#" id="name">Біблія, уривок за уривком</a><div class="lang" role="group" aria-label="Мова / Language"><button id="l-uk" lang="uk" aria-pressed="true">Українська</button><button id="l-en" lang="en" aria-pressed="false">English</button></div></div>
-<div class="in head"><p class="day" id="day"></p><h1 id="title">Біблія, уривок за уривком</h1><p id="intro"></p><a href="#pick" data-topick hidden></a></div>
+<div class="in head"><p data-way hidden></p><p class="day" id="day"></p><h1 id="title">Біблія, уривок за уривком</h1><p id="intro"></p><div data-resume hidden></div><a href="#pick" data-topick hidden></a></div>
 <svg class="art" id="art" viewBox="0 0 900 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
 </header>
 <main id="app"></main>
@@ -86,6 +86,7 @@ $('app').innerHTML=keep(`<section class="vs"><div class="in"><h2>${t.read}</h2>$
 <section class="pray"><div class="in"><h2>${t.pray}</h2><p>${d.prayer}</p></div></section>
 <section class="choose"><div class="in"><div data-pick="${B.id} ${D.id}"></div></div></section>
 <section class="end"><div class="in"><div class="nx">${z?`<h3>${t.next}: ${nm(...z)}</h3><p>${z[1][L=='uk'?3:4]}</p>`:''}<div class="nav">${z?`<a class="btn" href="${h(...z)}">${t.nextb}</a>`:''}${a?`<a href="${h(...a)}">${t.prev}</a>`:''}<a href="/chapters/#${B.id}-${ch}">${t.full}</a><a href="#">${t.all}</a></div></div>
+<div data-share="#${B.id}-${D.id}"></div>
 <p id="vid" hidden></p>
 <div class="nx"><h3>${t.req}</h3><p>${t.reqp}</p><a class="btn" href="https://www.instagram.com/edi2730/" target="_blank" rel="noopener">${t.reqb}</a></div></div></section>`);
 $("vid").dataset.verse=`${B.en} ${D.id.replace('-',':')}`;window.siteVideos?.()}
@@ -95,5 +96,5 @@ const B=has&&await get(b.id);if(n!=seq)return;if(B)passage(B,B.ch.find(c=>c.id==
 for(const k of['uk','en'])$('l-'+k).onclick=()=>{L=k;draw()};
 addEventListener('hashchange',()=>draw().then(()=>scrollTo(0,0)));draw();
 }
-</script><script src="/pick.js" defer></script><script src="/next.js" data-page="sections" defer></script>
+</script><script src="/pick.js" defer></script><script src="/report.js" data-hash defer></script><script src="/next.js" data-page="sections" defer></script>
 </body></html>

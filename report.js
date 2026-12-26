@@ -1,5 +1,6 @@
 /* "Found a mistake?" for the draft pages: <script src="/report.js" defer></script>
    The links go into <p data-report>…</p> if the page has one (its own words stay as the question; data-report="short" leaves out GitHub), otherwise into a new line at the end of the footer.
+   data-hash on the script tag: the address in the message also says which reading is open (#john-3).
    Instagram has no dependable way to fill in a message from a link, so a tap copies a first line that names the page. Nothing is stored or sent. */
 {
 const R = document.documentElement, IG = 'https://ig.me/m/edi2730', GH = 'https://github.com/eku279/eku279.github.io/issues/new?title=';
@@ -9,7 +10,7 @@ const T = {
   zh: ['发现错误，或者少了什么？', '在Instagram上告诉我', '在GitHub上反馈', '（需要账号，所有人都能看到）', '你好！我想说的是这个页面：“$”（#）。', '第一句已复制，粘贴到消息里，再写上哪里不对就行。', '请说明是哪个页面：'],
 };
 const lang = () => (/^zh/.test(R.lang) ? 'zh' : R.lang === 'uk' ? 'uk' : 'en');
-const page = location.pathname.replace(/index\.html$/, ''), name = () => document.title.split(' | ')[0].trim();
+const deep = 'hash' in document.currentScript.dataset, page = () => location.pathname.replace(/index\.html$/, '') + (deep ? location.hash : ''), name = () => document.title.split(' | ')[0].trim();
 const own = document.querySelector('[data-report]'), foot = document.querySelector('footer');
 if (own || foot) {
   const css = document.createElement('style');
@@ -26,15 +27,16 @@ if (own || foot) {
     const t = T[lang()];
     line.innerHTML = `${ask ? `<b>${t[0]}</b> ` : ''}<a href="${IG}" target="_blank" rel="noopener">${t[1]}</a>${own?.dataset.report === 'short' ? '' : ` · <a target="_blank" rel="noopener">${t[2]}</a> <small>${t[3]}</small>`}<span role="status"></span>`;
     const [ig, gh] = line.querySelectorAll('a'), out = line.querySelector('[role]');
-    if (gh) gh.href = GH + encodeURIComponent(page + ' ');
+    if (gh) gh.href = GH + encodeURIComponent(page() + ' ');
     ig.onclick = () => {   // copy at once, the old way: the tap opens another app, and a slower copy might not finish
-      const x = document.createElement('textarea'), text = t[4].replace('$', name()).replace('#', location.host + page); let ok = false;
+      const x = document.createElement('textarea'), text = t[4].replace('$', name()).replace('#', location.host + page()); let ok = false;
       x.value = text; x.style.cssText = 'position:fixed;top:0;opacity:0'; x.readOnly = true; document.body.append(x); x.select(); x.setSelectionRange(0, text.length);
       try { ok = document.execCommand('copy'); } catch {}
       x.remove(); out.textContent = ok ? t[5] : t[6] + name();
     };
   };
   draw();
+  if (deep) addEventListener('hashchange', draw);
   new MutationObserver(draw).observe(R, { attributes: true, attributeFilter: ['lang'] });
 }
 }

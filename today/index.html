@@ -41,7 +41,7 @@ section{padding-block:clamp(28px,6vw,52px)}
 </style>
 <header class="hero">
 <div class="in bar"><strong id="name">Слово на сьогодні</strong><div class="lang" role="group" aria-label="Мова / Language"><button id="l-ua" lang="uk" aria-pressed="true">Українська</button><button id="l-en" lang="en" aria-pressed="false">English</button></div></div>
-<div class="in head"><p class="day" id="day"></p><h1 id="title">Світло, яке не згасло</h1><p id="intro"></p><div class="start" id="start"></div></div>
+<div class="in head"><p class="day" id="day"></p><h1 id="title">Світло, яке не згасло</h1><p id="intro"></p><div data-resume hidden></div><div class="start" id="start"></div></div>
 <svg class="art" id="art" viewBox="0 0 900 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
 </header>
 <style>
@@ -200,7 +200,7 @@ ${d.note?`<section class="note"><div class="in"><h2>${t.from}</h2><p>${d.note}</
 <section class="pray"><div class="in"><h2>${t.pray}</h2><p class="big">${d.prayer}</p><hr><h2 id="others">${t.tog}</h2>${d.others.map(o=>`<article><h3>${o[0]}</h3><p>${o[1]}</p><p class="ref">${o[2]}</p></article>`).join('')}</div></section>
 <section class="choose"><div class="in"><div data-pick></div></div></section>
 <section class="end"><div class="in"><div class="nx" id="vid" hidden></div><div class="nx"><h3>${t.next}: ${d.next[0]}</h3><p>${d.next[1]}</p>${many?`<div class="nav">${b?`<a class="btn" href="#day-${b.n}">${t.nextb}</a>`:''}${a?`<a href="#day-${a.n}">${t.prev}</a>`:''}</div><details><summary>${t.all}</summary><div class="all">${DAYS.map(x=>`<a href="#day-${x.n}"${cur(x)}>${x.n}. ${x[L].ref}</a>`).join('')}</div></details>`:''}</div>
-<div class="nx"><h3>${t.grow}</h3><p>${t.growp}</p>${out(GROW,t.growb)}</div><div class="nx"><h3>${t.req}</h3><p>${t.reqp}</p>${out(IG,t.reqb)}</div></div></section>`);
+<div data-share="#day-${D.n}"></div><div class="nx"><h3>${t.grow}</h3><p>${t.growp}</p>${out(GROW,t.growb)}</div><div class="nx"><h3>${t.req}</h3><p>${t.reqp}</p>${out(IG,t.reqb)}</div></div></section>`);
 vids(d.ref,t);window.sitePick?.();
 $('foot').innerHTML=t.foot.map(x=>`<p>${x}</p>`).join('')};
 // Finds the day's videos by its reference, so a new day needs nothing extra. videos.json is written by tools/connect.py.
@@ -213,5 +213,5 @@ const land=()=>{if(/pray$/.test(location.hash)&&hash()[0])$('others').scrollInto
 for(const k of['ua','en'])$('l-'+k).onclick=()=>{const o=$('app').querySelector('.more details').open;L=k;try{localStorage.setItem('today-lang',k)}catch{}draw();$('app').querySelector('.more details').open=o};
 addEventListener('hashchange',()=>{draw();land()});draw();if(location.hash)land();document.fonts?.ready.then(()=>{if(/pray$/.test(location.hash)&&scrollY)land()});
 }
-</script><script src="/pick.js" defer></script><script src="/next.js" data-page="today" defer></script>
+</script><script src="/pick.js" defer></script><script src="/report.js" data-hash defer></script><script src="/next.js" data-page="today" defer></script>
 </body></html>
