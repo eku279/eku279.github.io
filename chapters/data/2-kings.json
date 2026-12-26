@@ -1,0 +1,548 @@
+{
+ "id": "2-kings",
+ "n": 12,
+ "en": "2 Kings",
+ "uk": "2 Царів",
+ "titleEn": "2 Kings",
+ "titleUk": "2 Царів",
+ "introEn": "The book follows the two kingdoms of Israel and Judah to their end. The north falls to Assyria, the south to Babylon, and through it all God speaks through prophets like Elijah and Elisha.",
+ "introUk": "Книга веде два царства, Ізраїль і Юду, до їхнього кінця. Північ падає під ударами Асирії, південь — Вавилону, а весь цей час Бог промовляє через пророків, таких як Ілля та Єлисей.",
+ "ch": [
+  {
+   "c": 1,
+   "en": {
+    "title": "Whom do you ask when you fall?",
+    "story": "King Ahaziah falls through the lattice of an upper room and is badly hurt. He sends messengers to a foreign god, Baal-zebub, to ask whether he will recover. Elijah stops them on the road with God’s question and God’s answer: the king will die. Twice the king sends fifty soldiers to fetch the prophet, and twice fire falls. The third captain kneels and begs for his own life and the lives of his men. Elijah goes with him, and Ahaziah dies as God has said.",
+    "main": "A sick king wants information about his future, but he doesn’t want the God who holds it. The chapter asks why he goes so far away when God is near. The fire belongs to a struggle over whether Israel would still hear God at all. When two disciples wanted to repeat it, Jesus rebuked them (Luke 9:54–55).",
+    "gospel": "Ahaziah was told that he would not get up again. That sentence hangs over every sick-bed one day. Jesus took it on Himself and got up on the third day. Whoever turns to Him doesn’t always hear, “You will be well by spring”, but always hears, “Whoever believes in Me will live, even though he dies” (John 11:25). That is more than a forecast.",
+    "step": "If you use a horoscope or something like it, leave it closed today. Put your question about the future to God in one plain sentence.",
+    "prayer": "God, You are here, and I run to so many other places. Forgive me. You know what will become of me. Let my life and the lives of my people be precious in Your sight. I trust Jesus with tomorrow. Amen.",
+    "points": [
+     [
+      "“Is it because there is no God in Israel?”",
+      "In fear people try many things: horoscopes, fortune-tellers, cards, someone who whispers over water. They seem to give certainty. God doesn’t laugh at the fear. He is hurt that we ask everywhere except Him, and He warns us, because such helpers take more than they give."
+     ],
+     [
+      "The third captain",
+      "He has orders like the other two. But he doesn’t shout, “The king declares.” He kneels, for himself and for fifty men who have families. “May my life be precious in your sight.” God hears that at once, and nobody is hurt."
+     ]
+    ],
+    "ask": [
+     "Whom do you ask first when you are afraid of the future?",
+     "For whom would you kneel and beg, as this captain did?"
+    ],
+    "v": [
+     [
+      3,
+      "But the angel of the LORD said to Elijah the Tishbite, “Go up to meet the messengers of the king of Samaria and ask them, ‘Is it because there is no God in Israel that you are on your way to inquire of Baal-zebub, the god of Ekron?’"
+     ],
+     [
+      13,
+      "So the king sent a third captain with his fifty men. And the third captain went up, fell on his knees before Elijah, and begged him, “Man of God, may my life and the lives of these fifty servants please be precious in your sight."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Кого питати, коли впадеш?",
+    "story": "Цар Ахазія падає крізь ґрати горішньої кімнати й тяжко травмується. Він посилає послів до чужого бога, Ваал-Зевува, спитати, чи видужає. Ілля зупиняє їх дорогою з Божим питанням і Божою відповіддю: цар помре. Двічі цар посилає по пророка п’ятдесят солдатів, і двічі падає вогонь. Третій начальник стає на коліна й благає за своє життя та життя своїх людей. Ілля йде з ним, і Ахазія помирає, як сказав Бог.",
+    "main": "Хворий цар хоче дізнатися своє майбутнє, але не хоче Бога, Який це майбутнє тримає. Розділ питає, чому він іде так далеко, коли Бог поруч. Вогонь належить до боротьби за те, чи Ізраїль узагалі ще чутиме Бога. Коли двоє учнів хотіли це повторити, Ісус їм заборонив (Луки 9:54–55).",
+    "gospel": "Ахазії сказали, що він уже не встане. Це речення колись нависає над кожним ліжком хворого. Ісус узяв його на Себе і третього дня встав. Хто звертається до Нього, той не завжди чує: «До весни одужаєш», але завжди чує, що той, хто вірує в Нього, хоч і вмре, буде жити (Івана 11:25). Це більше, ніж прогноз.",
+    "step": "Якщо в тебе є звичка читати гороскоп чи щось подібне, сьогодні його не відкривай. Постав своє питання про майбутнє Богові одним простим реченням.",
+    "prayer": "Боже, Ти тут, а я біжу в стільки інших місць. Прости мені. Ти знаєш, що зі мною буде. Нехай моє життя й життя моїх рідних буде дороге в Твоїх очах. Завтрашній день я довіряю Ісусові. Амінь.",
+    "points": [
+     [
+      "«Чи через те, що нема в Ізраїлі Бога?»",
+      "Від страху люди пробують багато чого: гороскопи, ворожок, карти, бабу, яка шепче над водою. Здається, це дає певність. Бог не сміється зі страху. Йому болить, що ми питаємо всюди, тільки не в Нього, і Він застерігає, бо такі помічники беруть більше, ніж дають."
+     ],
+     [
+      "Третій начальник",
+      "Наказ у нього той самий, що й у перших двох. Але він не кричить: «Цар велів». Він стає на коліна за себе і за п’ятдесят чоловіків, які мають родини: нехай моє життя і життя цих людей буде дороге в твоїх очах. Бог чує це одразу, і ніхто не постраждав."
+     ]
+    ],
+    "ask": [
+     "Кого ти питаєш найперше, коли страшно за майбутнє?",
+     "За кого варто було б благати на колінах, як цей начальник?"
+    ],
+    "v": [
+     [
+      3,
+      "А Ангол Господній говорив до тішб’янина Іллі: Устань, вийди назустріч послів самарійського царя та й скажи їм: Чи через те, що нема в Ізраїлі Бога, ви йдете питатися Ваал-Зевува, екронського бога?"
+     ],
+     [
+      13,
+      "І знову послав він третього п’ятдесятника та його п’ятдесятку. І вийшов, і прийшов третій п’ятдесятник, та й упав на коліна свої перед Іллею, і благав його та до нього говорив: Чоловіче Божий, нехай же буде дорога душа моя та душа твоїх рабів, тих п’ятидесяти, в очах твоїх!"
+     ]
+    ]
+   }
+  },
+  {
+   "c": 2,
+   "en": {
+    "title": "The cloak on the river bank",
+    "story": "Elijah is about to be taken from the earth, and everybody seems to know it. Three times he tells Elisha to stay behind; three times Elisha goes along. Beyond the Jordan he asks for a double share of his teacher’s spirit, the portion of a firstborn son. Then come chariots of fire, a whirlwind, and Elijah is gone. Elisha tears his clothes, picks up the cloak and goes back. The water parts for him too. In Jericho God heals a bad spring. On the road to Bethel a crowd of youths mocks him. He speaks a curse in God’s name, and two bears maul forty-two of them.",
+    "main": "The teacher goes and God stays. That is the heart of the chapter. The last scene frightens us, and it should. In Bethel stood the golden calf, and the mockers were telling God’s messenger to vanish like the other one. It tells of one judgment on contempt for God, and it is no rule for dealing with cheeky children.",
+    "gospel": "Jesus, too, was taken up to heaven while His friends were watching. They went back with great joy (Luke 24:51–52), because He had died for them, risen, and promised them His Spirit. He sends no cloak. He comes Himself by the Spirit to everyone who believes in Him, and nobody who mocked and turns back is refused.",
+    "step": "Tell somebody today about a person who passed something good on to you.",
+    "prayer": "Lord, people I needed have gone. Where are You? You stay. Give me what I need for the way back across the river. Heal the bitter springs in me. And keep me from mocking what is holy. Amen.",
+    "points": [
+     [
+      "“I will not leave you”",
+      "Elisha knows that he will lose this man today, and he doesn’t want to talk about it. He doesn’t go away early to spare himself. He walks beside him to the last step. Whoever has accompanied a dying person knows this road."
+     ],
+     [
+      "Where is the God of Elijah?",
+      "He stands on the bank with another man’s coat and asks the only question that counts now. He doesn’t ask where Elijah is. The water answers. What God gave through the person you miss, He can go on giving."
+     ]
+    ],
+    "ask": [
+     "Whose “cloak” have you picked up: which task, which habit, which faith?",
+     "What is hard for you to talk about right now?"
+    ],
+    "v": [
+     [
+      9,
+      "After they had crossed over, Elijah said to Elisha, “Tell me, what can I do for you before I am taken away from you?” “Please, let me inherit a double portion of your spirit,” Elisha replied."
+     ],
+     [
+      14,
+      "Then he took the cloak of Elijah that had fallen from him and struck the waters. “Where now is the LORD, the God of Elijah?” he asked. And when he had struck the waters, they parted to the right and to the left, and Elisha crossed over."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Плащ на березі річки",
+    "story": "Ілля має бути взятий із землі, і, здається, всі про це знають. Тричі він каже Єлисеєві лишитися, і тричі Єлисей іде з ним. За Йорданом він просить подвійну частку духа свого вчителя, спадок первородного сина. Потім вогняні колісниці, вихор, і Іллі немає. Єлисей роздирає одяг, піднімає плащ і йде назад. Вода розступається і перед ним. В Єрихоні Бог зцілює погане джерело. Дорогою до Бет-Елу з нього глузує юрба хлопців. Він проклинає їх Господнім іменем, і дві ведмедиці калічать сорок двох із них.",
+    "main": "Учитель іде, а Бог лишається. Це серце розділу. Остання сцена нас лякає, і так має бути. У Бет-Елі стояло золоте теля, і насмішники казали Божому посланцеві зникнути, як той перший. Тут розповідається про один суд над зневагою до Бога, і це не правило, як поводитися з нечемними дітьми.",
+    "gospel": "Ісус теж піднісся на небо на очах у друзів. Вони повернулися з великою радістю (Луки 24:51–52), бо Він помер за них, воскрес і обіцяв їм Свого Духа. Він не посилає плаща. Він Сам приходить Духом до кожного, хто в Нього вірить, і не відмовляє нікому, хто колись глузував, а тепер повертається.",
+    "step": "Розкажи сьогодні комусь про людину, яка передала тобі щось добре.",
+    "prayer": "Господи, пішли ті, хто був мені потрібен. Де Ти? Ти лишаєшся. Дай мені те, що потрібно на дорогу назад через річку. Зціли в мені гіркі джерела. І бережи мене від насмішок над святим. Амінь.",
+    "points": [
+     [
+      "«Я не залишу тебе»",
+      "Єлисей знає, що сьогодні втратить цю людину, і не хоче про це говорити. Він не йде раніше, щоб себе пожаліти. Він іде поруч до останнього кроку. Хто проводжав рідну людину в останню дорогу, знає цей шлях."
+     ],
+     [
+      "Де Бог Іллі?",
+      "Він стоїть на березі з чужим плащем і ставить єдине питання, яке тепер важить. Він не питає, де Ілля. Відповідає вода. Те, що Бог давав через людину, якої тобі бракує, Він може давати й далі."
+     ]
+    ],
+    "ask": [
+     "Чий «плащ» у твоїх руках: яка справа, яка звичка, яка віра?",
+     "Про що тобі зараз важко говорити?"
+    ],
+    "v": [
+     [
+      9,
+      "І сталося, як вони перейшли, то Ілля сказав до Єлисея: Проси, що маю зробити тобі, поки я буду взятий від тебе! І сказав Єлисей: Нехай же буде на мені подвійний твій дух!"
+     ],
+     [
+      14,
+      "І взяв він Іллевого плаща, що спав із нього, і вдарив по воді та сказав: Де Господь, Бог Іллі? І також він ударив по воді, і вона розділилася пополовині туди та сюди!..."
+     ]
+    ]
+   }
+  },
+  {
+   "c": 3,
+   "en": {
+    "title": "Ditches in a dry valley",
+    "story": "Moab stops paying its tribute, and three kings march out against it through the desert. After seven days there is no water. The king of Israel blames God at once; Jehoshaphat asks for a prophet. Elisha comes unwillingly and has a harpist play. Then he says: dig ditches; you will see neither wind nor rain, and the valley will be full. In the morning the water is there. Moab is defeated. In the end its king sacrifices his own son on the wall, and Israel withdraws in horror.",
+    "main": "God helps thirsty men and animals for the sake of one king who asks for Him. The war itself brings no lasting gain, and it ends with a dead child. The writer doesn’t cover that up. It is the darkest picture of a religion that wants to force its god by paying the highest price.",
+    "gospel": "A king gives his son in order to save himself, and it saves nobody. That is what people do with their gods. The true God never asked for this; He hates it (Jeremiah 7:31). He did something else: He Himself came to us in His Son, who gave His own life freely, out of love, for enemies (Romans 5:10). If you trust Him, you don’t have to buy His help with anything precious. It has been paid.",
+    "step": "Do one small thing today that makes room: clear a table, an hour, or an evening for something you are asking God for.",
+    "prayer": "Lord, my valley is dry, and I see neither wind nor rain. Give water to people and animals in ruined land. Take from me the fear that You demand a price from me. Jesus gave Himself. I trust You. Amen.",
+    "points": [
+     [
+      "Dig first",
+      "There was nothing to see, no cloud, no wind. They were to dig in dry ground as if the water were already on its way. Sometimes trust looks like that: you make room before anything comes. It isn’t a trick to make God act. It is an answer to something He has said."
+     ],
+     [
+      "“A simple matter in the sight of the LORD”",
+      "What takes our whole strength doesn’t take His. In the same breath the chapter shows us felled trees and blocked wells. War does this to a land, then and now. God isn’t deaf to the lament of such places."
+     ]
+    ],
+    "ask": [
+     "Where are you digging in dry ground at the moment?",
+     "What have you wanted to pay God so that He would help?"
+    ],
+    "v": [
+     [
+      17,
+      "For the LORD says, ‘You will not see wind or rain, but the valley will be filled with water, and you will drink—you and your cattle and your animals.’"
+     ],
+     [
+      18,
+      "This is a simple matter in the sight of the LORD, and He will also deliver the Moabites into your hand."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Рови в сухій долині",
+    "story": "Моав перестає платити данину, і троє царів ідуть на нього війною через пустелю. Через сім днів немає води. Цар Ізраїля одразу винуватить Бога, а Йосафат питає про пророка. Єлисей приходить неохоче і просить, щоб заграв гусляр. Потім каже: копайте рови. Ви не побачите ні вітру, ні дощу, а долина буде повна. Уранці вода є. Моав розбито. Наприкінці його цар приносить у жертву власного сина на мурі, і Ізраїль відступає.",
+    "main": "Бог допомагає спраглим людям і худобі заради одного царя, який питає про Нього. Сама ж війна не дає нічого тривкого, а закінчується мертвою дитиною. Біблія цього не приховує. Це найтемніша картина релігії, яка хоче змусити свого бога найвищою ціною.",
+    "gospel": "Цар віддає сина, щоб урятувати себе, і це нікого не рятує. Так люди поводяться зі своїми богами. Правдивий Бог ніколи такого не просив, Він це ненавидить (Єремії 7:31). Він зробив інше: Сам прийшов до нас у Своєму Сині, Який добровільно, з любові віддав власне життя за ворогів (Римлян 5:10). Хто довіряє Йому, той не мусить купувати Його допомогу нічим дорогим. За неї заплачено.",
+    "step": "Зроби сьогодні щось мале, що звільняє місце: прибери стіл, звільни годину чи вечір для того, про що просиш Бога.",
+    "prayer": "Господи, моя долина суха, і я не бачу ні вітру, ні дощу. Дай води людям і тваринам на зруйнованій землі. Забери від мене страх, що Ти вимагаєш плати. Ісус віддав Себе. Я довіряю Тобі. Амінь.",
+    "points": [
+     [
+      "Спершу копати",
+      "Нічого не було видно: ні хмари, ні вітру. Треба було копати суху землю, ніби вода вже в дорозі. Часом довіра виглядає саме так: ти звільняєш місце ще до того, як щось прийшло. Це не спосіб змусити Бога діяти. Це відповідь на те, що Він сказав."
+     ],
+     [
+      "Мало в Господніх очах",
+      "Те, що забирає всі наші сили, Його сил не забирає. І тут же розділ показує нам зрубані дерева й засипані криниці. Так війна робить із землею, і тоді, і тепер. Бог не глухий до плачу таких місць."
+     ]
+    ],
+    "ask": [
+     "Де ти зараз копаєш суху землю?",
+     "Чим ти хочеш заплатити Богові, щоб Він допоміг?"
+    ],
+    "v": [
+     [
+      17,
+      "Бо так сказав Господь: Не побачите вітру, і не побачите дощу, а потік цей буде наповнений водою. І будете пити ви, та череди ваші, та ваша худоба."
+     ],
+     [
+      18,
+      "Та буде цього мало в Господніх очах, і Він видасть і Моава в вашу руку."
+     ]
+    ]
+   }
+  },
+  {
+   "c": 4,
+   "en": {
+    "title": "What do you have in the house?",
+    "story": "A widow is in debt, and the creditor wants to take her two sons as slaves. She has one jar of oil. Elisha has her borrow empty jars and pour until none is left. A rich woman in Shunem sets up a room for the prophet: bed, table, chair, lamp. She receives a son she hadn’t dared to ask for. One day in the harvest his head hurts, and at noon he dies on her lap. She rides to Elisha. He prays, and the boy opens his eyes. After that there is poisoned stew made safe, and bread for a hundred.",
+    "main": "No king and no battle, only kitchens, debts and a sick child. The Bible gives these things as much room as politics. God cares about the poor widow and the wealthy woman, each in her own trouble.",
+    "gospel": "Elisha lies down on the dead boy, and life returns. Jesus came closer still: He became human, took our death and rose. A few bread rolls were enough for a hundred here, and for thousands in His hands (John 6:9–11). He raises everyone who trusts in Him on the last day (John 6:40). Until then there is a lamp in the upper room.",
+    "step": "Borrow or lend something today: a jar, a tool, a bag of flour. Say a kind word with it.",
+    "prayer": "God, You know my debts and my empty jars. You know that not everything is all right. Hold mothers who have lost a child. Fill what I bring to You, and keep my hope in the resurrection through Jesus. Amen.",
+    "points": [
+     [
+      "“Everything is all right”",
+      "The mother says that twice while her world is falling to pieces. Perhaps she can’t speak yet. At Elisha’s feet it breaks out: “Did I ask you for a son?” Nobody corrects her. If you say that sentence often, you may say something else before God."
+     ],
+     [
+      "No answer in the prophet",
+      "“The LORD has hidden it from me.” Even Elisha doesn’t know why. He says so and goes along. That is worth more than an explanation. Most parents in the Bible, and today, don’t get their child back like this. This story shows what God can do, and what He will do one day."
+     ]
+    ],
+    "ask": [
+     "What do you have in the house, although it seems too little?",
+     "To whom do you say “everything is all right” when it isn’t?"
+    ],
+    "v": [
+     [
+      2,
+      "“How can I help you?” asked Elisha. “Tell me, what do you have in the house?” She answered, “Your servant has nothing in the house but a jar of oil.”"
+     ],
+     [
+      28,
+      "Then she said, “Did I ask you for a son, my lord? Didn’t I say, ‘Do not deceive me?’”"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Що є в тебе в домі?",
+    "story": "Вдова має борги, і позичальник хоче забрати двох її синів у рабство. У неї є горня оливи. Єлисей каже позичити порожній посуд і наливати, аж поки його не стане. Заможна жінка в Шунемі облаштовує пророкові кімнату: ліжко, стіл, стілець, світильник. Вона народжує сина, про якого не сміла просити. Одного дня під час жнив у нього болить голова, і опівдні він помирає в неї на колінах. Вона їде до Єлисея. Він молиться, і хлопець розплющує очі. Потім отруйна юшка стає доброю, а хліба вистачає на сто людей.",
+    "main": "Ні царя, ні битви, тільки кухні, борги й хвора дитина. Біблія дає цьому стільки ж місця, скільки політиці. Богові не байдуже ні до бідної вдови, ні до заможної жінки, кожної у своїй біді.",
+    "gospel": "Єлисей схиляється над мертвим хлопцем, і життя повертається. Ісус підійшов ще ближче: став людиною, узяв нашу смерть і воскрес. Тут кількох хлібин вистачило на сто людей, а в Його руках на тисячі (Івана 6:9–11). Кожного, хто Йому довіряє, Він воскресить останнього дня (Івана 6:40). А доти в горішній кімнаті горить світильник.",
+    "step": "Позич сьогодні комусь щось або попроси позичити: посуд, інструмент, торбинку борошна. І додай добре слово.",
+    "prayer": "Боже, Ти знаєш мої борги й мій порожній посуд. Ти знаєш, що не все гаразд. Тримай матерів, які втратили дитину. Наповни те, що я приношу, і бережи мою надію на воскресіння через Ісуса. Амінь.",
+    "points": [
+     [
+      "«Усе гаразд!»",
+      "Мати каже це, коли її світ розсипається. Може, вона ще не може говорити. А біля ніг Єлисея проривається: «Чи я жадала сина від пана?» Ніхто її не виправляє. Якщо ти часто кажеш «усе гаразд», перед Богом можна сказати інше."
+     ],
+     [
+      "Пророк не має відповіді",
+      "Господь, каже Єлисей, не відкрив мені цього. Навіть він не знає чому. Він визнає це і йде разом із нею. Це цінніше за пояснення. Більшість батьків, у Біблії й сьогодні, не отримують дитини назад отак. Ця історія показує, що Бог може зробити і що одного дня зробить."
+     ]
+    ],
+    "ask": [
+     "Що є в тебе в домі, хоч і здається, що цього замало?",
+     "Кому ти кажеш «усе гаразд», коли це не так?"
+    ],
+    "v": [
+     [
+      2,
+      "І сказав до неї Єлисей: Що я зроблю тобі? Розкажи мені, що є в тебе в домі. А та відказала: Нічого нема в домі твоєї невільниці, є тільки горня оливи."
+     ],
+     [
+      28,
+      "А вона сказала: Чи я жадала сина від пана? Чи я не говорила: Не впроваджуй мене в обману?"
+     ]
+    ]
+   }
+  },
+  {
+   "c": 5,
+   "en": {
+    "title": "The general and the girl",
+    "story": "Naaman commands the army of Syria, and he has a serious skin disease. In his house lives a girl from Israel, carried off in a raid. She says there is a prophet who could help. He travels with silver and gold. Elisha doesn’t even come to the door. He sends word: wash seven times in the Jordan. Naaman is furious. His servants persuade him, he goes under, and his skin is like a child’s. Elisha takes no payment. His servant Gehazi secretly runs after the money, lies, and falls ill himself.",
+    "main": "The great man learns who God is through people without a name: a kidnapped girl, a messenger, some servants. Healing can’t be bought, and it can’t be earned either. That is exactly what makes Naaman so angry, and in the end so glad.",
+    "gospel": "“Wash and be cleansed.” Jesus reminded people that God had healed a Syrian, an enemy (Luke 4:27), and they became just as angry. With Him, too, there is nothing to pay. He gave His life so that we can become clean, and the way is so simple that proud people are annoyed: come, admit it, trust Him. He lets nobody pay for it, and He sends nobody away.",
+    "step": "Listen carefully today to somebody whom others overlook, and thank them for something specific.",
+    "prayer": "God, I would like to bring something, and You want to give me something. Take my pride. Wash me through Jesus. Be with all children who have been taken from their homes, and bring them help. Amen.",
+    "points": [
+     [
+      "The girl",
+      "Soldiers took her from her family. The Bible doesn’t call that good, and it doesn’t say whether she ever came home. She had every reason to be silent. She wishes something good for the man in whose house she isn’t free. Nobody may demand that of a victim. In her it is a miracle."
+     ],
+     [
+      "Too simple",
+      "Naaman had pictured it: a gesture, a ceremony, a famous river. Pride is often hurt by simplicity. “If the prophet had told you to do some great thing, would you not have done it?” Many would rather do something heroic for God than let Him give them a gift."
+     ]
+    ],
+    "ask": [
+     "What do you find too simple about God’s offer?",
+     "From which “small” person have you learned something great?"
+    ],
+    "v": [
+     [
+      3,
+      "She said to her mistress, “If only my master would go to the prophet who is in Samaria, he would cure him of his leprosy.”"
+     ],
+     [
+      13,
+      "Naaman’s servants, however, approached him and said, “My father, if the prophet had told you to do some great thing, would you not have done it? How much more, then, when he tells you, ‘Wash and be cleansed’?”"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Полководець і дівчинка",
+    "story": "Нааман командує військом Сирії і має тяжку хворобу шкіри. У його домі живе дівчинка з Ізраїля, яку схопили під час нападу. Вона каже, що є пророк, який міг би допомогти. Він їде зі сріблом і золотом. Єлисей навіть не виходить до дверей, а передає: умийся сім разів у Йордані. Нааман розлючений. Слуги вмовляють його, він занурюється, і шкіра в нього, як у дитини. Плати Єлисей не бере. Його слуга Ґехазі потай біжить по гроші, обманює і сам стає хворий.",
+    "main": "Великий чоловік дізнається, Хто такий Бог, від людей без імені: від викраденої дівчинки, від посланця, від слуг. Зцілення не купиш і не заробиш. Саме це так гнівить Наамана, а врешті так його тішить.",
+    "gospel": "«Умийся і будеш чистий!» Ісус нагадав людям, що Бог зцілив сирійця, ворога (Луки 4:27), і вони розгнівалися так само. У Нього теж нема за що платити. Він віддав життя, щоб ми стали чистими, а дорога така проста, що горді ображаються: прийди, визнай, довірся Йому. Він ні з кого не бере плати і нікого не проганяє.",
+    "step": "Вислухай сьогодні уважно того, кого інші не помічають, і подякуй йому за щось конкретне.",
+    "prayer": "Боже, я хочу щось принести, а Ти хочеш мені подарувати. Забери мою гордість. Омий мене через Ісуса. Будь з усіма дітьми, яких забрали з дому, і пошли їм допомогу. Амінь.",
+    "points": [
+     [
+      "Дівчинка",
+      "Солдати забрали її від рідних. Біблія не називає цього добрим і не каже, чи вона колись повернулася додому. Вона мала всі підстави мовчати. А бажає добра людині, у чиєму домі вона невільна. Вимагати такого від жертви ніхто не сміє. У ній це диво."
+     ],
+     [
+      "Надто просто",
+      "Нааман уже все собі уявив: жест, обряд, славетна річка. Простота часто ранить гордість. Слуги питають: якби пророк звелів тобі щось велике, хіба ти не зробив би? Багато хто радше зробив би для Бога подвиг, ніж прийняв від Нього дарунок."
+     ]
+    ],
+    "ask": [
+     "Що в Божій пропозиції здається тобі надто простим?",
+     "Чого великого навчила тебе якась «маленька» людина?"
+    ],
+    "v": [
+     [
+      3,
+      "І сказала вона до своєї пані: Ох, коли б пан мій побував у того пророка, що в Самарії, то він вилікував би його від прокази його!"
+     ],
+     [
+      13,
+      "І підійшли його раби, і говорили до нього, і сказали: Батьку мій, коли б велику річ говорив тобі той пророк, чи ж ти не зробив би? А що ж, коли він сказав тобі тільки: Умийся і будеш чистий!"
+     ]
+    ]
+   }
+  },
+  {
+   "c": 6,
+   "en": {
+    "title": "Open his eyes",
+    "story": "A borrowed axe head falls into the river, and God makes it float. Then the king of Syria sends an army at night to catch Elisha. His servant sees the surrounded town and despairs. Elisha prays, and the servant sees the hills full of chariots of fire. The soldiers are led blind into Samaria. The king wants to kill them; Elisha has a meal set before them and sends them home. Later comes another siege, with a famine so terrible that people do the unthinkable. The king blames God and wants Elisha’s head.",
+    "main": "The chapter doesn’t say that the faithful are always spared. The same town that saw the prisoners eat is starving a few years later. But it says that what we see is never everything that is there.",
+    "gospel": "“Do not kill them”, says Elisha, and “Set food and water before them”. So a raid ended at a table. Jesus did more than that: when we were His enemies, He gave Himself for us, and He invites those who come back to eat with Him (Romans 5:8; Revelation 3:20). Whoever trusts Him isn’t promised a life without siege. But “those who are with us are more than those who are with them.”",
+    "step": "Pray today for someone who is living in a besieged or occupied place, by name if you can: “Lord, open their eyes, and send help.”",
+    "prayer": "LORD, open my eyes. I see what surrounds me, and I don’t see You. Give bread to the hungry and help to those under siege. Keep my heart from hatred. Thank You that in Jesus You set a table for Your enemies. Amen.",
+    "points": [
+     [
+      "“It was borrowed!”",
+      "Between armies the Bible tells of a poor student and a tool that wasn’t his. God isn’t too busy for that. You may talk to Him about a rent bill and a broken phone while the news is speaking of war."
+     ],
+     [
+      "Hunger in the city",
+      "For Ukrainian families this part isn’t far away; many had grandparents who lived through a famine that was made by people. The writer tells it with very few words, and so do we. A woman cries, “Help me!”, and the king under his robe wears the clothes of mourning. Such things are a cry to God. He doesn’t turn it off."
+     ]
+    ],
+    "ask": [
+     "What do you see when you get up in the morning and look out?",
+     "What small borrowed thing would you like to talk to God about?"
+    ],
+    "v": [
+     [
+      16,
+      "“Do not be afraid,” Elisha answered, “for those who are with us are more than those who are with them.”"
+     ],
+     [
+      17,
+      "Then Elisha prayed, “O LORD, please open his eyes that he may see.” And the LORD opened the eyes of the young man, and he saw that the hills were full of horses and chariots of fire all around Elisha."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Відкрий йому очі",
+    "story": "Позичена сокира падає в річку, і Бог дає їй сплисти. Потім сирійський цар уночі посилає військо, щоб схопити Єлисея. Його слуга бачить оточене місто і впадає у відчай. Єлисей молиться, і слуга бачить гору, повну вогняних колісниць. Засліплених солдатів ведуть до Самарії. Цар хоче їх убити, а Єлисей велить нагодувати й відпустити. Згодом нова облога, і голод такий страшний, що люди роблять немислиме. Цар винуватить Бога й хоче голови Єлисея.",
+    "main": "Розділ не каже, що вірних завжди оминає біда. Те саме місто, яке бачило, як їдять полонені, пізніше голодує. Але він каже: те, що ми бачимо, ніколи не є всім, що є.",
+    "gospel": "«Не вбивай!» — каже Єлисей, і «Поклади хліб та воду перед ними». Так давня ворожнеча на якийсь час скінчилася за столом. Ісус зробив більше: коли ми були Його ворогами, Він віддав Себе за нас і запрошує тих, хто повертається, їсти разом із Ним (Римлян 5:8; Об’явлення 3:20). Хто Йому довіряє, тому не обіцяно життя без облоги. Але «ті, що з нами, численніші від тих, що з ними».",
+    "step": "Помолися сьогодні за когось, хто живе в облозі або в окупації, на ім’я, якщо знаєш: «Господи, відкрий їм очі і пошли допомогу».",
+    "prayer": "Господи, відкрий мені очі. Я бачу те, що мене оточує, а Тебе не бачу. Дай хліба голодним і допомогу тим, хто в облозі. Бережи моє серце від ненависті. Дякую, що в Ісусі Ти накриваєш стіл для Своїх ворогів. Амінь.",
+    "points": [
+     [
+      "Таж вона позичена!",
+      "Поміж двома військами Біблія розповідає про бідного учня і чужий інструмент. Бог для цього не надто зайнятий. Можна говорити з Ним про квартплату й розбитий телефон, коли в новинах говорять про війну."
+     ],
+     [
+      "Голод у місті",
+      "Для українських родин це не далека історія: у багатьох діди й баби пережили голод, який влаштували люди. Біблія розповідає про це дуже стисло, і ми теж. Жінка кличе на допомогу, а цар під одягом носить веретище, знак жалоби. Такі речі самі є криком до Бога. Він його не заглушує."
+     ]
+    ],
+    "ask": [
+     "Що ти бачиш, коли вранці встаєш і дивишся навколо?",
+     "Про яку малу «позичену» річ ти хочеш поговорити з Богом?"
+    ],
+    "v": [
+     [
+      16,
+      "А той відказав: Не бійся, бо ті, що з нами, численніші від тих, що з ними."
+     ],
+     [
+      17,
+      "І молився Єлисей і говорив: Господи, розкрий йому очі, і нехай він побачить! І відкрив Господь очі того слуги, і він побачив, аж ось гора повна коней та огняних колесниць навколо Єлисея!..."
+     ]
+    ]
+   }
+  },
+  {
+   "c": 7,
+   "en": {
+    "title": "Four outcasts bring the good news",
+    "story": "The city is starving. Elisha says: tomorrow flour will be cheap at the gate. A royal officer doesn’t believe a word: not even if God made windows in heaven. Outside the gate sit four men with a skin disease who aren’t allowed in. They work it out: inside we die, here we die, so let’s go over to the enemy. The camp is empty. God has let the Syrians hear the noise of a great army. The four eat, hide silver, and stop: we aren’t doing right. They bring the news into the city.",
+    "main": "God ends the siege overnight, without a battle, and those who find out first are the ones nobody would let in. The officer sees it and doesn’t eat of it. He had not asked how it could happen; he had declared that God couldn’t do it.",
+    "gospel": "“Today is a day of good news.” That is what “gospel” means: good news. Outside a city wall One died who had been shut out, and early in the morning the tomb was empty. The enemies we couldn’t defeat, guilt and death, have been overcome by Him. Whoever believes it eats and lives. And then we go and tell others, like beggars who have found bread.",
+    "step": "Pass on something good today: a piece of news, an address where there is help, a sentence from this chapter.",
+    "prayer": "Lord, I am one of those outside the gate. Give me courage to get up. Thank You that You were already at work before I moved. Fill me with Your good news in Jesus, and don’t let me keep it to myself. Amen.",
+    "points": [
+     [
+      "“Why just sit here until we die?”",
+      "They have no great faith, only the courage of people with nothing left to lose. They get up in the twilight and go. God had already prepared the way before they stood up. Sometimes a small step is all that hope can do."
+     ],
+     [
+      "Full pockets",
+      "At first they eat and hide things. Who would be surprised? Then their conscience speaks: behind the wall children are crying. Whoever has found bread and keeps it to himself does wrong. It doesn’t need eloquence, only: “We were there, and it is true.”"
+     ]
+    ],
+    "ask": [
+     "Which door are you sitting in front of, because every direction looks hopeless?",
+     "Who around you doesn’t know yet that there is bread?"
+    ],
+    "v": [
+     [
+      4,
+      "If we say, ‘Let us go into the city,’ we will die there from the famine in the city; but if we sit here, we will also die. So come now, let us go over to the camp of the Arameans. If they let us live, we will live; if they kill us, we will die.”"
+     ],
+     [
+      9,
+      "Finally, they said to one another, “We are not doing what is right. Today is a day of good news. If we are silent and wait until morning light, our sin will overtake us. Now, therefore, let us go and tell the king’s household.”"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Добру звістку приносять вигнанці",
+    "story": "Місто голодує. Єлисей каже: завтра біля брами борошно буде дешеве. Царський вельможа не вірить: навіть якби Бог поробив вікна в небі. За брамою сидять четверо чоловіків із хворобою шкіри, яких не впускають. Вони рахують: у місті помремо, тут помремо, то ходімо до ворога. Табір порожній. Бог дав сирійцям почути гуркіт великого війська. Четверо їдять, ховають срібло і спиняються: недобре ми робимо. І несуть звістку до міста.",
+    "main": "Бог закінчує облогу за одну ніч, без битви, і першими про це дізнаються ті, кого ніхто не впускав. Вельможа бачить це, але не їсть. Він не питав, як таке можливе, а заявив, що Бог цього не зробить.",
+    "gospel": "«Цей день він день доброї звістки». Саме це й означає слово «Євангелія»: добра звістка. За міським муром помер Той, Кого вигнали, а рано-вранці гріб був порожній. Ворогів, яких ми не могли здолати, провину і смерть, переміг Він. Хто вірить у це, той їсть і живе. А потім ми йдемо й розповідаємо іншим, як жебраки, що знайшли хліб.",
+    "step": "Передай сьогодні щось добре: новину, адресу, де допомагають, речення з цього розділу.",
+    "prayer": "Господи, я серед тих, хто за брамою. Дай мені відваги встати. Дякую, що Ти вже діяв до мого першого кроку. Наповни мене Своєю доброю звісткою в Ісусі й не дай мені мовчати про неї. Амінь.",
+    "points": [
+     [
+      "«Чого ми сидимо тут, аж поки не помремо?»",
+      "Великої віри в них немає, тільки відвага тих, кому вже нічого втрачати. Вони встають у сутінках і йдуть. Бог приготував дорогу ще до того, як вони підвелися. Часом надія здатна лише на малий крок."
+     ],
+     [
+      "Повні кишені",
+      "Спершу вони їдять і ховають. Кого це здивує? А потім озивається сумління: за муром плачуть діти. Хто знайшов хліб і мовчить, той чинить зле. Тут не потрібне красномовство, досить сказати: «Ми там були, і це правда»."
+     ]
+    ],
+    "ask": [
+     "Перед якою брамою ти сидиш, бо кожен напрямок здається безнадійним?",
+     "Хто поруч із тобою ще не знає, що хліб є?"
+    ],
+    "v": [
+     [
+      4,
+      "Якщо ми скажемо: Увійдімо до міста, а в місті голод, то помремо там; а якщо сидітимемо тут, то теж помремо. Отож, ходіть, і перейдімо до сирійського табору, якщо там позоставлять нас при житті, будемо жити, а якщо заб’ють нас, то помремо..."
+     ],
+     [
+      9,
+      "І сказали вони один до одного: Неслушно ми робимо. Цей день він день доброї звістки, а ми мовчимо. Як ми будемо чекати аж до ранішнього світла, то впаде на нас провина. А тепер ходімо, і ввійдімо й донесімо царевому дому!"
+     ]
+    ]
+   }
+  },
+  {
+   "c": 8,
+   "en": {
+    "title": "House and field given back",
+    "story": "The woman from Shunem had fled from famine and lived abroad for seven years. Now she comes home, and her house and field are in other hands. At the very moment when she comes to the king, Gehazi is telling him about her son. The king gives everything back to her, even the harvests of those years. Then the story moves to Damascus. Elisha looks at an officer, Hazael, for a long time and weeps, because he sees what this man will do. Hazael murders his king. In Judah weak kings follow one another.",
+    "main": "One chapter holds a homecoming and a prophecy of horror. That is how the world is. The chapter shows a God who can arrange a meeting to the minute for one refugee, and a prophet who doesn’t speak of coming crimes with a dry voice.",
+    "gospel": "God spares Judah again, “for the sake of His servant David”. He keeps a lamp burning, until Jesus comes. He, too, wept over a city because He saw what was coming (Luke 19:41–44). He went into it anyway and died there for sinners. To those who trust Him He promises a home that no one can take (John 14:2–3), and a day when every crime comes to light.",
+    "step": "Write down one thing you have lost and show it to God. If you know someone who had to flee, ask them today about their home, and listen.",
+    "prayer": "Lord, You know the addresses to which people can’t return. Give them justice, and give them a home. Thank You that Jesus weeps with us. Keep evil out of my own heart. Let Your lamp burn. Amen.",
+    "points": [
+     [
+      "Seven years away",
+      "She did what she was told and lost everything she had. Many know this: the keys are still in the bag, and somebody else lives there. In this story God moved a king to give it back. He hasn’t promised that to everyone in this life. But He has shown that He knows whose field it is."
+     ],
+     [
+      "The man of God weeps",
+      "Elisha knows God’s plan and has tears in his eyes. Faith doesn’t make a person hard. Hazael calls himself a mere dog who could never do such a thing. He can’t imagine it, and next day he begins. Nobody should think himself incapable of evil, and nobody is excused by his orders or his fate."
+     ]
+    ],
+    "ask": [
+     "What have you had to leave behind?",
+     "What moves you to tears when you look at the world?"
+    ],
+    "v": [
+     [
+      6,
+      "When the king asked the woman, she confirmed it. So the king appointed for her an officer, saying, “Restore all that was hers, along with all the proceeds of the field from the day that she left the country until now.”"
+     ],
+     [
+      11,
+      "Elisha fixed his gaze steadily on him until Hazael became uncomfortable. Then the man of God began to weep."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Дім і поле повернуто",
+    "story": "Жінка з Шунему втекла від голоду й сім років прожила на чужині. Тепер вона повертається, а її дім і поле в чужих руках. Саме тієї миті, коли вона приходить до царя, Ґехазі розповідає йому про її сина. Цар повертає їй усе, навіть урожай за ті роки. Далі історія переходить до Дамаску. Єлисей довго дивиться на вельможу Газаїла і плаче, бо бачить, що той накоїть. Газаїл убиває свого царя. У Юді один по одному царюють слабкі царі.",
+    "main": "В одному розділі й повернення додому, і пророцтво про жахи. Такий цей світ. Розділ показує Бога, Який може до хвилини влаштувати зустріч для однієї біженки, і пророка, який не говорить про майбутні злочини сухим голосом.",
+    "gospel": "Бог знову щадить Юду «ради раба Свого Давида». Він береже світильник, аж поки прийде Ісус. Він теж плакав над містом, бо бачив, що надходить (Луки 19:41–44). І все одно увійшов туди й помер там за грішників. Тим, хто Йому довіряє, Він обіцяє дім, якого ніхто не забере (Івана 14:2–3), і день, коли кожен злочин вийде на світло.",
+    "step": "Запиши одну річ, яку втрачено, і покажи її Богові. Якщо знаєш когось, хто мусив утікати, спитай сьогодні про його дім і послухай.",
+    "prayer": "Господи, Ти знаєш адреси, куди люди не можуть повернутися. Дай їм справедливість і дай їм дім. Дякую, що Ісус плаче з нами. Не впускай зло в моє власне серце. Нехай горить Твій світильник. Амінь.",
+    "points": [
+     [
+      "Сім років далеко",
+      "Вона зробила, як їй сказали, і втратила все, що мала. Багато хто це знає: ключі ще в сумці, а в домі живе хтось інший. У цій історії Бог спонукав царя повернути забране. У цьому житті Він не обіцяв такого кожному. Але показав, що знає, чиє це поле."
+     ],
+     [
+      "Божий чоловік плаче",
+      "Єлисей знає Божий задум, і в нього сльози на очах. Віра не робить людину твердою. Газаїл каже: що таке твій раб, цей пес, щоб зробити таке? Він не може цього уявити, а наступного дня починає. Хай ніхто не думає, що сам нездатний на зло, і нікого не виправдає ні наказ, ні доля."
+     ]
+    ],
+    "ask": [
+     "Що тобі довелося залишити?",
+     "Від чого в тебе сльози, коли ти дивишся на світ?"
+    ],
+    "v": [
+     [
+      6,
+      "І сказав Ґехазі: Пане мій царю, оце та жінка, і це той син її, що воскресив Єлисей!"
+     ],
+     [
+      11,
+      "І наставив він обличчя своє на нього, і довго вдивлявся, аж той збентежився. І заплакав Божий чоловік."
+     ]
+    ]
+   }
+  }
+ ]
+}
