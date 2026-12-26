@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="uk" data-l="uk"><head><meta charset="utf-8"><title>Розмова на кухні: що заважає тобі вірити?</title>
 <meta name="description" content="Війна, наука, гроші в церкві, «Бог у душі». 12 чесних запитань про віру в Бога та короткі відповіді з Біблії. Вірити, щоб читати, не треба.">
-<meta name="claude:search" content="Twelve questions Ukrainians ask when they do not believe, laid out as paper slips on a kitchen table, each with a short answer from the Bible, a verse and a link to a lesson. Ukrainian with an English switch. An apologetics FAQ.">
+<meta name="claude:search" content="Twelve questions Ukrainians ask when they do not believe, laid out as paper slips on a kitchen table, each with a short answer from the Bible, a verse and a link to a lesson. Ukrainian, English and Chinese, with its own set of questions for Chinese students. An apologetics FAQ.">
 <link rel="canonical" href="https://eku279.github.io/pytannia/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://eku279.github.io/pytannia/">
 <meta property="og:title" content="Що заважає тобі вірити?"><meta property="og:description" content="12 чесних запитань, про які говорять на кухні, і короткі відповіді з Біблії.">
@@ -18,7 +18,8 @@ h1,h2,h3{font-weight:800;line-height:1.1;margin:0;text-wrap:balance}p{margin:0}u
 a{color:var(--teal);text-underline-offset:4px}button{font:inherit;cursor:pointer}
 :focus-visible{outline:3px solid #d8432b;outline-offset:3px}h2:focus{outline:none}
 .in{max-width:1160px;margin:auto;padding-inline:max(18px,4vw)}
-[data-l=uk] body [lang=en]:not(.keep),[data-l=en] body [lang=uk]:not(.keep){display:none}
+[data-l=uk] body [lang]:not([lang=uk],.keep),[data-l=en] body [lang]:not([lang=en],.keep),[data-l=zh] body [lang]:not([lang=zh-Hans],.keep){display:none}
+[data-l=zh] body{font-family:Commissioner,"PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;line-height:1.75}
 .js .talk,.js.inside #home{display:none}.js .talk.on{display:block}
 .btn{display:flex;align-items:center;min-height:56px;padding:12px 22px;border-radius:14px;background:var(--lemon);color:var(--ink);font-weight:600;line-height:1.25;text-decoration:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -26,9 +27,9 @@ a{color:var(--teal);text-underline-offset:4px}button{font:inherit;cursor:pointer
 <style>
 .bar{background:var(--deep);color:#fff}.bar .in{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:8px}
 .bar a{color:#fff;font-weight:600;text-decoration:none;padding-block:8px}
-.lang{display:flex;gap:2px;flex:none}.lang button{background:none;border:0;color:#fff;min-height:44px;padding:0 12px;border-radius:10px;font-size:15px}.lang button[aria-pressed=true]{background:#fff;color:var(--deep);font-weight:600}
+.lang{display:flex;gap:2px;flex:none}.lang button{background:none;border:0;color:#fff;min-height:44px;padding:0 clamp(8px,2.2vw,12px);border-radius:10px;font-size:15px}.lang button[aria-pressed=true]{background:#fff;color:var(--deep);font-weight:600}
 </style>
-<div class="bar"><div class="in"><a href="#table"><span lang="uk">Розмова на кухні</span><span lang="en">Kitchen Talk</span></a><div class="lang" role="group" aria-label="Мова / Language"><button type="button" data-s="uk" lang="uk" class="keep" aria-pressed="true">Українська</button><button type="button" data-s="en" lang="en" class="keep" aria-pressed="false">English</button></div></div></div>
+<div class="bar"><div class="in"><a href="#table"><span lang="uk">Розмова на кухні</span><span lang="en">Kitchen Talk</span><span lang="zh-Hans">餐桌上的真心话</span></a><div class="lang" role="group" aria-label="Мова / Language / 语言"><button type="button" data-s="uk" lang="uk" class="keep" aria-pressed="true">Українська</button><button type="button" data-s="en" lang="en" class="keep" aria-pressed="false">English</button><button type="button" data-s="zh" lang="zh-Hans" class="keep" aria-pressed="false">中文</button></div></div></div>
 <main>
 <div id="home">
 <style>
@@ -43,18 +44,28 @@ a{color:var(--teal);text-underline-offset:4px}button{font:inherit;cursor:pointer
 .table h2{display:inline-block;background:var(--lemon);font-size:18px;padding:8px 14px;margin-bottom:14px;transform:rotate(-1deg)}
 .table ul{display:grid;gap:14px}
 .table li{transform:rotate(var(--r))}
+.wide{grid-column:1/-1}
 .table li a{display:flex;align-items:center;min-height:82px;padding:14px 20px;background:var(--paper);color:var(--ink);font:700 27px/1.08 Caveat,"Segoe Print",cursive;text-decoration:none;box-shadow:0 1px 0 #0c454433,3px 6px 0 #0c454440;transition:transform .15s}
 @media(hover:hover){.table li a:hover{transform:translateY(-3px);text-decoration:underline;text-decoration-thickness:2px}}
-@media(min-width:640px){.table .in{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:640px){.table .in{grid-template-columns:repeat(2,minmax(0,1fr))}.wide ul{grid-template-columns:repeat(3,minmax(0,1fr))}}
+[data-l=zh] .table li a,[data-l=zh] .think p{font-family:"Ma Shan Zheng","Kaiti SC",KaiTi,STKaiti,serif;font-weight:400;font-size:26px;line-height:1.3}
+[data-l=zh] .hero h1{line-height:1.15}
+[data-l=zh] .two{display:none}
 @media(min-width:1040px){.table .in{grid-template-columns:repeat(4,minmax(0,1fr))}.table li a{min-height:142px;font-size:29px}}
 </style>
-<div class="hero"><div class="in"><div><h1><span lang="uk">Що заважає тобі вірити?</span><span lang="en">What keeps you from believing?</span></h1></div><svg class="cup" viewBox="0 0 300 300" aria-hidden="true"><ellipse cx="158" cy="164" rx="128" ry="126" fill="#0b3f3f" opacity=".35"/><circle cx="148" cy="148" r="128" fill="#fdfaf0"/><path d="M148 20a128 128 0 0 1 0 256 128 128 0 0 0 0-256z" fill="#e6dfcb"/><circle cx="148" cy="148" r="96" fill="none" stroke="#d8432b" stroke-width="4"/><rect x="222" y="132" width="62" height="34" rx="16" fill="#fdfaf0" stroke="#cfc6ad" stroke-width="3" transform="rotate(-32 148 148)"/><circle cx="148" cy="148" r="82" fill="#fffdf6"/><circle cx="148" cy="148" r="72" fill="#a4501d"/><path d="M148 76a72 72 0 0 1 60 112A72 72 0 0 1 90 190 84 84 0 0 0 148 76z" fill="#7f3a12"/><g transform="rotate(18 136 154)"><circle cx="136" cy="154" r="38" fill="#f6cf35"/><circle cx="136" cy="154" r="33" fill="#fff6c9"/><g fill="#f9dc5c"><path d="M136 150l-10-23a26 26 0 0 1 20 0z" transform="rotate(0 136 154)"/><path d="M136 150l-10-23a26 26 0 0 1 20 0z" transform="rotate(45 136 154)"/><path d="M136 150l-10-23a26 26 0 0 1 20 0z" transform="rotate(90 136 154)"/><path d="M136 150l-10-23a26 26 0 0 1 20 0z" transform="rotate(135 136 154)"/><path d="M136 150l-10-23a26 26 0 0 1 20 0z" transform="rotate(180 136 154)"/><path d="M136 150l-10-23a26 26 0 0 1 20 0z" transform="rotate(225 136 154)"/><path d="M136 150l-10-23a26 26 0 0 1 20 0z" transform="rotate(270 136 154)"/><path d="M136 150l-10-23a26 26 0 0 1 20 0z" transform="rotate(315 136 154)"/></g></g><path d="M100 104q16-20 40-22" stroke="#e9a56f" stroke-width="5" stroke-linecap="round" fill="none"/></svg>
-<p class="lead"><span lang="uk">На кухні говорять чесно. Ось 12 запитань, які люди ставлять про Бога, Біблію та церкву. Вибери своє. Щоб читати далі, вірити не треба.</span><span lang="en">In Ukraine, honest talk happens in the kitchen. Here are 12 questions people ask about God, the Bible and the church. Pick yours. You don’t have to believe anything to read on.</span></p></div></div>
-<div class="table" id="slips"><div class="in">
+<div class="hero"><div class="in"><div><h1><span lang="uk">Що заважає тобі вірити?</span><span lang="en">What keeps you from believing?</span><span lang="zh-Hans">信仰这件事，你卡在哪里？</span></h1></div><svg class="cup" viewBox="0 0 300 300" aria-hidden="true"><ellipse cx="158" cy="164" rx="128" ry="126" fill="#0b3f3f" opacity=".35"/><circle cx="148" cy="148" r="128" fill="#fdfaf0"/><path d="M148 20a128 128 0 0 1 0 256 128 128 0 0 0 0-256z" fill="#e6dfcb"/><circle cx="148" cy="148" r="96" fill="none" stroke="#d8432b" stroke-width="4"/><rect x="222" y="132" width="62" height="34" rx="16" fill="#fdfaf0" stroke="#cfc6ad" stroke-width="3" transform="rotate(-32 148 148)"/><circle cx="148" cy="148" r="82" fill="#fffdf6"/><circle cx="148" cy="148" r="72" fill="#a4501d"/><path d="M148 76a72 72 0 0 1 60 112A72 72 0 0 1 90 190 84 84 0 0 0 148 76z" fill="#7f3a12"/><g transform="rotate(18 136 154)"><circle cx="136" cy="154" r="38" fill="#f6cf35"/><circle cx="136" cy="154" r="33" fill="#fff6c9"/><g fill="#f9dc5c"><path d="M136 150l-10-23a26 26 0 0 1 20 0z" transform="rotate(0 136 154)"/><path d="M136 150l-10-23a26 26 0 0 1 20 0z" transform="rotate(45 136 154)"/><path d="M136 150l-10-23a26 26 0 0 1 20 0z" transform="rotate(90 136 154)"/><path d="M136 150l-10-23a26 26 0 0 1 20 0z" transform="rotate(135 136 154)"/><path d="M136 150l-10-23a26 26 0 0 1 20 0z" transform="rotate(180 136 154)"/><path d="M136 150l-10-23a26 26 0 0 1 20 0z" transform="rotate(225 136 154)"/><path d="M136 150l-10-23a26 26 0 0 1 20 0z" transform="rotate(270 136 154)"/><path d="M136 150l-10-23a26 26 0 0 1 20 0z" transform="rotate(315 136 154)"/></g></g><path d="M100 104q16-20 40-22" stroke="#e9a56f" stroke-width="5" stroke-linecap="round" fill="none"/></svg>
+<p class="lead"><span lang="uk">На кухні говорять чесно. Ось 12 запитань, які люди ставлять про Бога, Біблію та церкву. Вибери своє. Щоб читати далі, вірити не треба.</span><span lang="en">In Ukraine, honest talk happens in the kitchen. Here are 12 questions people ask about God, the Bible and the church. Pick yours. You don’t have to believe anything to read on.</span><span lang="zh-Hans">有些问题，课堂上不好意思问，吃饭的时候才会说出来。这里有12个关于神、圣经和教会的问题，挑一个你也想问的。不信也可以看，不用注册。</span></p></div></div>
+<div class="table" id="slips"><div class="in two">
 <section><h2><span lang="uk">Про Бога</span><span lang="en">About God</span></h2><ul><li style="--r:-1.2deg"><a href="#war"><span lang="uk">Якщо Бог є, чому йде війна?</span><span lang="en">If there is a God, why is there a war?</span></a></li><li style="--r:0.8deg"><a href="#proof"><span lang="uk">Наука все пояснила. Де докази, що Бог є?</span><span lang="en">Science has explained everything. Where is the proof of God?</span></a></li><li style="--r:-0.6deg"><a href="#hell"><span lang="uk">Якщо Бог любить, навіщо пекло?</span><span lang="en">If God is love, why is there a hell?</span></a></li></ul></section>
 <section><h2><span lang="uk">Про Біблію та Ісуса</span><span lang="en">About the Bible and Jesus</span></h2><ul><li style="--r:1.1deg"><a href="#bible"><span lang="uk">Біблію писали люди й сто разів переписали</span><span lang="en">People wrote the Bible, and it was copied a hundred times</span></a></li><li style="--r:-0.9deg"><a href="#risen"><span lang="uk">Мертві не воскресають</span><span lang="en">Dead people don’t rise</span></a></li><li style="--r:0.7deg"><a href="#only"><span lang="uk">Усі релігії про одне. Чому саме Ісус?</span><span lang="en">All religions say the same thing. Why Jesus?</span></a></li></ul></section>
 <section><h2><span lang="uk">Про церкву</span><span lang="en">About the church</span></h2><ul><li style="--r:0.9deg"><a href="#russia"><span lang="uk">Росіяни теж із хрестами й теж моляться</span><span lang="en">The Russians wear crosses and pray too</span></a></li><li style="--r:-1deg"><a href="#money"><span lang="uk">Церква — це бізнес</span><span lang="en">The church is a business</span></a></li><li style="--r:0.6deg"><a href="#sect"><span lang="uk">А ви не секта?</span><span lang="en">Are you a sect?</span></a></li></ul></section>
 <section><h2><span lang="uk">Про мене</span><span lang="en">About me</span></h2><ul><li style="--r:-0.7deg"><a href="#good"><span lang="uk">Я добра людина. Навіщо мені спасіння?</span><span lang="en">I’m a good person. Why do I need saving?</span></a></li><li style="--r:1.2deg"><a href="#soul"><span lang="uk">У мене Бог у душі. І мене хрестили</span><span lang="en">I have God in my heart. And I was baptized</span></a></li><li style="--r:-0.8deg"><a href="#forgive"><span lang="uk">Мене Бог не простить</span><span lang="en">God won’t forgive me</span></a></li></ul></section>
+<section class="wide" lang="en"><h2>Questions Chinese students ask</h2><ul><li style="--r:-0.7deg"><a href="#west">Christianity is a Western religion. What does it have to do with Chinese people?</a></li><li style="--r:0.6deg"><a href="#family">If I follow Jesus, I can’t honor my ancestors. Isn’t that disrespectful to my family?</a></li><li style="--r:-0.5deg"><a href="#crutch">Isn’t religion just a crutch for weak people?</a></li></ul></section>
+</div><div class="in" lang="zh-Hans">
+<section><h2>关于神</h2><ul><li style="--r:-1.2deg"><a href="#zh-war">如果有神，为什么还有战争？</a></li><li style="--r:0.8deg"><a href="#zh-proof">科学已经解释了一切，怎么证明有神？</a></li><li style="--r:-0.6deg"><a href="#zh-hell">神既然爱人，为什么还有地狱？</a></li></ul></section>
+<section><h2>关于圣经和耶稣</h2><ul><li style="--r:1.1deg"><a href="#zh-bible">圣经是人写的，又抄了那么多遍，还能信吗？</a></li><li style="--r:-0.9deg"><a href="#zh-risen">人死了怎么可能复活？</a></li><li style="--r:0.7deg"><a href="#zh-only">宗教都是劝人向善，为什么一定要信耶稣？</a></li></ul></section>
+<section><h2>中国人与教会</h2><ul><li style="--r:0.9deg"><a href="#zh-west">基督教是洋教，跟中国人有什么关系？</a></li><li style="--r:-1deg"><a href="#zh-family">信了耶稣就不能祭祖，这不是不孝吗？</a></li><li style="--r:0.6deg"><a href="#zh-sect">你们是不是邪教？</a></li></ul></section>
+<section><h2>关于我自己</h2><ul><li style="--r:-0.7deg"><a href="#zh-crutch">宗教只是精神寄托，软弱的人才需要吧？</a></li><li style="--r:1.2deg"><a href="#zh-good">我是个好人，为什么需要被拯救？</a></li><li style="--r:-0.8deg"><a href="#zh-forgive">我做过的事，神不会原谅的</a></li></ul></section>
 </div></div>
 <style>
 .news{padding-block:clamp(40px,6vw,76px)}
@@ -68,15 +79,15 @@ a{color:var(--teal);text-underline-offset:4px}button{font:inherit;cursor:pointer
 .ways b{display:block;font-size:20px;line-height:1.3;color:var(--teal);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 @media(min-width:760px){.ways ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 34px}}
 </style>
-<section class="news" id="news"><div class="in"><h2><span lang="uk">У що саме вірять християни?</span><span lang="en">What do Christians believe?</span></h2><div>
-<p><span lang="uk">Бог створив нас, щоб ми знали Його. Ми відвернулися від Нього і живемо по-своєму. Біблія називає це гріхом і каже, що ми відповідатимемо за нього перед Богом.</span><span lang="en">God made us to know Him. We turned away from Him and live our own way. The Bible calls this sin and says that we will answer to God for it.</span></p>
-<p><span lang="uk">Але Бог не залишив нас. Його Син, Ісус Христос, став людиною, прожив без гріха, помер на хресті замість грішників і на третій день воскрес (1 Коринтян 15:3–4).</span><span lang="en">But God didn’t leave us. His Son, Jesus Christ, became a man, lived without sin, died on the cross in the place of sinners and rose on the third day (1 Corinthians 15:3–4).</span></p>
-<p><span lang="uk">Кожному, хто відвертається від гріха й довіряє Ісусові, Бог дарує прощення і вічне життя. Заробити це не можна. Попросити можна вже сьогодні.</span><span lang="en">To everyone who turns from sin and trusts Jesus, God gives forgiveness and eternal life. You can’t earn it. You can ask for it today.</span></p>
-<a class="btn" href="https://eku279.github.io/growing/#lesson-1"><span lang="uk">Почати з уроку 1: хто такий Бог?</span><span lang="en">Start with lesson 1: Who is God?</span></a></div></div></section>
-<section class="ways"><div class="in"><h2><span lang="uk">Перевір на власні очі</span><span lang="en">See for yourself</span></h2><ul>
-<li><a href="https://eku279.github.io/growing/#questions"><b><span lang="uk">Де ти зараз?</span><span lang="en">Where are you now?</span></b><span lang="uk">Кілька запитань на сторінці «Рости у Христі» підкажуть, з чого почати 12 коротких уроків.</span><span lang="en">A few questions on “Growing in Christ” will show you where to begin its 12 short lessons.</span></a></li>
-<li><a href="/today/"><b><span lang="uk">Читай про Ісуса</span><span lang="en">Read about Jesus</span></b><span lang="uk">Євангеліє від Івана, один невеликий уривок на день, з поясненням.</span><span lang="en">The Gospel of John, one short passage a day, with an explanation.</span></a></li>
-<li><a href="https://www.instagram.com/edi2730/"><b><span lang="uk">Постав своє запитання</span><span lang="en">Ask your own question</span></b><span lang="uk">Немає твого? Напиши в Instagram @edi2730. Якщо тобі менше 18, спершу скажи батькам або опікунам.</span><span lang="en">Is yours missing? Write to @edi2730 on Instagram. If you are under 18, tell a parent or guardian first.</span></a></li></ul></div></section>
+<section class="news" id="news"><div class="in"><h2><span lang="uk">У що саме вірять християни?</span><span lang="en">What do Christians believe?</span><span lang="zh-Hans">基督徒到底相信什么？</span></h2><div>
+<p><span lang="uk">Бог створив нас, щоб ми знали Його. Ми відвернулися від Нього і живемо по-своєму. Біблія називає це гріхом і каже, що ми відповідатимемо за нього перед Богом.</span><span lang="en">God made us to know Him. We turned away from Him and live our own way. The Bible calls this sin and says that we will answer to God for it.</span><span lang="zh-Hans">神（也叫上帝）创造了我们，要我们认识他。我们却离开了他，按自己的意思活。圣经把这叫作“罪”，也说我们都要在神面前为此负责。</span></p>
+<p><span lang="uk">Але Бог не залишив нас. Його Син, Ісус Христос, став людиною, прожив без гріха, помер на хресті замість грішників і на третій день воскрес (1 Коринтян 15:3–4).</span><span lang="en">But God didn’t leave us. His Son, Jesus Christ, became a man, lived without sin, died on the cross in the place of sinners and rose on the third day (1 Corinthians 15:3–4).</span><span lang="zh-Hans">但是神没有丢下我们。他的儿子耶稣基督成为人，一生没有犯罪，代替罪人死在十字架上，第三天复活了（哥林多前书 15:3–4）。</span></p>
+<p><span lang="uk">Кожному, хто відвертається від гріха й довіряє Ісусові, Бог дарує прощення і вічне життя. Заробити це не можна. Попросити можна вже сьогодні.</span><span lang="en">To everyone who turns from sin and trusts Jesus, God gives forgiveness and eternal life. You can’t earn it. You can ask for it today.</span><span lang="zh-Hans">凡转离罪、信靠耶稣的人，神就赐给他赦免和永远的生命。这不是靠努力赚来的。今天你就可以向神求。</span></p>
+<a class="btn" href="https://eku279.github.io/growing/#lesson-1"><span lang="uk">Почати з уроку 1: хто такий Бог?</span><span lang="en">Start with lesson 1: Who is God?</span><span lang="zh-Hans">从第1课开始：神是谁？（英文）</span></a></div></div></section>
+<section class="ways"><div class="in"><h2><span lang="uk">Перевір на власні очі</span><span lang="en">See for yourself</span><span lang="zh-Hans">自己来查一查</span></h2><ul>
+<li><a href="https://eku279.github.io/growing/#questions"><b><span lang="uk">Де ти зараз?</span><span lang="en">Where are you now?</span><span lang="zh-Hans">你现在在哪一步？</span></b><span lang="uk">Кілька запитань на сторінці «Рости у Христі» підкажуть, з чого почати 12 коротких уроків.</span><span lang="en">A few questions on “Growing in Christ” will show you where to begin its 12 short lessons.</span><span lang="zh-Hans">在“Growing in Christ”页面回答几个问题，就知道12节短课该从哪里开始。课程目前只有英文和乌克兰文。</span></a></li>
+<li><a href="/today/" data-zh="https://www.biblegateway.com/passage/?search=John+1&amp;version=CUVMPS"><b><span lang="uk">Читай про Ісуса</span><span lang="en">Read about Jesus</span><span lang="zh-Hans">读一读耶稣的故事</span></b><span lang="uk">Євангеліє від Івана, один невеликий уривок на день, з поясненням.</span><span lang="en">The Gospel of John, one short passage a day, with an explanation.</span><span lang="zh-Hans">约翰福音，中文和合本。从第1章开始，一天读一章。</span></a></li>
+<li><a href="https://www.instagram.com/edi2730/"><b><span lang="uk">Постав своє запитання</span><span lang="en">Ask your own question</span><span lang="zh-Hans">提出你自己的问题</span></b><span lang="uk">Немає твого? Напиши в Instagram @edi2730. Якщо тобі менше 18, спершу скажи батькам або опікунам.</span><span lang="en">Is yours missing? Write to @edi2730 on Instagram. If you are under 18, tell a parent or guardian first.</span><span lang="zh-Hans">没找到你的问题？在 Instagram 上写给 @edi2730，用中文或英文都可以。未满18岁，请先告诉父母或监护人。</span></a></li></ul></div></section>
 </div>
 <style>
 .talk header{background:var(--teal);color:#fff}.talk header .in{padding-block:14px clamp(26px,4vw,46px)}
@@ -260,22 +271,246 @@ footer{background:var(--deep);color:#fff;font-size:15px}footer .in{padding-block
 <div class="write"><h3><span lang="uk">Не погоджуєшся?</span><span lang="en">Do you disagree?</span></h3><p lang="uk">Скопіюй початок листа, допиши своє і надішли в Instagram.</p><p lang="en">Copy the first line, add your own words and send it on Instagram.</p><button type="button" class="copy" data-uk="Вітаю! Я читаю сторінку «Розмова на кухні», запитання «Мене Бог не простить». Ось що я думаю: " data-en="Hi! I’m reading the Kitchen Talk page, the question “God won’t forgive me” Here is what I think: "><span lang="uk">Скопіювати</span><span lang="en">Copy</span></button> <a href="https://www.instagram.com/edi2730/">@edi2730</a><p class="ok" role="status"></p></div></aside></div>
 <p class="in on"><a href="#war"><span lang="uk">Наступне запитання: </span><span lang="en">Next question: </span><b><span lang="uk">Якщо Бог є, чому йде війна?</span><span lang="en">If there is a God, why is there a war?</span></b></a></p></article>
 
+<article id="west" class="talk" lang="en">
+<header><div class="in"><a class="back" href="#table">All questions</a><h2 tabindex="-1">Christianity is a Western religion. What does it have to do with Chinese people?</h2></div></header>
+<div class="in cols"><div class="say"><div class="fair"><h3>Where you have a point</h3><p>There is history behind this question. In the 19th century some missionaries came into China along with unequal treaties. Those years hurt many Chinese people, and no one should make light of it.</p></div>
+<p>But Jesus was not European. He was a Jew, born in Bethlehem, in the west of Asia. And Christianity didn’t first come to China in modern times. The Xi’an Stele records that missionaries arrived in Chang’an in the year 635, under the Tang dynasty.</p>
+<p>Where something comes from doesn’t decide whether it is true. Physics and the violin also came from abroad, and Chinese people have learned them very well. Buddhism first came from India.</p>
+<p>The Bible says that God is not the God of one nation only:</p>
+<blockquote><p>“and He made from one man every nation of mankind to live on all the face of the earth…”</p><cite>Acts 17:26</cite></blockquote><p>Jesus didn’t come to make you Western. If you believe in Him, you are still Chinese. You can still speak Chinese, celebrate Spring Festival and eat dumplings. He came to deal with a problem that every nation has: we have left God, we have sinned, and we all die. He died for sinners and rose again, and everyone who trusts Him can come back to God.</p>
+<p class="src">Sources: <a href="https://news.cgtn.com/news/3d3d514e32597a4e34457a6333566d54/index.html">CGTN on the Xi’an Stele</a>.</p></div>
+<aside><div class="think"><h3>Think about it</h3><p>If a Chinese person had been the first to tell you the gospel, would you listen more willingly? Why?</p></div>
+<div class="next"><h3>Where to go next</h3><a class="btn" href="https://eku279.github.io/growing/#lesson-3"><span><small>Growing in Christ, lesson 3</small>Who is Jesus?</span></a>
+<a class="more" href="#risen">The real question to examine: did Jesus rise?</a></div>
+<div class="write"><h3>Do you disagree?</h3><p>Copy the first line, add your own words and send it on Instagram.</p><button type="button" class="copy" data-en="Hi! I’m reading the Kitchen Talk page, the question “Christianity is a Western religion. What does it have to do with Chinese people?” Here is what I think: ">Copy</button> <a href="https://www.instagram.com/edi2730/">@edi2730</a><p class="ok" role="status"></p></div></aside></div>
+<p class="in on"><a href="#family">Next question: <b>If I follow Jesus, I can’t honor my ancestors. Isn’t that disrespectful to my family?</b></a></p></article>
+
+<article id="family" class="talk" lang="en">
+<header><div class="in"><a class="back" href="#table">All questions</a><h2 tabindex="-1">If I follow Jesus, I can’t honor my ancestors. Isn’t that disrespectful to my family?</h2></div></header>
+<div class="in cols"><div class="say"><div class="fair"><h3>Where you have a point</h3><p>Honoring your parents matters very much, and it is good to remember your ancestors. It is precious that you think about your family.</p></div>
+<p>In the Bible’s Ten Commandments, the first one about how we treat other people is this:</p>
+<blockquote><p>“Honor your father and your mother, that your days may be prolonged in the land which the Lord your God gives you.”</p><cite>Exodus 20:12</cite></blockquote><p>Some people used religion as an excuse not to support their parents, and Jesus rebuked them (Mark 7:9–13). While He was on the cross, He asked a disciple to care for His mother (John 19:26–27).</p>
+<p>Christians don’t burn incense to their ancestors, bow to them in worship or pray to them, because worship belongs to God alone (Exodus 20:3–5). But Christians can care for the graves, bring flowers, keep the family history, tell children about their great-grandparents and thank God for them. Most of all, they can love their parents well while they are still here.</p>
+<p>When your parents hear that you are interested in faith, they may worry. Is someone deceiving you? Will your studies suffer? That is normal. Don’t rush into an argument. Explain it to them slowly, and let them see you become more caring and more responsible.</p>
+<p>We should also be honest: Jesus asks people to love Him more than their parents (Matthew 10:37). Sometimes that is hard. Following Him has a cost, so think it through. But He never told anyone to stop loving their parents.</p>
+</div>
+<aside><div class="think"><h3>Think about it</h3><p>For your own parents, what does honoring them look like in practice? What is one thing you could do this week?</p></div>
+<div class="next"><h3>Where to go next</h3><a class="btn" href="https://eku279.github.io/growing/#lesson-11"><span><small>Growing in Christ, lesson 11</small>Why do I need the church?</span></a>
+<a class="more" href="/today/">Read the Gospel of John a little each day</a></div>
+<div class="write"><h3>Do you disagree?</h3><p>Copy the first line, add your own words and send it on Instagram.</p><button type="button" class="copy" data-en="Hi! I’m reading the Kitchen Talk page, the question “If I follow Jesus, I can’t honor my ancestors. Isn’t that disrespectful to my family?” Here is what I think: ">Copy</button> <a href="https://www.instagram.com/edi2730/">@edi2730</a><p class="ok" role="status"></p></div></aside></div>
+<p class="in on"><a href="#crutch">Next question: <b>Isn’t religion just a crutch for weak people?</b></a></p></article>
+
+<article id="crutch" class="talk" lang="en">
+<header><div class="in"><a class="back" href="#table">All questions</a><h2 tabindex="-1">Isn’t religion just a crutch for weak people?</h2></div></header>
+<div class="in cols"><div class="say"><div class="fair"><h3>Where you have a point</h3><p>Some people do use religion to run from reality. When we are sad, we look for something to hold on to.</p></div>
+<p>But if something comforts people, that doesn’t make it false. A thirsty person wants water, and that doesn’t mean there is no water. The question is whether it is true.</p>
+<p>And what Jesus says isn’t always comfortable. He says that we are sinners, and that whoever follows Him must take up his cross (Matthew 16:24). Someone making up a comforting story probably wouldn’t write it like that.</p>
+<p>Jesus never said that He came for strong people:</p>
+<blockquote><p>“It is not those who are healthy who need a physician, but those who are sick; I did not come to call the righteous, but sinners.”</p><cite>Mark 2:17</cite></blockquote><p class="note">“The righteous” here means people who think nothing is wrong with them.</p><p>At school we get used to proving ourselves: exams, competitions, what the teacher says. Before God we can tell the truth: I have sinned, and I can’t save myself. Jesus died for sinners and rose again. God accepts everyone who turns from sin and trusts Him. That acceptance doesn’t depend on your results. It rests on what Jesus has done.</p>
+</div>
+<aside><div class="think"><h3>Think about it</h3><p>What holds you up now? What would happen to you if you lost it one day?</p></div>
+<div class="next"><h3>Where to go next</h3><a class="btn" href="https://eku279.github.io/growing/#lesson-2"><span><small>Growing in Christ, lesson 2</small>What is wrong with us?</span></a>
+<a class="more" href="#good">But I’m a good person</a></div>
+<div class="write"><h3>Do you disagree?</h3><p>Copy the first line, add your own words and send it on Instagram.</p><button type="button" class="copy" data-en="Hi! I’m reading the Kitchen Talk page, the question “Isn’t religion just a crutch for weak people?” Here is what I think: ">Copy</button> <a href="https://www.instagram.com/edi2730/">@edi2730</a><p class="ok" role="status"></p></div></aside></div>
+<p class="in on"><a href="#west">Next question: <b>Christianity is a Western religion. What does it have to do with Chinese people?</b></a></p></article>
+
+<article id="zh-war" class="talk" lang="zh-Hans">
+<header><div class="in"><a class="back" href="#table">全部问题</a><h2 tabindex="-1">如果有神，为什么还有战争？</h2></div></header>
+<div class="in cols"><div class="say"><div class="fair"><h3>你说得有道理的地方</h3><p>这样问并不冒犯神。圣经里有一位先知叫哈巴谷，他也这样向神呼喊过。</p></div>
+<blockquote><p>“耶和华啊！我呼求你，你不应允，要到几时呢？我因强暴哀求你，你还不拯救。”</p><cite>哈巴谷书 1:2</cite></blockquote><p class="note">“耶和华”是圣经里神的名字。</p><p>战争是人发动的，圣经没有替他们开脱。圣经说，被杀之人的血从地里向神哀告（创世记 4:10），神必照各人的行为报应各人（罗马书 2:6）。</p>
+<p>神能不能阻止战争？能。圣经从来没有说神无能为力，或者不知情。为什么他到现在还没有让战争停下来，我们不知道，也不会编一个理由给你。耶稣只提醒过一件事：不要以为遇难的人比别人更有罪（路加福音 13:1–5）。</p>
+<p>但神并没有远远地看着人受苦。他的儿子耶稣成为人，被朋友出卖，受了不公正的审判，被人杀害。人做了极大的恶事。这件事在神的计划之中，但杀他的人是有罪的（使徒行传 2:23）。耶稣就这样为罪人舍了自己的生命，第三天从死里复活。所以，在没有答案的地方，我们仍然信靠神。</p>
+<p>圣经应许有一天，神要按人所行的审判人（启示录 20:12）。他要亲自与他的子民同在，擦去他们一切的眼泪（启示录 21:3–4）。人间的法庭管不到所有的人。如果没有神，许多杀人的人就永远不用为自己做的事负责了。</p>
+</div>
+<aside><div class="think"><h3>想一想</h3><p>我们心里觉得“世界不应该是这样的”。如果世界只是偶然出现的，这种感觉从哪里来？</p></div>
+<div class="next"><h3>接下来可以</h3><a class="btn" href="https://eku279.github.io/growing/#lesson-3"><span><small>Growing in Christ 第3课（英文）</small>耶稣是谁？</span></a>
+<a class="more" href="https://www.biblegateway.com/passage/?search=John+1&amp;version=CUVMPS">读中文圣经：约翰福音第1章</a></div>
+<div class="write"><h3>不同意吗？</h3><p>复制开头，加上你想说的话，在 Instagram 上发给我们。中文、英文都可以。</p><button type="button" class="copy" data-zh="你好！我在看“餐桌上的真心话”，问题是“如果有神，为什么还有战争？”我的想法是：">复制</button> <a href="https://www.instagram.com/edi2730/">@edi2730</a><p class="ok" role="status"></p></div></aside></div>
+<p class="in on"><a href="#zh-proof">下一个问题：<b>科学已经解释了一切，怎么证明有神？</b></a></p></article>
+
+<article id="zh-proof" class="talk" lang="zh-Hans">
+<header><div class="in"><a class="back" href="#table">全部问题</a><h2 tabindex="-1">科学已经解释了一切，怎么证明有神？</h2></div></header>
+<div class="in cols"><div class="say"><div class="fair"><h3>你说得有道理的地方</h3><p>没有任何理由就去相信，确实不明智。圣经也没有要求你这样做。</p></div>
+<p>很多中国学生从小接受的是无神论教育，会觉得信神就等于不讲科学。科学很会说明世界怎样运行。可是，为什么会有这个世界，为什么世界有规律，为什么人有价值，这些问题做实验是答不出来的。开普勒和法拉第都研究自然，也都相信创造自然的神。</p>
+<p>用望远镜找不到神，因为神不是宇宙的一部分。你听一首奏鸣曲，作曲家也不在那些音符里面，可是曲子告诉你，有人写了它。世界也是这样指向它的创造者（罗马书 1:20）。</p>
+<p>基督徒还要多说一句：神亲自来到了我们中间。</p>
+<blockquote><p>“从来没有人看见神，只有在父怀里的独生子将他表明出来。”</p><cite>约翰福音 1:18</cite></blockquote><p class="note">“独生子”就是耶稣。他让我们看见神是怎样的神。</p><p>耶稣生活在真实的地方、真实的年代。所以，“他真的活过、死了、又复活了吗？”这个问题，可以像研究历史一样去查考。</p>
+<p>那么进化论呢？我们相信神照着自己的形像造人（创世记 1:27），不同意人是从动物演变来的。不过，基督教能不能站得住，要看耶稣有没有复活。可以先从这里查起，别的争论以后再谈。</p>
+</div>
+<aside><div class="think"><h3>想一想</h3><p>如果证据足够，你希望真的有神吗？</p></div>
+<div class="next"><h3>接下来可以</h3><a class="btn" href="https://eku279.github.io/growing/#lesson-1"><span><small>Growing in Christ 第1课（英文）</small>神是谁？</span></a>
+<a class="more" href="#zh-risen">有什么理由相信耶稣复活了？</a></div>
+<div class="write"><h3>不同意吗？</h3><p>复制开头，加上你想说的话，在 Instagram 上发给我们。中文、英文都可以。</p><button type="button" class="copy" data-zh="你好！我在看“餐桌上的真心话”，问题是“科学已经解释了一切，怎么证明有神？”我的想法是：">复制</button> <a href="https://www.instagram.com/edi2730/">@edi2730</a><p class="ok" role="status"></p></div></aside></div>
+<p class="in on"><a href="#zh-hell">下一个问题：<b>神既然爱人，为什么还有地狱？</b></a></p></article>
+
+<article id="zh-hell" class="talk" lang="zh-Hans">
+<header><div class="in"><a class="back" href="#table">全部问题</a><h2 tabindex="-1">神既然爱人，为什么还有地狱？</h2></div></header>
+<div class="in cols"><div class="say"><div class="fair"><h3>你说得有道理的地方</h3><p>地狱是一件可怕的事，谁也不该随便拿来说。耶稣看见那座不肯接受他的城，就为它哭了（路加福音 19:41）。</p></div>
+<p>想象一位法官对杀人犯说：“没关系，算了吧。”没有人会说他是好法官。神是良善的，所以他不会假装罪恶没有发生过。</p>
+<p>更难接受的是，神的审判也跟我们有关。圣经说的“罪”，不只是犯法。神给了我们生命，我们却当他不存在，也常常伤害身边的人，这就是罪。地狱是对罪公正的刑罚，而且没有尽头。耶稣自己也清楚地警告过人，有永远的刑罚（马太福音 25:46）。</p>
+<p>即使这样，神仍然呼唤人回头：</p>
+<blockquote><p>“主耶和华说：我指着我的永生起誓，我断不喜悦恶人死亡，惟喜悦恶人转离所行的道而活。”</p><cite>以西结书 33:11</cite></blockquote><p>神舍了自己的儿子。耶稣代替罪人，担当了罪的刑罚。凡信他的，不至灭亡，反得永生（约翰福音 3:16）。不信他的人，仍然在审判之下（约翰福音 3:18）。</p>
+</div>
+<aside><div class="think"><h3>想一想</h3><p>如果神今天要除掉一切的恶，他需要改变你里面的什么？又需要改变我里面的什么？</p></div>
+<div class="next"><h3>接下来可以</h3><a class="btn" href="https://eku279.github.io/growing/#lesson-2"><span><small>Growing in Christ 第2课（英文）</small>我们出了什么问题？</span></a>
+<a class="more" href="#zh-good">可是我是个好人啊</a></div>
+<div class="write"><h3>不同意吗？</h3><p>复制开头，加上你想说的话，在 Instagram 上发给我们。中文、英文都可以。</p><button type="button" class="copy" data-zh="你好！我在看“餐桌上的真心话”，问题是“神既然爱人，为什么还有地狱？”我的想法是：">复制</button> <a href="https://www.instagram.com/edi2730/">@edi2730</a><p class="ok" role="status"></p></div></aside></div>
+<p class="in on"><a href="#zh-bible">下一个问题：<b>圣经是人写的，又抄了那么多遍，还能信吗？</b></a></p></article>
+
+<article id="zh-bible" class="talk" lang="zh-Hans">
+<header><div class="in"><a class="back" href="#table">全部问题</a><h2 tabindex="-1">圣经是人写的，又抄了那么多遍，还能信吗？</h2></div></header>
+<div class="in cols"><div class="say"><div class="fair"><h3>你说得有道理的地方</h3><p>没错，圣经是人写的，几百年里也都靠手抄。抄写的人会出错，所以各种抄本之间有差别。好的圣经版本会在注脚里告诉你。</p></div>
+<p>不过，抄本的数量非常多。单单新约的希腊文抄本，留到今天的就有五千多份，有的只是残片，有的是整本书。多数是中世纪抄的，也有一些非常古老。学者把它们放在一起比较，就能看出哪里抄错了。大部分差别很小，比如拼写或词的顺序，基督教的核心教导，没有一条是建立在这些有差别的地方上的。</p>
+<p>1947年，有人在死海附近发现了一卷以赛亚书。它比当时已知的希伯来文抄本早了大约一千年。两者有些小差别，但仍然是同一卷书。</p>
+<p>写圣经的人知道，他们写的是真实发生的事。比如路加福音的开头这样说：</p>
+<blockquote><p>“这些事我既从起头都详细考察了，就定意要按着次序写给你，使你知道所学之道都是确实的。”</p><cite>路加福音 1:3–4</cite></blockquote><p>基督徒相信，神亲自借着这些人说话，所以整本圣经都是神的话（提摩太后书 3:16）。只看几段文字就相信这一点，很难。所以，找一卷福音书，从头到尾读一遍，亲自认识耶稣，不用听别人转述。</p>
+<p class="src">资料来源：<a href="https://hc.edu/museums/dunham-bible-museum/tour-of-the-museum/past-exhibits/biblical-manus">Dunham Bible Museum</a>。</p></div>
+<aside><div class="think"><h3>想一想</h3><p>关于圣经，有多少是你自己读过的，有多少只是听别人说的？</p></div>
+<div class="next"><h3>接下来可以</h3><a class="btn" href="https://eku279.github.io/growing/#lesson-6"><span><small>Growing in Christ 第6课（英文）</small>怎样读圣经？</span></a>
+<a class="more" href="https://www.biblegateway.com/passage/?search=John+1&amp;version=CUVMPS">读中文圣经：约翰福音第1章</a></div>
+<div class="write"><h3>不同意吗？</h3><p>复制开头，加上你想说的话，在 Instagram 上发给我们。中文、英文都可以。</p><button type="button" class="copy" data-zh="你好！我在看“餐桌上的真心话”，问题是“圣经是人写的，又抄了那么多遍，还能信吗？”我的想法是：">复制</button> <a href="https://www.instagram.com/edi2730/">@edi2730</a><p class="ok" role="status"></p></div></aside></div>
+<p class="in on"><a href="#zh-risen">下一个问题：<b>人死了怎么可能复活？</b></a></p></article>
+
+<article id="zh-risen" class="talk" lang="zh-Hans">
+<header><div class="in"><a class="back" href="#table">全部问题</a><h2 tabindex="-1">人死了怎么可能复活？</h2></div></header>
+<div class="in cols"><div class="say"><div class="fair"><h3>你说得有道理的地方</h3><p>人自己当然不能复活。最早的基督徒和我们一样清楚这一点。耶稣的门徒多马就说过，不亲眼看见，他绝不相信（约翰福音 20:25）。</p></div>
+<blockquote><p>“基督若没有复活，你们的信便是徒然，你们仍在罪里。”</p><cite>哥林多前书 15:17</cite></blockquote><p class="note">“基督”是对耶稣的称呼，意思是神所立的救主。写这句话的保罗自己说明了：如果耶稣没有复活，基督教就毫无价值。</p><p>罗马总督彼拉多下令把耶稣钉死在十字架上。罗马历史学家塔西佗不喜欢基督徒，但他也记下了耶稣被处死的事。福音书说，坟墓后来是空的，最先报告这件事的是几位妇女。那个时代不太看重妇女的见证，所以不太可能有人故意编出这样的情节。</p>
+<p>耶稣被抓的时候，门徒都逃跑了。后来他们却公开说，自己亲眼看见他活着，为此挨打、坐牢也不改口。保罗本来逼迫基督徒，直到他自己遇见了复活的耶稣。耶稣死后大约二十到二十五年，保罗写道，有五百多人见过复活的耶稣，其中一大半还活着（哥林多前书 15:5–8）。当时的人可以去问他们。</p>
+<p>是门徒偷走了身体吗？那他们就是为自己编的谎话受苦。是幻觉吗？幻觉不会让坟墓变空。是几百年里慢慢形成的传说吗？时间根本不够。</p>
+<p>如果是神把生命给了这个世界，他也能让死人重新活过来。我们相信他真的这样做了。这说明，耶稣为罪付出的代价，神已经接受了，死亡也被打败了。</p>
+<p class="src">资料来源：塔西佗《编年史》15.44；马太福音 28章；马可福音 16章；路加福音 24章；约翰福音 20章；使徒行传 5:40–42；9:1–6。</p></div>
+<aside><div class="think"><h3>想一想</h3><p>空的坟墓，还有这些刚刚吓得逃跑、后来却不怕死的人，你会怎么解释？</p></div>
+<div class="next"><h3>接下来可以</h3><a class="btn" href="https://eku279.github.io/growing/#lesson-3"><span><small>Growing in Christ 第3课（英文）</small>耶稣是谁？</span></a>
+<a class="more" href="https://www.biblegateway.com/passage/?search=John+1&amp;version=CUVMPS">读中文圣经：约翰福音第1章</a></div>
+<div class="write"><h3>不同意吗？</h3><p>复制开头，加上你想说的话，在 Instagram 上发给我们。中文、英文都可以。</p><button type="button" class="copy" data-zh="你好！我在看“餐桌上的真心话”，问题是“人死了怎么可能复活？”我的想法是：">复制</button> <a href="https://www.instagram.com/edi2730/">@edi2730</a><p class="ok" role="status"></p></div></aside></div>
+<p class="in on"><a href="#zh-only">下一个问题：<b>宗教都是劝人向善，为什么一定要信耶稣？</b></a></p></article>
+
+<article id="zh-only" class="talk" lang="zh-Hans">
+<header><div class="in"><a class="back" href="#table">全部问题</a><h2 tabindex="-1">宗教都是劝人向善，为什么一定要信耶稣？</h2></div></header>
+<div class="in cols"><div class="say"><div class="fair"><h3>你说得有道理的地方</h3><p>别的宗教里也有真诚的人，也有好的劝告。基督徒没有资格看不起他们。</p></div>
+<p>但在最重要的事情上，各个宗教说的并不一样。基督徒相信耶稣死在十字架上，又复活了。伊斯兰教说他没有被钉死（古兰经 4:157）。佛教不讲创造天地的神。这些说法不可能同时都是真的。</p>
+<p>耶稣是这样说自己的：</p>
+<blockquote><p>“我就是道路、真理、生命；若不藉着我，没有人能到父那里去。”</p><cite>约翰福音 14:6</cite></blockquote><p class="note">“父”就是神。</p><p>如果他只是一位好老师，就不会这样说话。要么这不是真的，要么他的话比谁的话都重要。</p>
+<p>还有一个不同。“劝人向善”是告诉你该怎么做，才能到神那里去。福音的意思是好消息：我们做不到，神就亲自来找我们。耶稣一生没有犯罪，为罪人死，又复活了。不管来自哪个民族，有怎样的过去，只要转离罪、信靠他，神就赦免他。</p>
+</div>
+<aside><div class="think"><h3>想一想</h3><p>如果耶稣关于自己的话是真的，对你来说会有什么不同？</p></div>
+<div class="next"><h3>接下来可以</h3><a class="btn" href="https://eku279.github.io/growing/#lesson-3"><span><small>Growing in Christ 第3课（英文）</small>耶稣是谁？</span></a>
+<a class="more" href="#zh-risen">为什么我们相信他复活了</a></div>
+<div class="write"><h3>不同意吗？</h3><p>复制开头，加上你想说的话，在 Instagram 上发给我们。中文、英文都可以。</p><button type="button" class="copy" data-zh="你好！我在看“餐桌上的真心话”，问题是“宗教都是劝人向善，为什么一定要信耶稣？”我的想法是：">复制</button> <a href="https://www.instagram.com/edi2730/">@edi2730</a><p class="ok" role="status"></p></div></aside></div>
+<p class="in on"><a href="#zh-west">下一个问题：<b>基督教是洋教，跟中国人有什么关系？</b></a></p></article>
+
+<article id="zh-west" class="talk" lang="zh-Hans">
+<header><div class="in"><a class="back" href="#table">全部问题</a><h2 tabindex="-1">基督教是洋教，跟中国人有什么关系？</h2></div></header>
+<div class="in cols"><div class="say"><div class="fair"><h3>你说得有道理的地方</h3><p>这样想有历史的原因。十九世纪，有些传教士是跟着不平等条约进入中国的。那段历史让很多中国人受了伤，不应该轻描淡写。</p></div>
+<p>不过，耶稣不是欧洲人。他生在亚洲西部的伯利恒，是犹太人。基督教也不是近代才传到中国的。西安碑林里的《大秦景教流行中国碑》记载，唐朝贞观九年，也就是公元635年，就有传教士来到了长安。</p>
+<p>一件事是不是真的，和它从哪里传来没有关系。物理和小提琴也是从外国传来的，中国人照样学得很好。佛教最初也来自印度。</p>
+<p>圣经说，神不只是哪一个民族的神：</p>
+<blockquote><p>“他从一本造出万族的人，住在全地上。”</p><cite>使徒行传 17:26</cite></blockquote><p class="note">“从一本”的意思是从同一个祖先。</p><p>耶稣来，不是要把你变成西方人。你信了耶稣，还是中国人，还可以说中文、过春节、吃饺子。他要处理的是每个民族都有的问题：我们离开了神，犯了罪，也都会死。他为罪人死，又复活了，凡信靠他的人都可以回到神那里。</p>
+<p class="src">资料来源：<a href="https://news.cgtn.com/news/3d3d514e32597a4e34457a6333566d54/index.html">CGTN：景教碑</a>。</p></div>
+<aside><div class="think"><h3>想一想</h3><p>如果福音是一个中国人最先告诉你的，你会更愿意听吗？为什么？</p></div>
+<div class="next"><h3>接下来可以</h3><a class="btn" href="https://eku279.github.io/growing/#lesson-3"><span><small>Growing in Christ 第3课（英文）</small>耶稣是谁？</span></a>
+<a class="more" href="#zh-risen">真正要查的问题：耶稣复活了吗？</a></div>
+<div class="write"><h3>不同意吗？</h3><p>复制开头，加上你想说的话，在 Instagram 上发给我们。中文、英文都可以。</p><button type="button" class="copy" data-zh="你好！我在看“餐桌上的真心话”，问题是“基督教是洋教，跟中国人有什么关系？”我的想法是：">复制</button> <a href="https://www.instagram.com/edi2730/">@edi2730</a><p class="ok" role="status"></p></div></aside></div>
+<p class="in on"><a href="#zh-family">下一个问题：<b>信了耶稣就不能祭祖，这不是不孝吗？</b></a></p></article>
+
+<article id="zh-family" class="talk" lang="zh-Hans">
+<header><div class="in"><a class="back" href="#table">全部问题</a><h2 tabindex="-1">信了耶稣就不能祭祖，这不是不孝吗？</h2></div></header>
+<div class="in cols"><div class="say"><div class="fair"><h3>你说得有道理的地方</h3><p>孝敬父母非常重要，记念祖先也是好事。你会为家人着想，这很宝贵。</p></div>
+<p>圣经的十条诫命里，讲怎样对待人的那几条，排在最前面的就是这一条：</p>
+<blockquote><p>“当孝敬父母，使你的日子在耶和华你神所赐你的地上得以长久。”</p><cite>出埃及记 20:12</cite></blockquote><p>有人拿宗教当借口，不奉养父母，耶稣责备了他们（马可福音 7:9–13）。他被钉在十字架上的时候，还把母亲托付给门徒照顾（约翰福音 19:26–27）。</p>
+<p>基督徒不向祖先烧香跪拜，也不向他们祷告，因为敬拜只属于神（出埃及记 20:3–5）。但是基督徒可以扫墓、献花、整理家谱，给孩子讲祖辈的故事，为他们感谢神。最重要的是，趁父母还在，好好爱他们。</p>
+<p>父母听说你对信仰感兴趣，可能会担心：你是不是被骗了？会不会影响学业？这很正常。不用急着争论，慢慢讲给他们听，也让他们看到你更体贴、更负责任。</p>
+<p>我们也要说实话：耶稣要求人爱他胜过爱父母（马太福音 10:37）。有时候这会让人为难。跟从他是有代价的，请你想清楚。但他从来没有叫人不爱父母。</p>
+</div>
+<aside><div class="think"><h3>想一想</h3><p>对你的父母来说，“孝顺”最实在的样子是什么？这个星期你可以做哪一件？</p></div>
+<div class="next"><h3>接下来可以</h3><a class="btn" href="https://eku279.github.io/growing/#lesson-11"><span><small>Growing in Christ 第11课（英文）</small>为什么需要教会？</span></a>
+<a class="more" href="https://www.biblegateway.com/passage/?search=John+1&amp;version=CUVMPS">读中文圣经：约翰福音第1章</a></div>
+<div class="write"><h3>不同意吗？</h3><p>复制开头，加上你想说的话，在 Instagram 上发给我们。中文、英文都可以。</p><button type="button" class="copy" data-zh="你好！我在看“餐桌上的真心话”，问题是“信了耶稣就不能祭祖，这不是不孝吗？”我的想法是：">复制</button> <a href="https://www.instagram.com/edi2730/">@edi2730</a><p class="ok" role="status"></p></div></aside></div>
+<p class="in on"><a href="#zh-sect">下一个问题：<b>你们是不是邪教？</b></a></p></article>
+
+<article id="zh-sect" class="talk" lang="zh-Hans">
+<header><div class="in"><a class="back" href="#table">全部问题</a><h2 tabindex="-1">你们是不是邪教？</h2></div></header>
+<div class="in cols"><div class="say"><div class="fair"><h3>你说得有道理的地方</h3><p>问得好，小心一点是对的。邪教真的存在，也真的毁了不少人的生活。</p></div>
+<p>这个页面是一位基督教（新教）宣教士做的。我们相信的，是历代基督教会一直相信的：只有一位神，就是圣父、圣子、圣灵；耶稣是真神，也是真人；他为罪人死，又复活了。</p>
+<p>“东方闪电”，又叫“全能神教会”，说基督已经回来了，是一位中国女人。耶和华见证人和摩门教不相信耶稣与圣父、圣灵同是那一位永恒的神。这些都不是我们所信的。</p>
+<p>你也不用光听我们说。使徒保罗到庇哩亚城讲道，当地的人连他的话也要拿圣经来核对，圣经还称赞了他们：</p>
+<blockquote><p>“这地方的人贤于帖撒罗尼迦的人，甘心领受这道，天天考查圣经，要晓得这道是与不是。”</p><cite>使徒行传 17:11</cite></blockquote><div class="test"><h3>可以用这些问题检查任何一个教会，包括我们</h3><ul><li>你可以自己读圣经，提出让人为难的问题吗？</li><li>他们是不是清楚地说，救人的是耶稣，不是某个组织或领袖？</li><li>你可以自由地和家人、朋友来往吗？</li><li>你知道钱用在哪里吗？</li><li>你想离开的时候，可以自由离开吗？</li></ul></div><p class="src">资料来源：<a href="https://chsource.org/articles/where-did-eastern-lightning-come-from/">ChinaSource</a>。</p></div>
+<aside><div class="think"><h3>想一想</h3><p>你需要看到什么，才会觉得可以信任？</p></div>
+<div class="next"><h3>接下来可以</h3><a class="btn" href="https://eku279.github.io/growing/#lesson-11"><span><small>Growing in Christ 第11课（英文）</small>为什么需要教会？</span></a>
+<a class="more" href="https://eku279.github.io/growing/#church">找教会时要看什么（英文）</a></div>
+<div class="write"><h3>不同意吗？</h3><p>复制开头，加上你想说的话，在 Instagram 上发给我们。中文、英文都可以。</p><button type="button" class="copy" data-zh="你好！我在看“餐桌上的真心话”，问题是“你们是不是邪教？”我的想法是：">复制</button> <a href="https://www.instagram.com/edi2730/">@edi2730</a><p class="ok" role="status"></p></div></aside></div>
+<p class="in on"><a href="#zh-crutch">下一个问题：<b>宗教只是精神寄托，软弱的人才需要吧？</b></a></p></article>
+
+<article id="zh-crutch" class="talk" lang="zh-Hans">
+<header><div class="in"><a class="back" href="#table">全部问题</a><h2 tabindex="-1">宗教只是精神寄托，软弱的人才需要吧？</h2></div></header>
+<div class="in cols"><div class="say"><div class="fair"><h3>你说得有道理的地方</h3><p>确实有人用宗教来逃避现实。人难过的时候，也会特别想抓住一点什么。</p></div>
+<p>但是，一件事能安慰人，并不说明它是假的。口渴的人想喝水，不等于水不存在。要问的是：这是不是真的？</p>
+<p>而且，耶稣的话听起来并不总是让人舒服。他说我们有罪，又说要跟从他，就要背起自己的十字架（马太福音 16:24）。要是想编个故事来安慰自己，大概不会这么写。</p>
+<p>耶稣从来没有说，他是为坚强的人来的：</p>
+<blockquote><p>“康健的人用不着医生，有病的人才用得着。我来本不是召义人，乃是召罪人。”</p><cite>马可福音 2:17</cite></blockquote><p class="note">“召义人”里的“义人”，指觉得自己没有问题的人。</p><p>在学校里，我们习惯了证明自己：考试、比赛、老师的评价。在神面前，我们可以说实话：我有罪，我救不了自己。耶稣为罪人死，又复活了。凡转离罪、信靠他的人，神就接纳他。这份接纳不看你的成绩，靠的是耶稣所做的。</p>
+</div>
+<aside><div class="think"><h3>想一想</h3><p>你现在靠什么撑着自己？如果有一天失去了它，你会怎么样？</p></div>
+<div class="next"><h3>接下来可以</h3><a class="btn" href="https://eku279.github.io/growing/#lesson-2"><span><small>Growing in Christ 第2课（英文）</small>我们出了什么问题？</span></a>
+<a class="more" href="https://www.biblegateway.com/passage/?search=John+1&amp;version=CUVMPS">读中文圣经：约翰福音第1章</a></div>
+<div class="write"><h3>不同意吗？</h3><p>复制开头，加上你想说的话，在 Instagram 上发给我们。中文、英文都可以。</p><button type="button" class="copy" data-zh="你好！我在看“餐桌上的真心话”，问题是“宗教只是精神寄托，软弱的人才需要吧？”我的想法是：">复制</button> <a href="https://www.instagram.com/edi2730/">@edi2730</a><p class="ok" role="status"></p></div></aside></div>
+<p class="in on"><a href="#zh-good">下一个问题：<b>我是个好人，为什么需要被拯救？</b></a></p></article>
+
+<article id="zh-good" class="talk" lang="zh-Hans">
+<header><div class="in"><a class="back" href="#table">全部问题</a><h2 tabindex="-1">我是个好人，为什么需要被拯救？</h2></div></header>
+<div class="in cols"><div class="say"><div class="fair"><h3>你说得有道理的地方</h3><p>你很可能真的做了不少好事：孝顺父母，帮助朋友，努力读书。这些都是好的，你身边的人也会感谢你。</p></div>
+<p>中国人听到“罪”，常常想到坐牢，所以会说：“我又没犯罪。”圣经说的“罪”比犯法更广：我们不理会造我们的神，按自己的意思活。</p>
+<p>我们习惯跟谁比呢？跟罪犯比，几乎人人都算好人。可是别人看不见的，神也看见：我们的念头，在家里说的话，还有我们对他的冷淡。他的结论是：</p>
+<blockquote><p>“因为世人都犯了罪，亏缺了神的荣耀。”</p><cite>罗马书 3:23</cite></blockquote><p>耶稣讲过一个故事：有两个人去祷告。一个人向神一一列举自己做过的好事。另一个人只说：“神啊，开恩可怜我这个罪人！”回家的时候，得到神赦免的是第二个人（路加福音 18:9–14）。</p>
+<p>好事不能抵消罪。小偷就算多年帮助邻居，法官也不会因此放了他。我们需要的是赦免，神也愿意赦免。耶稣一生没有犯罪，为罪人死，又复活了。凡不靠自己的好行为、只信靠他的人，神就接纳。从那时起，做好事就成了感谢。</p>
+</div>
+<aside><div class="think"><h3>想一想</h3><p>如果把你上个星期所有的念头都放到大屏幕上，你愿意吗？</p></div>
+<div class="next"><h3>接下来可以</h3><a class="btn" href="https://eku279.github.io/growing/#lesson-2"><span><small>Growing in Christ 第2课（英文）</small>我们出了什么问题？</span></a>
+<a class="more" href="https://eku279.github.io/growing/#lesson-4">第4课：什么是信心和悔改？（英文）</a></div>
+<div class="write"><h3>不同意吗？</h3><p>复制开头，加上你想说的话，在 Instagram 上发给我们。中文、英文都可以。</p><button type="button" class="copy" data-zh="你好！我在看“餐桌上的真心话”，问题是“我是个好人，为什么需要被拯救？”我的想法是：">复制</button> <a href="https://www.instagram.com/edi2730/">@edi2730</a><p class="ok" role="status"></p></div></aside></div>
+<p class="in on"><a href="#zh-forgive">下一个问题：<b>我做过的事，神不会原谅的</b></a></p></article>
+
+<article id="zh-forgive" class="talk" lang="zh-Hans">
+<header><div class="in"><a class="back" href="#table">全部问题</a><h2 tabindex="-1">我做过的事，神不会原谅的</h2></div></header>
+<div class="in cols"><div class="say"><div class="fair"><h3>你说得有道理的地方</h3><p>也许你记得的那件事，真的很严重。我们不会说那没什么。神也不会这样说。</p></div>
+<p>看看保罗是怎么写的。他以前把基督徒关进监牢，也赞成处死他们（使徒行传 26:10）。</p>
+<blockquote><p>“基督耶稣降世，为要拯救罪人。”这话是可信的，是十分可佩服的。在罪人中我是个罪魁。</p><cite>提摩太前书 1:15</cite></blockquote><p class="note">“罪魁”就是罪人里最坏的一个。</p><p>神赦免人，并不是因为罪很小。耶稣用自己的生命付了代价，又复活了。你不需要再补上什么。</p>
+<p>有一个罪犯和耶稣一同被钉十字架。他已经没有时间改过自新了。他承认自己有罪，求耶稣记念他。耶稣回答说，今天他就要和自己同在乐园里（路加福音 23:39–43）。</p>
+<p>你今天就可以来。在神面前承认自己的罪，转离它，信靠耶稣。到他那里去的人，他总不丢弃（约翰福音 6:37）。后果可能还在：你也许需要向人道歉，赔偿损失，或者承担法律责任。但你不用在没有神的情况下独自面对。</p>
+<p class="help">如果你现在非常难受，不要一个人扛着，马上告诉你信任的人。在乌克兰，有危险时请打 112。心理支持热线 «Людина в біді»：<a href="tel:0800210160">0 800 210 160</a>，24小时，免费（乌克兰语）。</p></div>
+<aside><div class="think"><h3>想一想</h3><p>有什么事，你不敢在神面前说出来？</p></div>
+<div class="next"><h3>接下来可以</h3><a class="btn" href="https://eku279.github.io/growing/#lesson-4"><span><small>Growing in Christ 第4课（英文）</small>什么是信心和悔改？</span></a>
+<a class="more" href="https://eku279.github.io/growing/#lesson-5">第5课：我能确定自己得救吗？（英文）</a></div>
+<div class="write"><h3>不同意吗？</h3><p>复制开头，加上你想说的话，在 Instagram 上发给我们。中文、英文都可以。</p><button type="button" class="copy" data-zh="你好！我在看“餐桌上的真心话”，问题是“我做过的事，神不会原谅的”我的想法是：">复制</button> <a href="https://www.instagram.com/edi2730/">@edi2730</a><p class="ok" role="status"></p></div></aside></div>
+<p class="in on"><a href="#zh-war">下一个问题：<b>如果有神，为什么还有战争？</b></a></p></article>
+
 </main>
-<footer><div class="in"><p><span lang="uk">Цю сторінку робить Едісон Ву, християнський місіонер в Одесі. Тексти створено за допомогою ШІ та звірено з Біблією. Вірші: переклад Івана Огієнка.</span><span lang="en">Edison Wu, a Christian missionary in Odesa, makes this page. The texts were made with the help of AI and checked against the Bible. Verses: NASB 1995.</span></p>
-<p><a href="https://eku279.github.io/growing/"><span lang="uk">Рости у Христі</span><span lang="en">Growing in Christ</span></a> · <a href="/koly/"><span lang="uk">Коли болить</span><span lang="en">When it hurts</span></a> · <a href="/"><span lang="uk">Усі сторінки</span><span lang="en">All pages</span></a></p>
+<footer><div class="in"><p><span lang="uk">Цю сторінку робить Едісон Ву, християнський місіонер в Одесі. Тексти створено за допомогою ШІ та звірено з Біблією. Вірші: переклад Івана Огієнка.</span><span lang="en">Edison Wu, a Christian missionary in Odesa, makes this page. The texts were made with the help of AI and checked against the Bible. Verses: NASB 1995.</span><span lang="zh-Hans">这个页面由在敖德萨的基督教宣教士 Edison Wu 制作。文字借助人工智能写成，并与圣经核对过。经文：和合本。</span></p>
+<p><a href="https://eku279.github.io/growing/"><span lang="uk">Рости у Христі</span><span lang="en">Growing in Christ</span><span lang="zh-Hans">Growing in Christ（英文）</span></a> · <a href="/koly/"><span lang="uk">Коли болить</span><span lang="en">When it hurts</span><span lang="zh-Hans">心里难受的时候（乌克兰文）</span></a> · <a href="/"><span lang="uk">Усі сторінки</span><span lang="en">All pages</span><span lang="zh-Hans">全部页面</span></a></p>
 <p lang="en">Scripture quotations taken from the NASB® (New American Standard Bible®), Copyright © 1960, 1971, 1977, 1995 by The Lockman Foundation. Used by permission. All rights reserved. lockman.org</p></div></footer>
 <script>
-{const R=document.documentElement,B=document.querySelectorAll('[data-s]'),T={uk:document.title,en:'Kitchen Talk: what keeps you from believing?'};
+{const R=document.documentElement,B=document.querySelectorAll('[data-s]'),$=i=>document.getElementById(i),
+T={uk:document.title,en:'Kitchen Talk: what keeps you from believing?',zh:'餐桌上的真心话：信仰这件事，你卡在哪里？'},TAG={uk:'uk',en:'en',zh:'zh-Hans'};
 R.classList.add('js');
-const set=l=>{R.lang=R.dataset.l=l;B.forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==l));try{localStorage.setItem('kitchen-lang',l)}catch{}name()};
+let l='uk';
 const cur=()=>document.querySelector('.talk.on');
-function name(){const a=cur(),l=R.dataset.l;document.title=a?a.querySelector('h2 [lang='+l+']').textContent:T[l]}
+/* which languages an article has: no lang attribute = Ukrainian and English */
+const has=(a,x)=>a&&(a.lang?a.lang==TAG[x]:x!='zh');
+const twin=(id,x)=>{const b=id.replace(/^zh-/,''),a=$(x=='zh'?'zh-'+b:b);return a&&a.matches('.talk')&&has(a,x)?a.id:''};
+function name(){const a=cur(),h=a&&a.querySelector('h2');document.title=h?(h.querySelector('[lang='+TAG[l]+']')||h).textContent:T[l]}
+function set(x){l=x;R.dataset.l=x;R.lang=TAG[x];B.forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==x));
+document.querySelectorAll('a[data-zh]').forEach(a=>{a.dataset.o=a.dataset.o||a.getAttribute('href');a.href=x=='zh'?a.dataset.zh:a.dataset.o});
+if(x=='zh'&&!$('zf')){const f=document.createElement('link');f.id='zf';f.rel='stylesheet';f.href='https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&display=swap';document.head.append(f)}
+try{localStorage.setItem('kitchen-lang',x)}catch{}name()}
 let first=true;
-function show(){const h=location.hash.slice(1);document.querySelectorAll('.talk').forEach(a=>a.classList.toggle('on',a.id==h));
-const a=cur();R.classList.toggle('inside',!!a);name();
-if(a){scrollTo(0,0);if(!first)a.querySelector('h2').focus({preventScroll:true})}else if(h=='news')document.getElementById('news').scrollIntoView();else if(!first||h=='table'){document.getElementById('slips').scrollIntoView()}first=false}
-let l='uk';try{l=localStorage.getItem('kitchen-lang')||l}catch{}
-B.forEach(b=>b.onclick=()=>set(b.dataset.s));set(l);show();addEventListener('hashchange',show);
-document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const o=b.parentNode.querySelector('.ok'),uk=R.dataset.l=='uk',s=b.dataset[R.dataset.l];
-try{await navigator.clipboard.writeText(s);o.textContent=uk?'Скопійовано. Тепер відкрий Instagram і встав.':'Copied. Now open Instagram and paste it.'}catch{o.textContent=s}})}
+function show(){let h=location.hash.slice(1);if(T[h]){set(h);h=''}
+let a=h&&$(h);a=a&&a.matches('.talk')?a:null;
+if(a&&!has(a,l)){const w=twin(h,l);if(w&&l=='zh'&&first){history.replaceState(null,'','#'+w);a=$(w)}else set(a.lang=='zh-Hans'?'zh':'en')}
+document.querySelectorAll('.talk').forEach(x=>x.classList.toggle('on',x==a));
+R.classList.toggle('inside',!!a);name();
+if(a){scrollTo(0,0);if(!first)a.querySelector('h2').focus({preventScroll:true})}else if(h=='news')$('news').scrollIntoView();else if(h=='table'||(!first&&h!=''))$('slips').scrollIntoView();else if(!first)scrollTo(0,0);first=false}
+try{l=localStorage.getItem('kitchen-lang')||(/^zh/i.test(navigator.language||'')?'zh':'uk')}catch{}if(!T[l])l='uk';
+B.forEach(b=>b.onclick=()=>{const a=cur(),x=b.dataset.s;if(!a)return set(x);const w=twin(a.id,x);set(x);if(w!=a.id)location.hash=w||'table'});
+set(l);show();addEventListener('hashchange',show);
+document.addEventListener('click',async e=>{const b=e.target.closest('.copy');if(!b)return;const o=b.parentNode.querySelector('.ok'),s=b.dataset[l];
+try{await navigator.clipboard.writeText(s);o.textContent={uk:'Скопійовано. Тепер відкрий Instagram і встав.',en:'Copied. Now open Instagram and paste it.',zh:'已复制。现在打开 Instagram，粘贴进去。'}[l]}catch{o.textContent=s}})}
 </script></body></html>
