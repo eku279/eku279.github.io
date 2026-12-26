@@ -45,6 +45,6 @@ Almost every page ends with `<script src="/next.js" data-page="..." defer></scri
 - The résumé helper, the evidence folder and `dopomoha` promise to store nothing, so they don't load `next.js`: their links are in their own HTML, and `?l=en` opens them in English.
 - Those three and the Odesa guide link only to practical pages, not to Bible pages.
 
-The home page also describes the Channel Manager tool. Google's sign-in settings for that tool may point to this address, so keep that section and `privacy.html`.
+The home page also describes the Channel Manager tool. Google's sign-in settings for that tool may point to this address, so keep that section and `privacy.html`. `googlee4f469806b3f8bdd.html` proves to Google Search Console whose site this is: keep it too.
 
 Found a mistake? [Open an issue](https://github.com/eku279/eku279.github.io/issues/new) or write to [@edi2730](https://www.instagram.com/edi2730/) on Instagram, in Ukrainian or English.
