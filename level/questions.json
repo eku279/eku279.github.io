@@ -74,7 +74,7 @@
 {"q": ["What the novel lacks in action, it ___ in style.", "What the novel lacks in action, it ___ in style."], "o": ["makes up for", "makes up", "does up"]},
 {"q": ["They returned safe and ___.", "They returned safe and ___."], "o": ["sound", "safely", "silent"]},
 {"q": ["The speaker ___; the listener ___.", "The speaker ___; the listener ___."], "o": ["implies … infers", "infers … implies", "implies … implies"]},
-{"q": ["It’s a long drive. ___, the views are wonderful.", "It’s a long drive. ___, the views are wonderful."], "o": ["Mind you", "After all that", "In other words"]}
+{"q": ["Were it ___ for my sister, I would have given up.", "Were it ___ for my sister, I would have given up."], "o": ["not", "no", "n’t"]}
 ],
 [
 {"q": ["She wrote everything down lest she ___.", "She wrote everything down lest she ___."], "o": ["forget", "forgets", "would forget"]},
@@ -87,7 +87,7 @@
 {"q": ["“I passed by the skin of my teeth” means I ___.", "“I passed by the skin of my teeth” means I ___."], "o": ["barely passed", "passed easily", "failed"]},
 {"q": ["“A wild-goose chase” is a search that ___.", "“A wild-goose chase” is a search that ___."], "o": ["leads nowhere", "is very fast", "needs a dog"]},
 {"q": ["Синонім start для офіційної церемонії:", "A formal synonym of “start”, for an official ceremony:"], "o": ["commence", "kick off", "get going"]},
-{"q": ["“The board reviewed the evidence and freaked out” is funny because ___.", "“The board reviewed the evidence and freaked out” is funny because ___."], "o": ["the register suddenly drops", "the grammar is wrong", "it is too long"]}
+{"q": ["She was elected ___ of the council.", "She was elected ___ of the council."], "o": ["president", "some president", "one president"]}
 ]
 ],
 "chinese": [
