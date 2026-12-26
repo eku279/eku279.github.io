@@ -1506,7 +1506,7 @@ mc: Найофіційніше: | We regret to inform you that the event has bee
 mc: Formal word for “buy”: | purchase* | grab | get
 mc: I am writing ___ your advertisement. | regarding* | about of | regards
 mc: Другові: | Can you give me a hand?* | I would be grateful for your assistance. | Kindly assist.
-gap: I would be ___ if you could reply by Monday. (вдячний) | grateful
+gap: I would be ___ if you could reply by Monday. (вдячний) | grateful / thankful
 gap: Please contact us at your ___. (коли зручно) | convenience
 gap: For ___ information, visit our website. (додаткова) | further / more / additional
 ord: I would be grateful if you could send me the details | Буду вдячний, якщо ви надішлете мені подробиці
@@ -1586,7 +1586,7 @@ mc: Why were Galileans not expected to speak well? | They had a country accent.*
 mc: What does “They’ve had too much wine” mean here? | They’re drunk.* | They own a vineyard. | They’re thirsty.
 mc: How does the text compare Babel and Jerusalem? | One divided people; the other brought them together.* | Both ended in silence. | Both happened in Galilee.
 write: Напиши той самий лист двічі: другові й офіційній установі. Тема: ти не зможеш прийти на подію, до якої довго готувалися, і пропонуєш вихід. По 80–100 слів.
-model: Hey Lu, listen, I’ve got bad news. I can’t make it on Saturday! I know, I know, we came up with this whole thing together and I’m letting you down. My boss just told me I’ve gotta be in Lviv all weekend, and there’s no getting out of it. How about this: I’ll drop off the speakers on Friday night, and Ira can take over the music. She’s way better at it than me anyway. I owe you a pizza. A huge one. Hugs, Max – Dear Ms. Palmer, I am writing regarding the community concert to be held on Saturday, June 12. I regret to inform you that, owing to an unexpected work commitment, I will be unable to attend. I am fully aware of the inconvenience this may cause, and I sincerely apologize. In order to avoid any delay, I will deliver the sound equipment on Friday evening. In addition, my colleague Iryna Melnyk, who has considerable experience, has kindly agreed to take my place. Should you require any further information, please do not hesitate to contact me. Sincerely, Maksym Dorosh
+model: Hey Lu, listen, I’ve got bad news. I can’t make it on Saturday! I know, I know, we came up with this whole thing together and I’m letting you down. My boss just told me I’ve got to be in Lviv all weekend, and there’s no getting out of it. How about this: I’ll drop off the speakers on Friday night, and Ira can take over the music. She’s way better at it than me anyway. I owe you a pizza. A huge one. Hugs, Max – Dear Ms. Palmer, I am writing regarding the community concert to be held on Saturday, June 12. I regret to inform you that, owing to an unexpected work commitment, I will be unable to attend. I am fully aware of the inconvenience this may cause, and I sincerely apologize. In order to avoid any delay, I will deliver the sound equipment on Friday evening. In addition, my colleague Iryna Melnyk, who has considerable experience, has kindly agreed to take my place. Should you require any further information, please do not hesitate to contact me. Sincerely, Maksym Dorosh
 culture: To speak in tongues | Дослівно «говорити мовами». Вислів узято з Дій 2, а в розмовах сучасних християн він може означати різне. Коли чуєш його в церкві, краще спокійно запитати, що саме мають на увазі.
 idiom: to get the message across | донести думку | He used simple words to get the message across.
 idiom: It went in one ear and out the other | в одне вухо влетіло, в друге вилетіло | I told him twice, but it went in one ear and out the other.
@@ -1628,7 +1628,7 @@ v: censorship | цензура | There was strict censorship.
 v: journalist | журналіст | Journalists risk their lives.
 v: turn out to be | виявитися | It turned out to be false.
 d: Uncle | Look! “Scientists say chocolate makes you thin!” | Дивися! «Науковці кажуть: шоколад робить стрункими!»
-d: Niece | Which scientists? | Котрі науковці?
+d: Niece | Which scientists? | Які саме науковці?
 d: Uncle | It doesn’t say. | Не написано.
 d: Niece | Who published it? | А хто це опублікував?
 d: Uncle | Sweetdreams.com. | Sweetdreams.com.
@@ -1656,14 +1656,14 @@ goal: Поговориш про самопочуття, втому й підтр
 | *anxiety / anxious* | тривога / тривожний |
 | *cope with* | давати собі раду з |
 | *overwhelmed* | той, на кого забагато навалилося |
-| *therapist, counselor* | психотерапевт, консультант |
+| *therapist, counselor* | психотерапевт, психолог-консультант |
 | *grief* | горе |
 # Як підтримати
 Замість поради спершу слухай: *Do you want to talk about it? That sounds really hard. I’m here for you. Would it help if I…?*
 Не кажи: *Cheer up! Others have it worse. At least…* Від цих слів людина почувається ще самотнішою.
 + I’ve been feeling overwhelmed lately. | Останнім часом мені всього забагато.
 + It’s OK not to be OK. | Нормально, коли тобі погано.
-+ She’s seeing a counselor, and it’s helping. | Вона ходить до консультанта, і це допомагає.
++ She’s seeing a counselor, and it’s helping. | Вона ходить до психолога-консультанта, і це допомагає.
 Якщо комусь небезпечно лишатися на самоті, не чекай: дзвоніть разом до служби допомоги. В Україні «Людина в біді»: 0 800 210 160.
 x I have a stress. | I’m stressed. / I’m under stress. | Stress незлічуване.
 x I feel myself bad. | I don’t feel well. / I feel sick. | Без myself. I feel bad часто означає «мені шкода, соромно».
@@ -1681,11 +1681,11 @@ v: grief | горе | Grief takes time.
 v: support | підтримка; підтримувати | Thank you for your support.
 v: work out | тренуватися; скластися | I work out twice a week.
 v: balanced diet | збалансоване харчування | A balanced diet keeps you healthy.
-v: counselor | консультант, радник | She talked to a counselor.
+v: counselor | психолог-консультант; радник | She talked to a counselor.
 d: Oksana | You’ve been very quiet this week. | Ти цього тижня дуже мовчазний.
 d: Mykola | I’m fine. | Усе гаразд.
 d: Oksana | OK. I’m here if you’re not. | Добре. Якщо ні, я поруч.
-d: Mykola | Actually, I’m not sleeping. I feel overwhelmed. | Насправді я не сплю. На мене забагато всього навалилося.
+d: Mykola | Actually, I’m not sleeping. I feel overwhelmed. | Насправді я погано сплю. На мене забагато всього навалилося.
 d: Oksana | That sounds really hard. Do you want to talk, or just walk? | Мабуть, дуже важко. Хочеш поговорити чи просто пройтися?
 d: Mykola | Walk. And maybe talk later. | Пройтися. А поговорити, може, потім.
 d: Oksana | And tomorrow I’ll go to the doctor with you, if you like. | А завтра, якщо хочеш, піду з тобою до лікаря.
@@ -1716,7 +1716,7 @@ goal: Відстоїш свою думку й не втратиш співроз
 # Правило сходинки
 Спершу перекажи думку іншого так, щоб він сказав «так, саме це»: *So you’re saying that…, right?* І лише тоді заперечуй. Критикуй думку, а не людину: *That argument doesn’t convince me*, а не *You’re wrong*.
 # Хід розмови
-*Could I come in here? As I was saying, … Let’s get back to the point. What’s your take on this?*
+*Could I jump in here? As I was saying, … Let’s get back to the point. What’s your take on this?*
 + I take your point, but the figures say otherwise. | Я розумію твій аргумент, але цифри кажуть інше.
 + We’ll have to agree to disagree. | Залишмося кожен при своїй думці.
 x I am not agree. | I don’t agree. | Agree — дієслово.
@@ -1749,7 +1749,7 @@ gap: I’m ___ I have to disagree. | afraid / sorry
 gap: Let’s agree to ___. | disagree
 gap: You have a ___ there. (маєш рацію) | point
 ord: I see what you mean but I am not convinced | Розумію тебе, але мене це не переконує
-ord: Let us get back to the point | Повернімося до суті
+ord: Let’s get back to the point | Повернімося до суті
 
 == Presenting data and trends | Описуємо дані й тенденції
 goal: Опишеш графік так, щоб слухач побачив його без картинки.
@@ -1784,7 +1784,7 @@ v: steady | стабільний, рівномірний | There’s been steady
 v: gradual | поступовий | It was a gradual change.
 v: sharp | різкий; гострий | We saw a sharp fall.
 v: slight | незначний | There’s a slight difference.
-v: peak | пік, вершина; сягнути піка | Sales peaked in May.
+v: peak | пік, вершина; досягти найвищого рівня | Sales peaked in May.
 v: level off | вирівнятися | Prices have leveled off.
 v: fluctuate | коливатися | The rate fluctuates.
 v: roughly | приблизно | Roughly half agreed.
@@ -1807,7 +1807,7 @@ ord: Two thirds of the visitors were satisfied | Дві третини відв�
 
 --- wrap
 read: A still small voice | Тихий лагідний голос
-r: The day after his greatest victory, the prophet Elijah collapsed. On Mount Carmel fire had fallen from heaven, the crowd had shouted, “The Lord is God!” and the long drought had ended in a downpour. But when Queen Jezebel threatened to have him killed, he ran for his life. A day’s walk into the desert, he sat down under a bush. “I have had enough, Lord,” he said. “Take my life.” Then he fell asleep.
+r: Soon after his greatest victory, the prophet Elijah collapsed. On Mount Carmel fire had fallen from heaven, the crowd had shouted, “The Lord is God!” and the long drought had ended in a downpour. But when Queen Jezebel threatened to have him killed, he ran for his life. A day’s walk into the desert, he sat down under a bush. “I have had enough, Lord,” he said. “Take my life.” Then he fell asleep.
 r: God’s response is worth noticing. There was no lecture. An angel touched him and said, “Get up and eat.” There beside him were fresh bread and a jar of water. He ate, slept, and was woken up again: “Eat, for the journey is too much for you.” Only after food, water, rest and a forty-day walk to Mount Horeb did the conversation begin.
 r: “What are you doing here, Elijah?” God asked. “I am the only one left,” he answered, “and now they are trying to kill me too.” God let him say it, twice.
 r: A powerful wind tore the mountain apart, but the Lord was not in the wind. After the wind came an earthquake, and after the earthquake a fire, but the Lord was in neither. And after the fire there was a gentle whisper. When Elijah heard it, he covered his face.
