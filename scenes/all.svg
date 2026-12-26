@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" preserveAspectRatio="xMidYMax slice">
+<!-- All books: an open Bible on the hills at night, one page turning. -->
+<style>
+.pg{transform-origin:450px 0}.rib{transform-origin:570px 118px}
+@media (prefers-reduced-motion:no-preference){
+.st{animation:st 6s ease-in-out infinite alternate}
+.pg{animation:turn 12s cubic-bezier(.45,.05,.35,1) infinite}
+.rib{animation:rib 3s ease-in-out infinite alternate}
+.h1{animation:drift 6s ease-in-out infinite alternate}
+}
+@keyframes st{from{opacity:.35}to{opacity:.95}}
+@keyframes turn{0%,14%{transform:scaleX(1)}40%{transform:scaleX(.03) skewY(-6deg)}66%,82%{transform:scaleX(-1);opacity:1}90%{transform:scaleX(-1);opacity:0}91%{transform:scaleX(1);opacity:0}100%{transform:scaleX(1);opacity:1}}
+@keyframes rib{from{transform:rotate(-2deg)}to{transform:rotate(3deg)}}
+@keyframes drift{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+</style>
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2a1b"/><stop offset="1" stop-color="#1f5a45"/></linearGradient></defs>
+<path fill="url(#s)" d="M0 0h900v300H0z"/><g fill="#fdf3d3"><circle class="st" cx="261" cy="50" r="1.6" style="animation-delay:-4.6s"/><circle class="st" cx="425" cy="73" r="1.6" style="animation-delay:-0.5s"/><circle class="st" cx="88" cy="14" r="2" style="animation-delay:-3.5s"/><circle class="st" cx="316" cy="109" r="1.6" style="animation-delay:-1.4s"/><circle class="st" cx="552" cy="80" r="2" style="animation-delay:-1.7s"/><circle class="st" cx="818" cy="34" r="1.6" style="animation-delay:-1.6s"/><circle class="st" cx="239" cy="15" r="2.6" style="animation-delay:-5.1s"/><circle class="st" cx="286" cy="46" r="1.6" style="animation-delay:-1.0s"/><circle class="st" cx="337" cy="49" r="2.6" style="animation-delay:-5.5s"/><circle class="st" cx="769" cy="59" r="1.6" style="animation-delay:-5.4s"/><circle class="st" cx="640" cy="55" r="2.6" style="animation-delay:-2.4s"/><circle class="st" cx="538" cy="43" r="1.6" style="animation-delay:-1.5s"/><circle class="st" cx="504" cy="47" r="1.6" style="animation-delay:-5.9s"/><circle class="st" cx="857" cy="82" r="2" style="animation-delay:0.0s"/><circle class="st" cx="318" cy="85" r="2.6" style="animation-delay:-5.6s"/><circle class="st" cx="339" cy="109" r="2.6" style="animation-delay:-1.2s"/><circle class="st" cx="443" cy="66" r="2.6" style="animation-delay:-1.8s"/><circle class="st" cx="461" cy="69" r="1.6" style="animation-delay:-1.4s"/><circle class="st" cx="332" cy="45" r="1.6" style="animation-delay:-0.5s"/><circle class="st" cx="67" cy="71" r="2.6" style="animation-delay:-1.7s"/><circle class="st" cx="551" cy="80" r="2.6" style="animation-delay:-3.0s"/><circle class="st" cx="737" cy="55" r="1.6" style="animation-delay:-4.3s"/><circle class="st" cx="220" cy="20" r="2" style="animation-delay:-5.8s"/><circle class="st" cx="227" cy="93" r="2.6" style="animation-delay:-2.8s"/><circle class="st" cx="302" cy="35" r="2" style="animation-delay:-2.7s"/><circle class="st" cx="784" cy="87" r="2" style="animation-delay:-4.0s"/><circle class="st" cx="591" cy="37" r="2" style="animation-delay:-0.6s"/><circle class="st" cx="879" cy="19" r="2.6" style="animation-delay:-1.4s"/><circle class="st" cx="304" cy="109" r="2.6" style="animation-delay:-3.9s"/><circle class="st" cx="263" cy="27" r="2" style="animation-delay:-5.9s"/><circle class="st" cx="201" cy="49" r="2" style="animation-delay:-0.1s"/><circle class="st" cx="63" cy="57" r="2.6" style="animation-delay:-0.5s"/><circle class="st" cx="312" cy="106" r="2.6" style="animation-delay:-2.0s"/><circle class="st" cx="38" cy="53" r="2" style="animation-delay:-2.0s"/></g>
+<path class="h1" fill="#174a36" d="M-40 196c150-46 300-30 470-6s330-20 510-30v140H-40z"/>
+<path fill="#123c2b" d="M0 220c180-40 340-20 500 0s280 10 400-20v100H0z"/>
+<path fill="#0a2417" d="M226 238h448l14 16H212z"/>
+<path fill="#fffdf6" d="M450 236c-60-34-150-38-216-20v-92c66-18 156-14 216 20z"/>
+<path fill="#f1ead8" d="M450 236c60-34 150-38 216-20v-92c-66-18-156-14-216 20z"/>
+<path stroke="#b9ae93" stroke-width="4" fill="none" d="M262 146c52-10 112-6 162 16M262 170c52-10 112-6 162 16M262 194c52-10 112-6 162 16M476 162c50-22 110-26 162-16M476 186c50-22 110-26 162-16M476 210c50-22 110-26 162-16"/>
+<g class="pg"><path fill="#fff9e8" d="M450 236c56-34 140-40 206-22v-90c-66-18-150-12-206 20z"/><path stroke="#c9bd9f" stroke-width="4" fill="none" d="M480 162c48-22 104-26 150-16M480 186c48-22 104-26 150-16M480 210c48-22 104-26 150-16"/></g>
+<path class="rib" fill="#f4c443" d="M560 118h20v74l-10-11-10 11z"/>
+</svg>

@@ -27,6 +27,7 @@ section{padding-block:clamp(28px,6vw,52px)}
 .head .day{font-size:16px;color:var(--gold);font-weight:600}
 .art{display:block;width:100%;height:clamp(150px,34vw,300px);margin-top:10px}
 @media(min-width:1000px){.art{height:33.4vw}}
+img.art{object-fit:cover;object-position:50% 100%}.art[hidden]{display:none}
 .vs p{font-size:clamp(20px,5vw,24px);line-height:1.5}.vs p+p{margin-top:10px}.vs sup{font-size:14px;color:var(--soft);margin-inline-end:6px;line-height:0}
 .vs h2{margin-bottom:20px}.vs .ref{font-size:15px;margin-top:16px}
 .main{background:var(--gold);color:#13281b}.main .in,.pray .in{display:grid;gap:12px}.main p{font-size:19px;line-height:1.5}
@@ -47,6 +48,7 @@ footer{background:var(--pale);padding-block:28px 40px}footer .in{display:grid;ga
 <div class="in bar"><a href="#" id="name">Біблія, уривок за уривком</a><div class="lang" role="group" aria-label="Мова / Language"><button id="l-uk" lang="uk" aria-pressed="true">Українська</button><button id="l-en" lang="en" aria-pressed="false">English</button></div></div>
 <div class="in head"><p data-way hidden></p><p class="day" id="day"></p><h1 id="title">Біблія, уривок за уривком</h1><p id="intro"></p><div data-resume hidden></div><a href="#pick" data-topick hidden></a></div>
 <svg class="art" id="art" viewBox="0 0 900 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+<img class="art" id="mov" alt="" hidden>
 </header>
 <main id="app"></main>
 <footer><div class="in" id="foot"></div></footer>
@@ -72,7 +74,9 @@ const keep=h=>h.replace(/ (?=\d+:\d)/g,'&nbsp;').replace(/\d+:\d+(?:[–-]\d+(?:
 let L='uk',I,seq=0;const cache={};try{const s=localStorage.getItem('site-lang');if(s&&s!='uk')L='en'}catch{}
 const get=f=>cache[f]||=fetch('data/'+f+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete cache[f];throw e});
 const nm=(b,c)=>`${b[L]} ${c[L=='uk'?1:2]}`,h=(b,c)=>c[5]?`/chapters/#${b.id}-${c[0]}`:`#${b.id}-${c[0]}`;
-const top_=(day,title,intro,art)=>{$('day').textContent=day;$('title').textContent=title;$('intro').innerHTML=intro;$('art').innerHTML=ART[art]||ART.all;document.title=day?`${day}: ${title}`:title};
+// The moving picture of the book (scenes/). Until it has loaded, or if there is none, the still one stays.
+const moving=a=>{const m=$('mov');if(m.dataset.a==a)return;m.dataset.a=a;m.hidden=true;$('art').style.display='';m.onload=()=>{m.hidden=false;$('art').style.display='none'};m.src='/scenes/'+a+'.svg'};
+const top_=(day,title,intro,art)=>{$('day').textContent=day;$('title').textContent=title;$('intro').innerHTML=intro;$('art').innerHTML=ART[art]||ART.all;moving(art);document.title=day?`${day}: ${title}`:title};
 function list(t){top_('',t.name,`${t.lead}<br>${t.count(I.reduce((n,b)=>n+b.ch.length,0))}`,'all');
 const few=I.length<7,part=(h,x)=>x?`${few?'':`<h2>${h}</h2>`}${x}`:'',one=b=>{const ol=`<ol>${b.ch.map(c=>`<li><a href="${h(b,c)}"><b>${c[L=='uk'?1:2]}</b><span>${c[L=='uk'?3:4]}</span></a></li>`).join('')}</ol>`,p=`<p>${L=='uk'?b.introUk:b.introEn}</p>`;
 return few?`<div class="book"><h2>${b[L=='uk'?'titleUk':'titleEn']}</h2>${p}${ol}</div>`:`<details class="book"><summary><h3 style="display:inline">${b[L=='uk'?'titleUk':'titleEn']}</h3></summary>${p}${ol}</details>`};
