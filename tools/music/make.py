@@ -22,7 +22,7 @@ def chorale(name, tr=0):
         L=float(q.duration.quarterLength)
     return V,L
 class Piece:
-    def __init__(s,bpm,seed): s.bpm=bpm; s.ev={}; s.t0=0; s.R=random.Random(seed); s.pan={}
+    def __init__(s,bpm,seed): s.bpm=bpm; s.ev={}; s.t0=0; s.R=random.Random(seed); s.cuts=[0]
     def warp(s,V,hold):  # beat -> seconds, a breath after each fermata
         stops=sorted({round(o+d,4) for o,d,m,f in V['S'] if f}) if hold else []
         return lambda b: s.t0+(b+sum(hold for x in stops if x<=b+1e-6))*60/s.bpm
@@ -52,6 +52,9 @@ def strum(P,V,L,ins,w,v,every=1,shift=0,ring=2,parts='BTA',beats=None,bar=4,off=
             ms=sorted(x for x in (at(V[p],b) for p in parts) if x)
             for k,m in enumerate(ms): P.note(ins,w(b)+k*.028,ring*60/P.bpm,m+shift,v)
         b+=every
+def loud(x):
+    from scipy.signal import sosfilt,butter
+    y=sosfilt(butter(2,[60,9000],'band',fs=SR,output='sos'),x,axis=0); return 10*np.log10((y**2).mean()+1e-12)
 def render(P,name,total,mix,wet=.22,decay=1.9,low=5200):
     dry=np.zeros((int((total+6)*SR),2)); 
     for ch,(ins,notes) in P.ev.items():
@@ -70,6 +73,10 @@ def render(P,name,total,mix,wet=.22,decay=1.9,low=5200):
         x,_=sf.read(fn+'.wav'); x=x[:len(dry)]; g,pan=mix.get(ch,(0,0)); 
         rms=np.sqrt((x[np.abs(x).max(1)>1e-3]**2).mean()); x=x/rms*.05*10**(g/20)
         x=x*np.array([min(1,1-pan),min(1,1+pan)]); dry[:len(x)]+=x
+    if getattr(P,'cuts',None):   # bring every pass to the same loudness, the fuller later ones 2 dB lower, with a half-second slide between them
+        c=[int(t*SR) for t in P.cuts if t<total-.1]+[int(total*SR)]; L=[loud(dry[a:b]) for a,b in zip(c,c[1:])]; g=[10**((min(L)-l-(2 if i else 0))/20) for i,l in enumerate(L)]; env=np.ones(len(dry))*g[-1]
+        for a,b,k in zip(c,c[1:],g): env[a:b]=k
+        from scipy.ndimage import uniform_filter1d; env=uniform_filter1d(env,int(.5*SR),mode='nearest'); dry*=env[:,None]
     rng=np.random.default_rng(3); n=int(SR*decay*1.2); tt=np.arange(n)/SR
     ir=rng.standard_normal((n,2))*np.exp(-6.9*tt/decay)[:,None]*np.minimum(1,tt/.012)[:,None]
     ir=sosfilt(butter(2,[180,low],'band',fs=SR,output='sos'),ir,axis=0); ir/=np.sqrt((ir**2).sum(0))
@@ -77,4 +84,4 @@ def render(P,name,total,mix,wet=.22,decay=1.9,low=5200):
     y=dry+rev*wet*2
     N=int(total*SR); body=y[:N].copy(); tail=y[N:N*2]; body[:len(tail)]+=tail     # what rings on after the end sounds under the beginning
     p=int(PRE*SR); out=np.vstack([body[-p:],body,body[:p]])
-    out*= .5/np.abs(out).max(); sf.write(name+'.wav',out,SR); return round(PRE,3),round(PRE+N/SR,5)
+    out*= .5/np.abs(out).max(); sf.write(name+'.wav',out,SR); return PRE,round(PRE+N/SR,5)
