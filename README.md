@@ -31,7 +31,7 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 | `dopomoha` | What help am I entitled to: payments, subsidies and other help for people on low incomes (draft) |
 | `dorosle` | Adult life: a manual for Ukrainian university students, with a budget calculator, renting, first job, health and food (draft). Figures and ticks stay in the reader's own browser |
 | `books` | Bible picture books |
-| `pilgrim` | Подорож Пілігрима / The Pilgrim's Progress, a side-scrolling game after John Bunyan's book, in Ukrainian and English (draft). One file; `#stage-6` opens one stage. The links shown after a stage are in `AFTER`, in the page's script. Each stage opens on a picture, `art/stage-1.webp` to `stage-12.webp` (820 × 820), made with Higgsfield. They show no one at the gate or the Interpreter's door and an empty cross: keep it that way |
+| `pilgrim` | Подорож Пілігрима / The Pilgrim's Progress, a side-scrolling game after John Bunyan's book, in Ukrainian and English (draft). One file; `#stage-6` opens one stage. The links shown after a stage are in `AFTER`, in the page's script. Each stage opens on a picture, `art/stage-1.webp` to `stage-12.webp` (820 × 820), made with Higgsfield. They show no one at the gate or the Interpreter's door and an empty cross: keep it that way. The moving strokes over them (embers, smoke, rays) are in `SCENES`, in the page's script |
 | `games` | A page with all the games. `play.js` and `play.css` are the word games of both courses (`english/games.html`, `chinese/#games`): the road, pairs, words from the sky, spelling, tones. They read the words, sentences and verses from the lessons, so new lessons need no work here. Music and sounds are in `games/audio`: Amazing Grace for English, Mo Li Hua for Chinese. The music steps back while a word is spoken, and the tone game has none |
 | `games/bible` | Пройди уривок / Walk the passage, five short games on Bible passages, in Ukrainian and English (draft). Each opens from the end of one lesson of `growing`: `#fold` (5), `#stand` (9), `#gaza` (10), `#body` (11), `#come` (12). `engine.js` runs all five, `art.js` draws, and each game’s words are in its own file, as [English, Ukrainian]. Each game has its own hymn tune, `audio/music-<game>.mp3`. Linked from the home page, `games`, those lessons and the passage finder |
 | `games/holy-war` | Духовна війна / The Holy War, a tower defense game after John Bunyan’s book, in Ukrainian and English. `text.js` holds all the words, `art.js` the drawings, `game.js` the rules. No voices; the music was made with Gemini, the sounds are CC0. Linked from the home page, lesson 9 of `growing` and the passage finder |
@@ -76,6 +76,10 @@ Almost every page ends with `<script src="/next.js" data-page="..." defer></scri
 ## "Found a mistake?" on the draft pages
 
 Every draft page loads `/report.js`. It adds one line with a link to Instagram and one to a new GitHub issue; a tap on Instagram copies a first line that names the page. `<p data-report></p>` decides where the line goes; without it, it goes to the end of the footer. `dokazy` and `dopomoha` may not load scripts, so their links are written in `template.html`. When a page is no longer a draft, the line can stay.
+
+## Motion
+
+The home page (doors, ivy, cat), `pytannia` (tea), `koly` (stars, smoke, lit windows), `pilgrim` (stage pictures) and `growing` (four lessons) have small animations, written in CSS, SVG and canvas inside each page: no video files, no libraries. Keep three rules: nothing flashes or blinks, nothing moves behind or over text that people read, and everything stands still for people who set their device to reduce motion.
 
 The home page also describes the Channel Manager tool. Google's sign-in settings for that tool may point to this address, so keep that section and `privacy.html`. `googlee4f469806b3f8bdd.html` proves to Google Search Console whose site this is: keep it too.
 
