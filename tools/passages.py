@@ -91,6 +91,19 @@ def talks():
         add("talk", uk, en, f"/pytannia/#{name}", refs(" ".join(text(p) for p in re.findall(r'<(?:p|cite|span)[^>]* lang="en"[^>]*>(.*?)</(?:p|cite|span)>', body, re.S))))
 
 
+def first_steps():
+    """The four pages for new believers. Their English references are links: <a class="ref" lang="en">, and plain ones stand in the English text."""
+    en = lambda s: refs(" ".join(text(x) for x in re.findall(r'<(?:p|a|span)[^>]* lang="en"[^>]*>(.*?)</(?:p|a|span)>', s, re.S)))
+    for name, uk, eng in (("rodyna", "Нова віра, та сама родина", "New faith, same family"), ("udvoh", "Удвох над Біблією", "Two people, one Bible")):
+        for i, body in re.findall(r'<details id="(\w+)"[^>]*>(.*?)</details>', read(f"{name}/index.html"), re.S):
+            title = re.search(r"<summary>(.*?)</summary>", body, re.S)[1]
+            u, e = (text(re.search(rf'<span lang="{l}">(.*?)</span>', title, re.S)[1]) for l in ("uk", "en"))
+            main = re.search(r'<p class="pas">(.*?)</p>', body, re.S)
+            add("start", f"{uk}: {u}", f"{eng}: {e}", f"/{name}/#{i}", en(body), en(main[1]) if main else ())
+    add("start", "Моя перша неділя", "My first Sunday", "/nedilia/", en(read("nedilia/index.html")))
+    add("start", "Моя історія", "My story", "/istoria/", en(read("istoria/index.html")))
+
+
 def psalm(b, c, v, c2, v2):
     """Ohienko's psalm numbers to English ones. The verse can be one off because he counts the heading, so only the chapter is kept."""
     if b != 19 or c < 10 or c > 146:
@@ -164,12 +177,12 @@ def games():
 
 
 def main():
-    for job in (today, by_chapter, growing, talks, grief, catechisms, words, courses, games, pilgrim):
+    for job in (today, by_chapter, growing, first_steps, talks, grief, catechisms, words, courses, games, pilgrim):
         job()
     kinds = {}
     for e in entries:
         kinds[e[0]] = kinds.get(e[0], 0) + 1
-    least = dict(today=1, chapter=17, lesson=12, study=9, talk=12, grief=10, catw=100, catb=20, word=300, english=40, chinese=70, game=18)
+    least = dict(today=1, chapter=17, lesson=12, study=9, start=25, talk=12, grief=10, catw=100, catb=20, word=300, english=40, chinese=70, game=18)
     short = [k for k, n in least.items() if kinds.get(k, 0) < n]
     if short:   # a page was rebuilt and can't be read any more
         sys.exit(f"Too few passages found for: {', '.join(short)}. Nothing was changed.")

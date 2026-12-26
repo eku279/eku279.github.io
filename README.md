@@ -9,6 +9,10 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 | `sections` | Біблія, уривок за уривком: the same, but one devotional for each headed passage (where the NASB 1995 begins a new heading; only the verse numbers are taken from it). A passage that is one whole chapter links to `chapters`. Rules: `sections/GUIDE.md`; `tools/sections.py` builds them |
 | `pytannia` | Розмова на кухні, honest questions that keep people from believing, linked to the lessons. Ukrainian, English and a Chinese set for students (`#zh`) |
 | `growing` | Рости у Христі, 12 short lessons |
+| `rodyna` | Нова віра, та сама родина / New faith, same family: calm replies for a new believer's relatives (draft) |
+| `nedilia` | Моя перша неділя / My first Sunday: what happens in an evangelical church, and signs of a healthy or harmful one (draft) |
+| `udvoh` | Удвох над Біблією / Two people, one Bible: twelve meetings alongside the lessons of `growing`; the ticks stay in the reader's own browser (draft) |
+| `istoria` | Моя історія / My story: a tool for writing a short testimony. It must never save or send what people write (draft) |
 | `workbook` | Як читати уривок Біблії, a workbook that teaches the six study steps of `growing` on three passages, with a blank sheet and a print version |
 | `english` | English course for Ukrainian speakers |
 | `chinese` | Chinese course in Ukrainian and English (draft; more levels are being added) |
@@ -43,7 +47,7 @@ After every change GitHub also runs the tests of `dokazy` and `dopomoha` (`.gith
 ## Bible texts and pictures
 
 - `today`, `chapters` and `sections` go through whole books of the Bible, so their English verses are from the Berean Standard Bible (public domain; the text is in `interpreter/bible`). The NASB may not be used there: its publisher allows up to 1,000 verses, but not a whole book.
-- `growing`, `workbook`, `pytannia` and `books` quote single passages from the NASB 1995. Keep the notice with the link to www.Lockman.org on those pages.
+- `growing`, `rodyna`, `nedilia`, `udvoh`, `istoria`, `workbook`, `pytannia` and `books` quote single passages from the NASB 1995. Keep the notice with the link to www.Lockman.org on those pages.
 - `games/bible` quotes single verses: NASB 1995 in English (keep the notice on its start page), Огієнко in Ukrainian. It never pictures God, Jesus or an angel: the Shepherd in John 10 is only heard, and only in words from that chapter.
 - `games/holy-war` quotes seven single verses: Berean Standard Bible in English, Огієнко in Ukrainian. It never pictures Emmanuel, only his banners and people around him: keep it that way.
 - The music in `games/bible` and `games/audio` is in the public domain: "Der Herr ist mein getreuer Hirt" (`fold`), "A Mighty Fortress" (`stand`), "O Lamm Gottes, unschuldig" (`gaza`), "Praise to the Lord, the Almighty" (`body`) and the Genevan Psalm 42 (`come`), all in Bach's settings, then "Amazing Grace" (`music-en`) and "Mo Li Hua" (`music-zh`). `tools/music` arranges and plays them with free instruments (MuseScore_General, MIT). If a tune is rendered again, copy its new loop times into `TUNE` in `games/bible/engine.js` or `LOOP` in `games/play.js`.
