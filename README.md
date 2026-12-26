@@ -15,7 +15,7 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 | `church` | AI helper for churches |
 | `rezume` | Résumé helper for job seekers |
 | `books` | Bible picture books |
-| `odesa` | Guide for Chinese music students in Odesa |
+| `odesa` | Guides to Odesa: for Chinese music students, and for Ukrainians from other regions |
 | `tools` | Scripts that GitHub runs every Monday |
 
 `tools/connect.py` links the catechism and the daily reading to videos in the [Reformed Library](https://github.com/eku279/reformed-library). To change which videos stand under a catechism question, edit `catechism/videos-map.json`. `tools/check_links.py` looks for broken links.
