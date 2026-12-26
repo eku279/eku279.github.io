@@ -61,4 +61,8 @@ Almost every page ends with `<script src="/next.js" data-page="..." defer></scri
 
 The home page also describes the Channel Manager tool. Google's sign-in settings for that tool may point to this address, so keep that section and `privacy.html`. `googlee4f469806b3f8bdd.html` proves to Google Search Console whose site this is: keep it too.
 
+## Giving link
+
+One English line with the Allegro giving link stands on the home page (under "Who makes this"), `books`, each book's own page, and the Reformed Library. Copy it to each new book page. Do not add it anywhere else or translate it into Ukrainian or Chinese: the other pages are for people in need, new believers or people who do not believe yet.
+
 Found a mistake? [Open an issue](https://github.com/eku279/eku279.github.io/issues/new) or write to [@edi2730](https://www.instagram.com/edi2730/) on Instagram, in Ukrainian or English.
