@@ -1,0 +1,746 @@
+{
+ "id": "ezra",
+ "n": 15,
+ "en": "Ezra",
+ "uk": "Ездри",
+ "titleEn": "Ezra",
+ "titleUk": "Книга Ездри",
+ "introEn": "After decades of exile in Babylon, a Persian king let the exiles go home. This book tells how they began again: an altar first, then a temple, and at last a teacher named Ezra who opened God's Law for them.",
+ "introUk": "Після десятиліть вигнання у Вавилоні перський цар відпустив вигнанців додому. Ця книга розповідає, як вони починали знову: спершу жертовник, потім храм, а згодом учитель на ім’я Ездра, який відкрив їм Божий Закон.",
+ "ch": [
+  {
+   "c": 1,
+   "en": {
+    "title": "The day the borders opened",
+    "story": "King Cyrus of Persia has just conquered Babylon. He has it proclaimed that the people of Israel’s God may go home and rebuild the temple. Neighbours help with silver, animals and gifts. Even the bowls that were stolen from God’s house decades ago are taken out of the storeroom, counted and handed back.",
+    "main": "It looks like politics, but Ezra tells us what was happening behind it. God had promised through Jeremiah that the exile would end. He keeps His word, and for this He wakes up a king and the hearts of ordinary people.",
+    "gospel": "Cyrus could send prisoners home from Babylon. There is another captivity, though, from which no king’s decree frees us. Jesus said He had been sent to proclaim liberty to the captives (Luke 4:18). He bought this freedom by dying for our guilt, and He rose. The door has been open since then. Many in Babylon stayed, because they had got used to it. You can stay sitting as well, or get up, leave the old life, and trust the One who opened the door.",
+    "step": "Return something today that doesn’t belong to you: a book, a tool, a sum of money.",
+    "prayer": "Lord, You keep Your word, even after decades. Stir up my spirit. Open borders for those who can’t go home. You know what was taken from them. Lead me out of what holds me captive. Amen.",
+    "points": [
+     [
+      "He stirred the spirit",
+      "God stirred Cyrus, and with the same word it is said that He stirred those who set out. Neither the one nor the other would have moved by himself. If a wish to begin something good keeps coming back to you, ask God whether He is behind it. And if nothing moves in you at the moment, you may ask Him for that too."
+     ],
+     [
+      "Counted bowls",
+      "“30 gold dishes, 1,000 silver dishes, 29 silver utensils.” Somebody had taken these things as spoils and set them before his idol. God hadn’t lost sight of them. Not everything that was looted is given back in this life. But a book that counts bowls knows what was taken from people."
+     ]
+    ],
+    "ask": [
+     "What good beginning keeps stirring in you?",
+     "To what captivity have you got used?"
+    ],
+    "v": [
+     [
+      1,
+      "In the first year of Cyrus king of Persia, to fulfill the word of the LORD spoken through Jeremiah, the LORD stirred the spirit of Cyrus king of Persia to send a proclamation throughout his kingdom and to put it in writing as follows:"
+     ],
+     [
+      5,
+      "So the family heads of Judah and Benjamin, along with the priests and Levites—everyone whose spirit God had stirred—prepared to go up and rebuild the house of the LORD in Jerusalem."
+     ],
+     [
+      7,
+      "King Cyrus also brought out the articles belonging to the house of the LORD that Nebuchadnezzar had carried away from Jerusalem and placed in the temple of his gods."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "День, коли відкрилися кордони",
+    "story": "Перський цар Кір щойно завоював Вавилон. Він оголошує, що народ Бога Ізраїля може йти додому і відбудувати храм. Сусіди допомагають сріблом, худобою та дарами. Навіть посуд, який десятки років тому вкрали з Божого дому, виносять зі скарбниці, рахують і повертають.",
+    "main": "Це схоже на політику, але Ездра каже, що було за нею. Бог обіцяв через Єремію, що вигнання скінчиться. Він дотримує слова і заради цього будить царя і серця звичайних людей.",
+    "gospel": "Кір міг відпустити полонених із Вавилону. Але є й інша неволя, і жоден царський указ із неї не визволить. Ісус сказав, що Його послано звіщати полоненим волю (Луки 4:18). Цю волю Він здобув, коли помер за нашу провину, і воскрес. Відтоді двері відчинені. Багато хто у Вавилоні лишився, бо звик. Можна й далі сидіти, а можна встати, лишити старе життя і довіритися Тому, Хто відчинив двері.",
+    "step": "Поверни сьогодні щось, що тобі не належить: книжку, інструмент, гроші.",
+    "prayer": "Господи, Ти дотримуєш слова і через десятки років. Збуди мій дух. Відкрий кордони для тих, хто не може вернутися додому. Ти знаєш, що в них забрали. Виведи мене з того, що тримає мене в неволі. Амінь.",
+    "points": [
+     [
+      "«Збудив Господь духа»",
+      "Бог збудив Кіра, і тим самим словом сказано, що Він збудив тих, хто вирушив. Ані той, ані ті не зрушили б самі. Якщо до тебе знов і знов вертається бажання почати щось добре, спитай Бога, чи це не від Нього. А якщо зараз у тобі ніщо не ворушиться, про це теж можна попросити."
+     ],
+     [
+      "Пораховані чаші",
+      "Тридцять золотих мисок, тисяча срібних, двадцять дев’ять ножів. Хтось узяв це як здобич і поставив перед своїм ідолом. Бог не спускав із цього очей. Не все награбоване повертають у цьому житті. Але книга, яка рахує чаші, знає, що забрали в людей."
+     ]
+    ],
+    "ask": [
+     "Який добрий початок усе ворушиться в тобі?",
+     "До якої неволі ти звикаєш?"
+    ],
+    "v": [
+     [
+      1,
+      "А першого року Кіра, царя перського, щоб сповнилось слово Господнє, проречене устами Єреміїними, збудив Господь духа Кіра, царя перського, і він оголосив по всьому царству своєму, а також на письмі, говорячи:"
+     ],
+     [
+      5,
+      "І повставали голови батьківських родів Юди та Веніямина, і священики, і Левити, аж до всякого, що Бог збудив духа його, щоб піти будувати дім Господа, що в Єрусалимі."
+     ],
+     [
+      7,
+      "А цар Кір повиносив речі Господнього дому, які забрав був Навуходоносор з Єрусалиму, і дав їх до дому бога свого,"
+     ]
+    ]
+   }
+  },
+  {
+   "c": 2,
+   "en": {
+    "title": "42,360 and the donkeys",
+    "story": "Another long list: who came back? Families are listed, then people by villages, some of these with fewer than sixty men. There are priests, only seventy-four Levites, singers, doorkeepers, temple servants. Animals are counted too. Some can’t prove where they come from. When they reach the ruins, they lay money together for the building.",
+    "main": "Out of a whole empire a small crowd has come home. God doesn’t call them “the masses”. He has names and numbers written down, down to the last donkey.",
+    "gospel": "Some searched for their papers and weren’t on the list. How do you get onto God’s list? John writes that all who received Jesus, who believed in His name, were given the right to become children of God, children born not of blood or of human will but of God (John 1:12–13). So it doesn’t depend on whose son or daughter you are. Jesus paid with His life so that people without papers might come home. Receive Him, let go of what separates you from God, and trust His name. Then you are counted.",
+    "step": "Tell a child or a friend a story today about the place where your family comes from.",
+    "prayer": "God, You know my village and my street. You count those whom nobody counts. Have mercy on all who have lost their papers and their homes. Let me be Your child through Jesus. I give You what I can. Amen.",
+    "points": [
+     [
+      "Fifty-six men from Netophah",
+      "Nobody knows this village any more. But someone born there read this list one day and found his father. If you come from a place that people don’t know, or that is no longer on any map, God has it in His book."
+     ],
+     [
+      "“According to their ability”",
+      "They had an empty city before them and winter was coming, and each gave what he could, not what others gave. The verse saves us both from meanness and from guilt. A person who can give little and gives it stands in the same line."
+     ]
+    ],
+    "ask": [
+     "What place do you come from, and who still remembers it?",
+     "What can you give according to your ability, no more and no less?"
+    ],
+    "v": [
+     [
+      64,
+      "The whole assembly numbered 42,360,"
+     ],
+     [
+      68,
+      "When they arrived at the house of the LORD in Jerusalem, some of the heads of the families gave freewill offerings to rebuild the house of God on its original site."
+     ],
+     [
+      70,
+      "So the priests, the Levites, the singers, the gatekeepers, and the temple servants, along with some of the people, settled in their own towns; and the rest of the Israelites settled in their towns."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "42 360 і осли",
+    "story": "Знову довгий список: хто повернувся? Спершу родини, потім люди за селами, часом і шістдесяти чоловіків немає. Священники, лише сімдесят чотири Левити, співаки, придверні, храмові слуги. Рахують і тварин. Дехто не може довести, звідки він. Дійшовши до руїн, вони складаються грошима на будівництво.",
+    "main": "З цілої імперії додому прийшов невеликий гурт. Бог не називає їх «масою». Він велить записати імена й числа, аж до останнього осла.",
+    "gospel": "Дехто шукав свої папери і не знайшов себе у списку. А як потрапити в Божий список? Іван пише, що всім, хто прийняв Ісуса, хто вірить у Його ім’я, дано право бути Божими дітьми, народженими не від крови й не від людського бажання, а від Бога (Івана 1:12–13). Отже, не важить, чий ти син чи чия дочка. Ісус заплатив життям, щоб додому могли прийти й люди без паперів. Прийми Його, відпусти те, що відділяє тебе від Бога, і довірся Його імені. Тоді ти в цьому списку.",
+    "step": "Розкажи сьогодні дитині або другові історію про місце, звідки твоя родина.",
+    "prayer": "Боже, Ти знаєш моє село і мою вулицю. Ти рахуєш тих, кого ніхто не рахує. Змилуйся над усіма, хто втратив папери й дім. Нехай я буду Твоєю дитиною через Ісуса. Віддаю Тобі, що можу. Амінь.",
+    "points": [
+     [
+      "П’ятдесят шість чоловіків із Нетофи",
+      "Цього села вже ніхто не знає. Але хтось, хто там народився, колись прочитав цей список і знайшов свого батька. Якщо ти з місця, про яке ніхто не чув або якого вже немає на жодній мапі, у Божій книзі воно є."
+     ],
+     [
+      "За своєю спроможністю",
+      "Перед ними було порожнє місто, а кожен дав скільки міг, а не скільки інші. Цей вірш рятує нас і від скупости, і від почуття провини. Хто може дати мало і дає, той стоїть у тому самому ряду."
+     ]
+    ],
+    "ask": [
+     "З якого ти місця і хто його ще пам’ятає?",
+     "Що ти можеш дати за своєю спроможністю, не більше й не менше?"
+    ],
+    "v": [
+     [
+      64,
+      "Усього збору разом сорок дві тисячі три сотні шістдесят,"
+     ],
+     [
+      68,
+      "А з голів батьківських родів, коли вони прийшли до Господнього дому, що в Єрусалимі, то вони жертвували до Божого дому, щоб поставити його на його становищі."
+     ],
+     [
+      70,
+      "І осілися священики й Левити, та з народу, і співаки, і придверні, і храмові підданці по своїх містах, і ввесь Ізраїль по своїх містах."
+     ]
+    ]
+   }
+  },
+  {
+   "c": 3,
+   "en": {
+    "title": "Shouting and weeping",
+    "story": "Before there is a wall or a temple, they build an altar among the ruins, though they are afraid of the people around. The next year the foundation of the temple is laid. Trumpets, cymbals, singing. The young shout for joy. The old people, who still knew the first temple, weep aloud. From a distance one can’t tell the two apart.",
+    "main": "They begin where they are nearest to God, at the place of sacrifice, and they do it while they are afraid. And God’s people have room for both sounds at once.",
+    "gospel": "Why did they build the altar first? Because they knew that they couldn’t simply walk up to God; guilt had to be dealt with. Later John the Baptist pointed to Jesus: “Look, the Lamb of God, who takes away the sin of the world!” (John 1:29). He is the one sacrifice to which all those altars pointed, and He lives. Since then no more animals are needed. Begin where they began: with your guilt, among your ruins. Turn to Him and trust this Lamb. Everything else can be built afterwards.",
+    "step": "Ask an older person today to tell you about something beautiful that isn’t there any more. Only listen.",
+    "prayer": "Lord, You are good, and Your love endures for ever. Hear our shouting and our weeping, both at once. I am afraid, and I come to You all the same. Thank You for the Lamb who takes away sin. Lay a new foundation. Amen.",
+    "points": [
+     [
+      "“Even though they feared”",
+      "They didn’t wait until their fear was gone. The altar was their answer to fear. You don’t have to be brave in order to pray. You can put down a prayer among the ruins with your knees shaking, and that is an altar too."
+     ],
+     [
+      "The old people cried",
+      "Nobody told them to pull themselves together, because after all it was a feast. They knew what had stood there before. Perhaps you stand between two generations at the table: one is happy about the new flat, the other can only think of the house that is gone. Let them both make a noise. God heard it as one sound, and nobody had to translate it for Him."
+     ]
+    ],
+    "ask": [
+     "Which of the two sounds is louder in you at present, joy or weeping?",
+     "What could you begin although you are afraid?"
+    ],
+    "v": [
+     [
+      3,
+      "They set up the altar on its foundation and sacrificed burnt offerings on it to the LORD—both the morning and evening burnt offerings—even though they feared the people of the land."
+     ],
+     [
+      11,
+      "And they sang responsively with praise and thanksgiving to the LORD: “For He is good; for His loving devotion to Israel endures forever.” Then all the people gave a great shout of praise to the LORD, because the foundation of the house of the LORD had been laid."
+     ],
+     [
+      13,
+      "The people could not distinguish the shouts of joy from the sound of weeping, because the people were making so much noise. And the sound was heard from afar."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Радісний крик і плач",
+    "story": "Ще немає ні муру, ні храму, а вони серед руїн будують жертовник, хоч бояться довколишніх людей. Наступного року закладають підвалини храму. Сурми, цимбали, спів. Молоді кричать від радости. Старі, які ще пам’ятали перший храм, плачуть уголос. Здалеку одне від одного не відрізнити.",
+    "main": "Вони починають там, де найближче до Бога, з місця жертви, і роблять це, поки їм страшно. А в Божого народу є місце для обох звуків водночас.",
+    "gospel": "Чому спершу жертовник? Бо вони знали, що до Бога не можна просто підійти: щось треба зробити з провиною. Згодом Іван Христитель показав на Ісуса: ось Ягня Боже, що бере на Себе гріх світу (Івана 1:29). Він — та єдина жертва, на яку вказували всі ті жертовники, і Він живе. Відтоді тварин більше не треба. Почни там, де почали вони: зі своєї провини, серед своїх руїн. Навернися до Нього й довірся цьому Ягняті. Решту можна збудувати потім.",
+    "step": "Попроси сьогодні старшу людину розповісти про щось гарне, чого вже немає. Просто слухай.",
+    "prayer": "Господи, Ти добрий, і милосердя Твоє навіки. Почуй наш радісний крик і наш плач, разом. Мені страшно, а я все одно приходжу до Тебе. Дякую за Ягня, що бере гріх. Поклади нову основу. Амінь.",
+    "points": [
+     [
+      "«Бо були вони в страху»",
+      "Вони не чекали, поки мине страх. Жертовник був їхньою відповіддю на нього. Щоб молитися, не треба бути сміливою людиною. Можна поставити молитву серед руїн, коли тремтять коліна, і це теж жертовник."
+     ],
+     [
+      "Старі плакали",
+      "Ніхто не сказав їм узяти себе в руки, бо ж свято. Вони знали, що тут стояло раніше. Може, ти сидиш за столом між двома поколіннями: одне радіє новій квартирі, друге думає лише про дім, якого вже немає. Нехай звучить і те, і те. Бог чув це як один голос, і нікому не треба було Йому перекладати."
+     ]
+    ],
+    "ask": [
+     "Який із двох звуків зараз гучніший у тобі: радість чи плач?",
+     "Що можна почати, хоч і страшно?"
+    ],
+    "v": [
+     [
+      3,
+      "І поставили міцно жертівника на його основі, бо були вони в страху від народів країв, і приносили на ньому цілопалення для Господа, цілопалення на ранок та на вечір."
+     ],
+     [
+      11,
+      "І відповіли вони хвалою та подякою Господеві, Добрий бо Він, бо навіки Його милосердя на Ізраїля. А ввесь народ викликував гучним покликом, славлячи Господа за основу Господнього дому!"
+     ],
+     [
+      13,
+      "І не міг народ розпізнати голосу поклику радости від голосу плачу народу, бо народ сильно викликував, а голос був чутий аж далеко..."
+     ]
+    ]
+   }
+  },
+  {
+   "c": 4,
+   "en": {
+    "title": "Stopped by letters",
+    "story": "Neighbours who also worship other gods offer to help with the building. When the leaders refuse, they become enemies. They frighten the builders and bribe officials, for years. Ezra adds an example from later times: a letter to the king that mixes truth with lies, and an answer that stops the work by force. The building site stands still.",
+    "main": "Not a single wall was knocked over by a storm. Pens did it. The chapter ends with “it remained at a standstill”, and the Bible gives us no quick consolation here.",
+    "gospel": "Jesus too was brought before the governor with a letter of accusation, so to speak: He misleads the people, He forbids taxes, He makes Himself a king (Luke 23:2). It was a mixture of lies and truth. He was condemned on account of it, and in this way bore the true accusations against us. God raised Him, and nobody can stop His work with any piece of paper. If something is written against you, false or true, take it to Him. Turn to Him with the true part, and leave the false part in His hand too.",
+    "step": "Speak well of someone today about whom others are writing or saying bad things.",
+    "prayer": "Lord, there are building sites that have stood still for years. You see the letters and the bribes. Strengthen tired hands. Protect people who are slandered. I bring You also what is truly written against me. Forgive it for Jesus’ sake. Amen.",
+    "points": [
+     [
+      "Why did they refuse the help?",
+      "It sounds rude. But these people worshipped the LORD beside their other gods (2 Kings 17:33), and Israel had perished once through this very mixture. It wasn’t about origin; in chapter 6 people from outside who want to seek God eat at the table with them. Sometimes one has to refuse help because of the price that will be asked later."
+     ],
+     [
+      "A letter that twists things",
+      "“A rebellious and wicked city”: something of it was true, a long time ago. That is what makes slander so effective. Perhaps someone has written about you to the boss, the school, or the social services. You read it and don’t recognise yourself. God had this letter copied, word for word. He knows what was put into it."
+     ]
+    ],
+    "ask": [
+     "What has been standing still in your life for a long time?",
+     "Which help would be too expensive?"
+    ],
+    "v": [
+     [
+      4,
+      "Then the people of the land set out to discourage the people of Judah and make them afraid to build."
+     ],
+     [
+      5,
+      "They hired counselors against them to frustrate their plans throughout the reign of Cyrus king of Persia and down to the reign of Darius king of Persia."
+     ],
+     [
+      24,
+      "Thus the construction of the house of God in Jerusalem ceased, and it remained at a standstill until the second year of the reign of Darius king of Persia."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Зупинені листами",
+    "story": "Сусіди, які служать і іншим богам, пропонують допомогти з будівництвом. Коли провідники відмовляють, ті стають ворогами. Роками вони залякують будівників і підкуповують урядовців. Ездра додає приклад із пізніших часів: лист до царя, у якому правда змішана з брехнею, і відповідь, яка силою спиняє роботу. Будова стоїть.",
+    "main": "Жодного муру не звалила буря. Це зробили пера. Розділ закінчується словом «спинилася», і швидкої втіхи Біблія тут не дає.",
+    "gospel": "Ісуса теж привели до намісника, можна сказати, з листом обвинувачення: зводить народ, забороняє давати податки, робить Себе царем (Луки 23:2). Це була суміш брехні й правди. За це Його засудили, і так Він поніс правдиві обвинувачення проти нас. Бог Його воскресив, і Його справи не спинить жоден папір. Якщо щось написано проти тебе, неправда чи правда, неси це до Нього. З правдивою частиною навернися, а неправдиву теж лиши в Його руці.",
+    "step": "Скажи сьогодні добре слово про людину, про яку інші пишуть чи говорять зле.",
+    "prayer": "Господи, є будови, які стоять роками. Ти бачиш листи й хабарі. Зміцни втомлені руки. Захисти тих, на кого зводять наклеп. Приношу Тобі й те, що справді написано проти мене. Прости заради Ісуса. Амінь.",
+    "points": [
+     [
+      "Чому вони відмовилися від допомоги?",
+      "Звучить нечемно. Але ці люди поклонялися Господеві поруч з іншими богами (2 Царів 17:33), а Ізраїль уже раз загинув саме від такої суміші. Ішлося не про походження: у розділі 6 чужі, які хочуть шукати Бога, їдять із ними за одним столом. Часом від допомоги доводиться відмовитися через ціну, яку потім попросять."
+     ],
+     [
+      "Лист, який перекручує",
+      "Бунтівниче й лихе місто: щось із цього колись давно було правдою. Тим і діє наклеп. Може, хтось написав про тебе начальникові, у школу чи в соціальну службу. Ти читаєш і не впізнаєш себе. Бог велів переписати цей лист слово в слово. Він знає, що туди вклали."
+     ]
+    ],
+    "ask": [
+     "Що у твоєму житті вже давно стоїть?",
+     "Яка допомога обійшлася б задорого?"
+    ],
+    "v": [
+     [
+      4,
+      "І став народ тієї землі ослаблювати руки Юдиного народу та страхати їх при будуванні."
+     ],
+     [
+      5,
+      "І підкуплювали вони проти них дорадників царських, щоб заламати їхній задум, по всі дні Кіра, царя перського, й аж до царювання Дарія, царя перського."
+     ],
+     [
+      24,
+      "Тим спинилася робота Божого дому, що в Єрусалимі, і спинилася вона аж до другого року царювання Дарія, царя перського..."
+     ]
+    ]
+   }
+  },
+  {
+   "c": 5,
+   "en": {
+    "title": "“Who gave you permission?”",
+    "story": "For about sixteen years nothing has been built. Then two prophets speak, Haggai and Zechariah, and people pick up their tools again. At once the governor comes and wants to know who allowed it and what their names are. They answer calmly, and he writes a rather fair letter to the king. In the meantime they go on building.",
+    "main": "What the letters had stopped God’s word sets going again. The king’s paper comes only later. And over the old men on the building site there is an eye that doesn’t close.",
+    "gospel": "The question about permission was put to Jesus too. In the temple the leaders asked, “By what authority are You doing these things, and who gave You this authority?” (Matthew 21:23). They didn’t want an answer. The authority was His own; yet He used it to lay down His life for guilty people and take it up again. So He has the right to forgive you, and nobody can object. If you want to come to Him, you don’t need a permit from anyone. Turn to Him and trust Him.",
+    "step": "Take up again today a piece of good work that you have left lying, for only fifteen minutes.",
+    "prayer": "God of heaven and earth, I am Your servant. Let me hear Your word again so that I get up. Let Your eye be on us while papers are lying in offices. Give me a calm answer when I am asked. Amen.",
+    "points": [
+     [
+      "“The eye of their God”",
+      "One can feel watched: by an office, a camera, a neighbour behind the curtain. The elders knew another look, and it made them calm. God’s eye wasn’t on them in order to catch them out but so that they “were not stopped”."
+     ],
+     [
+      "Who are you?",
+      "Asked for their names and permits, they say first, “We are servants of the God of heaven and earth.” Then they tell their story, and don’t leave out their own guilt: “our fathers angered the God of heaven”. It is good to have a sentence like this ready when an official or life itself asks who you are."
+     ]
+    ],
+    "ask": [
+     "Whose eye do you feel on you most of the time?",
+     "How would you answer the question “Who are you?” without naming your job?"
+    ],
+    "v": [
+     [
+      2,
+      "Then Zerubbabel son of Shealtiel and Jeshua son of Jozadak rose up and began to rebuild the house of God in Jerusalem. And the prophets of God were with them, helping them."
+     ],
+     [
+      5,
+      "But the eye of their God was on the elders of the Jews, so that they were not stopped until a report was sent to Darius and written instructions about this matter were returned."
+     ],
+     [
+      11,
+      "And this is the answer they returned: “We are servants of the God of heaven and earth, and we are rebuilding the temple that was built many years ago, which a great king of Israel built and completed."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "«Хто вам дозволив?»",
+    "story": "Приблизно шістнадцять років нічого не будували. А тоді промовляють двоє пророків, Огій і Захарія, і люди знову беруть інструменти. Одразу приїжджає намісник і питає, хто дозволив і як їх звати. Вони спокійно відповідають, а він пише цареві доволі чесного листа. А тим часом вони будують далі.",
+    "main": "Те, що спинили листи, знову рушило від Божого слова. Царський папір прийде згодом. А над старими людьми на будівництві є око, яке не заплющується.",
+    "gospel": "Про дозвіл питали й Ісуса. У храмі провідники спитали, якою владою Він це робить і хто Йому її дав (Матвія 21:23). Відповідь їм була не потрібна. Влада була Його власна, а скористався Він нею, щоб віддати життя за винних і знову його взяти. Тому Він має право простити тебе, і ніхто не може заперечити. Щоб прийти до Нього, не треба нічийого дозволу. Навернися до Нього й довірся.",
+    "step": "Візьмися сьогодні знову за добру справу, яка давно лежить, хоча б на п’ятнадцять хвилин.",
+    "prayer": "Боже небес та землі, я служу Тобі. Дай знову почути Твоє слово, щоб підвестися. Нехай Твоє око буде на нас, поки папери лежать по кабінетах. Дай мені спокійну відповідь, коли питатимуть. Амінь.",
+    "points": [
+     [
+      "«Око їхнього Бога»",
+      "Буває, відчуваєш, що за тобою стежать: установа, камера, сусід за фіранкою. Старші знали інший погляд, і від нього ставало спокійніше. Боже око було на них не для того, щоб упіймати, а щоб їх «не спинили»."
+     ],
+     [
+      "Хто ви?",
+      "Коли питають про імена й дозволи, вони насамперед кажуть: «Ми то раби Бога небес та землі». Потім розповідають свою історію і не замовчують власної вини: наші батьки розгнівали Небесного Бога. Добре мати напоготові таке речення, коли чиновник або саме життя питає, хто ти."
+     ]
+    ],
+    "ask": [
+     "Чиє око ти найчастіше відчуваєш на собі?",
+     "Як ти відповіси на запитання «Хто ти?», не називаючи роботи?"
+    ],
+    "v": [
+     [
+      2,
+      "Тоді встали Зоровавель, син Шеалтіїлів, та Ісус, син Йоцадаків, і зачали будувати Божий дім, що в Єрусалимі, а з ними Божі пророки, що допомагали їм."
+     ],
+     [
+      5,
+      "Та око їхнього Бога було на юдейських старших, і вони не спинили їх, аж поки не піде донесення до Дарія, і тоді дадуть писемну відповідь про це."
+     ],
+     [
+      11,
+      "А вони так відповіли нам та сказали: Ми то раби Бога небес та землі, і будуємо храма, що був збудований за багато літ перед цим, а збудував його й докінчив його великий Ізраїлів цар."
+     ]
+    ]
+   }
+  },
+  {
+   "c": 6,
+   "en": {
+    "title": "The scroll in the archive",
+    "story": "The king has the archives searched, and in a fortress far away the old decree of Cyrus turns up. Now everything is reversed: the governor who asked the questions has to pay the costs. The house is finished. They dedicate it with joy and keep the Passover, the feast of liberation from Egypt, and people from other nations who seek God may eat with them.",
+    "main": "For twenty years a scroll had been lying on a shelf, and it contained exactly what they needed. God knew where it was. He “turned the heart of the king” toward them.",
+    "gospel": "At this Passover a lamb was slaughtered for all, as it had once been in Egypt when death passed by the houses. Paul writes that “Christ, our Passover lamb, has been sacrificed” (1 Corinthians 5:7). His death protects everyone who takes shelter under it from God’s judgment, and He is no longer dead. Those who had kept away from the old filth in order to seek the LORD were allowed at the table. So it is now: leave it behind, come, and trust in the Lamb.",
+    "step": "Celebrate one small completed thing today, with tea and cake if you have it, and thank God for it.",
+    "prayer": "Lord, You know what lies in archives and drawers. Turn the hearts of those who decide about others. Give patience to people waiting for a letter. Thank You for the Lamb, and for a joy that comes from You. Amen.",
+    "points": [
+     [
+      "Something you know nothing about",
+      "While they were being questioned in Jerusalem, a clerk in Media was opening a chest. We only see our side of the matter. That doesn’t mean that every search ends well; many letters never got an answer. But you can’t conclude from the silence in your letterbox that God isn’t doing anything."
+     ],
+     [
+      "Joy after such a long time",
+      "“The LORD had made them joyful.” The building was smaller than the first one, and there was still no king of David’s line on the throne. They were joyful all the same, for seven days. One needn’t wait until everything is restored before one celebrates something."
+     ]
+    ],
+    "ask": [
+     "What answer are you waiting for, and from whom?",
+     "What could you celebrate although not everything is finished?"
+    ],
+    "v": [
+     [
+      14,
+      "So the Jewish elders built and prospered through the prophesying of Haggai the prophet and Zechariah son of Iddo. They finished building according to the command of the God of Israel and the decrees of Cyrus, Darius, and Artaxerxes, kings of Persia."
+     ],
+     [
+      22,
+      "For seven days they kept the Feast of Unleavened Bread with joy, because the LORD had made them joyful and turned the heart of the king of Assyria toward them to strengthen their hands in the work on the house of the God of Israel."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Сувій в архіві",
+    "story": "Цар велить обшукати архіви, і в далекій твердині знаходиться старий Кірів указ. Тепер усе навпаки: намісник, який розпитував, має оплатити видатки. Дім завершено. Його з радістю освячують і справляють Пасху, свято визволення з Єгипту, і за стіл сідають також люди з інших народів, які шукають Бога.",
+    "main": "Років двадцять на полиці лежав сувій, а в ньому було саме те, що їм потрібно. Бог знав, де він. Він «обернув до них серце» царя.",
+    "gospel": "На цю Пасху за всіх закололи ягня, як колись у Єгипті, коли смерть минала доми. Павло пише, що Христос, наша Пасха, принесений у жертву (1 Коринтян 5:7). Його смерть захищає від Божого суду кожного, хто під нею сховався, і Він уже не мертвий. До столу допускали тих, хто відійшов від давнього бруду, щоб шукати Господа. Так і тепер: лиши це позаду, приходь і довірся Ягняті.",
+    "step": "Відсвяткуй сьогодні одну маленьку завершену справу, з чаєм і пирогом, якщо є, і подякуй за неї Богові.",
+    "prayer": "Господи, Ти знаєш, що лежить в архівах і шухлядах. Наверни серця тих, хто вирішує за інших. Дай терпіння тим, хто чекає листа. Дякую за Ягня і за радість, яка від Тебе. Амінь.",
+    "points": [
+     [
+      "Те, про що ти не знаєш",
+      "Поки їх допитували в Єрусалимі, десь у Мідії писар відчиняв скриню. Ми бачимо лише свій бік справи. Це не означає, що кожні пошуки закінчуються добре; багато листів так і лишилися без відповіді. Але з того, що скринька порожня, не випливає, що Бог нічого не робить."
+     ],
+     [
+      "Радість після такого довгого часу",
+      "«Бо Господь їх потішив». Будівля була менша за першу, а на троні й досі не було царя з Давидового роду. А вони однаково раділи сім днів. Щоб щось відсвяткувати, не треба чекати, доки буде відновлено все."
+     ]
+    ],
+    "ask": [
+     "Якої відповіді ти чекаєш і від кого?",
+     "Що можна відсвяткувати, хоч не все ще завершено?"
+    ],
+    "v": [
+     [
+      14,
+      "А юдейські старші будували, і щастило їм за пророцтвом пророка Огія та Захарія, сина Іддо. І вони збудували й закінчили з наказу Бога Ізраїлевого та з наказу Кіра, і Дарія, і Артаксеркса, царя перського."
+     ],
+     [
+      22,
+      "І справляли вони свято Опрісноків сім день у радості, бо Господь їх потішив і обернув до них серце асирійського царя, щоб зміцнити їхні руки при праці дому Бога, Бога Ізраїлевого."
+     ]
+    ]
+   }
+  },
+  {
+   "c": 7,
+   "en": {
+    "title": "A teacher sets out",
+    "story": "Almost sixty years later. Now Ezra comes into the story himself, a priest and a scholar who knows God’s Law. The king gives him money, letters and authority, more than he could have expected. He sets off for Jerusalem with others, a journey of four months. And he stops in the middle of the report to thank God.",
+    "main": "Verse 10 describes a life in three verbs: Ezra had set his heart to study God’s Law, to do it and to teach it. The order isn’t an accident.",
+    "gospel": "Another Teacher lived what He taught without any gap. When Jesus began, people were amazed, because He taught as one with authority and not as their scribes (Matthew 7:28–29). He is more than Ezra: He kept the whole Law and then gave His life for people who had only known it by heart. He rose, and He still says, “Come, follow Me.” That begins with turning round and trusting Him. After that there is a great deal to learn, and He is patient with slow pupils.",
+    "step": "Choose one sentence from the Bible today that you already know well, and do it before evening.",
+    "prayer": "Lord, set my heart to know Your word and to do it. Heal those who were taught by false teachers. Give me courage for the next step, and people to go with me. Thank You for Your good hand. Amen.",
+    "points": [
+     [
+      "Study, do, teach",
+      "Most of us like to jump over the middle. One reads a sentence, thinks it is good, and sends it on to somebody who needs it. Ezra did it himself first. If you were taught by people who didn’t live by what they preached, the harm it did was real. Let Ezra show you that there is another way."
+     ],
+     [
+      "The hand of God on a king’s letter",
+      "Ezra writes, “I took courage because the hand of the LORD my God was upon me.” So he had needed courage. He wasn’t born brave. He looked at what God had already done, and that was enough for the next step: to gather a few people to go with him."
+     ]
+    ],
+    "ask": [
+     "Which of the three verbs do you leave out: study, do or teach?",
+     "When did you notice God’s hand on something quite official?"
+    ],
+    "v": [
+     [
+      10,
+      "For Ezra had set his heart to study the Law of the LORD, to practice it, and to teach its statutes and ordinances in Israel."
+     ],
+     [
+      27,
+      "Blessed be the LORD, the God of our fathers, who has put into the heart of the king to so honor the house of the LORD in Jerusalem,"
+     ],
+     [
+      28,
+      "and who has shown me favor before the king, his counselors, and all his powerful officials. And because the hand of the LORD my God was upon me, I took courage and gathered the leaders of Israel to return with me."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Учитель вирушає в дорогу",
+    "story": "Минуло майже шістдесят років. Тепер в історію входить сам Ездра, священник і знавець Божого Закону. Цар дає йому гроші, листи й повноваження, більше, ніж можна було чекати. Він разом з іншими вирушає до Єрусалима, а це чотири місяці дороги. І посеред звіту спиняється, щоб подякувати Богові.",
+    "main": "Вірш 10 описує життя трьома дієсловами: Ездра приготував своє серце досліджувати Божий Закон, виконувати його і навчати. Порядок тут не випадковий.",
+    "gospel": "Інший Учитель жив так, як навчав, без жодної розбіжности. Коли Ісус почав, люди дивувалися, бо Він навчав як Той, Хто має владу, а не як їхні книжники (Матвія 7:28–29). Він більший за Ездру: виконав увесь Закон, а потім віддав життя за людей, які лише знали його напам’ять. Він воскрес і досі каже: «Іди за Мною». Починається це з навернення й довіри. А далі багато чого вчитися, і з повільними учнями Він терплячий.",
+    "step": "Вибери сьогодні одне речення з Біблії, яке вже добре знаєш, і виконай його до вечора.",
+    "prayer": "Господи, приготуй моє серце знати Твоє слово і виконувати його. Зціли тих, кого вчили неправдиві вчителі. Дай сміливости на наступний крок і людей, які підуть зі мною. Дякую за Твою добру руку. Амінь.",
+    "points": [
+     [
+      "Досліджувати, виконувати, навчати",
+      "Середнє ми любимо перестрибувати. Прочитаєш речення, сподобається, і вже пересилаєш тому, кому воно потрібне. Ездра спершу робив сам. Якщо тебе вчили люди, які не жили так, як проповідували, шкода від цього справжня. Нехай Ездра покаже, що буває інакше."
+     ],
+     [
+      "Божа рука на царському листі",
+      "«А я зміцнився, бо рука Господа, Бога, була надо мною». Отже, йому бракувало сміливости. Він не народився хоробрим. Він глянув на те, що Бог уже зробив, і цього вистачило на наступний крок: зібрати кількох людей, щоб пішли з ним."
+     ]
+    ],
+    "ask": [
+     "Яке з трьох дієслів ти пропускаєш: досліджувати, виконувати чи навчати?",
+     "Коли ти бачиш Божу руку в чомусь цілком офіційному?"
+    ],
+    "v": [
+     [
+      10,
+      "Бо Ездра приготовив своє серце досліджувати Господнього Закона, і виконувати його, і навчати в Ізраїлі устава та права."
+     ],
+     [
+      27,
+      "Благословенний Господь, Бог наших батьків, що вклав у цареве серце, щоб оздобити дім Господній, що в Єрусалимі,"
+     ],
+     [
+      28,
+      "а на мене нахилив милість перед царем та його дорадниками, та всіма хоробрими царевими зверхниками! А я зміцнився, бо рука Господа, Бога, була надо мною, і я зібрав провідних людей з Ізраїля, щоб вони пішли зо мною."
+     ]
+    ]
+   }
+  },
+  {
+   "c": 8,
+   "en": {
+    "title": "Too ashamed to ask for soldiers",
+    "story": "Ezra makes camp by a canal and counts his people. The Levites are missing, so he sends for some. Before them lie hundreds of kilometres with robbers, and they have children and a fortune in silver with them. He had told the king that God protects those who seek Him, and now he doesn’t dare to ask for an escort. So they fast and pray. They arrive safely, and every bowl is weighed.",
+    "main": "They ask God for a safe way “for us and our children”, and He hears them. And because the money belongs to God, Ezra has every gram of it recorded, so that nobody is suspected.",
+    "gospel": "“A safe journey for us and our children”: we would all like that, and not everyone arrives. There is one road, though, on which God Himself vouches for the arrival. Jesus prayed for His own that the Father would guard them, as He Himself had guarded them while He was with them (John 17:11–12). To bring us home He went unprotected Himself and was killed, and He rose. Whoever leaves the wrong road and entrusts himself to Him is in this hand, even if robbers take everything else. Give Him your weight. Nothing of it will be missing at the end.",
+    "step": "Pray today by name for someone who is travelling, and ask them to write when they arrive.",
+    "prayer": "Lord, give a safe journey to us and our children, and to all who are on the road tonight. You hear, even when I am ashamed to ask others. Let me be honest with everything entrusted to me. Bring me home. Amen.",
+    "points": [
+     [
+      "Is it unbelief to take guards?",
+      "Nehemiah later travelled the same road with officers and cavalry, and he too said that God’s hand was over him. The Bible lets both stand. Ezra had spoken a big sentence and wanted to be true to it. That isn’t a rule for you. Go to the shelter, lock the door, put on the seat belt, and pray."
+     ],
+     [
+      "Weighed at both ends",
+      "Twelve men get the silver by weight and hand it over by weight. Trust among friends is good, and a receipt protects friendship. Many a congregation would have been spared great pain if somebody had insisted on scales as Ezra did."
+     ]
+    ],
+    "ask": [
+     "Which big sentence about God is now being tested in your life?",
+     "Whom do you know who is on a dangerous road at the moment?"
+    ],
+    "v": [
+     [
+      21,
+      "And there by the Ahava Canal I proclaimed a fast, so that we might humble ourselves before our God and ask Him for a safe journey for us and our children, with all our possessions."
+     ],
+     [
+      22,
+      "For I was ashamed to ask the king for an escort of soldiers and horsemen to protect us from our enemies on the road, since we had told him, “The hand of our God is gracious to all who seek Him, but His great anger is against all who forsake Him.”"
+     ],
+     [
+      31,
+      "On the twelfth day of the first month we set out from the Ahava Canal to go to Jerusalem, and the hand of our God was upon us to protect us from the hands of the enemies and bandits along the way."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Соромно просити вояків",
+    "story": "Ездра стає табором біля річки й рахує людей. Немає Левитів, тож він посилає по них. Попереду сотні кілометрів, де чатують розбійники, а з ними діти і цілий статок у сріблі. Цареві він сказав, що Бог береже тих, хто Його шукає, і тепер соромиться просити охорону. Тому вони постять і моляться. Доходять благополучно, і кожну чашу зважують.",
+    "main": "Вони просять у Бога «щасливої дороги для нас і для дітей наших», і Він їх чує. А що гроші Божі, Ездра велить записати кожен грам, щоб нікого не підозрювали.",
+    "gospel": "«Щасливої дороги для нас і для дітей наших» хочемо ми всі, а доїжджають не всі. Але є одна дорога, на якій за прибуття ручається Сам Бог. Ісус молився за Своїх, щоб Отець їх беріг, як беріг їх Він Сам, поки був із ними (Івана 17:11–12). Щоб привести нас додому, Він Сам пішов без охорони, Його вбили, і Він воскрес. Хто сходить із хибної дороги й довіряється Йому, той у цій руці, навіть якщо розбійники заберуть усе інше. Віддай Йому всю свою вагу. Наприкінці нічого не бракуватиме.",
+    "step": "Помолися сьогодні на ім’я за когось, хто в дорозі, і попроси написати, коли доїде.",
+    "prayer": "Господи, дай щасливої дороги нам і нашим дітям, і всім, хто цієї ночі в дорозі. Ти чуєш, навіть коли мені соромно просити в інших. Навчи чесно поводитися з усім, що мені довірено. Приведи мене додому. Амінь.",
+    "points": [
+     [
+      "Чи брати охорону — це невірство?",
+      "Неемія згодом їхав тією самою дорогою з офіцерами й кіннотою і теж казав, що над ним Божа рука. Біблія лишає і те, і те. Ездра сказав велике речення і хотів бути йому вірним. Для тебе це не правило. Іди в укриття, замикай двері, пристібайся і молися."
+     ],
+     [
+      "Зважено на початку і в кінці",
+      "Дванадцятеро отримують срібло на вагу і здають на вагу. Довіра між друзями — добра річ, а розписка береже дружбу. Чимало громад уникнули б великого болю, якби хтось наполіг на терезах, як Ездра."
+     ]
+    ],
+    "ask": [
+     "Яке велике речення про Бога зараз перевіряє твоє життя?",
+     "Хто з твоїх знайомих зараз у небезпечній дорозі?"
+    ],
+    "v": [
+     [
+      21,
+      "І проголосив я там піст, над річкою Агавою, щоб упокорятися нам перед лицем нашого Бога, щоб просити від Нього щасливої дороги для нас і для дітей наших та для всього нашого маєтку,"
+     ],
+     [
+      22,
+      "бо я соромився просити від царя війська та верхівців, щоб помагали нам у дорозі проти ворога, бо сказали ми цареві, говорячи: Рука нашого Бога на добро для всіх, хто шукає Його, а сила Його та гнів Його на всіх, хто кидає Його!"
+     ],
+     [
+      31,
+      "І рушили ми з річки Агави двадцятого дня першого місяця, щоб іти до Єрусалиму. А рука нашого Бога була над нами, і Він урятував нас з руки ворога та чатівника на дорозі."
+     ]
+    ]
+   }
+  },
+  {
+   "c": 9,
+   "en": {
+    "title": "A man on his knees in the evening",
+    "story": "Ezra has hardly arrived when he is told that many men, among them priests, have married women who worship other gods. That was how the people had once been ruined. He tears his coat and sits there silent until evening. Then he kneels, stretches out his hands and prays. He asks for nothing. He only says how things stand.",
+    "main": "“Our iniquities are higher than our heads.” Ezra himself hadn’t done it, and yet he says “our”. In the middle of the shame he sees something small and bright: “for a brief moment” God has given grace.",
+    "gospel": "The prayer ends without an amen: “No one can stand before You.” He puts no excuse beside it, and no plan. Jesus told a story of a man who stood far off, beat his breast and said only, “God, have mercy on me, a sinner!” and he went home justified, that is, declared righteous by God (Luke 18:13–14). That is possible because Jesus stood in our place under this judgment and rose. You may stop where Ezra stops. Say how it is, turn to Him, and trust in His mercy.",
+    "step": "Kneel down this evening, if your body allows it, and tell God in three sentences how things stand.",
+    "prayer": "My God, I am ashamed to lift up my face. It has grown over my head. You are righteous. Thank You for the small light in my eyes. Have mercy on me, a sinner, for the sake of Jesus. Amen.",
+    "points": [
+     [
+      "What was wrong with these marriages?",
+      "The Law forbade marrying into the peoples who sacrificed to idols, some of them even their children. The issue was other gods and not another skin or passport. Ruth from Moab came to trust the God of Israel, and she was welcome. Nobody can prove from this chapter that people of different nations mustn’t marry."
+     ],
+     [
+      "A stake in the wall",
+      "“He has given us a stake in His holy place, new life and light to our eyes.” A stake or peg is a small thing: a place to hang up your coat. After exile that is a lot. Perhaps God hasn’t given you your whole house back yet but only a nail in a wall. Ezra gives thanks for it with tears in his eyes."
+     ]
+    ],
+    "ask": [
+     "What makes you ashamed before God?",
+     "What is your small “stake in the wall”?"
+    ],
+    "v": [
+     [
+      6,
+      "and said: “O my God, I am ashamed and embarrassed to lift up my face to You, my God, because our iniquities are higher than our heads, and our guilt has reached the heavens."
+     ],
+     [
+      8,
+      "But now, for a brief moment, grace has come from the LORD our God to preserve for us a remnant and to give us a stake in His holy place. Even in our bondage, our God has given us new life and light to our eyes."
+     ],
+     [
+      15,
+      "O LORD, God of Israel, You are righteous! For we remain this day as a remnant. Here we are before You in our guilt, though because of it no one can stand before You.”"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Чоловік на колінах увечері",
+    "story": "Ездра щойно прибув, а йому кажуть, що багато чоловіків, серед них і священники, одружилися з жінками, які служать іншим богам. Саме так колись загинув народ. Він роздирає одяг і мовчки сидить до вечора. Потім стає на коліна, простягає руки й молиться. Він нічого не просить. Він лише каже, як є.",
+    "main": "«Беззаконня наші помножилися понад голову». Сам Ездра цього не робив, а каже «наші». І посеред сорому бачить щось мале і світле: «на малу хвилю» Бог дав милість.",
+    "gospel": "Молитва закінчується без «амінь»: «не встояти нам за це перед лицем Твоїм». Поруч немає ні виправдання, ні плану. Ісус розповів про чоловіка, який стояв здалека, бив себе в груди й казав тільки: Боже, будь милостивий до мене грішного! І пішов додому виправданий, тобто оголошений праведним від Бога (Луки 18:13–14). Це можливо, бо Ісус став на наше місце під цей суд і воскрес. Можна спинитися там, де спинився Ездра. Скажи, як є, навернися до Нього й довірся Його милості.",
+    "step": "Стань сьогодні ввечері на коліна, якщо дозволяє здоров’я, і трьома реченнями скажи Богові, як є.",
+    "prayer": "Боже мій, мені соромно підвести обличчя. Це переросло мене. Ти праведний. Дякую за маленьке світло в очах. Будь милостивий до мене, грішної людини, заради Ісуса. Амінь.",
+    "points": [
+     [
+      "Що було не так із цими шлюбами?",
+      "Закон забороняв родичатися з народами, які приносили жертви ідолам, дехто навіть власних дітей. Ішлося про інших богів, а не про інший колір шкіри чи паспорт. Рут із Моаву довірилася Богові Ізраїля, і її прийняли. Цим розділом не можна довести, що людям різних народів не можна одружуватися."
+     ],
+     [
+      "Кілок у стіні",
+      "Бог дав нам затвердитися на Його святому місці, каже Ездра, освітив наші очі й дав трохи ожити. Єврейською це «кілок», мала річ: є куди повісити пальто. Після вигнання це багато. Може, Бог ще не повернув тобі всього дому, а лише цвях у стіні. Ездра дякує за це зі сльозами на очах."
+     ]
+    ],
+    "ask": [
+     "За що тобі соромно перед Богом?",
+     "Який він, твій маленький «кілок у стіні»?"
+    ],
+    "v": [
+     [
+      6,
+      "І сказав я: Боже мій, соромлюся я та стидаюся піднести, Боже мій, обличчя своє до Тебе, бо беззаконня наші помножилися понад голову, а наша провина виросла аж до неба!..."
+     ],
+     [
+      8,
+      "А тепер на малу хвилю сталася нам милість від Господа, Бога нашого, щоб позоставити нам останок, і дати нам затвердитися на місці святині Його, щоб освітити очі наші, Боже наш, і дати нам трохи ожити в нашій неволі!"
+     ],
+     [
+      15,
+      "Господи, Боже Ізраїлів, Ти праведний, бо ми позосталися останком, як цього дня. Ось ми в провині своїй перед лицем Твоїм, бо не встояти нам за це перед лицем Твоїм!..."
+     ]
+    ]
+   }
+  },
+  {
+   "c": 10,
+   "en": {
+    "title": "Rain, and a hard decision",
+    "story": "A crowd gathers around Ezra, and they weep with him. One man says, “We have been unfaithful to our God, yet there is hope for Israel.” They decide to end the marriages. In December the men sit trembling in the square in pouring rain. It takes three months of hearings. Two men oppose the plan, and two others stand by them. The book ends with a list of names, and with children.",
+    "main": "This is one of the saddest endings in the Bible. The people were on the point of going under for a second time, and they took it seriously. The text reports it soberly and puts no song after it.",
+    "gospel": "“There is hope for Israel.” But what the chapter does can’t heal it: one sends away what is wrong, and the heart remains the same. Thirty years later it all began again. God went a different way. He didn’t send the unfaithful away but sent His Son to them, who loved the unfaithful and gave Himself up for them to cleanse them (Ephesians 5:25–26). He rose and is still calling. Come in from the rain. Confess to Him where you have been unfaithful, turn round, and trust Him.",
+    "step": "Do something kind today for a child whose parents have separated.",
+    "prayer": "Lord, there is hope, although so much is broken. I confess my unfaithfulness to You. See the children who had to pay for the guilt of adults. Protect marriages. Shelter those who are standing in the rain. Amen.",
+    "points": [
+     [
+      "Is this a rule for my marriage?",
+      "No. It concerned Israel under the Law of Moses, at a particular hour. The New Testament says clearly that a believer whose husband or wife doesn’t believe, but is willing to live with him, must not divorce (1 Corinthians 7:12–13). Nobody may use this chapter to break up your family. If you are being beaten or threatened, though, you may go to a safe place at once."
+     ],
+     [
+      "And the women and the children?",
+      "The chapter says nothing about how they fared. Perhaps you are such a child yourself: the parents separated because of some conviction, and you stood in the rain. It isn’t unbelieving to stumble here. God, who heard Hagar and her boy crying in the desert, also heard these. Guilt nearly always hits people who aren’t guilty. This is one of the reasons why He hates it."
+     ]
+    ],
+    "ask": [
+     "Whose tears are missing from the reports you know?",
+     "Where are you still standing in the rain because of a decision others made?"
+    ],
+    "v": [
+     [
+      2,
+      "Then Shecaniah son of Jehiel, an Elamite, said to Ezra: “We have been unfaithful to our God by marrying foreign women from the people of the land, yet in spite of this, there is hope for Israel."
+     ],
+     [
+      11,
+      "Now, therefore, make a confession to the LORD, the God of your fathers, and do His will. Separate yourselves from the people of the land and from your foreign wives.”"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Дощ і важке рішення",
+    "story": "Довкола Ездри збирається натовп, і всі плачуть разом із ним. Хтось каже: ми спроневірилися нашому Богові, але для Ізраїля ще є надія. Вирішують розірвати ці шлюби. Грудень, чоловіки, тремтячи, сидять на майдані під зливою. Розгляд триває три місяці. Двоє виступають проти, і ще двоє їх підтримують. Книга закінчується списком імен, і дітьми.",
+    "main": "Це одне з найсумніших закінчень у Біблії. Народ стояв на межі того, щоб загинути вдруге, і поставився до цього серйозно. Текст розповідає тверезо і не додає жодної пісні.",
+    "gospel": "«Але є ще надія для Ізраїля». Та зробленого в цьому розділі замало, щоб зцілити: людина відсилає хибне, а серце лишається таке саме. За тридцять років усе почалося знову. Бог пішов іншим шляхом. Він не відіслав невірних, а послав до них Свого Сина, Який полюбив невірних і віддав Себе за них, щоб їх очистити (Ефесян 5:25–26). Він воскрес і досі кличе. Заходь із дощу. Визнай Йому свою невірність, обернися й довірся.",
+    "step": "Зроби сьогодні щось добре для дитини, батьки якої розійшлися.",
+    "prayer": "Господи, надія є, хоч так багато зламано. Визнаю перед Тобою свою невірність. Глянь на дітей, які платили за провину дорослих. Бережи шлюби. Сховай тих, хто стоїть під дощем. Амінь.",
+    "points": [
+     [
+      "Чи це правило для мого шлюбу?",
+      "Ні. Це стосувалося Ізраїля під Законом Мойсея в певну годину. Новий Заповіт ясно каже: хто вірує, а має невіруючого чоловіка чи дружину, які згодні жити разом, нехай не розлучається (1 Коринтян 7:12–13). Ніхто не має права цим розділом руйнувати твою родину. Але якщо тебе б’ють чи погрожують, можна відразу йти в безпечне місце."
+     ],
+     [
+      "А жінки й діти?",
+      "Розділ нічого не каже про те, як їм велося. Може, така дитина й ти: батьки розійшлися через якісь переконання, а тебе лишили під дощем. Спіткнутися тут — не невірство. Бог, Який чув, як плакали в пустелі Агар та її хлопчик, чув і цих. Провина майже завжди б’є і по невинних. Це одна з причин, чому Він її ненавидить."
+     ]
+    ],
+    "ask": [
+     "Чиїх сліз бракує у звітах, які ти знаєш?",
+     "Де ти досі стоїш під дощем через рішення, яке ухвалили інші?"
+    ],
+    "v": [
+     [
+      2,
+      "І відповів Шеханія, Єхіїлів син, з Еламових синів, та й сказав до Ездри: Ми спроневірилися нашому Богові, бо взяли ми чужинок із народів цього краю за жінок. Але є ще надія для Ізраїля в цьому!"
+     ],
+     [
+      11,
+      "А тепер повиніться Господеві, Богові ваших батьків, і чиніть Його волю! І віддаліться від народів цього Краю та від тих чужих жінок!"
+     ]
+    ]
+   }
+  }
+ ]
+}
