@@ -148,6 +148,12 @@ def catechisms():
             add("cat" + letter, f"{q['number']}. {q['question']}", f"{q['number']}. {q['question_en']}", f"/catechism/#{letter}{q['number']}", found)
 
 
+def teachings():
+    for d in json.loads(read("doctrines/doctrines.json"))["doctrines"]:
+        en = d["en"]
+        add("doctrine", d["uk"]["title"], en["title"], f"/doctrines/#{d['id']}", refs("; ".join([*en["read"], *en["text"], en["why"], *en["misunderstanding"]])), refs(en["key"]))
+
+
 def words():
     for t in json.loads(read("glossary/glossary.json"))["terms"]:
         if t["verse"]:
@@ -187,6 +193,9 @@ def pilgrim():
 def games():
     verses = re.findall(r"ref: \['([^']+)', '[^']+'\]", read("games/holy-war/text.js"))
     add("game", "Духовна війна", "The Holy War", "/games/holy-war/", refs(". ".join(verses)))
+    for name, uk, en in (("nehemiah", "Мур Неемії", "Nehemiah’s Wall"), ("joseph", "Йосип: сім років", "Joseph: Seven Years"), ("tyndale", "Контрабандисти Тіндейла", "Tyndale’s Smugglers")):
+        verses = re.findall(r"\br: \['([^']+ \d+:\d+(?:–\d+)?)', '", read(f"games/{name}/text.js"))
+        add("game", uk, en, f"/games/{name}/", refs(". ".join(verses)))
     for name in ("fold", "stand", "gaza", "body", "come"):
         page = read(f"games/bible/{name}.js")
         main, en, uk = re.search(r"\bref: \['([^']+)', '[^']+'\], title: \['([^']+)', '([^']+)'\]", page).groups()
@@ -209,12 +218,12 @@ def games():
 
 
 def main():
-    for job in (today, by_chapter, by_passage, growing, first_steps, talks, grief, counsel, catechisms, words, courses, games, pilgrim):
+    for job in (today, by_chapter, by_passage, growing, first_steps, talks, grief, counsel, catechisms, teachings, words, courses, games, pilgrim):
         job()
     kinds = {}
     for e in entries:
         kinds[e[0]] = kinds.get(e[0], 0) + 1
-    least = dict(today=1, chapter=17, passage=1000, lesson=12, study=9, start=25, talk=12, grief=10, counsel=20, catw=100, catb=20, word=300, english=40, chinese=70, game=18)
+    least = dict(today=1, chapter=17, passage=1000, lesson=12, study=9, start=25, talk=12, grief=10, counsel=20, catw=100, catb=20, doctrine=30, word=300, english=40, chinese=70, game=18)
     short = [k for k, n in least.items() if kinds.get(k, 0) < n]
     if short:   # a page was rebuilt and can't be read any more
         sys.exit(f"Too few passages found for: {', '.join(short)}. Nothing was changed.")

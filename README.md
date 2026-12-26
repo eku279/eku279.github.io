@@ -16,11 +16,13 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 | `arminianism` | Непомітні небезпеки армініанства у служінні / The subtle dangers of Arminianism in ministry: seven dangers, the Arminian answers, faults of the Reformed, questions for a team (draft). Not linked from any page and marked `noindex` until Edison decides otherwise; then take the `robots` line out, add doors, and run `tools/sitemap.py`. Quotes NASB 1995 and Ohienko: keep the notice |
 | `istoria` | Моя історія / My story: a tool for writing a short testimony. It must never save or send what people write (draft) |
 | `workbook` | Як читати уривок Біблії, a workbook that teaches the six study steps of `growing` on three passages, with a blank sheet and a print version |
+| `line` | Залишайся на лінії / Stay on the line: a trainer in the eight Bible study skills of the Charles Simeon Trust’s First Principles course, in Ukrainian and English (draft). Each skill has an idea, an example, exercises and a passage to try alone; `#whole` uses all eight on Luke 18:9–14, `#group` is a plan for eight meetings. All the words are in `data.js`. The exercises are our own: never copy the Trust’s course material here. Answers and notes stay in the reader’s own browser |
 | `english` | English course for Ukrainian speakers |
 | `chinese` | Chinese course in Ukrainian and English (draft; more levels are being added) |
 | `level` | Level check in English and Chinese, about 5 minutes, with a result to send to a teacher. `#english` and `#chinese` open one test. The questions come from the two courses: run `tools/level.py` after changing them |
 | `counsel` | Одягнути нове / Put on the new: 23 Bible lessons on personal struggles, in Ukrainian and English (draft). The subjects follow the 24 chapters of John C. Broger's *Self-Confrontation*; the book is under copyright, so never paste or translate its text here. `lessons.json` holds the texts, and the same data stands inside `index.html` (`const D`): change both. The reader's notes stay in their own browser. Keep the safety boxes and check their phone numbers |
 | `koly` | Коли болить, help for grief and hard times |
+| `doctrines` | У що вірять християни / What Christians believe: 30 doctrines in Ukrainian and English, as a page and as open data (draft). Change `doctrines/doctrines.txt`, then run `tools/doctrines.py` |
 | `catechism` | Two Reformed catechisms in Ukrainian, as open data |
 | `glossary` | Church glossary in English, Ukrainian and Chinese |
 | `interpreter` | Sermon interpreter's helper, English and Ukrainian |
@@ -28,12 +30,14 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 | `svitlo` | A blackout plan for churches: what to prepare, a service without power, what to power first (draft) |
 | `den` | Plan your day around the power: a day planner for families in power cuts (draft) |
 | `susidy` | Printable neighbour check-in sheets for long power cuts (draft) |
+| `voda` | Drinking water in Odesa: the free city pump rooms, how much water to keep at home, and a notice to print (draft). Repairs change often: see `voda/README.md` |
 | `rezume` | Résumé helper for job seekers |
 | `napriam` | Find your direction: for Ukrainian university students, what AI changes in 15 fields and a plan for one month (draft) |
 | `dokazy` | Evidence folder: claims to the Register of Damage for Ukraine (draft, not checked by a lawyer) |
 | `dopomoha` | What help am I entitled to: payments, subsidies and other help for people on low incomes (draft) |
 | `shahrai` | Це шахраї? / Is this a scam? Ten practice messages and calls, a sheet to print and a ten-minute group plan (draft). The messages are in `Q`, in the page's script; links in them are never real addresses |
 | `dorosle` | Adult life: a manual for Ukrainian university students, with a budget calculator, renting, first job, health and food (draft). Figures and ticks stay in the reader's own browser |
+| `chytannia` | Вчитайся / Read closely: a reading trainer for Ukrainian teenagers, six texts on three levels with a PDF for teachers (draft, in Ukrainian only). The texts and questions are in `texts.js`. Answers stay in the reader's own browser |
 | `plakaty` | Плакати з QR-кодами / Posters with QR codes: twelve A4 posters with cards to cut out, for churches, shelters and dorms (draft). The words are in `plakaty/posters.json`; `tools/posters.py` makes the PDFs, the previews and the list on the page. Printed codes can't be changed: never move or delete a page that has a poster. Before printing many, check the helpline number on the `koly` poster |
 | `books` | Bible picture books |
 | `pilgrim` | Подорож Пілігрима / The Pilgrim's Progress, a side-scrolling game after John Bunyan's book, in Ukrainian and English (draft). One file; `#stage-6` opens one stage. The links shown after a stage are in `AFTER`, in the page's script. Each stage opens on a picture, `art/stage-1.webp` to `stage-12.webp` (820 × 820), made with Higgsfield. They show no one at the gate or the Interpreter's door and an empty cross: keep it that way. The moving strokes over them (embers, smoke, rays) are in `SCENES`, in the page's script |
@@ -47,6 +51,11 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 | `games/christiana` | Подорож Християни / Christiana’s journey, nine short stages after Part Two of The Pilgrim’s Progress (draft). It runs on `games/bible/engine.js` and `games/stories/kit.js`; `kit.js` holds the people and helpers, `one.js` stages 1–4, `two.js` stages 5–9. Never pictured: God, the Keeper of the gate, the Interpreter, an angel. Left out on purpose: the assault after the gate, the hanged men, the dead in Doubting Castle, Christiana’s longing to be gone. The last stage is about dying: it says so before it starts, it says that nobody chooses the day, and it ends without a bell. Keep that |
 | `games/catechism` | Запитання й відповіді / Questions and answers, on the two catechisms (draft). It reads `catechism/*.json`. `games/shelf.js` and `shelf.css` are shared by these three pages |
 | `games/holy-war` | Духовна війна / The Holy War, a tower defense game after John Bunyan’s book, in Ukrainian and English. `text.js` holds all the words, `art.js` the drawings, `game.js` the rules. No voices; the music was made with Gemini, the sounds are CC0. Linked from the home page, lesson 9 of `growing` and the passage finder |
+| `games/nehemiah` | Мур Неемії / Nehemiah’s Wall, a small strategy game on Nehemiah 1–6, in Ukrainian and English (draft). The pace (`R` in `game.js`) was set with automatic players: test again after changing it |
+| `games/joseph` | Йосип: сім років / Joseph: Seven Years, a story and grain-keeping game on Genesis 37–50, in Ukrainian and English (draft). After “What would you do?” no answer counts as wrong, and the game shows what Joseph did: keep it that way |
+| `games/tyndale` | Контрабандисти Тіндейла / Tyndale’s Smugglers, seven packing puzzles with the story of the first printed English New Testament, in Ukrainian and English (draft). The voyages are in `rules.js`; each was checked to have an answer at its highest number of books. `text.js` ends with a page on the Bible in Ukrainian |
+| `games/kit` | What those three games share: people, scenery, the panel, story lines, sound (`kit.js`, `kit.css`). In each game `text.js` holds all the words, as [English, Ukrainian] |
+| `games/yellow-cart` | Yellow cart 12-in-1, three pixel games (a platformer, a tower defense and an undersea shooter) in four versions each, behind one menu, in the spirit of old 100-in-1 cartridges. English only, one file, no lesson in it. To add a version, add a line to `LIST` in the page's script; to add a game, add a function to `GAMES`. The tunes are original and played by the page itself. Linked from `games` |
 | `odesa` | Guides to Odesa: for Chinese music students, for Ukrainians from other regions, and for English speakers from abroad |
 | `odesa/power` | Blackout basics for newcomers in Odesa, in Chinese and English (draft) |
 | `bible` | Find by Bible passage: everything on the site about a chapter |
@@ -59,10 +68,12 @@ After every change GitHub also runs the tests of `dokazy` and `dopomoha` (`.gith
 ## Bible texts and pictures
 
 - `today`, `chapters` and `sections` go through whole books of the Bible, so their English verses are from the Berean Standard Bible (public domain; the text is in `interpreter/bible`). The NASB may not be used there: its publisher allows up to 1,000 verses, but not a whole book.
-- `growing`, `rodyna`, `nedilia`, `udvoh`, `istoria`, `workbook`, `pytannia` and `books` quote single passages from the NASB 1995. Keep the notice with the link to www.Lockman.org on those pages.
+- `growing`, `rodyna`, `nedilia`, `udvoh`, `istoria`, `workbook`, `line`, `pytannia`, `doctrines` and `books` quote single passages from the NASB 1995. Keep the notice with the link to www.Lockman.org on those pages.
 - `counsel` quotes the Berean Standard Bible in English and Biblica's Open New Ukrainian Translation in Ukrainian (CC BY-SA 4.0: keep the notice in its footer). That translation counts most psalms one lower.
 - `games/bible` quotes single verses: NASB 1995 in English (keep the notice on its start page), Огієнко in Ukrainian. It never pictures God, Jesus or an angel: the Shepherd in John 10 is only heard, and only in words from that chapter.
+- `games/nehemiah`, `games/joseph` and `games/tyndale` quote single verses: NASB 1995 in English (the notice is on each “About this game” page: keep it), Огієнко in Ukrainian. They never picture God. Each “About” page also says what the game adds to the Bible or to history.
 - `games/holy-war` quotes seven single verses: Berean Standard Bible in English, Огієнко in Ukrainian. It never pictures Emmanuel, only his banners and people around him: keep it that way.
+- The music in those three games is in the public domain too, in Bach’s settings: Old Hundredth (`nehemiah`), “Aus tiefer Not” (`tyndale`) and “Was Gott tut, das ist wohlgetan” (`joseph`). `tools/music/stories.py` arranges it; the loop times are in `LOOP` at the top of each `game.js`.
 - The music in `games/bible` and `games/audio` is in the public domain: "Der Herr ist mein getreuer Hirt" (`fold`), "A Mighty Fortress" (`stand`), "O Lamm Gottes, unschuldig" (`gaza`), "Praise to the Lord, the Almighty" (`body`) and the Genevan Psalm 42 (`come`), all in Bach's settings, then "Amazing Grace" (`music-en`) and "Mo Li Hua" (`music-zh`). `tools/music` arranges and plays them with free instruments (MuseScore_General, MIT). If a tune is rendered again, copy its new loop times into `TUNE` in `games/bible/engine.js` or `LOOP` in `games/play.js`.
 - The `share.png` files (1200 × 630) are the pictures people see when someone shares a link.
 
@@ -76,13 +87,13 @@ Almost every page ends with `<script src="/next.js" data-page="..." defer></scri
 - **Bible passages:** `tools/passages.py` reads the references on every page and writes `bible/passages.json` for the passage page. Run it after adding lessons, or leave it to the Monday check.
 - **Words:** `glossary/glossary.json` is the one word list. After changing it, run `python3 tools/words.py`. That updates the glossary page, the table files and the interpreter's helper, and checks the words in Growing in Christ.
 - The résumé helper, the evidence folder and `dopomoha` promise to store nothing, so they don't load `next.js`: their links are in their own HTML, and `?l=en` opens them in English.
-- Those three, `napriam` and the Odesa guide link only to practical pages, not to Bible pages.
+- Those three, `napriam`, `chytannia` and the Odesa guide link only to practical pages, not to Bible pages.
 
 - **Choosing a reading:** `pick.js` draws the menus «Обери, що читати» (book, chapter, whole chapter or passage) on `today`, `chapters` and `sections`, from the two `data/index.json` files. New readings appear in the menus by themselves. The same script adds the share buttons, the paths of `start` (an address with `?path=john`) and «Продовжити» (Continue), which is kept only in the reader’s own browser. Keep `data-pick`, `data-topick`, `data-resume`, `data-way`, `data-share` and the `pick.js` line when you edit those pages.
 
 ## Pages that open without internet
 
-`svitlo`, `den`, `susidy` and `odesa/power` are needed most when the power and the internet are gone, so they load `/offline.js`. After one visit in Chrome or Safari the browser keeps a copy (`/sw.js` does it), and a line under the header says so. With internet the reader always gets the newest page. The day planner also keeps the last schedule it loaded and shows when that was.
+`svitlo`, `den`, `susidy` and `odesa/power` are needed most when the power and the internet are gone, so they load `/offline.js`. `chytannia` does too, for lessons without internet. After one visit in Chrome or Safari the browser keeps a copy (`/sw.js` does it), and a line under the header says so. With internet the reader always gets the newest page. The day planner also keeps the last schedule it loaded and shows when that was.
 
 - To add a page: a line in `FILES` in `sw.js`, and `<script src="/offline.js" defer></script>` in the page. Don't add `rezume`, `dokazy` or `dopomoha`: they promise to store nothing.
 - To switch it off: replace the whole of `sw.js` with `self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('offline ')).map(n=>caches.delete(n)))).then(()=>self.registration.unregister())));` and take the `offline.js` line out of the pages. Don't just delete `sw.js`: phones that saved a page would keep the old keeper.
@@ -112,7 +123,7 @@ A report sent on GitHub wakes an AI agent, which prepares a correction for Ediso
 
 ## Motion
 
-The home page (doors, ivy, cat), `pytannia` (tea), `koly` (stars, smoke, lit windows), `pilgrim` (stage pictures) and `growing` (four lessons) have small animations, written in CSS, SVG and canvas inside each page: no video files, no libraries. Keep three rules: nothing flashes or blinks, nothing moves behind or over text that people read, and everything stands still for people who set their device to reduce motion.
+The home page (doors, ivy, cat), `pytannia` (tea), `koly` (stars, smoke, lit windows), `pilgrim` (stage pictures) and `growing` (four lessons) have small animations, written in CSS, SVG and canvas inside each page: no video files, no libraries. `chapters` and `sections` show one moving picture for each book of the Bible from `scenes` (rules and ideas: `scenes/GUIDE.md`, check: `tools/scenes.py`). Keep three rules: nothing flashes or blinks, nothing moves behind or over text that people read, and everything stands still for people who set their device to reduce motion.
 
 The home page also describes the Channel Manager tool. Google's sign-in settings for that tool may point to this address, so keep that section and `privacy.html`. `googlee4f469806b3f8bdd.html` proves to Google Search Console whose site this is: keep it too.
 

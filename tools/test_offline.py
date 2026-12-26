@@ -6,6 +6,7 @@ from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SHOTS = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else None
 PAGES = re.findall(r"^  '(/[^']+/)':", (ROOT / "sw.js").read_text("utf-8"), re.M)
+SCRIPTS = re.findall(r"^  '(/[^']+/)': \[.*\.js'", (ROOT / "sw.js").read_text("utf-8"), re.M)   # pages with a script file of their own
 mode = {"now": "on"}; fails = []
 
 class Site(http.server.SimpleHTTPRequestHandler):
@@ -33,7 +34,7 @@ midnight = lambda n: str(int(time.time()) // 86400 * 86400 + n * 86400)
 
 with sync_playwright() as p:
     b = p.chromium.launch()
-    ok("pages listed in sw.js", len(PAGES) == 4, str(PAGES))
+    ok("pages listed in sw.js", len(PAGES) == 5, str(PAGES))
     for path in PAGES:
         mode["now"] = "on"; errs = []
         c = b.new_context(viewport={"width": 390, "height": 844}, locale="uk-UA", timezone_id="UTC"); g = c.new_page(); g.on("pageerror", lambda e: errs.append(str(e)))
@@ -52,7 +53,7 @@ with sync_playwright() as p:
             mode["now"] = m; net["up"] = False; t = time.time(); g.goto(SITE + path + "?l=en"); took = time.time() - t
             g.wait_for_selector("#offline:not([hidden])", timeout=8000); g.wait_for_timeout(300)
             ok(f"{path} opens with the internet {m} ({took:.1f} s)", took < limit and len(g.inner_text("body")) > whole * .6, str(took))
-            ok(f"{path} {m}: says it is a copy", "copy saved on" in g.inner_text("#offline") and "…" not in g.inner_text("#offline"), g.inner_text("#offline"))
+            ok(f"{path} {m}: says it is a copy", re.search("copy saved on|копія, збережена", g.inner_text("#offline")) and "…" not in g.inner_text("#offline"), g.inner_text("#offline"))
             ok(f"{path} {m}: the shared scripts are there", g.locator(".report a").count() == 2)
             if path == "/den/":
                 g.wait_for_function("document.querySelector('#src').innerText.includes('saved on')", timeout=8000)
@@ -60,7 +61,8 @@ with sync_playwright() as p:
             if SHOTS: g.screenshot(path=SHOTS / (path.strip("/").replace("/", "-") + f"-{m}.png"))
         if path == "/susidy/":
             mode["now"] = "off"; ok(path + " PDFs are saved", g.evaluate("Promise.all(['arkushi.pdf','sheets.pdf'].map(f=>fetch(f).then(r=>r.blob()).then(x=>x.size))).then(a=>Math.min(...a))") > 50000)
-        mode["now"] = "on"; net["up"] = True; g.goto(SITE + path); g.wait_for_selector("#offline:not([hidden])"); ok(path + " back online: a new page, not the copy", "copy saved" not in g.inner_text("#offline"), g.inner_text("#offline"))
+        if path in SCRIPTS: g.wait_for_timeout(10000)   # the slow requests above must end first: a browser opens only six at a time
+        mode["now"] = "on"; net["up"] = True; g.goto(SITE + path); g.wait_for_selector("#offline:not([hidden])"); ok(path + " back online: a new page, not the copy", not re.search("copy saved|копія, збережена", g.inner_text("#offline")), g.inner_text("#offline"))
         ok(path + " no script errors", not errs, str(errs)); c.close()
     # the rest of the site is left alone
     c = b.new_context(); g = c.new_page(); g.goto(SITE + "/dopomoha/"); g.wait_for_timeout(500)
