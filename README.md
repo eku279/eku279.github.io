@@ -31,6 +31,7 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 | `napriam` | Find your direction: for Ukrainian university students, what AI changes in 15 fields and a plan for one month (draft) |
 | `dokazy` | Evidence folder: claims to the Register of Damage for Ukraine (draft, not checked by a lawyer) |
 | `dopomoha` | What help am I entitled to: payments, subsidies and other help for people on low incomes (draft) |
+| `shahrai` | Це шахраї? / Is this a scam? Ten practice messages and calls, a sheet to print and a ten-minute group plan (draft). The messages are in `Q`, in the page's script; links in them are never real addresses |
 | `dorosle` | Adult life: a manual for Ukrainian university students, with a budget calculator, renting, first job, health and food (draft). Figures and ticks stay in the reader's own browser |
 | `books` | Bible picture books |
 | `pilgrim` | Подорож Пілігрима / The Pilgrim's Progress, a side-scrolling game after John Bunyan's book, in Ukrainian and English (draft). One file; `#stage-6` opens one stage. The links shown after a stage are in `AFTER`, in the page's script. Each stage opens on a picture, `art/stage-1.webp` to `stage-12.webp` (820 × 820), made with Higgsfield. They show no one at the gate or the Interpreter's door and an empty cross: keep it that way. The moving strokes over them (embers, smoke, rays) are in `SCENES`, in the page's script |
