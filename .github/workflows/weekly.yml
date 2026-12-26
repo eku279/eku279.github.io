@@ -1,0 +1,29 @@
+name: Weekly check
+
+on:
+  schedule:
+    - cron: "23 7 * * 1"   # Mondays, after the library's own morning update
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency: weekly
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Refresh the video links from the library
+        run: python3 tools/connect.py
+      - name: Save them
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catechism/videos.json today/videos.json
+          git diff --cached --quiet || (git commit -m "Refresh the video links ($(date -u +%F))" && git pull --rebase && git push)
+      - name: Look for broken links
+        run: python3 tools/check_links.py
