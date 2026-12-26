@@ -11,7 +11,7 @@ goal: Упевнено ставиш запитання й заперечуєш �
 # Коротка відповідь
 Одне *Yes* або *No* звучить сухо. Додай особу й дієслово.
 + Is your sister married? – Yes, she is. | Твоя сестра заміжня? – Так.
-+ Are you busy? – No, I’m not. | Ти зараз маєш справи? – Ні.
++ Are you busy? – No, I’m not. | Ти зараз зайнята? – Ні.
 + They aren’t at home. | Їх немає вдома.
 # Де ми вживаємо to be, а українська ні
 Стан і відчуття часто передаємо через *be* + прикметник.
@@ -34,17 +34,17 @@ v: wrong | неправильний, неправий | This answer is wrong.
 v: late | той, хто запізнюється; пізно | Sorry, I’m late.
 v: at home | удома | My parents are at home.
 v: today | сьогодні | We’re busy today.
-d: Marta | Hi, Ivan! Are you busy? | Привіт, Іване! Маєш справи?
+d: Marta | Hi, Ivan! Are you busy? | Привіт, Іване! Ти зайнятий?
 d: Ivan | No, I’m not. Why? | Ні. А що?
 d: Marta | I’m hungry. Is the café open? | Я голодна. Кафе відчинене?
 d: Ivan | Yes, it is. But it isn’t cheap. | Так. Але воно недешеве.
-d: Marta | That’s OK. Are you ready? | Нічого. Йдемо?
+d: Marta | That’s OK. Are you ready? | Нічого страшного. Ти готовий?
 d: Ivan | Yes, I am. | Так.
 mc: ___ your parents at home? | Is | Are* | Am
 mc: My brother ___ married. | isn’t* | aren’t | not
 mc: – Is it cold today? – No, ___ | it isn’t.* | it not. | isn’t.
 mc: Як сказати «Я згоден»? | I agree.* | I’m agree. | I’m agreeing.
-gap: We ___ late. It’s only nine o’clock. (не є) | aren’t / are not / ’re not
+gap: We ___ late. It’s only nine o’clock. (не) | aren’t / are not / ’re not
 gap: ___ I right? | Am
 ord: Is your sister at home? | Твоя сестра вдома?
 ord: They are not ready | Вони не готові
@@ -90,17 +90,17 @@ d: Kate | Nice to meet you, Oleh. Where are you from? | Приємно позн�
 d: Oleh | I’m from Ukraine. And you? | З України. А ти?
 d: Kate | I’m British. What do you do? | Я британка. Ким ти працюєш?
 d: Oleh | I’m an engineer. And I’m a student of English! | Я інженер. І ще вивчаю англійську!
-d: Kate | Your English is good. | У тебе хороша англійська.
+d: Kate | Your English is good. | Ти добре говориш англійською.
 d: Oleh | Thanks! I speak only a little. | Дякую! Я говорю лише трохи.
 mc: She’s ___ engineer. | a | an* | –
 mc: I’m from ___. | Ukraine* | the Ukraine | Ukrainian
 mc: My friend is from China. He’s ___. | China | Chinese* | Chinish
 mc: – What do you do? – … | I’m a cook.* | I’m fine. | I’m busy with you.
 gap: Germany → a ___ car | German
-gap: He’s ___ driver. | a
+gap: He’s ___ driver. (професія) | a
 gap: Where are you ___? – I’m from Poland. | from
 ord: I speak a little English | Я трохи розмовляю англійською
-ord: My father is a farmer | Мій батько фермер
+ord: My father is a farmer | Мій батько — фермер
 
 == My, your, his: whose is it? | Мій, твій, його: чиє це?
 goal: Скажеш, що кому належить.
@@ -121,7 +121,7 @@ goal: Скажеш, що кому належить.
 | кілька, вже є s | + ’ | *my parents’ house* |
 | особлива множина | + ’s | *the children’s room* |
 + Whose bag is this? – It’s Olha’s. | Чия це сумка? – Ольжина.
-+ Their son is my friend. | Їхній син мій друг.
++ Their son is my friend. | Їхній син — мій друг.
 + What’s your husband’s name? | Як звати твого чоловіка?
 x the car of my brother | my brother’s car | Про людей природніше казати з ’s.
 x She loves his son. (про свого сина) | She loves her son. | His = його. Якщо мати жінка, кажемо her.
@@ -149,8 +149,8 @@ mc: Max is here. This is ___ car. | his* | her | he
 mc: телефон Анни = | Anna’s phone* | Annas phone | phone Anna
 mc: We love ___ city. | our* | us | we
 mc: ___ keys are these? | Who | Whose* | Who’s // Who’s = who is. Чий = whose.
-gap: Olha and ___ husband are teachers. | her
-gap: My friends are here. This is ___ house. | their
+gap: Olha and ___ husband are teachers. (її) | her
+gap: My friends are here. This is ___ house. (їхній) | their
 gap: my mother + car = my ___ car | mother’s
 ord: What is your brother’s name? | Як звати твого брата?
 lis: It’s his book. | It’s his book.* | It’s her book.
@@ -198,8 +198,8 @@ mc: ___ you have a ticket? | Do* | Does | Are
 mc: He ___ tall. | is* | has
 mc: Does she ___ a car? | has | have* | is
 gap: We ___ have a garden. (не) | don’t / do not
-gap: He ___ a beard. | has
-gap: Her hair ___ dark. | is
+gap: He ___ a beard. (у нього є) | has
+gap: Her hair ___ dark now. | is
 ord: I have two brothers | У мене двоє братів
 ord: Does he have a dog? | У нього є собака?
 
@@ -210,6 +210,7 @@ r: Today Andrew has news about Jesus. “We have found the Messiah!” he says. 
 r: Andrew and Simon go to Jesus.
 r: Jesus looks at Simon. “You are Simon,” He says. Then He gives Simon a new name: Peter. Peter means “rock”.
 r: Simon has a new friend, a new name and a new life.
+v: fishermen | рибалки | The fishermen are in the boat.
 v: boat | човен | They have a small boat.
 v: found | знайшов, знайшли | We have found the Messiah!
 v: near | біля, поруч | My house is near the sea.
@@ -254,7 +255,7 @@ x I am work in a shop. | I work in a shop. | Be і звичайне дієсло
 say: *-s* звучить /s/ (*works*), /z/ (*lives*), /ɪz/ (*watches*). *Goes* читається /ɡoʊz/, а *does* /dʌz/.
 v: live | жити, мешкати | We live in Kharkiv.
 v: work | працювати; робота | I work in a school.
-v: study | вчитися, вивчати | She studies at university.
+v: study | вчитися, вивчати | She studies in Lviv.
 v: go | іти, їхати | I go to work by bus.
 v: read | читати | He reads every day.
 v: write | писати | She writes letters.
@@ -324,9 +325,9 @@ mc: ___ your sister speak English? | Do | Does* | Is
 mc: We ___ smoke. | don’t* | doesn’t | aren’t
 mc: He doesn’t ___ coffee. | drinks | drink* | drinking
 mc: – Do they live here? – Yes, they ___. | do* | live | are
-gap: Where ___ you live? | do
+gap: Where ___ you live now? | do
 gap: She ___ like fish. (не) | doesn’t / does not
-gap: What ___ he want? | does
+gap: What ___ he want now? | does
 ord: Do you like your job? | Тобі подобається твоя робота?
 ord: I do not understand the question | Я не розумію запитання
 lis: He doesn’t know. | He does know. | He doesn’t know.*
@@ -430,7 +431,7 @@ mc: She ___ late. | is never* | never is | isn’t never
 mc: 0% = | never* | rarely | sometimes
 mc: Він ніколи не їсть м’яса. | He never eats meat.* | He never doesn’t eat meat. | He doesn’t never eat meat.
 gap: I ___ up at six. (вставати) | get
-gap: We ___ breakfast at home. | have / eat
+gap: We ___ breakfast at home. (снідаємо) | have / eat
 ord: He usually goes to bed early / Usually he goes to bed early | Він зазвичай рано лягає спати
 ord: Do you often cook dinner? | Ти часто готуєш вечерю?
 lis: I sometimes walk. | I sometimes walk.* | I sometimes work.
@@ -500,7 +501,7 @@ mc: ___ any buses today? | Is there | Are there* | There are
 mc: There ___ any shops here. | isn’t | aren’t* | not
 mc: – Is there a park? – Yes, ___ | there is.* | it is. | there’s.
 gap: There ___ five rooms in the house. | are
-gap: Are there ___ good restaurants here? | any
+gap: Are there ___ good restaurants here? (якісь) | any / some
 ord: There is a small market near the station / Near the station there is a small market | Біля вокзалу є маленький ринок
 ord: Is there a toilet here? | Тут є туалет?
 lis: There’s a bank. | There’s a park. | There’s a bank.*
@@ -553,7 +554,7 @@ mc: My father is ___ work. | at* | on | under
 mc: Стілець стоїть між столом і дверима: The chair is ___ the table and the door. | between* | behind | above
 gap: The car is in ___ of the house. (перед) | front
 gap: The cat is ___ the bed. (під) | under
-gap: The milk is ___ the fridge. | in
+gap: The milk is ___ the fridge. (у) | in / inside
 ord: Your glasses are on the shelf | Твої окуляри на полиці
 lis: She’s in the kitchen. | She’s in the kitchen.* | There’s chicken.
 
@@ -586,23 +587,23 @@ v: animal | тварина | The children love animals.
 v: bird | птах | There’s a bird in the tree.
 v: horse | кінь | The horse is brown.
 v: flower | квітка | These flowers are for you.
-v: same | той самий, однаковий | We live in the same street.
+v: same | той самий, однаковий | We live on the same street.
 v: next | наступний | The next bus is at five.
 v: weather | погода | The weather is good.
 d: Vira | There’s a cat in our garden! | У нас у саду кіт!
 d: Petro | What color is the cat? | Якого кольору?
 d: Vira | It’s white. And there’s a dog too. | Білий. І собака теж.
 d: Petro | Is the dog big? | Великий собака?
-d: Vira | No, but the cat is not happy. | Ні, але кіт не радий.
+d: Vira | No, but the cat is not happy. | Ні, але кіт незадоволений.
 d: Petro | I like dogs, but I have to help the cat! | Я люблю собак, але кота треба рятувати!
 mc: I have ___ cat. ___ cat is black. | a … The* | the … A | – … The
 mc: I like ___ coffee. (узагалі) | – * | the | a
 mc: ___ sun is yellow. | A | The* | –
 mc: We live in ___ Odesa. | the | a | – *
-gap: She plays ___ guitar. | the
-gap: There’s ___ bird in the tree. | a
-gap: Open ___ door, please. (ці двері) | the
-ord: There is a man in the garden | У саду якийсь чоловік
+gap: She plays ___ guitar. (уміє грати) | the
+gap: There’s ___ bird in the tree. (якийсь один) | a / one
+gap: Open ___ door, please. (ти знаєш які) | the
+ord: There is a man in the garden / In the garden there is a man | У саду якийсь чоловік
 ord: The weather is good today / Today the weather is good | Сьогодні гарна погода
 
 == Go straight, turn left | Іди прямо, поверни ліворуч
@@ -650,8 +651,8 @@ mc: Як сказати «Не чекай!»? | No wait! | Don’t wait!* | Not 
 mc: Протилежне до left: | right* | straight | next
 mc: ___ go to the park! (Ходімо) | Let’s* | Let | Lets to
 mc: Навпроти банку: | opposite the bank* | behind the bank | past the bank
-gap: Turn left ___ the traffic lights. | at
-gap: How do I ___ to the station? | get
+gap: Turn left ___ the traffic lights. (на світлофорі) | at
+gap: How do I ___ to the station? (дістатися) | get
 gap: ___ cross the road here! (не) | Don’t / Do not
 ord: Go straight and turn left | Іди прямо й поверни ліворуч
 lis: Turn right. | Turn left. | Turn right.*
@@ -729,10 +730,10 @@ mc: We don’t have ___ sugar. | some | any* | a
 mc: There’s ___ milk in the cup. | some* | any | a
 mc: Що незлічуване? | egg | rice* | potato
 mc: Can I have ___ apple? | a | an* | some
-gap: Are there ___ tomatoes? | any
+gap: Are there ___ tomatoes? (якісь) | any / some
 gap: a ___ of water (пляшка) | bottle
-gap: The money ___ on the table. | is
-ord: There is some cheese in the fridge | У холодильнику є сир
+gap: The money ___ on the table now. | is
+ord: There is some cheese in the fridge / In the fridge there is some cheese | У холодильнику є сир
 ord: Do we have any eggs? | У нас є яйця?
 
 == How much, how many? | Скільки?
@@ -740,8 +741,8 @@ goal: Запитаєш про кількість і скажеш «багато�
 # Much і many
 | | Злічувані | Незлічувані |
 | скільки? | *how many eggs?* | *how much milk?* |
-| багато (не/чи) | *not many* | *not much* |
-| багато (так) | *a lot of eggs* | *a lot of milk* |
+| багато (заперечення, питання) | *not many* | *not much* |
+| багато (ствердження) | *a lot of eggs* | *a lot of milk* |
 | трохи, кілька | *a few eggs* | *a little milk* |
 | забагато | *too many eggs* | *too much milk* |
 *A lot of* підходить до всього, тож якщо сумніваєшся, вибирай його. Про ціну завжди питаємо *How much?*
@@ -778,7 +779,7 @@ mc: There are ___ people here! I can’t see. | too much | too many*
 mc: She has ___ books. | a lot of* | much | a little
 gap: How ___ does it cost? | much
 gap: I have a ___ friends in Poland. (кілька) | few
-gap: Can I pay ___ card? | by
+gap: Can I pay ___ card? | by / with
 ord: How many brothers do you have? | Скільки в тебе братів?
 ord: I do not have much time | У мене небагато часу
 lis: How many? | How much? | How many?*
@@ -786,7 +787,7 @@ lis: How many? | How much? | How many?*
 == I’d like… In a café | Я хотів би… У кафе
 goal: Зробиш замовлення в кафе ввічливо.
 # Want і would like
-*I want* прямо каже про бажання. У кафе, магазині чи в гостях кажи *I’d like* (= *I would like*): так само просить дорослий вихований мовець.
+*I want* звучить прямо, майже як вимога. У кафе, магазині чи в гостях ввічливіше сказати *I’d like* (= *I would like*).
 | | Форма |
 | замовляю | *I’d like a soup, please.* |
 | хочу щось зробити | *I’d like **to** pay.* |
@@ -915,7 +916,7 @@ idiom: big cheese | велика шишка, важлива людина | He’
 === 5 | Can and now | Уміння й «зараз»
 
 == Can and can’t | Можу, вмію
-goal: Скажеш, що вмієш, попросиш дозволу й про послугу.
+goal: Скажеш, що вмієш, попросиш дозволу або допомоги.
 # Одне слово, три завдання
 | Що кажемо | Приклад |
 | уміння | *I **can** swim.* Я вмію плавати. |
@@ -950,16 +951,16 @@ v: idea | ідея | That’s a good idea.
 d: Lidia | We need help at church on Saturday. Can you come? | У суботу нам потрібна допомога в церкві. Зможеш прийти?
 d: Bohdan | Yes, I can. What do you need? | Так, зможу. Що треба?
 d: Lidia | Can you cook? | Готувати вмієш?
-d: Bohdan | No, I can’t cook at all! But I can carry tables. | Ні, зовсім не вмію! Але можу носити столи.
+d: Bohdan | No, I can’t cook at all! But I can carry tables. | Ні, зовсім не вмію! Але можу переносити столи.
 d: Lidia | Great. Can you play the guitar too? | Чудово. А на гітарі граєш?
 d: Bohdan | A little. | Трохи.
 mc: He can ___ very well. | sing* | sings | to sing
 mc: ___ I open the window? | Can* | Am | Do can
 mc: She speaks English ___. | good | well*
 mc: Зовсім не вмію плавати: | I can’t swim at all.* | I can swim a little. | I don’t can swim.
-gap: ___ you help me, please? | Can / Could
-gap: I ___ hear you. Speak louder! (не) | can’t / cannot / can not
-gap: Can you ___ a bike? | ride
+gap: ___ you help me, please? | Can / Could / Will / Would
+gap: I ___ hear you. Speak louder! (не можу) | can’t / cannot / can not
+gap: Can you ___ a bike? (їздити) | ride
 ord: My sister can speak three languages | Моя сестра розмовляє трьома мовами
 lis: I can’t come. | I can come. | I can’t come.*
 
@@ -995,7 +996,7 @@ v: clean | прибирати, чистити; чистий | I’m cleaning my 
 v: dress | сукня | It’s a beautiful dress.
 v: shirt | сорочка | He’s wearing a white shirt.
 v: shoes | взуття, черевики | My shoes are wet.
-d: Dad | Hi! What are you doing? | Привіт! Що ви робите?
+d: Dad | Hi! What are you doing? | Привіт! Що ти робиш?
 d: Mila | I’m doing my homework. | Я роблю домашнє завдання.
 d: Dad | And where’s your brother? Is he studying? | А де твій брат? Вчиться?
 d: Mila | No, he isn’t. He’s playing in the garden. | Ні. Він грається в саду.
@@ -1005,11 +1006,11 @@ mc: Look! It ___. | is snowing* | snow | snowing
 mc: What ___ you doing? | do | are* | is
 mc: They ___ sleeping. They’re reading. | aren’t* | don’t | isn’t
 mc: sit → | siting | sitting* | sitteing
-gap: She ___ talking on the phone now. | is // She is або she’s.
+gap: She ___ talking on the phone now. | is / ’s // She is або she’s.
 gap: I’m ___ (make) a cake. | making
-gap: ___ it raining? | Is
+gap: ___ it raining now? | Is
 ord: What are you doing now? | Що ти зараз робиш?
-ord: The children are playing in the garden | Діти граються в саду
+ord: The children are playing in the garden / In the garden the children are playing | Діти граються в саду
 
 == I work or I’m working? | I work чи I’m working?
 goal: Вибереш між «зазвичай» і «зараз».
@@ -1055,7 +1056,7 @@ mc: She usually ___ a dress, but today she’s wearing jeans. | wears* | is wear
 gap: It ___ (rain) now. Take an umbrella. | is raining / ’s raining / s raining
 gap: Water ___ (boil) at 100 degrees. | boils
 gap: We ___ (need) help now. | need
-ord: I usually walk to work but today I am driving / Today I am driving but I usually walk to work | Зазвичай я ходжу на роботу пішки, але сьогодні їду машиною
+ord: I usually walk to work but today I am driving / Today I am driving but I usually walk to work / I usually walk to work but I am driving today / Usually I walk to work but today I am driving / Usually I walk to work but I am driving today / I am driving today but I usually walk to work | Зазвичай я ходжу на роботу пішки, але сьогодні їду машиною
 
 == I have to, I must | Мушу, треба, не треба
 goal: Скажеш про обов’язки й поясниш лікареві, що болить.
@@ -1104,8 +1105,8 @@ mc: She ___ work on Saturday. | have to | has to* | must to
 mc: Заборона: You ___ park here. | mustn’t* | don’t have to
 mc: Не обов’язково: You ___ come early. | mustn’t | don’t have to*
 mc: My teeth ___. | hurt* | hurts | is hurt
-gap: I ___ to go now. (мушу) | have
-gap: ___ I have to pay? | Do
+gap: I ___ to go now. (мушу) | have / need
+gap: ___ I have to pay now? | Do
 gap: one tooth, two ___ | teeth
 ord: You have to drink a lot of water | Тобі треба пити багато води
 lis: You mustn’t go. | You must go. | You mustn’t go.*
@@ -1183,7 +1184,7 @@ mc: We ___ at school yesterday. | was | were* | are
 mc: My mother ___ born in 1970. | was* | is | –
 mc: They were here two days ___. | ago* | last | before
 mc: ___ your brother at the party? | Were | Was* | Did
-gap: I ___ tired last night. | was
+gap: I ___ (be) tired last night. | was
 gap: The shops ___ open yesterday. (не) | weren’t / were not
 gap: ___ week we were in Lviv. (минулого) | Last
 ord: How was your weekend? | Як минули твої вихідні?
@@ -1288,7 +1289,7 @@ mc: I ___ go to work yesterday. | didn’t* | wasn’t | don’t
 mc: – Did she come? – Yes, she ___. | did* | came did | was
 gap: We ___ (go) to the sea last summer. | went
 gap: She ___ (give) me her umbrella. | gave
-gap: Where ___ you find it? | did
+gap: Where ___ you find it yesterday? | did
 ord: Where did you buy this bag? | Де ти купив цю сумку?
 ord: I did not see your message | Я не бачив твого повідомлення
 
@@ -1334,7 +1335,7 @@ mc: She ___ going to call you. | is* | – | does
 mc: Look at that suitcase! It’s going to ___! | fall* | falls | falling
 mc: What ___ they going to do? | do | are* | is
 mc: See you ___ week! | next* | the next | in next
-gap: We’re ___ to move to Lviv. | going
+gap: We’re ___ (go) to move to Lviv. | going
 gap: I’m going ___ cook dinner. | to
 gap: The plane arrives ___ two hours. (за дві години) | in
 ord: What are you going to do tomorrow? | Що ти збираєшся робити завтра?
@@ -1343,7 +1344,7 @@ ord: He is not going to sell his house | Він не збирається про
 --- wrap
 read: The father ran | Батько побіг
 r: Jesus told this story. A man had two sons. One day the younger son said, “Father, give me my money now.” His father gave it to him, and the son went to a far country.
-r: He had a lot of friends and a lot of parties. But soon he had no money, and there was no food in that country. He was alone and hungry. He worked with pigs, and he wanted to eat the pigs’ food.
+r: There he had a lot of parties, and he spent all his money. Then there was no food in that country. He was alone and hungry. He worked with pigs, and he wanted to eat the pigs’ food.
 r: Then he thought, “I am going to go home. I am going to say: Father, I was wrong.”
 r: The father saw him when he was still far away. He didn’t wait. He ran to his son and kissed him. “Bring the best clothes!” he said. “My son was lost, and now he is found!”
 r: The other son was angry. He didn’t want to come in. So the father went out to him too.
@@ -1352,6 +1353,7 @@ v: pig | свиня | The pigs are hungry.
 v: ran | побіг, біг | The boy ran home.
 v: kiss | цілувати | She kissed her baby.
 v: clothes | одяг | I need new clothes.
+v: spent | витратив | He spent all his money.
 v: lost | загублений, пропалий | I’m lost. Where is the station?
 verse: Luke 15:20
 mc: How many sons did the man have? | one | two* | three
@@ -1465,7 +1467,7 @@ mc: Hoverla is the ___ mountain in Ukraine. | highest* | higher | most high
 mc: the oldest house ___ the village | of | in* | from
 gap: It was the ___ (bad) movie of the year. | worst
 gap: She’s the ___ (funny) girl in the class. | funniest
-gap: What is the ___ important thing in life? | most
+gap: What is the ___ important thing in life? (найважливіше) | most
 ord: This is the oldest church in the city | Це найстаріша церква в місті
 lis: He’s the tallest. | He’s taller. | He’s the tallest.*
 
@@ -1586,6 +1588,7 @@ r: They thought that a great man had more money, a bigger house and a better pla
 r: Then He said, “Love one another. As I have loved you, so you also must love one another.” And He told them about the greatest love. A friend can give you his time, his food or his money. But the greatest love gives more: it gives its life.
 r: The next day Jesus died on the cross. Why? Because He loved His friends, and because they needed a Savior. He died for our sins, and on the third day He was alive again.
 r: So who is the greatest? Jesus is. And He came to serve.
+v: feet | ноги, стопи (кілька) | My feet hurt.
 v: die | помирати | My grandfather died last year.
 v: great | великий, чудовий | God is great.
 v: cross | хрест | Jesus died on the cross.
