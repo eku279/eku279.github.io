@@ -7,7 +7,7 @@
 {
 const LIB = '/reformed-library/#lang=', lib = q => l => LIB + (l === 'uk' ? 'uk' : 'en') + '&' + q;
 const JOHN = ['Невеликий уривок з Євангелія від Івана й молитви на кожен день', 'A short passage from the Gospel of John and prayers for each day'];
-const CHAPTERS = ['Коротке читання на кожен розділ: почни з книги Рут чи Йони, послання до филип’ян або Якова', 'A short reading for each chapter: start with Ruth, Jonah, Philippians or James'];
+const CHAPTERS = ['Коротке читання на кожен розділ: вірші, головна думка, запитання й молитва', 'A short reading for each chapter: verses, the main point, questions and a prayer'];
 const SERMON = ['Вірші двома мовами, церковні слова й ідіоми поруч із планом проповіді', 'Verses in two languages, church words and idioms beside a sermon outline', '帮助翻译讲道：经文、教会用词和习语（英文、乌克兰文）'];
 const ASK = ['12 чесних запитань про Бога, війну та церкву', '12 honest questions about God, war and the church', '十二个关于信仰的真实问题'];
 const FIND = ['Уроки, запитання, слова й відео про будь-який розділ Біблії', 'Lessons, questions, words and videos on any Bible chapter'];
