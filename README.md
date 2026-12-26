@@ -18,6 +18,7 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 | `english` | English course for Ukrainian speakers |
 | `chinese` | Chinese course in Ukrainian and English (draft; more levels are being added) |
 | `level` | Level check in English and Chinese, about 5 minutes, with a result to send to a teacher. `#english` and `#chinese` open one test. The questions come from the two courses: run `tools/level.py` after changing them |
+| `counsel` | Одягнути нове / Put on the new: 23 Bible lessons on personal struggles, in Ukrainian and English (draft). The subjects follow the 24 chapters of John C. Broger's *Self-Confrontation*; the book is under copyright, so never paste or translate its text here. `lessons.json` holds the texts, and the same data stands inside `index.html` (`const D`): change both. The reader's notes stay in their own browser. Keep the safety boxes and check their phone numbers |
 | `koly` | Коли болить, help for grief and hard times |
 | `catechism` | Two Reformed catechisms in Ukrainian, as open data |
 | `glossary` | Church glossary in English, Ukrainian and Chinese |
@@ -49,6 +50,7 @@ After every change GitHub also runs the tests of `dokazy` and `dopomoha` (`.gith
 
 - `today`, `chapters` and `sections` go through whole books of the Bible, so their English verses are from the Berean Standard Bible (public domain; the text is in `interpreter/bible`). The NASB may not be used there: its publisher allows up to 1,000 verses, but not a whole book.
 - `growing`, `rodyna`, `nedilia`, `udvoh`, `istoria`, `workbook`, `pytannia` and `books` quote single passages from the NASB 1995. Keep the notice with the link to www.Lockman.org on those pages.
+- `counsel` quotes the Berean Standard Bible in English and Biblica's Open New Ukrainian Translation in Ukrainian (CC BY-SA 4.0: keep the notice in its footer). That translation counts most psalms one lower.
 - `games/bible` quotes single verses: NASB 1995 in English (keep the notice on its start page), Огієнко in Ukrainian. It never pictures God, Jesus or an angel: the Shepherd in John 10 is only heard, and only in words from that chapter.
 - `games/holy-war` quotes seven single verses: Berean Standard Bible in English, Огієнко in Ukrainian. It never pictures Emmanuel, only his banners and people around him: keep it that way.
 - The music in `games/bible` and `games/audio` is in the public domain: "Der Herr ist mein getreuer Hirt" (`fold`), "A Mighty Fortress" (`stand`), "O Lamm Gottes, unschuldig" (`gaza`), "Praise to the Lord, the Almighty" (`body`) and the Genevan Psalm 42 (`come`), all in Bach's settings, then "Amazing Grace" (`music-en`) and "Mo Li Hua" (`music-zh`). `tools/music` arranges and plays them with free instruments (MuseScore_General, MIT). If a tune is rendered again, copy its new loop times into `TUNE` in `games/bible/engine.js` or `LOOP` in `games/play.js`.

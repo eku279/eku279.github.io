@@ -128,6 +128,12 @@ def grief():
         add("grief", text(re.search(r"<h2[^>]*>(.*?)</h2>", body, re.S)[1]), "", f"/koly/#{name}", [psalm(*r) for r in refs(text(body))])
 
 
+def counsel():
+    for l in json.loads(read("counsel/lessons.json")):
+        said = " ".join([l["lead"]["en"], *(p["en"] if "ref" not in p else p["ref"]["en"] for p in l["body"]), *(w["en"] for w in l["week"])])
+        add("counsel", l["t"]["uk"], l["t"]["en"], f"/counsel/#{l['id']}", refs(said))
+
+
 def catechisms():
     for letter, file in (("w", "westminster-shorter-catechism"), ("b", "baptist-catechism-1695")):
         for q in json.loads(read(f"catechism/{file}.uk.json"))["questions"]:
@@ -189,12 +195,12 @@ def games():
 
 
 def main():
-    for job in (today, by_chapter, by_passage, growing, first_steps, talks, grief, catechisms, words, courses, games, pilgrim):
+    for job in (today, by_chapter, by_passage, growing, first_steps, talks, grief, counsel, catechisms, words, courses, games, pilgrim):
         job()
     kinds = {}
     for e in entries:
         kinds[e[0]] = kinds.get(e[0], 0) + 1
-    least = dict(today=1, chapter=17, passage=1000, lesson=12, study=9, start=25, talk=12, grief=10, catw=100, catb=20, word=300, english=40, chinese=70, game=18)
+    least = dict(today=1, chapter=17, passage=1000, lesson=12, study=9, start=25, talk=12, grief=10, counsel=20, catw=100, catb=20, word=300, english=40, chinese=70, game=18)
     short = [k for k, n in least.items() if kinds.get(k, 0) < n]
     if short:   # a page was rebuilt and can't be read any more
         sys.exit(f"Too few passages found for: {', '.join(short)}. Nothing was changed.")
