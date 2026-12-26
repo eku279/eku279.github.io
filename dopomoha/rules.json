@@ -1,92 +1,430 @@
-{"checked":"2026-12-26","note":"Unofficial. Plain-language summary of help for people on low incomes in Ukraine. Every text is [Ukrainian, English]. No personal data.","cards":[
-{"id":"fuel","tel":"0 800 503 753","until":"2026-12-31",
-"name":["Гроші на дрова, вугілля або балонний газ","Money for firewood, coal or bottled gas"],
-"get":["Виплата раз на рік. Для розрахунку беруть дві тонни палива, це до 9 205 грн; ваша сума залежить від доходів.","Paid once a year. The calculation uses two tonnes of fuel, up to UAH 9,205; your amount depends on income."],
-"who":["Для тих, хто опалює дім пічкою й не має централізованого, газового чи електричного опалення. Ветеранам, людям з інвалідністю внаслідок війни та сім'ям загиблих може належати пільга: для неї доходів не рахують.","For homes heated by a stove, without central, gas or electric heating. Veterans, people disabled by the war and families of the fallen may be entitled to a separate benefit that ignores income."],
-"how":["Подайте заяву й декларацію про доходи до Пенсійного фонду або через ЦНАП. Минулорічна виплата сама не продовжується.","File an application and an income declaration with the Pension Fund or through a CNAP service centre. Last year's payment does not renew itself."],
-"say":["Я опалюю дім дровами. Хочу подати заяву на субсидію на тверде паливо. Куди прийти і які документи взяти?","I heat my home with firewood. I want to apply for the solid fuel subsidy. Where do I go and which documents do I bring?"],
-"src":[["Телеграф","https://news.telegraf.com.ua/ukr/ukraina/5958717-bez-zimovoi-tisyachi-ale-z-viplatami-do-50-tisyach-yaku-dopomogu-mozhut-otrimati-ukraintsi-u-grudni"],["ТСН","https://tsn.ua/other/khto-z-ukrayintsiv-moze-otrmaty-9-tys-hrn-na-drova-iak-podaty-zaiavu-3179327.html"]]},
-{"id":"food","tel":"0 800 332 656",
-"name":["Їжа, одяг, тепло просто зараз","Food, clothes and warmth right now"],
-"get":["Продуктові набори, одяг, пункти обігріву. Запаси й правила в кожному місті свої.","Food parcels, clothes, warming points. Supplies and rules differ from town to town."],
-"who":["Спершу допомагають тим, кому найважче. Обіцяти, що допоможуть саме вам, ця сторінка не може.","Those in the worst situation are helped first. This page can't promise that you will get it."],
-"how":["Зателефонуйте до Червоного Хреста й скажіть, скільки вас і чи є діти. Потім спитайте у відділі соціального захисту вашої громади та в найближчій церкві: багато церков роздають продукти.","Call the Ukrainian Red Cross and say how many of you there are and whether you have children. Then ask the social protection office of your community and the nearest church: many churches give out food."],
-"say":["У нас немає грошей на їжу. Хто в нашому місті може допомогти цього тижня?","We have no money for food. Who in our town can help this week?"],
-"src":[["Червоний Хрест","https://redcross.org.ua/"]]},
-{"id":"winter","until":"2027-02-28",
-"name":["Зимова тисяча","Winter thousand"],
-"get":["По 1 000 грн за грудень, січень і лютий, разом 3 000 грн на людину.","UAH 1,000 for each of December, January and February: 3,000 in total per person."],
-"who":["Пенсіонери, чия пенсія з усіма надбавками на 1 грудня 2026 року не більша за 7 567 грн, і ті, хто вже отримує соціальну допомогу: малозабезпечені та багатодітні сім'ї, одинокі матері, переселенці з виплатами, люди з інвалідністю без права на пенсію та інші.","Pensioners whose full pension on 1 December 2026 was no more than UAH 7,567, and people who already receive social assistance: low-income and large families, single mothers, displaced people with payments, people with disabilities who have no pension right, and others."],
-"how":["Нічого подавати не треба: гроші прийдуть разом зі звичайною виплатою. Якщо хтось просить «оформити зимову тисячу» за посиланням, це шахраї.","You don't need to apply: the money comes with your usual payment. If someone asks you to \"register for the winter thousand\" through a link, it is a scam."],
-"src":[["ТСН, за даними Мінсоцполітики","https://tsn.ua/groshi/shche-odna-zymova-dopomoha-mayze-9-milyoniv-ukrayintsiv-otrymaiut-po-3000-hrn-khto-u-spysku-3252619.html"]]},
-{"id":"base","tel":"0 800 503 753","calc":true,
-"name":["Щомісячна допомога, якщо доходів не вистачає","Monthly help when income is too low"],
-"get":["Є дві програми: допомога малозабезпеченим сім'ям і нова базова соціальна допомога. Отримувати можна тільки одну. Базова доплачує різницю між сумою, розрахованою для сім'ї, і вашим середнім доходом за три місяці.","There are two programmes: assistance for low-income families and the new basic social assistance. You can get only one. The basic one pays the difference between the amount set for your family and your average income over three months."],
-"who":["На базову вже можуть перейти ті, хто отримує допомогу як малозабезпечена чи багатодітна сім'я, одинока мати, сім'я, де другий з батьків ухиляється від аліментів, людина без права на пенсію або з інвалідністю. Якщо ви ще нічого не отримуєте, спитайте, з якої програми почати.","People can already switch to the basic one if they get assistance as a low-income or large family, a single mother, a family where the other parent evades child support, or a person with no pension right or with a disability. If you get nothing yet, ask which programme to start with."],
-"how":["Прийдіть до будь-якого сервісного центру Пенсійного фонду або до ЦНАПу. Можна подати й через Дію. Відповідь мають дати за 10 днів після того, як ви здасте всі документи.","Go to any Pension Fund service centre or to a CNAP. You can also apply through Diia. A decision is due within 10 days after you hand in all the documents."],
-"say":["Нам не вистачає грошей на життя. Порахуйте, будь ласка, що нам вигідніше: допомога малозабезпеченим чи базова соціальна допомога.","We don't have enough to live on. Please work out which is better for us: low-income assistance or basic social assistance."],
-"no":["Можуть відмовити, якщо за останній рік була покупка понад 50 000 грн, на рахунках разом понад 100 000 грн, є друге житло або більше ніж одне авто віком до 15 років. Дорослі, які понад три місяці не працюють, мають стати на облік у службі зайнятості. Для тих, хто доглядає малих дітей або людей з інвалідністю, є винятки.","You may be refused if in the last year you made a purchase over UAH 50,000, have over UAH 100,000 in accounts, own a second home, or have more than one car under 15 years old. Adults out of work for over three months should register with the employment service. There are exceptions for people caring for small children or people with disabilities."],
-"src":[["Kyiv Post","https://www.kyivpost.com/uk/post/88817"],["Дебет-Кредит, за даними Пенсійного фонду","https://news.dtkt.ua/labor/social-protection/117333-bazova-socialna-dopomoga-2026-xto-moze-otrimati-viplatu-ta-iak-yiyi-oformiti"]]},
-{"id":"sub","tel":"0 800 503 753",
-"name":["Субсидія на комунальні послуги","Subsidy for utility bills"],
-"get":["Держава сплачує частину рахунків за світло, тепло, воду й газ. Що менший дохід, то більша субсидія.","The state pays part of your bills for electricity, heating, water and gas. The lower your income, the larger the subsidy."],
-"who":["Подати можуть і ті, хто винаймає житло за договором, і переселенці, навіть без договору оренди.","Tenants with a rental contract can apply, and so can displaced people, even without a contract."],
-"how":["Подайте заяву й декларацію до Пенсійного фонду: особисто, через ЦНАП, портал Дія або portal.pfu.gov.ua. Подавати можна й зараз: субсидію призначать із місяця звернення.","File an application and a declaration with the Pension Fund: in person, through a CNAP, the Diia portal or portal.pfu.gov.ua. You can still apply now: the subsidy starts from the month you apply."],
-"say":["Хочу оформити субсидію вперше. Які документи потрібні і де найближчий сервісний центр?","I want to apply for the subsidy for the first time. Which documents do I need, and where is the nearest service centre?"],
-"no":["Якщо борг за комунальні послуги прострочено понад три місяці, у субсидії можуть відмовити. Домовтеся з постачальником про сплату боргу частинами (договір реструктуризації) і подайте знову. На рішення можуть вплинути й покупка понад 50 000 грн, авто віком до п'яти років або понад 60 днів за кордоном.","If a utility debt is more than three months overdue, the subsidy may be refused. Agree with the supplier to pay in parts (a restructuring agreement) and apply again. A purchase over UAH 50,000, a car under five years old or more than 60 days abroad can also matter."],
-"src":[["The Page, за даними Пенсійного фонду","https://thepage.ua/ua/news/subsidiyi-u-zhovtni-2026-hto-maye-pravo-na-viplati"]]},
-{"id":"idp","tel":"0 800 503 753",
-"name":["Виплата переселенцям на проживання","Living allowance for displaced people"],
-"get":["Щомісяця 3 000 грн на дитину або людину з інвалідністю і 2 000 грн на кожного іншого. Теперішній період виплат триває до 28 лютого 2027 року.","Each month, UAH 3,000 per child or person with a disability and 2,000 for each other person. The current payment period runs until 28 February 2027."],
-"who":["Для переселенців, у яких за останні три місяці виходило не більше ніж 10 380 грн на людину на місяць. На дітей до 6 років виплату дають незалежно від доходу батьків, якщо виконано інші умови.","For displaced people whose income over the last three months was no more than UAH 10,380 per person per month. Children under 6 get it whatever the parents earn, if the other conditions are met."],
-"how":["Спершу оформіть статус переселенця (ВПО) в застосунку Дія, потім подайте заяву на виплату. Якщо статус уже є, заяву приймає портал Пенсійного фонду. Немає смартфона? Зателефонуйте й спитайте, куди прийти.","First get displaced person (IDP) status in the Diia app, then apply for the payment. If you already have the status, the Pension Fund portal takes the application. No smartphone? Call and ask where to go."],
-"say":["Я переселенець. Хочу дізнатися, чи належить нам допомога на проживання і як подати заяву.","I am a displaced person. I want to know whether we are entitled to the living allowance and how to apply."],
-"src":[["Дія","https://diia.gov.ua/news/vyplaty-vpo-u-2026-rotsi-use-shcho-varto-znaty-pro-holovni-zminy"]]},
-{"id":"preg","tel":"0 800 503 753",
-"name":["Виплата вагітним, які не мають офіційної роботи","Payment for pregnant women without official work"],
-"get":["Виплата за 70 днів до пологів і 56 днів після них, а після складних пологів або народження двійні за 70 днів.","Payment for 70 days before the birth and 56 days after it, or 70 after a difficult birth or twins."],
-"who":["Для жінок, які не застраховані в системі соціального страхування.","For women not covered by social insurance."],
-"how":["Візьміть у лікаря медичний висновок і подайте заяву до Пенсійного фонду або через ЦНАП. Строк: не пізніше ніж за 6 місяців після закінчення дії висновку.","Get the medical certificate from your doctor and apply to the Pension Fund or through a CNAP, no later than 6 months after the certificate ends."],
-"say":["Я вагітна й офіційно не працюю. Як оформити допомогу у зв'язку з вагітністю та пологами?","I am pregnant and have no official job. How do I apply for maternity assistance?"],
-"src":[["7eminar","https://7eminar.ua/news/15934-uryad-zatverdiv-poryadok-viplati-50-tis-grn-za-narodzennya-ditini"]]},
-{"id":"baby","tel":"0 800 503 753",
-"name":["Виплати на немовля","Payments for a baby"],
-"get":["50 000 грн одноразово, якщо дитина народилася 2026 року. До року ще 7 000 грн щомісяця. Також «Пакунок малюка» або 8 451 грн замість нього.","A one-off UAH 50,000 if the child was born in 2026. Until the first birthday, another 7,000 every month. Also the baby package, or UAH 8,451 instead of it."],
-"who":["Для того з батьків, з ким дитина живе постійно. Дохід не важливий.","For the parent the child lives with. Income doesn't matter."],
-"how":["Подайте заяву через Дію, ЦНАП або Пенсійний фонд. Не відкладайте: для кожної виплати є свій граничний строк.","Apply through Diia, a CNAP or the Pension Fund. Don't put it off: each payment has its own deadline."],
-"say":["У нас народилася дитина. Які виплати нам належать і до якого числа треба подати заяви?","We have had a baby. Which payments are we entitled to, and by what date must we apply?"],
-"src":[["7eminar","https://7eminar.ua/news/15934-uryad-zatverdiv-poryadok-viplati-50-tis-grn-za-narodzennya-ditini"],["Суспільне","https://suspilne.media/1204158-z-1-sicna-v-ukraini-pidvisili-ditaci-viplati/"]]},
-{"id":"nursery","tel":"0 800 503 753",
-"name":["«єЯсла»: гроші на догляд, якщо ви повернулися до роботи","eNursery (єЯсла): childcare money if you are back at work"],
-"get":["8 000 грн щомісяця на дитину від одного до трьох років.","UAH 8,000 a month per child aged one to three."],
-"who":["Для мами або тата, які повернулися до роботи на повний робочий день.","For a mother or father who has gone back to work full time."],
-"how":["Подайте заяву через портал Дія, ЦНАП або Пенсійний фонд упродовж 6 місяців, відколи з'явилося право на виплату.","Apply through the Diia portal, a CNAP or the Pension Fund within 6 months of becoming entitled."],
-"say":["Я повертаюся до роботи, дитині ще немає трьох років. Як оформити «єЯсла»?","I am going back to work and my child is not yet three. How do I apply for єЯсла?"],
-"src":[["7eminar","https://7eminar.ua/news/15934-uryad-zatverdiv-poryadok-viplati-50-tis-grn-za-narodzennya-ditini"]]},
-{"id":"school",
-"name":["Безоплатні обіди в школі","Free school lunches"],
-"get":["Гарячий обід раз на день для всіх учнів 1–11 (12) класів.","One hot meal a day for all pupils in years 1–11 (12)."],
-"who":["Для дітей, які ходять до комунальної школи, очно або в змішаному форматі. Довідка про доходи не потрібна.","For children who attend a municipal school in person or in a mixed format. No proof of income is needed."],
-"how":["Спитайте класного керівника. Якщо у вас просять гроші за обіди або харчування немає, зверніться до директора, а потім до відділу освіти громади.","Ask the class teacher. If you are asked to pay for lunches or there are none, go to the head teacher and then to the community's education department."],
-"src":[["Міністерство освіти і науки","https://mon.gov.ua/news/usi-uchni-shcho-navchaiutsia-v-komunalnykh-shkolakh-otrymaiut-bezoplatne-hariache-kharchuvannia-z-novoho-navchalnoho-roku"]]},
-{"id":"meds","tel":"16-77",
-"name":["Програма «Доступні ліки»","Affordable Medicines programme"],
-"get":["Ліки безоплатно або з невеликою доплатою, зокрема від хвороб серця й судин, а також інсулін.","Medicines free or for a small top-up, including those for heart and circulatory disease, and insulin."],
-"who":["Для всіх, кому лікар виписав електронний рецепт за програмою. Дохід не важливий.","For anyone whose doctor has issued an electronic prescription under the programme. Income doesn't matter."],
-"how":["Спитайте сімейного лікаря, чи є ваші ліки в програмі, і попросіть рецепт. За номером 16-77 підкажуть аптеку. Забрати ліки можна в будь-якому місті. Не припиняйте лікування через гроші, спершу поговоріть з лікарем.","Ask your family doctor whether your medicines are in the programme and ask for a prescription. The 16-77 line will name a pharmacy. You can collect them in any town. Don't stop treatment because of money; talk to the doctor first."],
-"say":["Я маю електронний рецепт за програмою «Доступні ліки». Яка аптека поруч зі мною їх видає?","I have an electronic prescription under Affordable Medicines. Which pharmacy near me gives them out?"],
-"src":[["Міністерство охорони здоров'я","https://moz.gov.ua/uk/dostupni-liki-za-zhovten-ukrayinci-pogasili-2-8-mln-receptiv-ponad-udvichi-bilshe-nizh-u-zhovtni-torik"]]},
-{"id":"law","tel":"0 800 213 103",
-"name":["Безоплатний юрист","A free lawyer"],
-"get":["Консультація для кожного. Адвоката для суду держава дає тим, хто має на це право за законом, зокрема переселенцям.","Advice for everyone. The state provides a lawyer for court to those entitled by law, including displaced people."],
-"who":["Якщо вам відмовили у виплаті, вимагають борг, виселяють або не платять зарплату чи аліменти.","If you were refused a payment, are being chased for a debt, are being evicted, or aren't being paid wages or child support."],
-"how":["Телефонуйте в будні з 8:00 до 18:00. Якщо відмовили у виплаті, попросіть письмову відмову з причиною: юристові вона знадобиться.","Call on weekdays from 8:00 to 18:00. If you were refused a payment, ask for the refusal and its reason in writing: the lawyer will need it."],
-"say":["Мені відмовили в допомозі. Маю письмову відмову. Як її оскаржити і до якого числа?","I was refused assistance. I have the refusal in writing. How do I appeal, and by what date?"],
-"src":[["Судова влада України","https://court.gov.ua/press/news/2001305"]]},
-{"id":"work",
-"name":["Якщо потрібна робота","If you need work"],
-"get":["Служба зайнятості безоплатно шукає вакансії. Облік там також може бути потрібен, щоб сім'ї не відмовили в допомозі.","The employment service looks for vacancies free of charge. Being registered there may also be needed so that your family isn't refused assistance."],
-"who":["Для дорослих, які зараз не працюють.","For adults who are not working now."],
-"how":["Прийдіть до найближчого центру зайнятості з паспортом і податковим номером. Резюме допоможе скласти наша сторінка «Резюме разом».","Go to the nearest employment centre with your passport and tax number. Our page \"A résumé, together\" will help you write a résumé."],
-"link":["/rezume/","Резюме разом","A résumé, together"],"src":[["Державна служба зайнятості","https://dcz.gov.ua/"]]}
-]}
+{
+ "checked": "2026-12-26",
+ "note": "Unofficial. Plain-language summary of help for people on low incomes in Ukraine. Every text is [Ukrainian, English]. No personal data.",
+ "cards": [
+  {
+   "id": "fuel",
+   "tel": "0 800 503 753",
+   "until": "2026-12-31",
+   "name": [
+    "Гроші на дрова, вугілля або балонний газ",
+    "Money for firewood, coal or bottled gas"
+   ],
+   "get": [
+    "Виплата раз на рік. Для розрахунку беруть дві тонни палива, це до 9 205 грн; ваша сума залежить від доходів.",
+    "Paid once a year. The calculation uses two tonnes of fuel, up to UAH 9,205; your amount depends on income."
+   ],
+   "who": [
+    "Для тих, хто опалює дім дровами, вугіллям чи брикетами й не має централізованого, газового чи електричного опалення. Газова плита не заважає. Цю виплату можна отримувати разом зі звичайною субсидією. Ветеранам, людям з інвалідністю внаслідок війни та сім'ям загиблих може належати пільга: для неї доходів не рахують.",
+    "For homes heated with firewood, coal or briquettes, without central, gas or electric heating. A gas cooker is not a problem. You can get this together with the ordinary subsidy. Veterans, people disabled by the war and families of the fallen may be entitled to a separate benefit that ignores income."
+   ],
+   "how": [
+    "Подайте заяву й декларацію про доходи за 2025 рік до Пенсійного фонду, через ЦНАП, поштою або на portal.pfu.gov.ua. Минулорічна виплата сама не продовжується.",
+    "File an application and a declaration of your 2025 income with the Pension Fund, through a CNAP service centre, by post or at portal.pfu.gov.ua. Last year's payment does not renew itself."
+   ],
+   "say": [
+    "Я опалюю дім дровами. Хочу подати заяву на субсидію на тверде паливо. Куди прийти і які документи взяти?",
+    "I heat my home with firewood. I want to apply for the solid fuel subsidy. Where do I go and which documents do I bring?"
+   ],
+   "src": [
+    [
+     "Телеграф",
+     "https://news.telegraf.com.ua/ukr/ukraina/5958717-bez-zimovoi-tisyachi-ale-z-viplatami-do-50-tisyach-yaku-dopomogu-mozhut-otrimati-ukraintsi-u-grudni"
+    ],
+    [
+     "ТСН",
+     "https://tsn.ua/other/khto-z-ukrayintsiv-moze-otrmaty-9-tys-hrn-na-drova-iak-podaty-zaiavu-3179327.html"
+    ],
+    [
+     "Знай, за даними Пенсійного фонду",
+     "https://znaj.ua/vyplaty/567713-subsidiya-na-drova-ta-vugillya-do-9-205-grn-komu-jiji-priznachat-i-do-yakogo-chisla-podati-zayavu"
+    ]
+   ]
+  },
+  {
+   "id": "food",
+   "tel": "0 800 332 656",
+   "name": [
+    "Їжа, одяг, тепло просто зараз",
+    "Food, clothes and warmth right now"
+   ],
+   "get": [
+    "Продуктові набори, одяг, пункти обігріву. Запаси й правила в кожному місті свої.",
+    "Food parcels, clothes, warming points. Supplies and rules differ from town to town."
+   ],
+   "who": [
+    "Спершу допомагають тим, кому найважче, тому допомогу дають не всім. Якщо в одному місці відмовили, спитайте в іншому.",
+    "Those in the worst situation are helped first, so not everyone gets help. If one place says no, ask another."
+   ],
+   "how": [
+    "Зателефонуйте до Червоного Хреста й скажіть, скільки вас і чи є діти. Потім спитайте у відділі соціального захисту вашої громади та в найближчій церкві: багато церков роздають продукти.",
+    "Call the Ukrainian Red Cross and say how many of you there are and whether you have children. Then ask the social protection office of your community and the nearest church: many churches give out food."
+   ],
+   "say": [
+    "У нас немає грошей на їжу. Хто в нашому місті може допомогти цього тижня?",
+    "We have no money for food. Who in our town can help this week?"
+   ],
+   "src": [
+    [
+     "Червоний Хрест",
+     "https://redcross.org.ua/"
+    ]
+   ]
+  },
+  {
+   "id": "winter",
+   "until": "2027-02-28",
+   "name": [
+    "Зимова тисяча",
+    "Winter thousand"
+   ],
+   "get": [
+    "По 1 000 грн за грудень, січень і лютий, разом 3 000 грн на людину.",
+    "UAH 1,000 for each of December, January and February: 3,000 in total per person."
+   ],
+   "who": [
+    "Пенсіонери, чия пенсія з усіма надбавками на 1 грудня 2026 року не більша за 7 567 грн, і ті, хто вже отримує соціальну допомогу: малозабезпечені та багатодітні сім'ї, одинокі матері, переселенці з виплатами, люди з інвалідністю без права на пенсію та інші.",
+    "Pensioners whose full pension on 1 December 2026 was no more than UAH 7,567, and people who already receive social assistance: low-income and large families, single mothers, displaced people with payments, people with disabilities who have no pension right, and others."
+   ],
+   "how": [
+    "Нічого подавати не треба: гроші прийдуть разом зі звичайною виплатою. Якщо хтось просить «оформити зимову тисячу» за посиланням, це шахраї.",
+    "You don't need to apply: the money comes with your usual payment. If someone asks you to \"register for the winter thousand\" through a link, it is a scam."
+   ],
+   "src": [
+    [
+     "ТСН, за даними Мінсоцполітики",
+     "https://tsn.ua/groshi/shche-odna-zymova-dopomoha-mayze-9-milyoniv-ukrayintsiv-otrymaiut-po-3000-hrn-khto-u-spysku-3252619.html"
+    ]
+   ]
+  },
+  {
+   "id": "base",
+   "tel": "0 800 503 753",
+   "calc": true,
+   "name": [
+    "Щомісячна допомога, якщо доходів не вистачає",
+    "Monthly help when income is too low"
+   ],
+   "get": [
+    "Є дві програми: допомога малозабезпеченим сім'ям і нова базова соціальна допомога. Отримувати можна тільки одну. Базова доплачує різницю між сумою, розрахованою для сім'ї, і вашим середнім доходом за три місяці.",
+    "There are two programmes: assistance for low-income families and the new basic social assistance. You can get only one. The basic one pays the difference between the amount set for your family and your average income over three months."
+   ],
+   "who": [
+    "На базову вже можуть перейти ті, хто отримує допомогу як малозабезпечена чи багатодітна сім'я, одинока мати, сім'я, де другий з батьків ухиляється від аліментів, людина без права на пенсію або з інвалідністю. Якщо ви ще нічого не отримуєте, спитайте, з якої програми почати.",
+    "People can already switch to the basic one if they get assistance as a low-income or large family, a single mother, a family where the other parent evades child support, or a person with no pension right or with a disability. If you get nothing yet, ask which programme to start with."
+   ],
+   "how": [
+    "Прийдіть до будь-якого сервісного центру Пенсійного фонду або до ЦНАПу. Подати можна й поштою чи на portal.pfu.gov.ua. Відповідь мають дати за 10 днів після того, як ви здасте всі документи.",
+    "Go to any Pension Fund service centre or to a CNAP. You can also apply by post or at portal.pfu.gov.ua. A decision is due within 10 days after you hand in all the documents."
+   ],
+   "say": [
+    "Нам не вистачає грошей на життя. Порахуйте, будь ласка, що нам вигідніше: допомога малозабезпеченим чи базова соціальна допомога.",
+    "We don't have enough to live on. Please work out which is better for us: low-income assistance or basic social assistance."
+   ],
+   "no": [
+    "Можуть відмовити, якщо за останній рік була покупка понад 50 000 грн, на рахунках разом понад 100 000 грн, є друге житло або більше ніж одне авто віком до 15 років. Дорослі, які понад три місяці не працюють, мають стати на облік у службі зайнятості. Для тих, хто доглядає малих дітей або людей з інвалідністю, є винятки.",
+    "You may be refused if in the last year you made a purchase over UAH 50,000, have over UAH 100,000 in accounts, own a second home, or have more than one car under 15 years old. Adults out of work for over three months should register with the employment service. There are exceptions for people caring for small children or people with disabilities."
+   ],
+   "src": [
+    [
+     "Kyiv Post",
+     "https://www.kyivpost.com/uk/post/88817"
+    ],
+    [
+     "Дебет-Кредит, за даними Пенсійного фонду",
+     "https://news.dtkt.ua/labor/social-protection/117333-bazova-socialna-dopomoga-2026-xto-moze-otrimati-viplatu-ta-iak-yiyi-oformiti"
+    ]
+   ]
+  },
+  {
+   "id": "sub",
+   "tel": "0 800 503 753",
+   "name": [
+    "Субсидія на комунальні послуги",
+    "Subsidy for utility bills"
+   ],
+   "get": [
+    "Держава сплачує частину рахунків за світло, тепло, воду й газ. Що менший дохід, то більша субсидія.",
+    "The state pays part of your bills for electricity, heating, water and gas. The lower your income, the larger the subsidy."
+   ],
+   "who": [
+    "Подати можуть і ті, хто винаймає житло за договором, і переселенці, навіть без договору оренди.",
+    "Tenants with a rental contract can apply, and so can displaced people, even without a contract."
+   ],
+   "how": [
+    "Подайте заяву й декларацію до Пенсійного фонду: особисто, через ЦНАП, портал Дія або portal.pfu.gov.ua. Подавати можна й зараз: субсидію призначать із місяця звернення.",
+    "File an application and a declaration with the Pension Fund: in person, through a CNAP, the Diia portal or portal.pfu.gov.ua. You can still apply now: the subsidy starts from the month you apply."
+   ],
+   "say": [
+    "Хочу оформити субсидію вперше. Які документи потрібні і де найближчий сервісний центр?",
+    "I want to apply for the subsidy for the first time. Which documents do I need, and where is the nearest service centre?"
+   ],
+   "no": [
+    "Якщо борг за комунальні послуги прострочено понад три місяці, у субсидії можуть відмовити. Домовтеся з постачальником про сплату боргу частинами (договір реструктуризації) і подайте знову. На рішення можуть вплинути й покупка понад 50 000 грн, авто віком до п'яти років або понад 60 днів за кордоном.",
+    "If a utility debt is more than three months overdue, the subsidy may be refused. Agree with the supplier to pay in parts (a restructuring agreement) and apply again. A purchase over UAH 50,000, a car under five years old or more than 60 days abroad can also matter."
+   ],
+   "src": [
+    [
+     "The Page, за даними Пенсійного фонду",
+     "https://thepage.ua/ua/news/subsidiyi-u-zhovtni-2026-hto-maye-pravo-na-viplati"
+    ]
+   ]
+  },
+  {
+   "id": "idp",
+   "tel": "0 800 503 753",
+   "name": [
+    "Виплата переселенцям на проживання",
+    "Living allowance for displaced people"
+   ],
+   "get": [
+    "Щомісяця 3 000 грн на дитину або людину з інвалідністю і 2 000 грн на кожного іншого. Теперішній період виплат триває до 28 лютого 2027 року.",
+    "Each month, UAH 3,000 per child or person with a disability and 2,000 for each other person. The current payment period runs until 28 February 2027."
+   ],
+   "who": [
+    "Для переселенців із громад, де тривають бойові дії чи окупація, і для тих, чиє житло знищене або непридатне. Середній дохід за три місяці має бути не більший ніж 10 380 грн на людину на місяць, а із січня 2027 року не більший ніж 11 512 грн. На дітей до 6 років виплату дають незалежно від доходу батьків, якщо виконано інші умови. Раніше відмовили через дохід? Із січня можна подати знову.",
+    "For people displaced from communities where fighting or occupation continues, and for those whose home is destroyed or unfit to live in. Average income over three months must be no more than UAH 10,380 per person per month, and from January 2027 no more than 11,512. Children under 6 get it whatever the parents earn, if the other conditions are met. Refused earlier because of income? From January you can apply again."
+   ],
+   "how": [
+    "Спершу оформіть статус переселенця (ВПО) в застосунку Дія, потім подайте заяву на виплату. Якщо статус уже є, заяву приймає портал Пенсійного фонду. Немає смартфона? Зателефонуйте й спитайте, куди прийти.",
+    "First get displaced person (IDP) status in the Diia app, then apply for the payment. If you already have the status, the Pension Fund portal takes the application. No smartphone? Call and ask where to go."
+   ],
+   "say": [
+    "Я переселенець. Хочу дізнатися, чи належить нам допомога на проживання і як подати заяву.",
+    "I am a displaced person. I want to know whether we are entitled to the living allowance and how to apply."
+   ],
+   "src": [
+    [
+     "Дія",
+     "https://diia.gov.ua/news/vyplaty-vpo-u-2026-rotsi-use-shcho-varto-znaty-pro-holovni-zminy"
+    ],
+    [
+     "Mrpl.City",
+     "https://mrpl.city/news/view/shcho-zminytsia-dlia-vpo-iz-sichnia-2027-roku-chy-zroste-porih-dopomohy"
+    ]
+   ],
+   "no": [
+    "Можуть відмовити, якщо є інше житло (крім того, що в окупації), авто віком до 5 років, заощадження або покупка понад 100 000 грн. Для дітей від 6 років є ще умова щодо школи. Бувають винятки, тож спитайте за телефоном про свій випадок.",
+    "You may be refused if you own other housing (apart from occupied areas), a car under 5 years old, or have savings or a purchase over UAH 100,000. For children aged 6 and over there is also a condition about school. There are exceptions, so call and ask about your case."
+   ],
+   "link": [
+    "/odesa/ua/",
+    "Переїхали до Одеси? Довідник для новоприбулих",
+    "Moved to Odesa? A guide for newcomers"
+   ]
+  },
+  {
+   "id": "preg",
+   "tel": "0 800 503 753",
+   "name": [
+    "Виплата вагітним, які не мають офіційної роботи",
+    "Payment for pregnant women without official work"
+   ],
+   "get": [
+    "Виплата за 70 днів до пологів і 56 днів після них, а після складних пологів або народження двійні за 70 днів.",
+    "Payment for 70 days before the birth and 56 days after it, or 70 after a difficult birth or twins."
+   ],
+   "who": [
+    "Для жінок, які не застраховані в системі соціального страхування.",
+    "For women not covered by social insurance."
+   ],
+   "how": [
+    "Візьміть у лікаря медичний висновок і подайте заяву до Пенсійного фонду або через ЦНАП. Строк: не пізніше ніж за 6 місяців після закінчення дії висновку.",
+    "Get the medical certificate from your doctor and apply to the Pension Fund or through a CNAP, no later than 6 months after the certificate ends."
+   ],
+   "say": [
+    "Я вагітна й офіційно не працюю. Як оформити допомогу у зв'язку з вагітністю та пологами?",
+    "I am pregnant and have no official job. How do I apply for maternity assistance?"
+   ],
+   "src": [
+    [
+     "7eminar",
+     "https://7eminar.ua/news/15934-uryad-zatverdiv-poryadok-viplati-50-tis-grn-za-narodzennya-ditini"
+    ]
+   ]
+  },
+  {
+   "id": "baby",
+   "tel": "0 800 503 753",
+   "name": [
+    "Виплати на немовля",
+    "Payments for a baby"
+   ],
+   "get": [
+    "50 000 грн одноразово на дитину, народжену з 1 січня 2026 року. До року ще 7 000 грн щомісяця: ці гроші надходять на окремий рахунок, і платити ними можна тільки за дозволені товари й послуги. Також «Пакунок малюка» або 8 451 грн замість нього.",
+    "A one-off UAH 50,000 for a child born on or after 1 January 2026. Until the first birthday, another 7,000 every month: it goes to a separate account and pays only for approved goods and services. Also the baby package, or UAH 8,451 instead of it."
+   ],
+   "who": [
+    "Для того з батьків, з ким дитина живе постійно. Дохід не важливий.",
+    "For the parent the child lives with. Income doesn't matter."
+   ],
+   "how": [
+    "Подайте заяву через Дію, ЦНАП або Пенсійний фонд. Строки: на 50 000 грн є 12 місяців від народження; на щомісячну виплату 6 місяців після того місяця, коли дитині виповнився рік. Якщо не отримали «Пакунок малюка» в лікарні, зверніться впродовж 30 днів.",
+    "Apply through Diia, a CNAP or the Pension Fund. Deadlines: for the 50,000, 12 months from the birth; for the monthly payment, 6 months after the month of the first birthday. If you didn't get the baby package in hospital, apply within 30 days."
+   ],
+   "say": [
+    "У нас народилася дитина. Які виплати нам належать і до якого числа треба подати заяви?",
+    "We have had a baby. Which payments are we entitled to, and by what date must we apply?"
+   ],
+   "src": [
+    [
+     "7eminar",
+     "https://7eminar.ua/news/15934-uryad-zatverdiv-poryadok-viplati-50-tis-grn-za-narodzennya-ditini"
+    ],
+    [
+     "Суспільне",
+     "https://suspilne.media/1204158-z-1-sicna-v-ukraini-pidvisili-ditaci-viplati/"
+    ]
+   ]
+  },
+  {
+   "id": "nursery",
+   "tel": "0 800 503 753",
+   "name": [
+    "«єЯсла»: гроші на догляд, якщо ви повернулися до роботи",
+    "eNursery (єЯсла): childcare money if you are back at work"
+   ],
+   "get": [
+    "8 000 грн щомісяця на дитину від одного до трьох років або 12 000 грн, якщо дитина має інвалідність. Гроші треба витратити за 90 днів.",
+    "UAH 8,000 a month per child aged one to three, or 12,000 if the child has a disability. The money must be spent within 90 days."
+   ],
+   "who": [
+    "Для мами або тата, які повернулися до роботи на повний робочий день. Підприємцям (ФОП) ця виплата не належить.",
+    "For a mother or father who has gone back to work full time. Sole proprietors (ФОП) don't qualify."
+   ],
+   "how": [
+    "Подайте заяву до Пенсійного фонду або через ЦНАП. Візьміть копію свідоцтва про народження й довідку з роботи про повний робочий день. Якщо звернетеся впродовж 6 місяців, заплатять і за минулі місяці.",
+    "Apply to the Pension Fund or through a CNAP. Bring a copy of the birth certificate and a letter from work confirming full-time employment. If you apply within 6 months, the past months are paid too."
+   ],
+   "say": [
+    "Я повертаюся до роботи, дитині ще немає трьох років. Як оформити «єЯсла»?",
+    "I am going back to work and my child is not yet three. How do I apply for єЯсла?"
+   ],
+   "src": [
+    [
+     "Гід державних послуг",
+     "https://guide.diia.gov.ua/view/dopomoha-dlia-dohliadu-za-dytynoiu-%E2%80%9Cieiasla%E2%80%9D"
+    ],
+    [
+     "7eminar",
+     "https://7eminar.ua/news/15934-uryad-zatverdiv-poryadok-viplati-50-tis-grn-za-narodzennya-ditini"
+    ]
+   ]
+  },
+  {
+   "id": "school",
+   "name": [
+    "Безоплатні обіди в школі",
+    "Free school lunches"
+   ],
+   "get": [
+    "Гарячий обід раз на день для всіх учнів 1–11 (12) класів.",
+    "One hot meal a day for all pupils in years 1–11 (12)."
+   ],
+   "who": [
+    "Для дітей, які ходять до комунальної школи, очно або в змішаному форматі. Довідка про доходи не потрібна.",
+    "For children who attend a municipal school in person or in a mixed format. No proof of income is needed."
+   ],
+   "how": [
+    "Спитайте класного керівника. Якщо у вас просять гроші за обіди або харчування немає, зверніться до директора, а потім до відділу освіти громади.",
+    "Ask the class teacher. If you are asked to pay for lunches or there are none, go to the head teacher and then to the community's education department."
+   ],
+   "src": [
+    [
+     "Міністерство освіти і науки",
+     "https://mon.gov.ua/news/usi-uchni-shcho-navchaiutsia-v-komunalnykh-shkolakh-otrymaiut-bezoplatne-hariache-kharchuvannia-z-novoho-navchalnoho-roku"
+    ]
+   ]
+  },
+  {
+   "id": "meds",
+   "tel": "16-77",
+   "name": [
+    "Програма «Доступні ліки»",
+    "Affordable Medicines programme"
+   ],
+   "get": [
+    "Ліки безоплатно або з невеликою доплатою, зокрема від хвороб серця й судин, а також інсулін.",
+    "Medicines free or for a small top-up, including those for heart and circulatory disease, and insulin."
+   ],
+   "who": [
+    "Для всіх, кому лікар виписав електронний рецепт за програмою. Дохід не важливий.",
+    "For anyone whose doctor has issued an electronic prescription under the programme. Income doesn't matter."
+   ],
+   "how": [
+    "Спитайте сімейного лікаря, чи є ваші ліки в програмі, і попросіть рецепт. За номером 16-77 підкажуть аптеку. Забрати ліки можна в будь-якому місті. Не припиняйте лікування через гроші, спершу поговоріть з лікарем.",
+    "Ask your family doctor whether your medicines are in the programme and ask for a prescription. The 16-77 line will name a pharmacy. You can collect them in any town. Don't stop treatment because of money; talk to the doctor first."
+   ],
+   "say": [
+    "Я маю електронний рецепт за програмою «Доступні ліки». Яка аптека поруч зі мною їх видає?",
+    "I have an electronic prescription under Affordable Medicines. Which pharmacy near me gives them out?"
+   ],
+   "src": [
+    [
+     "Міністерство охорони здоров'я",
+     "https://moz.gov.ua/uk/dostupni-liki-za-zhovten-ukrayinci-pogasili-2-8-mln-receptiv-ponad-udvichi-bilshe-nizh-u-zhovtni-torik"
+    ]
+   ]
+  },
+  {
+   "id": "law",
+   "tel": "0 800 213 103",
+   "name": [
+    "Безоплатний юрист",
+    "A free lawyer"
+   ],
+   "get": [
+    "Консультація для кожного. Адвоката для суду держава дає тим, хто має на це право за законом, зокрема переселенцям.",
+    "Advice for everyone. The state provides a lawyer for court to those entitled by law, including displaced people."
+   ],
+   "who": [
+    "Якщо вам відмовили у виплаті, вимагають борг, виселяють або не платять зарплату чи аліменти.",
+    "If you were refused a payment, are being chased for a debt, are being evicted, or aren't being paid wages or child support."
+   ],
+   "how": [
+    "Телефонуйте в будні з 8:00 до 18:00. Якщо відмовили у виплаті, попросіть письмову відмову з причиною: юристові вона знадобиться.",
+    "Call on weekdays from 8:00 to 18:00. If you were refused a payment, ask for the refusal and its reason in writing: the lawyer will need it."
+   ],
+   "say": [
+    "Мені відмовили в допомозі. Маю письмову відмову. Як її оскаржити і до якого числа?",
+    "I was refused assistance. I have the refusal in writing. How do I appeal, and by what date?"
+   ],
+   "src": [
+    [
+     "Безоплатна правнича допомога",
+     "https://legalaid.gov.ua/kliyentam/pro-bezoplatnu-pravovu-dopomogu-bpd/kontakt-czentr/"
+    ]
+   ]
+  },
+  {
+   "id": "work",
+   "name": [
+    "Якщо потрібна робота",
+    "If you need work"
+   ],
+   "get": [
+    "Служба зайнятості безоплатно шукає вакансії. Облік там також може бути потрібен, щоб сім'ї не відмовили в допомозі.",
+    "The employment service looks for vacancies free of charge. Being registered there may also be needed so that your family isn't refused assistance."
+   ],
+   "who": [
+    "Для дорослих, які зараз не працюють.",
+    "For adults who are not working now."
+   ],
+   "how": [
+    "Прийдіть до найближчого центру зайнятості з паспортом і податковим номером. Резюме допоможе скласти наша сторінка «Резюме разом».",
+    "Go to the nearest employment centre with your passport and tax number. Our page \"A résumé, together\" will help you write a résumé."
+   ],
+   "link": [
+    "/rezume/",
+    "Резюме разом",
+    "A résumé, together"
+   ],
+   "src": [
+    [
+     "Державна служба зайнятості",
+     "https://dcz.gov.ua/"
+    ]
+   ]
+  }
+ ]
+}
