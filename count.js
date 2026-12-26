@@ -6,7 +6,7 @@
    and any browser where eku279.github.io/#nocount was opened once (#count undoes it). */
 {
 const CODE = '';
-const SKIP = ['/rezume/', '/dokazy/', '/dopomoha/', '/istoria/', '/games/bible/'];   // the last two tell people that nothing is sent
+const SKIP = ['/rezume/', '/dokazy/', '/dopomoha/', '/istoria/', '/games/bible/', '/games/road/', '/games/stories/', '/games/christiana/', '/games/paul/', '/games/timeline/', '/games/promise/', '/games/catechism/'];   // from /istoria/ on: these tell people that nothing is sent
 const path = location.pathname.replace(/index\.html$/, '');
 let off = false;
 try {
