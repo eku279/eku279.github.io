@@ -1,0 +1,4638 @@
+{
+ "id": "bc1695",
+ "title": "Баптистський катехизис",
+ "title_en": "The Baptist Catechism",
+ "year": 1695,
+ "language": "uk",
+ "status": "draft: translated by AI, reviewed by a second AI, not yet checked by a pastor or native speaker",
+ "version": "0.1",
+ "date": "2026-12-26",
+ "license": "CC0-1.0",
+ "scripture": "The Ten Commandments and the Lord’s Prayer are quoted from the Ohienko Bible.",
+ "numbering": "proofs[].osis uses English (KJV) chapter and verse numbers; proofs[].uk uses Ohienko’s.",
+ "source": "https://symbolics.dev/downloads/bc1695.json (CC0)",
+ "questions": [
+  {
+   "number": 1,
+   "question": "Хто є першою і найвищою Істотою?",
+   "answer": "Бог є першою і найвищою Істотою.",
+   "question_en": "Who is the first and chiefest being?",
+   "answer_en": "God is the first and chiefest being.",
+   "segments": [
+    {
+     "uk": "Бог є першою і найвищою Істотою.",
+     "en": "God is the first and chiefest being.",
+     "proofs": [
+      {
+       "osis": "Isa.44.6",
+       "uk": "Іс 44:6"
+      },
+      {
+       "osis": "Isa.48.12",
+       "uk": "Іс 48:12"
+      },
+      {
+       "osis": "Ps.97.9",
+       "uk": "Пс 96:9"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 2,
+   "question": "Чи кожен повинен вірити, що Бог є?",
+   "answer": "Кожен повинен вірити, що Бог є; а не вірити в це — великий гріх і безумство.",
+   "question_en": "Ought everyone to believe there is a God?",
+   "answer_en": "Everyone ought to believe there is a God; and it is their great sin and folly who do not.",
+   "segments": [
+    {
+     "uk": "Кожен повинен вірити, що Бог є;",
+     "en": "Everyone ought to believe there is a God;",
+     "proofs": [
+      {
+       "osis": "Heb.11.6",
+       "uk": "Євр 11:6"
+      }
+     ]
+    },
+    {
+     "uk": "а не вірити в це — великий гріх і безумство.",
+     "en": "and it is their great sin and folly who do not.",
+     "proofs": [
+      {
+       "osis": "Ps.14.1",
+       "uk": "Пс 13:1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 3,
+   "question": "Як ми можемо знати, що Бог є?",
+   "answer": "Світло природи в людині та Божі діла ясно свідчать, що Бог є; але лише Його Слово і Дух роблять це повно й дієво для спасіння грішників.",
+   "question_en": "How may we know there is a God?",
+   "answer_en": "The light of nature in man and the works of God plainly declare there is a God; but his word and Spirit only do it fully and effectually for the salvation of sinners.",
+   "segments": [
+    {
+     "uk": "Світло природи в людині та Божі діла ясно свідчать, що Бог є;",
+     "en": "The light of nature in man and the works of God plainly declare there is a God;",
+     "proofs": [
+      {
+       "osis": "Rom.1.19-Rom.1.20",
+       "uk": "Рим 1:19–20"
+      },
+      {
+       "osis": "Ps.19.1-Ps.19.3",
+       "uk": "Пс 18:2–4"
+      },
+      {
+       "osis": "Acts.17.24",
+       "uk": "Дії 17:24"
+      }
+     ]
+    },
+    {
+     "uk": "але лише Його Слово і Дух роблять це повно й дієво для спасіння грішників.",
+     "en": "but his word and Spirit only do it fully and effectually for the salvation of sinners.",
+     "proofs": [
+      {
+       "osis": "1Cor.2.10",
+       "uk": "1 Кор 2:10"
+      },
+      {
+       "osis": "2Tim.3.15",
+       "uk": "2 Тим 3:15"
+      },
+      {
+       "osis": "2Tim.3.16",
+       "uk": "2 Тим 3:16"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 4,
+   "question": "Що таке Боже Слово?",
+   "answer": "Святі Писання Старого й Нового Заповітів є Божим Словом і єдиним певним правилом віри та послуху.",
+   "question_en": "What is the word of God?",
+   "answer_en": "The holy scriptures of the Old and New Testament are the word of God, and the only certain rule of faith and obedience.",
+   "segments": [
+    {
+     "uk": "Святі Писання Старого й Нового Заповітів є Божим Словом і єдиним певним правилом віри та послуху.",
+     "en": "The holy scriptures of the Old and New Testament are the word of God, and the only certain rule of faith and obedience.",
+     "proofs": [
+      {
+       "osis": "2Tim.3.16",
+       "uk": "2 Тим 3:16"
+      },
+      {
+       "osis": "Eph.2.20",
+       "uk": "Еф 2:20"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 5,
+   "question": "Чи можуть усі люди користуватися Святими Писаннями?",
+   "answer": "Усім людям не лише дозволено, а й наказано читати, слухати й розуміти Святі Писання, і всіх до цього заохочують.",
+   "question_en": "May all men make use of the holy scriptures?",
+   "answer_en": "All men are not only permitted, but commanded and exhorted to read, hear, and understand the holy scriptures.",
+   "segments": [
+    {
+     "uk": "Усім людям не лише дозволено, а й наказано читати, слухати й розуміти Святі Писання, і всіх до цього заохочують.",
+     "en": "All men are not only permitted, but commanded and exhorted to read, hear, and understand the holy scriptures.",
+     "proofs": [
+      {
+       "osis": "John.5.39",
+       "uk": "Ів 5:39"
+      },
+      {
+       "osis": "Deut.17.18-Deut.17.19",
+       "uk": "Повт 17:18–19"
+      },
+      {
+       "osis": "Rev.1.3",
+       "uk": "Об 1:3"
+      },
+      {
+       "osis": "Acts.8.30",
+       "uk": "Дії 8:30"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 6,
+   "question": "Що насамперед міститься у Святих Писаннях?",
+   "answer": "Святі Писання насамперед містять те, у що людина має вірити стосовно Бога, і те, якого обов’язку Бог вимагає від людини.",
+   "question_en": "What things are chiefly contained in the holy scriptures?",
+   "answer_en": "The holy scriptures chiefly contain what man ought to believe concerning God, and what duty God requireth of man.",
+   "segments": [
+    {
+     "uk": "Святі Писання насамперед містять те, у що людина має вірити стосовно Бога, і те, якого обов’язку Бог вимагає від людини.",
+     "en": "The holy scriptures chiefly contain what man ought to believe concerning God, and what duty God requireth of man.",
+     "proofs": [
+      {
+       "osis": "2Tim.1.13",
+       "uk": "2 Тим 1:13"
+      },
+      {
+       "osis": "2Tim.3.15-2Tim.3.16",
+       "uk": "2 Тим 3:15–16"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 7,
+   "question": "Хто такий Бог?",
+   "answer": "Бог є Дух, безмежний, вічний і незмінний у Своєму бутті, мудрості, силі, святості, справедливості, доброті та правдивості.",
+   "question_en": "What is God?",
+   "answer_en": "God is a Spirit, infinite, eternal, and unchangeable in his being, wisdom, power, holiness, justice, goodness, and truth.",
+   "same_as_wsc": 4,
+   "segments": [
+    {
+     "uk": "Бог є Дух,",
+     "en": "God is a Spirit,",
+     "proofs": [
+      {
+       "osis": "John.4.24",
+       "uk": "Ів 4:24"
+      }
+     ]
+    },
+    {
+     "uk": "безмежний,",
+     "en": "infinite,",
+     "proofs": [
+      {
+       "osis": "Job.11.7",
+       "uk": "Йов 11:7"
+      },
+      {
+       "osis": "Job.11.8",
+       "uk": "Йов 11:8"
+      },
+      {
+       "osis": "Job.11.9",
+       "uk": "Йов 11:9"
+      }
+     ]
+    },
+    {
+     "uk": "вічний",
+     "en": "eternal,",
+     "proofs": [
+      {
+       "osis": "Ps.90.2",
+       "uk": "Пс 89:2"
+      }
+     ]
+    },
+    {
+     "uk": "і незмінний",
+     "en": "and unchangeable",
+     "proofs": [
+      {
+       "osis": "Jas.1.17",
+       "uk": "Як 1:17"
+      }
+     ]
+    },
+    {
+     "uk": "у Своєму бутті,",
+     "en": "in his being,",
+     "proofs": [
+      {
+       "osis": "Exod.3.14",
+       "uk": "Вих 3:14"
+      }
+     ]
+    },
+    {
+     "uk": "мудрості,",
+     "en": "wisdom,",
+     "proofs": [
+      {
+       "osis": "Ps.147.5",
+       "uk": "Пс 146:5"
+      }
+     ]
+    },
+    {
+     "uk": "силі,",
+     "en": "power,",
+     "proofs": [
+      {
+       "osis": "Rev.4.8",
+       "uk": "Об 4:8"
+      }
+     ]
+    },
+    {
+     "uk": "святості,",
+     "en": "holiness,",
+     "proofs": [
+      {
+       "osis": "Rev.15.4",
+       "uk": "Об 15:4"
+      }
+     ]
+    },
+    {
+     "uk": "справедливості, доброті та правдивості.",
+     "en": "justice, goodness, and truth.",
+     "proofs": [
+      {
+       "osis": "Exod.34.6",
+       "uk": "Вих 34:6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 8,
+   "question": "Чи є більше богів, ніж один?",
+   "answer": "Є лише один Бог, живий і правдивий.",
+   "question_en": "Are there more gods than one?",
+   "answer_en": "There is but one only, the living and true God.",
+   "same_as_wsc": 5,
+   "segments": [
+    {
+     "uk": "Є лише один Бог, живий і правдивий.",
+     "en": "There is but one only, the living and true God.",
+     "proofs": [
+      {
+       "osis": "Deut.6.4",
+       "uk": "Повт 6:4"
+      },
+      {
+       "osis": "Jer.10.10",
+       "uk": "Єр 10:10"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 9,
+   "question": "Скільки Осіб у Божестві?",
+   "answer": "У Божестві три Особи: Отець, Син і Святий Дух, і ці три — один Бог, однієї сутності, рівні в силі та славі.",
+   "question_en": "How many persons are there in the Godhead?",
+   "answer_en": "There are three persons in the godhead, the Father, the Son, and the Holy Spirit; and these three are one God, the same in essence, equal in power and glory.",
+   "same_as_wsc": 6,
+   "segments": [
+    {
+     "uk": "У Божестві три Особи: Отець, Син і Святий Дух, і ці три — один Бог, однієї сутності, рівні в силі та славі.",
+     "en": "There are three persons in the godhead, the Father, the Son, and the Holy Spirit; and these three are one God, the same in essence, equal in power and glory.",
+     "proofs": [
+      {
+       "osis": "1John.5.7",
+       "uk": "1 Ів 5:7"
+      },
+      {
+       "osis": "Matt.28.19",
+       "uk": "Мт 28:19"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 10,
+   "question": "Що таке Божі постанови?",
+   "answer": "Божі постанови — це Його вічний задум за радою Його волі, яким Він задля Своєї слави наперед визначив усе, що відбувається.",
+   "question_en": "What are the decrees of God?",
+   "answer_en": "The decrees of God are, his eternal purpose, according to the counsel of his will, whereby, for his own glory, he hath foreordained whatsoever comes to pass.",
+   "same_as_wsc": 7,
+   "segments": [
+    {
+     "uk": "Божі постанови — це Його вічний задум за радою Його волі, яким Він задля Своєї слави наперед визначив усе, що відбувається.",
+     "en": "The decrees of God are his eternal purpose according to the counsel of his will, whereby, for his own glory, he hath foreordained whatsoever comes to pass.",
+     "proofs": [
+      {
+       "osis": "Eph.1.4",
+       "uk": "Еф 1:4"
+      },
+      {
+       "osis": "Eph.1.11",
+       "uk": "Еф 1:11"
+      },
+      {
+       "osis": "Rom.9.22-Rom.9.23",
+       "uk": "Рим 9:22–23"
+      },
+      {
+       "osis": "Isa.46.10",
+       "uk": "Іс 46:10"
+      },
+      {
+       "osis": "Lam.3.37",
+       "uk": "Плач 3:37"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 11,
+   "question": "Як Бог здійснює Свої постанови?",
+   "answer": "Бог здійснює Свої постанови в ділах творіння і провидіння.",
+   "question_en": "How doth God execute his decrees?",
+   "answer_en": "God executeth his decrees in the works of creation and providence.",
+   "same_as_wsc": 8,
+   "segments": [
+    {
+     "uk": "Бог здійснює Свої постанови в ділах творіння і провидіння.",
+     "en": "God executeth his decrees in the works of creation and providence.",
+     "proofs": []
+    }
+   ]
+  },
+  {
+   "number": 12,
+   "question": "Що таке діло творіння?",
+   "answer": "Діло творіння полягає в тому, що Бог створив усе з нічого словом Своєї сили за шість днів, і все було дуже добре.",
+   "question_en": "What is the work of creation?",
+   "answer_en": "The work of creation is, God’s making all things of nothing, by the word of his power, in the space of six days, and all very good.",
+   "same_as_wsc": 9,
+   "segments": [
+    {
+     "uk": "Діло творіння полягає в тому, що Бог створив усе з нічого словом Своєї сили за шість днів, і все було дуже добре.",
+     "en": "The work of creation is God’s making all things of nothing, by the word of his power, in the space of six days, and all very good.",
+     "proofs": [
+      {
+       "osis": "Gen.1",
+       "uk": "Бут 1"
+      },
+      {
+       "osis": "Heb.11.3",
+       "uk": "Євр 11:3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 13,
+   "question": "Як Бог створив людину?",
+   "answer": "Бог створив людину, чоловіка і жінку, на Свій образ: у пізнанні, праведності та святості, із владою над створіннями.",
+   "question_en": "How did God create man?",
+   "answer_en": "God created man male and female, after his own image, in knowledge, righteousness, and holiness, with dominion over the creatures.",
+   "same_as_wsc": 10,
+   "segments": [
+    {
+     "uk": "Бог створив людину, чоловіка і жінку, на Свій образ: у пізнанні, праведності та святості, із владою над створіннями.",
+     "en": "God created man, male and female, after his own image, in knowledge, righteousness, and holiness, with dominion over the creatures.",
+     "proofs": [
+      {
+       "osis": "Gen.1.26-Gen.1.28",
+       "uk": "Бут 1:26–28"
+      },
+      {
+       "osis": "Col.3.10",
+       "uk": "Кол 3:10"
+      },
+      {
+       "osis": "Eph.4.24",
+       "uk": "Еф 4:24"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 14,
+   "question": "Що таке діла Божого провидіння?",
+   "answer": "Діла Божого провидіння — це те, як Він у найвищій святості, мудрості й силі зберігає всі Свої створіння і керує ними та всіма їхніми діями.",
+   "question_en": "What are God’s works of providence?",
+   "answer_en": "God’s works of providence are, his most holy, wise, and powerful preserving and governing all his creatures, and all their actions.",
+   "same_as_wsc": 11,
+   "segments": [
+    {
+     "uk": "Діла Божого провидіння — це те, як Він у найвищій святості,",
+     "en": "God’s works of providence are his most holy,",
+     "proofs": [
+      {
+       "osis": "Ps.145.17",
+       "uk": "Пс 144:17"
+      }
+     ]
+    },
+    {
+     "uk": "мудрості",
+     "en": "wise,",
+     "proofs": [
+      {
+       "osis": "Isa.28.29",
+       "uk": "Іс 28:29"
+      },
+      {
+       "osis": "Ps.104.24",
+       "uk": "Пс 103:24"
+      }
+     ]
+    },
+    {
+     "uk": "й силі зберігає всі Свої створіння",
+     "en": "and powerful preserving",
+     "proofs": [
+      {
+       "osis": "Heb.1.3",
+       "uk": "Євр 1:3"
+      }
+     ]
+    },
+    {
+     "uk": "і керує ними та всіма їхніми діями.",
+     "en": "and governing all his creatures, and all their actions.",
+     "proofs": [
+      {
+       "osis": "Ps.103.19",
+       "uk": "Пс 102:19"
+      },
+      {
+       "osis": "Matt.10.29-Matt.10.31",
+       "uk": "Мт 10:29–31"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 15,
+   "question": "Яке особливе діло провидіння звершив Бог щодо людини в тому стані, в якому вона була створена?",
+   "answer": "Створивши людину, Бог уклав із нею заповіт життя за умови досконалого послуху і під страхом смерті заборонив їй їсти з дерева знання добра й зла.",
+   "question_en": "What special act of providence did God exercise towards man in the estate wherein he was created?",
+   "answer_en": "When God had created man, he entered into a covenant of life with him, upon condition of perfect obedience; forbidding him to eat of the tree of the knowledge of good and evil, upon pain of death.",
+   "same_as_wsc": 12,
+   "segments": [
+    {
+     "uk": "Створивши людину, Бог уклав із нею заповіт життя за умови досконалого послуху і під страхом смерті заборонив їй їсти з дерева знання добра й зла.",
+     "en": "When God had created man, he entered into a covenant of life with him upon condition of perfect obedience; forbidding him to eat of the tree of the knowledge of good and evil, upon pain of death.",
+     "proofs": [
+      {
+       "osis": "Gal.3.12",
+       "uk": "Гал 3:12"
+      },
+      {
+       "osis": "Gen.2.17",
+       "uk": "Бут 2:17"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 16,
+   "question": "Чи залишилися наші прабатьки в тому стані, в якому були створені?",
+   "answer": "Наші прабатьки, полишені на свободу власної волі, згрішили проти Бога і так відпали від того стану, в якому були створені.",
+   "question_en": "Did our first parents continue in the estate wherein they were created?",
+   "answer_en": "Our first parents, being left to the freedom of their own will, fell from the estate wherein they were created, by sinning against God.",
+   "same_as_wsc": 13,
+   "segments": [
+    {
+     "uk": "Наші прабатьки, полишені на свободу власної волі, згрішили проти Бога і так відпали від того стану, в якому були створені.",
+     "en": "Our first parents being left to the freedom of their own will, fell from the estate wherein they were created, by sinning against God.",
+     "proofs": [
+      {
+       "osis": "Gen.3.6-Gen.3.8",
+       "uk": "Бут 3:6–8"
+      },
+      {
+       "osis": "Gen.3.13",
+       "uk": "Бут 3:13"
+      },
+      {
+       "osis": "Eccl.7.29",
+       "uk": "Еккл 7:29"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 17,
+   "question": "Що таке гріх?",
+   "answer": "Гріх — це будь-яка невідповідність Божому Закону або його порушення.",
+   "question_en": "What is sin?",
+   "answer_en": "Sin is any want of conformity unto, or transgression of, the law of God.",
+   "same_as_wsc": 14,
+   "segments": [
+    {
+     "uk": "Гріх — це будь-яка невідповідність Божому Закону або його порушення.",
+     "en": "Sin is any want of conformity unto, or transgression of, the law of God.",
+     "proofs": [
+      {
+       "osis": "1John.3.4",
+       "uk": "1 Ів 3:4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 18,
+   "question": "Через який гріх наші прабатьки відпали від стану, в якому були створені?",
+   "answer": "Гріх, через який наші прабатьки відпали від стану, в якому були створені, полягав у тому, що вони з’їли заборонений плід.",
+   "question_en": "What was the sin whereby our first parents fell from the estate wherein they were created?",
+   "answer_en": "The sin whereby our first parents fell from the estate wherein they were created, was their eating the forbidden fruit.",
+   "same_as_wsc": 15,
+   "segments": [
+    {
+     "uk": "Гріх, через який наші прабатьки відпали від стану, в якому були створені, полягав у тому, що вони з’їли заборонений плід.",
+     "en": "The sin whereby our first parents fell from the estate wherein they were created, was their eating the forbidden fruit.",
+     "proofs": [
+      {
+       "osis": "Gen.3.6",
+       "uk": "Бут 3:6"
+      },
+      {
+       "osis": "Gen.3.12",
+       "uk": "Бут 3:12"
+      },
+      {
+       "osis": "Gen.3.16-Gen.3.17",
+       "uk": "Бут 3:16–17"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 19,
+   "question": "Чи все людство впало в першому переступі Адама?",
+   "answer": "Оскільки заповіт був укладений з Адамом не лише за нього самого, а й за його нащадків, усе людство, що походить від нього звичайним народженням, згрішило в ньому і впало разом із ним у його першому переступі.",
+   "question_en": "Did all mankind fall in Adam’s first transgression?",
+   "answer_en": "The covenant being made with Adam, not only for himself, but for his posterity; all mankind, descending from him by ordinary generation, sinned in him, and fell with him, in his first transgression.",
+   "same_as_wsc": 16,
+   "segments": [
+    {
+     "uk": "Оскільки заповіт був укладений з Адамом не лише за нього самого, а й за його нащадків, усе людство, що походить від нього звичайним народженням, згрішило в ньому і впало разом із ним у його першому переступі.",
+     "en": "The covenant being made with Adam, not only for himself but for his posterity, all mankind descending from him by ordinary generation sinned in him, and fell with him in his first transgression.",
+     "proofs": [
+      {
+       "osis": "Gen.2.16-Gen.2.17",
+       "uk": "Бут 2:16–17"
+      },
+      {
+       "osis": "Rom.5.12",
+       "uk": "Рим 5:12"
+      },
+      {
+       "osis": "1Cor.15.21-1Cor.15.22",
+       "uk": "1 Кор 15:21–22"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 20,
+   "question": "До якого стану гріхопадіння привело людство?",
+   "answer": "Гріхопадіння привело людство до стану гріха й нещастя.",
+   "question_en": "Into what estate did the fall bring mankind?",
+   "answer_en": "The fall brought mankind into an estate of sin and misery.",
+   "same_as_wsc": 17,
+   "segments": [
+    {
+     "uk": "Гріхопадіння привело людство до стану гріха й нещастя.",
+     "en": "The fall brought mankind into an estate of sin and misery.",
+     "proofs": [
+      {
+       "osis": "Rom.5.12",
+       "uk": "Рим 5:12"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 21,
+   "question": "У чому полягає гріховність того стану, в який упала людина?",
+   "answer": "Гріховність того стану, в який упала людина, полягає у вині за перший гріх Адама, у відсутності первісної праведності та в зіпсованості всієї її природи, що зазвичай називають первородним гріхом, а також у всіх вчинених переступах, які з нього походять.",
+   "question_en": "Wherein consists the sinfulness of that estate whereinto man fell?",
+   "answer_en": "The sinfulness of that estate whereinto man fell, consists in the guilt of Adam’s first sin, the want of original righteousness, and the corruption of his whole nature, which is commonly called original sin; together with all actual transgressions which proceed from it.",
+   "same_as_wsc": 18,
+   "segments": [
+    {
+     "uk": "Гріховність того стану, в який упала людина, полягає у вині за перший гріх Адама, у відсутності первісної праведності та в зіпсованості всієї її природи, що зазвичай називають первородним гріхом, а також у всіх вчинених переступах, які з нього походять.",
+     "en": "The sinfulness of that estate whereinto man fell, consists in the guilt of Adam’s first sin, the want of original righteousness, and the corruption of his whole nature, which is commonly called original sin; together with all actual transgressions which proceed from it.",
+     "proofs": [
+      {
+       "osis": "Rom.5.12",
+       "uk": "Рим 5:12"
+      },
+      {
+       "osis": "Eph.2.1-Eph.2.3",
+       "uk": "Еф 2:1–3"
+      },
+      {
+       "osis": "Jas.1.14-Jas.1.15",
+       "uk": "Як 1:14–15"
+      },
+      {
+       "osis": "Matt.15.19",
+       "uk": "Мт 15:19"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 22,
+   "question": "У чому полягає нещастя того стану, в який упала людина?",
+   "answer": "Через своє падіння все людство втратило спілкування з Богом, перебуває під Його гнівом і прокляттям і тому підлягає всім нещастям цього життя, самій смерті та вічним мукам пекла.",
+   "question_en": "What is the misery of that estate whereinto man fell?",
+   "answer_en": "All mankind by their fall lost communion with God, are under his wrath and curse, and so made liable to all miseries in this life, to death itself, and to the pains of hell for ever.",
+   "same_as_wsc": 19,
+   "segments": [
+    {
+     "uk": "Через своє падіння все людство втратило спілкування з Богом,",
+     "en": "All mankind by their fall lost communion with God,",
+     "proofs": [
+      {
+       "osis": "Gen.3.8",
+       "uk": "Бут 3:8"
+      },
+      {
+       "osis": "Gen.3.10",
+       "uk": "Бут 3:10"
+      },
+      {
+       "osis": "Gen.3.24",
+       "uk": "Бут 3:24"
+      }
+     ]
+    },
+    {
+     "uk": "перебуває під Його гнівом і прокляттям",
+     "en": "are under his wrath and curse,",
+     "proofs": [
+      {
+       "osis": "Eph.2.2-Eph.2.3",
+       "uk": "Еф 2:2–3"
+      },
+      {
+       "osis": "Gal.3.10",
+       "uk": "Гал 3:10"
+      }
+     ]
+    },
+    {
+     "uk": "і тому підлягає всім нещастям цього життя, самій смерті та вічним мукам пекла.",
+     "en": "and so made liable to all miseries in this life, to death itself, and to the pains of hell for ever.",
+     "proofs": [
+      {
+       "osis": "Lam.3.39",
+       "uk": "Плач 3:39"
+      },
+      {
+       "osis": "Rom.6.23",
+       "uk": "Рим 6:23"
+      },
+      {
+       "osis": "Matt.25.41",
+       "uk": "Мт 25:41"
+      },
+      {
+       "osis": "Matt.25.46",
+       "uk": "Мт 25:46"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 23,
+   "question": "Чи залишив Бог усе людство гинути у стані гріха й нещастя?",
+   "answer": "Бог лише за Своїм благоволінням відвіку обрав деяких людей до вічного життя і уклав заповіт благодаті, щоб визволити їх зі стану гріха й нещастя та привести до стану спасіння через Відкупителя.",
+   "question_en": "Did God leave all mankind to perish in the estate of sin and misery?",
+   "answer_en": "God having, out of his mere good pleasure, from all eternity, elected some to everlasting life did enter into a covenant of grace, to deliver them out of the estate of sin and misery, and to bring them into an estate of salvation by a Redeemer.",
+   "same_as_wsc": 20,
+   "segments": [
+    {
+     "uk": "Бог лише за Своїм благоволінням відвіку обрав деяких людей до вічного життя",
+     "en": "God having out of his mere good pleasure, from all eternity, elected some to everlasting life,",
+     "proofs": [
+      {
+       "osis": "Eph.1.4-Eph.1.5",
+       "uk": "Еф 1:4–5"
+      }
+     ]
+    },
+    {
+     "uk": "і уклав заповіт благодаті, щоб визволити їх зі стану гріха й нещастя та привести до стану спасіння через Відкупителя.",
+     "en": "did enter into a covenant of grace, to deliver them out of the estate of sin and misery, and to bring them into an estate of salvation by a Redeemer.",
+     "proofs": [
+      {
+       "osis": "Rom.3.20-Rom.3.22",
+       "uk": "Рим 3:20–22"
+      },
+      {
+       "osis": "Gal.3.21-Gal.3.22",
+       "uk": "Гал 3:21–22"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 24,
+   "question": "Хто є Відкупителем Божих обраних?",
+   "answer": "Єдиний Відкупитель Божих обраних — Господь Ісус Христос, який, будучи вічним Сином Божим, став людиною і так був і навіки залишається Богом і людиною у двох відмінних природах і одній Особі.",
+   "question_en": "Who is the Redeemer of God’s elect?",
+   "answer_en": "The only Redeemer of God’s elect is the Lord Jesus Christ; who, being the eternal Son of God, became man, and so was and continueth to be God and man in two distinct natures, and one person for ever.",
+   "same_as_wsc": 21,
+   "segments": [
+    {
+     "uk": "Єдиний Відкупитель Божих обраних — Господь Ісус Христос,",
+     "en": "The only Redeemer of God’s elect is the Lord Jesus Christ;",
+     "proofs": [
+      {
+       "osis": "1Tim.2.5-1Tim.2.6",
+       "uk": "1 Тим 2:5–6"
+      }
+     ]
+    },
+    {
+     "uk": "який, будучи вічним Сином Божим, став людиною",
+     "en": "who, being the eternal Son of God, became man,",
+     "proofs": [
+      {
+       "osis": "John.1.14",
+       "uk": "Ів 1:14"
+      },
+      {
+       "osis": "Gal.4.4",
+       "uk": "Гал 4:4"
+      }
+     ]
+    },
+    {
+     "uk": "і так був і навіки залишається Богом і людиною у двох відмінних природах і одній Особі.",
+     "en": "and so was and continueth to be God and man in two distinct natures, and one person for ever.",
+     "proofs": [
+      {
+       "osis": "Rom.9.5",
+       "uk": "Рим 9:5"
+      },
+      {
+       "osis": "Luke.1.35",
+       "uk": "Лк 1:35"
+      },
+      {
+       "osis": "Col.2.9",
+       "uk": "Кол 2:9"
+      },
+      {
+       "osis": "Heb.7.24-Heb.7.25",
+       "uk": "Євр 7:24–25"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 25,
+   "question": "Як Христос, будучи Сином Божим, став людиною?",
+   "answer": "Христос, Син Божий, став людиною, прийнявши справжнє тіло і розумну душу, зачатий силою Святого Духа в утробі Діви Марії і народжений від неї, але без гріха.",
+   "question_en": "How did Christ, being the Son of God become man?",
+   "answer_en": "Christ the Son of God became man by taking to himself a true body, and a reasonable soul; being conceived by the power of the Holy Spirit in the womb of the Virgin Mary, and born of her, yet without sin.",
+   "same_as_wsc": 22,
+   "segments": [
+    {
+     "uk": "Христос, Син Божий, став людиною, прийнявши справжнє тіло",
+     "en": "Christ the Son of God became man by taking to himself a true body,",
+     "proofs": [
+      {
+       "osis": "Heb.2.14",
+       "uk": "Євр 2:14"
+      },
+      {
+       "osis": "Heb.2.17",
+       "uk": "Євр 2:17"
+      },
+      {
+       "osis": "Heb.10.5",
+       "uk": "Євр 10:5"
+      }
+     ]
+    },
+    {
+     "uk": "і розумну душу,",
+     "en": "and a reasonable soul;",
+     "proofs": [
+      {
+       "osis": "Matt.26.38",
+       "uk": "Мт 26:38"
+      }
+     ]
+    },
+    {
+     "uk": "зачатий силою Святого Духа в утробі Діви Марії і народжений від неї,",
+     "en": "being conceived by the power of the Holy Spirit in the womb of the Virgin Mary, and born of her,",
+     "proofs": [
+      {
+       "osis": "Luke.1.27",
+       "uk": "Лк 1:27"
+      },
+      {
+       "osis": "Luke.1.31",
+       "uk": "Лк 1:31"
+      },
+      {
+       "osis": "Luke.1.34-Luke.1.35",
+       "uk": "Лк 1:34–35"
+      },
+      {
+       "osis": "Luke.1.42",
+       "uk": "Лк 1:42"
+      },
+      {
+       "osis": "Gal.4.4",
+       "uk": "Гал 4:4"
+      }
+     ]
+    },
+    {
+     "uk": "але без гріха.",
+     "en": "yet without sin.",
+     "proofs": [
+      {
+       "osis": "Heb.4.15",
+       "uk": "Євр 4:15"
+      },
+      {
+       "osis": "Heb.7.26",
+       "uk": "Євр 7:26"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 26,
+   "question": "Які служіння виконує Христос як наш Відкупитель?",
+   "answer": "Христос як наш Відкупитель виконує служіння Пророка, Священника і Царя як у стані Свого приниження, так і в стані Свого звеличення.",
+   "question_en": "What offices doth Christ execute as our Redeemer?",
+   "answer_en": "Christ, as our Redeemer, executeth the offices of a prophet, of a priest, and of a king, both in his estate of humiliation and exaltation.",
+   "same_as_wsc": 23,
+   "segments": [
+    {
+     "uk": "Христос як наш Відкупитель виконує служіння Пророка, Священника і Царя як у стані Свого приниження, так і в стані Свого звеличення.",
+     "en": "Christ as our Redeemer executeth the offices of a prophet, of a priest, and of a king, both in his estate of humiliation and exaltation.",
+     "proofs": [
+      {
+       "osis": "Acts.3.22",
+       "uk": "Дії 3:22"
+      },
+      {
+       "osis": "Heb.12.25",
+       "uk": "Євр 12:25"
+      },
+      {
+       "osis": "2Cor.13.3",
+       "uk": "2 Кор 13:3"
+      },
+      {
+       "osis": "Heb.5.5-Heb.5.7",
+       "uk": "Євр 5:5–7"
+      },
+      {
+       "osis": "Heb.7.25",
+       "uk": "Євр 7:25"
+      },
+      {
+       "osis": "Ps.2.6",
+       "uk": "Пс 2:6"
+      },
+      {
+       "osis": "Isa.9.6-Isa.9.7",
+       "uk": "Іс 9:5–6"
+      },
+      {
+       "osis": "Matt.21.5",
+       "uk": "Мт 21:5"
+      },
+      {
+       "osis": "Ps.2.8-Ps.2.11",
+       "uk": "Пс 2:8–11"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 27,
+   "question": "Як Христос виконує служіння Пророка?",
+   "answer": "Христос виконує служіння Пророка, відкриваючи нам Своїм Словом і Духом Божу волю для нашого спасіння.",
+   "question_en": "How doth Christ execute the office of a prophet?",
+   "answer_en": "Christ executeth the office of a prophet, in revealing to us, by his Word and Spirit the will of God for our salvation.",
+   "same_as_wsc": 24,
+   "segments": [
+    {
+     "uk": "Христос виконує служіння Пророка, відкриваючи нам Своїм Словом і Духом Божу волю для нашого спасіння.",
+     "en": "Christ executeth the office of a prophet in revealing to us, by his word and Spirit, the will of God for our salvation.",
+     "proofs": [
+      {
+       "osis": "John.1.18",
+       "uk": "Ів 1:18"
+      },
+      {
+       "osis": "1Pet.1.10-1Pet.1.12",
+       "uk": "1 Петр 1:10–12"
+      },
+      {
+       "osis": "John.15.15",
+       "uk": "Ів 15:15"
+      },
+      {
+       "osis": "John.20.31",
+       "uk": "Ів 20:31"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 28,
+   "question": "Як Христос виконує служіння Священника?",
+   "answer": "Христос виконує служіння Священника тим, що один раз приніс Себе в жертву, щоб задовольнити Божу справедливість і примирити нас із Богом, і тим, що безперестанно заступається за нас.",
+   "question_en": "How doth Christ execute the office of a priest?",
+   "answer_en": "Christ executeth the office of a priest, in his once offering up of himself a sacrifice to satisfy divine justice, and reconcile us to God; and in making continual intercession for us.",
+   "same_as_wsc": 25,
+   "segments": [
+    {
+     "uk": "Христос виконує служіння Священника тим, що один раз приніс Себе в жертву, щоб задовольнити Божу справедливість",
+     "en": "Christ executeth the office of a priest in his once offering up of himself a sacrifice to satisfy divine justice",
+     "proofs": [
+      {
+       "osis": "Heb.9.14",
+       "uk": "Євр 9:14"
+      },
+      {
+       "osis": "Heb.9.28",
+       "uk": "Євр 9:28"
+      }
+     ]
+    },
+    {
+     "uk": "і примирити нас із Богом,",
+     "en": "and reconcile us to God,",
+     "proofs": [
+      {
+       "osis": "Heb.2.17",
+       "uk": "Євр 2:17"
+      }
+     ]
+    },
+    {
+     "uk": "і тим, що безперестанно заступається за нас.",
+     "en": "and in making continual intercession for us.",
+     "proofs": [
+      {
+       "osis": "Heb.7.24-Heb.7.25",
+       "uk": "Євр 7:24–25"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 29,
+   "question": "Як Христос виконує служіння Царя?",
+   "answer": "Христос виконує служіння Царя, підкоряючи нас Собі, правлячи нами і захищаючи нас, а також стримуючи й перемагаючи всіх Своїх і наших ворогів.",
+   "question_en": "How doth Christ execute the office of a king?",
+   "answer_en": "Christ executeth the office of a king, in subduing us to himself, in ruling and defending us, and in restraining and conquering all his and our enemies.",
+   "same_as_wsc": 26,
+   "segments": [
+    {
+     "uk": "Христос виконує служіння Царя, підкоряючи нас Собі,",
+     "en": "Christ executeth the office of a king, in subduing us to himself,",
+     "proofs": [
+      {
+       "osis": "Acts.15.14-Acts.15.16",
+       "uk": "Дії 15:14–16"
+      }
+     ]
+    },
+    {
+     "uk": "правлячи нами",
+     "en": "in ruling,",
+     "proofs": [
+      {
+       "osis": "Isa.33.22",
+       "uk": "Іс 33:22"
+      }
+     ]
+    },
+    {
+     "uk": "і захищаючи нас,",
+     "en": "and defending us,",
+     "proofs": [
+      {
+       "osis": "Isa.32.1-Isa.32.2",
+       "uk": "Іс 32:1–2"
+      }
+     ]
+    },
+    {
+     "uk": "а також стримуючи й перемагаючи всіх Своїх і наших ворогів.",
+     "en": "and in restraining and conquering all his and our enemies.",
+     "proofs": [
+      {
+       "osis": "1Cor.15.25",
+       "uk": "1 Кор 15:25"
+      },
+      {
+       "osis": "Ps.110",
+       "uk": "Пс 109"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 30,
+   "question": "У чому полягало приниження Христа?",
+   "answer": "Приниження Христа полягало в тому, що Він народився, і то в убогих обставинах, був під Законом, зазнав нещасть цього життя, Божого гніву і проклятої смерті на хресті, був похований і певний час перебував під владою смерті.",
+   "question_en": "Wherein did Christ’s humiliation consist?",
+   "answer_en": "Christ’s humiliation consisted in his being born, and that in a low condition, made under the law, undergoing the miseries of this life, the wrath of God, and the cursed death of the cross; in being buried, and continuing under the power of death for a time.",
+   "same_as_wsc": 27,
+   "segments": [
+    {
+     "uk": "Приниження Христа полягало в тому, що Він народився, і то в убогих обставинах,",
+     "en": "Christ’s humiliation consisted in his being born, and that in a low condition,",
+     "proofs": [
+      {
+       "osis": "Luke.2.7",
+       "uk": "Лк 2:7"
+      }
+     ]
+    },
+    {
+     "uk": "був під Законом,",
+     "en": "made under the law,",
+     "proofs": [
+      {
+       "osis": "Gal.4.4",
+       "uk": "Гал 4:4"
+      }
+     ]
+    },
+    {
+     "uk": "зазнав нещасть цього життя,",
+     "en": "undergoing the miseries of this life,",
+     "proofs": [
+      {
+       "osis": "Heb.12.2-Heb.12.3",
+       "uk": "Євр 12:2–3"
+      },
+      {
+       "osis": "Isa.53.2-Isa.53.3",
+       "uk": "Іс 53:2–3"
+      }
+     ]
+    },
+    {
+     "uk": "Божого гніву",
+     "en": "the wrath of God,",
+     "proofs": [
+      {
+       "osis": "Luke.22.44",
+       "uk": "Лк 22:44"
+      },
+      {
+       "osis": "Matt.27.46",
+       "uk": "Мт 27:46"
+      }
+     ]
+    },
+    {
+     "uk": "і проклятої смерті на хресті,",
+     "en": "and the cursed death of the cross;",
+     "proofs": [
+      {
+       "osis": "Phil.2.8",
+       "uk": "Флп 2:8"
+      }
+     ]
+    },
+    {
+     "uk": "був похований",
+     "en": "in being buried,",
+     "proofs": [
+      {
+       "osis": "1Cor.15.3-1Cor.15.4",
+       "uk": "1 Кор 15:3–4"
+      }
+     ]
+    },
+    {
+     "uk": "і певний час перебував під владою смерті.",
+     "en": "and continuing under the power of death for a time.",
+     "proofs": [
+      {
+       "osis": "Acts.2.24-Acts.2.27",
+       "uk": "Дії 2:24–27"
+      },
+      {
+       "osis": "Acts.2.31",
+       "uk": "Дії 2:31"
+      },
+      {
+       "osis": "Matt.12.40",
+       "uk": "Мт 12:40"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 31,
+   "question": "У чому полягає звеличення Христа?",
+   "answer": "Звеличення Христа полягає в тому, що Він третього дня воскрес із мертвих, вознісся на небо, сидить праворуч Бога Отця і прийде судити світ в останній день.",
+   "question_en": "Wherein consisteth Christ’s exaltation?",
+   "answer_en": "Christ’s exaltation consisteth in his rising again from the dead on the third day, in ascending up into heaven, in sitting at the right hand of God the Father, and in coming to judge the world at the last day.",
+   "same_as_wsc": 28,
+   "segments": [
+    {
+     "uk": "Звеличення Христа полягає в тому, що Він третього дня воскрес із мертвих,",
+     "en": "Christ’s exaltation consisteth in his rising again from the dead on the third day,",
+     "proofs": [
+      {
+       "osis": "1Cor.15.4",
+       "uk": "1 Кор 15:4"
+      }
+     ]
+    },
+    {
+     "uk": "вознісся на небо,",
+     "en": "in ascending up into heaven,",
+     "proofs": [
+      {
+       "osis": "Mark.16.19",
+       "uk": "Мк 16:19"
+      }
+     ]
+    },
+    {
+     "uk": "сидить праворуч Бога Отця",
+     "en": "in sitting at the right hand of God the Father,",
+     "proofs": [
+      {
+       "osis": "Eph.1.20",
+       "uk": "Еф 1:20"
+      }
+     ]
+    },
+    {
+     "uk": "і прийде судити світ в останній день.",
+     "en": "and in coming to judge the world at the last day.",
+     "proofs": [
+      {
+       "osis": "Acts.1.11",
+       "uk": "Дії 1:11"
+      },
+      {
+       "osis": "Acts.17.31",
+       "uk": "Дії 17:31"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 32,
+   "question": "Як ми стаємо учасниками відкуплення, яке придбав Христос?",
+   "answer": "Ми стаємо учасниками відкуплення, яке придбав Христос, коли його дієво застосовує до нас Його Святий Дух.",
+   "question_en": "How are we made partakers of the redemption purchased by Christ?",
+   "answer_en": "We are made partakers of the redemption purchased by Christ, by the effectual application of it to us by his Holy Spirit.",
+   "same_as_wsc": 29,
+   "segments": [
+    {
+     "uk": "Ми стаємо учасниками відкуплення, яке придбав Христос, коли його дієво застосовує до нас",
+     "en": "We are made partakers of the redemption purchased by Christ, by the effectual application of it to us",
+     "proofs": [
+      {
+       "osis": "John.1.11-John.1.12",
+       "uk": "Ів 1:11–12"
+      }
+     ]
+    },
+    {
+     "uk": "Його Святий Дух.",
+     "en": "by his Holy Spirit.",
+     "proofs": [
+      {
+       "osis": "Titus.3.5-Titus.3.6",
+       "uk": "Тит 3:5–6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 33,
+   "question": "Як Дух застосовує до нас відкуплення, яке придбав Христос?",
+   "answer": "Дух застосовує до нас відкуплення, яке придбав Христос, творячи в нас віру і тим самим єднаючи нас із Христом у нашому дієвому покликанні.",
+   "question_en": "How doth the Spirit apply to us the redemption purchased by Christ?",
+   "answer_en": "The Spirit applieth to us the redemption purchased by Christ, by working faith in us, and thereby uniting us to Christ in our effectual calling.",
+   "same_as_wsc": 30,
+   "segments": [
+    {
+     "uk": "Дух застосовує до нас відкуплення, яке придбав Христос, творячи в нас віру",
+     "en": "The Spirit applieth to us the redemption purchased by Christ, by working faith in us,",
+     "proofs": [
+      {
+       "osis": "Eph.1.13-Eph.1.14",
+       "uk": "Еф 1:13–14"
+      },
+      {
+       "osis": "John.6.37",
+       "uk": "Ів 6:37"
+      },
+      {
+       "osis": "John.6.39",
+       "uk": "Ів 6:39"
+      },
+      {
+       "osis": "Eph.2.8",
+       "uk": "Еф 2:8"
+      }
+     ]
+    },
+    {
+     "uk": "і тим самим єднаючи нас із Христом у нашому дієвому покликанні.",
+     "en": "and thereby uniting us to Christ, in our effectual calling.",
+     "proofs": [
+      {
+       "osis": "Eph.3.17",
+       "uk": "Еф 3:17"
+      },
+      {
+       "osis": "1Cor.1.9",
+       "uk": "1 Кор 1:9"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 34,
+   "question": "Що таке дієве покликання?",
+   "answer": "Дієве покликання — це діло Божого Духа, яким Він викриває перед нами наш гріх і нещастя, просвітлює наш розум пізнанням Христа, відновлює нашу волю і так схиляє нас і робить здатними прийняти Ісуса Христа, якого нам даром пропонує Євангеліє.",
+   "question_en": "What is effectual calling?",
+   "answer_en": "Effectual calling is the work of God’s Spirit, whereby, convincing us of our sin and misery, enlightening our minds in the knowledge of Christ, and renewing our wills, he doth persuade and enable us to embrace Jesus Christ, freely offered to us in the gospel.",
+   "same_as_wsc": 31,
+   "segments": [
+    {
+     "uk": "Дієве покликання — це діло Божого Духа,",
+     "en": "Effectual calling is the work of God’s Spirit,",
+     "proofs": [
+      {
+       "osis": "2Tim.1.9",
+       "uk": "2 Тим 1:9"
+      },
+      {
+       "osis": "2Thess.2.13-2Thess.2.14",
+       "uk": "2 Сол 2:13–14"
+      }
+     ]
+    },
+    {
+     "uk": "яким Він викриває перед нами наш гріх і нещастя,",
+     "en": "whereby convincing us of our sin and misery,",
+     "proofs": [
+      {
+       "osis": "Acts.2.37",
+       "uk": "Дії 2:37"
+      }
+     ]
+    },
+    {
+     "uk": "просвітлює наш розум пізнанням Христа,",
+     "en": "enlightening our minds in the knowledge of Christ,",
+     "proofs": [
+      {
+       "osis": "Acts.26.18",
+       "uk": "Дії 26:18"
+      }
+     ]
+    },
+    {
+     "uk": "відновлює нашу волю",
+     "en": "and renewing our wills,",
+     "proofs": [
+      {
+       "osis": "Ezek.36.26-Ezek.36.27",
+       "uk": "Єз 36:26–27"
+      }
+     ]
+    },
+    {
+     "uk": "і так схиляє нас і робить здатними прийняти Ісуса Христа, якого нам даром пропонує Євангеліє.",
+     "en": "he doth persuade and enable us to embrace Jesus Christ freely offered to us in the gospel.",
+     "proofs": [
+      {
+       "osis": "John.6.44-John.6.45",
+       "uk": "Ів 6:44–45"
+      },
+      {
+       "osis": "Phil.2.13",
+       "uk": "Флп 2:13"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 35,
+   "question": "Які блага отримують у цьому житті ті, хто дієво покликаний?",
+   "answer": "Ті, хто дієво покликаний, у цьому житті отримують виправдання, усиновлення та освячення, а також різні блага, які в цьому житті їх супроводжують або з них випливають.",
+   "question_en": "What benefits do they that are effectually called partake of in this life?",
+   "answer_en": "They that are effectually called do in this life partake of justification, adoption, sanctification, and the several benefits which in this life do either accompany or flow from them.",
+   "same_as_wsc": 32,
+   "segments": [
+    {
+     "uk": "Ті, хто дієво покликаний, у цьому житті отримують виправдання,",
+     "en": "They that are effectually called do in this life partake of justification,",
+     "proofs": [
+      {
+       "osis": "Rom.8.30",
+       "uk": "Рим 8:30"
+      }
+     ]
+    },
+    {
+     "uk": "усиновлення",
+     "en": "adoption,",
+     "proofs": [
+      {
+       "osis": "Eph.1.5",
+       "uk": "Еф 1:5"
+      }
+     ]
+    },
+    {
+     "uk": "та освячення, а також різні блага, які в цьому житті їх супроводжують або з них випливають.",
+     "en": "sanctification, and the several benefits which in this life do either accompany or flow from them.",
+     "proofs": [
+      {
+       "osis": "1Cor.1.30",
+       "uk": "1 Кор 1:30"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 36,
+   "question": "Що таке виправдання?",
+   "answer": "Виправдання — це акт Божої незаслуженої благодаті, в якому Він прощає всі наші гріхи і приймає нас як праведних у Своїх очах лише заради праведності Христа, яку Він зараховує нам і яку ми приймаємо самою лише вірою.",
+   "question_en": "What is justification?",
+   "answer_en": "Justification is an act of God’s free grace, wherein he pardoneth all our sins, and accepteth us as righteous in his sight, only for the righteousness of Christ imputed to us, and received by faith alone.",
+   "same_as_wsc": 33,
+   "segments": [
+    {
+     "uk": "Виправдання — це акт Божої незаслуженої благодаті, в якому Він прощає всі наші гріхи",
+     "en": "Justification is an act of God’s free grace, wherein he pardoneth all our sins,",
+     "proofs": [
+      {
+       "osis": "Rom.3.24-Rom.3.25",
+       "uk": "Рим 3:24–25"
+      },
+      {
+       "osis": "Rom.4.6-Rom.4.8",
+       "uk": "Рим 4:6–8"
+      }
+     ]
+    },
+    {
+     "uk": "і приймає нас як праведних у Своїх очах",
+     "en": "and accepteth us as righteous in his sight,",
+     "proofs": [
+      {
+       "osis": "2Cor.5.19",
+       "uk": "2 Кор 5:19"
+      },
+      {
+       "osis": "2Cor.5.21",
+       "uk": "2 Кор 5:21"
+      }
+     ]
+    },
+    {
+     "uk": "лише заради праведності Христа, яку Він зараховує нам",
+     "en": "only for the righteousness of Christ imputed to us,",
+     "proofs": [
+      {
+       "osis": "Rom.5.17-Rom.5.19",
+       "uk": "Рим 5:17–19"
+      }
+     ]
+    },
+    {
+     "uk": "і яку ми приймаємо самою лише вірою.",
+     "en": "and received by faith alone.",
+     "proofs": [
+      {
+       "osis": "Gal.2.16",
+       "uk": "Гал 2:16"
+      },
+      {
+       "osis": "Phil.3.9",
+       "uk": "Флп 3:9"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 37,
+   "question": "Що таке усиновлення?",
+   "answer": "Усиновлення — це акт Божої незаслуженої благодаті, через який ми прийняті до числа Божих синів і маємо право на всі їхні привілеї.",
+   "question_en": "What is adoption?",
+   "answer_en": "Adoption is an act of God’s free grace, whereby we are received into the number, and have a right to all the privileges, of the sons of God.",
+   "same_as_wsc": 34,
+   "segments": [
+    {
+     "uk": "Усиновлення — це акт Божої незаслуженої благодаті,",
+     "en": "Adoption is an act of God’s free grace,",
+     "proofs": [
+      {
+       "osis": "1John.3.1",
+       "uk": "1 Ів 3:1"
+      }
+     ]
+    },
+    {
+     "uk": "через який ми прийняті до числа Божих синів і маємо право на всі їхні привілеї.",
+     "en": "whereby we are received into the number and have a right to all the privileges of the sons of God.",
+     "proofs": [
+      {
+       "osis": "John.1.12",
+       "uk": "Ів 1:12"
+      },
+      {
+       "osis": "Rom.8.14-Rom.8.17",
+       "uk": "Рим 8:14–17"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 38,
+   "question": "Що таке освячення?",
+   "answer": "Освячення — це діло Божої незаслуженої благодаті, яким ми в усій своїй істоті відновлюємося за Божим образом і дедалі більше стаємо здатними вмирати для гріха й жити для праведності.",
+   "question_en": "What is sanctification?",
+   "answer_en": "Sanctification is the work of God’s free grace, whereby we are renewed in the whole man after the image of God, and are enabled more and more to die unto sin, and live unto righteousness.",
+   "same_as_wsc": 35,
+   "segments": [
+    {
+     "uk": "Освячення — це діло Божої незаслуженої благодаті,",
+     "en": "Sanctification is the work of God’s free grace,",
+     "proofs": [
+      {
+       "osis": "2Thess.2.13",
+       "uk": "2 Сол 2:13"
+      }
+     ]
+    },
+    {
+     "uk": "яким ми в усій своїй істоті відновлюємося за Божим образом",
+     "en": "whereby we are renewed in the whole man after the image of God,",
+     "proofs": [
+      {
+       "osis": "Eph.4.23-Eph.4.24",
+       "uk": "Еф 4:23–24"
+      }
+     ]
+    },
+    {
+     "uk": "і дедалі більше стаємо здатними вмирати для гріха й жити для праведності.",
+     "en": "and are enabled more and more to die unto sin, and live unto righteousness.",
+     "proofs": [
+      {
+       "osis": "Rom.6.4",
+       "uk": "Рим 6:4"
+      },
+      {
+       "osis": "Rom.6.6",
+       "uk": "Рим 6:6"
+      },
+      {
+       "osis": "Rom.8.1",
+       "uk": "Рим 8:1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 39,
+   "question": "Які блага в цьому житті супроводжують виправдання, усиновлення й освячення або випливають із них?",
+   "answer": "Блага, які в цьому житті супроводжують виправдання, усиновлення й освячення або випливають із них, — це впевненість у Божій любові, мир сумління, радість у Святому Дусі, зростання в благодаті і стійкість у ній до кінця.",
+   "question_en": "What are the benefits which in this life do accompany or flow from justification, adoption and sanctification?",
+   "answer_en": "The benefits which in this life do accompany or flow from justification, adoption, and sanctification, are assurance of God’s love, peace of conscience, joy in the Holy Spirit, increase of grace, and perseverance therein to the end.",
+   "same_as_wsc": 36,
+   "segments": [
+    {
+     "uk": "Блага, які в цьому житті супроводжують виправдання, усиновлення й освячення або випливають із них, — це впевненість у Божій любові, мир сумління,",
+     "en": "The benefits which in this life do accompany or flow from justification, adoption, and sanctification, are assurance of God’s love, peace of conscience,",
+     "proofs": [
+      {
+       "osis": "Rom.5.1-Rom.5.2",
+       "uk": "Рим 5:1–2"
+      },
+      {
+       "osis": "Rom.5.5",
+       "uk": "Рим 5:5"
+      }
+     ]
+    },
+    {
+     "uk": "радість у Святому Дусі,",
+     "en": "joy in the Holy Spirit,",
+     "proofs": [
+      {
+       "osis": "Rom.14.17",
+       "uk": "Рим 14:17"
+      }
+     ]
+    },
+    {
+     "uk": "зростання в благодаті",
+     "en": "increase of grace,",
+     "proofs": [
+      {
+       "osis": "Prov.4.18",
+       "uk": "Пр 4:18"
+      }
+     ]
+    },
+    {
+     "uk": "і стійкість у ній до кінця.",
+     "en": "and perseverance therein to the end.",
+     "proofs": [
+      {
+       "osis": "1John.5.13",
+       "uk": "1 Ів 5:13"
+      },
+      {
+       "osis": "1Pet.1.5",
+       "uk": "1 Петр 1:5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 40,
+   "question": "Які блага отримують віряни від Христа, коли помирають?",
+   "answer": "Душі вірян у мить смерті стають досконалими у святості і відразу переходять у славу, а їхні тіла, й далі з’єднані з Христом, спочивають у своїх могилах до воскресіння.",
+   "question_en": "What benefits do believers receive from Christ at their death?",
+   "answer_en": "The souls of believers are at their death made perfect in holiness, and do immediately pass into glory; and their bodies, being still united to Christ, do rest in their graves till the resurrection.",
+   "same_as_wsc": 37,
+   "segments": [
+    {
+     "uk": "Душі вірян у мить смерті стають досконалими у святості",
+     "en": "The souls of believers are at their death made perfect in holiness,",
+     "proofs": [
+      {
+       "osis": "Heb.12.23",
+       "uk": "Євр 12:23"
+      }
+     ]
+    },
+    {
+     "uk": "і відразу переходять у славу,",
+     "en": "and do immediately pass into glory;",
+     "proofs": [
+      {
+       "osis": "2Cor.5.1",
+       "uk": "2 Кор 5:1"
+      },
+      {
+       "osis": "2Cor.5.6",
+       "uk": "2 Кор 5:6"
+      },
+      {
+       "osis": "2Cor.5.8",
+       "uk": "2 Кор 5:8"
+      },
+      {
+       "osis": "Phil.1.23",
+       "uk": "Флп 1:23"
+      },
+      {
+       "osis": "Luke.23.43",
+       "uk": "Лк 23:43"
+      }
+     ]
+    },
+    {
+     "uk": "а їхні тіла, й далі з’єднані з Христом,",
+     "en": "and their bodies being still united to Christ,",
+     "proofs": [
+      {
+       "osis": "1Thess.4.14",
+       "uk": "1 Сол 4:14"
+      }
+     ]
+    },
+    {
+     "uk": "спочивають у своїх могилах",
+     "en": "do rest in their graves",
+     "proofs": [
+      {
+       "osis": "Isa.57.2",
+       "uk": "Іс 57:2"
+      }
+     ]
+    },
+    {
+     "uk": "до воскресіння.",
+     "en": "till the resurrection.",
+     "proofs": [
+      {
+       "osis": "Job.19.26-Job.19.27",
+       "uk": "Йов 19:26–27"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 41,
+   "question": "Які блага отримають віряни від Христа у воскресінні?",
+   "answer": "У воскресінні віряни, піднесені у славі, будуть відкрито визнані й оголошені невинними в день суду і стануть досконало блаженними душею і тілом у повній радості в Бозі на всю вічність.",
+   "question_en": "What benefits do believers receive from Christ at the resurrection?",
+   "answer_en": "At the resurrection believers, being raised up in glory, shall be openly acknowledged, and acquitted in the day of judgment, and made perfectly blessed, both in soul and body, in the full enjoyment of God to all eternity.",
+   "segments": [
+    {
+     "uk": "У воскресінні віряни, піднесені у славі,",
+     "en": "At the resurrection believers, being raised up in glory,",
+     "proofs": [
+      {
+       "osis": "1Cor.15.43",
+       "uk": "1 Кор 15:43"
+      }
+     ]
+    },
+    {
+     "uk": "будуть відкрито визнані й оголошені невинними в день суду",
+     "en": "shall be openly acknowledged, and acquitted in the day of judgment,",
+     "proofs": [
+      {
+       "osis": "Matt.25.23",
+       "uk": "Мт 25:23"
+      },
+      {
+       "osis": "Matt.10.32",
+       "uk": "Мт 10:32"
+      }
+     ]
+    },
+    {
+     "uk": "і стануть досконало блаженними душею і тілом у повній радості в Бозі",
+     "en": "and made perfectly blessed, both in soul and body, in the full enjoyment of God",
+     "proofs": [
+      {
+       "osis": "1John.3.2",
+       "uk": "1 Ів 3:2"
+      },
+      {
+       "osis": "1Cor.13.12",
+       "uk": "1 Кор 13:12"
+      }
+     ]
+    },
+    {
+     "uk": "на всю вічність.",
+     "en": "to all eternity.",
+     "proofs": [
+      {
+       "osis": "1Thess.4.17-1Thess.4.18",
+       "uk": "1 Сол 4:17–18"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 42,
+   "question": "А що буде з нечестивими, коли вони помруть?",
+   "answer": "Душі нечестивих у мить смерті будуть кинуті в муки пекла, а їхні тіла лежатимуть у своїх могилах до воскресіння і суду великого дня.",
+   "question_en": "But what shall be done to the wicked at their death?",
+   "answer_en": "The souls of the wicked shall, at their death, be cast into the torments of hell, and their bodies lie in their graves, till the resurrection and judgment of the great day.",
+   "segments": [
+    {
+     "uk": "Душі нечестивих у мить смерті будуть кинуті в муки пекла, а їхні тіла лежатимуть у своїх могилах до воскресіння і суду великого дня.",
+     "en": "The souls of the wicked shall, at their death, be cast into the torments of hell, and their bodies lie in their graves, till the resurrection and judgment of the great day.",
+     "proofs": [
+      {
+       "osis": "Luke.16.23-Luke.16.24",
+       "uk": "Лк 16:23–24"
+      },
+      {
+       "osis": "Acts.1.25",
+       "uk": "Дії 1:25"
+      },
+      {
+       "osis": "Jude.1.5",
+       "uk": "Юди 1:5"
+      },
+      {
+       "osis": "Jude.1.7",
+       "uk": "Юди 1:7"
+      },
+      {
+       "osis": "1Pet.3.19",
+       "uk": "1 Петр 3:19"
+      },
+      {
+       "osis": "Ps.49.14",
+       "uk": "Пс 48:15"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 43,
+   "question": "Що буде з нечестивими в день суду?",
+   "answer": "У день суду тіла нечестивих будуть підняті з могил, і їх разом із душами буде засуджено на невимовні муки з дияволом і його ангелами навіки.",
+   "question_en": "What shall be done to the wicked, at the day of judgment?",
+   "answer_en": "At the day of judgment the bodies of the wicked, being raised out of their graves, shall be sentenced, together with their souls, to unspeakable torments with the devil and his angels for ever.",
+   "segments": [
+    {
+     "uk": "У день суду тіла нечестивих будуть підняті з могил, і їх разом із душами буде засуджено на невимовні муки з дияволом і його ангелами навіки.",
+     "en": "At the day of judgment the bodies of the wicked, being raised out of their graves, shall be sentenced, together with their souls, to unspeakable torments with the devil and his angels for ever.",
+     "proofs": [
+      {
+       "osis": "John.5.28-John.5.29",
+       "uk": "Ів 5:28–29"
+      },
+      {
+       "osis": "Matt.25.41",
+       "uk": "Мт 25:41"
+      },
+      {
+       "osis": "Matt.25.46",
+       "uk": "Мт 25:46"
+      },
+      {
+       "osis": "2Thess.1.8-2Thess.1.9",
+       "uk": "2 Сол 1:8–9"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 44,
+   "question": "Якого обов’язку Бог вимагає від людини?",
+   "answer": "Обов’язок, якого Бог вимагає від людини, — це послух Його об’явленій волі.",
+   "question_en": "What is the duty which God requireth of man?",
+   "answer_en": "The duty which God requireth of man, is obedience to his revealed will.",
+   "same_as_wsc": 39,
+   "segments": [
+    {
+     "uk": "Обов’язок, якого Бог вимагає від людини, — це послух Його об’явленій волі.",
+     "en": "The duty which God requireth of man is, obedience to his revealed will.",
+     "proofs": [
+      {
+       "osis": "Mic.6.8",
+       "uk": "Мих 6:8"
+      },
+      {
+       "osis": "1Sam.15.22",
+       "uk": "1 Сам 15:22"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 45,
+   "question": "Що Бог спершу об’явив людині як правило її послуху?",
+   "answer": "Правилом послуху, яке Бог спершу об’явив людині, був моральний закон.",
+   "question_en": "What did God at first reveal to man for the rule of his obedience?",
+   "answer_en": "The rule which God at first revealed to man for his obedience, was the moral law.",
+   "same_as_wsc": 40,
+   "segments": [
+    {
+     "uk": "Правилом послуху, яке Бог спершу об’явив людині, був моральний закон.",
+     "en": "The rule which God at first revealed to man for his obedience, was the moral law.",
+     "proofs": [
+      {
+       "osis": "Rom.2.14-Rom.2.15",
+       "uk": "Рим 2:14–15"
+      },
+      {
+       "osis": "Rom.10.5",
+       "uk": "Рим 10:5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 46,
+   "question": "Де стисло викладено моральний закон?",
+   "answer": "Моральний закон стисло викладено в Десяти Заповідях.",
+   "question_en": "Where is the moral law summarily comprehended?",
+   "answer_en": "The moral law is summarily comprehended in the ten commandments.",
+   "same_as_wsc": 41,
+   "segments": [
+    {
+     "uk": "Моральний закон стисло викладено в Десяти Заповідях.",
+     "en": "The moral law is summarily comprehended in the ten commandments.",
+     "proofs": [
+      {
+       "osis": "Deut.10.4",
+       "uk": "Повт 10:4"
+      },
+      {
+       "osis": "Matt.19.17",
+       "uk": "Мт 19:17"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 47,
+   "question": "У чому суть Десяти Заповідей?",
+   "answer": "Суть Десяти Заповідей у тому, щоб любити Господа, Бога нашого, усім своїм серцем, усією своєю душею, усією своєю силою й усім своїм розумом, а свого ближнього — як самих себе.",
+   "question_en": "What is the sum of the ten commandments?",
+   "answer_en": "The sum of the ten commandments is, To love the Lord our God with all our heart, with all our soul, with all our strength, and with all our mind; and our neighbour as ourselves.",
+   "same_as_wsc": 42,
+   "segments": [
+    {
+     "uk": "Суть Десяти Заповідей у тому, щоб любити Господа, Бога нашого, усім своїм серцем, усією своєю душею, усією своєю силою й усім своїм розумом, а свого ближнього — як самих себе.",
+     "en": "The sum of the ten commandments is, to love the Lord our God, with all our heart, with all our soul, with all our strength, and with all our mind; and our neighbour as ourselves.",
+     "proofs": [
+      {
+       "osis": "Matt.22.37-Matt.22.40",
+       "uk": "Мт 22:37–40"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 48,
+   "question": "Яка передмова до Десяти Заповідей?",
+   "answer": "Передмова до Десяти Заповідей міститься в таких словах: «Я — Господь, Бог твій, що вивів тебе з єгипетського краю з дому рабства».",
+   "question_en": "What is the preface to the ten commandments?",
+   "answer_en": "The preface to the ten commandments is in these words, I am the Lord thy God, which have brought thee out of the land of Egypt, out of the house of bondage.",
+   "same_as_wsc": 43,
+   "segments": [
+    {
+     "uk": "Передмова до Десяти Заповідей міститься в таких словах: «Я — Господь, Бог твій, що вивів тебе з єгипетського краю з дому рабства».",
+     "en": "The preface to the ten commandments is in these words; I am the Lord thy God which have brought thee out of the land of Egypt, out of the house of bondage.",
+     "proofs": [
+      {
+       "osis": "Exod.20.2",
+       "uk": "Вих 20:2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 49,
+   "question": "Чого навчає нас передмова до Десяти Заповідей?",
+   "answer": "Передмова до Десяти Заповідей навчає нас, що оскільки Бог є Господом, і нашим Богом, і Відкупителем, ми зобов’язані дотримуватися всіх Його заповідей.",
+   "question_en": "What doth the preface to the ten commandments teach us?",
+   "answer_en": "The preface to the ten commandments teacheth us, That because God is the Lord, and our God, and Redeemer, therefore we are bound to keep all his commandments.",
+   "same_as_wsc": 44,
+   "segments": [
+    {
+     "uk": "Передмова до Десяти Заповідей навчає нас, що оскільки Бог є Господом, і нашим Богом, і Відкупителем, ми зобов’язані дотримуватися всіх Його заповідей.",
+     "en": "The preface to the ten commandments teacheth us that because God is the Lord, and our God and redeemer, therefore we are bound to keep all his commandments.",
+     "proofs": [
+      {
+       "osis": "Luke.1.74-Luke.1.75",
+       "uk": "Лк 1:74–75"
+      },
+      {
+       "osis": "1Pet.1.15-1Pet.1.19",
+       "uk": "1 Петр 1:15–19"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 50,
+   "question": "Яка перша заповідь?",
+   "answer": "Перша заповідь: «Хай не буде тобі інших богів передо Мною!»",
+   "question_en": "Which is the first commandment?",
+   "answer_en": "The first commandment is, Thou shalt have no other gods before me.",
+   "same_as_wsc": 45,
+   "segments": [
+    {
+     "uk": "Перша заповідь: «Хай не буде тобі інших богів передо Мною!»",
+     "en": "The first commandment is, Thou shalt have no other gods before me.",
+     "proofs": [
+      {
+       "osis": "Exod.20.3",
+       "uk": "Вих 20:3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 51,
+   "question": "Чого вимагає перша заповідь?",
+   "answer": "Перша заповідь вимагає від нас знати й визнавати Бога єдиним правдивим Богом і нашим Богом і відповідно поклонятися Йому та прославляти Його.",
+   "question_en": "What is required in the first commandment?",
+   "answer_en": "The first commandment requireth us to know and acknowledge God to be the only true God, and our God; and to worship and glorify him accordingly.",
+   "same_as_wsc": 46,
+   "segments": [
+    {
+     "uk": "Перша заповідь вимагає від нас знати й визнавати Бога єдиним правдивим Богом і нашим Богом",
+     "en": "The first commandment requireth us to know and acknowledge God to be the only true God and our God,",
+     "proofs": [
+      {
+       "osis": "1Chr.28.9",
+       "uk": "1 Хр 28:9"
+      },
+      {
+       "osis": "Deut.26.17",
+       "uk": "Повт 26:17"
+      }
+     ]
+    },
+    {
+     "uk": "і відповідно поклонятися Йому та прославляти Його.",
+     "en": "and to worship and glorify him accordingly.",
+     "proofs": [
+      {
+       "osis": "Matt.4.10",
+       "uk": "Мт 4:10"
+      },
+      {
+       "osis": "Ps.29.2",
+       "uk": "Пс 28:2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 52,
+   "question": "Що забороняє перша заповідь?",
+   "answer": "Перша заповідь забороняє заперечувати правдивого Бога або не поклонятися Йому і не прославляти Його як Бога і як нашого Бога, а також віддавати комусь чи чомусь іншому те поклоніння і ту славу, які належать лише Йому.",
+   "question_en": "What is forbidden in the first commandment?",
+   "answer_en": "The first commandment forbiddeth the denying, or not worshipping and glorifying the true God, as God and our God, and the giving that worship and glory to any other, which is due unto him alone.",
+   "segments": [
+    {
+     "uk": "Перша заповідь забороняє заперечувати правдивого Бога",
+     "en": "The first commandment forbiddeth the denying,",
+     "proofs": [
+      {
+       "osis": "Ps.14.1",
+       "uk": "Пс 13:1"
+      }
+     ]
+    },
+    {
+     "uk": "або не поклонятися Йому і не прославляти Його",
+     "en": "or not worshipping and glorifying the true God,",
+     "proofs": [
+      {
+       "osis": "Rom.1.21",
+       "uk": "Рим 1:21"
+      }
+     ]
+    },
+    {
+     "uk": "як Бога і як нашого Бога,",
+     "en": "as God and our God,",
+     "proofs": [
+      {
+       "osis": "Ps.81.10-Ps.81.11",
+       "uk": "Пс 80:11–12"
+      }
+     ]
+    },
+    {
+     "uk": "а також віддавати комусь чи чомусь іншому те поклоніння і ту славу, які належать лише Йому.",
+     "en": "and the giving that worship and glory to any other, which is due unto him alone.",
+     "proofs": [
+      {
+       "osis": "Rom.1.25-Rom.1.26",
+       "uk": "Рим 1:25–26"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 53,
+   "question": "Чого особливо навчають нас слова «передо Мною» в першій заповіді?",
+   "answer": "Слова «передо Мною» в першій заповіді навчають нас, що Бог, який бачить усе, помічає, коли хтось має іншого бога, і цей гріх Йому вкрай неугодний.",
+   "question_en": "What are we especially taught by these words before me, in the first commandment?",
+   "answer_en": "These words, before me, in the first commandment teach us, that God, who seeth all things, taketh notice of, and is much displeased with, the sin of having any other God.",
+   "same_as_wsc": 48,
+   "segments": [
+    {
+     "uk": "Слова «передо Мною» в першій заповіді навчають нас, що Бог, який бачить усе, помічає, коли хтось має іншого бога, і цей гріх Йому вкрай неугодний.",
+     "en": "These words before me, in the first commandment teach us, that God, who seeth all things, taketh notice of and is much displeased with the sin of having any other God.",
+     "proofs": [
+      {
+       "osis": "Ezek.8.5-Ezek.8.18",
+       "uk": "Єз 8:5–18"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 54,
+   "question": "Яка друга заповідь?",
+   "answer": "Друга заповідь: «Не роби собі різьби і всякої подоби з того, що на небі вгорі, і що на землі долі, і що в воді під землею. Не вклоняйся їм і не служи їм, бо Я — Господь, Бог твій, Бог ревнивий, що карає за провину батьків на синах, на третіх і на четвертих поколіннях тих, хто ненавидить Мене, і що чинить милість тисячам поколінь тих, хто любить Мене, і хто держиться Моїх заповідей».",
+   "question_en": "Which is the second commandment?",
+   "answer_en": "The second commandment is, Thou shalt not make unto thee any graven image, or any likeness of anything that is in heaven above, or that is in the earth beneath, or that is in the water under the earth; thou shalt not bow down thyself to them, nor serve them; for I the Lord thy God am a jealous God, visiting the iniquity of the fathers upon the children unto the third and fourth generation of them that hate me; and shewing mercy unto thousands of them that love me, and keep my commandments.",
+   "same_as_wsc": 49,
+   "segments": [
+    {
+     "uk": "Друга заповідь: «Не роби собі різьби і всякої подоби з того, що на небі вгорі, і що на землі долі, і що в воді під землею. Не вклоняйся їм і не служи їм, бо Я — Господь, Бог твій, Бог ревнивий, що карає за провину батьків на синах, на третіх і на четвертих поколіннях тих, хто ненавидить Мене, і що чинить милість тисячам поколінь тих, хто любить Мене, і хто держиться Моїх заповідей».",
+     "en": "The second commandment is, Thou shalt not make unto thee any graven image, or any likeness of anything that is in heaven above, or that is in the earth beneath, or that is in the water under the earth; thou shalt not bow down thyself to them, nor serve them; for I the Lord thy God am a jealous God, visiting the iniquity of the fathers upon the children unto the third and fourth generation of them that hate me; and shewing mercy unto thousands of them that love me, and keep my commandments.",
+     "proofs": [
+      {
+       "osis": "Exod.20.4-Exod.20.6",
+       "uk": "Вих 20:4–6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 55,
+   "question": "Чого вимагає друга заповідь?",
+   "answer": "Друга заповідь вимагає приймати, виконувати і зберігати в чистоті й повноті все поклоніння і всі встановлення, які Бог визначив у Своєму Слові.",
+   "question_en": "What is required in the second commandment?",
+   "answer_en": "The second commandment requireth the receiving, observing, and keeping pure and entire, all such religious worship and ordinances as God hath appointed in his Word.",
+   "same_as_wsc": 50,
+   "segments": [
+    {
+     "uk": "Друга заповідь вимагає приймати, виконувати і зберігати в чистоті й повноті все поклоніння і всі встановлення, які Бог визначив у Своєму Слові.",
+     "en": "The second commandment requireth the receiving, observing, and keeping pure and entire all such religious worship and ordinances, as God hath appointed in his word.",
+     "proofs": [
+      {
+       "osis": "Deut.32.46",
+       "uk": "Повт 32:46"
+      },
+      {
+       "osis": "Matt.28.20",
+       "uk": "Мт 28:20"
+      },
+      {
+       "osis": "Acts.2.42",
+       "uk": "Дії 2:42"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 56,
+   "question": "Що забороняє друга заповідь?",
+   "answer": "Друга заповідь забороняє поклонятися Богові через зображення або будь-яким іншим способом, не визначеним у Його Слові.",
+   "question_en": "What is forbidden in the second commandment?",
+   "answer_en": "The second commandment forbiddeth the worshipping of God by images, or any other way not appointed in his Word.",
+   "same_as_wsc": 51,
+   "segments": [
+    {
+     "uk": "Друга заповідь забороняє поклонятися Богові через зображення",
+     "en": "The second commandment forbiddeth the worshipping of God by images",
+     "proofs": [
+      {
+       "osis": "Deut.4.15-Deut.4.19",
+       "uk": "Повт 4:15–19"
+      },
+      {
+       "osis": "Exod.32.5",
+       "uk": "Вих 32:5"
+      },
+      {
+       "osis": "Exod.32.8",
+       "uk": "Вих 32:8"
+      }
+     ]
+    },
+    {
+     "uk": "або будь-яким іншим способом, не визначеним у Його Слові.",
+     "en": "or any other way not appointed in his word.",
+     "proofs": [
+      {
+       "osis": "Deut.12.31-Deut.12.32",
+       "uk": "Повт 12:31–13:1"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 57,
+   "question": "Які підстави додано до другої заповіді?",
+   "answer": "До другої заповіді додано такі підстави: Божа верховна влада над нами, те, що ми — Його власність, і Його ревність щодо належного Йому поклоніння.",
+   "question_en": "What are the reasons annexed to the second commandment?",
+   "answer_en": "The reasons annexed to the second commandment are, God’s sovereignty over us, his propriety in us, and the zeal he hath to his own worship.",
+   "same_as_wsc": 52,
+   "segments": [
+    {
+     "uk": "До другої заповіді додано такі підстави: Божа верховна влада над нами,",
+     "en": "The reasons annexed to the second commandment are, God’s sovereignty over us,",
+     "proofs": [
+      {
+       "osis": "Ps.95.2-Ps.95.3",
+       "uk": "Пс 94:2–3"
+      },
+      {
+       "osis": "Ps.95.6",
+       "uk": "Пс 94:6"
+      }
+     ]
+    },
+    {
+     "uk": "те, що ми — Його власність,",
+     "en": "his propriety in us,",
+     "proofs": [
+      {
+       "osis": "Ps.45.11",
+       "uk": "Пс 44:12"
+      }
+     ]
+    },
+    {
+     "uk": "і Його ревність щодо належного Йому поклоніння.",
+     "en": "and the zeal he hath to his own worship.",
+     "proofs": [
+      {
+       "osis": "Exod.34.13-Exod.34.14",
+       "uk": "Вих 34:13–14"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 58,
+   "question": "Яка третя заповідь?",
+   "answer": "Третя заповідь: «Не призивай Імення Господа, Бога твого, надаремно, бо не помилує Господь того, хто призиватиме Його Ймення надаремно».",
+   "question_en": "Which is the third commandment?",
+   "answer_en": "The third commandment is, Thou shalt not take the name of the Lord thy God in vain; for the Lord will not hold him guiltless that taketh his name in vain.",
+   "same_as_wsc": 53,
+   "segments": [
+    {
+     "uk": "Третя заповідь: «Не призивай Імення Господа, Бога твого, надаремно, бо не помилує Господь того, хто призиватиме Його Ймення надаремно».",
+     "en": "The third commandment is, Thou shalt not take the name of the Lord thy God in vain; for the Lord will not hold him guiltless that taketh his name in vain.",
+     "proofs": [
+      {
+       "osis": "Exod.20.7",
+       "uk": "Вих 20:7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 59,
+   "question": "Чого вимагає третя заповідь?",
+   "answer": "Третя заповідь вимагає свято й шанобливо ставитися до Божих імен, титулів, властивостей, встановлень, Слова та діл.",
+   "question_en": "What is required in the third commandment?",
+   "answer_en": "The third commandment requireth the holy and reverent use of God’s names, titles, attributes, ordinances, word and works.",
+   "same_as_wsc": 54,
+   "segments": [
+    {
+     "uk": "Третя заповідь вимагає свято й шанобливо ставитися до Божих імен,",
+     "en": "The third commandment requireth the holy and reverent use of God’s names,",
+     "proofs": [
+      {
+       "osis": "Matt.6.9",
+       "uk": "Мт 6:9"
+      },
+      {
+       "osis": "Deut.28.58",
+       "uk": "Повт 28:58"
+      }
+     ]
+    },
+    {
+     "uk": "титулів,",
+     "en": "titles,",
+     "proofs": [
+      {
+       "osis": "Ps.68.4",
+       "uk": "Пс 67:5"
+      }
+     ]
+    },
+    {
+     "uk": "властивостей,",
+     "en": "attributes,",
+     "proofs": [
+      {
+       "osis": "Rev.15.3-Rev.15.4",
+       "uk": "Об 15:3–4"
+      }
+     ]
+    },
+    {
+     "uk": "встановлень,",
+     "en": "ordinances,",
+     "proofs": [
+      {
+       "osis": "Mal.1.11",
+       "uk": "Мал 1:11"
+      },
+      {
+       "osis": "Mal.1.14",
+       "uk": "Мал 1:14"
+      }
+     ]
+    },
+    {
+     "uk": "Слова",
+     "en": "word",
+     "proofs": [
+      {
+       "osis": "Ps.138.1-Ps.138.2",
+       "uk": "Пс 137:1–2"
+      }
+     ]
+    },
+    {
+     "uk": "та діл.",
+     "en": "and works.",
+     "proofs": [
+      {
+       "osis": "Job.36.24",
+       "uk": "Йов 36:24"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 60,
+   "question": "Що забороняє третя заповідь?",
+   "answer": "Третя заповідь забороняє оскверняти будь-що з того, чим Бог об’являє Себе, або зловживати ним.",
+   "question_en": "What is forbidden in the third commandment?",
+   "answer_en": "The third commandment forbiddeth all profaning and abusing of any thing whereby God makes himself known.",
+   "same_as_wsc": 55,
+   "segments": [
+    {
+     "uk": "Третя заповідь забороняє оскверняти будь-що з того, чим Бог об’являє Себе, або зловживати ним.",
+     "en": "The third commandment forbiddeth all profaning and abusing of any thing whereby God makes himself known.",
+     "proofs": [
+      {
+       "osis": "Mal.1.6-Mal.1.7",
+       "uk": "Мал 1:6–7"
+      },
+      {
+       "osis": "Mal.1.12",
+       "uk": "Мал 1:12"
+      },
+      {
+       "osis": "Mal.2.2",
+       "uk": "Мал 2:2"
+      },
+      {
+       "osis": "Mal.3.14",
+       "uk": "Мал 3:14"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 61,
+   "question": "Яку підставу додано до третьої заповіді?",
+   "answer": "До третьої заповіді додано таку підставу: хоч порушники цієї заповіді й можуть уникнути покарання від людей, Господь, Бог наш, не дозволить їм уникнути Його праведного суду.",
+   "question_en": "What is the reason annexed to the third commandment?",
+   "answer_en": "The reason annexed to the third commandment is, that however the breakers of this commandment may escape punishment from men, yet the Lord our God will not suffer them to escape his righteous judgment.",
+   "same_as_wsc": 56,
+   "segments": [
+    {
+     "uk": "До третьої заповіді додано таку підставу: хоч порушники цієї заповіді й можуть уникнути покарання від людей, Господь, Бог наш, не дозволить їм уникнути Його праведного суду.",
+     "en": "The reason annexed to the third commandment is, that however the breakers of this commandment may escape punishment from men, yet the Lord our God will not suffer them to escape his righteous judgment.",
+     "proofs": [
+      {
+       "osis": "1Sam.2.12",
+       "uk": "1 Сам 2:12"
+      },
+      {
+       "osis": "1Sam.2.17",
+       "uk": "1 Сам 2:17"
+      },
+      {
+       "osis": "1Sam.2.22",
+       "uk": "1 Сам 2:22"
+      },
+      {
+       "osis": "1Sam.2.29",
+       "uk": "1 Сам 2:29"
+      },
+      {
+       "osis": "1Sam.3.13",
+       "uk": "1 Сам 3:13"
+      },
+      {
+       "osis": "Deut.28.58-Deut.28.59",
+       "uk": "Повт 28:58–59"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 62,
+   "question": "Яка четверта заповідь?",
+   "answer": "Четверта заповідь: «Пам’ятай день суботній, щоб святити його! Шість день працюй і роби всю працю свою, а день сьомий — субота для Господа, Бога твого: не роби жодної праці ти й син твій, та дочка твоя, раб твій та невільниця твоя, і худоба твоя, і приходько твій, що в брамах твоїх. Бо шість день творив Господь небо та землю, море та все, що в них, а дня сьомого спочив, тому поблагословив Господь день суботній і освятив його».",
+   "question_en": "Which is the fourth commandment?",
+   "answer_en": "The fourth commandment is, Remember the Sabbath day to keep it holy; six days shalt thou labour and do all thy work; but the seventh day is the Sabbath of the Lord thy God, in it thou shalt not do any work, thou, nor thy son, nor thy daughter, thy man-servant, nor thy maid-servant, nor thy cattle, nor the stranger that is within thy gates; for in six days the Lord made heaven and earth, the sea, and all that in them is, and rested the seventh day; wherefore the Lord blessed the Sabbath day and hallowed it.",
+   "same_as_wsc": 57,
+   "segments": [
+    {
+     "uk": "Четверта заповідь: «Пам’ятай день суботній, щоб святити його! Шість день працюй і роби всю працю свою, а день сьомий — субота для Господа, Бога твого: не роби жодної праці ти й син твій, та дочка твоя, раб твій та невільниця твоя, і худоба твоя, і приходько твій, що в брамах твоїх. Бо шість день творив Господь небо та землю, море та все, що в них, а дня сьомого спочив, тому поблагословив Господь день суботній і освятив його».",
+     "en": "The fourth commandment is, Remember the Sabbath day to keep it holy; six days shalt thou labour and do all thy work; but the seventh day is the Sabbath of the Lord thy God, in it thou shalt not do any work, thou, nor thy son, nor thy daughter, thy man-servant, nor thy maid-servant, nor thy cattle, nor the stranger that is within thy gates; for in six days the Lord made heaven and earth, the sea, and all that in them is, and rested the seventh day; wherefore the Lord blessed the Sabbath day and hallowed it.",
+     "proofs": [
+      {
+       "osis": "Exod.20.8-Exod.20.11",
+       "uk": "Вих 20:8–11"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 63,
+   "question": "Чого вимагає четверта заповідь?",
+   "answer": "Четверта заповідь вимагає зберігати святим для Бога один цілий день із семи, щоб він був днем спочинку для Нього.",
+   "question_en": "What is required in the fourth commandment?",
+   "answer_en": "The fourth commandment requireth the keeping holy to God one whole day in seven to be a Sabbath to Himself.",
+   "segments": [
+    {
+     "uk": "Четверта заповідь вимагає зберігати святим для Бога один цілий день із семи, щоб він був днем спочинку для Нього.",
+     "en": "The fourth commandment requireth the keeping holy to God one whole day in seven to be a Sabbath to Himself.",
+     "proofs": [
+      {
+       "osis": "Exod.20.8-Exod.20.11",
+       "uk": "Вих 20:8–11"
+      },
+      {
+       "osis": "Deut.5.12-Deut.5.14",
+       "uk": "Повт 5:12–14"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 64,
+   "question": "Який із семи днів Бог визначив щотижневим днем спочинку?",
+   "answer": "До воскресіння Христа Бог визначив щотижневим днем спочинку сьомий день тижня, а відтоді й до кінця світу — перший день тижня, який є християнським днем спочинку.",
+   "question_en": "Which day of the seven hath God appointed to be the weekly Sabbath?",
+   "answer_en": "Before the resurrection of Christ, God appointed the seventh day of the week to be the weekly Sabbath; and the first day of the week ever since, to continue to the end of the world, which is the Christian Sabbath.",
+   "segments": [
+    {
+     "uk": "До воскресіння Христа Бог визначив щотижневим днем спочинку сьомий день тижня,",
+     "en": "Before the resurrection of Christ, God appointed the seventh day of the week to be the weekly Sabbath;",
+     "proofs": [
+      {
+       "osis": "Exod.20.8-Exod.20.11",
+       "uk": "Вих 20:8–11"
+      },
+      {
+       "osis": "Deut.5.12-Deut.5.14",
+       "uk": "Повт 5:12–14"
+      }
+     ]
+    },
+    {
+     "uk": "а відтоді й до кінця світу — перший день тижня, який є християнським днем спочинку.",
+     "en": "and the first day of the week ever since, to continue to the end of the world, which is the Christian Sabbath.",
+     "proofs": [
+      {
+       "osis": "Ps.118.24",
+       "uk": "Пс 117:24"
+      },
+      {
+       "osis": "Matt.28.1",
+       "uk": "Мт 28:1"
+      },
+      {
+       "osis": "Mark.2.27-Mark.2.28",
+       "uk": "Мк 2:27–28"
+      },
+      {
+       "osis": "John.20.19-John.20.20",
+       "uk": "Ів 20:19–20"
+      },
+      {
+       "osis": "John.20.26",
+       "uk": "Ів 20:26"
+      },
+      {
+       "osis": "Rev.1.10",
+       "uk": "Об 1:10"
+      },
+      {
+       "osis": "Mark.16.2",
+       "uk": "Мк 16:2"
+      },
+      {
+       "osis": "Luke.24.1",
+       "uk": "Лк 24:1"
+      },
+      {
+       "osis": "Luke.24.30-Luke.24.36",
+       "uk": "Лк 24:30–36"
+      },
+      {
+       "osis": "John.20.1",
+       "uk": "Ів 20:1"
+      },
+      {
+       "osis": "Acts.1.3",
+       "uk": "Дії 1:3"
+      },
+      {
+       "osis": "Acts.2.1-Acts.2.2",
+       "uk": "Дії 2:1–2"
+      },
+      {
+       "osis": "Acts.20.7",
+       "uk": "Дії 20:7"
+      },
+      {
+       "osis": "1Cor.16.1-1Cor.16.2",
+       "uk": "1 Кор 16:1–2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 65,
+   "question": "Як слід святити день спочинку?",
+   "answer": "День спочинку слід святити святим відпочинком протягом усього цього дня, навіть від тих світських справ і розваг, які дозволені в інші дні, і проводити весь час у спільному та особистому поклонінні Богові, крім того часу, який забирають діла необхідності й милосердя.",
+   "question_en": "How is the Sabbath to be sanctified?",
+   "answer_en": "The sabbath is to be sanctified by a holy resting all that day, even from such worldly employments and recreations as are lawful on other days; and spending the whole time in the public and private exercises of God’s worship, except so much as is to be taken up in the works of necessity and mercy.",
+   "same_as_wsc": 60,
+   "segments": [
+    {
+     "uk": "День спочинку слід святити святим відпочинком протягом усього цього дня,",
+     "en": "The Sabbath is to be sanctified by a holy resting all that day,",
+     "proofs": [
+      {
+       "osis": "Exod.20.8",
+       "uk": "Вих 20:8"
+      },
+      {
+       "osis": "Exod.20.10",
+       "uk": "Вих 20:10"
+      }
+     ]
+    },
+    {
+     "uk": "навіть від тих світських справ і розваг, які дозволені в інші дні,",
+     "en": "even from such worldly employments and recreations as are lawful on other days;",
+     "proofs": [
+      {
+       "osis": "Exod.16.25-Exod.16.28",
+       "uk": "Вих 16:25–28"
+      },
+      {
+       "osis": "Neh.13.15-Neh.13.22",
+       "uk": "Неем 13:15–22"
+      }
+     ]
+    },
+    {
+     "uk": "і проводити весь час у спільному та особистому поклонінні Богові,",
+     "en": "and spending the whole time in the public and private exercises of God’s worship,",
+     "proofs": [
+      {
+       "osis": "Luke.4.16",
+       "uk": "Лк 4:16"
+      },
+      {
+       "osis": "Acts.20.7",
+       "uk": "Дії 20:7"
+      },
+      {
+       "osis": "Ps.92",
+       "uk": "Пс 91"
+      },
+      {
+       "osis": "Isa.66.23",
+       "uk": "Іс 66:23"
+      }
+     ]
+    },
+    {
+     "uk": "крім того часу, який забирають діла необхідності й милосердя.",
+     "en": "except so much as is to be taken up in the works of necessity and mercy.",
+     "proofs": [
+      {
+       "osis": "Matt.12.1-Matt.12.13",
+       "uk": "Мт 12:1–13"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 66,
+   "question": "Що забороняє четверта заповідь?",
+   "answer": "Четверта заповідь забороняє нехтувати належними обов’язками або виконувати їх недбало, оскверняти цей день лінощами, чинити те, що саме по собі гріховне, або віддаватися непотрібним думкам, словам чи ділам щодо світських справ або розваг.",
+   "question_en": "What is forbidden in the fourth commandment?",
+   "answer_en": "The fourth commandment forbiddeth the omission or careless performance of the duties required, and the profaning the day by idleness, or doing that which is in itself sinful, or by unnecessary thoughts, words, or works, about worldly employments or recreations.",
+   "segments": [
+    {
+     "uk": "Четверта заповідь забороняє нехтувати належними обов’язками або виконувати їх недбало,",
+     "en": "The fourth commandment forbiddeth the omission or careless performance of the duties required,",
+     "proofs": [
+      {
+       "osis": "Ezek.22.26",
+       "uk": "Єз 22:26"
+      },
+      {
+       "osis": "Amos.8.5",
+       "uk": "Ам 8:5"
+      },
+      {
+       "osis": "Mal.1.13",
+       "uk": "Мал 1:13"
+      }
+     ]
+    },
+    {
+     "uk": "оскверняти цей день лінощами,",
+     "en": "and the profaning the day by idleness,",
+     "proofs": [
+      {
+       "osis": "Acts.20.7",
+       "uk": "Дії 20:7"
+      },
+      {
+       "osis": "Acts.20.9",
+       "uk": "Дії 20:9"
+      }
+     ]
+    },
+    {
+     "uk": "чинити те, що саме по собі гріховне,",
+     "en": "or doing that which is in itself sinful,",
+     "proofs": [
+      {
+       "osis": "Ezek.23.38",
+       "uk": "Єз 23:38"
+      }
+     ]
+    },
+    {
+     "uk": "або віддаватися непотрібним думкам, словам чи ділам щодо світських справ або розваг.",
+     "en": "or by unnecessary thoughts, words, or works, about worldly employments or recreations.",
+     "proofs": [
+      {
+       "osis": "Jer.17.24-Jer.17.27",
+       "uk": "Єр 17:24–27"
+      },
+      {
+       "osis": "Isa.58.13",
+       "uk": "Іс 58:13"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 67,
+   "question": "Які підстави додано до четвертої заповіді?",
+   "answer": "До четвертої заповіді додано такі підстави: Бог дає нам шість днів тижня для наших власних дозволених справ, а один день із семи оголошує особливо Своїм, подає нам власний приклад і благословляє день спочинку.",
+   "question_en": "What are the reasons annexed to the fourth commandment?",
+   "answer_en": "The reasons annexed to the fourth commandment, are God’s allowing us six days of the week for our own lawful employments, his challenging a special propriety in a seventh, his own example, and his blessing the Sabbath day.",
+   "segments": [
+    {
+     "uk": "До четвертої заповіді додано такі підстави: Бог дає нам шість днів тижня для наших власних дозволених справ,",
+     "en": "The reasons annexed to the fourth commandment, are God’s allowing us six days of the week for our own lawful employments,",
+     "proofs": [
+      {
+       "osis": "Exod.20.9",
+       "uk": "Вих 20:9"
+      }
+     ]
+    },
+    {
+     "uk": "а один день із семи оголошує особливо Своїм, подає нам власний приклад і благословляє день спочинку.",
+     "en": "his challenging a special propriety in a seventh, his own example, and his blessing the Sabbath day.",
+     "proofs": [
+      {
+       "osis": "Exod.20.11",
+       "uk": "Вих 20:11"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 68,
+   "question": "Яка п’ята заповідь?",
+   "answer": "П’ята заповідь: «Шануй свого батька та матір свою, щоб довгі були твої дні на землі, яку Господь, Бог твій, дає тобі!»",
+   "question_en": "Which is the fifth commandment?",
+   "answer_en": "The fifth commandment is, Honor thy father and thy mother; that thy days may be long upon the land which the Lord thy God giveth thee.",
+   "same_as_wsc": 63,
+   "segments": [
+    {
+     "uk": "П’ята заповідь: «Шануй свого батька та матір свою, щоб довгі були твої дні на землі, яку Господь, Бог твій, дає тобі!»",
+     "en": "The fifth commandment is, Honor thy father and thy mother; that thy days may be long upon the land which the Lord thy God giveth thee.",
+     "proofs": [
+      {
+       "osis": "Exod.20.12",
+       "uk": "Вих 20:12"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 69,
+   "question": "Чого вимагає п’ята заповідь?",
+   "answer": "П’ята заповідь вимагає берегти честь кожного і виконувати обов’язки щодо кожного відповідно до його місця і стосунків: чи то старшого за становищем, чи підлеглого, чи рівного.",
+   "question_en": "What is required in the fifth commandment?",
+   "answer_en": "The fifth commandment requireth the preserving the honour and performing the duties belonging to every one in their several places and relations, as superiors, inferiors, or equals.",
+   "same_as_wsc": 64,
+   "segments": [
+    {
+     "uk": "П’ята заповідь вимагає берегти честь кожного і виконувати обов’язки щодо кожного відповідно до його місця і стосунків: чи то старшого за становищем,",
+     "en": "The fifth commandment requireth the preserving the honour and performing the duties belonging to every one in their several places and relations, as superiors,",
+     "proofs": [
+      {
+       "osis": "Eph.5.21",
+       "uk": "Еф 5:21"
+      }
+     ]
+    },
+    {
+     "uk": "чи підлеглого,",
+     "en": "inferiors,",
+     "proofs": [
+      {
+       "osis": "1Pet.2.17",
+       "uk": "1 Петр 2:17"
+      }
+     ]
+    },
+    {
+     "uk": "чи рівного.",
+     "en": "or equals.",
+     "proofs": [
+      {
+       "osis": "Rom.12.10",
+       "uk": "Рим 12:10"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 70,
+   "question": "Що забороняє п’ята заповідь?",
+   "answer": "П’ята заповідь забороняє нехтувати честю й обов’язками, які належать кожному відповідно до його місця і стосунків, або чинити щось проти них.",
+   "question_en": "What is forbidden in the fifth commandment?",
+   "answer_en": "The fifth commandment forbiddeth the neglecting of, or doing any thing against the honour and duty which belongeth to every one in their several places and relations.",
+   "same_as_wsc": 65,
+   "segments": [
+    {
+     "uk": "П’ята заповідь забороняє нехтувати честю й обов’язками, які належать кожному відповідно до його місця і стосунків, або чинити щось проти них.",
+     "en": "The fifth commandment forbiddeth the neglecting of, or doing any thing against the honour and duty which belongeth to every one in their several places and relations.",
+     "proofs": [
+      {
+       "osis": "Matt.15.4-Matt.15.6",
+       "uk": "Мт 15:4–6"
+      },
+      {
+       "osis": "Ezek.34.2-Ezek.34.4",
+       "uk": "Єз 34:2–4"
+      },
+      {
+       "osis": "Rom.13.8",
+       "uk": "Рим 13:8"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 71,
+   "question": "Яку підставу додано до п’ятої заповіді?",
+   "answer": "До п’ятої заповіді додано таку підставу: обітницю довгого життя й добробуту (наскільки це служить Божій славі та їхньому власному добру) всім, хто дотримується цієї заповіді.",
+   "question_en": "What is the reason annexed to the fifth commandment?",
+   "answer_en": "The reason annexed to the fifth commandment is, a promise of long life and prosperity (as far as it shall serve for God’s glory and their own good) to all such as keep this commandment.",
+   "same_as_wsc": 66,
+   "segments": [
+    {
+     "uk": "До п’ятої заповіді додано таку підставу: обітницю довгого життя й добробуту (наскільки це служить Божій славі та їхньому власному добру) всім, хто дотримується цієї заповіді.",
+     "en": "The reason annexed to the fifth commandment is a promise of long life and prosperity (as far as it shall serve for God’s glory, and their own good) to all such as keep this commandment.",
+     "proofs": [
+      {
+       "osis": "Deut.5.16",
+       "uk": "Повт 5:16"
+      },
+      {
+       "osis": "Eph.6.2-Eph.6.3",
+       "uk": "Еф 6:2–3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 72,
+   "question": "Яка шоста заповідь?",
+   "answer": "Шоста заповідь: «Не вбивай!»",
+   "question_en": "What is the sixth commandment?",
+   "answer_en": "The sixth commandment is, Thou shalt not kill.",
+   "same_as_wsc": 67,
+   "segments": [
+    {
+     "uk": "Шоста заповідь: «Не вбивай!»",
+     "en": "The sixth commandment is, Thou shalt not kill.",
+     "proofs": [
+      {
+       "osis": "Exod.20.13",
+       "uk": "Вих 20:13"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 73,
+   "question": "Чого вимагає шоста заповідь?",
+   "answer": "Шоста заповідь вимагає докладати всіх законних зусиль, щоб зберегти наше власне життя і життя інших.",
+   "question_en": "What is required in the sixth commandment?",
+   "answer_en": "The sixth commandment requireth all lawful endeavours to preserve our own life and the life of others.",
+   "same_as_wsc": 68,
+   "segments": [
+    {
+     "uk": "Шоста заповідь вимагає докладати всіх законних зусиль, щоб зберегти наше власне життя",
+     "en": "The sixth commandment requireth all lawful endeavours to preserve our own life",
+     "proofs": [
+      {
+       "osis": "Eph.5.28-Eph.5.29",
+       "uk": "Еф 5:28–29"
+      }
+     ]
+    },
+    {
+     "uk": "і життя інших.",
+     "en": "and the life of others.",
+     "proofs": [
+      {
+       "osis": "1Kgs.18.4",
+       "uk": "1 Цар 18:4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 74,
+   "question": "Що забороняє шоста заповідь?",
+   "answer": "Шоста заповідь безумовно забороняє позбавляти себе життя або несправедливо позбавляти життя нашого ближнього, а також усе, що до цього веде.",
+   "question_en": "What is forbidden in the sixth commandment?",
+   "answer_en": "The sixth commandment absolutely forbiddeth the taking away of our own life, or the life of our neighbour unjustly, or whatsoever tendeth thereunto.",
+   "segments": [
+    {
+     "uk": "Шоста заповідь безумовно забороняє позбавляти себе життя або несправедливо позбавляти життя нашого ближнього, а також усе, що до цього веде.",
+     "en": "The sixth commandment absolutely forbiddeth the taking away of our own life, or the life of our neighbour unjustly, or whatsoever tendeth thereunto.",
+     "proofs": [
+      {
+       "osis": "Acts.16.28",
+       "uk": "Дії 16:28"
+      },
+      {
+       "osis": "Gen.9.6",
+       "uk": "Бут 9:6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 75,
+   "question": "Яка сьома заповідь?",
+   "answer": "Сьома заповідь: «Не чини перелюбу!»",
+   "question_en": "Which is the seventh commandment?",
+   "answer_en": "The seventh commandment is, Thou shalt not commit adultery.",
+   "same_as_wsc": 70,
+   "segments": [
+    {
+     "uk": "Сьома заповідь: «Не чини перелюбу!»",
+     "en": "The seventh commandment is, Thou shalt not commit adultery.",
+     "proofs": [
+      {
+       "osis": "Exod.20.14",
+       "uk": "Вих 20:14"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 76,
+   "question": "Чого вимагає сьома заповідь?",
+   "answer": "Сьома заповідь вимагає берегти свою чистоту й чистоту нашого ближнього в серці, мові та поведінці.",
+   "question_en": "What is required in the seventh commandment?",
+   "answer_en": "The seventh commandment requireth the preservation of our own and our neighbour’s chastity, in heart, speech, and behavior.",
+   "same_as_wsc": 71,
+   "segments": [
+    {
+     "uk": "Сьома заповідь вимагає берегти свою чистоту й чистоту нашого ближнього в серці, мові та поведінці.",
+     "en": "The seventh commandment requireth the preservation of our own and our neighbour’s chastity, in heart, speech, and behavior.",
+     "proofs": [
+      {
+       "osis": "1Cor.7.2-1Cor.7.3",
+       "uk": "1 Кор 7:2–3"
+      },
+      {
+       "osis": "1Cor.7.5",
+       "uk": "1 Кор 7:5"
+      },
+      {
+       "osis": "1Cor.7.34",
+       "uk": "1 Кор 7:34"
+      },
+      {
+       "osis": "1Cor.7.36",
+       "uk": "1 Кор 7:36"
+      },
+      {
+       "osis": "Col.4.6",
+       "uk": "Кол 4:6"
+      },
+      {
+       "osis": "1Pet.3.2",
+       "uk": "1 Петр 3:2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 77,
+   "question": "Що забороняє сьома заповідь?",
+   "answer": "Сьома заповідь забороняє всі нечисті думки, слова і вчинки.",
+   "question_en": "What is forbidden in the seventh commandment?",
+   "answer_en": "The seventh commandment forbiddeth all unchaste thoughts, words, and actions.",
+   "same_as_wsc": 72,
+   "segments": [
+    {
+     "uk": "Сьома заповідь забороняє всі нечисті думки, слова і вчинки.",
+     "en": "The seventh commandment forbiddeth all unchaste thoughts, words, and actions.",
+     "proofs": [
+      {
+       "osis": "Matt.15.19",
+       "uk": "Мт 15:19"
+      },
+      {
+       "osis": "Matt.5.28",
+       "uk": "Мт 5:28"
+      },
+      {
+       "osis": "Eph.5.3-Eph.5.4",
+       "uk": "Еф 5:3–4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 78,
+   "question": "Яка восьма заповідь?",
+   "answer": "Восьма заповідь: «Не кради!»",
+   "question_en": "Which is the eighth commandment?",
+   "answer_en": "The eighth commandment is, Thou shalt not steal.",
+   "same_as_wsc": 73,
+   "segments": [
+    {
+     "uk": "Восьма заповідь: «Не кради!»",
+     "en": "The eighth commandment is, Thou shalt not steal.",
+     "proofs": [
+      {
+       "osis": "Exod.20.15",
+       "uk": "Вих 20:15"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 79,
+   "question": "Чого вимагає восьма заповідь?",
+   "answer": "Восьма заповідь вимагає законним шляхом здобувати і примножувати статки й майно, як свої, так і інших людей.",
+   "question_en": "What is required in the eighth commandment?",
+   "answer_en": "The eighth commandment requireth the lawful procuring and furthering the wealth and outward estate of ourselves and others.",
+   "same_as_wsc": 74,
+   "segments": [
+    {
+     "uk": "Восьма заповідь вимагає законним шляхом здобувати і примножувати статки й майно, як свої, так і інших людей.",
+     "en": "The eighth commandment requireth the lawful procuring and furthering the wealth and outward estate of ourselves and others.",
+     "proofs": [
+      {
+       "osis": "Gen.30.30",
+       "uk": "Бут 30:30"
+      },
+      {
+       "osis": "1Tim.5.8",
+       "uk": "1 Тим 5:8"
+      },
+      {
+       "osis": "Lev.25.35",
+       "uk": "Лев 25:35"
+      },
+      {
+       "osis": "Deut.22.1-Deut.22.5",
+       "uk": "Повт 22:1–5"
+      },
+      {
+       "osis": "Exod.23.4-Exod.23.5",
+       "uk": "Вих 23:4–5"
+      },
+      {
+       "osis": "Gen.47.14",
+       "uk": "Бут 47:14"
+      },
+      {
+       "osis": "Gen.47.20",
+       "uk": "Бут 47:20"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 80,
+   "question": "Що забороняє восьма заповідь?",
+   "answer": "Восьма заповідь забороняє все, що несправедливо шкодить або може шкодити статкам і майну, нашим власним або нашого ближнього.",
+   "question_en": "What is forbidden in the eighth commandment?",
+   "answer_en": "The eighth commandment forbiddeth whatsoever doth, or may, unjustly hinder our own, or our neighbour’s, wealth or outward estate.",
+   "segments": [
+    {
+     "uk": "Восьма заповідь забороняє все, що несправедливо шкодить або може шкодити статкам і майну, нашим власним",
+     "en": "The eighth commandment forbiddeth whatsoever doth or may unjustly hinder our own",
+     "proofs": [
+      {
+       "osis": "1Tim.5.8",
+       "uk": "1 Тим 5:8"
+      },
+      {
+       "osis": "Prov.28.19",
+       "uk": "Пр 28:19"
+      }
+     ]
+    },
+    {
+     "uk": "або нашого ближнього.",
+     "en": "or our neighbour’s wealth or outward estate.",
+     "proofs": [
+      {
+       "osis": "Prov.21.17",
+       "uk": "Пр 21:17"
+      },
+      {
+       "osis": "Prov.23.20-Prov.23.21",
+       "uk": "Пр 23:20–21"
+      },
+      {
+       "osis": "Eph.4.28",
+       "uk": "Еф 4:28"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 81,
+   "question": "Яка дев’ята заповідь?",
+   "answer": "Дев’ята заповідь: «Не свідкуй неправдиво на свого ближнього!»",
+   "question_en": "Which is the ninth commandment?",
+   "answer_en": "The ninth commandment is, Thou shalt not bear false witness against thy neighbour.",
+   "same_as_wsc": 76,
+   "segments": [
+    {
+     "uk": "Дев’ята заповідь: «Не свідкуй неправдиво на свого ближнього!»",
+     "en": "The ninth commandment is, Thou shalt not bear false witness against thy neighbour.",
+     "proofs": [
+      {
+       "osis": "Exod.20.16",
+       "uk": "Вих 20:16"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 82,
+   "question": "Чого вимагає дев’ята заповідь?",
+   "answer": "Дев’ята заповідь вимагає підтримувати і зміцнювати правду між людьми, а також берегти наше добре ім’я і добре ім’я нашого ближнього, особливо коли ми свідчимо.",
+   "question_en": "What is required in the ninth commandment?",
+   "answer_en": "The ninth commandment requireth the maintaining and promoting of truth between man and man, and of our own and our neighbour’s good name, especially in witness bearing.",
+   "same_as_wsc": 77,
+   "segments": [
+    {
+     "uk": "Дев’ята заповідь вимагає підтримувати і зміцнювати правду між людьми,",
+     "en": "The ninth commandment requireth the maintaining and promoting of truth between man and man,",
+     "proofs": [
+      {
+       "osis": "Zech.8.16",
+       "uk": "Зах 8:16"
+      }
+     ]
+    },
+    {
+     "uk": "а також берегти наше добре ім’я і добре ім’я нашого ближнього,",
+     "en": "and of our own and our neighbour’s good name,",
+     "proofs": [
+      {
+       "osis": "3John.1.12",
+       "uk": "3 Ів 1:12"
+      }
+     ]
+    },
+    {
+     "uk": "особливо коли ми свідчимо.",
+     "en": "especially in witness bearing.",
+     "proofs": [
+      {
+       "osis": "Prov.14.5",
+       "uk": "Пр 14:5"
+      },
+      {
+       "osis": "Prov.14.25",
+       "uk": "Пр 14:25"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 83,
+   "question": "Що забороняє дев’ята заповідь?",
+   "answer": "Дев’ята заповідь забороняє все, що шкодить правді або доброму імені, нашому чи нашого ближнього.",
+   "question_en": "What is forbidden in the ninth commandment?",
+   "answer_en": "The ninth commandment forbiddeth whatsoever is prejudicial to truth, or injurious to our own, or our neighbour’s, good name.",
+   "same_as_wsc": 78,
+   "segments": [
+    {
+     "uk": "Дев’ята заповідь забороняє все, що шкодить правді або доброму імені, нашому чи нашого ближнього.",
+     "en": "The ninth commandment forbiddeth whatsoever is prejudicial to truth, or injurious to our own or our neighbour’s good name.",
+     "proofs": [
+      {
+       "osis": "1Sam.17.28",
+       "uk": "1 Сам 17:28"
+      },
+      {
+       "osis": "Lev.19.16",
+       "uk": "Лев 19:16"
+      },
+      {
+       "osis": "Ps.15.2-Ps.15.3",
+       "uk": "Пс 14:2–3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 84,
+   "question": "Яка десята заповідь?",
+   "answer": "Десята заповідь: «Не жадай дому ближнього свого, не жадай жони ближнього свого, ані раба його, ані невільниці його, ані вола його, ані осла його, ані всього, що ближнього твого!»",
+   "question_en": "Which is the tenth commandment?",
+   "answer_en": "The tenth commandment is Thou shalt not covet thy neighbour’s house, thou shalt not covet thy neighbour’s wife, nor his man-servant, nor his maid-servant, nor his ox, nor his ass, nor anything that is thy neighbour’s.",
+   "same_as_wsc": 79,
+   "segments": [
+    {
+     "uk": "Десята заповідь: «Не жадай дому ближнього свого, не жадай жони ближнього свого, ані раба його, ані невільниці його, ані вола його, ані осла його, ані всього, що ближнього твого!»",
+     "en": "The tenth commandment is Thou shalt not covet thy neighbour’s house, thou shalt not covet thy neighbour’s wife, nor his man-servant, nor his maid-servant, nor his ox, nor his ass, nor anything that is thy neighbour’s.",
+     "proofs": [
+      {
+       "osis": "Exod.20.17",
+       "uk": "Вих 20:17"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 85,
+   "question": "Чого вимагає десята заповідь?",
+   "answer": "Десята заповідь вимагає повного вдоволення власним становищем і праведного та сповненого любові настрою серця щодо нашого ближнього й усього, що йому належить.",
+   "question_en": "What is required in the tenth commandment?",
+   "answer_en": "The tenth commandment requireth full contentment with our own condition, with a right and charitable frame of spirit toward our neighbour, and all that is his.",
+   "same_as_wsc": 80,
+   "segments": [
+    {
+     "uk": "Десята заповідь вимагає повного вдоволення власним становищем",
+     "en": "The tenth commandment requireth full contentment with our own condition,",
+     "proofs": [
+      {
+       "osis": "Heb.13.5",
+       "uk": "Євр 13:5"
+      },
+      {
+       "osis": "1Tim.6.6",
+       "uk": "1 Тим 6:6"
+      }
+     ]
+    },
+    {
+     "uk": "і праведного та сповненого любові настрою серця щодо нашого ближнього й усього, що йому належить.",
+     "en": "with a right and charitable frame of spirit toward our neighbour, and all that is his.",
+     "proofs": [
+      {
+       "osis": "Job.31.29",
+       "uk": "Йов 31:29"
+      },
+      {
+       "osis": "Rom.12.15",
+       "uk": "Рим 12:15"
+      },
+      {
+       "osis": "1Tim.1.5",
+       "uk": "1 Тим 1:5"
+      },
+      {
+       "osis": "1Cor.13.4-1Cor.13.7",
+       "uk": "1 Кор 13:4–7"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 86,
+   "question": "Що забороняє десята заповідь?",
+   "answer": "Десята заповідь забороняє всяке невдоволення власним становищем, заздрість чи смуток через добро нашого ближнього і всі непомірні порухи та бажання щодо будь-чого, що йому належить.",
+   "question_en": "What is forbidden in the tenth commandment?",
+   "answer_en": "The tenth commandment forbiddeth all discontentment with our own estate, envying or grieving at the good of our neighbour, and all inordinate motions and affections to anything that is his.",
+   "same_as_wsc": 81,
+   "segments": [
+    {
+     "uk": "Десята заповідь забороняє всяке невдоволення власним становищем,",
+     "en": "The tenth commandment forbiddeth all discontentment with our own estate,",
+     "proofs": [
+      {
+       "osis": "1Kgs.21.4",
+       "uk": "1 Цар 21:4"
+      },
+      {
+       "osis": "Esth.5.13",
+       "uk": "Ест 5:13"
+      },
+      {
+       "osis": "1Cor.10.10",
+       "uk": "1 Кор 10:10"
+      }
+     ]
+    },
+    {
+     "uk": "заздрість чи смуток через добро нашого ближнього",
+     "en": "envying or grieving at the good of our neighbour,",
+     "proofs": [
+      {
+       "osis": "Gal.5.26",
+       "uk": "Гал 5:26"
+      },
+      {
+       "osis": "Jas.3.14",
+       "uk": "Як 3:14"
+      },
+      {
+       "osis": "Jas.3.16",
+       "uk": "Як 3:16"
+      }
+     ]
+    },
+    {
+     "uk": "і всі непомірні порухи та бажання щодо будь-чого, що йому належить.",
+     "en": "and all inordinate motions and affections to anything that is his.",
+     "proofs": [
+      {
+       "osis": "Rom.7.7-Rom.7.8",
+       "uk": "Рим 7:7–8"
+      },
+      {
+       "osis": "Rom.13.9",
+       "uk": "Рим 13:9"
+      },
+      {
+       "osis": "Deut.5.21",
+       "uk": "Повт 5:21"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 87,
+   "question": "Чи здатна якась людина досконало дотримуватися Божих заповідей?",
+   "answer": "Жодна звичайна людина після гріхопадіння не здатна в цьому житті досконало дотримуватися Божих заповідей, а щодня порушує їх думкою, словом чи ділом.",
+   "question_en": "Is any man able perfectly to keep the commandments of God?",
+   "answer_en": "No mere man since the fall is able in this life perfectly to keep the commandments of God, but doth daily break them in thought, word, or deed.",
+   "segments": [
+    {
+     "uk": "Жодна звичайна людина після гріхопадіння не здатна в цьому житті досконало дотримуватися Божих заповідей,",
+     "en": "No mere man since the fall is able in this life perfectly to keep the commandments of God,",
+     "proofs": [
+      {
+       "osis": "Eccl.7.20",
+       "uk": "Еккл 7:20"
+      },
+      {
+       "osis": "1John.1.8",
+       "uk": "1 Ів 1:8"
+      },
+      {
+       "osis": "1John.1.10",
+       "uk": "1 Ів 1:10"
+      },
+      {
+       "osis": "Gal.5.17",
+       "uk": "Гал 5:17"
+      }
+     ]
+    },
+    {
+     "uk": "а щодня порушує їх думкою, словом чи ділом.",
+     "en": "but doth daily break them in thought, word, or deed.",
+     "proofs": [
+      {
+       "osis": "Gen.6.5",
+       "uk": "Бут 6:5"
+      },
+      {
+       "osis": "Gen.8.21",
+       "uk": "Бут 8:21"
+      },
+      {
+       "osis": "Rom.3.9-Rom.3.21",
+       "uk": "Рим 3:9–21"
+      },
+      {
+       "osis": "Jas.3.2-Jas.3.13",
+       "uk": "Як 3:2–13"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 88,
+   "question": "Чи всі порушення Закону однаково тяжкі?",
+   "answer": "Деякі гріхи самі по собі та через різні обтяжувальні обставини тяжчі в Божих очах, ніж інші.",
+   "question_en": "Are all transgressions of the law equally heinous?",
+   "answer_en": "Some sins in themselves, and by reason of several aggravations, are more heinous in the sight of God than others.",
+   "same_as_wsc": 83,
+   "segments": [
+    {
+     "uk": "Деякі гріхи самі по собі та через різні обтяжувальні обставини тяжчі в Божих очах, ніж інші.",
+     "en": "Some sins in themselves, and by reason of several aggravations, are more heinous in the sight of God than others.",
+     "proofs": [
+      {
+       "osis": "Ezek.8.6",
+       "uk": "Єз 8:6"
+      },
+      {
+       "osis": "Ezek.8.13",
+       "uk": "Єз 8:13"
+      },
+      {
+       "osis": "Ezek.8.15",
+       "uk": "Єз 8:15"
+      },
+      {
+       "osis": "1John.5.16",
+       "uk": "1 Ів 5:16"
+      },
+      {
+       "osis": "Ps.78.17",
+       "uk": "Пс 77:17"
+      },
+      {
+       "osis": "Ps.78.32",
+       "uk": "Пс 77:32"
+      },
+      {
+       "osis": "Ps.78.56",
+       "uk": "Пс 77:56"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 89,
+   "question": "На що заслуговує кожен гріх?",
+   "answer": "Кожен гріх заслуговує на Божий гнів і прокляття як у цьому житті, так і в майбутньому.",
+   "question_en": "What doth every sin deserve?",
+   "answer_en": "Every sin deserveth God’s wrath and curse, both in this life, and that which is to come.",
+   "same_as_wsc": 84,
+   "segments": [
+    {
+     "uk": "Кожен гріх заслуговує на Божий гнів і прокляття як у цьому житті, так і в майбутньому.",
+     "en": "Every sin deserveth God’s wrath and curse, both in this life and that which is to come.",
+     "proofs": [
+      {
+       "osis": "Eph.5.6",
+       "uk": "Еф 5:6"
+      },
+      {
+       "osis": "Gal.3.10",
+       "uk": "Гал 3:10"
+      },
+      {
+       "osis": "Lam.3.39",
+       "uk": "Плач 3:39"
+      },
+      {
+       "osis": "Matt.25.41",
+       "uk": "Мт 25:41"
+      },
+      {
+       "osis": "Rom.6.23",
+       "uk": "Рим 6:23"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 90,
+   "question": "Чого Бог вимагає від нас, щоб ми уникнули Його гніву і прокляття, на які заслуговуємо через гріх?",
+   "answer": "Щоб ми уникнули Божого гніву і прокляття, на які заслуговуємо через гріх, Бог вимагає від нас віри в Ісуса Христа, покаяння, що веде до життя, а також старанного користування всіма зовнішніми засобами, через які Христос дає нам блага відкуплення.",
+   "question_en": "What doth God require of us that we may escape his wrath and curse, due to us for sin?",
+   "answer_en": "To escape the wrath and curse of God, due to us for sin, God requireth of us faith in Jesus Christ, repentance unto life, with the diligent use of all the outward means whereby Christ communicateth to us the benefits of redemption.",
+   "same_as_wsc": 85,
+   "segments": [
+    {
+     "uk": "Щоб ми уникнули Божого гніву і прокляття, на які заслуговуємо через гріх, Бог вимагає від нас віри в Ісуса Христа, покаяння, що веде до життя,",
+     "en": "To escape the wrath and curse of God due to us for sin, God requireth of us faith in Jesus Christ, repentance unto life,",
+     "proofs": [
+      {
+       "osis": "Acts.20.21",
+       "uk": "Дії 20:21"
+      }
+     ]
+    },
+    {
+     "uk": "а також старанного користування всіма зовнішніми засобами, через які Христос дає нам блага відкуплення.",
+     "en": "with the diligent use of all the outward means whereby Christ communicateth to us the benefits of redemption.",
+     "proofs": [
+      {
+       "osis": "Prov.2.1-Prov.2.6",
+       "uk": "Пр 2:1–6"
+      },
+      {
+       "osis": "Isa.55.2-Isa.55.3",
+       "uk": "Іс 55:2–3"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 91,
+   "question": "Що таке віра в Ісуса Христа?",
+   "answer": "Віра в Ісуса Христа — це спасенний дар благодаті, яким ми приймаємо Його і покладаємося лише на Нього для спасіння, як Його пропонує нам Євангеліє.",
+   "question_en": "What is faith in Jesus Christ?",
+   "answer_en": "Faith in Jesus Christ is a saving grace, whereby we receive and rest upon him alone for salvation, as he is offered to us in the gospel.",
+   "same_as_wsc": 86,
+   "segments": [
+    {
+     "uk": "Віра в Ісуса Христа — це спасенний дар благодаті,",
+     "en": "Faith in Jesus Christ is a saving grace,",
+     "proofs": [
+      {
+       "osis": "Heb.10.39",
+       "uk": "Євр 10:39"
+      }
+     ]
+    },
+    {
+     "uk": "яким ми приймаємо Його і покладаємося лише на Нього для спасіння, як Його пропонує нам Євангеліє.",
+     "en": "whereby we receive and rest upon him alone for salvation, as he is offered to us in the gospel.",
+     "proofs": [
+      {
+       "osis": "John.1.12",
+       "uk": "Ів 1:12"
+      },
+      {
+       "osis": "Isa.26.3-Isa.26.4",
+       "uk": "Іс 26:3–4"
+      },
+      {
+       "osis": "Phil.3.9",
+       "uk": "Флп 3:9"
+      },
+      {
+       "osis": "Gal.2.16",
+       "uk": "Гал 2:16"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 92,
+   "question": "Що таке покаяння, що веде до життя?",
+   "answer": "Покаяння, що веде до життя, — це спасенний дар благодаті, за яким грішник, щиро усвідомлюючи свій гріх і розуміючи Божу милість у Христі, зі смутком про свій гріх і ненавистю до нього відвертається від нього до Бога з твердим наміром і старанням жити в новому послуху.",
+   "question_en": "What is repentance unto life?",
+   "answer_en": "Repentance unto life is a saving grace, whereby a sinner, out of a true sense of his sin, and apprehension of the mercy of God in Christ, doth, with grief and hatred of his sin, turn from it unto God, with full purpose of, and endeavour after, new obedience.",
+   "same_as_wsc": 87,
+   "segments": [
+    {
+     "uk": "Покаяння, що веде до життя, — це спасенний дар благодаті,",
+     "en": "Repentance unto life is a saving grace,",
+     "proofs": [
+      {
+       "osis": "Acts.11.28",
+       "uk": "Дії 11:28"
+      }
+     ]
+    },
+    {
+     "uk": "за яким грішник, щиро усвідомлюючи свій гріх",
+     "en": "whereby a sinner, out of a true sense of his sin,",
+     "proofs": [
+      {
+       "osis": "Acts.2.37-Acts.2.38",
+       "uk": "Дії 2:37–38"
+      }
+     ]
+    },
+    {
+     "uk": "і розуміючи Божу милість у Христі,",
+     "en": "and apprehension of the mercy of God in Christ,",
+     "proofs": [
+      {
+       "osis": "Joel.2.12",
+       "uk": "Йоіл 2:12"
+      },
+      {
+       "osis": "Jer.3.22",
+       "uk": "Єр 3:22"
+      }
+     ]
+    },
+    {
+     "uk": "зі смутком про свій гріх і ненавистю до нього відвертається від нього до Бога",
+     "en": "doth, with grief and hatred of his sin, turn from it unto God,",
+     "proofs": [
+      {
+       "osis": "Jer.31.18-Jer.31.19",
+       "uk": "Єр 31:18–19"
+      },
+      {
+       "osis": "Ezek.36.31",
+       "uk": "Єз 36:31"
+      }
+     ]
+    },
+    {
+     "uk": "з твердим наміром і старанням жити в новому послуху.",
+     "en": "with full purpose of and endeavour after new obedience.",
+     "proofs": [
+      {
+       "osis": "2Cor.7.11",
+       "uk": "2 Кор 7:11"
+      },
+      {
+       "osis": "Isa.1.16-Isa.1.17",
+       "uk": "Іс 1:16–17"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 93,
+   "question": "Якими зовнішніми засобами Христос дає нам блага відкуплення?",
+   "answer": "Зовнішні і звичайні засоби, якими Христос дає нам блага відкуплення, — це Його встановлення, особливо Слово, хрещення, Господня Вечеря і молитва; усі ці засоби стають дієвими для спасіння обраних.",
+   "question_en": "What are the outward means whereby Christ communicateth to us the benefits of redemption?",
+   "answer_en": "The outward and ordinary means whereby Christ communicateth to us the benefits of redemption are his ordinances, especially the word, baptism, the Lord’s supper, and prayer; all which means are made effectual to the elect for salvation.",
+   "segments": [
+    {
+     "uk": "Зовнішні і звичайні засоби, якими Христос дає нам блага відкуплення, — це Його встановлення, особливо Слово, хрещення, Господня Вечеря і молитва; усі ці засоби стають дієвими для спасіння обраних.",
+     "en": "The outward and ordinary means whereby Christ communicateth to us the benefits of redemption are his ordinances, especially the word, baptism, the Lord’s supper, and prayer; all which means are made effectual to the elect for salvation.",
+     "proofs": [
+      {
+       "osis": "Matt.28.19-Matt.28.20",
+       "uk": "Мт 28:19–20"
+      },
+      {
+       "osis": "Acts.2.42",
+       "uk": "Дії 2:42"
+      },
+      {
+       "osis": "Acts.2.46-Acts.2.47",
+       "uk": "Дії 2:46–47"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 94,
+   "question": "Як Слово стає дієвим для спасіння?",
+   "answer": "Божий Дух робить читання, а особливо проповідь Слова дієвим засобом, щоб викривати й навертати грішників та утверджувати їх у святості й утісі через віру до спасіння.",
+   "question_en": "How is the word made effectual to salvation?",
+   "answer_en": "The Spirit of God maketh the reading, but especially the preaching of the Word, an effectual means of convincing and converting sinners, and of building them up in holiness and comfort, through faith, unto salvation.",
+   "same_as_wsc": 89,
+   "segments": [
+    {
+     "uk": "Божий Дух робить читання, а особливо проповідь Слова дієвим засобом, щоб викривати й навертати грішників та утверджувати їх у святості й утісі через віру до спасіння.",
+     "en": "The Spirit of God maketh the reading, but especially the preaching of the word, an effectual means of convincing and converting sinners, and of building them up in holiness and comfort through faith unto salvation.",
+     "proofs": [
+      {
+       "osis": "Neh.8.8",
+       "uk": "Неем 8:8"
+      },
+      {
+       "osis": "Acts.26.18",
+       "uk": "Дії 26:18"
+      },
+      {
+       "osis": "Ps.19.8",
+       "uk": "Пс 18:9"
+      },
+      {
+       "osis": "Acts.20.32",
+       "uk": "Дії 20:32"
+      },
+      {
+       "osis": "Rom.1.15-Rom.1.16",
+       "uk": "Рим 1:15–16"
+      },
+      {
+       "osis": "Rom.10.13-Rom.10.17",
+       "uk": "Рим 10:13–17"
+      },
+      {
+       "osis": "Rom.15.4",
+       "uk": "Рим 15:4"
+      },
+      {
+       "osis": "1Cor.14.24-1Cor.14.25",
+       "uk": "1 Кор 14:24–25"
+      },
+      {
+       "osis": "2Tim.3.15-2Tim.3.17",
+       "uk": "2 Тим 3:15–17"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 95,
+   "question": "Як слід читати і слухати Слово, щоб воно стало дієвим для спасіння?",
+   "answer": "Щоб Слово стало дієвим для спасіння, ми маємо ставитися до нього старанно, з підготовкою і молитвою, приймати його з вірою та любов’ю, зберігати у своєму серці і виконувати у своєму житті.",
+   "question_en": "How is the word to be read and heard, that it may become effectual to salvation?",
+   "answer_en": "That the Word may become effectual to salvation, we must attend thereunto with diligence, preparation, and prayer; receive it with faith and love, lay it up in our hearts, and practice it in our lives.",
+   "same_as_wsc": 90,
+   "segments": [
+    {
+     "uk": "Щоб Слово стало дієвим для спасіння, ми маємо ставитися до нього старанно,",
+     "en": "That the word may become effectual to salvation, we must attend thereunto with diligence,",
+     "proofs": [
+      {
+       "osis": "Prov.8.34",
+       "uk": "Пр 8:34"
+      }
+     ]
+    },
+    {
+     "uk": "з підготовкою",
+     "en": "preparation,",
+     "proofs": [
+      {
+       "osis": "1Pet.2.1-1Pet.2.2",
+       "uk": "1 Петр 2:1–2"
+      }
+     ]
+    },
+    {
+     "uk": "і молитвою,",
+     "en": "and prayer;",
+     "proofs": [
+      {
+       "osis": "Ps.119.18",
+       "uk": "Пс 118:18"
+      }
+     ]
+    },
+    {
+     "uk": "приймати його з вірою та любов’ю,",
+     "en": "receive it with faith and love,",
+     "proofs": [
+      {
+       "osis": "Heb.4.2",
+       "uk": "Євр 4:2"
+      },
+      {
+       "osis": "2Thess.2.10",
+       "uk": "2 Сол 2:10"
+      }
+     ]
+    },
+    {
+     "uk": "зберігати у своєму серці",
+     "en": "lay it up in our hearts,",
+     "proofs": [
+      {
+       "osis": "Ps.119.11",
+       "uk": "Пс 118:11"
+      }
+     ]
+    },
+    {
+     "uk": "і виконувати у своєму житті.",
+     "en": "and practice it in our lives.",
+     "proofs": [
+      {
+       "osis": "Luke.8.15",
+       "uk": "Лк 8:15"
+      },
+      {
+       "osis": "Jas.1.25",
+       "uk": "Як 1:25"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 96,
+   "question": "Як хрещення і Господня Вечеря стають дієвими засобами спасіння?",
+   "answer": "Хрещення і Господня Вечеря стають дієвими засобами спасіння не через якусь силу в них самих чи в тому, хто їх звершує, а лише через благословення Христа і дію Духа в тих, хто приймає їх вірою.",
+   "question_en": "How do baptism and the Lord’s supper become effectual means of salvation?",
+   "answer_en": "Baptism and the Lord’s supper become effectual means of salvation, not for any virtue in them, or in him that doth administer them, but only by the blessing of Christ, and the working of the Spirit in those that by faith receive them.",
+   "segments": [
+    {
+     "uk": "Хрещення і Господня Вечеря стають дієвими засобами спасіння не через якусь силу в них самих чи в тому, хто їх звершує, а лише через благословення Христа",
+     "en": "Baptism and the Lord’s supper become effectual means of salvation, not for any virtue in them, or in him that doth administer them, but only by the blessing of Christ,",
+     "proofs": [
+      {
+       "osis": "1Pet.3.21",
+       "uk": "1 Петр 3:21"
+      },
+      {
+       "osis": "Matt.3.11",
+       "uk": "Мт 3:11"
+      },
+      {
+       "osis": "1Cor.3.6-1Cor.3.7",
+       "uk": "1 Кор 3:6–7"
+      }
+     ]
+    },
+    {
+     "uk": "і дію Духа в тих, хто приймає їх вірою.",
+     "en": "and the working of the Spirit in those that by faith receive them.",
+     "proofs": [
+      {
+       "osis": "1Cor.12.13",
+       "uk": "1 Кор 12:13"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 97,
+   "question": "Що таке хрещення?",
+   "answer": "Хрещення — це встановлення Нового Заповіту, яке дав Ісус Христос, щоб воно було для охрещеного знаком його спільності з Христом у Його смерті, похованні й воскресінні та його прищеплення до Христа, прощення гріхів і того, що він віддає себе Богові через Ісуса Христа, щоб жити й ходити в обновленні життя.",
+   "question_en": "What is baptism?",
+   "answer_en": "Baptism is an ordinance of the New Testament instituted by Jesus Christ, to be unto the party baptized a sign of his fellowship with him, in his death, burial, and resurrection; of his being ingrafted into him; of remission of sins; and of his giving up himself unto God through Jesus Christ, to live and walk in newness of life.",
+   "segments": [
+    {
+     "uk": "Хрещення — це встановлення Нового Заповіту, яке дав Ісус Христос,",
+     "en": "Baptism is an ordinance of the New Testament instituted by Jesus Christ,",
+     "proofs": [
+      {
+       "osis": "Matt.28.19",
+       "uk": "Мт 28:19"
+      }
+     ]
+    },
+    {
+     "uk": "щоб воно було для охрещеного знаком його спільності з Христом у Його смерті, похованні й воскресінні та його прищеплення до Христа,",
+     "en": "to be unto the party baptized a sign of his fellowship with him, in his death, burial, and resurrection; of his being ingrafted into him;",
+     "proofs": [
+      {
+       "osis": "Rom.6.3-Rom.6.5",
+       "uk": "Рим 6:3–5"
+      },
+      {
+       "osis": "Col.2.12",
+       "uk": "Кол 2:12"
+      },
+      {
+       "osis": "Gal.3.27",
+       "uk": "Гал 3:27"
+      }
+     ]
+    },
+    {
+     "uk": "прощення гріхів",
+     "en": "of remission of sins;",
+     "proofs": [
+      {
+       "osis": "Mark.1.4",
+       "uk": "Мк 1:4"
+      },
+      {
+       "osis": "Acts.2.38",
+       "uk": "Дії 2:38"
+      },
+      {
+       "osis": "Acts.22.16",
+       "uk": "Дії 22:16"
+      }
+     ]
+    },
+    {
+     "uk": "і того, що він віддає себе Богові через Ісуса Христа, щоб жити й ходити в обновленні життя.",
+     "en": "and of his giving up himself unto God through Jesus Christ, to live and walk in newness of life.",
+     "proofs": [
+      {
+       "osis": "Rom.6.3-Rom.6.4",
+       "uk": "Рим 6:3–4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 98,
+   "question": "Кого слід хрестити?",
+   "answer": "Хрестити слід усіх, хто справді засвідчує покаяння перед Богом, віру в нашого Господа Ісуса Христа і послух Йому, і нікого іншого.",
+   "question_en": "To whom is baptism to be administered?",
+   "answer_en": "Baptism is to be administered to all those who actually profess repentance towards God, faith in and obedience to our Lord Jesus Christ, and to none other.",
+   "segments": [
+    {
+     "uk": "Хрестити слід усіх, хто справді засвідчує покаяння перед Богом,",
+     "en": "Baptism is to be administered to all those who actually profess repentance towards God,",
+     "proofs": [
+      {
+       "osis": "Acts.2.38",
+       "uk": "Дії 2:38"
+      },
+      {
+       "osis": "Matt.3.6",
+       "uk": "Мт 3:6"
+      }
+     ]
+    },
+    {
+     "uk": "віру в нашого Господа Ісуса Христа і послух Йому, і нікого іншого.",
+     "en": "faith in and obedience to our Lord Jesus Christ, and to none other.",
+     "proofs": [
+      {
+       "osis": "Acts.8.12",
+       "uk": "Дії 8:12"
+      },
+      {
+       "osis": "Acts.8.36-Acts.8.38",
+       "uk": "Дії 8:36–38"
+      },
+      {
+       "osis": "Acts.10.47-Acts.10.48",
+       "uk": "Дії 10:47–48"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 99,
+   "question": "Чи слід хрестити немовлят, батьки яких сповідують віру?",
+   "answer": "Немовлят, батьки яких сповідують віру, не слід хрестити, бо у Святих Писаннях немає ні наказу, ні прикладу такого хрещення, і воно не випливає з них із певністю.",
+   "question_en": "Are the infants of such as are professing believers to be baptized?",
+   "answer_en": "The infants of such as are professing believers are not to be baptized, because there is neither command or example in the holy scriptures, or certain consequence from them to baptize such.",
+   "segments": [
+    {
+     "uk": "Немовлят, батьки яких сповідують віру, не слід хрестити, бо у Святих Писаннях немає ні наказу, ні прикладу такого хрещення, і воно не випливає з них із певністю.",
+     "en": "The infants of such as are professing believers are not to be baptized, because there is neither command or example in the holy scriptures, or certain consequence from them to baptize such.",
+     "proofs": [
+      {
+       "osis": "Prov.30.6",
+       "uk": "Пр 30:6"
+      },
+      {
+       "osis": "Luke.3.7-Luke.3.8",
+       "uk": "Лк 3:7–8"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 100,
+   "question": "Як правильно звершувати хрещення?",
+   "answer": "Хрещення правильно звершують через занурення всього тіла людини у воду в ім’я Отця, і Сина, і Святого Духа, згідно зі встановленням Христа і практикою апостолів, а не через кроплення чи поливання водою або занурення якоїсь частини тіла за людською традицією.",
+   "question_en": "How is Baptism rightly administered?",
+   "answer_en": "Baptism is rightly administered by immersion, or dipping the whole body of the party in water, into the name of the Father, and of the Son, and of the Holy Spirit, according to Christ’s institution, and the practice of the apostles, and not by sprinkling or pouring of water, or dipping some part of the body, after the tradition of men.",
+   "segments": [
+    {
+     "uk": "Хрещення правильно звершують через занурення всього тіла людини у воду в ім’я Отця, і Сина, і Святого Духа, згідно зі встановленням Христа і практикою апостолів,",
+     "en": "Baptism is rightly administered by immersion, or dipping the whole body of the party in water, into the name of the Father, and of the Son, and of the Holy Spirit, according to Christ’s institution, and the practice of the apostles,",
+     "proofs": [
+      {
+       "osis": "Matt.3.16",
+       "uk": "Мт 3:16"
+      },
+      {
+       "osis": "John.3.23",
+       "uk": "Ів 3:23"
+      },
+      {
+       "osis": "John.4.1-John.4.2",
+       "uk": "Ів 4:1–2"
+      },
+      {
+       "osis": "Matt.28.19-Matt.28.20",
+       "uk": "Мт 28:19–20"
+      },
+      {
+       "osis": "Acts.8.38",
+       "uk": "Дії 8:38"
+      },
+      {
+       "osis": "Rom.6.4",
+       "uk": "Рим 6:4"
+      },
+      {
+       "osis": "Col.2.12",
+       "uk": "Кол 2:12"
+      }
+     ]
+    },
+    {
+     "uk": "а не через кроплення чи поливання водою або занурення якоїсь частини тіла за людською традицією.",
+     "en": "and not by sprinkling or pouring of water, or dipping some part of the body, after the tradition of men.",
+     "proofs": []
+    }
+   ]
+  },
+  {
+   "number": 101,
+   "question": "Який обов’язок тих, хто правильно охрещений?",
+   "answer": "Обов’язок тих, хто правильно охрещений, — віддати себе певній упорядкованій церкві Ісуса Христа, щоб бездоганно ходити в усіх заповідях і встановленнях Господа.",
+   "question_en": "What is the duty of such who are rightly baptized?",
+   "answer_en": "It is the duty of such who are rightly baptized to give up themselves to some particular and orderly church of Jesus Christ, that they may walk in all the commandments and ordinances of the Lord blameless.",
+   "segments": [
+    {
+     "uk": "Обов’язок тих, хто правильно охрещений, — віддати себе певній упорядкованій церкві Ісуса Христа, щоб бездоганно ходити в усіх заповідях і встановленнях Господа.",
+     "en": "It is the duty of such who are rightly baptized to give up themselves to some particular and orderly church of Jesus Christ, that they may walk in all the commandments and ordinances of the Lord blameless.",
+     "proofs": [
+      {
+       "osis": "Acts.2.41-Acts.2.42",
+       "uk": "Дії 2:41–42"
+      },
+      {
+       "osis": "Acts.5.13-Acts.5.14",
+       "uk": "Дії 5:13–14"
+      },
+      {
+       "osis": "Acts.9.26",
+       "uk": "Дії 9:26"
+      },
+      {
+       "osis": "1Pet.2.5",
+       "uk": "1 Петр 2:5"
+      },
+      {
+       "osis": "Luke.1.6",
+       "uk": "Лк 1:6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 102,
+   "question": "Що таке Господня Вечеря?",
+   "answer": "Господня Вечеря — це встановлення Нового Заповіту, яке дав Ісус Христос і в якому через давання і приймання хліба й вина, як Він установив, звіщається Його смерть; і ті, хто приймає гідно, не тілесним і плотським способом, а вірою стають учасниками Його тіла і крові з усіма Його благами для свого духовного живлення і зростання в благодаті.",
+   "question_en": "What is the Lord’s supper?",
+   "answer_en": "The Lord’s supper is an ordinance of the New Testament, instituted by Jesus Christ; wherein by giving and receiving bread and wine, according to his appointment, his death is shown forth, and the worthy receivers are, not after a corporal and carnal manner, but by faith, made partakers of his body and blood, with all his benefits, to their spiritual nourishment and growth in grace.",
+   "segments": [
+    {
+     "uk": "Господня Вечеря — це встановлення Нового Заповіту, яке дав Ісус Христос і в якому через давання і приймання хліба й вина, як Він установив, звіщається Його смерть; і ті, хто приймає гідно, не тілесним і плотським способом, а вірою стають учасниками Його тіла і крові з усіма Його благами для свого духовного живлення і зростання в благодаті.",
+     "en": "The Lord’s supper is an ordinance of the New Testament, instituted by Jesus Christ; wherein by giving and receiving bread and wine, according to his appointment, his death is shown forth, and the worthy receivers are, not after a corporal and carnal manner, but by faith, made partakers of his body and blood, with all his benefits, to their spiritual nourishment and growth in grace.",
+     "proofs": [
+      {
+       "osis": "Matt.26.26-Matt.26.28",
+       "uk": "Мт 26:26–28"
+      },
+      {
+       "osis": "1Cor.11.23-1Cor.11.26",
+       "uk": "1 Кор 11:23–26"
+      },
+      {
+       "osis": "1Cor.10.16",
+       "uk": "1 Кор 10:16"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 103,
+   "question": "Хто має право брати участь у цьому встановленні?",
+   "answer": "Ті, хто прийняв хрещення, особисто засвідчивши свою віру в Ісуса Христа і покаяння від мертвих учинків.",
+   "question_en": "Who are the proper subjects of this ordinance?",
+   "answer_en": "They who have been baptized upon a personal profession of their faith in Jesus Christ, and repentance from dead works.",
+   "segments": [
+    {
+     "uk": "Ті, хто прийняв хрещення, особисто засвідчивши свою віру в Ісуса Христа і покаяння від мертвих учинків.",
+     "en": "They who have been baptized upon a personal profession of their faith in Jesus Christ, and repentance from dead works.",
+     "proofs": [
+      {
+       "osis": "Acts.2.41-Acts.2.42",
+       "uk": "Дії 2:41–42"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 104,
+   "question": "Що потрібно, щоб гідно приймати Господню Вечерю?",
+   "answer": "Ті, хто хоче гідно брати участь у Господній Вечері, мають випробувати себе: чи мають вони знання, щоб розпізнавати Господнє тіло, віру, щоб живитися Христом, покаяння, любов і новий послух, щоб, приступаючи негідно, вони не їли й не пили собі суду.",
+   "question_en": "What is required to the worthy receiving of the Lord’s supper?",
+   "answer_en": "It is required of them that would worthily partake of the Lord’s Supper, that they examine themselves of their knowledge to discern the Lord’s body, of their faith to feed upon him, of their repentance, love, and new obedience; lest, coming unworthily, they eat and drink judgment to themselves.",
+   "same_as_wsc": 97,
+   "segments": [
+    {
+     "uk": "Ті, хто хоче гідно брати участь у Господній Вечері, мають випробувати себе: чи мають вони знання, щоб розпізнавати Господнє тіло,",
+     "en": "It is required of them that would worthily partake of the Lord’s supper, that they examine themselves of their knowledge to discern the Lord’s body,",
+     "proofs": [
+      {
+       "osis": "1Cor.11.28-1Cor.11.29",
+       "uk": "1 Кор 11:28–29"
+      }
+     ]
+    },
+    {
+     "uk": "віру, щоб живитися Христом,",
+     "en": "of their faith to feed upon him,",
+     "proofs": [
+      {
+       "osis": "2Cor.13.5",
+       "uk": "2 Кор 13:5"
+      }
+     ]
+    },
+    {
+     "uk": "покаяння,",
+     "en": "of their repentance,",
+     "proofs": [
+      {
+       "osis": "1Cor.11.31",
+       "uk": "1 Кор 11:31"
+      }
+     ]
+    },
+    {
+     "uk": "любов",
+     "en": "love,",
+     "proofs": [
+      {
+       "osis": "1Cor.10.16-1Cor.10.17",
+       "uk": "1 Кор 10:16–17"
+      }
+     ]
+    },
+    {
+     "uk": "і новий послух,",
+     "en": "and new obedience,",
+     "proofs": [
+      {
+       "osis": "1Cor.5.7-1Cor.5.8",
+       "uk": "1 Кор 5:7–8"
+      }
+     ]
+    },
+    {
+     "uk": "щоб, приступаючи негідно, вони не їли й не пили собі суду.",
+     "en": "lest coming unworthily they eat and drink judgment to themselves.",
+     "proofs": [
+      {
+       "osis": "1Cor.11.28-1Cor.11.29",
+       "uk": "1 Кор 11:28–29"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 105,
+   "question": "Що таке молитва?",
+   "answer": "Молитва — це піднесення наших бажань до Бога з допомогою Святого Духа щодо того, що згідне з Його волею, в ім’я Христа, з вірою, з визнанням наших гріхів і вдячним визнанням Його милостей.",
+   "question_en": "What is prayer?",
+   "answer_en": "Prayer is an offering up our desires to God, by the assistance of the Holy Spirit, for things agreeable to his will, in the name of Christ, believing, with confession of our sins, and thankful acknowledgment of his mercies.",
+   "segments": [
+    {
+     "uk": "Молитва — це піднесення наших бажань до Бога",
+     "en": "Prayer is an offering up our desires to God,",
+     "proofs": [
+      {
+       "osis": "Ps.62.8",
+       "uk": "Пс 61:9"
+      }
+     ]
+    },
+    {
+     "uk": "з допомогою Святого Духа",
+     "en": "by the assistance of the Holy Spirit,",
+     "proofs": [
+      {
+       "osis": "Rom.8.26",
+       "uk": "Рим 8:26"
+      }
+     ]
+    },
+    {
+     "uk": "щодо того, що згідне з Його волею,",
+     "en": "for things agreeable to his will,",
+     "proofs": [
+      {
+       "osis": "1John.5.14",
+       "uk": "1 Ів 5:14"
+      },
+      {
+       "osis": "Rom.8.27",
+       "uk": "Рим 8:27"
+      }
+     ]
+    },
+    {
+     "uk": "в ім’я Христа,",
+     "en": "in the name of Christ,",
+     "proofs": [
+      {
+       "osis": "John.16.23",
+       "uk": "Ів 16:23"
+      }
+     ]
+    },
+    {
+     "uk": "з вірою,",
+     "en": "believing,",
+     "proofs": [
+      {
+       "osis": "Matt.21.22",
+       "uk": "Мт 21:22"
+      },
+      {
+       "osis": "Jas.1.6",
+       "uk": "Як 1:6"
+      }
+     ]
+    },
+    {
+     "uk": "з визнанням наших гріхів",
+     "en": "with confession of our sins,",
+     "proofs": [
+      {
+       "osis": "Ps.32.5-Ps.32.6",
+       "uk": "Пс 31:5–6"
+      },
+      {
+       "osis": "Dan.9.4",
+       "uk": "Дан 9:4"
+      }
+     ]
+    },
+    {
+     "uk": "і вдячним визнанням Його милостей.",
+     "en": "and thankful acknowledgment of his mercies.",
+     "proofs": [
+      {
+       "osis": "Phil.4.6",
+       "uk": "Флп 4:6"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 106,
+   "question": "Яке правило дав нам Бог, щоб навчити нас молитися?",
+   "answer": "Усе Боже Слово корисне, щоб навчити нас молитися, але особливим правилом є та молитва, якої Христос навчив Своїх учнів і яку зазвичай називають молитвою «Отче наш».",
+   "question_en": "What rule hath God given for our direction in prayer?",
+   "answer_en": "The whole word of God is of use to direct us in prayer; but the special rule of direction is that prayer which Christ taught his disciples, commonly called the Lord’s prayer.",
+   "segments": [
+    {
+     "uk": "Усе Боже Слово корисне, щоб навчити нас молитися,",
+     "en": "The whole word of God is of use to direct us in prayer;",
+     "proofs": [
+      {
+       "osis": "1John.5.14",
+       "uk": "1 Ів 5:14"
+      }
+     ]
+    },
+    {
+     "uk": "але особливим правилом є та молитва, якої Христос навчив Своїх учнів і яку зазвичай називають молитвою «Отче наш».",
+     "en": "but the special rule of direction is that prayer which Christ taught his disciples, commonly called the Lord’s prayer.",
+     "proofs": [
+      {
+       "osis": "Matt.6.9-Matt.6.13",
+       "uk": "Мт 6:9–13"
+      },
+      {
+       "osis": "Luke.11.2-Luke.11.4",
+       "uk": "Лк 11:2–4"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 107,
+   "question": "Чого навчає нас вступ молитви «Отче наш»?",
+   "answer": "Вступ молитви «Отче наш», тобто слова «Отче наш, що на небі!», навчає нас приходити до Бога з усією святою шаною й довірою, як діти до батька, який може й готовий нам допомогти, і молитися разом з іншими та за інших.",
+   "question_en": "What doth the preface of the Lord’s prayer teach us?",
+   "answer_en": "The preface of the Lord’s Prayer, which is, Our Father which art in heaven, teacheth us to draw near to God with all holy reverence and confidence, as children to a father, able and ready to help us; and that we should pray with and for others.",
+   "same_as_wsc": 100,
+   "segments": [
+    {
+     "uk": "Вступ молитви «Отче наш», тобто слова «Отче наш, що на небі!»,",
+     "en": "The preface of the Lord’s prayer, which is Our Father which art in heaven,",
+     "proofs": [
+      {
+       "osis": "Matt.6.9",
+       "uk": "Мт 6:9"
+      }
+     ]
+    },
+    {
+     "uk": "навчає нас приходити до Бога з усією святою шаною й довірою, як діти до батька, який може й готовий нам допомогти,",
+     "en": "teacheth us to draw near to God with all holy reverence and confidence, as children to a father, able and ready to help us;",
+     "proofs": [
+      {
+       "osis": "Rom.8.15",
+       "uk": "Рим 8:15"
+      },
+      {
+       "osis": "Luke.11.13",
+       "uk": "Лк 11:13"
+      }
+     ]
+    },
+    {
+     "uk": "і молитися разом з іншими та за інших.",
+     "en": "and that we should pray with and for others.",
+     "proofs": [
+      {
+       "osis": "Acts.12.5",
+       "uk": "Дії 12:5"
+      },
+      {
+       "osis": "1Tim.2.1-1Tim.2.2",
+       "uk": "1 Тим 2:1–2"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 108,
+   "question": "Про що ми молимося в першому проханні?",
+   "answer": "У першому проханні, «Нехай святиться Ім’я Твоє», ми молимося, щоб Бог дав нам та іншим здатність прославляти Його в усьому, чим Він об’являє Себе, і щоб Він спрямував усе до Своєї слави.",
+   "question_en": "What do we pray for in the first petition?",
+   "answer_en": "In the first petition, which is, Hallowed be thy name, we pray, that God would enable us, and others, to glorify him in all that whereby he maketh himself known; and that he would dispose all things to his own glory.",
+   "same_as_wsc": 101,
+   "segments": [
+    {
+     "uk": "У першому проханні, «Нехай святиться Ім’я Твоє»,",
+     "en": "In the first petition, which is, Hallowed be thy name,",
+     "proofs": [
+      {
+       "osis": "Matt.6.9",
+       "uk": "Мт 6:9"
+      }
+     ]
+    },
+    {
+     "uk": "ми молимося, щоб Бог дав нам та іншим здатність прославляти Його в усьому, чим Він об’являє Себе,",
+     "en": "we pray that God would enable us and others to glorify him in all that whereby he maketh himself known,",
+     "proofs": [
+      {
+       "osis": "Ps.67.2-Ps.67.3",
+       "uk": "Пс 66:3–4"
+      }
+     ]
+    },
+    {
+     "uk": "і щоб Він спрямував усе до Своєї слави.",
+     "en": "and that he would dispose all things to his own glory.",
+     "proofs": [
+      {
+       "osis": "Ps.83",
+       "uk": "Пс 82"
+      },
+      {
+       "osis": "Rom.11.36",
+       "uk": "Рим 11:36"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 109,
+   "question": "Про що ми молимося в другому проханні?",
+   "answer": "У другому проханні, «нехай прийде Царство Твоє», ми молимося, щоб царство сатани було знищене, щоб царство благодаті поширювалося, щоб ми та інші були введені в нього і збережені в ньому і щоб царство слави настало скоріше.",
+   "question_en": "What do we pray for in the second petition?",
+   "answer_en": "In the second petition, which is, Thy kingdom come, we pray, that Satan’s kingdom may be destroyed; and that the kingdom of grace may be advanced, ourselves and others brought into it, and kept in it; and that the kingdom of glory may be hastened.",
+   "same_as_wsc": 102,
+   "segments": [
+    {
+     "uk": "У другому проханні, «нехай прийде Царство Твоє»,",
+     "en": "In the second petition, which is, Thy kingdom come,",
+     "proofs": [
+      {
+       "osis": "Matt.6.10",
+       "uk": "Мт 6:10"
+      }
+     ]
+    },
+    {
+     "uk": "ми молимося, щоб царство сатани було знищене,",
+     "en": "we pray that Satan’s kingdom may be destroyed,",
+     "proofs": [
+      {
+       "osis": "Ps.68.1",
+       "uk": "Пс 67:2"
+      },
+      {
+       "osis": "Ps.68.18",
+       "uk": "Пс 67:19"
+      }
+     ]
+    },
+    {
+     "uk": "щоб царство благодаті поширювалося,",
+     "en": "and that the kingdom of grace may be advanced",
+     "proofs": [
+      {
+       "osis": "Rev.12.10-Rev.12.11",
+       "uk": "Об 12:10–11"
+      }
+     ]
+    },
+    {
+     "uk": "щоб ми та інші були введені в нього і збережені в ньому",
+     "en": "ourselves and others brought into it and kept in it,",
+     "proofs": [
+      {
+       "osis": "2Thess.3.1",
+       "uk": "2 Сол 3:1"
+      },
+      {
+       "osis": "Rom.10.1",
+       "uk": "Рим 10:1"
+      },
+      {
+       "osis": "John.17.19-John.17.20",
+       "uk": "Ів 17:19–20"
+      }
+     ]
+    },
+    {
+     "uk": "і щоб царство слави настало скоріше.",
+     "en": "and that the kingdom of glory may be hastened.",
+     "proofs": [
+      {
+       "osis": "Rev.22.20",
+       "uk": "Об 22:20"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 110,
+   "question": "Про що ми молимося в третьому проханні?",
+   "answer": "У третьому проханні, «нехай буде воля Твоя, як на небі, так і на землі», ми молимося, щоб Бог Своєю благодаттю дав нам здатність і бажання пізнавати Його волю, слухатися її й коритися їй в усьому, як це роблять ангели на небі.",
+   "question_en": "What do we pray for in the third petition?",
+   "answer_en": "In the third petition, which is, Thy will be done on earth as it is in heaven we pray that God by his grace would make us able and willing to know, obey, and submit to his will in all things, as the angels do in heaven.",
+   "same_as_wsc": 103,
+   "segments": [
+    {
+     "uk": "У третьому проханні, «нехай буде воля Твоя, як на небі, так і на землі»,",
+     "en": "In the third petition, which is, Thy will be done on earth as it is in heaven",
+     "proofs": [
+      {
+       "osis": "Matt.6.10",
+       "uk": "Мт 6:10"
+      }
+     ]
+    },
+    {
+     "uk": "ми молимося, щоб Бог Своєю благодаттю дав нам здатність і бажання пізнавати Його волю, слухатися її й коритися їй в усьому,",
+     "en": "we pray that God by his grace would make us able and willing to know, obey, and submit to his will in all things,",
+     "proofs": [
+      {
+       "osis": "Ps.67",
+       "uk": "Пс 66"
+      },
+      {
+       "osis": "Ps.119.36",
+       "uk": "Пс 118:36"
+      },
+      {
+       "osis": "2Sam.15.25",
+       "uk": "2 Сам 15:25"
+      },
+      {
+       "osis": "Job.1.21",
+       "uk": "Йов 1:21"
+      }
+     ]
+    },
+    {
+     "uk": "як це роблять ангели на небі.",
+     "en": "as the angels do in heaven.",
+     "proofs": [
+      {
+       "osis": "Ps.103.20-Ps.103.21",
+       "uk": "Пс 102:20–21"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 111,
+   "question": "Про що ми молимося в четвертому проханні?",
+   "answer": "У четвертому проханні, «Хліба нашого щоденного дай нам сьогодні», ми молимося, щоб із вільного Божого дару отримувати достатню частку благ цього життя і мати з ними Його благословення.",
+   "question_en": "What do we pray for in the fourth petition?",
+   "answer_en": "In the fourth petition, which is, Give us this day our daily bread, we pray that of God’s free gift we may receive a competent portion of the good things of this life, and enjoy his blessing with them.",
+   "same_as_wsc": 104,
+   "segments": [
+    {
+     "uk": "У четвертому проханні, «Хліба нашого щоденного дай нам сьогодні»,",
+     "en": "In the fourth petition, which is, Give us this day our daily bread,",
+     "proofs": [
+      {
+       "osis": "Matt.6.11",
+       "uk": "Мт 6:11"
+      }
+     ]
+    },
+    {
+     "uk": "ми молимося, щоб із вільного Божого дару отримувати достатню частку благ цього життя і мати з ними Його благословення.",
+     "en": "we pray that of God’s free gift we may receive a competent portion of the good things of this life, and enjoy his blessing with them.",
+     "proofs": [
+      {
+       "osis": "Prov.30.8",
+       "uk": "Пр 30:8"
+      },
+      {
+       "osis": "Gen.28.20",
+       "uk": "Бут 28:20"
+      },
+      {
+       "osis": "1Tim.4.4-1Tim.4.5",
+       "uk": "1 Тим 4:4–5"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 112,
+   "question": "Про що ми молимося в п’ятому проханні?",
+   "answer": "У п’ятому проханні, «І прости нам довги наші, як і ми прощаємо винуватцям нашим», ми молимося, щоб Бог заради Христа даром простив усі наші гріхи; ми тим сміливіше просимо про це, що Його благодать дає нам здатність від серця прощати іншим.",
+   "question_en": "What do we pray for in the fifth petition?",
+   "answer_en": "In the fifth petition, which is, And forgive us our debts, as we forgive our debtors, we pray that God, for Christ’s sake, would freely pardon all our sins; which we are the rather encouraged to ask, because by his grace we are enabled from the heart to forgive others.",
+   "same_as_wsc": 105,
+   "segments": [
+    {
+     "uk": "У п’ятому проханні, «І прости нам довги наші, як і ми прощаємо винуватцям нашим»,",
+     "en": "In the fifth petition, which is, And forgive us our debts as we forgive our debtors,",
+     "proofs": [
+      {
+       "osis": "Matt.6.12",
+       "uk": "Мт 6:12"
+      }
+     ]
+    },
+    {
+     "uk": "ми молимося, щоб Бог заради Христа даром простив усі наші гріхи;",
+     "en": "we pray that God, for Christ’s sake, would freely pardon all our sins",
+     "proofs": [
+      {
+       "osis": "Ps.51.1-Ps.51.2",
+       "uk": "Пс 50:3–4"
+      },
+      {
+       "osis": "Ps.51.7",
+       "uk": "Пс 50:9"
+      },
+      {
+       "osis": "Ps.51.9",
+       "uk": "Пс 50:11"
+      },
+      {
+       "osis": "Dan.9.17-Dan.9.19",
+       "uk": "Дан 9:17–19"
+      }
+     ]
+    },
+    {
+     "uk": "ми тим сміливіше просимо про це, що Його благодать дає нам здатність від серця прощати іншим.",
+     "en": "which we are the rather encouraged to ask because by his grace we are enabled from the heart to forgive others.",
+     "proofs": [
+      {
+       "osis": "Luke.11.4",
+       "uk": "Лк 11:4"
+      },
+      {
+       "osis": "Matt.18.35",
+       "uk": "Мт 18:35"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 113,
+   "question": "Про що ми молимося в шостому проханні?",
+   "answer": "У шостому проханні, «І не введи нас у випробовування, але визволи нас від лукавого», ми молимося, щоб Бог або вберіг нас від спокуси до гріха, або підтримав і визволив нас, коли нас спокушають.",
+   "question_en": "What do we pray for in the sixth petition?",
+   "answer_en": "In the sixth petition, which is, And lead us not into temptation, but deliver us from evil, we pray, that God would either keep us from being tempted to sin, or support and deliver us when we are tempted.",
+   "same_as_wsc": 106,
+   "segments": [
+    {
+     "uk": "У шостому проханні, «І не введи нас у випробовування, але визволи нас від лукавого»,",
+     "en": "In the sixth petition, which is, And lead us not into temptation but deliver us from evil,",
+     "proofs": [
+      {
+       "osis": "Matt.6.13",
+       "uk": "Мт 6:13"
+      }
+     ]
+    },
+    {
+     "uk": "ми молимося, щоб Бог або вберіг нас від спокуси до гріха,",
+     "en": "we pray that God would either keep us from being tempted to sin,",
+     "proofs": [
+      {
+       "osis": "Matt.26.41",
+       "uk": "Мт 26:41"
+      }
+     ]
+    },
+    {
+     "uk": "або підтримав і визволив нас, коли нас спокушають.",
+     "en": "or support and deliver us when we are tempted.",
+     "proofs": [
+      {
+       "osis": "2Cor.12.8",
+       "uk": "2 Кор 12:8"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "number": 114,
+   "question": "Чого навчає нас завершення молитви «Отче наш»?",
+   "answer": "Завершення молитви «Отче наш», «Бо Твоє є царство, і сила, і слава навіки. Амінь», навчає нас черпати сміливість у молитві лише від Бога і прославляти Його в наших молитвах, визнаючи за Ним царство, силу і славу; а на знак нашого бажання і впевненості, що нас почуто, ми кажемо: «Амінь».",
+   "question_en": "What doth the conclusion of the Lord’s prayer teach us?",
+   "answer_en": "The conclusion of the Lord’s Prayer, which is, For thine is the kingdom, and the power, and the glory, for ever, Amen. teacheth us to take our encouragement in prayer from God only, and in our prayers to praise him, ascribing kingdom, power, and glory to him; and, in testimony of our desire, and assurance to be heard, we say, Amen.",
+   "same_as_wsc": 107,
+   "segments": [
+    {
+     "uk": "Завершення молитви «Отче наш», «Бо Твоє є царство, і сила, і слава навіки. Амінь»,",
+     "en": "The conclusion of the Lord’s prayer, which is, For thine is the kingdom, and the power, and the glory, for ever, Amen,",
+     "proofs": [
+      {
+       "osis": "Matt.6.13",
+       "uk": "Мт 6:13"
+      }
+     ]
+    },
+    {
+     "uk": "навчає нас черпати сміливість у молитві лише від Бога",
+     "en": "teacheth us to take our encouragement in prayer from God only,",
+     "proofs": [
+      {
+       "osis": "Dan.9.4",
+       "uk": "Дан 9:4"
+      },
+      {
+       "osis": "Dan.9.7-Dan.9.9",
+       "uk": "Дан 9:7–9"
+      },
+      {
+       "osis": "Dan.9.16-Dan.9.19",
+       "uk": "Дан 9:16–19"
+      }
+     ]
+    },
+    {
+     "uk": "і прославляти Його в наших молитвах, визнаючи за Ним царство, силу і славу;",
+     "en": "and in our prayers to praise him, ascribing kingdom, power, and glory, to him.",
+     "proofs": [
+      {
+       "osis": "1Chr.29.10-1Chr.29.13",
+       "uk": "1 Хр 29:10–13"
+      }
+     ]
+    },
+    {
+     "uk": "а на знак нашого бажання і впевненості, що нас почуто, ми кажемо: «Амінь».",
+     "en": "And in testimony of our desire and assurance to be heard, we say, Amen.",
+     "proofs": [
+      {
+       "osis": "1Cor.14.16",
+       "uk": "1 Кор 14:16"
+      },
+      {
+       "osis": "Rev.22.20-Rev.22.21",
+       "uk": "Об 22:20–21"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
