@@ -3,6 +3,7 @@
  "note": "Unofficial. Plain-language summary of the Register of Damage for Ukraine (RD4U) forms for property and home claims by individuals. Every text is [Ukrainian, English].",
  "start": "2022-02-24",
  "portal": "https://diia.gov.ua/reparatsii-mizhnarodnyi-reiestr-zbytkiv",
+ "damage_report": "https://diia.gov.ua/services/poshkodzhene-majno",
  "forms": "https://rd4u.coe.int/uk/submit-a-claim",
  "legal_aid": "https://rd4u.coe.int/uk/free-legal-aid-system",
  "categories": {
@@ -326,6 +327,10 @@
   }
  ],
  "sources": [
+  [
+   "Повідомити про пошкоджене майно, Дія",
+   "https://diia.gov.ua/services/poshkodzhene-majno"
+  ],
   [
    "Форми та правила подання заяв, Реєстр збитків для України",
    "https://rd4u.coe.int/uk/submit-a-claim"
