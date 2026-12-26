@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Духовна війна / The Holy War</title>
+<meta name="description" content="Безкоштовна гра за книжкою Джона Буньяна: захисти місто Мансоул і його п’ять брам. Українською та англійською. A free game after John Bunyan: defend the town of Mansoul and its five gates.">
+<meta name="claude:search" content="A playable tower defense game after John Bunyan's allegory The Holy War, in dark pixel art. The player defends the town of Mansoul and its five gates through six battles, placing captains such as Credence, Patience and Good-Hope, catching traitors in the street and reading short story scenes with Bible verses. In English or Ukrainian (Духовна війна), on phones and computers. No voices.">
+<link rel="canonical" href="https://eku279.github.io/games/holy-war/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://eku279.github.io/games/holy-war/"><meta property="og:title" content="Духовна війна"><meta property="og:description" content="Гра за книжкою Джона Буньяна: захисти місто Мансоул і його п’ять брам. In Ukrainian and English.">
+<meta property="og:image" content="https://eku279.github.io/games/holy-war/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23a63428'/%3E%3Cpath d='M6 7h4v3h4V7h4v3h4V7h4v19H6z' fill='%23e9dcbc'/%3E%3Cpath d='M12 26v-7a4 4 0 0 1 8 0v7z' fill='%232b1a18'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:ital,wght@0,500;0,700;1,500&family=Jacquard+24&family=Ruslan+Display&display=swap" rel="stylesheet">
+<style>
+/* One evening palette in both themes: a dark plum page, parchment for words, the captains' heraldic colours for the cards. */
+:root{color-scheme:dark;--ink:#150f18;--ink2:#231a27;--line:#57485a;--vellum:#eadfc4;--dim:#b9ab96;--paper:#e9dcbc;--pen:#2b1a18;--gilt:#e3b54a;--madder:#a63428;
+--display:'Jacquard 24','Ruslan Display','Palatino Linotype',Georgia,serif;--body:'Alegreya Sans','Trebuchet MS',Verdana,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--ink);color:var(--vellum);font:500 17px/1.35 var(--body);overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+button:focus-visible,a:focus-visible,#cv:focus-visible{outline:3px solid var(--gilt);outline-offset:2px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#app{height:100dvh;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);justify-items:center}
+#stage{position:relative;align-self:center;overflow:hidden;touch-action:manipulation;user-select:none;-webkit-user-select:none;background:#000}
+#cv{display:block;width:100%;height:100%}
+#top{width:100%;display:flex;align-items:center;gap:12px;padding:4px 10px;min-height:48px}
+#bread{display:flex;align-items:center;gap:6px;font-weight:700;font-size:22px;font-variant-numeric:tabular-nums;min-width:74px}
+#bread canvas{width:28px;height:28px;image-rendering:pixelated}
+#prog{flex:1}#progt{font-size:15px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.track{height:8px;background:#0c080e;border:1px solid var(--line);position:relative}.track i{display:block;height:100%;background:var(--gilt);width:0}
+.sq{min-width:44px;height:44px;border:1px solid var(--line);background:var(--ink2);display:grid;place-items:center;font-weight:700;padding:0 8px}
+.sq:hover{border-color:var(--gilt)}
+#bar{width:100%;display:flex;justify-content:center;gap:5px;padding:6px 6px 10px}
+.card{flex:1 1 0;max-width:86px;min-height:78px;background:var(--ink2);border:1px solid var(--line);border-top:5px solid var(--c,#8a7248);position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;overflow:hidden}
+.card canvas{width:48px;height:52px;image-rendering:pixelated;margin-bottom:-4px}
+.card b{font-size:17px;line-height:1.25}.card small{position:absolute;left:5px;top:1px;font-size:13px;color:var(--dim)}
+.card.poor{opacity:.55}.card.on{background:#4a3a2a;border-color:var(--gilt);outline:2px solid var(--gilt)}
+.card u{position:absolute;inset:0;background:rgba(12,8,14,.78);transform-origin:top;transform:scaleY(0)}
+#pet{flex-grow:1.45;--c:#eadfc4;color:var(--pen);background:var(--paper);border-color:var(--paper)}#pet.poor{opacity:1;background:#6f6555;color:#1c1216}#pet span{font-size:13px;line-height:1.1;padding:0 2px 6px;text-align:center;font-weight:700;overflow-wrap:anywhere}
+#pet i{position:absolute;left:0;bottom:0;right:0;background:var(--gilt);height:0;opacity:.75}#pet span,#pet canvas{position:relative;z-index:1}
+#say{position:absolute;left:6px;right:6px;top:6px;background:rgba(21,15,24,.93);border:1px solid var(--line);padding:7px 11px;font-size:16px;line-height:1.28;pointer-events:none}
+#say b{color:var(--gilt)}
+#menu{position:absolute;background:var(--paper);color:var(--pen);padding:9px;width:176px;display:grid;gap:6px;font-size:16px;line-height:1.2}
+#menu button{background:var(--pen);color:var(--paper);min-height:44px;padding:4px 8px;font-weight:700}#menu button:disabled{opacity:.45;cursor:default}
+/* full panels */
+.ov{position:absolute;inset:0;display:flex;flex-direction:column}
+#title{justify-content:space-between;padding:7% 7% 4%;text-align:center;background:linear-gradient(rgba(21,15,24,.62),rgba(21,15,24,0) 40%,rgba(21,15,24,.1) 56%,rgba(21,15,24,.95) 82%)}
+h1,h2{font-family:var(--display);font-weight:400;margin:0;line-height:1;text-wrap:balance}
+#title h1{font-size:clamp(34px,15.4cqw,84px);color:#fff4d8;text-shadow:0 3px 0 #3a1a18}
+:lang(uk) h1,:lang(uk) h2,:lang(uk) .disp{letter-spacing:0}
+:lang(uk) #title h1{font-size:clamp(26px,9.8cqw,66px)}
+#stage{container-type:inline-size}
+#title p{margin:.5em auto 0;max-width:23em;text-shadow:0 1px 5px #000}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.btn{background:var(--ink2);border:1px solid var(--line);min-height:44px;padding:6px 14px;font-weight:700}.btn:hover{border-color:var(--gilt)}
+.btn.main{background:var(--madder);border-color:#d6705c;color:#fff4e0;font-size:21px;min-height:52px;padding:6px 30px}
+#story{cursor:pointer;justify-content:flex-end}
+#paper{background:var(--paper);color:var(--pen);margin:0 8px 8px;padding:13px 16px 12px;min-height:27%;display:flex;flex-direction:column;border-top:4px solid var(--madder)}
+#paper h2{font-size:27px;color:#8c2a20;margin-bottom:5px}:lang(uk) #paper h2{font-size:22px}
+#paper p{margin:0;font-size:18.5px;line-height:1.33}#paper.long p{font-size:17px;line-height:1.28}
+#paper .opts{display:grid;gap:7px;margin-top:9px}#paper .opts button{text-align:start;background:var(--pen);color:var(--paper);padding:8px 12px;min-height:46px;font-size:17px;line-height:1.25}#paper .opts button:hover{background:#4a2c26}
+#paper .foot{margin-top:auto;padding-top:9px;display:flex;justify-content:space-between;align-items:center}.foot button{min-height:44px;min-width:44px;font-weight:700;color:#8c2a20;text-decoration:underline;text-underline-offset:4px}
+cite{display:block;font-style:normal;font-weight:700;margin-top:6px}
+.sheet{background:rgba(21,15,24,.96);padding:18px 16px;overflow-y:auto;gap:12px}.sheet h2{font-size:38px;color:#fff4d8;text-align:center}:lang(uk) .sheet h2{font-size:29px}
+.sheet p{margin:0;text-align:center}.sheet>.row{margin-top:auto}
+.list{display:grid;gap:7px}.list button{display:flex;gap:12px;align-items:center;text-align:start;background:var(--ink2);border:1px solid var(--line);padding:9px 13px;min-height:50px;font-weight:700}.list button:disabled{opacity:.5;cursor:default}.list button span{color:var(--gilt);min-width:1em}
+.vs{background:var(--paper);color:var(--pen);padding:11px 14px;font-size:17px;line-height:1.35}
+.vs p{text-align:start}#res .vs{margin:4px 0}
+.links{display:grid;gap:8px}.links a{color:var(--vellum);background:var(--ink2);border:1px solid var(--line);padding:11px 14px;font-weight:700;text-underline-offset:4px}
+.fine{font-size:14px;color:var(--dim);line-height:1.35}
+#pausebox{justify-content:center}#pausebox .list button{justify-content:center}
+@media (max-height:640px) and (max-aspect-ratio:1/1){.card{min-height:66px}.card canvas{width:40px;height:43px}}
+/* wide screens: the field in the middle, orders on the left, captains on the right */
+@media (min-aspect-ratio:1/1){
+ #app{grid-template:minmax(0,1fr)/minmax(150px,240px) auto minmax(150px,240px);justify-content:center;gap:18px;padding:8px 14px}
+ #top{grid-column:1;grid-row:1;flex-direction:column;align-items:stretch;gap:9px;align-self:center;padding:0}#prog{flex:none}#bread{font-size:26px}#progt{white-space:normal}
+ #stage{grid-column:2;grid-row:1}
+ #bar{grid-column:3;grid-row:1;align-self:center;display:grid;grid-template-columns:repeat(2,minmax(0,92px));justify-content:start;padding:0;gap:8px}.card{max-width:none}
+ body.menu #app{grid-template-columns:auto}body.menu #stage{grid-column:1}
+}
+@media (min-aspect-ratio:1/1) and (max-height:480px){#app{gap:10px;padding:4px 8px}.card{min-height:58px}.card canvas{width:34px;height:37px}.sq{height:44px}#paper{min-height:0;padding:9px 13px}#paper p,#paper.long p{font-size:16px;line-height:1.24}#paper h2{font-size:22px}#title{padding:3% 7%}.btn.main{min-height:44px;font-size:18px}#title p{font-size:15px}}
+body.menu #top,body.menu #bar{display:none}
+#list{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+</head>
+<body class="menu">
+<main id="app">
+  <div id="top">
+    <div id="bread"><canvas width="9" height="9"></canvas><span id="breadn">0</span></div>
+    <div id="prog"><div id="progt"></div><div class="track"><i id="progi"></i></div></div>
+    <button class="sq" id="spd">1×</button>
+    <button class="sq" id="psb"></button>
+  </div>
+  <div id="stage">
+    <canvas id="cv" tabindex="0"></canvas>
+    <div id="say" role="status" hidden></div>
+    <div id="menu" hidden></div>
+    <section class="ov" id="title">
+      <div><h1 data-t="title">The Holy War</h1><p data-t="sub">The town of Mansoul has five gates. None of them can be forced from outside.</p></div>
+      <div style="display:grid;gap:10px">
+        <div class="row"><button class="btn main" id="go"></button></div>
+        <div class="row"><button class="btn" id="bat" data-t="battles">Battles</button><button class="btn" id="ver" data-t="verses">Verses</button><button class="btn" id="lng" data-t="other">Українською</button></div>
+        <div class="row"><button class="btn" id="dif"></button><button class="btn" id="snd"></button></div>
+        <p class="fine" data-t="after">After John Bunyan’s book of 1682</p>
+      </div>
+    </section>
+    <section class="ov" id="story" hidden><div id="paper"></div></section>
+    <section class="ov sheet" id="sheet" hidden></section>
+  </div>
+  <div id="bar"></div>
+</main>
+<!-- For the site's passage finder: the Bible verses in this game. -->
+<aside id="list" aria-label="Bible verses in this game">Romans 5:12, Romans 10:17, Ephesians 2:8, 1 Corinthians 10:12, Ephesians 6:16, Romans 8:37, Revelation 2:25</aside>
+<script src="text.js"></script>
+<script src="art.js"></script>
+<script src="game.js"></script>
+<script src="/next.js" data-page="holywar" defer></script>
+</body>
+</html>

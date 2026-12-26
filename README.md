@@ -23,6 +23,7 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 | `dopomoha` | What help am I entitled to: payments, subsidies and other help for people on low incomes (draft) |
 | `dorosle` | Adult life: a manual for Ukrainian university students, with a budget calculator, renting, first job, health and food (draft). Figures and ticks stay in the reader's own browser |
 | `books` | Bible picture books |
+| `games/holy-war` | Духовна війна / The Holy War, a tower defense game after John Bunyan’s book, in Ukrainian and English. `text.js` holds all the words, `art.js` the drawings, `game.js` the rules. No voices; the music was made with Gemini, the sounds are CC0 |
 | `odesa` | Guides to Odesa: for Chinese music students, for Ukrainians from other regions, and for English speakers from abroad |
 | `bible` | Find by Bible passage: everything on the site about a chapter |
 | `tools` | Scripts that GitHub runs every Monday |
@@ -35,6 +36,7 @@ After every change GitHub also runs the tests of `dokazy` and `dopomoha` (`.gith
 
 - `today` and `chapters` go through whole books of the Bible, so their English verses are from the Berean Standard Bible (public domain; the text is in `interpreter/bible`). The NASB may not be used there: its publisher allows up to 1,000 verses, but not a whole book.
 - `growing`, `workbook`, `pytannia` and `books` quote single passages from the NASB 1995. Keep the notice with the link to www.Lockman.org on those pages.
+- `games/holy-war` quotes seven single verses: Berean Standard Bible in English, Огієнко in Ukrainian. It never pictures Emmanuel, only his banners and people around him: keep it that way.
 - The `share.png` files (1200 × 630) are the pictures people see when someone shares a link.
 
 ## How the pages stay connected
