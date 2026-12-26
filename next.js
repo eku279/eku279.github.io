@@ -16,6 +16,7 @@ const NAME = {
   bible: ['/bible/', 'Знайти за уривком Біблії', 'Find by Bible passage'],
   today: ['/today/', 'Слово на сьогодні', 'Today’s reading'],
   chapters: ['/chapters/', 'Біблія, розділ за розділом', 'The Bible, chapter by chapter'],
+  sections: ['/sections/', 'Біблія, уривок за уривком', 'The Bible, passage by passage'],
   growing: ['/growing/', 'Рости у Христі', 'Growing in Christ'],
   workbook: ['/workbook/', 'Як читати уривок Біблії', 'How to read a Bible passage'],
   pytannia: ['/pytannia/', 'Розмова на кухні', 'Kitchen Talk', '餐桌上的真心话'],
@@ -42,6 +43,7 @@ const NAME = {
 const NEXT = {
   today: [['chapters', ...CHAPTERS], ['pytannia', ...ASK], ['library', 'Усі відео на Євангеліє від Івана', 'All videos and episodes on the Gospel of John', '', lib('book=43')], ['bible', ...FIND], ['koly', 'Якщо зараз важко: прості поради й слова, які можна сказати Богові', 'If life is hard right now: simple advice and words to pray, in Ukrainian']],
   chapters: [['today', ...JOHN], ['growing', '12 коротких уроків про віру в Ісуса', '12 short lessons about faith in Jesus'], ['workbook', 'Як самостійно розібрати уривок, крок за кроком', 'How to study a passage yourself, step by step'], ['bible', ...FIND]],
+  sections: [['today', ...JOHN], ['growing', '12 коротких уроків про віру в Ісуса', '12 short lessons about faith in Jesus'], ['workbook', 'Як самостійно розібрати уривок, крок за кроком', 'How to study a passage yourself, step by step'], ['bible', ...FIND]],
   growing: [['today', ...JOHN], ['bible', ...FIND], ['holywar', 'Захисти місто Мансоул і його п’ять брам. За книжкою Джона Буньяна', 'Defend the town of Mansoul and its five gates. After John Bunyan’s book'], ['koly', 'Якщо зараз важко: прості поради й слова, які можна сказати Богові', 'If life is hard right now: simple advice and words to pray, in Ukrainian'], ['church', 'Готові запити до ШІ, якщо ти ведеш групу або навчаєш інших', 'Ready-made AI prompts if you lead a group or teach others'], ['pilgrim', ...PILGRIM]],
   pilgrim: [['growing', '12 коротких уроків про віру в Ісуса', '12 short lessons about faith in Jesus'], ['pytannia', 'Мертві не воскресають? І ще 11 чесних запитань', 'Dead people don’t rise? And 11 more honest questions', '', '/pytannia/#risen'], ['bible', ...FIND]],
   workbook: [['growing', '12 коротких уроків для тих, хто щойно повірив', '12 short lessons for new believers'], ['today', ...JOHN], ['bible', ...FIND]],

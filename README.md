@@ -6,6 +6,7 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 |---|---|
 | `today` | Слово на сьогодні, a passage from John and prayers for each day |
 | `chapters` | Біблія, розділ за розділом: a short devotional on each chapter, added one book at a time. The texts are in `chapters/data`, one file per book; `index.json` is the menu. How they are written: `chapters/GUIDE.md`; `tools/chapters.py` builds them |
+| `sections` | Біблія, уривок за уривком: the same, but one devotional for each headed passage (where the NASB 1995 begins a new heading; only the verse numbers are taken from it). A passage that is one whole chapter links to `chapters`. Rules: `sections/GUIDE.md`; `tools/sections.py` builds them |
 | `pytannia` | Розмова на кухні, honest questions that keep people from believing, linked to the lessons. Ukrainian, English and a Chinese set for students (`#zh`) |
 | `growing` | Рости у Христі, 12 short lessons |
 | `workbook` | Як читати уривок Біблії, a workbook that teaches the six study steps of `growing` on three passages, with a blank sheet and a print version |
@@ -36,7 +37,7 @@ After every change GitHub also runs the tests of `dokazy` and `dopomoha` (`.gith
 
 ## Bible texts and pictures
 
-- `today` and `chapters` go through whole books of the Bible, so their English verses are from the Berean Standard Bible (public domain; the text is in `interpreter/bible`). The NASB may not be used there: its publisher allows up to 1,000 verses, but not a whole book.
+- `today`, `chapters` and `sections` go through whole books of the Bible, so their English verses are from the Berean Standard Bible (public domain; the text is in `interpreter/bible`). The NASB may not be used there: its publisher allows up to 1,000 verses, but not a whole book.
 - `growing`, `workbook`, `pytannia` and `books` quote single passages from the NASB 1995. Keep the notice with the link to www.Lockman.org on those pages.
 - `games/holy-war` quotes seven single verses: Berean Standard Bible in English, Огієнко in Ukrainian. It never pictures Emmanuel, only his banners and people around him: keep it that way.
 - The `share.png` files (1200 × 630) are the pictures people see when someone shares a link.
