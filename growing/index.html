@@ -357,7 +357,7 @@ function vlist(){view='verses';const x=TV[st.lang];app.innerHTML=`<div class="in
 let vg=null;
 function playV(i){const x=TV[st.lang],src=VG[st.lang][i],full=plain(src),pcs=src.split('|').map(s=>plain(s).trim()),bits=src.replace(/\|/g,'').split('*'),gaps=bits.filter((_,j)=>j%2);
  let step=V[i]&&V[i].n>0?2:0,k=0,bank=[],miss=0;const from=document.activeElement;
- vg=document.createElement('dialog');vg.className='vg';vg.setAttribute('aria-label',x.go+': '+vref(i));document.body.append(vg);
+ vg=document.createElement('dialog');vg.className='vg notranslate';vg.translate=false;vg.setAttribute('aria-label',x.go+': '+vref(i));document.body.append(vg);
  const el=s=>vg.querySelector(s),want=()=>step?gaps:pcs;
  const text=()=>step?bits.map((b,j)=>j%2?(j>>1)<k?`<mark>${b}</mark>`:`<u class="${(j>>1)==k?'now':''}"></u>`:b).join(''):pcs.slice(0,k).join(' ');
  const frame=(h,fin)=>{vg.classList.toggle('fin',!!fin);vg.innerHTML=`<div class="dh"><button data-g="x">${t().close}</button><div class="prog"><i style="width:${fin?100:(step+1)/3*100}%"></i></div><span>${fin?'':step+1+' / 3'}</span></div><div class="vb">${h}</div>`;el('h2').focus({preventScroll:true})};
