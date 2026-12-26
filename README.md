@@ -17,6 +17,7 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 | `church` | AI helper for churches |
 | `rezume` | Résumé helper for job seekers |
 | `dokazy` | Evidence folder: claims to the Register of Damage for Ukraine (draft, not checked by a lawyer) |
+| `dopomoha` | What help am I entitled to: payments, subsidies and other help for people on low incomes (draft) |
 | `books` | Bible picture books |
 | `odesa` | Guides to Odesa: for Chinese music students, for Ukrainians from other regions, and for English speakers from abroad |
 | `bible` | Find by Bible passage: everything on the site about a chapter |
@@ -33,8 +34,8 @@ Almost every page ends with `<script src="/next.js" data-page="..." defer></scri
 - **Bible chapters:** `<p data-verse="John 3:16" hidden></p>` turns into links to videos on that chapter.
 - **Bible passages:** `tools/passages.py` reads the references on every page and writes `bible/passages.json` for the passage page. Run it after adding lessons, or leave it to the Monday check.
 - **Words:** `glossary/glossary.json` is the one word list. After changing it, run `python3 tools/words.py`. That updates the glossary page, the table files and the interpreter's helper, and checks the words in Growing in Christ.
-- The résumé helper and the evidence folder promise to store nothing, so they don't load `next.js`: their links are in their own HTML, and `?l=en` opens them in English.
-- Those two and the Odesa guide link only to practical pages, not to Bible pages.
+- The résumé helper, the evidence folder and `dopomoha` promise to store nothing, so they don't load `next.js`: their links are in their own HTML, and `?l=en` opens them in English.
+- Those three and the Odesa guide link only to practical pages, not to Bible pages.
 
 The home page also describes the Channel Manager tool. Google's sign-in settings for that tool may point to this address, so keep that section and `privacy.html`.
 

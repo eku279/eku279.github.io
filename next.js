@@ -3,7 +3,7 @@
    2. Remembers the language the reader picked on one page (localStorage "site-lang": uk, en or zh), so the next page opens in it.
       Each page reads that key itself, before it draws.
    3. Fills <p data-verse="John 3:16" hidden></p> with links to videos on that chapter and to /bible/. bible/chapters.json is written by tools/connect.py.
-   Not on /rezume/ and /dokazy/: they promise to store nothing, so their links are in their own HTML and their language comes in the address (?l=en). */
+   Not on /rezume/, /dokazy/ and /dopomoha/: they promise to store nothing, so their links are in their own HTML and their language comes in the address (?l=en). */
 {
 const LIB = '/reformed-library/#lang=', lib = q => l => LIB + (l === 'uk' ? 'uk' : 'en') + '&' + q;
 const JOHN = ['Невеликий уривок з Євангелія від Івана й молитви на кожен день', 'A short passage from the Gospel of John and prayers for each day'];
@@ -26,6 +26,7 @@ const NAME = {
   chinese: ['/chinese/', 'Китайська з нуля', 'Chinese from zero'],
   rezume: ['/rezume/', 'Резюме разом', 'A résumé, together'],
   dokazy: ['/dokazy/', 'Папка доказів', 'Evidence folder'],
+  dopomoha: ['/dopomoha/', 'Яка допомога мені належить?', 'What help am I entitled to?'],
   students: ['/odesa/', '', '', '敖德萨音乐留学生指南'],
 };
 /* page: [where, Ukrainian, English, Chinese, another address]. A line shows only in the languages it has. */
@@ -35,7 +36,7 @@ const NEXT = {
   workbook: [['growing', '12 коротких уроків для тих, хто щойно повірив', '12 short lessons for new believers'], ['today', ...JOHN], ['bible', ...FIND]],
   pytannia: [['bible', ...FIND], ['library', 'Відео про те, хто такий Ісус', 'Videos on who Jesus is', '', lib('topic=christ')], ['catechism', 'Короткі відповіді про основи віри', 'Short answers about the basics of the faith'], ['students', '', '', '签证、住房、安全和学习'], ['glossary', '', '', '四百个教会常用词，中文、英文、乌克兰文对照']],
   koly: [ // Ukrainian only
-    ['pytannia', 'Якщо Бог є, чому йде війна? Ще 11 чесних запитань', '', '', '/pytannia/#war'], ['library', 'Відео про страждання', '', '', lib('topic=suffering')], ['dokazy', 'Якщо війна пошкодила чи забрала дім', 'If the war damaged or took your home'], ['rezume', 'Якщо потрібна робота', 'If you need work']],
+    ['pytannia', 'Якщо Бог є, чому йде війна? Ще 11 чесних запитань', '', '', '/pytannia/#war'], ['library', 'Відео про страждання', '', '', lib('topic=suffering')], ['dokazy', 'Якщо війна пошкодила чи забрала дім', 'If the war damaged or took your home'], ['dopomoha', 'Якщо не вистачає грошей на життя', 'If there isn’t enough to live on'], ['rezume', 'Якщо потрібна робота', 'If you need work']],
   catechism: [['bible', ...FIND], ['today', ...JOHN], ['church', 'Готові запити до ШІ для уроку, вікторини чи оголошення', 'Ready-made AI prompts for a lesson, a quiz or an announcement']],
   church: [['bible', ...FIND], ['interpreter', ...SERMON], ['growing', '12 коротких уроків для тих, хто щойно повірив', '12 short lessons for new believers'], ['rezume', 'Для людей у вашій церкві, які шукають роботу', 'For people in your church who are looking for work']],
   glossary: [['interpreter', ...SERMON], ['bible', ...FIND], ['growing', 'Короткі уроки, де пояснено 42 із цих слів', '42 of these words, explained inside short lessons', '', '/growing/#words'], ['chinese', 'Безкоштовний курс китайської', 'A free Chinese course'], ['pytannia', '', '', ASK[2]]],
@@ -58,7 +59,7 @@ if (!ONE.includes(page)) {
   document.addEventListener('click', e => {
     before = lang();
     const a = e.target.closest?.('a[href]');
-    if (a && a.origin === location.origin && /^\/(rezume|dokazy)\/$/.test(a.pathname)) a.search = before === 'uk' ? '' : '?l=en';
+    if (a && a.origin === location.origin && /^\/(rezume|dokazy|dopomoha)\/$/.test(a.pathname)) a.search = before === 'uk' ? '' : '?l=en';
     // Leaving for another page: take the language along. Ukrainian is the default, so it only counts if the browser is Ukrainian too.
     if (a && a.origin === location.origin && a.pathname !== location.pathname && (before !== 'uk' || /^(uk|ru)/i.test(navigator.language))) keep(before);
   }, true);
