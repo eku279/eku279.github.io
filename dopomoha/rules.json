@@ -425,6 +425,108 @@
      "https://dcz.gov.ua/"
     ]
    ]
+  },
+  {
+   "id": "funeral",
+   "tel": "0 800 503 753",
+   "name": [
+    "Гроші на похорон",
+    "Money for a funeral"
+   ],
+   "get": [
+    "За пенсіонера дають дві його місячні пенсії, за військового пенсіонера три, але не менше ніж 16 640 грн. За людину, яка офіційно працювала, 8 500 грн. За безробітного, який стояв на обліку, 6 485 грн. В інших випадках суму визначає громада.",
+    "For a pensioner, two of their monthly pensions; for a military pensioner, three, but no less than UAH 16,640. For someone officially employed, UAH 8,500. For someone registered as unemployed, UAH 6,485. In other cases the local community sets the amount."
+   ],
+   "who": [
+    "Для того, хто організував похорон, навіть якщо це друг чи сусід. Якщо похорон оплатила держава, цієї виплати не дають.",
+    "For whoever arranged the funeral, even a friend or a neighbour. It isn't paid if the state covered the funeral."
+   ],
+   "how": [
+    "Куди йти, залежить від того, ким була людина. Пенсіонер: будь-який сервісний центр Пенсійного фонду, строку немає. Працівник: його роботодавець. Безробітний: центр зайнятості, де він стояв на обліку. Усі інші: громада, де людина жила востаннє. До роботодавця, центру зайнятості чи громади треба звернутися впродовж 6 місяців. Візьміть свій паспорт, податковий номер, номер рахунку в банку (IBAN) і свідоцтво про смерть.",
+    "Where to go depends on who the person was. A pensioner: any Pension Fund service centre, with no deadline. An employee: their employer. Registered unemployed: the employment centre where they were registered. Everyone else: the community where the person last lived. Apply to the employer, employment centre or community within 6 months. Bring your passport, tax number, bank account number (IBAN) and the death certificate."
+   ],
+   "say": [
+    "У мене помер батько, він був пенсіонером. Як отримати допомогу на поховання і які документи взяти?",
+    "My father has died; he was a pensioner. How do I get the funeral assistance, and which documents do I bring?"
+   ],
+   "src": [
+    [
+     "Довідник безоплатної правничої допомоги",
+     "https://legalaid.wiki/index.php/%D0%94%D0%BE%D0%BF%D0%BE%D0%BC%D0%BE%D0%B3%D0%B0_%D0%BD%D0%B0_%D0%BF%D0%BE%D1%85%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8F"
+    ],
+    [
+     "Дебет-Кредит, за даними Пенсійного фонду",
+     "https://news.dtkt.ua/society/community/109290-dopomoga-na-poxovannia-pracivnika-u-2026-roci-perelik-neobxidnix-dokumentiv-ta-stroki-otrimannia"
+    ]
+   ]
+  },
+  {
+   "id": "survivor",
+   "tel": "0 800 503 753",
+   "name": [
+    "Пенсія після втрати годувальника",
+    "Survivor's pension"
+   ],
+   "get": [
+    "Щомісячна виплата. Одна людина отримує половину пенсії за віком, яка належала б померлому. Двоє й більше отримують її всю й ділять порівну.",
+    "A monthly payment. One person gets half of the old-age pension the deceased would have had. Two or more get all of it, split equally."
+   ],
+   "who": [
+    "Для дітей до 18 років і студентів денної форми до 23 років. Також для чоловіка, дружини чи батьків, якщо вони пенсійного віку або мають інвалідність, і для того з подружжя, хто не працює, бо доглядає дитину померлого до 8 років. Померлий мав мати достатній страховий стаж. Якщо стажу бракує, спитайте про державну соціальну допомогу.",
+    "For children under 18 and full-time students under 23. Also for a spouse or parents who are of pension age or have a disability, and for a spouse who doesn't work because they care for the deceased's child under 8. The deceased must have had enough insurance record. If not, ask about state social assistance."
+   ],
+   "how": [
+    "Подайте заяву в сервісному центрі Пенсійного фонду, на portal.pfu.gov.ua або через портал Дія. Зробіть це впродовж 12 місяців від дня смерті, щоб не втратити частину грошей.",
+    "Apply at a Pension Fund service centre, at portal.pfu.gov.ua or through the Diia portal. Do it within 12 months of the death so as not to lose part of the money."
+   ],
+   "say": [
+    "Помер мій чоловік, у нас двоє дітей. Чи належить дітям пенсія у зв'язку з втратою годувальника?",
+    "My husband has died and we have two children. Are the children entitled to a survivor's pension?"
+   ],
+   "src": [
+    [
+     "Головбух",
+     "https://buhplatforma.com.ua/news/121260-pensiia-u-zviazku-z-vtratoiu-goduvalnyka-komu-pryznachaiut-rozmir-vyplat-ta-dokumenty"
+    ],
+    [
+     "Судово-юридична газета",
+     "https://sud.ua/uk/news/ukraine/365939-pensiia-u-zviazku-z-vtratoiu-hoduvalnyka-khto-mozhe-oformyty-vyplaty-ta-skilky-mozhna-otrymaty"
+    ]
+   ]
+  },
+  {
+   "id": "fallen",
+   "tel": "0 800 213 103",
+   "name": [
+    "Виплата сім'ї загиблого військового",
+    "Payment to the family of a fallen soldier"
+   ],
+   "get": [
+    "15 000 000 грн на всю сім'ю. Три мільйони платять після рішення, решту щомісяця рівними частинами впродовж 80 місяців. Якщо запис про смерть зробили до 1 вересня 2025 року, решту платять 40 місяців. Окремо сім'ї призначають пенсію, і правила для неї інші, ніж для звичайної.",
+    "UAH 15,000,000 for the whole family. Three million is paid after the decision, the rest in equal monthly parts over 80 months. If the death was recorded before 1 September 2025, the rest is paid over 40 months. The family also gets a pension, with different rules from the ordinary one."
+   ],
+   "who": [
+    "Для дітей, чоловіка або дружини та батьків, порівну. Якщо військовий залишив особисте розпорядження, гроші ділять за ним, але неповнолітні діти й непрацездатні рідні мають обов'язкову частку. Якщо шлюб не був зареєстрований, потрібне рішення суду.",
+    "For children, the spouse and parents, in equal shares. If the soldier left a personal directive, the money is divided by it, but minor children and relatives unable to work keep a mandatory share. If the marriage wasn't registered, a court decision is needed."
+   ],
+   "how": [
+    "Зверніться до будь-якого районного ТЦК та СП. Якщо людина служила в Нацгвардії, СБУ чи іншій службі, зверніться до самої частини. Строк: три роки від дати, коли зробили запис про смерть. Відмовили або сім'я не може домовитися? Попросіть письмову відмову й зателефонуйте безоплатному юристові, номер нижче.",
+    "Go to any district recruitment and social support centre (ТЦК та СП). If the person served in the National Guard, the SBU or another service, go to the unit itself. Deadline: three years from the date the death was recorded. Refused, or the family can't agree? Ask for the refusal in writing and call a free lawyer on the number below."
+   ],
+   "say": [
+    "Мій чоловік загинув на війні. Допоможіть, будь ласка, розібратися з документами на виплату.",
+    "My husband was killed in the war. Please help me with the documents for the payment."
+   ],
+   "src": [
+    [
+     "Міністерство оборони",
+     "https://mod.gov.ua/news/viplata-odnorazovoyi-groshovoyi-dopomogi-u-razi-zagibeli-abo-smerti-vijskovosluzhbovczya-shho-potribno-znati"
+    ],
+    [
+     "УНІАН, правила з 1 вересня 2025 року",
+     "https://www.unian.ua/society/shchomisyachni-viplati-sim-yam-zagiblih-viyskovosluzhbovciv-z-1-veresnya-2025-roku-novi-pravila-13124208.html"
+    ]
+   ]
   }
  ]
 }

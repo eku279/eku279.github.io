@@ -85,17 +85,19 @@ header,footer{background:var(--head);color:var(--hink)}header a,footer a{color:i
 <script>
 {
 const R=JSON.parse(document.getElementById('rules').textContent),$=i=>document.getElementById(i);
-const en=()=>document.documentElement.dataset.lang==='en',T=(u,e)=>en()?e:u,P=a=>en()?a[1]:a[0];
+const en=()=>document.documentElement.dataset.lang==='en',T=(u,e)=>en()?e:u,P=a=>(en()?a[1]:a[0]).replace(/(\d) (?=\d{3}(?!\d))/g,'$1\u00a0').replace(/(\d) (?=грн)/g,'$1\u00a0');
 const S={fam:[],heat:'',job:'',hard:[]},C={a:1,k:0,d:0}; /* taps only; gone when the page is closed */
 const today=new Date(new Date().getTime()+72e5).toISOString().slice(0,10);
 const Q=[
-['fam',['Хто є у вашій сім\'ї? Можна вибрати кілька.','Who is in your family? You can choose several.'],[['preg','Вагітна','Someone pregnant'],['baby','Дитина до 1 року','Child under 1'],['tod','Дитина від 1 до 3 років','Child aged 1 to 3'],['school','Школярі','Schoolchildren'],['pens','Пенсіонер','Pensioner'],['dis','Людина з інвалідністю','Person with a disability'],['idp','Переселенці (ВПО)','Displaced people (IDPs)'],['none','Нікого з переліку','None of these']],1],
+['fam',['Хто є у вашій сім\'ї? Можна вибрати кілька.','Who is in your family? You can choose several.'],[['preg','Вагітна','Someone pregnant'],['baby','Дитина до 1 року','Child under 1'],['tod','Дитина від 1 до 3 років','Child aged 1 to 3'],['school','Школярі','Schoolchildren'],['pens','Пенсіонер','Pensioner'],['dis','Людина з інвалідністю','Person with a disability'],['idp','Переселенці (ВПО)','Displaced people (IDPs)'],['loss','Хтось із рідних помер','A close relative has died'],['fallen','Рідна людина загинула на військовій службі','A relative was killed in military service'],['none','Нікого з переліку','None of these']],1],
 ['heat',['Чим опалюєте житло?','How is your home heated?'],[['wood','Дровами, вугіллям або балонним газом','Firewood, coal or bottled gas'],['util','Батареї, газ або електрика','Radiators, mains gas or electricity']]],
 ['job',['Чи є в сім\'ї дорослі без роботи?','Are any adults in the family out of work?'],[['yes','Так','Yes'],['no','Ні','No']]],
 ['hard',['Що зараз найважче? Можна вибрати кілька.','What is hardest right now? You can choose several.'],[['food','Немає на що купити їжу','No money for food'],['bills','Борги за комунальні','Utility debts'],['meds','Дорогі ліки','Expensive medicines'],['law','Відмовили у виплаті, суд, виселення','Refused a payment, court, eviction']],1]
 ];
 function list(){const f=S.fam,h=S.hard,r=[];
  if(h.includes('food'))r.push('food');
+ const loss=f.includes('loss')||f.includes('fallen');
+ if(f.includes('fallen'))r.push('fallen');if(loss)r.push('funeral','survivor');
  if(S.heat==='wood')r.push('fuel');
  r.push('base');
  if(h.includes('bills')||S.heat)r.push('sub');
@@ -118,7 +120,7 @@ const calc=()=>`<div class="calc"><b>${T('Приблизно порахуйте 
 const card=c=>`<article class="card">${dead(c)}<h3>${P(c.name)}</h3><dl><dt>${T('Що можна отримати','What you can get')}</dt><dd>${P(c.get)}</dd><dt>${T('Для кого','Who it is for')}</dt><dd>${P(c.who)}</dd><dt>${T('Що зробити','What to do')}</dt><dd>${P(c.how)}</dd>${c.no?`<dt>${T('Через що відмовляють','Why people are refused')}</dt><dd>${P(c.no)}</dd>`:''}</dl>${c.calc?calc():''}${c.say?`<div class="say"><b>${T('Що сказати по телефону','What to say on the phone')}</b>${T('«','“')}${P(c.say)}${T('»','”')}</div>`:''}${c.tel?`<a class="call" href="${tel(c.tel)}">${c.tel}</a>`:''}${c.link?`<p><a href="${url(c.link[0])}">${T(c.link[1],c.link[2])}</a></p>`:''}<p class="src">${T('Джерело','Source')}: ${c.src.map(s=>`<a href="${s[1]}" target="_blank" rel="noopener noreferrer">${s[0]}</a>`).join(', ')}</p></article>`;
 function ask(){$('ask').innerHTML=Q.map(([k,t,o,m])=>`<div class="q" role="group" aria-labelledby="q_${k}"><b id="q_${k}">${P(t)}</b><div class="chips">${o.map(x=>`<button type="button" data-q="${k}" data-v="${x[0]}"${m?' data-m="1"':''} aria-pressed="${m?S[k].includes(x[0]):S[k]===x[0]}">${T(x[1],x[2])}</button>`).join('')}</div></div>`).join('')}
 function res(){const l=any()?list():[];
- $('res').innerHTML=l.length?`<h2 aria-live="polite">${T('Вам може підійти','This may fit you')}: ${l.length}</h2><p>${T('Чи належить вам допомога, вирішує установа. Подати заяву нічого не коштує, тож спробуйте, навіть якщо сумніваєтеся.','The office decides whether you are entitled. Applying costs nothing, so try even if you are unsure.')}</p>${l.map(card).join('')}<div class="nav"><button class="sec" type="button" id="pr">${T('Роздрукувати список','Print the list')}</button></div><p class="src">${T('Зручно, якщо допомагаєте сусідці чи людині без інтернету.','Useful if you are helping a neighbour or someone without internet.')}</p>`
+ $('res').innerHTML=l.length?`<h2 aria-live="polite">${T('Вам може підійти','This may fit you')}: ${l.length}</h2><p>${T('Чи належить вам допомога, вирішує установа. Подати заяву нічого не коштує, тож спробуйте, навіть якщо сумніваєтеся.','The office decides whether you are entitled. Applying costs nothing, so try even if you are unsure.')}</p>${S.fam.includes('loss')||S.fam.includes('fallen')?`<div class="say"><b>${T('Співчуваємо вашій втраті','We are sorry for your loss')}</b>${T('Не треба робити все сьогодні. Для виплат після смерті близької людини найкоротший строк шість місяців. Можна попросити когось піти з вами.','You don\'t have to do everything today. For payments after a death, the shortest deadline is six months. You can ask someone to go with you.')}</div>`:''}${l.map(card).join('')}<div class="nav"><button class="sec" type="button" id="pr">${T('Роздрукувати список','Print the list')}</button></div><p class="src">${T('Зручно, якщо допомагаєте сусідці чи людині без інтернету.','Useful if you are helping a neighbour or someone without internet.')}</p>`
  :`<p>${T('Дайте хоча б одну відповідь, і тут з\'явиться ваш список.','Give at least one answer and your list will appear here.')}</p>`}
 function lang(l){document.documentElement.lang=document.documentElement.dataset.lang=l;document.title=T('Яка допомога мені належить?','What help am I entitled to?');$('lang').textContent=en()?'Українська':'English';document.querySelectorAll('[data-p]').forEach(a=>a.href=url(a.dataset.p));ask();res()}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
@@ -129,7 +131,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  else if(b.id==='pr'){$('print').innerHTML=`<h1>${T('Яка допомога може належати','Help that may be available')}</h1><p>${T('Правила звірено 26 грудня 2026 року. Уточніть за телефоном.','Rules checked on 26 December 2026. Confirm by phone.')} 1545: ${T('урядова лінія, цілодобово','government line, day and night')}.</p>`+list().map(c=>`<div><h2>${P(c.name)}</h2>${dead(c)}<p>${P(c.get)}</p><p>${P(c.how)}</p>${c.no?`<p>${P(c.no)}</p>`:''}${c.tel?`<p><b>${T('Телефон','Phone')}: ${c.tel}</b></p>`:''}</div>`).join('');window.print()}
 });
 if((new Date(today)-new Date(R.checked))/864e5>62)$('old').hidden=false;
+if(location.hash==='#loss')S.fam=['loss'];
 lang(new URLSearchParams(location.search).get('l')==='en'?'en':'uk');
+if(location.hash==='#loss')$('res').scrollIntoView();
 }
 </script>
 </body>
