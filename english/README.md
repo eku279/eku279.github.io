@@ -17,7 +17,7 @@
 
 182 lessons in 45 units. Each unit ends with a Bible story retold at that level, a writing task, idioms and a culture note.
 
-The lessons were written by Claude (Anthropic), and Gemini reviewed A0 to B1, most of B2 and the start of C1 for mistakes in English and Ukrainian. Its review of the rest is still to come. No teacher or native-speaking editor has checked the whole course yet, so mistakes are possible. Corrections are welcome: open an issue, or edit the text files below.
+The lessons were written by Claude (Anthropic), and Gemini reviewed every level once for mistakes in English and Ukrainian; the real ones it found were corrected. No teacher or native-speaking editor has checked the whole course yet, so mistakes are possible. Corrections are welcome: open an issue, or edit the text files below.
 
 ## How it is built
 

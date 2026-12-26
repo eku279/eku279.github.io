@@ -42,7 +42,7 @@ W: 擅长|бути сильним у|to be good at
 W: 善于|добре вміти|to be good at (doing)
 W: 熟练|вправний|skilled
 W: 录取|зарахувати (до закладу)|to admit, to enrol
-W: 及格|скласти (іспит)|to pass (an exam)
+W: 及格|набрати прохідний бал|to get a passing mark
 W: 试卷|екзаменаційна робота|exam paper
 W: 题目|тема, завдання|topic, question
 W: 提问|ставити запитання|to ask a question
@@ -192,7 +192,7 @@ X: 恭喜|gōngxǐ|вітати|to congratulate
 X: 全力|quánlì|усіма силами|with all one's strength
 C: 职|耳 (вухо) + 只 (zhī, звук)|耳 (ear) + 只 (zhī, the sound)|Уже знайомий знак. Нові слова з ним: 辞职 «звільнитися», 职场 «робоче середовище».|A sign you know. New words with it: 辞职 "to resign," 职场 "workplace."
 C: 签|⺮ (бамбук) + 佥 (звук)|⺮ (bamboo) + 佥 (the sound)|Колись підпис ставили на бамбукових дощечках.|Signatures were once put on slips of bamboo.
-K: Залізна миска для рису|The iron rice bowl|铁饭碗 (tiěfànwǎn), «залізна миска для рису», — так звуть роботу, яку неможливо втратити: на державній службі або у великій державній компанії. Батьки часто радять саме її. А молодь у великих містах працює за графіком 996: з дев'ятої до дев'ятої шість днів на тиждень. 2021 року суд визнав такий графік незаконним. Дехто у відповідь обирає 躺平 (tǎngpíng), «лежати плиском»: не гнатися за кар'єрою.|铁饭碗 (tiěfànwǎn), "iron rice bowl," is a job you cannot lose, in the civil service or a big state company. Parents often recommend it. Young people in big cities may work 996 instead: from nine to nine, six days a week. In 2021 a court ruled that this schedule is illegal. In answer some choose 躺平 (tǎngpíng), "lying flat": not chasing a career.
+K: Залізна миска для рису|The iron rice bowl|铁饭碗 (tiěfànwǎn), «залізна миска для рису», — так звуть роботу, яку неможливо втратити: на державній службі або у великій державній компанії. Батьки часто радять саме її. А молодь у великих містах працює за графіком 996: з дев'ятої до дев'ятої шість днів на тиждень. 2021 року Верховний суд і міністерство праці Китаю оприлюднили типову справу, де такий графік названо грубим порушенням закону. Дехто у відповідь обирає 躺平 (tǎngpíng), «лежати плиском»: не гнатися за кар'єрою.|铁饭碗 (tiěfànwǎn), "iron rice bowl," is a job you cannot lose, in the civil service or a big state company. Parents often recommend it. Young people in big cities may work 996 instead: from nine to nine, six days a week. In 2021 China's Supreme Court and labour ministry published a model case that calls such a schedule a serious breach of the law. In answer some choose 躺平 (tǎngpíng), "lying flat": not chasing a career.
 S: 有志者事竟成|Хто має волю, той доведе справу до кінця.|Whoever has the will gets it done.|Наполегливість приводить до мети.|Where there is a will, there is a way.
 B: Proverbs 16:9|人心筹算自己的道路；惟耶和华指引他的脚步|Розум людини обдумує путь її, але кроки її наставляє Господь|A man's heart plans his course, but the LORD determines his steps
 F: ___签了合同，就不能随便改。|一旦|虽然,不仅|Щойно підпишеш договір, просто так його не зміниш.|Once you've signed the contract, you can't just change it.
@@ -266,7 +266,7 @@ W: 提升|підвищити|to raise, to promote
 W: 操作|працювати з (технікою)|to operate
 W: 录|записувати (звук, відео)|to record
 W: 录音|аудіозапис|recording
-W: 副|заступник; пара (окулярів)|deputy; pair (of glasses)
+W: 副|заступник; (лічильне) пара, комплект|deputy; (measure word) pair, set
 D: 小雨|主任，对不起，昨天的资料我发错了客户。|Перепрошую, пані завідувачко, вчора я надіслала матеріали не тому клієнтові.|I'm sorry, I sent yesterday's materials to the wrong client.
 D: 主任|怎么这么不小心？这件事处理了吗？|Як же так необачно? Ви вже це залагодили?|How could you be so careless? Has it been dealt with?
 D: 小雨|我立刻打电话道歉了，对方说没关系。|Я одразу зателефонувала й вибачилася. Там сказали, що нічого страшного.|I phoned at once to apologize. They said it was all right.
@@ -399,7 +399,7 @@ K: Хто де сидить|Who sits where|На офіційній нараді 
 S: 三个臭皮匠，顶个诸葛亮|Троє простих чоботарів варті одного Чжуґе Ляна.|Three humble cobblers equal one Zhuge Liang.|Разом думають краще, ніж поодинці. Чжуґе Лян — славетний мудрий стратег.|Several heads are better than one. Zhuge Liang was a famously wise strategist.
 B: Proverbs 15:22|不先商议，所谋无效；谋士众多，所谋乃成|Ламаються задуми з браку поради, при численності ж радників сповняться|Plans fail for lack of counsel, but with many advisers they succeed
 F: 灯还亮着，___有人在家。|可见|总之,从而|Світло ще горить, отже, хтось удома.|The light is still on, so clearly someone is at home.
-F: 大的、小的、新的，___我都喜欢。|总之|因而,从而|Великі, малі, нові — словом, мені всі подобаються.|Big, small, new: in short, I like them all.
+F: 唱歌、跳舞、画画，___，只要是艺术，她都喜欢。|总之|因而,从而|Спів, танці, малювання — словом, вона любить усе, що стосується мистецтва.|Singing, dancing, painting: in short, she likes anything to do with art.
 F: 学校改进了设备，___提高了教学质量。|从而|总之,然而|Школа оновила обладнання й так поліпшила навчання.|The school improved its equipment and so raised the quality of teaching.
 F: 对不起，我可以___你一下吗？|打断|否认,批准|Перепрошую, можна вас перебити?|Sorry, may I interrupt you?
 O: 双方 终于 达成 了 协议 。|Сторони нарешті дійшли згоди.|The two sides finally reached an agreement.

@@ -22,7 +22,7 @@ The same page holds a second guide, for Ukrainians moving to Odesa from other re
 
 ## Moving to Odesa
 
-The same page holds a third guide, for English speakers coming from abroad to live, work or volunteer: visas and permits, dual citizenship, the route, housing, money and tax, wartime safety, doctors, Ukrainian phrases. In English only. Switch at the top of the page. No second AI has reviewed this one yet.
+The same page holds a third guide, for English speakers coming from abroad to live, work or volunteer: visas and permits, dual citizenship, the route, housing, money and tax, wartime safety, doctors, Ukrainian phrases. In English only. Switch at the top of the page. Written with Claude and reviewed by Gemini; no lawyer has checked it.
 
 **https://eku279.github.io/odesa/en/**
 

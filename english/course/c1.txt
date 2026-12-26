@@ -467,9 +467,9 @@ idiom: to split the difference | зійтися посередині, поділ
 idiom: You can’t have your cake and eat it too | не можна мати все водночас | Free time or a big salary? You can’t have your cake and eat it too.
 === 3 | Dense writing | Стисле письмо
 
-== Nominalisation | Номіналізація: від дій до понять
+== Nominalization | Номіналізація: від дій до понять
 goal: Перетвориш дію на поняття, щоб писати стисло, і повернеш назад, щоб писати ясно.
-# Від дієслова до іменника
+# Від дієслова чи прикметника до іменника
 | Дія | Поняття |
 | *They **decided** quickly, and we were surprised.* | *Their quick **decision** surprised us.* |
 | *The city **grew** fast.* | *the rapid **growth** of the city* |
@@ -478,13 +478,13 @@ goal: Перетвориш дію на поняття, щоб писати ст�
 | *She was **absent**.* | *her **absence*** |
 Іменник дає змогу зробити цілу подію підметом і йти далі: *Prices rose sharply. **This rise** led to…* Так тримається зв’язність наукового тексту.
 # Коли це шкодить
-Забагато таких іменників ховають діяча й усипляють: *The implementation of the reduction of the use of paper was carried out.* Хто й що робив? Живіше: *The office used less paper.*
+Забагато таких іменників ховають діяча й присипляють читача: *The implementation of the reduction of the use of paper was carried out.* Хто й що робив? Живіше: *The office used less paper.*
 Перевірка: якщо в реченні *make, carry out, perform, conduct, give* + іменник дії, спробуй саме дієслово. *make a decision → decide; conduct an investigation → investigate.*
 # Слова-узагальнення
 Попередню думку підхоплюють *this approach, this trend, this claim, this issue, this shift, such a view*.
 + The failure of the talks came as no surprise. | Провал переговорів нікого не здивував.
 + His refusal to answer spoke for itself. | Його відмова відповідати промовляла сама за себе.
-x The government failed. This made people to lose trust. | The government’s failure led to a loss of trust. | Дві події в одному реченні.
+x The government failed. This made people lose trust. | The government’s failure led to a loss of trust. | Дві події в одному реченні.
 x We did an analyze. | We did an analysis. / We analyzed it. | Іменник: analysis, у множині analyses.
 x We made a discussion about it. | We discussed it. | Дієслово коротше й природніше.
 say: Наголос мандрує: *ANalyze → aNALysis, deCIDE → deCIsion, phoTOGraphy, PHOtograph, photoGRAPHic*. Вчи іменник одразу з наголосом.
@@ -506,7 +506,7 @@ d: Supervisor | Who broke it? | Хто його розбив?
 d: Student | The sentence doesn’t say. | У реченні не сказано.
 d: Supervisor | Why not? | Чому?
 d: Student | Because I wrote the sentence. And I broke the window. | Бо речення писав я. І вікно розбив теж я.
-d: Supervisor | Then nominalisation has done its job. | Тоді номіналізація своє зробила.
+d: Supervisor | Then nominalization has done its job. | Тоді номіналізація своє зробила.
 mc: The company expanded rapidly. This ___ required new staff. | expansion* | expand | expanding of
 mc: Найясніше: | The council investigated the fire.* | The council conducted the performance of an investigation. | An investigation of the fire’s occurrence was carried out by the council.
 mc: Her sudden ___ worried everyone. | disappearance* | disappear | disappeared
@@ -523,13 +523,13 @@ goal: Розплутаєш і побудуєш довгу іменну груп�
 *the **three** recently **discovered** **Greek** **manuscripts** **of the Gospel of John** **now held in Dublin***
 | Перед іменником | Головне слово | Після іменника |
 | артикль, число, оцінка, прислівник + третя форма, матеріал | ***manuscripts*** | *of…*, підрядне, *-ing*, третя форма |
-Читаючи, спершу знайди головне слово: воно стоїть перед першим *of, which, -ing* чи третьою формою.
+Читаючи, спершу знайди головне слово: воно стоїть перед першим *of* чи *which* або перед *-ing* чи третьою формою, які йдуть **після** іменника.
 # Порядок прикметників
 думка → розмір → вік → форма → колір → походження → матеріал → призначення
 *a **lovely little old rectangular green French silver whittling** knife* (жарт Марка Форсайта). На практиці вистачає двох-трьох: *a **beautiful old wooden** table*.
 # Ланцюжки іменників
 *a city council budget committee meeting*: читай з кінця. Це засідання комітету з бюджету міської ради. Більше трьох поспіль розривай прийменниками.
-# Дужки після іменника
+# Уточнення після іменника
 *the decision **to close** the school, the fact **that** he lied, the need **for** change, a rise **in** crime, a lack **of** water.*
 + The growing number of people living alone is a cause for concern. | Щораз більша кількість самотніх людей викликає занепокоєння.
 x a wooden old beautiful table | a beautiful old wooden table | Думка, вік, матеріал.
@@ -584,7 +584,7 @@ x This proves that all teenagers are lazy. | This suggests that some teenagers l
 x It may can be true. | It may be true. | Одне модальне.
 x According to me it seems… | It seems to me that… | According to — про інших.
 say: *Arguably* /ˈɑːrɡjuəbli/, *presumably* /prɪˈzuːməbli/. Обережні слова вимовляй спокійно, без вибачливої інтонації: це точність, а не невпевненість.
-v: arguably | мабуть, можна сказати | She’s arguably the best poet of her time.
+v: arguably | можна сміливо стверджувати, що | She’s arguably the best poet of her time.
 v: presumably | імовірно, певно | Presumably, he knows.
 v: indicate | вказувати | The data indicate a problem.
 v: imply | натякати, означати | What are you implying?
@@ -627,8 +627,8 @@ goal: Користуватимешся комою, тире, крапкою з �
 *Let’s eat, Grandma!* Їжмо, бабусю! *Let’s eat Grandma!* З’їжмо бабусю!
 *She likes cooking, her family and her dog.* Без першої коми вийде канібалізм.
 # Де українська ставить кому, а англійська ні
-перед *that*: *I know **that** he came.* Перед *because, if, when* посеред речення: *Call me **if** you’re late.* Перед уточнювальним *who / which / that*.
-# Де навпаки
+Перед *that*: *I know **that** he came.* Перед *because, if, when* посеред речення: *Call me **if** you’re late.* Перед уточнювальним *who / which / that*.
+# Де кома потрібна
 Після вступної частини: *After dinner, we left.* Між двома реченнями перед *and, but, so*: *I called, **but** he was out.* Перед останнім елементом списку (*Oxford comma*, звична в США): *red, white, **and** blue*. Після *However* на початку.
 # Апостроф
 *its* — «його», *it’s* — «воно є» або «воно має»; *the boys’ room* кількох хлопців.
@@ -649,7 +649,7 @@ v: clause | частина речення | The main clause comes first.
 v: ambiguous | двозначний | The sentence is ambiguous.
 v: pause | пауза; робити паузу | Pause after the comma.
 v: insert | вставити | Insert a comma here.
-d: Author | You changed one comma, and now my hero is dead. | Ви переставили одну кому, і тепер мій герой мертвий.
+d: Author | You moved one comma, and now my hero is dead. | Ви переставили одну кому, і тепер мій герой мертвий.
 d: Proofreader | Let me see. “Pardon impossible to execute.” There was no comma at all. | Дайте гляну. «Pardon impossible to execute». Там коми взагалі не було.
 d: Author | And where did you put it? | І куди ви її поставили?
 d: Proofreader | After “impossible.” | Після «impossible».
@@ -689,7 +689,7 @@ mc: Which word does Luke use about the events? | certainty* | probability | poss
 mc: What changes after the preface? | the style* | the author | the language
 write: Напиши вступ до невеликого дослідження (200–230 слів): тема, що вже відомо, на які джерела спираєшся, наскільки певні висновки. Ужий номіналізацію, обережні формули й принаймні одну крапку з комою.
 model: The disappearance of neighborhood bakeries from Ukrainian cities has attracted surprisingly little attention. Reports in the local press tend to present it as the inevitable result of competition from supermarkets; the reality would appear to be more complex. This study looks at eleven small bakeries that closed in Odesa between 2015 and 2021 and at three that survived. It draws on two kinds of sources: the owners’ account books, where these could be obtained, and interviews with nineteen former customers. Neither is without weaknesses. Account books record what was sold, not why, and memory is a notoriously generous witness. The analysis nevertheless suggests a pattern. In eight of the eleven cases, sales had remained relatively stable until the final year. What changed was not demand but the owner’s age and the absence of anyone willing to take over. The closure of a bakery may, in other words, be a family story rather than an economic one. Such a conclusion must remain tentative, given the small number of cases, and it cannot be assumed that other cities followed the same path. It does, however, raise a question that the supermarket theory overlooks: not who stopped buying the bread, but who stopped getting up at three in the morning to bake it.
-culture: Eats, shoots and leaves | Книжка Лінн Трасс *Eats, Shoots & Leaves* (2003) про пунктуацію стала бестселером. Назва з жарту: панда *eats shoots and leaves* (їсть пагони й листя), та з зайвою комою вона *eats, shoots and leaves*: їсть, стріляє і йде геть.
+culture: Eats, shoots and leaves | Книжка Лінн Трасс *Eats, Shoots & Leaves* (2003) про пунктуацію стала бестселером. Назва з жарту: панда *eats shoots and leaves* (їсть пагони й листя), а із зайвою комою вона *eats, shoots and leaves*: їсть, стріляє і йде геть.
 idiom: in a nutshell | коротко, в кількох словах | In a nutshell, we need more time.
 idiom: to put it mildly | м’яко кажучи | He was upset, to put it mildly.
 
@@ -700,8 +700,8 @@ goal: Добиратимеш слова, які справді ходять па
 # Чому strong rain неправильно
 Граматика дозволяє, вухо ні: дощ *heavy*, вітер *strong*, туман *thick*, мороз *hard*, морозиво *rich*. Сполучення вчимо цілими.
 | Українською | Англійською |
-| сильний курець | *a **heavy** smoker* |
-| міцний чай, рідкий чай | *strong tea, **weak** tea* |
+| завзятий курець | *a **heavy** smoker* |
+| міцний чай, слабкий чай | *strong tea, **weak** tea* |
 | глибокий сон | *a deep sleep*, але *a **sound** sleeper* |
 | груба помилка | *a **serious / glaring** mistake* |
 | гостра потреба | *an **urgent** need* |
@@ -744,7 +744,7 @@ mc: She was ___ disappointed. | bitterly* | highly | heavily
 mc: Don’t wake him. He’s ___ asleep. | fast* | quick | strong
 gap: Please ___ in mind that shops close early. | bear / keep
 gap: We need to ___ a decision by Friday. (дійти) | reach / make
-gap: The new evidence ___ light on the case. (пролили) | shed / sheds
+gap: The new evidence ___ light on the case. (пролили) | shed
 ord: I caught a glimpse of her in the crowd | Я побачив її мигцем у натовпі
 ord: This raises an interesting question | Це порушує цікаве питання
 
@@ -755,7 +755,7 @@ goal: Вибереш серед майже однакових слів саме 
 **Сила.** *annoyed < angry < furious; tired < exhausted; good < excellent*.
 **Стиль.** *kid — child — minor; ask — inquire; die — pass away — perish*.
 **Уживання.** *big mistake*, але *large amount*; *tall man*, але *high wall*; *close a shop*, але *shut up!*
-| Дієслова дивлення | Відтінок |
+| Як дивляться | Відтінок |
 | *look* | дивитися |
 | *watch* | стежити за рухом |
 | *stare* | витріщатися |
@@ -771,7 +771,7 @@ goal: Вибереш серед майже однакових слів саме 
 | *stagger* | хитатися |
 | *wander* | блукати |
 # Сильні прикметники
-До *furious, exhausted, freezing, huge, delicious* не додаємо *very*, а додаємо *absolutely, completely*: *absolutely furious*.
+До *furious, exhausted, freezing, huge, delicious* не додаємо *very*, а додаємо *absolutely*: *absolutely furious*. З *exhausted* кажуть і *completely*.
 + He glanced at his watch and strode out. | Він глянув на годинник і широким кроком вийшов.
 x You look skinny in that dress! (комплімент) | You look slim in that dress! | Skinny радше критика.
 x very freezing | absolutely freezing / very cold | Крайні слова з very не поєднуємо.
@@ -792,7 +792,7 @@ v: synonym | синонім | “Big” is a synonym of “large.”
 v: pass away | відійти у вічність | Her father passed away in May.
 d: Husband | I told your aunt she looked skinny. She left. | Я сказав твоїй тітці, що вона skinny. Вона пішла.
 d: Wife | Skinny? You should have said slim! | Skinny? Треба було сказати slim!
-d: Husband | The dictionary says both mean «худий». | У словнику обидва «худий».
+d: Husband | The dictionary gives “худий” for both. | У словнику обидва «худий».
 d: Wife | One is a flower, the other is a fence. | Одне квітка, друге паркан.
 d: Husband | And her new hat? I said it was “curious.” | А новий капелюшок? Я сказав, що він «curious».
 d: Wife | …I’ll call her. | …Я їй подзвоню.
@@ -803,14 +803,14 @@ mc: The baby was asleep, so I ___ out of the room. | tiptoed* | strode | stagger
 mc: It was ___ freezing. | absolutely* | very | a bit of
 mc: Похвала фігурі: | slim* | skinny | bony
 mc: They sat by the sea and ___ at the sunset. | gazed* | glared | peered angrily
-gap: a ___ building (високий) | tall / high
+gap: a ___ building (високий) | tall
 gap: He hurt his foot, and now he’s ___ (кульгає). | limping
 gap: She just ___ at the headline and turned the page. (кинула погляд) | glanced
 ord: We strolled along the river after dinner / After dinner we strolled along the river | Після вечері ми прогулялися вздовж річки
 ord: I was absolutely furious with him | Я був просто розлючений на нього
 
 == Connotation and tone | Забарвлення слова й тон
-goal: Почуєш, що слово натякає, і добереш таке, що каже саме потрібне.
+goal: Почуєш, на що натякає слово, і добереш саме те, яке потрібне.
 # Ті самі факти, інший погляд
 | Схвально | Нейтрально | Осудливо |
 | *thrifty* ощадливий | *careful with money* | *stingy* скупий |
@@ -881,9 +881,9 @@ goal: Приправиш мову усталеними парами слів, я
 | *black and white* | чорно-білий |
 Українською теж так: «сіль і хліб» не кажемо.
 # Чому саме такий порядок
-Коротше слово частіше йде першим (*salt and pepper*), допомагають алітерація (*part and parcel*) і рима (*wear and tear* зношення). Порядок інколи не збігається з нашим: *black and white*, *sooner or later*, *bread and butter*.
+Коротше слово частіше йде першим (*salt and pepper*), допомагають алітерація (*part and parcel*) і рима (*wear and tear* зношення). Порядок інколи не збігається з нашим: *supply and demand* попит і пропозиція, *dead or alive* живий чи мертвий.
 # Трійки
-*lock, stock and barrel* геть усе; *hook, line and sinker* повірити цілком; *ready, willing and able*.
+*lock, stock and barrel* геть усе; *hook, line and sinker* цілком (повірити, купитися); *ready, willing and able*.
 + They got home safe and sound. | Вони дісталися додому цілі й неушкоджені.
 + I’m sick and tired of excuses. | Я ситий по горло відмовками.
 x white and black movie | black and white movie | Порядок сталий.
@@ -922,7 +922,7 @@ ord: Mistakes are part and parcel of learning | Помилки — невідд�
 
 --- wrap
 read: Goodness and mercy | Добро та милість
-r: Hardly any poem has been translated into English as often as the twenty-third Psalm, and seldom do translators agree on every word. That is hardly surprising. Hebrew poetry is dense: the opening line consists of no more than four words, two of which are already a confession. *Yahweh ro‘i*, my shepherd.
+r: Hardly any poem has been translated into English as often as the twenty-third Psalm, and seldom do translators agree on every word. That is hardly surprising. Hebrew poetry is dense: the opening line consists of no more than four words, two of which are already a confession. *Yahweh ro‘i*, the Lord is my shepherd.
 r: Take the verb that most English Bibles render “follow” in the final verse: “Surely goodness and mercy shall follow me all the days of my life.” In English, to follow is a mild activity; ducklings follow. The Hebrew *radaph* is far stronger. Elsewhere it is regularly used of armies and enemies: to pursue, to chase, to hunt down. David, who knew what it was to be pursued, picks up the vocabulary of his worst years and hands it over to God’s kindness. It is goodness that is hot on his heels.
 r: Or consider the word translated “mercy.” *Hesed* has no real equivalent. “Loving-kindness” (a word invented by a sixteenth-century translator, Miles Coverdale), “steadfast love,” “loving devotion”: each sheds light on one side of it. It is the loyalty of someone who has made a promise and would sooner die than break it.
 r: There is one more pair to weigh. “You prepare a table before me in the presence of my enemies.” Not after they have gone, but while they are still glaring. The psalm offers peace, though not always quiet. And it ends neither in the green pastures nor in the valley, but at home: “I will dwell in the house of the Lord forever.”
@@ -943,12 +943,12 @@ mc: Who first used the word “loving-kindness”? | Miles Coverdale* | David | 
 mc: “Peace, though not always quiet” means that ___. | God gives peace even while enemies are near* | the psalm is noisy | David lived in a city
 write: Візьми одне українське слово, яке важко перекласти (наприклад, «затишок», «тужити», «свій»), і поясни його англомовному читачеві: словникове значення, відтінки, з чим сполучується, приклад із життя. 200–230 слів.
 model: Every language has a word it keeps in the kitchen, and in Ukrainian it is *zatyshok*. Dictionaries render it as “coziness” or “comfort,” and both are more or less right. Neither is good enough. “Comfort” can be bought: a comfortable hotel, a comfortable shoe. “Cozy” is what real estate agents say about an apartment in which you cannot stretch out your arms. *Zatyshok* is related to *tysha*, silence, and to a verb meaning “to grow calm.” Its oldest sense, still alive in weather forecasts and among fishermen, is a sheltered place where the wind does not reach. A bay can have it. So can a sentence, or a person. You do not say that a room is *zatyshok*; you say that someone has created it, usually with very little: a lamp instead of the ceiling light, a tablecloth, bread. In the winter of blackouts, my neighbor used to carry a single candle down to the shelter and put it on an upturned bucket. There were forty of us, two dogs and a baby. The wind outside was not a figure of speech. Nobody would have called that basement comfortable. But when she had lit the candle and moved over to make room on the bench, an old man took off his hat and said, to no one in particular, “Well, there it is. *Zatyshok*.” I have never found a better definition.
-culture: Goody two-shoes | Так іронічно звуть надто правильну людину. Вислів із дитячої книжки 1765 року про бідну дівчинку, яка нарешті отримала пару черевиків. Колись це була похвала, тепер *Don’t be such a goody two-shoes* — кпин. Забарвлення слів із часом змінюється.
+culture: Goody two-shoes | Так іронічно звуть надто правильну людину. Вислів із дитячої книжки 1765 року про бідну дівчинку, яка нарешті отримала пару черевиків. Колись це була похвала, тепер *Don’t be such a goody two-shoes* — насмішка. Забарвлення слів із часом змінюється.
 idiom: a wolf in sheep’s clothing | вовк в овечій шкурі | Be careful. He’s a wolf in sheep’s clothing.
 idiom: through thick and thin | і в радості, і в біді | She stood by me through thick and thin.
 === 5 | Academic and professional | Наука й робота
 
-== Summarising and paraphrasing | Стислий виклад і перефразування
+== Summarizing and paraphrasing | Стислий виклад і перефразування
 goal: Перекажеш чужу думку своїми словами: коротко, точно й чесно.
 # Три різні завдання
 | | Довжина | Що робимо |
@@ -994,7 +994,7 @@ mc: Kobylianska argues ___ education sets women free. | that* | about | on that
 mc: Найкраще перефразування «Many people distrust banks»: | Distrust of banks is widespread.* | Many persons distrust banking houses. | People hate money.
 mc: Copying without naming the source is ___. | plagiarism* | a paraphrase | a quotation
 gap: In ___ words, the plan failed. (інакше кажучи) | other
-gap: The article ___ that sleep is essential. (зазначає) | states / says
+gap: The article ___ that sleep is essential. (зазначає) | states / notes / points out / says
 gap: Can you ___ up the main points in one sentence? | sum
 ord: The author argues that silence can be a form of speech | Автор доводить, що мовчання може бути формою мовлення
 ord: The report states that crime has fallen | У звіті зазначено, що злочинність зменшилася
@@ -1016,7 +1016,7 @@ goal: Оціниш книжку, фільм чи статтю так, щоб ч�
 + I would recommend it to anyone who has ever lost a friend. | Я порадила б її кожному, хто колись утратив друга.
 + The ending left me cold. | Кінцівка мене не зачепила.
 x The film was very interesting and I liked it very much. | The film kept me guessing until the last scene. | Замість «цікаво» покажи, чим саме.
-x The book tells about a war. | The book is about a war. / The book tells the story of a war. | Tell about без додатка не вживають.
+x The book tells about a war. | The book is about a war. / The book tells the story of a war. | Після tell потрібен адресат: tell someone about something.
 x I advise you this book. | I recommend this book. | Recommend something.
 say: *Compelling* /kəmˈpɛlɪŋ/, *clichéd* /kliːˈʃeɪd/, *genre* /ˈʒɑːnrə/. Оцінку вимовляй спокійно: перебільшений захват переконує менше.
 v: review | рецензія, огляд | I read a review of the film.
@@ -1062,13 +1062,13 @@ goal: Домовишся про ціну, строки чи умови так, �
 Ніколи не віддавай задарма: *If you **ordered** 500, we **could** lower the price.* Умова першою, поступка другою, обидві в «м’якому» минулому.
 # Сказати «ні»
 *I’m afraid that’s not something we can offer. That would be difficult. We’re not in a position to…* Українське «ні, це неможливо» звучить англійською як зачинені двері.
-# Під словами
+# Що стоїть за словами
 *That’s an interesting proposal* може означати «навряд». *With all due respect…* перед незгодою. *Let me get back to you* «мені треба подумати».
 + Would you be willing to meet us halfway? | Чи готові ви піти нам назустріч?
 + That’s our final offer. | Це наша остання пропозиція.
 x Give us a discount! | Is there any room for flexibility on the price? | Наказ закриває розмову.
 x We will not do it. Impossible. | I’m afraid that would be difficult. | М’яка відмова лишає простір.
-x We agree the price. | We agree on the price. | Agree on something.
+x We agree the price. | We agree on the price. | Agree on something. У британській діловій мові трапляється й agree the price.
 say: У перемовинах найсильніший інструмент — пауза. Назви умову, замовкни й рахуй до п’яти. Люди часто самі заповнюють тишу поступкою.
 v: negotiate | вести перемовини | They negotiated for hours.
 v: willing to | готовий, згодний | Are you willing to help?
@@ -1083,7 +1083,7 @@ v: final offer | остання пропозиція | Is that your final offer?
 v: mutual | взаємний | It’s in our mutual interest.
 v: win-win | вигідний обом | It’s a win-win solution.
 v: bargain | торгуватися; вигідна покупка | We bargained over the price.
-d: Tenant | Ideally, we’d like to pay 500. | В ідеалі ми платили б 500.
+d: Tenant | Ideally, we’d like to pay 500. | В ідеалі ми хотіли б платити 500.
 d: Landlady | I was thinking of 600. | Я думала про 600.
 d: Tenant | What if we painted the kitchen and fixed the balcony door? | А якби ми пофарбували кухню й полагодили балконні двері?
 d: Landlady | In that case, I’d be willing to consider 550. | Тоді я готова розглянути 550.
@@ -1115,7 +1115,7 @@ goal: Проведеш нараду вчасно, даси слово всім �
 | дії | *So, Marta will … by Friday. Is everyone happy with that?* |
 | кінець | *Any other business? Thank you. Let’s wrap up.* |
 # Протокол
-*minutes* (лише множина) — протокол: хто був, що вирішили, хто, що й до якого числа робить (*action points*).
+*minutes* (лише множина) — протокол: хто був, що вирішили, хто, що й до якого числа робить (*action items*).
 # Людина, яка мовчить
 Добрий голова помічає тихих: *Olia, you’ve worked on this most. Is there anything we’re missing?* Одне таке запитання часто рятує рішення.
 + Let’s park that and come back to it later. | Відкладімо це й повернімося пізніше.
@@ -1129,7 +1129,7 @@ v: minutes | протокол | Please send me the minutes.
 v: item | пункт; річ | Let’s move to the next item.
 v: off track | не за темою, убік | We’re getting off track.
 v: wrap up | завершувати | Let’s wrap up.
-v: action point | завдання за підсумками наради | There are three action points.
+v: action item | завдання за підсумками наради | There are three action items.
 v: abstain | утриматися (на голосуванні) | Two people abstained.
 v: unanimous | одностайний | The decision was unanimous.
 v: assign | доручити | She assigned me a task.
@@ -1140,7 +1140,7 @@ v: follow up on | повернутися до, простежити | I’ll fol
 d: Chair | Shall we get started? Item one: the leaking roof. | Почнімо? Пункт перший: дах протікає.
 d: Ihor | Speaking of roofs, my neighbor’s goat… | До речі про дахи, коза мого сусіда…
 d: Chair | Thank you, Ihor. Could we park the goat for now? | Дякую, Ігоре. Відкладімо поки козу?
-d: Marta | We have two offers for the roof. | Маємо дві пропозиції щодо даху.
+d: Marta | We have two quotes for the roof. | Маємо дві пропозиції щодо даху.
 d: Chair | Just to be clear, both include materials? | Уточню: в обох матеріали враховано?
 d: Marta | Only the second one. | Лише в другій.
 d: Chair | All those in favor of the second? Unanimous. Any other business? | Хто за другу? Одностайно. Є ще щось?
@@ -1159,8 +1159,8 @@ ord: Could we come back to that later | Можна повернутися до �
 read: The council that kept the door open | Рада, яка не зачинила дверей
 r: The question before the assembly in Jerusalem, around the year 49, could hardly have been more serious. Non-Jews were coming to faith in Jesus by the hundreds. Were they to be circumcised and required to keep the whole law of Moses, or not? Some believers insisted that they must. In Antioch the dispute had grown so sharp that Paul and Barnabas were sent to have it settled.
 r: The minutes of that meeting, as summarized in Acts 15, make instructive reading. First, everyone was heard: there was “much discussion.” Then Peter took the floor. He did not argue from theory but from what he had witnessed: God had given these people his Spirit, making no distinction. “Why, then, do you test God by placing on their necks a yoke that neither we nor our fathers have been able to bear? We believe it is through the grace of our Lord Jesus that we are saved, just as they are.”
-r: The whole assembly fell silent. Paul and Barnabas reported on what God had done. Finally James, who appears to have been in the chair, drew the threads together. He quoted the prophets, stated the principle, and proposed a resolution: “We should not make it difficult for the Gentiles who are turning to God.”
-r: On the heart of the matter there was no compromise: grace, and nothing added to it. On the matters of daily life that might wound Jewish consciences, the new believers were asked to show consideration. The decision was put in writing, and trusted men were assigned to deliver it in person. When the letter was read aloud in Antioch, the people were glad. Not every meeting ends that way.
+r: The whole assembly fell silent. Paul and Barnabas reported on what God had done. Finally James, who appears to have been chairing the meeting, drew the threads together. He quoted the prophets, stated the principle, and proposed a resolution: “We should not make it difficult for the Gentiles who are turning to God.”
+r: On the heart of the matter there was no compromise: grace, and nothing added to it. The new believers were told to keep away from sexual immorality and, in matters of food that might wound Jewish consciences, to show consideration. The decision was put in writing, and trusted men were assigned to deliver it in person. When the letter was read aloud in Antioch, the people were glad. Not every meeting ends that way.
 v: assembly | зібрання | The assembly fell silent.
 v: dispute | суперечка | The dispute was settled.
 v: settle | залагодити; оселитися | They settled the argument.
@@ -1177,10 +1177,10 @@ mc: What was Peter’s argument based on? | what he had seen God do* | a legal d
 mc: What was not open to compromise? | salvation by grace alone* | the date of the meeting | the choice of messengers
 mc: “Drew the threads together” means that James ___. | summed up and connected the arguments* | repaired a coat | ended the friendship
 write: Напиши протокол або стислий виклад реальної чи вигаданої зустрічі (200–230 слів): тема, головні думки сторін, рішення, завдання з іменами й датами. Без дослівних цитат, лише перефразування.
-model: Residents’ meeting, 14 Uspenska Street, March 9. Present: eleven residents; Ms. Bila in the chair. 1. Heating. Ms. Bila reported that the boiler had failed three times since January. According to the engineer, a further repair would cost 9,000 hryvnias and might last one winter at most, whereas a replacement would cost 70,000. Mr. Orlyk argued in favor of repairing it, pointing out that several residents are pensioners. Ms. Shvets acknowledged the difficulty but maintained that repeated repairs would prove more expensive in the long run. After some discussion, Mr. Orlyk proposed a compromise: that the boiler be replaced and that payment be spread over twelve months, with a reduced share for the three oldest residents. The proposal was accepted; nine voted in favor, none against, and two abstained. 2. The piano. Ms. Tkach asked whether anyone objected to her son’s practicing after nine. It emerged that everyone did. It was also acknowledged that he has improved. It was agreed that he would play until eight on weekdays and give a small concert in the yard in May. Action points: Ms. Bila to obtain two written offers by March 20; Mr. Orlyk to draw up a payment plan by March 25; Ms. Tkach to buy a rug. The meeting closed at 8:15 p.m.
+model: Residents’ meeting, 14 Uspenska Street, March 9. Present: eleven residents; Ms. Bila presiding. 1. Heating. Ms. Bila reported that the boiler had failed three times since January. According to the engineer, a further repair would cost 9,000 hryvnias and might last one winter at most, whereas a replacement would cost 70,000. Mr. Orlyk argued in favor of repairing it, pointing out that several residents are retirees. Ms. Shvets acknowledged the difficulty but maintained that repeated repairs would prove more expensive in the long run. After some discussion, Mr. Orlyk proposed a compromise: that the boiler be replaced and that payment be spread over twelve months, with a reduced share for the three oldest residents. The proposal was accepted; nine voted in favor, none against, and two abstained. 2. The piano. Ms. Tkach asked whether anyone objected to her son’s practicing after nine. It emerged that everyone did. It was also acknowledged that he had improved. It was agreed that he would play until eight on weekdays and give a small concert in the yard in May. Action items: Ms. Bila to obtain two written quotes by March 20; Mr. Orlyk to draw up a payment plan by March 25; Ms. Tkach to buy a rug. The meeting closed at 8:15 p.m.
 culture: Robert’s Rules of Order | У США збори парафій, клубів і рад часто ведуть за *Robert’s Rules of Order* (1876). Їх написав армійський інженер Генрі Мартин Роберт після того, як його попросили провести збори в церкві, а він не знав як, і все пішло шкереберть.
 idiom: to be on the same page | розуміти одне одного, мати спільне бачення | Before we start, let’s make sure we’re on the same page.
-idiom: Too many cooks spoil the broth | де багато господарів, там мало толку | Let two people decide. Too many cooks spoil the broth.
+idiom: Too many cooks spoil the broth | де багато господарів, там мало ладу | Let two people decide. Too many cooks spoil the broth.
 
 === 6 | Understanding everything | Розуміємо все
 
@@ -1189,7 +1189,7 @@ goal: Пристосуєш вухо до британської, шотланд�
 # Одна мова, багато голосів
 | Слово | США | Південь Англії | Що відбувається |
 | *car, park* | /kɑːr/ | /kɑː/ | *r* зникає не перед голосним |
-| *water* | /ˈwɑːt̬ər/ ≈ «вадер» | /ˈwɔːtə/ | американське коротке /d/ |
+| *water* | /ˈwɑːt̬ər/ ≈ «вадер» | /ˈwɔːtə/ | американське t тут дуже коротке, близьке до «д» |
 | *dance, bath* | /æ/ | /ɑː/ | довге «а» на півдні Англії |
 | *hot, stop* | /ɑː/ | /ɒ/ | коротке округле «о» |
 | *new, Tuesday* | /nuː/ | /njuː/ | британці зберігають /j/ |
@@ -1217,7 +1217,7 @@ v: G’day | добрий день (австрал.) | G’day, mate!
 v: mate | друже (брит., австрал.) | Thanks, mate.
 v: slang | сленг | I don’t understand teenage slang.
 d: Passenger | Excuse me, does this train go to Glasgow? | Перепрошую, цей поїзд іде до Глазго?
-d: Scotsman | Aye, hen, it does. Ye cannae miss it. | Aye, hen, it does. Ye cannae miss it.
+d: Scotsman | Aye, hen, it does. Ye cannae miss it. | Ага, курочко, іде. Не проґавиш.
 d: Passenger | Sorry, I’m still getting used to the accent. Did you call me a hen? | Вибачте, я ще звикаю до акценту. Ви назвали мене куркою?
 d: Scotsman | It means “dear.” | Це значить «люба».
 d: Passenger | And “cannae”? | А «cannae»?
@@ -1234,7 +1234,7 @@ gap: I couldn’t ___ his accent. Was he from Wales? | place
 ord: I am still getting used to the accent | Я ще звикаю до цього акценту
 ord: Everyone speaks with some kind of accent | Кожен говорить з якимось акцентом
 
-== Irony, understatement, humour | Іронія, применшення, гумор
+== Irony, understatement, humor | Іронія, применшення, гумор
 goal: Почуєш, коли людина каже одне, а має на увазі інше.
 # Три інструменти
 **Іронія**: кажемо протилежне. Злива, а сусід: *Lovely weather!*
@@ -1319,7 +1319,7 @@ v: reluctant | неохочий | He was reluctant to answer.
 v: silence | тиша, мовчання | Silence filled the room.
 v: unspoken | невисловлений | It was an unspoken rule.
 v: suggestive of | той, що нагадує про | The smell was suggestive of the sea.
-v: presuppose | передбачати як дане | The question presupposes that he’s guilty.
+v: presuppose | неявно припускати | The question presupposes that he’s guilty.
 d: Mother | So you had dinner alone last night? | То ти вчора вечеряв сам?
 d: Son | Yes. Why? | Так. А що?
 d: Mother | There are two plates in the sink. | У мийці дві тарілки.
@@ -1333,7 +1333,7 @@ mc: “When did you stop cheating?” presupposes that ___. | you used to cheat*
 mc: “He admitted that he had been there” suggests ___. | he hadn’t wanted to say so* | he was proud of it | he wasn’t there
 gap: What are you ___? Do you think I stole it? (натякаєш) | implying / suggesting
 gap: Read between the ___: she wants to leave. | lines
-gap: What can we ___ from these facts? | infer / conclude
+gap: What can we ___ from these facts? (зробити висновок) | infer / conclude / deduce
 ord: What are you trying to imply | На що ти намагаєшся натякнути?
 ord: She was reluctant to answer my question | Вона неохоче відповідала на моє запитання
 
@@ -1343,7 +1343,7 @@ goal: Розпізнаєш образи, які прийшли зі стадіо
 | Ідіома | Значення | Звідки |
 | *the ball is in your court* | твій хід | теніс |
 | *throw in the towel* | здатися | бокс |
-| *move the goalposts* | міняти правила на ходу | футбол |
+| *move the goalposts* | міняти правила на ходу | спорт |
 | *a level playing field* | рівні умови | командні ігри |
 | *touch base* | коротко зв’язатися | бейсбол |
 | *out of left field* | ні сіло ні впало | бейсбол |
@@ -1351,7 +1351,7 @@ goal: Розпізнаєш образи, які прийшли зі стадіо
 | *all hands on deck* | усі до роботи |
 | *learn the ropes* | увійти в курс справи |
 | *in deep water* | у халепі |
-| *plain sailing* / амер. *smooth sailing* | як по маслу |
+| *smooth sailing* (амер.) / *plain sailing* (брит.) | як по маслу |
 | *to run a tight ship* | тримати лад |
 | *in the same boat* | в однаковому становищі |
 # Зі сцени
@@ -1401,7 +1401,7 @@ r: King David had taken another man’s wife, Bathsheba, and when she was found 
 r: So the Lord sent Nathan, and Nathan told a story. There were two men in a certain city, one rich, the other poor. The rich man had flocks and herds in abundance. The poor man had nothing but one little ewe lamb, which he had bought, and raised, and which used to eat from his plate, drink from his cup and sleep in his arms. It was like a daughter to him. One day a traveler came to the rich man, who, unwilling to take a sheep of his own, took the poor man’s lamb and had it prepared for his guest.
 r: David, once a shepherd himself, burned with anger. He missed the subtext entirely. “As surely as the Lord lives, the man who did this deserves to die! He must pay for that lamb four times over, because he had no pity.”
 r: Two words in Hebrew, four in English: “You are the man.”
-r: He could have thrown the prophet in prison. Instead he said, “I have sinned against the Lord.” Nathan had not hinted at judgment only; he also brought the news David least deserved: “The Lord has taken away your sin.” What a king could not infer, he had to be told; and what no king could earn, he was given.
+r: He could have thrown the prophet in prison. Instead he said, “I have sinned against the Lord.” Judgment was not Nathan’s last word, though: once David had confessed, he also brought the news David least deserved: “The Lord has taken away your sin.” What a king could not infer, he had to be told; and what no king could earn, he was given.
 v: decent | пристойний, порядний | He’s a decent man.
 v: chilling | моторошний | It was a chilling silence.
 v: flock | отара; зграя | The flock followed the shepherd.
@@ -1417,8 +1417,8 @@ mc: Why did Nathan begin with a story? | So that David would judge the act befor
 mc: Which line is described as an understatement? | “The thing that David had done displeased the Lord.”* | “You are the man.” | “I have sinned.”
 mc: Who does the poor man in the story stand for? | Uriah* | Nathan | the traveler
 mc: What did David fail to infer? | that the story was about him* | that the lamb was small | that Nathan was a prophet
-write: Напиши коротке оповідання (200–230 слів), у якому головне не сказано прямо: читач має сам здогадатися, що сталося або що відчувають герої. Покажи це через деталі, мовчання й вибір слів.
-model: The fourth chair. Every evening Vasyl laid the table for four. He put the blue cup by the window, where the light was good for reading, and turned its handle to the left. “We’re three now, Dad,” said Olenka on the first of September, quite gently. “So we are,” said Vasyl, and put the cup back on the shelf. The next day it was by the window again. In October the school sent a letter about the parent-teacher night. It was addressed to Mr. and Mrs. Hrytsak. He read it twice, folded it along the same lines and used it to stop the kitchen door from banging. In November Olenka came home late, and there was soup, too salty, and a note: “Eat. I’m at the hospital garden, watering.” It had been raining all day. She put on her boots. He was standing by the fence with an empty can, looking up at the third floor, second window from the right. Somebody had put a plant there. “They’ve changed the curtains,” he said. She took the can out of his hand. They walked home without talking much, and she told him about a boy in her class who wrote with his left hand. “Does he?” said Vasyl. That evening it was Olenka who laid the table. She put out four cups, and turned the handle of the blue one to the left.
+write: Напиши коротке оповідання (200–240 слів), у якому головне не сказано прямо: читач має сам здогадатися, що сталося або що відчувають герої. Покажи це через деталі, мовчання й вибір слів.
+model: The fourth chair. Every evening Vasyl set the table for four. He put the blue cup by the window, where the light was good for reading, and turned its handle to the left. “We’re three now, Dad,” said Olenka on the first of September, quite gently. “So we are,” said Vasyl, and put the cup back on the shelf. The next day it was by the window again. In October the school sent a letter about the parent-teacher night. It was addressed to Mr. and Mrs. Hrytsak. He read it twice, folded it along the same lines and used it to stop the kitchen door from banging. In November Olenka came home late, and there was soup, too salty, and a note: “Eat. I’m at the hospital garden, watering.” It had been raining all day. She put on her boots. He was standing by the fence with an empty can, looking up at the third floor, second window from the right. Somebody had put a plant there. “They’ve changed the curtains,” he said. She took the can out of his hand. They walked home without talking much, and she told him about a boy in her class who wrote with his left hand. “Does he?” said Vasyl. That evening it was Olenka who set the table. She put out four cups, and turned the handle of the blue one to the left.
 culture: The Hemingway iceberg | Ернест Гемінгвей порівнював прозу з айсбергом: над водою лише восьма частина. Якщо письменник добре знає те, про що пише, він може багато чого не казати, і читач відчує це так само сильно, ніби його названо.
 idiom: The writing is on the wall | усе йде до поганого кінця, знаки очевидні (з Даниїла 5) | Sales are falling. The writing is on the wall.
 idiom: to hit the nail on the head | влучити в саму точку | That’s exactly it! You’ve hit the nail on the head.
@@ -1445,7 +1445,7 @@ goal: Зв’яжеш усну мову так, як це роблять нос�
 + It’s a small apartment. Mind you, the rent is low. | Квартирка мала. Щоправда, й оренда невисока.
 + He’s late, or rather, he’s not coming. | Він спізнюється, чи радше взагалі не прийде.
 x Actual problems of today | Current problems of today | Actual — справжній, а не актуальний.
-x By the way, let’s begin our meeting. (основна тема) | Right, let’s begin. | By the way вводить побічне.
+x By the way, let’s begin our meeting. (основна тема) | All right, let’s begin. | By the way вводить побічне.
 x At the end, he was right after all the arguments. | He was right after all. | After all наприкінці: «таки».
 say: Маркер на початку відокремлюємо: *Well, | actually, | I’m not SURE.* *You know* і *I mean* промовляємо швидко й тихо: /jə ˈnoʊ/, /ə ˈmiːn/.
 v: anyway | хай там як, у кожному разі | Anyway, let’s move on.
@@ -1460,9 +1460,9 @@ v: to be honest | щиро кажучи | To be honest, I forgot.
 v: all in all | загалом | All in all, it was a good day.
 v: actually | власне, насправді | Actually, it’s my birthday today.
 v: how shall I put it | як би це сказати | He’s, how shall I put it, unusual.
-d: Grandma | Your grandfather was, how shall I put it, a careful driver. | Твій дід був, як би це сказати, обережний водій.
+d: Grandma | Your grandfather was, how shall I put it, a careful driver. | Твій дід був, як би це сказати, обережним водієм.
 d: Grandson | Slow, you mean? | Тобто повільний?
-d: Grandma | Well, a man on a donkey once overtook us. Mind you, it was a young donkey. | Ну, якось нас обігнав чоловік на віслюку. Щоправда, віслюк був молодий.
+d: Grandma | Well, a man on a donkey once passed us. Mind you, it was a young donkey. | Ну, якось нас обігнав чоловік на віслюку. Щоправда, віслюк був молодий.
 d: Grandson | And did he ever have an accident? | І хоч раз потрапляв в аварію?
 d: Grandma | Never. Or rather, once, in the garage. | Ніколи. Чи радше раз, у гаражі.
 d: Grandson | Speaking of which, can I borrow his car? | До речі, можна взяти його машину?
@@ -1472,7 +1472,7 @@ mc: He’s a doctor, ___, a dentist. (виправляєш себе) | or rather
 mc: Actually означає: | насправді, власне* | актуально | активно
 mc: Don’t be angry with her. ___, she’s only six. | After all* | By the way | Then again
 gap: ___ I was saying, we need a bigger room. | As
-gap: To be ___, I didn’t like the film. | honest / frank
+gap: To be ___, I didn’t like the movie. | honest / frank
 gap: All ___ all, it was a success. | in
 ord: Speaking of which where is your brother | До речі, а де твій брат?
 ord: He turned out to be right after all | Виявилося, що він таки мав рацію
@@ -1489,14 +1489,14 @@ goal: Передаси голосом те, чого немає в словах:
 *I didn’t say she stole the money.* Сім слів, а зміст щоразу інший:
 ***I** didn’t say* (сказав хтось інший); *I didn’t **SAY*** (лише натякнув); *I didn’t say **SHE** stole it* (хтось інший украв); *she **STOLE** it* (може, позичила); *she stole the **MONEY*** (а не щось інше).
 # Українська звичка
-Українська мелодія рівніша, тож англійською ми часом звучимо нудьгуючи або сердито. Розширюй діапазон: на важливому слові підіймай голос вище, ніж здається зручним. Щире *Thank you SO much!* потребує справжнього стрибка.
+Українська мелодія рівніша, тож англійською ми часом звучимо знуджено або сердито. Розширюй діапазон: на важливому слові підіймай голос вище, ніж здається зручним. Щире *Thank you SO much!* потребує справжнього стрибка.
 # Списки
 Кожен пункт угору, останній униз: *We need milk↗, eggs↗ and flour↘.*
 + That’s an interesting idea. | Цікава ідея. (з ↘↗ це може означати: «але навряд»)
 x Can I HELP you? (рівно й різко) | Can I ↗help you? | Рівний тон звучить як «чого треба?».
-x Рівне Thank you | Thank ↗↘YOU! | Подяка без мелодії здається холодною.
+x Рівне Thank you | ↗↘THANK you! | Подяка без мелодії здається холодною.
 x Підйом наприкінці кожного речення | Спад на завершених думках | Постійний підйом звучить непевно.
-say: Вправа: скажи *Really* п’ятьма способами: з подивом, із сумнівом, зі співчуттям, байдуже, з захватом. Запиши на телефон і послухай, чи різницю чути.
+say: Вправа: скажи *Really* п’ятьма способами: з подивом, із сумнівом, зі співчуттям, байдуже, із захватом. Запиши на телефон і послухай, чи різницю чути.
 v: intonation | інтонація | Her intonation was warm.
 v: pitch | висота тону | Raise the pitch of your voice.
 v: stress a word | наголосити слово | Stress the last word.
@@ -1545,7 +1545,7 @@ goal: Розкажеш історію, під час якої ніхто не д
 *You won’t believe what happened. Guess who was sitting there. You know that feeling when…?*
 # Показуй
 Не *I was very scared*, а *I could hear my own heart*.
-+ To cut a long story short, we ended up in Romania. | Якщо коротко, ми опинилися в Румунії.
++ To make a long story short, we ended up in Romania. | Якщо коротко, ми опинилися в Румунії.
 x It was very funny, you will laugh. | (просто розкажи) | Обіцянка сміху його вбиває.
 x And then, and then, and then… | But just then… / Meanwhile, … | Різні зв’язки тримають увагу.
 x I was very, very scared. | My knees were shaking. | Тіло переконливіше за прикметник.
@@ -1568,11 +1568,11 @@ d: Halyna | Wait for it. The conductor comes in and goes, “Ticket, please.” 
 d: Omelian | For the goose?! | На гуску?!
 d: Halyna | I look at him. He looks at me. The goose looks at us both. | Я дивлюся на нього. Він на мене. Гуска на нас обох.
 d: Omelian | And? | І?
-d: Halyna | And the goose opens its mouth, and drops my ticket on the floor. | Гуска роззявляє дзьоба, і з нього падає мій квиток.
+d: Halyna | And the goose opens its beak and drops my ticket on the floor. | Гуска роззявляє дзьоба, і з нього падає мій квиток.
 mc: Найкращий початок історії: | So there I was, on the roof in my pajamas…* | I will tell you a story, it is funny. | It was in 2017, or maybe 2018…
 mc: The last line of a joke is the ___. | punchline* | headline | deadline
 mc: “Show, don’t tell”: | Her hands were shaking.* | She was nervous. | She felt fear.
-mc: To cut a long story ___, we got married. | short* | shortly | brief
+mc: To make a long story ___, we got married. | short* | shortly | brief
 gap: We took the wrong train and ended ___ in Poland. | up
 gap: You won’t ___ what happened to me yesterday! | believe
 gap: ___, back at the house, the soup was burning. (тим часом) | Meanwhile
@@ -1604,7 +1604,7 @@ goal: Збудуєш аргумент, розпізнаєш хибний і ві
 + That’s a false dilemma: there is a third option. | Це хибна дилема: є третій варіант.
 x You are stupid, so you are wrong. | The evidence points the other way. | Ad hominem нічого не доводить.
 x Everybody knows that… | According to a 2024 survey, … | «Усі знають» — не доказ.
-x I don’t agree with my opponent on 100%. | I completely disagree with my opponent. | Англійською без «на 100%».
+x I agree with you on 100%. | I agree with you 100%. / I completely agree with you. | Перед 100% не ставимо on.
 say: У дебатах повільність звучить як сила. Перед ключовим запитанням зупинись: *Ask yourselves THIS: | who | PAYS?*
 v: opponent | опонент, суперник | My opponent is mistaken.
 v: claim something | заявити щось | Anyone can claim something.
@@ -1618,11 +1618,11 @@ v: flawed | хибний, з вадою | The argument is flawed.
 v: burden of proof | тягар доведення | The burden of proof is on you.
 v: firmly | твердо | I firmly believe in it.
 v: stance | позиція | What’s your stance on this?
-d: Moderator | Motion: “Breakfast is the best meal of the day.” | Тема: «Сніданок — найкраща їжа дня».
+d: Moderator | Motion: “Breakfast is the best meal of the day.” | Тема: «Сніданок — найкраща трапеза дня».
 d: Solomiia | We firmly believe it is. No other meal includes pancakes. | Ми твердо в це віримо. Млинців немає в жодній іншій.
 d: Andrii | My opponent overlooks dinner pancakes. | Опонентка забуває про млинці на вечерю.
 d: Solomiia | Granted, they exist. Even so, they are breakfast in disguise. | Згодна, такі бувають. І все ж це переодягнений сніданок.
-d: Andrii | That’s circular reasoning! | Це замкнене коло!
+d: Andrii | That’s circular reasoning! | Це хибне коло!
 d: Solomiia | So is a pancake. | Млинець теж.
 d: Moderator | The house will now vote. And eat. | Зала голосує. А потім їсть.
 mc: “You only say that because you’re rich” is ___. | ad hominem* | a straw man | evidence
@@ -1630,7 +1630,7 @@ mc: “Either we ban all cars or we all die” is ___. | a false dilemma* | a st
 mc: ___, it’s expensive. Even so, it’s worth it. | Granted* | Given that | Grant
 mc: To steel-man an argument means to ___. | present it in its strongest form* | attack the speaker | ignore it
 gap: The ___ of proof is on the one who makes the claim. | burden
-gap: The argument is ___: it relies on one example. (хибний) | flawed
+gap: The argument is ___: it relies on one example. (хибний, з вадою) | flawed
 gap: It’s risky. ___ so, I think we should try. | Even
 ord: Our case rests on three main points | Наша позиція спирається на три головні тези
 ord: The evidence points in the opposite direction | Докази вказують у протилежний бік
