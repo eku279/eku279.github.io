@@ -61,6 +61,18 @@ Almost every page ends with `<script src="/next.js" data-page="..." defer></scri
 - The résumé helper, the evidence folder and `dopomoha` promise to store nothing, so they don't load `next.js`: their links are in their own HTML, and `?l=en` opens them in English.
 - Those three, `napriam` and the Odesa guide link only to practical pages, not to Bible pages.
 
+## Pages that open without internet
+
+`svitlo`, `den`, `susidy` and `odesa/power` are needed most when the power and the internet are gone, so they load `/offline.js`. After one visit in Chrome or Safari the browser keeps a copy (`/sw.js` does it), and a line under the header says so. With internet the reader always gets the newest page. The day planner also keeps the last schedule it loaded and shows when that was.
+
+- To add a page: a line in `FILES` in `sw.js`, and `<script src="/offline.js" defer></script>` in the page. Don't add `rezume`, `dokazy` or `dopomoha`: they promise to store nothing.
+- To switch it off: replace the whole of `sw.js` with `self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('offline ')).map(n=>caches.delete(n)))).then(()=>self.registration.unregister())));` and take the `offline.js` line out of the pages. Don't just delete `sw.js`: phones that saved a page would keep the old keeper.
+- `python3 tools/test_offline.py` opens each page, takes the site away and opens it again. GitHub runs it after every change.
+
+## "Found a mistake?" on the draft pages
+
+Every draft page loads `/report.js`. It adds one line with a link to Instagram and one to a new GitHub issue; a tap on Instagram copies a first line that names the page. `<p data-report></p>` decides where the line goes; without it, it goes to the end of the footer. `dokazy` and `dopomoha` may not load scripts, so their links are written in `template.html`. When a page is no longer a draft, the line can stay.
+
 The home page also describes the Channel Manager tool. Google's sign-in settings for that tool may point to this address, so keep that section and `privacy.html`. `googlee4f469806b3f8bdd.html` proves to Google Search Console whose site this is: keep it too.
 
 ## Giving link

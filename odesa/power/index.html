@@ -165,7 +165,7 @@ const fill=()=>PH.forEach((p,i)=>$('p'+i).textContent=txt(p));
 $('addr').value=get('basics.addr')||'';fill();$('addr').oninput=()=>{set('basics.addr',$('addr').value);fill()};
 document.querySelectorAll('[data-i]').forEach(b=>{const h=b.innerHTML;b.onclick=async()=>{let m;try{await navigator.clipboard.writeText(txt(PH[b.dataset.i]));m=['已复制','Copied']}catch(e){m=['请长按文字复制','Press and hold the text to copy']}b.innerHTML=t(m);setTimeout(()=>b.innerHTML=h,1600)}});
 document.querySelectorAll('.ck input').forEach(c=>{c.checked=get('basics.'+c.id)==='1';c.onchange=()=>set('basics.'+c.id,c.checked?'1':'0')});
-$('foot').innerHTML=`<p>${t(['核对日期：2026年12月26日。停电的安排变得很快，以供电公司当天的通知为准。本页由AI（Claude）协助整理。另一个AI（Gemini）审读过；还没有经过电工或救援人员审核。这是草稿，发现错误请在Instagram上告诉<a href="https://www.instagram.com/edi2730/">@edi2730</a>。整理：Edison Wu，敖德萨。','Checked on 26 December 2026. Outage plans change fast, so follow the power company’s notice for the day. Put together with the help of AI (Claude) and critiqued by a second AI (Gemini). No electrician or rescuer has checked it yet. This is a draft: if you find a mistake, tell <a href="https://www.instagram.com/edi2730/">@edi2730</a> on Instagram. Compiled by Edison Wu, Odesa.'])}</p><p>${t(['来源：','Sources:'])}</p><ul>${[
+$('foot').innerHTML=`<p>${t(['核对日期：2026年12月26日。停电的安排变得很快，以供电公司当天的通知为准。本页由AI（Claude）协助整理。另一个AI（Gemini）审读过；还没有经过电工或救援人员审核。这是草稿。整理：Edison Wu，敖德萨。','Checked on 26 December 2026. Outage plans change fast, so follow the power company’s notice for the day. Put together with the help of AI (Claude) and critiqued by a second AI (Gemini). No electrician or rescuer has checked it yet. This is a draft. Compiled by Edison Wu, Odesa.'])}</p><p>${t(['来源：','Sources:'])}</p><ul>${[
 ['https://github.com/uapowerguardkit/outage-data-ua',['敖德萨时间表的用词（公开数据）','Wording of the Odesa schedule (open data)']],
 ['https://www.kyivpost.com/uk/amp/post/32950',['按时间表停电和突然停电的区别，Kyiv Post','Scheduled and sudden cuts compared, Kyiv Post']],
 ['https://espreso.tv/u-kievi-oblasti-ta-odesi-trivayut-stabilizatsiyni-vidklyuchennya-u-dnipri-ekstreni',['紧急停电时时间表作废，Espreso','Schedules suspended during emergency cuts, Espreso']],
@@ -209,4 +209,5 @@ $('on').onclick=()=>{off=0;draw()};$('off').onclick=()=>{off=1;draw()};
 $('back').onclick=()=>{if(R.dataset.l==='en')$('back').href='/odesa/?l=en#power'};
 let q=null;try{q=new URLSearchParams(location.search).get('l')}catch(e){}q=q||get('site-lang');lang(q==='en'||q==='uk'?'en':'zh');
 }</script>
+<script src="/offline.js" defer></script><script src="/report.js" defer></script>
 </body></html>

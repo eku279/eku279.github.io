@@ -37,3 +37,6 @@ jobs:
       - name: What help am I entitled to
         if: ${{ !cancelled() }}
         run: /tmp/venv/bin/python dopomoha/tests/test_page.py
+      - name: Do the blackout pages open without internet
+        if: ${{ !cancelled() }}
+        run: /tmp/venv/bin/python tools/test_offline.py

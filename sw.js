@@ -1,0 +1,65 @@
+/* Keeps the blackout pages working without internet. offline.js starts one copy of this file for each page listed in FILES,
+   and each copy looks after its own folder only: the rest of the site never goes through it.
+   The page: from the internet if it answers within 3 seconds, otherwise the saved copy. Scripts, PDFs and fonts: the saved copy first, refreshed for next time.
+   To add a page: a line in FILES and <script src="/offline.js" defer></script> in the page. To switch this off: see the README. */
+const FILES = {
+  '/svitlo/': [],
+  '/den/': [],
+  '/susidy/': ['/susidy/arkushi.pdf', '/susidy/sheets.pdf'],
+  '/odesa/power/': [],
+};
+const PAGE = new URL(self.registration.scope).pathname, NAME = 'offline ' + PAGE;
+const SHARED = ['/next.js', '/offline.js', '/report.js'], MORE = FILES[PAGE] || [];
+const FONT = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
+const from = new Map();   // window -> 'saved' or 'new', so the page can say which copy the reader sees
+
+const keep = async (key, res) => { if (res.status === 200) await (await caches.open(NAME)).put(key, res.clone()); return res; };
+const saved = key => caches.open(NAME).then(c => c.match(key));
+const load = u => fetch(u, { cache: 'reload' }).then(r => { if (!r.ok) throw Error(u); return keep(u, r); });
+
+async function fonts(html) {
+  for (const [css] of html.matchAll(/https:\/\/fonts\.googleapis\.com\/css2\?[^"']+/g)) {
+    const text = await (await keep(css, await fetch(css))).clone().text();
+    // the file has one block for each alphabet: Ukrainian and English are enough
+    const files = [...text.matchAll(/\/\* (cyrillic|latin) \*\/[^}]*url\((https:[^)]+)\)/g)].map(m => m[2]);
+    await Promise.all([...new Set(files)].map(async f => keep(f, await fetch(f))));
+  }
+}
+
+self.addEventListener('install', e => e.waitUntil((async () => {
+  const [page] = await Promise.all([PAGE, ...SHARED].map(load));
+  await Promise.allSettled([...MORE.map(load), page.clone().text().then(fonts)]);   // nice to have: the page works without them
+  await self.skipWaiting();
+})()));
+
+self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
+
+self.addEventListener('fetch', e => {
+  const q = e.request, u = new URL(q.url);
+  if (q.method !== 'GET') return;
+  const path = u.pathname.replace(/index\.html$/, '');
+
+  if (u.origin === location.origin && path === PAGE && q.mode === 'navigate') {
+    const net = fetch(q).then(r => { if (r.status >= 500) throw Error(r.status); return keep(PAGE, r); });
+    e.waitUntil(net.catch(() => {}));
+    e.respondWith((async () => {
+      const old = await saved(PAGE), slow = () => new Promise((_, no) => setTimeout(no, 3000, Error('slow')));
+      let res, how = 'new';
+      try { res = await (old ? Promise.race([net, slow()]) : net); } catch (x) { if (!old) throw x; res = old; how = 'saved'; }
+      from.set(e.resultingClientId, how);
+      return res;
+    })());
+  } else if (u.origin === location.origin ? SHARED.includes(path) || MORE.includes(path) : FONT.test(q.url)) {
+    const key = FONT.test(q.url) ? q.url : path;
+    e.respondWith((async () => {
+      const old = await saved(key);
+      if (old && FONT.test(key)) return old;
+      const net = fetch(key).then(r => keep(key, r));
+      if (!old) return net;
+      e.waitUntil(net.catch(() => {}));
+      return old;
+    })());
+  }
+});
+
+self.addEventListener('message', e => e.ports[0]?.postMessage(from.get(e.source?.id) || 'new'));

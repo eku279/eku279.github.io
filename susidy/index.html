@@ -48,6 +48,7 @@ button{font:600 16px/1.2 Onest,system-ui,sans-serif;min-height:44px;padding:10px
 <form class="opt" id="opt"><div class="wrap"></div></form>
 
 <style>
+#offline{color:#fff}
 main{padding-block:28px 40px;display:grid;gap:34px}
 .sh{background:#fff;color:#10202c;color-scheme:light;border-radius:3px;box-shadow:0 10px 0 -4px #0003;padding:clamp(18px,4.4vw,46px);max-width:880px;width:100%;margin:auto}
 .cap{max-width:880px;width:100%;margin:0 auto -22px;color:#fff;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between}.cap b{font-size:19px}.cap span{display:block;font-size:15px;color:#dbe8f1}.cap button{background:#fff;color:#10202c}
@@ -138,7 +139,7 @@ $('opt').firstElementChild.innerHTML=[['lift',['У будинку є ліфт','
 $('sheets').innerHTML=SH.map(([t,s,b,many],i)=>`<div class="cap"><div><b>${i+1}. ${L(t)}</b><span>${L(s)}</span></div>${framed?'':`<button type="button" data-p="${i+1}">${L(['Друкувати цей аркуш','Print this sheet'])}</button>`}</div>`+Array.from({length:many?O.rows:1},()=>`<article class="sh s${i+1}">${b()}</article>`).join('')).join('')+`<div class="msg"><h2>${L(['Повідомлення в чат будинку','Message for the building’s chat'])}</h2><p>${L(MSG)}</p><button type="button" id="copy">${L(['Копіювати','Copy'])}</button></div>`;
 $('foot').innerHTML=[L(['Звідки поради: ','Where the advice comes from: '])+[['https://moz.gov.ua/uk/pereoholodzhennja-scho-ce-take-jak-jogo-viznachiti-ta-jak-nadati-domedichnu-dopomogu-postrazhdalomu',['МОЗ про переохолодження','Ministry of Health on hypothermia']],['https://www.nhs.uk/conditions/hypothermia',['NHS: чого не робити при переохолодженні','NHS: what not to do in hypothermia']],['https://moz.gov.ua/uk/11-vipadkiv-otruyen-chadnim-gazom-z-grudnya-nagaduyemo-yak-ne-dopustiti-otruyennya-ta-yak-dopomogti-postrazhdalim',['МОЗ про чадний газ','Ministry of Health on carbon monoxide']],['https://www.kmu.gov.ua/news/heneratory-ta-bezpeka-kliuchovi-porady',['МВС про генератори','Ministry of Internal Affairs on generators']],['https://zaxid.net/shho_robiti_yakshho_lift_zupinivsya_pid_chas_blekautu_golovni_poradi_n1624575',['ZAXID.NET про ліфт','ZAXID.NET on lifts']],['https://life.pravda.com.ua/society/2023/01/25/252506/',['«Українська правда» про взаємодопомогу сусідів','Ukrainska Pravda on neighbours helping each other']]].map(([u,t])=>`<a href="${u}">${L(t)}</a>`).join('; ')+'.',
 L(['Час обходів (одразу, через 4 години, надвечір) і 15 хвилин очікування — наша порада, а не офіційне правило.','The times for rounds (at once, after 4 hours, before evening) and the 15-minute wait are our suggestions, not official rules.']),
-L(['Сторінку допоміг зробити ШІ (Claude), а інший ШІ (Gemini) її перечитав. Лікар, рятувальник чи юрист її ще не перевіряв. Це чернетка: про помилки пишіть в Instagram ','This page was made with help from AI (Claude), and another AI (Gemini) reviewed it. No doctor, emergency worker or lawyer has checked it yet. It is a draft: report mistakes on Instagram, '])+'<a href="https://www.instagram.com/edi2730/">@edi2730</a>.'].map(x=>`<p>${x}</p>`).join('')}
+L(['Сторінку допоміг зробити ШІ (Claude), а інший ШІ (Gemini) її перечитав. Лікар, рятувальник чи юрист її ще не перевіряв. Це чернетка.','This page was made with help from AI (Claude), and another AI (Gemini) reviewed it. No doctor, emergency worker or lawyer has checked it yet. It is a draft.'])].map(x=>`<p>${x}</p>`).join('')}
 const setLang=l=>{lang=l;try{localStorage.setItem('site-lang',l)}catch(e){}draw()};$('b-uk').onclick=()=>setLang('uk');$('b-en').onclick=()=>setLang('en');
 $('opt').onsubmit=e=>e.preventDefault();$('opt').onchange=e=>{const t=e.target,id=t.id;if(t.name==='rows')O.rows=+t.value;else O[t.id.slice(2)]=t.checked?1:0;try{localStorage.setItem('neighbour-sheets',JSON.stringify(O))}catch(e){}draw();$(id).focus({preventScroll:true})};
 $('opt').onclick=e=>{if(e.target.id==='all'){delete document.body.dataset.only;print()}};
@@ -147,4 +148,5 @@ if(e.target.id==='copy'){let ok=1;try{await navigator.clipboard.writeText(L(MSG)
 addEventListener('afterprint',()=>delete document.body.dataset.only);draw();
 }</script>
 <script src="/next.js" data-page="susidy" defer></script>
+<script src="/offline.js" defer></script><script src="/report.js" defer></script>
 </body></html>

@@ -261,7 +261,7 @@ body:not(.port) #end .nextstep span{display:none}
         <button type="button" class="alt" id="pick">Choose a stage</button>
         <div class="row"><button type="button" class="alt" id="diff"></button><button type="button" class="alt" id="lang"></button><button type="button" class="alt" id="tbook">Book of promises</button></div>
       </div>
-      <div class="draft"><span class="tw" lang="uk">Чернетка. Щось незрозуміло або не працює? Напиши <a href="https://www.instagram.com/edi2730/">@edi2730</a>. <a href="/">Усі сторінки</a></span><span class="tw" lang="en">This is a draft. Is something unclear or broken? Write to <a href="https://www.instagram.com/edi2730/">@edi2730</a>. <a href="/">All pages</a></span></div>
+      <div class="draft"><span class="tw" lang="uk">Чернетка. <a href="/">Усі сторінки</a></span><span class="tw" lang="en">This is a draft. <a href="/">All pages</a></span> <span data-report="short"><span class="tw" lang="uk">Щось незрозуміло або не працює?</span><span class="tw" lang="en">Is something unclear or broken?</span></span></div>
     </section>
 
     <section id="card" class="ov" hidden>
@@ -2591,6 +2591,6 @@ if (hot && hot.ready) hot.ready(start); else start((hot && hot.data) || {});
 window.PP = { T, UK, setLang, VERSES_UK, open: openDlg, S, P, keys, edge, showCard, play, finish, nextStage, STAGES, VERSES, save, view: () => [W, H], plain: v => { plain = v; } }; // for testing
 })();
 </script>
-<script src="/next.js" data-page="pilgrim" defer></script>
+<script src="/next.js" data-page="pilgrim" defer></script><script src="/report.js" defer></script>
 </body>
 </html>

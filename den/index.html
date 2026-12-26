@@ -185,7 +185,11 @@ function sun(k){const d=new Date(k+'T12:00Z'),n=(d-Date.UTC(d.getUTCFullYear(),0
 const w=Math.acos((Math.sin(-.833*r)-Math.sin(la)*Math.sin(dc))/(Math.cos(la)*Math.cos(dc)))/r/15,tz=+new Intl.DateTimeFormat('en',{timeZone:'Europe/Kyiv',hour:'numeric',hourCycle:'h23'}).format(d)-12,c=12+tz-30.73/15-eq/60;return[Math.ceil((c-w)*2),Math.floor((c+w)*2)]}
 // open data: github.com/uapowerguardkit/outage-data-ua
 const sched=()=>{if(!data||!S.grp)return null;const f=data.fact&&data.fact.data||{};for(const t in f)if(ymd(new Date(t*1000))===dkey(day)){const g=f[t]['GPV'+S.grp];if(!g)return null;const a=[];for(let h=1;h<=24;h++){const v=g[h];if(!['yes','no','first','second','maybe','mfirst','msecond'].includes(v))return null;a.push(/^(no|maybe|m?first)$/.test(v),/^(no|maybe|m?second)$/.test(v))}return a}return null};
-async function get(){if(!S.grp)return;load='wait';draw();try{const r=await fetch('https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/odesa.json',{cache:'no-cache'});if(!r.ok)throw 0;data=await r.json();load='ok'}catch(e){load='bad';data=null}use();draw()}
+// the last schedule stays in this browser, so the plan still works when the internet goes too
+const last=()=>{try{const o=JSON.parse(localStorage.getItem('light-schedule'));return o&&o.fact&&o.fact.data&&o.at?o:null}catch(e){return null}};
+async function get(){if(!S.grp)return;data=data||last();load='wait';if(data)use();draw();const c=new AbortController(),z=setTimeout(()=>c.abort(),15e3);
+try{const r=await fetch('https://raw.githubusercontent.com/uapowerguardkit/outage-data-ua/main/data/odesa.json',{cache:'no-cache',signal:c.signal});if(!r.ok)throw 0;const o=await r.json();if(!o||!o.fact||!o.fact.data)throw 0;
+data={at:Date.now(),lastUpdated:o.lastUpdated,lastUpdateStatus:o.lastUpdateStatus,fact:{data:o.fact.data}};load='ok';try{localStorage.setItem('light-schedule',JSON.stringify(data))}catch(e){}}catch(e){data=last()||data;load=data?'kept':'bad'}clearTimeout(z);use();draw()}
 function use(){const a=sched();if(a){S.off=a;S.from='grp'}else if(S.from==='grp'){S.from='old'}save()}
 
 function chips(){const o=(v,s,z)=>`<option value="${v}"${v===s?' selected':''}>${z}</option>`;
@@ -203,14 +207,15 @@ if(!$('wall').children.length)$('wall').innerHTML=[0,1,2,3].map(r=>`<div class="
 for(let h=0;h<24;h++){const w=$('w'+h),a=S.off[2*h],b=S.off[2*h+1],p=w.querySelectorAll('b');p[0].className=a?'x':'';p[1].className=b?'x':'';w.classList.toggle('now',now>>1===h&&now>=0);
 w.setAttribute('aria-label',`${h}:00–${h+1}:00: `+L(a&&b?T.off:!a&&!b?T.on:a?['світла немає перші пів години','no power in the first half hour']:['світла немає другі пів години','no power in the second half hour']))}
 const url='<a href="https://www.dtek-oem.com.ua/ua/shutdowns">'+L(['сайті ДТЕК','DTEK’s site'])+'</a>';let m,warn=1;
-if(load==='wait')m=L(['Завантажуємо графік…','Loading the schedule…']);
-else if(S.from==='ex'&&load!=='bad'){m=L(['Години в будинку — приклад. ','The hours shown are an example. '])+L([`Виберіть свою чергу або торкніться вікон. Чергу за адресою показують на ${url}.`,`Choose your group or tap the windows. ${url} shows the group for your address.`])}
+if(load==='wait')m=S.from==='grp'?L(['Завантажуємо свіжий графік. Поки що показано збережений.','Loading the latest schedule. Until then you see the saved one.']):L(['Завантажуємо графік…','Loading the schedule…']);
+else if(S.from==='ex'&&load!=='bad'&&load!=='kept'){m=L(['Години в будинку — приклад. ','The hours shown are an example. '])+L([`Виберіть свою чергу або торкніться вікон. Чергу за адресою показують на ${url}.`,`Choose your group or tap the windows. ${url} shows the group for your address.`])}
 else if(S.from==='grp'){warn=0;const u=new Date(data&&data.lastUpdated);const w=isNaN(u)?'':u.toLocaleString(lang==='uk'?'uk-UA':'en-GB',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Kyiv'});
 const st=data&&data.lastUpdateStatus&&data.lastUpdateStatus.ok===false;warn=st;
 m=(S.off.some(Boolean)?L([`Графік черги ${S.grp}, ${dname(day)}.`,`Schedule for group ${S.grp}, ${dname(day)}.`]):L([`Для черги ${S.grp} на ${dname(day)} відключень за графіком немає. Екстрені все одно можливі.`,`No scheduled cuts for group ${S.grp} on ${dname(day)}. Emergency cuts are still possible.`]))+(w?' '+L([`Останні зміни: ${w}.`,`Last changed: ${w}.`]):'')+(st?' '+L(['Дані можуть бути застарілі.','The data may be out of date.']):'')+' '+L([`Звірте на ${url}.`,`Check it on ${url}.`])}
 else if(S.from==='hand'){const old=S.hand&&S.hand!==dkey(day);warn=old;m=old?L(['Ці години ви ввели для іншого дня. Звірте їх із графіком.','You entered these hours for another day. Check them against the schedule.']):L(['Години ввели ви.','You entered these hours.'])}
 else m=L(['Це не графік на вибраний день, а години, які були тут раніше. Введіть свої.','These hours are left over from before. They are not the schedule for this day, so enter your own.']);
-if(S.grp&&load==='bad')m=L([`Графік не завантажився. Подивіться його на ${url} і торкніться вікон. `,`The schedule didn’t load. Look it up on ${url} and tap the windows. `])+m,warn=1;
+if(load==='kept'&&S.from==='grp'){const k=new Date(data.at).toLocaleString(lang==='uk'?'uk-UA':'en-GB',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Kyiv'});m='<b>'+L([`Свіжий графік не завантажився. Це збережений: ${k}. Відтоді він міг змінитися.`,`The latest schedule didn’t load. This one was saved on ${k} and may have changed since.`])+'</b> '+m;warn=1}
+else if(S.grp&&(load==='bad'||load==='kept'))m=L([`Графік не завантажився. Подивіться його на ${url} і торкніться вікон. `,`The schedule didn’t load. Look it up on ${url} and tap the windows. `])+m,warn=1;
 else if(S.grp&&load==='ok'&&S.from!=='grp'&&!sched())m=L([`Графіка черги ${S.grp} на ${dname(day)} ще немає. `,`There is no schedule for group ${S.grp} on ${dname(day)} yet. `])+m,warn=1;
 $('src').innerHTML=m;$('src').classList.toggle('warn',!!warn);
 
@@ -239,7 +244,7 @@ L(['Тривалість справ приблизна: прання до 2 го
 L(['Звідки поради: ','Where the advice comes from: '])+[['https://www.kmu.gov.ua/news/rekomendaciyi-dsns-yak-vberegtisya-pid-chas-avarijnih-vidklyuchen-elektroenergiyi-ta-zberegti-majno',['ДСНС: зачекати пів години й вмикати прилади поетапно','State Emergency Service: wait half an hour and switch on in stages']],['https://www.kmu.gov.ua/news/vidklyuchennya-elektroenergiyi-ubezpechte-sebe-blizkih-i-zhitlo-vid-pozhezhi',['ДСНС: генератор за 6 метрів, свічки, прилади без нагляду','State Emergency Service: generators 6 metres away, candles, unattended appliances']],['https://www.cdc.gov/food-safety/foods/keep-food-safe-after-emergency.html',['CDC: холодильник тримає холод 4 години','CDC: a closed fridge stays cold for 4 hours']]].map(([u,t])=>`<a href="${u}">${L(t)}</a>`).join('; ')+'.',
 L(['Графік: ','Schedule: '])+`<a href="https://github.com/uapowerguardkit/outage-data-ua">outage-data-ua</a>`+L([', відкриті дані з сайту ДТЕК (ліцензія MIT). Це не офіційна сторінка ДТЕК.',', open data taken from DTEK’s site (MIT licence). This is not an official DTEK page.']),
 L(['Те, що ви вводите, лишається у вашому браузері. Сторінка нікуди цього не надсилає.','What you enter stays in your browser. The page sends it nowhere.']),
-L(['Сторінку допоміг зробити ШІ (Claude), а інший ШІ (Gemini) її перечитав. Електрик чи рятувальник її ще не перевіряв. Це чернетка: про помилки пишіть в Instagram ','This page was made with help from AI (Claude), and another AI (Gemini) reviewed it. No electrician or emergency worker has checked it yet. It is a draft: report mistakes on Instagram, '])+'<a href="https://www.instagram.com/edi2730/">@edi2730</a>.'].map(x=>`<p>${x}</p>`).join('');
+L(['Сторінку допоміг зробити ШІ (Claude), а інший ШІ (Gemini) її перечитав. Електрик чи рятувальник її ще не перевіряв. Це чернетка.','This page was made with help from AI (Claude), and another AI (Gemini) reviewed it. No electrician or emergency worker has checked it yet. It is a draft.'])].map(x=>`<p>${x}</p>`).join('');
 return P}
 
 function text(){const P=makePlan(S,S.off,sun(dkey(day)));return L(['План: ','Plan: '])+dname(day)+(S.from==='ex'?L([' (приклад)',' (example)']):S.from==='old'?L([' (години не з графіка на цей день)',' (hours not from this day’s schedule)']):'')+'\n'+P.B.map(b=>`\n${hm(b.a)}–${hm(b.b)} ${L(b.off?T.off:T.on).toUpperCase()}\n`+P.ev.filter(e=>e.t>=b.a&&e.t<b.b).map(e=>`• ${hm(e.t)}${e.e?'–'+hm(e.e):''} ${L(e.x)}. ${L(e.y)}\n`).join('')).join('')+(P.no.length?'\n'+L(['Не вміщується:','Doesn’t fit:'])+'\n'+P.no.map(x=>'• '+L(x)+'\n').join(''):'')+'\n'+L(['Світло можуть вимкнути й поза графіком.','Power can also go off outside the schedule.'])}
@@ -253,9 +258,10 @@ $('fam').onchange=e=>{const t=e.target,k=t.name||t.dataset.k;if(t.dataset.k)S[k]
 $('plan').onchange=e=>{const id=e.target.dataset.e;if(!id)return;const k=dkey(day),d=S.done[k]||[];S.done=Object.fromEntries(Object.entries({...S.done,[k]:e.target.checked?[...d,id]:d.filter(x=>x!==id)}).filter(([x])=>x>=dkey(0)));save()};
 $('copy').onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText(text())}catch(e){ok=0}$('copy').textContent=L(ok?T.ok:T.bad);setTimeout(()=>$('copy').textContent=L(T.copy),1800)};
 let framed=true;try{framed=self!==top}catch(e){}if(!framed){$('print').hidden=false;$('print').onclick=()=>print()}
-let seen=Date.now(),dk0=dkey(0);const tick=()=>{if(document.hidden)return;if(dkey(0)!==dk0){dk0=dkey(0);if(S.from==='grp')use()}if(S.grp&&Date.now()-seen>9e5){seen=Date.now();get()}else if(!$('plan').contains(document.activeElement))draw()};
-document.addEventListener('visibilitychange',tick);setInterval(tick,6e4);
+let seen=Date.now(),dk0=dkey(0);const tick=()=>{if(document.hidden)return;if(dkey(0)!==dk0){dk0=dkey(0);if(S.from==='grp')use()}if(S.grp&&Date.now()-seen>(load==='kept'||load==='bad'?12e4:9e5)){seen=Date.now();get()}else if(!$('plan').contains(document.activeElement))draw()};
+document.addEventListener('visibilitychange',tick);addEventListener('online',()=>{seen=Date.now();get()});setInterval(tick,6e4);
 if(S.from==='grp')S.from='old';chips();draw();if(S.grp)get();
 }</script>
 <script src="/next.js" data-page="den" defer></script>
+<script src="/offline.js" defer></script><script src="/report.js" defer></script>
 </body></html>
