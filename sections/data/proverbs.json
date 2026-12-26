@@ -1,0 +1,397 @@
+{
+ "id": "proverbs",
+ "n": 20,
+ "en": "Proverbs",
+ "uk": "Приповісті",
+ "titleEn": "Proverbs",
+ "titleUk": "Приповісті",
+ "introEn": "Short sayings about wise living, which begins with honoring God.",
+ "introUk": "Короткі вислови про мудре життя, яке починається зі страху Божого.",
+ "ch": [
+  {
+   "id": "1-1",
+   "r": "1:1–7",
+   "ru": "1:1–7",
+   "en": {
+    "title": "A school with one door",
+    "story": "King Solomon introduces his collection of wise sayings and says who they are for: the young, the inexperienced and the already wise. Then he gives the sentence on which the whole book stands.",
+    "main": "Wisdom can be learned, and nobody is too young or too experienced to learn it. But it starts with “the fear of the LORD”: taking God seriously as God, honoring Him and listening to Him. Without that, a person can know much and still live foolishly.",
+    "gospel": "By nature we would rather explain life ourselves than be taught by God, and that is where our foolishness begins. The New Testament says that all the treasures of wisdom are hidden in Christ (Colossians 2:3). He doesn’t only give advice: He died for foolish and guilty people. Turn to Him from your own way and trust Him, and you will have a Teacher who knows you.",
+    "step": "Choose one decision you have to make this week. Before you ask anyone else, ask God to teach you in it.",
+    "prayer": "Lord, You made me, and You know how life works. I often act as if I knew better. Teach me to respect You and to listen. Amen.",
+    "points": [
+     [
+      "What is a proverb?",
+      "It is a short sentence that shows how life usually goes. It is a wise rule and not a guarantee: careful people do sometimes lose money, and good parents sometimes weep. Read a proverb slowly, as you would look at a small picture, and ask where you have seen it in real life."
+     ],
+     [
+      "Is God asking me to be terrified of Him?",
+      "Someone who has lived with a violent person may hear “fear” and think of footsteps in the corridor. That isn’t meant here. This fear is respect for the One who made us and knows us, and it brings a person closer to Him. The opposite isn’t courage. According to verse 7 it is despising wisdom."
+     ]
+    ],
+    "ask": [
+     "Who has taught you something wise about life, and what was it?",
+     "In what area do you find it hard to be taught?"
+    ],
+    "v": [
+     [
+      4,
+      "To impart prudence to the simple and knowledge and discretion to the young,"
+     ],
+     [
+      5,
+      "let the wise listen and gain instruction, and the discerning acquire wise counsel"
+     ],
+     [
+      7,
+      "The fear of the LORD is the beginning of knowledge, but fools despise wisdom and discipline."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Школа з одними дверима",
+    "story": "Цар Соломон відкриває свою збірку мудрих висловів і каже, для кого вона: для юних, для недосвідчених і для тих, хто вже мудрий. А потім подає речення, на якому стоїть уся книга.",
+    "main": "Мудрості можна навчитися, і ніхто для цього не замолодий і не задосвідчений. Але починається вона зі страху Господнього: сприймати Бога всерйоз, шанувати Його й слухати. Без цього людина може знати багато, а жити нерозумно.",
+    "gospel": "Нам від природи легше пояснювати життя самим, ніж учитися в Бога, і звідси починається наша нерозумність. Новий Заповіт каже, що в Христі заховані всі скарби премудрості (Колосян 2:3). Він не тільки радить: Він помер за нерозумних і винних. Відвернися від своєї дороги, довірся Йому, і матимеш Учителя, який тебе знає.",
+    "step": "Вибери одне рішення, яке треба ухвалити цього тижня. Перш ніж питати когось іще, попроси Бога навчити тебе в ньому.",
+    "prayer": "Господи, Ти створив мене й знаєш, як улаштоване життя. Я часто поводжуся так, ніби мені видніше. Навчи мене шанувати Тебе і слухати. Амінь.",
+    "points": [
+     [
+      "Що таке приповість?",
+      "Це коротке речення про те, як зазвичай буває в житті. Воно дає мудре правило, а не гарантію: обачні люди теж іноді втрачають гроші, а добрі батьки плачуть. Читай приповість повільно, ніби розглядаєш маленьку картину, і питай себе, де тобі таке траплялося."
+     ],
+     [
+      "Бог хоче, щоб я Його жахався?",
+      "Хто жив поруч із жорстокою людиною, може почути слово «страх» і згадати кроки в коридорі. Тут ідеться про інше: про пошану до Того, хто нас створив і знає. Такий страх наближає до Бога. А навпроти нього у вірші 7 стоїть погорда до мудрості."
+     ]
+    ],
+    "ask": [
+     "Хто навчив тебе чогось мудрого про життя і чого саме?",
+     "У чому тобі важко приймати науку?"
+    ],
+    "v": [
+     [
+      4,
+      "щоб мудрости дати простодушним, юнакові пізнання й розважність."
+     ],
+     [
+      5,
+      "Хай послухає мудрий і примножить науку, а розумний здобуде хай мудрих думок,"
+     ],
+     [
+      7,
+      "Страх Господній початок премудрости, нерозумні погорджують мудрістю та напучуванням."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "1-8",
+   "r": "1:8–19",
+   "ru": "1:8–19",
+   "en": {
+    "title": "When they say, “Come along”",
+    "story": "A father warns his son about a gang. They offer him quick money, a common purse and a place among them, and the price is somebody else’s life. The father says: don’t even set foot on that road.",
+    "main": "Evil rarely introduces itself by its real name. It comes as an invitation, with friends and a share of the profit. The father wants his son to say no at the beginning, before the first step, and he shows him where the road ends.",
+    "gospel": "Perhaps you did go with them, and you know what it cost others. Beside Jesus hung a robber who admitted that he was being punished justly, and he asked Jesus to remember him. Jesus promised him paradise that same day (Luke 23:41–43). Real guilt can be forgiven, because Christ carried it for all who turn back and trust Him. Coming back also means telling the truth and making good what you can.",
+    "step": "If someone is drawing you into something wrong, write one short sentence of refusal and have it ready.",
+    "prayer": "God, You see the people who pull at me. Give me the strength to say no at the first step, and good friends to walk with. Where I went along, forgive me and lead me back. Amen.",
+    "points": [
+     [
+      "The offer is belonging",
+      "“Let us all share one purse” sounds like brotherhood. Many people have joined in something wrong because they were lonely or needed money, and these people made room for them. The father doesn’t laugh at that need. He places something older against it: the voice of a mother and father who want his good."
+     ],
+     [
+      "A trap for themselves",
+      "The robbers think that they are hunting. The father sees that they are lying in wait for their own blood, because greed takes the life of the greedy. This is how God made the world to work, even if the bill sometimes arrives late. It doesn’t mean that every person who dies violently has done wrong: here the ones attacked are called innocent."
+     ]
+    ],
+    "ask": [
+     "What invitation has sounded friendly to you and cost you much?",
+     "Whose good voice from your childhood do you still hear?"
+    ],
+    "v": [
+     [
+      8,
+      "Listen, my son, to your father’s instruction, and do not forsake the teaching of your mother."
+     ],
+     [
+      10,
+      "My son, if sinners entice you, do not yield to them."
+     ],
+     [
+      15,
+      "my son, do not walk the road with them or set foot upon their path."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Коли кличуть: «Ходи з нами»",
+    "story": "Батько застерігає сина від ватаги. Вони обіцяють йому швидкі гроші, спільну торбу й місце серед своїх, а платити за це доведеться чужим життям. Батько каже: навіть не ставай на цю дорогу.",
+    "main": "Зло рідко називає себе на ім’я. Воно приходить як запрошення, з друзями й часткою здобичі. Батько хоче, щоб син відмовився на самому початку, до першого кроку, і показує, куди веде ця дорога.",
+    "gospel": "Може, ти вже ходиш із такими й знаєш, чого це коштувало іншим. Поруч з Ісусом висів розбійник, який визнав, що покараний справедливо, і попросив Ісуса згадати про нього. Ісус того ж дня пообіцяв йому рай (Луки 23:41–43). Справжню провину можна простити, бо Христос поніс її за всіх, хто повертається й довіряє Йому. А повернутися означає ще й сказати правду та виправити те, що можна.",
+    "step": "Якщо хтось утягує тебе в недобре, запиши одне коротке речення відмови й тримай його напоготові.",
+    "prayer": "Боже, Ти бачиш, хто мене тягне за собою. Дай мені силу сказати «ні» на першому кроці й дай добрих друзів у дорогу. А за те, де мене вже затягло, прости й виведи мене назад. Амінь.",
+    "points": [
+     [
+      "Вони обіцяють: ти будеш наш",
+      "«Буде саква одна для всіх нас» звучить як братерство. Багато хто вплутався в лихе через самотність чи нестаток, бо саме там для нього знайшлося місце. Батько з цієї потреби не сміється. Він ставить навпроти неї щось давніше: голос матері й батька, які хочуть синові добра."
+     ],
+     [
+      "Пастка для самих себе",
+      "Розбійники думають, що полюють. А батько бачить, що вони чатують на власну кров, бо жадоба забирає життя в самого жадібного. Так Бог улаштував світ, хоч рахунок часом приходить пізно. Це не означає, що кожен, хто загинув від насильства, чимось завинив: тут жертва названа неповинною."
+     ]
+    ],
+    "ask": [
+     "Яке запрошення звучало по-дружньому, а коштувало тобі дорого?",
+     "Чий добрий голос із дитинства ти й досі чуєш?"
+    ],
+    "v": [
+     [
+      8,
+      "Послухай, мій сину, напучення батька свого, і не відкидай науки матері своєї,"
+     ],
+     [
+      10,
+      "Мій сину, як грішники будуть тебе намовляти, то з ними не згоджуйся ти!"
+     ],
+     [
+      15,
+      "сину мій, не ходи ти дорогою з ними, спини ногу свою від їхньої стежки,"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "1-20",
+   "r": "1:20–33",
+   "ru": "1:20–33",
+   "en": {
+    "title": "She is calling in the street",
+    "story": "Wisdom is pictured as a woman who calls out in the busiest places of the city: the street, the square, the gates. Many have refused her for a long time. She warns that a day comes when it is too late to start listening, and she promises safety to whoever listens now.",
+    "main": "God doesn’t hide what we need to know in order to live. He calls openly, and He corrects us because He wants us to turn round. But a person can refuse so long that he meets the storm without the wisdom he could have had.",
+    "gospel": "Jesus also stood in a public place and called out: whoever is thirsty, come to Me and drink (John 7:37). We have all sent Wisdom away at some time, and that is sin and not just a mistake. Christ died for people who didn’t want to listen, and He still calls. Answer Him while you hear Him: turn round, admit where you were wrong and believe in Him.",
+    "step": "Think of a person who told you an uncomfortable truth. Thank them for it, even if it is late.",
+    "prayer": "Lord, You have called me more often than I have answered. Thank You for warning me instead of leaving me alone. Make my heart quick to listen today, and don’t let me grow deaf to You. Amen.",
+    "points": [
+     [
+      "Why does Wisdom laugh at people in trouble?",
+      "These are hard words, and they are not God’s feelings about everyone who suffers. They are said to people who heard the warning again and again, hated it and laughed at it. Now the picture is turned round: the thing they mocked was right. If you are in trouble and are calling to God today, this passage isn’t telling you that He refuses you."
+     ],
+     [
+      "Eating your own fruit",
+      "Verse 31 describes the judgment simply: people receive what they chose. No thunder is needed. A long habit of not listening grows into a life where nobody can reach you any more. Even so, the passage ends with an open door for “whoever listens to me”."
+     ]
+    ],
+    "ask": [
+     "What warning have you heard several times in the last year?",
+     "What makes correction so hard for you to take?"
+    ],
+    "v": [
+     [
+      20,
+      "Wisdom calls out in the street, she lifts her voice in the square;"
+     ],
+     [
+      23,
+      "If you had repented at my rebuke, then surely I would have poured out my spirit on you; I would have made my words known to you."
+     ],
+     [
+      33,
+      "But whoever listens to me will dwell in safety, secure from the fear of evil.”"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Вона кличе просто на вулиці",
+    "story": "Мудрість показана тут як жінка, що гукає в найлюдніших місцях міста: на вулиці, на площі, біля брами. Багато хто давно від неї відмахується. Вона застерігає: настане день, коли починати слухати буде пізно. А тому, хто слухає тепер, обіцяє безпеку.",
+    "main": "Бог не ховає того, що нам треба знати для життя. Він кличе відкрито й картає, бо хоче, щоб ми звернули з лихої дороги. Але можна відмовлятися так довго, що буря застане людину без тієї мудрості, яку вона могла мати.",
+    "gospel": "Ісус теж стояв серед людей і гукав: хто прагне, хай прийде до Мене і п’є (Івана 7:37). Кожен із нас колись відсилав Мудрість геть, і це гріх, а не дрібна помилка. Христос помер за тих, хто не хотів слухати, і кличе далі. Озвися, поки чуєш Його: зверни зі своєї дороги, визнай, у чому твоя неправда, і повір у Нього.",
+    "step": "Згадай людину, яка сказала тобі неприємну правду. Подякуй їй, навіть якщо минуло багато часу.",
+    "prayer": "Господи, Ти кликав мене частіше, ніж я відповідаю. Дякую, що Ти застерігаєш мене, а не лишаєш на самоті. Зроби моє серце чуйним уже сьогодні й не дай мені оглухнути до Тебе. Амінь.",
+    "points": [
+     [
+      "Чому Мудрість сміється з людей у біді?",
+      "Це важкі слова, і вони не про те, як Бог ставиться до кожного, хто страждає. Так сказано людям, які чули застереження знову й знову, зненавиділи його й глузували. Тепер усе обернулося: правдою виявилося те, з чого вони сміялися. Якщо ти в біді й сьогодні кличеш Бога, цей уривок не каже, що Він тебе відштовхує."
+     ],
+     [
+      "Плід власної дороги",
+      "Вірш 31 описує суд просто: люди отримують те, що самі вибрали. Навіть грому не треба. Коли довго не слухаєш, одного дня до тебе вже ніхто не може достукатися. Та закінчується уривок відчиненими дверима: безпечно житиме кожен, хто слухає."
+     ]
+    ],
+    "ask": [
+     "Яке застереження цього року тобі довелося чути вже кілька разів?",
+     "Чому тобі так важко, коли тебе виправляють?"
+    ],
+    "v": [
+     [
+      20,
+      "Кличе мудрість на вулиці, на площах свій голос дає,"
+     ],
+     [
+      23,
+      "Зверніться но ви до картання мого, ось я виллю вам духа свого, сповіщу вам слова свої!"
+     ],
+     [
+      33,
+      "А хто мене слухає, той буде жити безпечно, і буде спокійний від страху перед злом!"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "31-1",
+   "r": "31:1–9",
+   "ru": "31:1–9",
+   "en": {
+    "title": "What a mother told a king",
+    "story": "King Lemuel passes on what his mother taught him. She warns him not to waste his strength on women and wine, and tells him what his mouth is for: to speak up for people whom nobody hears.",
+    "main": "Power is given to protect the weak. A ruler who lives for his own pleasure soon forgets the law, and then poor people pay for it. His mother wants him to keep a clear head and use his voice for others.",
+    "gospel": "Israel had few kings like this one, and we know rulers who were nothing like him. God promised a King who would judge the poor with righteousness (Isaiah 11:4), and that King is Jesus. When He was accused He stayed silent, and at the Father’s side He now speaks for those who come to God through Him (Hebrews 7:25). Come to Him with your guilt and put your trust in Him, and you will have Someone who opens His mouth for you.",
+    "step": "Say or write one sentence today on behalf of someone who finds it hard to speak for themselves. Ask them first.",
+    "prayer": "God, You hear those whom no one else hears. Keep my head clear and my heart awake. Show me for whom I should open my mouth, and give me kind and truthful words. Amen.",
+    "points": [
+     [
+      "Is she telling us to give drink to the desperate?",
+      "Verses 6 and 7 say that strong drink may dull the pain of a dying person, so it isn’t for the man who has to judge fairly. She is comparing, and she isn’t writing a prescription for grief. In those days wine was one of the few things that eased pain. If you drink to forget and can no longer stop, tell a doctor or someone you trust. There is help, and there is no shame in needing it."
+     ],
+     [
+      "Open your mouth",
+      "She says it twice. A person who has never been heard often stops trying, and then somebody with a voice is needed. Most of us aren’t kings, but we do speak at work, in a queue, in a family chat, in a school meeting. There someone may be waiting for one honest sentence."
+     ]
+    ],
+    "ask": [
+     "When did someone speak up for you, and what did it change?",
+     "Who near you isn’t being heard right now?"
+    ],
+    "v": [
+     [
+      1,
+      "These are the words of King Lemuel—the burden that his mother taught him:"
+     ],
+     [
+      8,
+      "Open your mouth for those with no voice, for the cause of all the dispossessed."
+     ],
+     [
+      9,
+      "Open your mouth, judge righteously, and defend the cause of the poor and needy."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Чого мати навчила царя",
+    "story": "Цар Лемуїл передає те, чого навчила його мати. Вона просить не марнувати силу на жінок і вино та каже, для чого йому дано уста: заступатися за тих, кого ніхто не чує.",
+    "main": "Владу дано, щоб захищати слабких. Володар, який живе для власної втіхи, швидко забуває закон, а платять за це бідні. Мати хоче, щоб її син мав тверезу голову й говорив за інших.",
+    "gospel": "Таких царів в Ізраїлі було мало, і ми знаємо зовсім інших можновладців. Бог пообіцяв Царя, який судитиме бідних за правдою (Ісаї 11:4), і цей Цар — Ісус. Коли звинувачували Його самого, Він мовчав, а тепер при Отці заступається за тих, хто через Нього приходить до Бога (Євреїв 7:25). Прийди до Нього зі своєю провиною, довірся Йому, і матимеш Того, хто говорить за тебе.",
+    "step": "Скажи чи напиши сьогодні одне речення на захист людини, якій важко говорити за себе. Спершу спитай її згоди.",
+    "prayer": "Боже, Ти чуєш тих, кого більше ніхто не чує. Збережи мені ясну голову й чуйне серце. Покажи, за кого я маю відкрити уста, і дай мені добрі та правдиві слова. Амінь.",
+    "points": [
+     [
+      "Вона радить поїти тих, хто в розпачі?",
+      "Вірші 6 і 7 кажуть, що міцний напій може притупити біль умирущого, а отже, він не для того, хто має справедливо судити. Це порівняння, а не порада, як лікувати горе. У ті часи вино було одним із небагатьох засобів, що полегшували біль. Якщо ти п’єш, щоб забути, і вже не можеш зупинитися, скажи про це лікареві або людині, якій довіряєш. Допомога є, і потребувати її не соромно."
+     ],
+     [
+      "Відкривай свої уста",
+      "Вона каже це двічі. Кого ніколи не чули, той часто вже й не пробує говорити, і тоді потрібен хтось із голосом. Ми здебільшого не царі, але говоримо на роботі, у черзі, у родинному чаті, на шкільних зборах. Може, саме там хтось чекає на одне чесне речення."
+     ]
+    ],
+    "ask": [
+     "Коли хтось заступився за тебе і що це змінило?",
+     "Кого поруч із тобою зараз не чують?"
+    ],
+    "v": [
+     [
+      1,
+      "Слова Лемуїла, царя Масси, що ними навчала його його мати:"
+     ],
+     [
+      8,
+      "Відкривай свої уста немові, для суда всім нещасним."
+     ],
+     [
+      9,
+      "Відкривай свої уста, й суди справедливо, і правосуддя зроби для убогого та для нужденного."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "31-10",
+   "r": "31:10–31",
+   "ru": "31:10–31",
+   "en": {
+    "title": "She works, she trades, she laughs",
+    "story": "The book of Proverbs ends with a poem about a wife of noble character. In Hebrew its verses follow the alphabet, from the first letter to the last. She buys a field, sells clothes, feeds her household, helps the poor and isn’t afraid of tomorrow.",
+    "main": "This is what the wisdom of the whole book looks like in an ordinary life: work, kindness, clear thinking and trust in God. The last lines show the root of it. She fears the LORD, and that lasts when beauty doesn’t.",
+    "gospel": "Verse 30 praises her because she fears the LORD, and that is exactly where every one of us falls short. No amount of work makes a person right with God. Jesus honored God perfectly, and He died for women and men who haven’t. Give up earning God’s approval, bring Him your sin and rest on Christ alone. Then good works can grow from a peaceful heart.",
+    "step": "Tell a woman who has worked for you, a mother, wife, sister or neighbor, exactly what you are grateful for.",
+    "prayer": "Lord, You see the work that nobody notices. Thank You for the women who have fed, clothed and carried me. Free me from comparing myself. Give me a heart that honors You more than people’s praise. Amen.",
+    "points": [
+     [
+      "A portrait, not a daily timetable",
+      "Nobody does all of this in one day. The poem gathers a whole lifetime, as a photo album does, and she has servants to help her. If you read it tired, with a baby on your arm or alone with everything, it isn’t meant as a list of what you failed to do. It is also no description of what every woman must be: single and widowed women fear God just as truly."
+     ],
+     [
+      "Her husband says it aloud",
+      "Her children and her husband praise her, and the last verse asks that her works be praised in public. She isn’t taken for granted at home. A man who reads this poem to his wife as a demand has missed his own part in it, which is trust, respect and thanks."
+     ]
+    ],
+    "ask": [
+     "Who has done quiet work for you for years?",
+     "What do people praise you for, and what would you like them to see?"
+    ],
+    "v": [
+     [
+      10,
+      "A wife of noble character, who can find? She is far more precious than rubies."
+     ],
+     [
+      25,
+      "Strength and honor are her clothing, and she can laugh at the days to come."
+     ],
+     [
+      30,
+      "Charm is deceptive and beauty is fleeting, but a woman who fears the LORD is to be praised."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Працює, торгує, сміється",
+    "story": "Книга Приповістей закінчується поемою про чеснотну дружину. В єврейському тексті її рядки йдуть за абеткою, від першої літери до останньої. Вона купує поле, продає одяг, годує дім, допомагає бідним і не боїться завтрашнього дня.",
+    "main": "Ось як виглядає мудрість усієї книги у звичайному житті: праця, доброта, тверезий розум і довіра до Бога. Останні рядки показують корінь. Ця жінка боїться Бога, тобто шанує Його, і це лишається, коли врода минає.",
+    "gospel": "Вірш 30 хвалить її за те, що вона богобоязна, а саме цього бракує кожному з нас. Жодна праця не зробить людину праведною перед Богом. Ісус шанував Бога досконало й помер за жінок і чоловіків, які так не жили. Перестань заробляти Боже схвалення, принеси Йому свій гріх і поклади надію на самого Христа. Тоді добрі діла зростатимуть зі спокійного серця.",
+    "step": "Скажи жінці, яка трудилася для тебе, мамі, дружині, сестрі чи сусідці, за що саме ти їй дякуєш.",
+    "prayer": "Господи, Ти бачиш працю, якої ніхто не помічає. Дякую за жінок, які мене годували, одягали й носили на руках. Звільни мене від порівнянь. Дай мені серце, якому Ти дорожчий за людську похвалу. Амінь.",
+    "points": [
+     [
+      "Портрет, а не розклад на день",
+      "За один день усього цього не робить ніхто. Поема збирає ціле життя, як фотоальбом, та й служниці цій жінці допомагають. Якщо ти читаєш її в утомі, з дитиною на руках чи наодинці з усіма клопотами, це не перелік твоїх невдач. І не опис того, якою мусить бути кожна жінка: незаміжня чи вдова може шанувати Бога так само щиро."
+     ],
+     [
+      "Чоловік каже це вголос",
+      "Діти й чоловік хвалять її, а останній рядок просить похвалити її вчинки прилюдно. Удома її не сприймають як належне. Хто читає цю поему дружині як вимогу, той проґавив свою частину: довіру, повагу і вдячність."
+     ]
+    ],
+    "ask": [
+     "Хто роками робить для тебе непомітну роботу?",
+     "За що тебе хвалять, а що тобі хотілося б, щоб побачили?"
+    ],
+    "v": [
+     [
+      10,
+      "Хто жінку чеснотну знайде? а ціна її більша від перел:"
+     ],
+     [
+      25,
+      "Сила та пишність одежа її, і сміється вона до прийдещнього дня."
+     ],
+     [
+      30,
+      "Краса то омана, а врода марнота, жінка ж богобоязна вона буде хвалена!"
+     ]
+    ]
+   }
+  }
+ ]
+}
