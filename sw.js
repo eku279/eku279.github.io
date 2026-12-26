@@ -8,6 +8,7 @@ const FILES = {
   '/susidy/': ['/susidy/arkushi.pdf', '/susidy/sheets.pdf'],
   '/odesa/power/': [],
   '/chytannia/': ['/chytannia/texts.js', '/chytannia/teksty.pdf'],
+  '/ukryttia/': [],
 };
 const PAGE = new URL(self.registration.scope).pathname, NAME = 'offline ' + PAGE;
 const SHARED = ['/next.js', '/offline.js', '/report.js'], MORE = FILES[PAGE] || [];

@@ -10,8 +10,8 @@ def midi(name,prog,notes,dur,drum=False,lead=0):
     x,_=sf.read('/tmp/a.wav'); fin(name,x,dur)
 def fin(name,x,dur):
     on=np.argmax(np.abs(x).max(1)>.002); x=x[on:on+int(dur*SR)]; x=np.vstack([x,np.zeros((max(0,int(dur*SR)-len(x)),2))]); k=int(min(.25,dur*.4)*SR); x[-k:]*=np.linspace(1,0,k)[:,None]**2; x=x/np.abs(x).max()*.6; sf.write(name+'.wav',x.mean(1),SR)
-midi('s-right',12,[(0,79,80,.3),(.09,83,86,.6)],.8)                 # marimba, up a third in the key of the music
-midi('s-wrong',12,[(0,59,62,.3),(.14,55,58,.5)],.75)                # lower and softer, never a buzzer
+midi('s-right',12,[(0,79,80,.3),(.09,83,86,.6)],.5)                  # marimba, up a third in the key of the music
+midi('s-wrong',12,[(0,59,62,.3),(.14,55,58,.5)],.55)                # lower and softer, never a buzzer
 midi('s-tap',0,[(0,76,70,.1)],.16,drum=True)                        # wood block
 midi('s-done',46,[(i*.075,m,66+i*3,1.6) for i,m in enumerate((55,62,67,71,74,79,83,86))],2.6)   # harp, G major
 rng=np.random.default_rng(5); n=int(.9*SR); t=np.arange(n)/SR; y=np.zeros(n)                       # water: a plop and a few bubbles
