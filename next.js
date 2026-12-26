@@ -11,6 +11,7 @@ const CHAPTERS = ['Коротке читання на кожен розділ: �
 const SERMON = ['Вірші двома мовами, церковні слова й ідіоми поруч із планом проповіді', 'Verses in two languages, church words and idioms beside a sermon outline', '帮助翻译讲道：经文、教会用词和习语（英文、乌克兰文）'];
 const ASK = ['12 чесних запитань про Бога, війну та церкву', '12 honest questions about God, war and the church', '十二个关于信仰的真实问题'];
 const FIND = ['Уроки, запитання, слова й відео про будь-який розділ Біблії', 'Lessons, questions, words and videos on any Bible chapter'];
+const PILGRIM = ['Гра за книгою Джона Буньяна: дванадцять етапів від міста Загибелі до Небесного Міста', 'A game from John Bunyan’s book: twelve stages from the City of Destruction to the Celestial City'];
 const NAME = {
   bible: ['/bible/', 'Знайти за уривком Біблії', 'Find by Bible passage'],
   today: ['/today/', 'Слово на сьогодні', 'Today’s reading'],
@@ -22,6 +23,7 @@ const NAME = {
   library: ['', 'Реформатська бібліотека', 'Reformed Library'],
   catechism: ['/catechism/', 'Катехизиси українською', 'Catechisms in Ukrainian'],
   church: ['/church/', 'ШІ-помічник для церкви', 'AI helper for your church'],
+  pilgrim: ['/pilgrim/', 'Подорож Пілігрима: гра', 'The Pilgrim’s Progress: a game'],
   holywar: ['/games/holy-war/', 'Духовна війна: гра', 'The Holy War: a game'],
   glossary: ['/glossary/', 'Церковний словник', 'Church glossary', '教会词汇表'],
   interpreter: ['/interpreter/', 'Помічник перекладача проповіді', 'Sermon interpreter’s helper', '讲道翻译助手'],
@@ -40,9 +42,10 @@ const NAME = {
 const NEXT = {
   today: [['chapters', ...CHAPTERS], ['pytannia', ...ASK], ['library', 'Усі відео на Євангеліє від Івана', 'All videos and episodes on the Gospel of John', '', lib('book=43')], ['bible', ...FIND], ['koly', 'Якщо зараз важко: прості поради й слова, які можна сказати Богові', 'If life is hard right now: simple advice and words to pray, in Ukrainian']],
   chapters: [['today', ...JOHN], ['growing', '12 коротких уроків про віру в Ісуса', '12 short lessons about faith in Jesus'], ['workbook', 'Як самостійно розібрати уривок, крок за кроком', 'How to study a passage yourself, step by step'], ['bible', ...FIND]],
-  growing: [['today', ...JOHN], ['bible', ...FIND], ['holywar', 'Захисти місто Мансоул і його п’ять брам. За книжкою Джона Буньяна', 'Defend the town of Mansoul and its five gates. After John Bunyan’s book'], ['koly', 'Якщо зараз важко: прості поради й слова, які можна сказати Богові', 'If life is hard right now: simple advice and words to pray, in Ukrainian'], ['church', 'Готові запити до ШІ, якщо ти ведеш групу або навчаєш інших', 'Ready-made AI prompts if you lead a group or teach others']],
+  growing: [['today', ...JOHN], ['bible', ...FIND], ['holywar', 'Захисти місто Мансоул і його п’ять брам. За книжкою Джона Буньяна', 'Defend the town of Mansoul and its five gates. After John Bunyan’s book'], ['koly', 'Якщо зараз важко: прості поради й слова, які можна сказати Богові', 'If life is hard right now: simple advice and words to pray, in Ukrainian'], ['church', 'Готові запити до ШІ, якщо ти ведеш групу або навчаєш інших', 'Ready-made AI prompts if you lead a group or teach others'], ['pilgrim', ...PILGRIM]],
+  pilgrim: [['growing', '12 коротких уроків про віру в Ісуса', '12 short lessons about faith in Jesus'], ['pytannia', 'Мертві не воскресають? І ще 11 чесних запитань', 'Dead people don’t rise? And 11 more honest questions', '', '/pytannia/#risen'], ['bible', ...FIND]],
   workbook: [['growing', '12 коротких уроків для тих, хто щойно повірив', '12 short lessons for new believers'], ['today', ...JOHN], ['bible', ...FIND]],
-  pytannia: [['bible', ...FIND], ['library', 'Відео про те, хто такий Ісус', 'Videos on who Jesus is', '', lib('topic=christ')], ['catechism', 'Короткі відповіді про основи віри', 'Short answers about the basics of the faith'], ['students', '', '', '签证、住房、安全和学习'], ['glossary', '', '', '四百个教会常用词，中文、英文、乌克兰文对照']],
+  pytannia: [['bible', ...FIND], ['library', 'Відео про те, хто такий Ісус', 'Videos on who Jesus is', '', lib('topic=christ')], ['catechism', 'Короткі відповіді про основи віри', 'Short answers about the basics of the faith'], ['students', '', '', '签证、住房、安全和学习'], ['glossary', '', '', '四百个教会常用词，中文、英文、乌克兰文对照'], ['pilgrim', ...PILGRIM]],
   koly: [ // Ukrainian only
     ['pytannia', 'Якщо Бог є, чому йде війна? Ще 11 чесних запитань', '', '', '/pytannia/#war'], ['library', 'Відео про страждання', '', '', lib('topic=suffering')], ['dokazy', 'Якщо війна пошкодила чи забрала дім', 'If the war damaged or took your home'], ['dopomoha', 'Якщо не вистачає грошей на життя', 'If there isn’t enough to live on'], ['rezume', 'Якщо потрібна робота', 'If you need work']],
   catechism: [['bible', ...FIND], ['today', ...JOHN], ['church', 'Готові запити до ШІ для уроку, вікторини чи оголошення', 'Ready-made AI prompts for a lesson, a quiz or an announcement']],

@@ -142,18 +142,29 @@ def courses():
         add("chinese", f"{l['uk']} ({l['lv']})", f"{l['en']} ({l['lv']})", f"/chinese/#{l['id']}", refs(body["b"]["re"]))
 
 
+def pilgrim():
+    """The promises lying in each stage of the game. The Ukrainian titles are in its dictionary, UK."""
+    page = read("pilgrim/index.html")
+    promises = page[page.index("const VERSES = {"):]
+    for n, (name, title) in enumerate(re.findall(r"\bid: '(\w+)', title: '([^']+)'", page), 1):
+        block = re.search(rf"\b{name}: \[\n(.*?\])\]", promises, re.S)[1]
+        uk = json.loads(re.search(rf"^  {re.escape(json.dumps(title))}: (\".*\"),?$", page, re.M)[1])
+        found = refs("; ".join(re.findall(r"'([^']+ \d+:\d+)'\]", block)))
+        add("game", f"Подорож Пілігрима: {uk}", f"The Pilgrim’s Progress: {title}", f"/pilgrim/#stage-{n}", found)
+
+
 def games():
     verses = re.findall(r"ref: \['([^']+)', '[^']+'\]", read("games/holy-war/text.js"))
     add("game", "Духовна війна", "The Holy War", "/games/holy-war/", refs(". ".join(verses)))
 
 
 def main():
-    for job in (today, by_chapter, growing, talks, grief, catechisms, words, courses, games):
+    for job in (today, by_chapter, growing, talks, grief, catechisms, words, courses, games, pilgrim):
         job()
     kinds = {}
     for e in entries:
         kinds[e[0]] = kinds.get(e[0], 0) + 1
-    least = dict(today=1, chapter=17, lesson=12, study=9, talk=12, grief=10, catw=100, catb=20, word=300, english=40, chinese=70, game=1)
+    least = dict(today=1, chapter=17, lesson=12, study=9, talk=12, grief=10, catw=100, catb=20, word=300, english=40, chinese=70, game=13)
     short = [k for k, n in least.items() if kinds.get(k, 0) < n]
     if short:   # a page was rebuilt and can't be read any more
         sys.exit(f"Too few passages found for: {', '.join(short)}. Nothing was changed.")
