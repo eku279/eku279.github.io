@@ -23,7 +23,15 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 | `bible` | Find by Bible passage: everything on the site about a chapter |
 | `tools` | Scripts that GitHub runs every Monday |
 
-`tools/connect.py` links the catechism, the daily reading and the two courses to videos in the [Reformed Library](https://github.com/eku279/reformed-library). To change which videos stand under a catechism question, edit `catechism/videos-map.json`. `tools/check_links.py` looks for broken links.
+`tools/connect.py` links the catechism, the daily reading and the two courses to videos in the [Reformed Library](https://github.com/eku279/reformed-library). To change which videos stand under a catechism question, edit `catechism/videos-map.json`. `tools/check_links.py` looks for broken links. `tools/sitemap.py` writes `sitemap.xml`, the page list for Google.
+
+After every change GitHub also runs the tests of `dokazy` and `dopomoha` (`.github/workflows/tests.yml`). If one fails, it sends an email.
+
+## Bible texts and pictures
+
+- `today` goes through a whole book of the Bible, so its English verses are from the Berean Standard Bible (public domain; the text is in `interpreter/bible`). The NASB may not be used there: its publisher allows up to 1,000 verses, but not a whole book.
+- `growing`, `workbook`, `pytannia` and `books` quote single passages from the NASB 1995. Keep the notice with the link to www.Lockman.org on those pages.
+- The `share.png` files (1200 × 630) are the pictures people see when someone shares a link.
 
 ## How the pages stay connected
 

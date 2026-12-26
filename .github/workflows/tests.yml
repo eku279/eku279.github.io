@@ -1,0 +1,39 @@
+name: Tests
+
+# After every change: do the two help pages still give the right answers, and does every link on the site lead somewhere?
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Links inside the site
+        run: python3 tools/check_links.py --here
+      - name: Are the two help pages built from their newest rules?
+        run: |
+          python3 dokazy/build.py
+          python3 dopomoha/build.py
+          git diff --exit-code -- dokazy dopomoha
+      - name: Get a browser
+        run: |
+          python3 -m venv /tmp/venv
+          /tmp/venv/bin/pip install --quiet playwright
+          /tmp/venv/bin/playwright install --with-deps chromium
+      - name: Evidence folder
+        run: /tmp/venv/bin/python dokazy/tests/test_page.py
+      - name: What help am I entitled to
+        if: ${{ !cancelled() }}
+        run: /tmp/venv/bin/python dopomoha/tests/test_page.py
