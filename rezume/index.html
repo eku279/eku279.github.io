@@ -1,7 +1,8 @@
 <!DOCTYPE html>
-<html lang="uk" data-lang="uk">
+<html lang="uk" data-lang="uk" translate="no">
 <head>
 <meta charset="utf-8">
+<meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Резюме разом</title>
 <meta name="description" content="Безкоштовна сторінка для волонтерів: прості запитання, готове резюме, повідомлення роботодавцю та підготовка до співбесіди.">
@@ -50,7 +51,7 @@ h1{font-size:clamp(32px,5.4vw,52px);font-weight:800}header p{font-size:18px}
 label,.lab{display:block;font-weight:600;font-size:16px;margin-bottom:14px}label small,.lab small{display:block;font-weight:400;font-size:14.5px}
 input:not([type=checkbox]),textarea,select{display:block;width:100%;margin-top:5px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-weight:400;min-height:46px}
 textarea{min-height:92px;resize:vertical}
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0 14px}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:0 14px;align-items:end}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 16px}
 .chips button{border:1.5px solid var(--line);border-radius:12px;background:var(--bg);padding:7px 13px;font-size:15.5px;text-align:left;font-weight:400;line-height:1.3}
 .chips button[aria-pressed=true]{background:var(--cherry);border-color:var(--cherry);color:#fff}
@@ -73,10 +74,10 @@ textarea{min-height:92px;resize:vertical}
     <h2><u-a>Про людину</u-a><e-n>About the person</e-n></h2>
     <p><u-a>Жирні запитання читайте вголос, дрібний текст призначено вам. Вік, сімейний стан, діагнози й фото в резюме не потрібні.</u-a><e-n>Read the bold questions aloud; the small text is for you. Age, family status, diagnoses and a photo aren't needed on a résumé.</e-n></p>
     <div class="two">
-      <label><u-a>Ім'я та прізвище</u-a><e-n>First and last name</e-n><input id="name" data-k="name" autocomplete="off"></label>
-      <label><u-a>Місто або район</u-a><e-n>City or district</e-n><small><u-a>Де живете зараз, без вулиці й будинку</u-a><e-n>Where you live now, no street address</e-n></small><input id="city" data-k="city" autocomplete="off" placeholder="Одеса, Таїрова"></label>
-      <label><u-a>Телефон</u-a><e-n>Phone</e-n><small><u-a>Номер, на який справді відповідаєте</u-a><e-n>A number you really answer</e-n></small><input id="phone" data-k="phone" type="tel" autocomplete="off" placeholder="+380…"></label>
-      <label><u-a>Email (якщо є)</u-a><e-n>Email (if any)</e-n><input id="mail" data-k="mail" type="email" autocomplete="off"></label>
+      <label><u-a>Ім'я та прізвище</u-a><e-n>First and last name</e-n><input id="name" spellcheck="false" data-k="name" autocomplete="off"></label>
+      <label><u-a>Місто або район</u-a><e-n>City or district</e-n><small><u-a>Де живете зараз, без вулиці й будинку</u-a><e-n>Where you live now, no street address</e-n></small><input id="city" spellcheck="false" data-k="city" autocomplete="off" placeholder="Одеса, Таїрова"></label>
+      <label><u-a>Телефон</u-a><e-n>Phone</e-n><small><u-a>Номер, на який справді відповідаєте</u-a><e-n>A number you really answer</e-n></small><input id="phone" spellcheck="false" data-k="phone" type="tel" autocomplete="off" placeholder="+380…"></label>
+      <label><u-a>Email (якщо є)</u-a><e-n>Email (if any)</e-n><input id="mail" spellcheck="false" data-k="mail" type="email" autocomplete="off"></label>
     </div>
     <label><u-a>Яку роботу шукаєте?</u-a><e-n>What job are you looking for?</e-n><small><u-a>Одна професія на одне резюме. Для іншої роботи зробіть друге.</u-a><e-n>One occupation per résumé. Make a second one for a different job.</e-n></small><input id="goal" data-k="goal" autocomplete="off" placeholder="Кухар"></label>
     <div class="lab"><u-a>Як можете працювати?</u-a><e-n>How can you work?</e-n></div><div class="chips" id="modes"></div>
