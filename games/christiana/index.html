@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uk" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<title>Подорож Християни · Christiana’s journey</title>
+<meta name="claude:search" content="A side-scrolling story game in nine short stages, in Ukrainian and English, after Part Two of The Pilgrim’s Progress by John Bunyan. Christiana walks to the Celestial City with her four sons, Mercy and slower friends; the player helps whoever falls behind. Flat illustrated landscapes. Works with a keyboard or with touch buttons on a phone.">
+<meta name="description" content="Дев’ять коротких етапів за другою частиною книжки Джона Буньяна: іти разом і нікого не лишити позаду. · Nine short stages after Part Two of John Bunyan’s book: walk together and leave nobody behind.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="canonical" href="https://eku279.github.io/games/christiana/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://eku279.github.io/games/christiana/"><meta property="og:title" content="Подорож Християни · Christiana’s journey"><meta property="og:description" content="Іти разом і нікого не лишити позаду. · Walk together and leave nobody behind."><meta property="og:image" content="https://eku279.github.io/games/christiana/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314482c'/%3E%3Cpath d='M16 28V9M16 14l-5-4M16 14l5-4M16 20l-5-4M16 20l5-4M16 9l0-4' stroke='%23f4c443' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="../bible/style.css">
+<style>#list button{display:flex;flex-direction:column}#list li,#list li:nth-child(-n+2){grid-column:span 2}@media(max-width:760px){#list li,#list li:nth-child(-n+2){grid-column:auto}}#btns [data-k=jump]{display:none}#play.port .three #btns{grid-template-columns:1fr}</style>
+</head>
+<body>
+<main id="home">
+  <header class="top"><a id="back" href="/games/"></a><div class="lang" role="group" aria-label="Мова · Language"><button data-lang="uk">Українська</button><button data-lang="en">English</button></div></header>
+  <h1 id="h1"></h1><p id="lead"></p>
+  <ul id="list"></ul>
+  <section id="more"></section>
+  <footer><div id="foot"></div></footer>
+</main>
+<div id="play" hidden>
+  <div id="stage">
+    <canvas id="cv"></canvas>
+    <div id="hud"><div id="left"><p id="goal" role="status"></p><div id="meters"></div></div><div id="tools"><button id="lng"></button><button id="snd"></button><button id="menu"></button></div></div>
+    <p id="toast" role="status"></p>
+  </div>
+  <div id="under">
+    <div id="pad"><div id="walk"><i data-d="-1">◀</i><i data-d="1">▶</i></div><div id="btns"><button data-k="act"></button><button data-k="hold" hidden></button><button data-k="jump"></button></div></div>
+    <p id="keys"></p>
+  </div>
+  <div id="dlg" hidden><p id="who"></p><div id="say"></div><div id="opts"></div></div>
+  <div id="card" hidden></div>
+</div>
+<script>
+/* The engine and the drawings are those of games/bible/ and games/stories/; this page gives them other words, links and sounds. Verses: Berean Standard Bible and Огієнко, word for word. */
+window.SET = {
+  audio: '../bible/audio/',
+  link: g => { const n = GAMES[GAMES.indexOf(g) + 1]; return n ? `<a href="#${n.id}">${tr(['Next stage', 'Наступний етап'])}</a>` : `<a href="/pilgrim/">${tr(['Christian’s journey', 'Подорож Християнина'])}</a><a href="/koly/">${tr(['When it hurts: help in grief', '«Коли болить»: підтримка в горі'])}</a>`; },
+  more: () => `<h2>${tr(['After the same author', 'За книжками того самого автора'])}</h2><p><a href="/pilgrim/">${tr(['The Pilgrim’s Progress', 'Подорож Пілігрима'])}</a><br>${tr(['The first part: Christian’s journey in twelve stages.', 'Перша частина: дорога Християнина, дванадцять етапів.'])}</p><p><a href="/games/holy-war/">${tr(['The Holy War', 'Духовна війна'])}</a><br>${tr(['Defend the town of Mansoul.', 'Захисти місто Мансоул.'])}</p>`,
+  noJump: true,
+  ui: {
+    finished: ['The end of this stage', 'Кінець етапу'],
+    h1: ['Christiana’s journey', 'Подорож Християни'], lead: ['Christian went to the Celestial City alone. Six years later, in 1684, John Bunyan told how his wife and children followed him. This time nobody walks alone. Nine stages of two to four minutes. This is a draft.', 'Християнин пішов до Небесного Міста сам. За шість років, 1684 року, Джон Буньян розповів, як слідом вирушили його дружина й діти. Цього разу ніхто не йде на самоті. Дев’ять етапів по дві–чотири хвилини. Це чернетка.'],
+    back: ['← All games', '← Усі ігри'],
+    foot: ['Nothing you do here is sent anywhere. The games never show God in a picture. The Keeper of the gate and the Interpreter aren’t shown either, because Bunyan is speaking of Christ and of the Holy Spirit there.', 'Гра нікуди нічого не надсилає. Бога тут ніколи не зображено. Не показано і Того, Хто відчиняє ворота, і Тлумача, бо Буньян говорить там про Христа і про Святого Духа.'],
+    nasb: ['English verses: Berean Standard Bible, public domain. Ukrainian verses: Ivan Ohienko’s translation. Bunyan’s book is in the public domain. It is retold here, not translated.', 'Вірші українською: переклад Івана Огієнка. Англійські вірші: Berean Standard Bible, суспільне надбання. Книжка Буньяна теж суспільне надбання. Тут її переказано, а не перекладено.'],
+    sound: ['Music: old hymn tunes in J. S. Bach’s settings, arranged and played by computer with the help of AI (Claude). Sounds: free recordings (CC0) from Freesound and Kenney.', 'Музика: старовинні мелодії гімнів у гармонізаціях Й. С. Баха. Аранжування зроблено за допомогою ШІ (Claude), грає комп’ютер. Звуки: вільні записи (CC0) з Freesound і Kenney.'],
+  },
+};
+</script>
+<script src="../bible/engine.js"></script>
+<script src="../bible/art.js"></script>
+<script src="../stories/kit.js"></script>
+<script src="kit.js"></script>
+<script src="one.js"></script>
+<script src="two.js"></script>
+<script>boot();</script>
+<script src="/next.js" data-page="christiana" defer></script><script src="/report.js" defer></script>
+</body>
+</html>

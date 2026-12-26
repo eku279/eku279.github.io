@@ -198,6 +198,13 @@ def games():
         en, uk = re.search(r"\btitle: \['([^']+)', '([^']+)'\]", page).groups()
         verses = re.findall(r"'((?:1 Kings|Genesis|Daniel|Esther|Ruth|Jonah|Nehemiah) \d+:\d+)'", page)
         add("game", f"Біблійні історії: {uk}", f"Bible stories: {en}", f"/games/stories/#{name}", refs(". ".join(verses)))
+    page = read("games/christiana/one.js") + read("games/christiana/two.js")
+    for part in re.split(r"\nstage\(\d, ", page)[1:]:
+        name, en, uk = re.search(r"id: '(\w+)'.*?\btitle: \['([^']+)', '([^']+)'\]", part, re.S).groups()
+        verses = re.findall(r"Q\('(?:[^'])*', '(?:[^'])*', '([^']+ \d+:\d+)'", part)
+        add("game", f"Подорож Християни: {uk}", f"Christiana’s journey: {en}", f"/games/christiana/#{name}", refs(". ".join(dict.fromkeys(verses))))
+    verses = re.findall(r'"r": \["([^"]+ \d+:\d+)"', read("games/promise/data.js"))
+    add("game", "Обіцяно і сповнено", "Promise and fulfilment", "/games/promise/", refs(". ".join(verses)))
     add("game", "Дорогами Павла", "Paul’s journeys", "/games/paul/", refs("Acts 13:1. Acts 14:1. Acts 16:1. Acts 17:1. Acts 18:1. Acts 19:1. Acts 20:1. Acts 21:1. Acts 27:1. Acts 28:1"))
 
 

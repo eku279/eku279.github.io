@@ -130,7 +130,7 @@ function moveP(dt) {
   if (P.on) { P.coy = .1; P.walk += Math.abs(P.vx) * dt / 13; if (!P.vx) P.walk = 0; if (g != null && ground(P.x - 45) != null && ground(P.x + 45) != null && Math.abs(P.y - g) < 1 && !L.noSafe) L.safe = { x: P.x, y: g }; }
   if (P.y > H + 90) { P.vy = 0; if (L.fallen) L.fallen(); else { snd('fall'); toast(['Try that jump again.', 'Спробуй стрибнути ще раз.']); } P.x = L.safe.x; P.y = L.safe.y; P.vx = 0; P.inv = 1.2; }
 }
-function followers(dt) { L.tail.forEach((f, i) => { const gap = 40 + i * 30, d = P.x - P.face * gap - f.x, far = Math.abs(P.x - f.x); f.vx = far > gap + 8 ? clamp(d * 3.2, -190, 190) : 0; const nx = f.x + f.vx * dt, g = ground(nx), under = g != null ? null : L.ledges.find(s => !s.off && nx > s.x - 14 && nx < s.x + s.w + 14); if (g != null || under || far > 260) f.x = nx; const y = under && (g == null || under.y < g) ? under.y : g; if (y != null) f.y = Math.abs(y - f.y) > 40 ? y : lerp(f.y, y, .3); if (f.vx) { f.face = Math.sign(f.vx); f.walk += Math.abs(f.vx) * dt / 13; } else { f.walk = 0; f.face = P.x > f.x ? 1 : -1; } }); }
+function followers(dt) { L.tail.forEach((f, i) => { const gap = f.gap || 40 + i * 30, top = f.max || 190, d = P.x - P.face * gap - f.x, far = Math.abs(P.x - f.x); f.vx = far > gap + 8 ? clamp(d * 3.2, -top, top) : 0; const nx = f.x + f.vx * dt, g = ground(nx), under = g != null ? null : L.ledges.find(s => !s.off && nx > s.x - 14 && nx < s.x + s.w + 14); if (g != null || under || far > 260) f.x = nx; const y = under && (g == null || under.y < g) ? under.y : g; if (y != null) f.y = Math.abs(y - f.y) > 40 ? y : lerp(f.y, y, .3); if (f.vx) { f.face = Math.sign(f.vx); f.walk += Math.abs(f.vx) * dt / 13; } else { f.walk = 0; f.face = P.x > f.x ? 1 : -1; } }); }
 
 let near = null;
 function update(dt) {
@@ -227,7 +227,7 @@ function open(id, push = true) {
   card(() => `<p class="k">${kicker(G)}</p><h2>${tr(G.title)}</h2><p>${tr(G.intro)}</p><p class="n"><b>${tr(UI.imagined)}:</b> ${tr(G.note)}</p><div class="acts"><button class="go" data-c="start">${tr(UI.start)}</button><button data-c="home">${tr(UI.all)}</button></div>`);
 }
 function finish() {
-  mode = 'end'; done[G.id] = 1; try { localStorage.setItem('passage-games', JSON.stringify(done)); } catch {} snd('bell'); $('#toast').classList.remove('on');
+  mode = 'end'; done[G.id] = 1; try { localStorage.setItem('passage-games', JSON.stringify(done)); } catch {} if (!G.quiet) snd('bell'); $('#toast').classList.remove('on');
   card(() => `<p class="k">${tr(UI.finished)}</p><h2>${tr(G.title)}</h2><blockquote>${verse(G.verse)}</blockquote><p>${tr(G.take)}</p><div class="acts">${lessonLink(G).replace('<a', '<a class="go"')}${SET.link ? '' : `<a href="${bg(G)}" target="_blank" rel="noopener">${tr(UI.read)}</a>`}<button data-c="again">${tr(UI.again)}</button><button data-c="home">${tr(UI.all)}</button></div>`);
 }
 function pause() { if (mode !== 'play') return; letGo(); mode = 'pause'; card(() => `<h2>${tr(UI.paused)}</h2><p>${tr(goalNow)}</p><div class="acts"><button class="go" data-c="resume">${tr(UI.go)}</button><button data-c="again">${tr(UI.restart)}</button><button data-c="music">${tr(hear.m ? UI.musOn : UI.musOff)}</button><button data-c="home">${tr(UI.all)}</button></div>`); }
