@@ -193,11 +193,12 @@ def games():
         verses = re.findall(r"\br: ?\['([^']+ \d+:\d+(?:–\d+)?)'", page)
         add("game", f"Пройди уривок: {uk}", f"Walk the passage: {en}", f"/games/bible/#{name}", refs(". ".join(verses)), refs(main))
 
-    for name in ("ruth", "jonah", "nehemiah"):
+    for name in ("joseph", "ruth", "elijah", "jonah", "daniel", "esther", "nehemiah"):
         page = read(f"games/stories/{name}.js")
         en, uk = re.search(r"\btitle: \['([^']+)', '([^']+)'\]", page).groups()
-        verses = re.findall(r"'((?:Ruth|Jonah|Nehemiah) \d+:\d+)'", page)
-        add("game", f"Три історії: {uk}", f"Three stories: {en}", f"/games/stories/#{name}", refs(". ".join(verses)))
+        verses = re.findall(r"'((?:1 Kings|Genesis|Daniel|Esther|Ruth|Jonah|Nehemiah) \d+:\d+)'", page)
+        add("game", f"Біблійні історії: {uk}", f"Bible stories: {en}", f"/games/stories/#{name}", refs(". ".join(verses)))
+    add("game", "Дорогами Павла", "Paul’s journeys", "/games/paul/", refs("Acts 13:1. Acts 14:1. Acts 16:1. Acts 17:1. Acts 18:1. Acts 19:1. Acts 20:1. Acts 21:1. Acts 27:1. Acts 28:1"))
 
 
 def main():

@@ -1,0 +1,46 @@
+/* The map is one SVG; the view glides to the part that matters. x = (longitude - 9) * 80, y = (44.5 - latitude) * 100. */
+{
+const { tr, el, btn, shuffle, verse, chime, page, screen, ROOT } = Shelf, NS = 'http://www.w3.org/2000/svg', CALM = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const W = { which: ['Which journey?', 'Яка подорож?'], next: ['Where to next? Tap the town on the map or below.', 'Куди далі? Торкнися міста на карті або внизу.'], no: x => [`Not ${x}. Read the hint once more.`, `Не туди: ${x}. Прочитай підказку ще раз.`], on: ['Go on', 'Далі'], go: ['Set out', 'Вирушити'], read: ['Read Acts', 'Читати Дії'], letter: ['Open the letter:', 'Відкрити лист:'], end: ['The end of the journey', 'Кінець подорожі'], all: ['Other journeys', 'Інші подорожі'], nextJ: ['Next journey', 'Наступна подорож'], map: ['Map of the eastern Mediterranean', 'Карта східного Середземномор’я'] };
+const at = t => [(TOWN[t][0] - 9) * 80, (44.5 - TOWN[t][1]) * 100], nm = t => TOWN[t][Shelf.uk ? 3 : 2];
+let s = null, view = [900, 200, 1400, 1000], raf = 0; const map = el('div');
+const svg = document.createElementNS(NS, 'svg'); svg.id = 'map'; svg.setAttribute('role', 'img');
+const curve = (a, b) => { const [x, y] = at(a), [u, v] = at(b), k = .12; return `M${x} ${y}Q${(x + u) / 2 + (v - y) * k} ${(y + v) / 2 - (u - x) * k} ${u} ${v}`; };
+/* the part of the map that shows these towns, in the shape of the frame */
+function frame(towns) { const p = towns.map(at), xs = p.map(q => q[0]), ys = p.map(q => q[1]), r = (svg.clientHeight || 300) / (svg.clientWidth || 360); let x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys), w = Math.max((x1 - x0) * 1.55, 430), h = Math.max((y1 - y0) * 1.5, 300); if (h / w > r) w = h / r; else h = w * r; return [(x0 + x1) / 2 - w / 2, (y0 + y1) / 2 - h / 2, w, h]; }
+function look(to, then, d = 700) { cancelAnimationFrame(raf); const from = view, t0 = performance.now(); const step = t => { const k = CALM ? 1 : Math.min(1, (t - t0) / d), e = k * k * (3 - 2 * k); view = from.map((v, i) => v + (to[i] - v) * e); paint(); k < 1 ? raf = requestAnimationFrame(step) : then?.(); }; raf = requestAnimationFrame(step); }
+function paint() {
+  const u = view[2] / (svg.clientWidth || 360); svg.setAttribute('viewBox', view.map(v => v.toFixed(1)).join(' ')); svg.setAttribute('aria-label', tr(W.map)); const opt = s.opts || [], past = [...new Set([JOURNEY[s.j].from, ...JOURNEY[s.j].stops.slice(0, s.i).map(x => x[0])])], here = s.i ? JOURNEY[s.j].stops[s.i - 1][0] : JOURNEY[s.j].from;
+  /* a name is left out where it would cover another one; the towns to choose from come first */
+  const put = [], label = (t, o) => { const [x, y] = at(t), d = TOWN[t][4], a = 13 * u, f = (o ? 15 : 13) * u, w = nm(t).length * f * .6, X = x + (d === 'r' ? a : d === 'l' ? -a - w : -w / 2), Y = y + (d === 't' ? -a * .95 : d === 'b' ? a * 1.75 : a * .4) - f; if (!o && put.some(([p, q, r, h]) => X < p + r && p < X + w && Y < q + h && q < Y + f)) return ''; put.push([X, Y, w, f]); return `<text x="${x + (d === 'r' ? a : d === 'l' ? -a : 0)}" y="${y + (d === 't' ? -a * .95 : d === 'b' ? a * 1.75 : a * .4)}" font-size="${(o ? 15 : 13) * u}" stroke-width="${3.4 * u}" text-anchor="${d === 'r' ? 'start' : d === 'l' ? 'end' : 'middle'}"${o ? '' : ' opacity=".9"'}>${nm(t)}</text>`; };
+  const choice = opt.map(t => { const [x, y] = at(t); return `<g class="opt" data-t="${t}"><circle cx="${x}" cy="${y}" r="${24 * u}" fill="transparent"/><circle cx="${x}" cy="${y}" r="${9 * u}" fill="${s.bad?.has(t) ? '#8a8f8a' : '#f4c443'}" stroke="#1c2a14" stroke-width="${2.2 * u}"/>${label(t, 1)}</g>`; }).join('');
+  const names = new Map([here, ...[...past].reverse()].map(t => [t, opt.includes(t) ? '' : null])); for (const [t, v] of names) if (v === null) names.set(t, label(t));
+  const legs = JOURNEY[s.j].stops.slice(0, s.i).map((x, i) => curve(i ? JOURNEY[s.j].stops[i - 1][0] : JOURNEY[s.j].from, x[0]));
+  svg.innerHTML = `<path d="${LAND}" fill="#dcc48d" stroke="#b79a5e" stroke-width="${1.2 * u}" fill-rule="evenodd"/>${legs.map((d, i) => `<path id="${i === legs.length - 1 ? 'leg' : ''}" d="${d}" fill="none" stroke="#b5331b" stroke-width="${3.4 * u}" stroke-linecap="round" stroke-dasharray="${i === legs.length - 1 && s.run != null ? 'none' : `${.1 * u} ${7 * u}`}"/>`).join('')}`
+    + past.map(t => { const [x, y] = at(t); return `<circle cx="${x}" cy="${y}" r="${(t === here ? 7 : 5) * u}" fill="${t === here ? '#b5331b' : '#fff'}" stroke="${t === here ? '#fff' : '#b5331b'}" stroke-width="${2.4 * u}"/>${names.get(t)}`; }).join('')
+    + choice + (s.dot ? `<circle cx="${s.dot[0]}" cy="${s.dot[1]}" r="${8 * u}" fill="#fff" stroke="#b5331b" stroke-width="${3 * u}"/>` : '');
+}
+svg.addEventListener('click', e => { const o = e.target.closest('.opt'); if (o) choose(o.dataset.t); });
+function menu() { s = null; screen(el('h2', { textContent: tr(W.which) }), el('div', { className: 'pick' }, ...JOURNEY.map((j, i) => el('button', { type: 'button', onclick: () => { s = { j: i, i: 0, step: 'intro' }; draw(true); } }, el('b', { textContent: tr(j.t) }), el('span', { textContent: tr(j.r) }))))); }
+const box = el('div', { style: 'display:grid;gap:14px' }), fill = (...k) => box.replaceChildren(...k.filter(Boolean));
+function draw(first) {
+  if (!s) return menu(); const J = JOURNEY[s.j]; if (!svg.isConnected) { screen(svg, box); view = frame([J.from, J.stops[0][0], J.stops[1][0]]); } if (first) document.querySelector('main').scrollIntoView({ block: 'start' });
+  const st = J.stops[s.i], was = J.stops[s.i - 1], head = el('p', { style: 'color:var(--soft)', textContent: `${tr(J.t)}, ${tr(J.r)}` });
+  if (s.step === 'intro') { s.opts = null; fill(head, el('p', { className: 'big', style: 'font-weight:400', textContent: tr(J.intro) }), el('div', { className: 'acts' }, btn(W.go, ask, true), btn(W.all, menu))); look(frame([J.from, J.stops[0][0], J.stops[1][0]])); }
+  if (s.step === 'ask') { fill(el('p', { className: 'big soft', textContent: tr(st[2]) }), el('p', { className: 'say', role: 'status', textContent: tr(W.next) }), el('div', { className: 'pick' }, ...s.opts.map(t => { const b = btn(nm(t), () => choose(t)); b.style.fontWeight = 600; b.dataset.t = t; if (s.bad.has(t)) b.classList.add('no'); return b; }))); paint(); }
+  if (s.step === 'there') { const l = was[5] && LETTER[was[5]], go = btn(W.on, () => { if (s.i < J.stops.length) ask(); else { s.step = 'end'; draw(); } }, true);
+    fill(el('h2', { className: 'soft', textContent: nm(was[0]) }), el('p', { textContent: tr(was[3]) }), l && el('p', { style: 'color:var(--soft)', textContent: tr(l[1]) }), el('div', { className: 'acts' }, go, el('a', { href: `${ROOT}chapters/#acts-${was[1]}`, textContent: `${tr(W.read)} ${was[1]}` }), l && el('a', { href: `${ROOT}chapters/#${l[0][0]}-1`, textContent: `${tr(W.letter)} ${tr([l[0][1], l[0][2]])}` }))); paint(); go.focus({ preventScroll: true }); }
+  if (s.step === 'end') { chime(); s.opts = null; const go = s.j < JOURNEY.length - 1 && btn(W.nextJ, () => { s = { j: s.j + 1, i: 0, step: 'intro' }; draw(true); }, true); fill(el('h2', { textContent: tr(W.end) }), verse(J.verse), el('div', { className: 'acts' }, go, btn(W.all, menu))); look(frame([J.from, ...J.stops.map(x => x[0])])); }
+}
+function ask() { const st = JOURNEY[s.j].stops[s.i], here = s.i ? JOURNEY[s.j].stops[s.i - 1][0] : JOURNEY[s.j].from; s.opts = shuffle([st[0], ...st[4]]); s.bad = new Set(); s.step = 'ask'; draw(); look(frame([here, ...s.opts])); }
+function choose(t) {
+  if (!s || s.step !== 'ask' || s.bad.has(t)) return; const st = JOURNEY[s.j].stops[s.i];
+  if (t !== st[0]) { s.bad.add(t); box.querySelector('.say').textContent = tr(W.no(nm(t))); box.querySelector(`[data-t="${t}"]`).classList.add('no'); paint(); return; }
+  s.i++; s.opts = null; s.step = 'move'; s.run = 0; paint(); const len = () => svg.querySelector('#leg'), t0 = performance.now(), L = len().getTotalLength(), mine = s;
+  const step = n => { if (s !== mine) return; const k = CALM ? 1 : Math.min(1, (n - t0) / 1300), p = len().getPointAtLength(L * k); s.dot = [p.x, p.y]; paint(); const leg = len(); leg.setAttribute('stroke-dasharray', `${L * k} ${L * 2}`); if (k < 1) return void requestAnimationFrame(step); s.dot = null; s.run = null; s.step = 'there'; draw(); };
+  cancelAnimationFrame(raf); requestAnimationFrame(step);
+}
+addEventListener('resize', () => { if (s && svg.isConnected) { const J = JOURNEY[s.j]; view = frame(s.opts ? [s.i ? J.stops[s.i - 1][0] : J.from, ...s.opts] : [J.from, ...J.stops.slice(0, s.i + 1).map(x => x[0])]); paint(); } });
+page({ title: ['Paul’s journeys', 'Дорогами Павла'], lead: ['Travel with Paul from town to town through the book of Acts. Choose where he goes next.', 'Мандруй із Павлом від міста до міста сторінками книги Дій. Обирай, куди він піде далі.'],
+  foot: [['The routes are simplified, and some small stops are left out. The coastline is today’s (Natural Earth, public domain).', 'Маршрути спрощено, деякі невеликі зупинки пропущено. Берегова лінія сучасна (Natural Earth, суспільне надбання).'], ['English verses: Berean Standard Bible. Ukrainian verses: Ivan Ohienko’s translation.', 'Вірші українською: переклад Івана Огієнка. Англійські вірші: Berean Standard Bible.']], draw });
+}
