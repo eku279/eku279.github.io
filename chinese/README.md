@@ -3,7 +3,7 @@
 A free Mandarin course (simplified characters) in Ukrainian and English.
 Page: https://eku279.github.io/chinese/
 
-**Status: draft.** The lessons were written by AI (Claude) and reviewed by a second AI (Gemini). No native speaker of Chinese has checked them yet. Corrections are welcome: open an issue or write to [@edi2730](https://www.instagram.com/edi2730/) on Instagram.
+**Status: draft.** The lessons were written by AI (Claude). Levels A0 to A2 were also reviewed by a second AI (Gemini); the later levels have not been yet. No native speaker of Chinese has checked them yet. Corrections are welcome: open an issue or write to [@edi2730](https://www.instagram.com/edi2730/) on Instagram.
 
 ## What is ready
 
