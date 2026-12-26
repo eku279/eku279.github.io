@@ -30,8 +30,10 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 | `svitlo` | A blackout plan for churches: what to prepare, a service without power, what to power first (draft) |
 | `den` | Plan your day around the power: a day planner for families in power cuts (draft) |
 | `susidy` | Printable neighbour check-in sheets for long power cuts (draft) |
+| `ukryttia` | Ігри в укритті / Games for the shelter: builds a plan of quiet games for 10, 20 or 40 minutes from a list of 24 (`G`, in the page's script); it opens without internet (draft) |
+| `dzvinok` | Дзвінок щочетверга / A call every Thursday: a church kit for weekly calls to lonely older people. Paper only: it has no fields for names (draft) |
 | `voda` | Drinking water in Odesa: the free city pump rooms, how much water to keep at home, and a notice to print (draft). Repairs change often: see `voda/README.md` |
-| `rezume` | Résumé helper for job seekers |
+| `rezume` | Résumé helper for job seekers, with a step for veterans: civilian words for military work (`MIL`), interview questions (`VQ`) and contacts (`VL`). No veteran has checked that step yet |
 | `napriam` | Find your direction: for Ukrainian university students, what AI changes in 15 fields and a plan for one month (draft) |
 | `dokazy` | Evidence folder: claims to the Register of Damage for Ukraine (draft, not checked by a lawyer) |
 | `dopomoha` | What help am I entitled to: payments, subsidies and other help for people on low incomes (draft) |
@@ -50,6 +52,7 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 | `games/kit` | What those three games share: people, scenery, the panel, story lines, sound (`kit.js`, `kit.css`). In each game `text.js` holds all the words, as [English, Ukrainian] |
 | `games/yellow-cart` | Yellow cart 12-in-1, three pixel games (a platformer, a tower defense and an undersea shooter) in four versions each, behind one menu, in the spirit of old 100-in-1 cartridges. English only, one file, no lesson in it. To add a version, add a line to `LIST` in the page's script; to add a game, add a function to `GAMES`. The tunes are original and played by the page itself. Linked from `games` |
 | `odesa` | Guides to Odesa: for Chinese music students, for Ukrainians from other regions, and for English speakers from abroad |
+| `odesa/30` | Перші 30 днів в Одесі / Your first 30 days in Odesa: a calendar for people just evacuated, with a second tab for a church that welcomes a family (draft). The tasks are in `P`, in the page's script. Sums, limits and phone numbers were checked on 26 December 2026; when they change in `dopomoha`, change them here too |
 | `odesa/power` | Blackout basics for newcomers in Odesa, in Chinese and English (draft) |
 | `bible` | Find by Bible passage: everything on the site about a chapter |
 | `tools` | Scripts that GitHub runs every Monday |
@@ -86,7 +89,7 @@ Almost every page ends with `<script src="/next.js" data-page="..." defer></scri
 
 ## Pages that open without internet
 
-`svitlo`, `den`, `susidy` and `odesa/power` are needed most when the power and the internet are gone, so they load `/offline.js`. `chytannia` does too, for lessons without internet. After one visit in Chrome or Safari the browser keeps a copy (`/sw.js` does it), and a line under the header says so. With internet the reader always gets the newest page. The day planner also keeps the last schedule it loaded and shows when that was.
+`svitlo`, `den`, `susidy`, `ukryttia` and `odesa/power` are needed most when the power and the internet are gone, so they load `/offline.js`. `chytannia` does too, for lessons without internet. After one visit in Chrome or Safari the browser keeps a copy (`/sw.js` does it), and a line under the header says so. With internet the reader always gets the newest page. The day planner also keeps the last schedule it loaded and shows when that was.
 
 - To add a page: a line in `FILES` in `sw.js`, and `<script src="/offline.js" defer></script>` in the page. Don't add `rezume`, `dokazy` or `dopomoha`: they promise to store nothing.
 - To switch it off: replace the whole of `sw.js` with `self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('offline ')).map(n=>caches.delete(n)))).then(()=>self.registration.unregister())));` and take the `offline.js` line out of the pages. Don't just delete `sw.js`: phones that saved a page would keep the old keeper.

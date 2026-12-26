@@ -34,7 +34,7 @@ midnight = lambda n: str(int(time.time()) // 86400 * 86400 + n * 86400)
 
 with sync_playwright() as p:
     b = p.chromium.launch()
-    ok("pages listed in sw.js", len(PAGES) == 5, str(PAGES))
+    ok("pages listed in sw.js", len(PAGES) == 6, str(PAGES))
     for path in PAGES:
         mode["now"] = "on"; errs = []
         c = b.new_context(viewport={"width": 390, "height": 844}, locale="uk-UA", timezone_id="UTC"); g = c.new_page(); g.on("pageerror", lambda e: errs.append(str(e)))
