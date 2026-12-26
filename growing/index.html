@@ -136,7 +136,13 @@ blockquote{margin:0;font-size:clamp(21px,5.6vw,30px);line-height:1.38;font-weigh
 .sl[inert] *{animation:none!important}
 .step i.now{animation:mWide .7s .3s backwards;transform-origin:0 50%}
 .sl details[open]>:not(summary){animation:mIn .5s backwards}.sl details[open] dl>*{animation:mIn .5s calc(var(--n)*.22s) backwards}
-.again{align-self:center;color:#fff;font-size:16px}
+.again{align-self:center;color:#fff;font-size:16px}.white .again,.pale .again{color:#13281b;margin-block:-12px}.white .sc,.pale .sc{flex:none;width:min(100%,430px,46vh)!important}.pale .sc{width:min(100%,430px,36vh)!important}
+.sc .tearL{--k:mTearL;--t:2.6s;transform-origin:50% 100%;animation-timing-function:ease-in-out}.sc .tearR{--k:mTearR;--t:2.6s;transform-origin:50% 100%;animation-timing-function:ease-in-out}
+.sc .dip{--k:mDip;--t:4.2s;animation-timing-function:ease-in-out}.sc .seal{--k:mSeal;--t:4.2s;animation-timing-function:ease-in-out}
+@keyframes mTearL{0%{transform:translateX(44px)}55%{transform:translateX(44px) skewX(20deg)}}
+@keyframes mTearR{0%{transform:translateX(-44px)}55%{transform:translateX(-44px) skewX(-20deg)}}
+@keyframes mDip{0%{transform:none}36%,58%{transform:translateY(74px)}}
+@keyframes mSeal{0%{transform:none}36%,58%{transform:translateX(-52px) rotate(-90deg)}}
 .ear a.new g{transform-box:fill-box;animation:mFade 1.6s .3s backwards}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.again{display:none!important}}
 </style>
@@ -276,6 +282,46 @@ const SC=[
 // 12 the harvest and the water jar left at the well (John 4:28, 35)
 ()=>box('#1d5a3a','<circle cx="264" cy="50" r="22" fill="#f4c443"/><path d="M0 116C90 96 210 122 320 102V210H0Z" fill="#7bb063"/><path d="M0 164C100 150 220 176 320 160V210H0Z" fill="#87683f"/>'+[118,140,162,184,206,228,250,272,294].map((x,i)=>stalk(x,178+(i%2)*8,62+(i*7)%18,.3+i*.2)).join('')+'<path d="M22 184V142H86V184Z" fill="#b9b09a"/><path d="M16 134H92V146H16Z" fill="#a59b84"/><path d="M22 158H86M22 171H86M44 146V158M66 158V171M40 171V184" stroke="#8f866f" stroke-width="3"/>'+G('move',.1,'<path d="M42 106H62L60 112C72 118 70 130 62 134H42C34 130 32 118 44 112Z" fill="#b8623a"/>','--x:0px;--y:-40px'))
 ];
+// Pictures inside a lesson, by "lesson-slide". No words in them, and never a picture of God.
+const badF=(x,y,d)=>G('pop',d,`<path d="M${x} ${y-9}V${y-16}" stroke="#4a2c18" stroke-width="3"/><path d="M${x} ${y+11}C${x-14} ${y+10} ${x-13} ${y-10} ${x-3} ${y-8}C${x+4} ${y-12} ${x+14} ${y-6} ${x+10} ${y+3}C${x+9} ${y+9} ${x+5} ${y+12} ${x} ${y+11}Z" fill="#5b3a4a"/><circle cx="${x-3}" cy="${y+1}" r="3" fill="#2e1a24"/><circle cx="${x+5}" cy="${y+4}" r="2" fill="#2e1a24"/>`);
+const goodF=(x,y,d)=>G('pop',d,`<circle cx="${x}" cy="${y}" r="9" fill="#c93a20"/><circle cx="${x-3}" cy="${y-3}" r="2.4" fill="#f0937c"/>`);
+const TX={
+// sin reaches the heart: bad fruit above, and under the ground the heart it grows from (Mark 7:21-23)
+'1-9':()=>box('#e7dcc4','<path d="M0 100H320V210H0Z" fill="#6a4630"/><path d="M34 150H52M262 134H276M286 178H306M20 188H34M226 194H238M70 124H80" stroke="#7d5840" stroke-width="5" stroke-linecap="round"/>'
+ +G('draw',3.3,'<path pathLength="1" d="M160 146C162 128 156 114 160 98" stroke="#b08a5c" stroke-width="9" fill="none"/><path pathLength="1" d="M148 146C140 126 126 118 98 112" stroke="#b08a5c" stroke-width="5" fill="none" stroke-linecap="round"/><path pathLength="1" d="M172 146C182 126 196 120 224 114" stroke="#b08a5c" stroke-width="5" fill="none" stroke-linecap="round"/>')
+ +G('pop',2.6,'<path d="M160 200C126 176 118 160 126 146C134 134 152 136 160 150C168 136 186 134 194 146C202 160 194 176 160 200Z" fill="#8c2f26"/><path d="M138 152C134 158 136 166 142 172" stroke="#b8564a" stroke-width="4" fill="none" stroke-linecap="round"/>')
+ +G('rise',1.5,'<path d="M0 214H320V330H0Z" fill="#8a7b4e"/><path d="M0 214H320V224H0Z" fill="#a39660"/>','--y:-114px')
+ +'<path d="M150 101C156 78 154 62 150 46H170C166 62 166 78 172 101Z" fill="#4a2c18"/><path d="M156 66C138 58 120 56 104 58M164 62C184 52 202 50 220 54M160 50C154 38 142 28 128 22M162 50C170 36 182 28 196 22" stroke="#4a2c18" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M104 58C96 50 86 52 82 58C90 64 98 64 104 58ZM220 54C228 46 238 48 242 54C234 60 226 60 220 54ZM128 22C124 12 114 10 108 14C112 22 120 26 128 22ZM196 22C202 12 212 12 216 16C212 24 204 26 196 22Z" fill="#a8984e"/>'
+ +badF(116,76,.2)+badF(208,72,.5)+badF(142,48,.8)+badF(184,46,1.1)),
+// the temple curtain tears from top to bottom; the room behind it was empty (Mark 15:38, Hebrews 10:19-20)
+'2-5':()=>{const Z=[[160,40],[153,56],[165,72],[154,90],[166,108],[155,126],[164,144],[156,160],[160,174]],L=Z.map(p=>p.join(' ')).join('L'),band=(a,b)=>`<path d="${a}" fill="${b}"/>`;
+ const half=(s,dx)=>{const o=s<0?-70:390,e=Z.map(p=>(p[0]+dx)+' '+p[1]).join('L'),f=[8,30,52,74,96,118,140].map(x=>s<0?x+dx+4:320-x+dx-4);return `<path d="M${o} 40L${e}L${o} 174Z" fill="#3f4f8f"/>${f.map((x,i)=>`<path d="M${x} 40V174" stroke="${i%2?'#a83a2a':'#7a3b68'}" stroke-width="7" opacity=".85"/>`).join('')}${G('fade',.8,`<path d="M${e}" fill="none" stroke="#e3d6b8" stroke-width="2.5" stroke-linejoin="round"/>`)}`};
+ return box('#b98a3a','<path d="M96 56H224V160H96Z" fill="#ffe9a8"/><path d="M52 40L96 56V160L52 178ZM268 40L224 56V160L268 178Z" fill="#e2b04a"/><path d="M52 40H268L224 56H96Z" fill="#c8963a"/><path d="M96 160H224L268 180H52Z" fill="#f4d27a"/><path d="M128 56V160M160 56V160M192 56V160" stroke="#f2d283" stroke-width="3"/><path d="M0 174H320V210H0Z" fill="#87683f"/>'
+ +G('fade',2.4,'<path d="M116 174H204L236 210H84Z" fill="#f4d27a"/>')
+ +G('tearL',.8,half(-1,-44))+G('tearR',.8,half(1,44))
+ +'<path d="M0 0H320V42H0Z" fill="#d8c9a6"/><path d="M0 34H320V42H0Z" fill="#b9a87e"/><path d="M0 0H58V210H0ZM262 0H320V210H262Z" fill="#e3d6b8"/><path d="M50 0H58V210H50ZM262 0H270V210H262Z" fill="#b9a87e"/><path d="M14 22V196M32 22V196M288 22V196M306 22V196" stroke="#c9b98f" stroke-width="4"/><path d="M0 196H64V210H0ZM256 196H320V210H256Z" fill="#c9b98f"/>')},
+// grace comes first: rain on dry ground, new life, two leaves together (repentance and faith), fruit last (Titus 3:5, Ephesians 2:8-10)
+'3-10':()=>box('#cfe3dc','<path d="M0 138H320V210H0Z" fill="#b08a5c"/><path d="M36 138L46 154L38 168M96 138L90 150M228 138L236 152L228 162M284 138L278 156" stroke="#8a6842" stroke-width="4" fill="none" stroke-linejoin="round"/>'
+ +G('fade',1.3,'<path d="M0 138H320V210H0Z" fill="#6a4630"/><path d="M0 136H320V146H0Z" fill="#7bb063"/>')
+ +[[92,64],[124,84],[196,84],[228,64],[108,112],[212,112],[76,98],[244,98]].map((p,i)=>G('move',.3+(i*3%8)*.16,`<path d="M${p[0]} ${p[1]-8}C${p[0]+6} ${p[1]} ${p[0]+5} ${p[1]+7} ${p[0]} ${p[1]+7}C${p[0]-5} ${p[1]+7} ${p[0]-6} ${p[1]} ${p[0]} ${p[1]-8}Z" fill="#4d93a6"/>`,'--x:0px;--y:-46px')).join('')
+ +'<path d="M62 46C44 46 42 24 60 22C62 6 90 2 100 14C112 0 142 0 150 12C166 0 194 2 202 14C216 2 246 8 248 24C268 24 268 46 250 46Z" fill="#fff8e8"/>'
+ +G('draw',1.9,'<path pathLength="1" d="M160 164C160 176 156 186 158 200" stroke="#d9c39a" stroke-width="4" fill="none"/><path pathLength="1" d="M160 170C150 176 142 178 134 188" stroke="#d9c39a" stroke-width="3" fill="none"/><path pathLength="1" d="M160 170C170 176 178 178 186 188" stroke="#d9c39a" stroke-width="3" fill="none"/>')
+ +'<ellipse cx="160" cy="164" rx="10" ry="7" fill="#4a2c18"/>'
+ +G('up',2.3,'<path d="M160 162C158 134 162 104 160 70" stroke="#4f8d4d" stroke-width="7" fill="none"/>')
+ +G('pop',3.3,'<path d="M160 122C142 124 126 114 122 98C142 94 158 104 160 122Z" fill="#4f8d4d"/><path d="M160 122C178 124 194 114 198 98C178 94 162 104 160 122Z" fill="#7bb063"/>')
+ +G('pop',4,'<path d="M160 84C146 84 138 74 138 62C152 62 160 70 160 84Z" fill="#7bb063"/><path d="M160 84C174 84 182 74 182 62C168 62 160 70 160 84Z" fill="#4f8d4d"/>')
+ +goodF(132,122,4.6)+goodF(188,122,4.8)+goodF(160,62,5)),
+// down into the water and up again, beside a grave that closes and opens (Romans 6:3-4)
+'9-9':()=>box('#f3e3c2',G('rise',3.1,'<circle cx="236" cy="52" r="22" fill="#f4c443"/>','--y:70px')
+ +'<path d="M0 104C50 90 100 96 160 100V210H0Z" fill="#c9d6a4"/><path d="M150 210C150 120 186 62 244 60S320 86 320 100V210Z" fill="#7d8f7a"/><path d="M150 210C152 160 164 126 184 104C180 146 188 180 184 210Z" fill="#91a28b"/><path d="M204 172V128C204 100 250 100 250 128V172Z" fill="#13281b"/><path d="M146 172H320V210H146Z" fill="#87683f"/>'
+ +G('seal',.8,'<circle cx="279" cy="143" r="30" fill="#cdbf9f"/><circle cx="279" cy="143" r="21" fill="none" stroke="#b3a37f" stroke-width="4"/><path d="M268 128L276 136M290 156L297 151" stroke="#9c8c68" stroke-width="4" stroke-linecap="round"/>')
+ +G('dip',.8,'<path d="M50 166C48 124 54 104 78 102C102 104 108 124 106 166Z" fill="#fff8e8"/><path d="M62 124C72 134 86 134 96 124" stroke="#d8c9a6" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M71 92H85V106H71Z" fill="#c98d5a"/><circle cx="78" cy="80" r="17" fill="#d99f6c"/><path d="M60 80C58 58 98 58 96 80C90 72 84 70 78 70S66 72 60 80Z" fill="#4a2c18"/>')
+ +'<path d="M0 138C40 132 110 134 152 140C146 160 150 186 160 210H0Z" fill="#6fb0b5" opacity=".95"/>'
+ +G('ring',1.9,'<ellipse cx="78" cy="152" rx="40" ry="8" fill="none" stroke="#e8f6f4" stroke-width="4"/>')+G('ring',3.7,'<ellipse cx="78" cy="156" rx="62" ry="15" fill="none" stroke="#e8f6f4" stroke-width="4"/>')
+ +G('up',4.2,'<path d="M170 178V160M182 178V154" stroke="#4f8d4d" stroke-width="3"/>')+G('pop',4.5,'<circle cx="170" cy="158" r="5" fill="#c93a20"/><circle cx="182" cy="151" r="5" fill="#fff8e8"/>'))
+};
+const pic=(i,n)=>TX[i+'-'+n]?`${TX[i+'-'+n]()}<button class="link again" data-r="1">${t().replay}</button>`:'';
+
 // words: a tap on an underlined word shows its meaning. "re" finds the word in the lesson text; "e" marks easy words, underlined last
 const WD=[{"i":"holy","g":"holy","e":0,"q":"1 Peter 1:15-16","en":["holy","Pure, and set apart from all evil. God is perfectly holy, and He calls His people to be holy too.","1 Peter 1:15–16"],"ua":["святий","Чистий і відокремлений від усякого зла. Бог досконало святий і кличе Своїх людей до святості.","1 Петра 1:15–16"],"re":{"en":"holy","ua":"свят(?:ий|ою|ими|ість|ості)"}},
 {"i":"gospel","g":"gospel","e":0,"q":"1 Corinthians 15:1-4","en":["gospel","The good news: Christ died for sinners and rose again, and everyone who repents and believes in Him is saved.","1 Corinthians 15:1–4"],"ua":["Євангеліє","Добра новина: Христос помер за грішників і воскрес, і кожен, хто кається й вірить у Нього, має спасіння.","1 Коринтян 15:1–4"],"re":{"en":"gospel","ua":"Євангелі(?:є|я|ю|єм)"}},
@@ -448,10 +494,10 @@ function slides(i){const l=D.L[i],x=l[st.lang],v=l.verse,T1=t(),k=n=>head(T1,n),
  `<section class="sl pale">${k(2)}<h2>${T1.h3}</h2><p>${x.look}</p>${rv(`<dl>${x.parts.map((p,n)=>`<dt style="--n:${n}">${T1.v}${p[0]}</dt><dd style="--n:${n}">${p[1]}</dd>`).join('')}</dl>`)}</section>`,
  `<section class="sl pale">${k(3)}<h2>${T1.h2}</h2><p>${x.ctx}</p></section>`,
  `<section class="sl pale">${k(4)}<h2>${T1.h4}</h2><p>${T1.say4}</p>${rv(`<p class="big">${x.idea}</p>`)}</section>`,
- `<section class="sl pale">${k(5)}<h2>${T1.h5}</h2><p>${x.gospel}</p></section>`,
+ `<section class="sl pale">${pic(i,5)}${k(5)}<h2>${T1.h5}</h2><p>${x.gospel}</p></section>`,
  apply(x,'l'+i),
  `<section class="sl green">${mini(i,1)}<h2>${T1.p1end}</h2><p>${T1.p1p}</p><div class="acts"><button class="link w" data-d="x">${T1.stop}</button></div></section>`,
- ...x.teach.map(y=>`<section class="sl white"><p class="k">${T1.p2h}</p><h2>${y[0]}</h2><p>${y[1]}</p></section>`),
+ ...x.teach.map((y,n)=>`<section class="sl white">${pic(i,P1+n)}<p class="k">${T1.p2h}</p><h2>${y[0]}</h2><p>${y[1]}</p></section>`),
  `<section class="sl green"><p class="k">${T1.verse}</p><blockquote>${st.lang=='ua'?'«'+v.ua+'»':'“'+v.en+'”'}</blockquote><p>${st.lang=='ua'?v.refua:v.ref}</p><div class="acts"><button class="btn" data-v="${i}">${TV[st.lang].go}</button></div></section>`,
  `<section class="sl pale"><p class="k">${T1.check}</p><h2 style="font-size:clamp(24px,6.4vw,36px)">${x.check[0]}</h2><div class="opts">${OR.map(j=>`<button data-c="${j}">${x.check[1][j]}</button>`).join('')}</div><p class="why" aria-live="polite"></p></section>`,
  `<section class="sl red"><h2>${T1.do}</h2>${x.do.split('\n\n').map(p=>`<p>${p}</p>`).join('')}<p class="k">${T1.ex}</p></section>`,
@@ -489,7 +535,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('button,.ear a');
  if(d.a=='qback'){if(qi){qi--;quiz()}else go('start');return}
  if(d.o){st.ans[qi]=+d.o;const stop=qi==0&&+d.o==0||qi==1&&(+d.o!=0||st.ans[0]!=2);if(stop||qi==6){st.ans.length=qi+1;st.path=route();save();return go('result')}qi++;quiz();return top0()}
  if(d.p){st.path=d.p;save();dash();return}
- if(d.r){const v=deck.querySelector('.sc');v.replaceWith(v.cloneNode(true));return}
+ if(d.r){const v=b.closest('.sl').querySelector('.sc');v.replaceWith(v.cloneNode(true));return}
  if(d.l)return go('lesson-'+(+d.l+1));
  if(d.c){const q=D.L[cur][st.lang].check,ok=+d.c==q[2],w=deck.querySelector('.why');deck.querySelectorAll('[data-c]').forEach(x=>{const i=+x.dataset.c;x.className=ok&&i==q[2]?'yes':i==+d.c&&!ok?'no':''});w.textContent=(ok?t().right+' ':t().wrong+' ')+q[3];return}
  if(d.d)d.d=='x'?shut():move(d.d=='f'?1:-1)});
