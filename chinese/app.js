@@ -1,37 +1,37 @@
 // Chinese from zero: a static course. data/index.json has titles and words, data/a0.json … the lessons (built from lessons/*.txt).
 const T = {
   uk: {
-    name: 'Китайська з нуля', lead: 'Безкоштовні уроки: граматика, слова, ієрогліфи й культура. Рівні від A0 до C1 уже готові, план веде до C2.',
+    name: 'Китайська з нуля', lead: 'Безкоштовні уроки: граматика, слова, ієрогліфи й культура. Усі рівні від A0 до C2: 150 уроків.',
     start: 'Почати з першого уроку', go: 'Продовжити', trace: 'Напиши 学 («вчитися») пальцем або мишкою', again: 'Показати ще раз',
-    nav: { home: 'Уроки', words: 'Слова', characters: 'Ієрогліфи', review: 'Повторення', plan: 'План до C2', about: 'Про курс' },
-    a0: 'Звуки, тони, перші ієрогліфи й речення', a1: 'Усі 300 слів і основна граматика HSK 1', a2: 'Ще 700 слів і граматика HSK 2 і 3', b1: 'Ще 1000 слів і граматика HSK 4', b2: 'Ще 1600 слів і граматика HSK 5', c1: 'Ще 1800 слів і граматика HSK 6', lessons: 'уроків', done: 'пройдено', test: 'Перевірка рівня',
+    nav: { home: 'Уроки', words: 'Слова', characters: 'Ієрогліфи', review: 'Повторення', plan: 'План', about: 'Про курс' },
+    a0: 'Звуки, тони, перші ієрогліфи й речення', a1: 'Усі 300 слів і основна граматика HSK 1', a2: 'Ще 700 слів і граматика HSK 2 і 3', b1: 'Ще 1000 слів і граматика HSK 4', b2: 'Ще 1600 слів і граматика HSK 5', c1: 'Ще 1800 слів і граматика HSK 6', c2: 'Понад 900 найважливіших слів HSK 7–9, стиль, література й переклад', lessons: 'уроків', done: 'пройдено', test: 'Перевірка рівня',
     draft: 'Це чернетка. Тексти написав ШІ (Claude), і їх ще не перевіряв носій китайської мови. Знайдеш помилку — напиши @edi2730 в Instagram.',
     dlg: 'Діалог', words: 'Слова', gram: 'Граматика', chars: 'Ієрогліфи', cult: 'Китай і китайці', say: 'Прислів’я', verse: 'Вірш із Біблії', prac: 'Вправи',
-    py: 'Піньїнь', tr: 'Переклад', all: 'Слухати все', slow: 'Повільно', tap: 'Торкнися слова, щоб побачити переклад.', extra: 'поза списком HSK',
+    py: 'Піньїнь', tr: 'Переклад', all: 'Слухати все', slow: 'Повільно', tap: 'Торкнися слова, щоб побачити переклад.', extra: 'поза списком HSK', rest: 'C2 · слова поза уроками', showMore: 'Показати ще', addC2: 'Додати слова HSK 7–9 поза уроками', dropC2: 'Прибрати слова HSK 7–9 поза уроками',
     show: 'Порядок рисок', write: 'Написати', lit: 'Дослівно', next: 'Далі', prev: 'Назад', finish: 'Урок пройдено', finished: 'Пройдено ✓',
     listen: 'Послухай і вибери', mean: 'Що це означає?', find: 'Вибери китайською', fill: 'Встав слово', order: 'Склади речення', check: 'Перевірити', clear: 'Очистити',
     right: 'Правильно!', wrong: 'Правильна відповідь: ', score: 'Результат', more: 'Нові запитання', search: 'Слово, піньїнь або переклад', every: 'Усі уроки', found: 'слів',
     chLead: 'Ієрогліфи зі слів кожного рівня. Натисни на ієрогліф, щоб побачити порядок рисок і написати його.', inw: 'У словах', close: 'Закрити', well: 'Чудово написано!',
     rev: 'Картки', revLead: 'Картки беруться з пройдених уроків. Що краще знаєш слово, то рідше воно повертається.', none: 'На сьогодні все. Пройди новий урок або повернися завтра.', noless: 'Познач хоча б один урок як пройдений, і тут з’являться його слова.', flip: 'Показати відповідь', know: 'Знаю', dont: 'Ще ні', left: 'Залишилося',
-    plan: 'Від A0 до C2', planLead: 'Кожен рівень має 20–24 уроки (A0 має 10). Рівні від A0 до C1 можна проходити вже зараз. Останній, C2, ще попереду.', ready: 'готово', soon: 'у плані', cum: 'слів загалом', gp: 'граматичних тем у переліку HSK',
+    plan: 'Від A0 до C2', planLead: 'Кожен рівень має 20–24 уроки (A0 має 10). Проходити можна всі. На рівні C2 уроки подають понад 900 найважливіших слів, а решту переліку HSK 7–9 шукай у розділі «Слова» й учи картками.', ready: 'готово', soon: 'у плані', cum: 'слів загалом', gp: 'граматичних тем у переліку HSK',
     map: 'Відповідність між HSK і CEFR приблизна: її вибрали для цього курсу, офіційної таблиці тут немає.',
     novoice: 'На цьому пристрої не знайдено китайського голосу. Додай китайську (спрощену) в налаштуваннях озвучення тексту.', pass: 'Рівень пройдено! Можна йти далі.', fail: 'Повтори слова й спробуй ще раз. Для переходу далі потрібно 80%.',
     testLead: 'Двадцять запитань зі слів і граматики рівня. 80% — добрий знак, що можна йти далі.', load: 'Завантаження…', err: 'Не вдалося завантажити уроки. Онови сторінку.', saveNote: 'Поступ зберігається лише в цьому браузері.',
   },
   en: {
-    name: 'Chinese from zero', lead: 'Free lessons in grammar, words, characters and culture. Levels A0 to C1 are ready, and the plan goes up to C2.',
+    name: 'Chinese from zero', lead: 'Free lessons in grammar, words, characters and culture. All levels from A0 to C2: 150 lessons.',
     start: 'Start with lesson one', go: 'Continue', trace: 'Write 学 ("to learn") with your finger or mouse', again: 'Show it again',
-    nav: { home: 'Lessons', words: 'Words', characters: 'Characters', review: 'Review', plan: 'Plan to C2', about: 'About' },
-    a0: 'Sounds, tones, first characters and sentences', a1: 'All 300 words and the core grammar of HSK 1', a2: '700 more words and the grammar of HSK 2 and 3', b1: '1,000 more words and the grammar of HSK 4', b2: '1,600 more words and the grammar of HSK 5', c1: '1,800 more words and the grammar of HSK 6', lessons: 'lessons', done: 'done', test: 'Level check',
+    nav: { home: 'Lessons', words: 'Words', characters: 'Characters', review: 'Review', plan: 'Plan', about: 'About' },
+    a0: 'Sounds, tones, first characters and sentences', a1: 'All 300 words and the core grammar of HSK 1', a2: '700 more words and the grammar of HSK 2 and 3', b1: '1,000 more words and the grammar of HSK 4', b2: '1,600 more words and the grammar of HSK 5', c1: '1,800 more words and the grammar of HSK 6', c2: 'Over 900 key words of HSK 7–9, style, literature and translation', lessons: 'lessons', done: 'done', test: 'Level check',
     draft: 'This is a draft. The texts were written by AI (Claude), and no native speaker of Chinese has checked them yet. If you find a mistake, write to @edi2730 on Instagram.',
     dlg: 'Dialogue', words: 'Words', gram: 'Grammar', chars: 'Characters', cult: 'China and its people', say: 'Saying', verse: 'Bible verse', prac: 'Practice',
-    py: 'Pinyin', tr: 'Translation', all: 'Play all', slow: 'Slow', tap: 'Tap a word to see what it means.', extra: 'not on the HSK list',
+    py: 'Pinyin', tr: 'Translation', all: 'Play all', slow: 'Slow', tap: 'Tap a word to see what it means.', extra: 'not on the HSK list', rest: 'C2 · words outside the lessons', showMore: 'Show more', addC2: 'Add the HSK 7–9 words outside the lessons', dropC2: 'Remove the HSK 7–9 words outside the lessons',
     show: 'Stroke order', write: 'Write it', lit: 'Literally', next: 'Next', prev: 'Back', finish: 'Mark lesson as done', finished: 'Done ✓',
     listen: 'Listen and choose', mean: 'What does it mean?', find: 'Choose the Chinese', fill: 'Fill in the word', order: 'Build the sentence', check: 'Check', clear: 'Clear',
     right: 'Correct!', wrong: 'Correct answer: ', score: 'Score', more: 'New questions', search: 'Word, pinyin or meaning', every: 'All lessons', found: 'words',
     chLead: 'The characters in the words of each level. Tap a character to see its stroke order and write it.', inw: 'In words', close: 'Close', well: 'Well written!',
     rev: 'Flashcards', revLead: 'Cards come from the lessons you have marked as done. The better you know a word, the less often it returns.', none: 'That is all for today. Do a new lesson or come back tomorrow.', noless: 'Mark at least one lesson as done and its words will appear here.', flip: 'Show the answer', know: 'I know it', dont: 'Not yet', left: 'Left',
-    plan: 'From A0 to C2', planLead: 'Each level has 20 to 24 lessons (A0 has 10). You can study A0 to C1 now. The last level, C2, is still to come.', ready: 'ready', soon: 'planned', cum: 'words in total', gp: 'grammar points on the HSK list',
+    plan: 'From A0 to C2', planLead: 'Each level has 20 to 24 lessons (A0 has 10). All of them are ready to study. At C2 the lessons teach over 900 key words; the rest of the HSK 7–9 list is under Words and in the flashcards.', ready: 'ready', soon: 'planned', cum: 'words in total', gp: 'grammar points on the HSK list',
     map: 'The match between HSK and CEFR is approximate. It was chosen for this course and is not an official table.',
     novoice: 'No Chinese voice was found on this device. Add Chinese (Simplified) in the text-to-speech settings.', pass: 'Level passed! You can move on.', fail: 'Review the words and try again. You need 80% to move on.',
     testLead: 'Twenty questions on the words and grammar of the level. A score of 80% is a good sign that you can move on.', load: 'Loading…', err: 'The lessons could not be loaded. Please refresh the page.', saveNote: 'Your progress is saved only in this browser.',
@@ -44,6 +44,8 @@ try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } cat
 try { const s = localStorage.getItem('site-lang'); if (s) S.lang = s === 'uk' ? 'uk' : 'en'; } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 let L = [], PLAN = [], STROKES = {}, D = {}, CH = [], WL = [];
+let MORE; // the HSK 7–9 words that no lesson uses, loaded when a page needs them
+const more = () => MORE = MORE || fetch('data/c2-more.json').then(r => { if (!r.ok) throw 0; return r.json(); }).then(a => a.map(w => [...w, 'c2-more'])).catch(e => { MORE = null; throw e; });
 const BODY = {}; // lesson bodies by level
 async function load(v) { if (!BODY[v]) { const r = await fetch(`data/${v.toLowerCase()}.json`); if (!r.ok) throw 0; BODY[v] = await r.json(); for (const l of L) if (l.lv === v) Object.assign(l, BODY[v][l.id]); } }
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -75,7 +77,8 @@ const say = z => `<button class="say" data-say="${esc(z)}" aria-label="▶ ${esc
 const plain = tk => tk.map(x => x[0]).join('');
 const pin = tk => tk.map(x => x[1]).filter(Boolean).join(' ');
 // <wbr> before each word, so that a line breaks between words and never inside one
-const zh = tk => `<span lang="zh">` + tk.map(([z, p]) => p ? `<wbr><ruby class="t" data-w="${esc(z)}" data-p="${esc(p)}">${esc(z)}<rt>${esc(p)}</rt></ruby>` : esc(z)).join('') + '</span>';
+// an opening quote or bracket stays with the word after it
+const zh = tk => `<span lang="zh">` + tk.map(([z, p], i) => p ? `${i && /[“‘《（]$/.test(tk[i - 1][0]) ? '' : '<wbr>'}<ruby class="t" data-w="${esc(z)}" data-p="${esc(p)}">${esc(z)}<rt>${esc(p)}</rt></ruby>` : esc(z).replace(/([“‘《（]+)$/, '<wbr>$1')).join('') + '</span>';
 const rich = s => esc(s).replace(/\{([^|{}]+)\|([^}]*)\}/g, (m, z, p) => p ? `<ruby lang="zh">${z}<rt>${p}</rt></ruby>` : `<span lang="zh">${z}</span>`);
 function pop(el) {
   const w = el.dataset.w, i = ix(), P = $('#pop'), p0 = el.dataset.p, cur = lessonOf(location.hash.slice(1));
@@ -103,7 +106,8 @@ async function writer(el, c, auto) {
   el._w = w; return w;
 }
 async function charDialog(c) {
-  const d = $('#dlg'), py = charPy(c), i = ix(), ws = WL.filter(w => w[0].includes(c)).slice(0, 8);
+  const d = $('#dlg'), py = charPy(c), i = ix(); let ws = WL.filter(w => w[0].includes(c)).slice(0, 8);
+  if (ws.length < 8) try { ws = [...ws, ...(await more()).filter(w => w[0].includes(c))].slice(0, 8); } catch (e) {}
   d.innerHTML = `<div class="grid" id="dg"></div><h2 style="text-align:center;margin:0"><span lang="zh">${c}</span> ${esc(py)} ${say(c)}</h2>
   <div class="row" style="justify-content:center"><button class="btn two" data-anim="dg">${t().show}</button><button class="btn" data-quiz="dg">${t().write}</button></div><p id="dgm" class="fb y" role="status" style="text-align:center"></p>
   <p style="margin-top:12px"><b>${t().inw}</b></p>${ws.map(w => `<div><span lang="zh">${w[0]}</span> ${esc(w[1])}: ${esc(w[2 + i])}</div>`).join('')}
@@ -183,25 +187,29 @@ const P = {
     $('#all').onclick = () => speak(l.d.map(d => plain(d[1])));
     $('#done').onclick = e => { if (S.done[l.id]) delete S.done[l.id]; else S.done[l.id] = 1; save(); e.target.textContent = S.done[l.id] ? t().finished : t().finish; e.target.classList.toggle('two', !!S.done[l.id]); };
   },
-  words() {
-    const all = WL;
-    app.innerHTML = `<div class="in"><h1>${t().words}</h1><div class="find"><input id="q" type="search" placeholder="${t().search}" aria-label="${t().search}"><select id="fl" aria-label="${t().every}"><option value="">${t().every}</option>${levels().map(v => `<option value="${v.toLowerCase()}">${v}</option>`).join('')}${L.map(l => `<option value="${l.id}">${l.lv} · ${+l.id.slice(3)} ${esc(l[S.lang])}</option>`).join('')}</select></div><p id="n" class="tr" style="display:block" role="status"></p><div class="words" id="wl"></div></div>`;
+  async words() {
+    const all = [...WL, ...await more()]; if (location.hash.slice(1) !== 'words') return;
+    app.innerHTML = `<div class="in"><h1>${t().words}</h1><div class="find"><input id="q" type="search" placeholder="${t().search}" aria-label="${t().search}"><select id="fl" aria-label="${t().every}"><option value="">${t().every}</option>${levels().map(v => `<option value="${v.toLowerCase()}">${v}</option>`).join('')}${L.map(l => `<option value="${l.id}">${l.lv} · ${+l.id.slice(3)} ${esc(l[S.lang])}</option>`).join('')}<option value="c2-more">${t().rest}</option></select></div><p id="n" class="tr" style="display:block" role="status"></p><div class="words" id="wl"></div><p style="margin-top:16px"><button class="btn two" id="mw">${t().showMore}</button></p></div>`;
+    let top = 120;
     const bare = s => s.normalize('NFD').replace(/[\u0300-\u036f\s']/g, '').toLowerCase();
-    const draw = () => { const q = $('#q').value.trim(), b = bare(q), f = $('#fl').value, i = ix(); const r = all.filter(w => (!f || w[5] === f || (f.length === 2 && w[5].startsWith(f))) && (!q || w[0].includes(q) || (b && bare(w[1]).startsWith(b)) || w[2 + i].toLowerCase().includes(q.toLowerCase()))); $('#n').textContent = r.length + ' ' + t().found; $('#wl').innerHTML = r.map(w => word(w, 1)).join(''); };
-    $('#q').oninput = draw; $('#fl').onchange = draw; draw();
+    const draw = () => { const q = $('#q').value.trim(), b = bare(q), f = $('#fl').value, i = ix(); const r = all.filter(w => (!f || w[5] === f || (f.length === 2 && w[5].startsWith(f))) && (!q || w[0].includes(q) || (b && bare(w[1]).startsWith(b)) || w[2 + i].toLowerCase().includes(q.toLowerCase()))); $('#n').textContent = r.length + ' ' + t().found; $('#wl').innerHTML = r.slice(0, top).map(w => word(w, 1)).join(''); $('#mw').style.display = r.length > top ? '' : 'none'; };
+    const fresh = () => { top = 120; draw(); };
+    $('#q').oninput = fresh; $('#fl').onchange = fresh; $('#mw').onclick = () => { top += 240; draw(); }; draw();
   },
-  characters() { app.innerHTML = `<div class="in"><h1>${t().chars}</h1><p style="margin-top:12px">${t().chLead}</p>${[...new Set(Object.values(CP).map(x => x[1]))].map(g => { const cs = CH.filter(c => CP[c][1] === g); return `<h2 style="margin-top:22px">${g === 'a1' ? 'A0–A1' : g.toUpperCase()} · ${cs.length}</h2><div class="hz">${cs.map(c => `<button lang="zh" data-ch="${c}">${c}</button>`).join('')}</div>`; }).join('')}</div>`; },
+  characters() { app.innerHTML = `<div class="in"><h1>${t().chars}</h1><p style="margin-top:12px">${t().chLead}</p>${[...new Set(Object.values(CP).map(x => x[1]))].map(g => { const cs = CH.filter(c => CP[c][1] === g); return `<h2 style="margin-top:22px">${g === 'a1' ? 'A0–A1' : g === 'c2b' ? t().rest : g.toUpperCase()} · ${cs.length}</h2><div class="hz">${cs.map(c => `<button lang="zh" data-ch="${c}">${c}</button>`).join('')}</div>`; }).join('')}</div>`; },
   plan() {
     app.innerHTML = `<div class="in"><h1>${t().plan}</h1><p style="margin-top:12px">${t().planLead}</p><p>${t().map}</p>${LV.map(([v, h, n]) => { const own = L.filter(l => l.lv === v), pl = PLAN.find(p => p.lv === v); return `<details${v === PLAN[0]?.lv ? ' open' : ''}><summary><span class="lv" style="display:inline-flex"><b>${v}</b><span>${h}${n ? ` · ${n.toLocaleString(S.lang === 'uk' ? 'uk' : 'en')} ${t().cum}` : ''}${pl ? ` · ${pl.gp} ${t().gp}` : ''} · ${own.length ? t().ready : t().soon}</span></span></summary><ul class="list">${own.length ? own.map(li).join('') : pl.l.map((x, j) => `<li><div class="r" style="grid-template-columns:34px 1fr"><span class="n">${j + 1}</span><span><b lang="zh">${esc(x[0])}</b><small>${esc(x[1 + ix()])}</small><small lang="zh">${esc(x[3])}</small></span></div></li>`).join('')}</ul></details>`; }).join('')}</div>`;
   },
-  review() {
+  async review() {
+    const rest = S.c2 ? await more() : []; if (location.hash.slice(1) !== 'review') return;
     const day = Math.floor((Date.now() - new Date().getTimezoneOffset() * 6e4) / 864e5), i = ix(), gap = [0, 1, 3, 7, 16, 35];
-    const ws = WL.filter(w => w[4] && L.some(l => S.done[l.id] && l.w.some(x => x[0] === w[0] && x[1] === w[1])));
-    const key = w => (D[w[0]][1] === w[1] ? w[0] : w[0] + '|' + w[1]); // homographs such as 还 hái / huán keep their own card
+    const ws = [...WL.filter(w => w[4] && L.some(l => S.done[l.id] && l.w.some(x => x[0] === w[0] && x[1] === w[1]))), ...rest];
+    const key = w => (D[w[0]] && D[w[0]][1] === w[1] ? w[0] : w[0] + '|' + w[1]); // homographs such as 还 hái / huán keep their own card
     let due = shuffle(ws.filter(w => !S.srs[key(w)] || S.srs[key(w)][1] <= day)).sort((a, b) => !!S.srs[key(b)] - !!S.srs[key(a)]).slice(0, 25);
     const draw = open => {
       const w = due[0];
-      app.innerHTML = `<div class="in"><h1>${t().rev}</h1><p style="margin-top:12px">${t().revLead}</p>${w ? `<p class="tr" style="display:block">${t().left}: ${due.length}</p><div class="card"><div class="zh" lang="zh">${w[0]}</div>${say(w[0])}${open ? `<p style="margin:6px auto;font-size:22px">${esc(w[1])}</p><p style="margin:0 auto 18px;font-size:20px;font-weight:600">${esc(w[2 + i])}</p><div class="row" style="justify-content:center"><button class="btn two" id="no">${t().dont}</button><button class="btn" id="yes">${t().know}</button></div>` : `<p style="margin:18px auto 0"><button class="btn" id="fl">${t().flip}</button></p>`}</div>` : `<div class="note"><p>${ws.length ? t().none : t().noless}</p></div>`}</div>`;
+      app.innerHTML = `<div class="in"><h1>${t().rev}</h1><p style="margin-top:12px">${t().revLead}</p>${w ? `<p class="tr" style="display:block">${t().left}: ${due.length}</p><div class="card"><div class="zh" lang="zh">${w[0]}</div>${say(w[0])}${open ? `<p style="margin:6px auto;font-size:22px">${esc(w[1])}</p><p style="margin:0 auto 18px;font-size:20px;font-weight:600">${esc(w[2 + i])}</p><div class="row" style="justify-content:center"><button class="btn two" id="no">${t().dont}</button><button class="btn" id="yes">${t().know}</button></div>` : `<p style="margin:18px auto 0"><button class="btn" id="fl">${t().flip}</button></p>`}</div>` : `<div class="note"><p>${ws.length ? t().none : t().noless}</p></div>`}<p style="margin-top:22px;text-align:center"><button class="lnk" id="c2w">${S.c2 ? t().dropC2 : t().addC2}</button></p></div>`;
+      $('#c2w').onclick = () => { S.c2 = S.c2 ? 0 : 1; save(); P.review().catch(() => toast(t().err)); };
       if (!w) return;
       if (!open) { $('#fl').onclick = () => { draw(true); speak(w[0]); }; $('#fl').focus({ preventScroll: true }); return; }
       const mark = ok => { const b = ok ? Math.min(5, ((S.srs[key(w)] || [0])[0]) + 1) : 0; S.srs[key(w)] = [b, day + gap[b]]; save(); due.shift(); if (!ok) due.push(w); draw(false); };
@@ -245,7 +253,7 @@ function route() {
   $('#nav').innerHTML = Object.entries(t().nav).map(([k, v]) => `<a href="#${k}"${k === pg ? ' aria-current="page"' : ''}>${v}</a>`).join('');
   $('#foot').innerHTML = `<p>${t().draft}</p><p>© 2026 Edison Wu · MIT · <a href="#about">${t().nav.about}</a> · <a href="/">${S.lang === 'uk' ? 'Усі безкоштовні сторінки' : 'All free pages'}</a></p>`;
   const bad = () => { app.innerHTML = `<div class="in"><p>${t().err}</p></div>`; };
-  if (l) P.lesson(l).then(() => window.siteVideos?.()).catch(bad); else if (h.startsWith('test-') && levels().includes(h.slice(5).toUpperCase())) P.test(h.slice(5).toUpperCase()).catch(bad); else P[pg]();
+  if (l) P.lesson(l).then(() => window.siteVideos?.()).catch(bad); else if (h.startsWith('test-') && levels().includes(h.slice(5).toUpperCase())) P.test(h.slice(5).toUpperCase()).catch(bad); else Promise.resolve(P[pg]()).catch(bad);
 }
 addEventListener('hashchange', () => { route(); scrollTo(0, 0); });
 $('#lang').onclick = () => { S.lang = S.lang === 'uk' ? 'en' : 'uk'; save(); route(); };
@@ -261,6 +269,7 @@ document.addEventListener('click', e => {
 addEventListener('scroll', () => { const p = $('#pop'); if (p.style.top !== 'auto') p.style.cssText = ''; }, { passive: true });
 Promise.all(['index', 'plan', 'chars'].map(f => fetch(`data/${f}.json`).then(r => { if (!r.ok) throw 0; return r.json(); }))).then(([a, b, c]) => {
   L = a; PLAN = b; CH = Object.keys(c); CP = c;
-  for (const l of L) for (const w of l.w) { if (!D[w[0]]) D[w[0]] = [...w, l.id]; if (!WL.some(x => x[0] === w[0] && x[1] === w[1])) WL.push([...w, l.id]); }
+  const seen = new Set();
+  for (const l of L) for (const w of l.w) { if (!D[w[0]]) D[w[0]] = [...w, l.id]; const k = w[0] + '|' + w[1]; if (!seen.has(k)) { seen.add(k); WL.push([...w, l.id]); } }
   route();
 }).catch(() => { app.innerHTML = `<div class="in"><p>${t().err}</p></div>`; });

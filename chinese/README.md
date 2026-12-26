@@ -15,7 +15,7 @@ Page: https://eku279.github.io/chinese/
 | B1 | 4 | 24 | ready: the 1,000 new words of HSK 4 |
 | B2 | 5 | 24 | ready: the 1,600 new words of HSK 5 |
 | C1 | 6 | 24 | ready: the 1,800 new words of HSK 6 |
-| C2 | 7–9 | 24 | planned |
+| C2 | 7–9 | 24 | ready: 920 key words in the lessons; the other 4,675 words of HSK 7–9 are in the word list and flashcards |
 
 The match between HSK and CEFR is approximate and was chosen for this course.
 
@@ -25,7 +25,8 @@ Each lesson has a dialogue, words, grammar with examples, two or three character
 
 - `index.html`, `app.js`: the site. No framework and no build step.
 - `lessons/*.txt`: the lessons as plain text. **Edit these.**
-- `lessons/roadmap.txt`: the plan for the levels up to C2.
+- `lessons/c2-more.txt`: the HSK 7–9 words that no lesson uses (`word|uk|en`, with `{reading}` when a word has two).
+- `lessons/roadmap.txt`: the plan the levels were written from.
 - `data/*.json`: made from the lessons by `tools/build.py`. Don't edit by hand.
 - `lib/`: Hanzi Writer.
 

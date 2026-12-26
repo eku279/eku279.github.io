@@ -1,0 +1,342 @@
+# c2-01|学术写作|Академічне письмо|Academic writing
+G: Перетвори думку на науковий текст. 基于 і 鉴于, 予以, 综上所述 та 总的来说.|Turn an idea into an academic text. 基于 and 鉴于, 予以, 综上所述 and 总的来说.
+W: 论述|викладати, обґрунтовувати|to expound
+W: 阐述|викладати, пояснювати|to elaborate
+W: 阐释|тлумачити|to interpret, to expound
+W: 提纲|план, тези|outline
+W: 摘要|анотація|abstract, summary
+W: 引用|цитувати|to quote
+W: 引经据典|посилатися на класику|to quote the classics
+W: 参见|див. (посилання)|see also
+W: 参照|звірятися з|to consult, to refer to
+W: 注释|примітка, пояснення|annotation
+W: 论证|доводити; аргументація|to demonstrate; proof
+W: 推论|умовивід|inference, corollary
+W: 推断|зробити висновок|to infer
+W: 归纳|узагальнити, індукція|to sum up, to induce
+W: 概论|вступ до (дисципліни)|introduction, outline
+W: 学说|учення, теорія|theory, doctrine
+W: 学识|ерудиція|learning, knowledge
+W: 学业|навчання, успішність|studies
+W: 抄袭|плагіат; списувати|to plagiarize
+W: 严谨|точний, скрупульозний|rigorous
+W: 严密|щільний, ретельний|tight, close
+W: 基于|на основі|based on
+W: 鉴于|з огляду на|in view of
+W: 予以|надати, піддати|to give, to subject to
+W: 界定|визначити межі|to define
+W: 范畴|категорія, царина|category, domain
+W: 框架|каркас, структура|framework
+W: 篇幅|обсяг (тексту)|length (of writing)
+W: 段落|абзац|paragraph
+W: 撰写|писати (статтю)|to write, to compose
+W: 专著|монографія|monograph
+W: 数据库|база даних|database
+W: 抽样|робити вибірку|to sample
+W: 误差|похибка|error (in measurement)
+W: 见解|погляд, думка|view, understanding
+W: 着手|узятися до|to set about
+W: 探究|дошукуватися|to inquire into
+W: 确凿|незаперечний|conclusive
+W: 不妨|чому б і не|might as well
+W: 样本|зразок, вибірка|sample
+W: 一目了然|зрозуміло з першого погляду|clear at a glance
+W: 通顺|гладкий (про текст)|clear and coherent
+D: 导师|你的论文提纲我看了。题目很有意思，但范畴太宽，八千字的篇幅写不完。|Я переглянула план вашої роботи. Тема цікава, але рамки надто широкі: у вісім тисяч знаків не вкластися.|I've read the outline of your thesis. The topic is interesting, but the scope is too broad; eight thousand characters won't cover it.
+D: 安娜|我也有这种感觉。那应该怎么界定呢？|Я й сама це відчуваю. Як тоді її окреслити?|I felt that too. How should I define it, then?
+D: 导师|不妨只{zhǐ}谈一个问题：汉语学习者为什么难以掌握语气词？基于你收集的数据，完全可以得出 自己 的见解。|Чому б не взяти одне питання: чому тим, хто вчить китайську, важко опанувати модальні частки? На основі зібраних вами даних ви цілком можете дійти власних висновків.|You might as well take a single question: why do learners of Chinese find modal particles hard to master? Based on the data you have collected, you can certainly form your own view.
+D: 安娜|我一共分析了三百篇作文。鉴于样本不大，我不敢轻易下结论。|Я проаналізувала триста творів. З огляду на малу вибірку я не наважуюся на поспішні висновки.|I analysed three hundred compositions in all. Given the small sample, I daren't jump to conclusions.
+D: 导师|谨慎是好事。可以写“初步推断”，并且说明误差的来源。另外，别人的观点一定要注明出处，否则就是抄袭。|Обережність — це добре. Напишіть «попередньо припускаємо» й поясніть, звідки може взятися похибка. І обов'язково вказуйте джерела чужих думок, інакше це плагіат.|Caution is a good thing. Write "we tentatively infer," and explain where the error may come from. And always give the source of other people's ideas, or it's plagiarism.
+D: 安娜|我引用了十几部专著，注释都写好了。|Я цитую понад десяток монографій, усі примітки вже є.|I cite more than a dozen monographs, and the notes are all done.
+D: 导师|很严谨。不过论证还缺一步：你归纳了现象，却没有阐释原因。|Дуже ретельно. Але в доведенні бракує кроку: явища ви узагальнили, а причин не пояснили.|Very rigorous. But the argument lacks a step: you have summed up the phenomena without explaining the causes.
+D: 安娜|明白了。我会对这一部分予以补充。|Зрозуміло. Цю частину я доповню.|I see. I shall add to that part.
+D: 导师|最后写摘要，三百字以内，让没读过全文的人也能一目了然。|Наостанок напишіть анотацію, до трьохсот знаків, щоб усе було ясно й тому, хто не читав цілого тексту.|Write the abstract last, within three hundred characters, so that even someone who hasn't read the full text can grasp it at a glance.
+R: На підставі й з огляду на: 基于, 鉴于|On the basis of and in view of: 基于, 鉴于
+T: 基于 вказує, на чому тримається висновок: дані, факти, довіра. 鉴于 вказує обставину, на яку зважили перед рішенням, і може починати ціле речення. Обидва належать до книжного стилю; у розмові скажуть 根据 і 因为.|基于 names what a conclusion rests on: data, facts, trust. 鉴于 names a circumstance weighed before a decision, and it can introduce a whole clause. Both belong to the written style; in speech people say 根据 and 因为.
+E: 基于上述事实，我们得出以下结论。|На підставі викладених фактів робимо такий висновок.|On the basis of the above facts, we draw the following conclusion.
+E: 鉴于天气恶劣，会议改为{wéi}网上举行。|З огляду на негоду нараду проведуть онлайн.|In view of the bad weather, the meeting will be held online.
+R: Надати, піддати: 予以|To give, to accord: 予以
+T: Діє, як 加以 (урок C1–23): після нього стоїть двоскладове дієслово. Різниця в напрямі: 予以 означає, що хтось вищий або офіційний щось надає — 予以支持, 予以批评, 予以处罚.|It works like 加以 (lesson C1–23): a two-syllable verb follows. The difference is direction: with 予以 someone senior or official grants something — 予以支持, 予以批评, 予以处罚.
+E: 对成绩优秀的学生，学校予以奖励。|Найкращих студентів університет відзначає.|The school rewards students with excellent results.
+E: 希望贵校对这项研究予以支持。|Сподіваємося, що ваш університет підтримає це дослідження.|We hope that your university will lend its support to this research.
+R: Підсумувати: 综上所述, 总的来说, 概括来说|To sum up: 综上所述, 总的来说, 概括来说
+T: 综上所述 — «підсумовуючи викладене»: лише для письма й лише після кількох доказів. 总的来说 — «загалом», годиться й для мовлення. 概括来说 — «коротко кажучи», далі йде стислий перелік.|综上所述 means "to sum up the above": writing only, and only after several arguments. 总的来说 is "on the whole" and also suits speech. 概括来说 is "in brief," followed by a short list.
+E: 综上所述，语气词的难点不在语法，而在语境。|Підсумовуючи: складність модальних часток не в граматиці, а в контексті.|To sum up, the difficulty of modal particles lies not in grammar but in context.
+E: 总的来说，这篇论文论证严密，语言通顺。|Загалом робота добре доведена й гладко написана.|On the whole, the thesis is tightly argued and reads smoothly.
+X: 语气词|yǔqìcí|модальна частка|modal particle
+X: 得出|déchū|дійти (висновку)|to arrive at (a conclusion)
+X: 注明|zhùmíng|зазначити|to indicate clearly
+X: 出处|chūchù|джерело (цитати)|source (of a quotation)
+X: 语境|yǔjìng|контекст|context
+X: 综上所述|zōng shàng suǒ shù|підсумовуючи викладене|to sum up the above
+X: 总的来说|zǒng de lái shuō|загалом|on the whole
+C: 谨|讠 (мова) + 堇 (звук)|讠 (speech) + 堇 (sound)|Обережний у словах: 严谨 «ретельний», 谨慎 «обачний».|Careful with words: 严谨 "rigorous," 谨慎 "prudent."
+C: 释|釆 (розрізняти) + 睪 (звук)|釆 (distinguish) + 睪 (sound)|Розплутати й пояснити: 解释, 注释, 阐释. Ще «відпустити»: 释放.|To untangle and explain: 解释, 注释, 阐释. Also "to release": 释放.
+K: Скільки «я» в науковому тексті|How much "I" in an academic text|У китайських статтях автор рідко каже 我. Замість нього пишуть 笔者 («той, хто пише»), 本文 («ця стаття») або 我们, навіть якщо автор один. Висновки пом'якшують: 似乎, 可能, 在一定程度上. Проте надто багато таких слів — теж вада: рецензент запитає, що ж ви довели. Цитати стоять у «», а назви книжок і статей у 《》, і це видно з першого погляду.|In Chinese articles the author seldom says 我. Instead one writes 笔者 ("the writer"), 本文 ("this article") or 我们, even with a single author. Conclusions are softened: 似乎, 可能, 在一定程度上. Yet too many such words are a fault as well: a reviewer will ask what you have shown. Titles of books and articles stand in 《》, so they are visible at a glance.
+S: 差之毫厘，谬以千里|Помилишся на волосину — схибиш на тисячу лі.|Off by a hair, wrong by a thousand li.|Мала неточність на початку веде до великої помилки.|A small slip at the start leads to a great error.
+B: Proverbs 18:17|先诉情由的，似乎有理；但邻舍来到，就察出实情|Перший у сварці своїй уважає себе справедливим, але прийде противник його та й дослідить його|The first to state his case seems right until another comes and cross-examines him
+F: ___以上分析，我们认为这个方案可行。|基于|予以,至于|На основі цього аналізу ми вважаємо план здійсненним.|Based on the above analysis, we consider the plan feasible.
+F: 对违反规定的人，公司将___处罚。|予以|基于,鉴于|Порушників правил компанія покарає.|The company will penalize those who break the rules.
+F: ___他年纪还小，老师没有批评他。|鉴于|予以,综上所述|З огляду на його юний вік учителька його не сварила.|In view of his youth, the teacher did not scold him.
+F: 引用别人的话要加___，说明出处。|注释|提纲,篇幅|Цитуючи чужі слова, додай примітку з джерелом.|When you quote someone, add a note giving the source.
+O: 这 篇 论文 的 论证 十分 严密 。|Доведення в цій роботі дуже чітке.|The argument of this thesis is very tight.
+O: 请 参照 附件 撰写 摘要 。|Напишіть анотацію за зразком у вкладенні.|Please write the abstract with reference to the attachment.
+
+# c2-02|新闻评论|Публіцистика й колонки|News commentary
+G: Напиши колонку з позицією. 与其…不如…, 岂 в риторичних питаннях, 无非…罢了.|Write a column that takes a stand. 与其…不如…, 岂 in rhetorical questions, 无非…罢了.
+W: 舆论|громадська думка|public opinion
+W: 头条|головна новина|headline
+W: 披露|оприлюднити|to disclose
+W: 曝光|викрити, зробити публічним|to expose
+W: 传媒|засоби масової інформації|mass media
+W: 评判|судити; суддя (конкурсу)|to judge
+W: 抨击|гостро критикувати|to lash out at
+W: 讽刺|сатира; висміювати|satire; to satirize
+W: 专栏|колонка (в газеті)|special column
+W: 栏目|рубрика|column (in a paper)
+W: 主编|головний редактор|editor-in-chief
+W: 误导|вводити в оману|to mislead
+W: 断章取义|висмикувати з контексту|to quote out of context
+W: 炒作|розкручувати, роздувати|to hype
+W: 沸沸扬扬|викликати багато галасу|abuzz with talk
+W: 丑闻|скандал|scandal
+W: 反响|відгук, резонанс|response, repercussions
+W: 声明|заява|statement
+W: 事态|стан справ|state of affairs
+W: 岂有此理|це обурливо!|this is outrageous!
+W: 无非|не що інше, як|nothing but
+W: 宁可|радше|would rather
+W: 宁愿|краще вже|would rather
+W: 归根到底|зрештою, у підсумку|in the final analysis
+W: 一针见血|влучити в саму суть|to hit the nail on the head
+W: 颠倒黑白|видавати чорне за біле|to call black white
+W: 似是而非|наче й правильно, та ні|plausible but wrong
+W: 公道|справедливий; справедливість|fair; justice
+W: 良心|совість|conscience
+W: 编造|вигадувати|to fabricate
+W: 夸大|перебільшувати|to exaggerate
+W: 谎言|брехня, неправда|lie, falsehood
+W: 言论|висловлювання, свобода слова|speech, expression of opinion
+W: 造假|виготовляти підробки|to counterfeit
+W: 帖子|допис|post (online)
+W: 核实|підтвердити перевіркою|to verify
+W: 罢了|і тільки, та й усе|and that's all
+W: 虚假|фальшивий|false
+W: 而已|та й годі, лише|that is all
+W: 当真|сприймати всерйоз; справді|to take seriously; really
+D: 主编|小雨，这个头条你怎么看？一位明星“捐款造假”，网上已经沸沸扬扬。|Сяоюй, що скажеш про цю новину номер один? Зірка начебто підробила пожертви, інтернет гуде.|Xiaoyu, what do you make of this headline? A star is said to have faked donations, and the internet is abuzz.
+D: 小雨|我查了一下，最早的帖子只有一张截图，连来源都没有。标题倒是写得颠倒黑白。|Я перевірила: у найпершому дописі лише один знімок екрана, навіть без джерела. А заголовок видає чорне за біле.|I checked. The earliest post has only one screenshot and no source at all. The headline, though, turns black into white.
+D: 主编|别的媒体都发了，我们再不发，点击量就没了。|Інші вже надрукували. Якщо зволікатимемо, утратимо перегляди.|The others have all run it. If we don't, we'll lose the clicks.
+D: 小雨|与其跟着炒作，不如先打电话核实。万一是编造的，岂不是害了人家？|Ніж роздмухувати разом з усіма, краще спершу зателефонувати й перевірити. А раптом це вигадка? Хіба ж ми не скривдимо людину?|Rather than join in the hype, we'd do better to phone and verify. If it's made up, wouldn't we be harming the person?
+D: 主编|你说得一针见血。媒体的公信力归根到底靠的是事实。|Влучила в саму суть. Довіра до медіа зрештою тримається на фактах.|You've hit the nail on the head. In the end, the credibility of the media rests on facts.
+D: 小雨|而且舆论来得快，去得也快。等声明出来，有些人无非说一句“误会”罢了，可伤害已经造成了。|До того ж громадська думка швидко спалахує й швидко гасне. Коли вийде спростування, дехто лише скаже «непорозуміння», а шкоди вже завдано.|Besides, public opinion flares up fast and dies down fast. When a statement comes out, some people will just say "a misunderstanding," but the harm is done.
+D: 主编|那你就写一篇评论，题目叫《慢一点，离真相近一点》。|То напиши колонку й назви її «Повільніше — і ближче до правди».|Then write a commentary. Call it "A little slower, a little closer to the truth."
+D: 小雨|好。我不想抨击谁，只{zhǐ}想提醒大家：转发之前，先问一句“是真的吗？”|Гаразд. Не хочу ні на кого нападати, лише нагадати: перш ніж поширити, спитай: «Це правда?»|All right. I don't want to attack anyone. I only want to remind people: before you forward something, ask, "Is it true?"
+R: Ніж…, краще…: 与其…不如… / 宁可…也不…|Rather than …: 与其…不如… / 宁可…也不…
+T: 与其 A，不如 B: з двох шляхів мовець радить другий. 宁可 A，也不 B: мовець готовий на неприємне A, аби не сталося B. У першій конструкції перевага після 不如, у другій одразу після 宁可.|与其 A，不如 B: of two courses the speaker advises the second. 宁可 A，也不 B: the speaker accepts an unpleasant A so that B won't happen. In the first pattern the preferred choice follows 不如; in the second it follows 宁可.
+E: 与其在这儿抱怨，不如想想办法。|Ніж нарікати, краще подумати, що робити.|Rather than complain here, we'd better think of a way out.
+E: 我宁可少赚钱，也不写虚假的报道。|Краще вже менше зароблю, ніж писатиму неправдиві репортажі.|I would rather earn less than write false reports.
+R: Хіба ж не…: 岂|Surely …?: 岂
+T: 岂 — книжне 难道. Живе в сталих зворотах: 岂不是 «хіба ж не», 岂能 «як же можна», 岂有此理 «це обурливо». Знака 吗 після нього зазвичай не ставлять.|岂 is the literary 难道. It lives in fixed phrases: 岂不是 "wouldn't that be," 岂能 "how could one," 岂有此理 "this is outrageous." It normally takes no 吗.
+E: 人命关天的事，岂能马虎！|Ідеться про людське життя, як можна недбальничати!|It's a matter of life and death. How can one be careless!
+E: 如果大家都不说真话，社会岂不是没有信任了？|Якщо ніхто не казатиме правди, хіба не зникне довіра в суспільстві?|If nobody tells the truth, won't trust disappear from society?
+R: Лише й того: 无非 / 不过…罢了|Nothing but: 无非 / 不过…罢了
+T: Мовець применшує: «не що інше, як». 罢了 або 而已 замикає речення. 而已 трохи книжніше.|The speaker plays something down: "nothing more than." 罢了 or 而已 closes the sentence; 而已 is slightly more literary.
+E: 他生气，无非是因为没人听他的意见罢了。|Він сердиться лише тому, що ніхто не слухає його думки, та й годі.|He's angry only because nobody listens to his opinion, that's all.
+E: 我不过说说而已，你别当真。|Я просто так сказав, не сприймай усерйоз.|I was only talking. Don't take it seriously.
+X: 岂|qǐ|хіба ж|surely not …?
+X: 公信力|gōngxìnlì|довіра громадськості|credibility
+X: 截图|jiétú|знімок екрана|screenshot
+X: 人命关天|rénmìng guāntiān|ідеться про життя людини|a matter of life and death
+X: 真话|zhēnhuà|правдиві слова|the truth
+C: 舆|车 + 廾 (руки)|车 (cart) + 廾 (hands)|Спершу «повіз, який несуть руками», далі «люд», а 舆论 — «думка люду».|First "a carriage borne by hands," then "the crowd"; 舆论 is "the opinion of the crowd."
+C: 讽|讠 (мова) + 风 (вітер, звук)|讠 (speech) + 风 (wind, sound)|Слова, що дмуть, мов вітер, і зачіпають непрямо: висміювати, 讽刺.|Words that blow like the wind and touch you indirectly: to satirize, 讽刺.
+K: Як побудована китайська колонка|How a Chinese column is built|Колонка (评论, 时评) зазвичай коротка, до тисячі двохсот знаків. Перший абзац — подія (由头), далі теза, потім один-два сильні докази, порівняння або історичний приклад, а тоді порада. Кінцівка любить паралелізм або цитату. Різкий вирок ховають за питанням: 这难道是我们想要的吗？ За межами континентального Китаю тон зазвичай прямиший, а тут автор часом говорить натяками, і читач до цього звик.|A column (评论, 时评) is usually short, up to twelve hundred characters. The first paragraph gives the event (由头), then come the claim, one or two strong arguments, a comparison or a case from history, and finally advice. The ending is fond of parallelism or a quotation. A harsh verdict hides behind a question: 这难道是我们想要的吗？ Outside mainland China the tone is usually more direct; on the mainland a writer sometimes speaks in hints, and readers are used to it.
+S: 兼听则明，偏信则暗|Вислухаєш усіх — побачиш ясно, повіриш одному — лишишся в пітьмі.|Listen to all sides and you will see clearly; trust one and you stay in the dark.|Порада імператорові Тай-цзуну доби Тан. Годиться й для читача новин.|Advice to Emperor Taizong of the Tang. It suits readers of news as well.
+B: Ephesians 4:25|你们要弃绝谎言，各人与邻舍说实话|неправду відкинувши, говоріть кожен правду до свого ближнього|each of you must put off falsehood and speak truthfully to his neighbor
+F: ___花时间后悔，不如重新开始。|与其|宁可,岂|Ніж гаяти час на жаль, краще почати наново.|Rather than spend time on regrets, better start again.
+F: 她___自己饿着，也不让孩子饿着。|宁可|与其,无非|Вона радше сама голодуватиме, ніж дасть голодувати дитині.|She would rather go hungry herself than let her child starve.
+F: 他说的___是些老话，没有新意。|无非|岂,宁可|Він каже лише давно відоме, нічого нового.|What he says is nothing but old stuff, with no new idea.
+F: 把别人的话___，意思就完全变了。|断章取义|归根到底,沸沸扬扬|Якщо вирвати чужі слова з контексту, зміст стане геть іншим.|If you quote someone out of context, the meaning changes completely.
+O: 这 篇 报道 在 社会 上 引起 了 强烈 反响 。|Цей репортаж викликав великий розголос.|The report caused a strong response in society.
+O: 媒体 不 应该 误导 公众 。|Медіа не повинні вводити людей в оману.|The media should not mislead the public.
+X: 新意|xīnyì|нова думка|new idea
+X: 老话|lǎohuà|давня приказка, старі слова|old saying
+
+# c2-03|公文与合同|Офіційні документи й договори|Official documents and contracts
+G: Прочитай договір оренди й лист від установи. 兹 і 特此, 凡…者，均…, 若…则… і 不得.|Read a lease and an official letter. 兹 and 特此, 凡…者，均…, 若…则… and 不得.
+W: 则|(для новин, оголошень)|(for news items, notices)
+W: 若|якщо|if
+W: 兹|це, нині (офіційне)|this, now (formal)
+W: 条款|стаття (договору)|clause
+W: 条例|положення, регламент|regulations
+W: 签署|підписати (документ)|to sign
+W: 签约|підписати контракт|to sign a contract
+W: 订立|укласти (договір)|to conclude (a treaty)
+W: 违约|порушити договір|to break a contract
+W: 解约|розірвати договір|to cancel a contract
+W: 届时|тоді, у призначений час|at the appointed time
+W: 均|рівний; усі|equal; all
+W: 即日|з цього дня|this very day
+W: 生效|набути чинності|to come into effect
+W: 逾期|прострочити|to be overdue
+W: 定金|завдаток|deposit
+W: 索赔|вимагати компенсацію|to claim damages
+W: 公证|нотаріальне посвідчення|notarization
+W: 授权|уповноважити|to authorize
+W: 凭证|підтвердний документ|voucher, proof
+W: 收据|квитанція|receipt
+W: 注销|анулювати (реєстрацію)|to cancel, to write off
+W: 作废|втратити чинність|to become invalid
+W: 遵照|виконувати згідно з|to act in accordance with
+W: 依照|відповідно до|in accordance with
+W: 依法|згідно із законом|according to law
+W: 务必|неодмінно|be sure to
+W: 须|мусити, треба|must
+W: 擅自|самовільно|without authorization
+W: 缴纳|сплачувати (податки)|to pay (fees, taxes)
+W: 印章|печатка|seal
+W: 当事人|сторона (справи), причетна особа|party (to a case)
+W: 特此|цим (повідомляємо)|hereby
+W: 交付|передати, сплатити|to deliver, to pay
+W: 终止|припинити|to terminate
+W: 租赁|оренда|to lease
+W: 押|заставляти; конвоювати|to pawn; to escort (a prisoner)
+W: 即可|і цього досить|will do
+W: 幸亏|добре, що|fortunately
+W: 糊涂|безтямний, спантеличений|muddled
+W: 同志|товариш|comrade
+W: 礼品|подарунок|gift
+W: 转载|передрукувати|to reprint
+D: 安娜|李律师，这份租赁合同我看了三遍，还是不放心。您能帮我看看吗？|Пане адвокате, я тричі перечитала цей договір оренди, а все одно неспокійно. Подивитеся?|Mr Li, I've read this lease three times and I'm still uneasy. Could you look at it for me?
+D: 李律师|好的。第一条没问题：“兹有甲方将房屋出租给乙方，租期一年，自即日起生效。”甲方是房东，乙方是你。|Гаразд. Перший пункт нормальний: «Цим Сторона А передає житло в оренду Стороні Б строком на один рік, чинно від сьогодні». Сторона А — власник, Сторона Б — ви.|All right. The first clause is fine: "Party A hereby lets the premises to Party B for a term of one year, effective from this date." Party A is the landlord, Party B is you.
+D: 安娜|“乙方不得擅自转租”，这个我懂。那“逾期缴纳租金者，每日加收百分之一”呢？|«Сторона Б не має права самовільно здавати в суборенду» — це я розумію. А «за прострочення платежу — один відсоток за кожен день»?|"Party B shall not sublet without authorization": that I understand. And "for late payment of rent, one per cent will be added per day"?
+D: 李律师|意思是晚交一天，就多付百分之一。这个比例偏高，可以要求修改。|Запізнитеся на день — доплатите відсоток. Це зависоко, можна вимагати змін.|If you pay a day late, you pay one per cent more. That's high; you can ask for a change.
+D: 安娜|还有这一条：“若乙方提前解约，定金概不退还。”|І ще ось: «Якщо Сторона Б розриває договір достроково, завдаток не повертається за жодних умов».|And this one: "If Party B terminates early, the deposit will not be refunded under any circumstances."
+D: 李律师|这很常见。不过合同里没写甲方违约怎么办，对你不公平，务必加上。|Це звична річ. Але в договорі нема, що буде, коли порушить Сторона А. Це несправедливо, обов'язково допишіть.|That's common. But the contract doesn't say what happens if Party A defaults. That's unfair to you, so be sure to add it.
+D: 安娜|好。签字以后，还需要公证吗？|Добре. А після підпису треба посвідчувати в нотаріуса?|All right. After signing, does it need to be notarized?
+D: 李律师|一般不需要。双方签字、按手印，合同即可生效。收据和转账凭证都要留好。|Зазвичай ні. Обидві сторони підписують, ставлять відбиток пальця, і договір чинний. Бережіть квитанції та підтвердження переказів.|Usually not. Once both sides sign and add their fingerprints, the contract takes effect. Keep all receipts and proof of transfers.
+D: 安娜|幸亏来问您，不然我就糊里糊涂地签了。|Добре, що я до вас прийшла, бо підписала б не думаючи.|It's lucky I came to ask you, or I'd have signed without a clue.
+R: Цим, нині: 兹, 特此|Hereby: 兹, 特此
+T: 兹 відкриває офіційний текст: 兹证明… «Цим засвідчується…», 兹定于… «Призначено на…». 特此 його закриває: 特此通知, 特此证明, 特此公告. В усному мовленні обох немає.|兹 opens an official text: 兹证明… "This is to certify …," 兹定于… "It is fixed for …." 特此 closes it: 特此通知, 特此证明, 特此公告. Neither is used in speech.
+E: 兹证明安娜同学在我校学习汉语两年。|Цим засвідчуємо, що студентка Анна два роки вивчала китайську в нашому університеті.|This is to certify that Anna has studied Chinese at our school for two years.
+E: 考试时间改为{wéi}下周三，特此通知。|Іспит перенесено на наступну середу, про що й повідомляємо.|The examination has been moved to next Wednesday. Notice is hereby given.
+R: Кожен, хто…, має…: 凡…者，均…|All who … shall …: 凡…者，均…
+T: Правило для всіх без винятку. 者 робить із дієслова особу («той, хто»), 均 — книжне 都. Далі часто 可, 须 або 不得.|A rule for everyone without exception. 者 turns a verb into a person ("one who"), and 均 is the written 都. 可, 须 or 不得 often follows.
+E: 凡年满十八岁者，均可报名。|Записатися може кожен, кому виповнилося вісімнадцять.|All persons aged eighteen and over may apply.
+E: 凡进入工地者，均须戴安全帽。|Усі, хто заходить на будмайданчик, повинні бути в касках.|All persons entering the site must wear a helmet.
+R: Якщо…, то…: 若…则…, 不得|If …, then …: 若…则…, 不得
+T: 若 — книжне 如果, 则 — 就. 不得 — «заборонено», 须 — «треба», 概不 — «ні за яких умов». У договорах ці слова мають юридичну вагу: 可以 дає право, 应 і 须 накладають обов'язок.|若 is the written 如果 and 则 is 就. 不得 means "shall not," 须 "must," 概不 "under no circumstances." In contracts these words carry legal weight: 可以 grants a right, 应 and 须 impose a duty.
+E: 若一方违约，则须赔偿对方的损失。|Якщо одна сторона порушує договір, вона відшкодовує збитки іншій.|If one party defaults, it must compensate the other for its losses.
+E: 未经许可，不得擅自进入。|Без дозволу входити заборонено.|No entry without permission.
+X: 未经|wèijīng|без (дозволу)|without (having)
+X: 甲方|jiǎfāng|Сторона А|Party A
+X: 乙方|yǐfāng|Сторона Б|Party B
+X: 转租|zhuǎnzū|здавати в суборенду|to sublet
+X: 租期|zūqī|строк оренди|term of lease
+X: 加收|jiāshōu|стягувати додатково|to charge extra
+X: 概不|gàibù|за жодних умов не|under no circumstances
+X: 按手印|àn shǒuyìn|поставити відбиток пальця|to give a fingerprint
+X: 糊里糊涂|húlihútú|не розібравшись|muddle-headedly
+X: 安全帽|ānquánmào|каска|safety helmet
+X: 李律师|Lǐ lǜshī|адвокат Лі|Mr Li (lawyer)
+X: 公文|gōngwén|офіційний документ|official document
+X: 年满|niánmǎn|виповнилося (років)|to have reached the age of
+C: 赁|任 (звук) + 贝 (гроші)|任 (sound) + 贝 (money)|Користуватися за гроші: наймати. Трапляється майже лише в 租赁 «оренда».|To use for money: to rent. Found almost only in 租赁 "lease."
+C: 若|艹 (трава) + 右 (праворуч)|艹 (grass) + 右 (right)|Колись дієслово «вибирати зелень», нині книжне «якщо» і «немов»: 若是, 倘若.|Once a verb, "to pick greens"; now the literary "if" and "as if": 若是, 倘若.
+K: Прочитай, перш ніж підписати|Read before you sign|У Китаї поруч із підписом часто ставлять червону печатку або відбиток пальця (按手印). Печатка фірми (公章) важить більше за підпис директора: хто її тримає, той може зобов'язати компанію. Суму пишуть двічі: цифрами й «великими» знаками 壹贰叁, які важко підробити. Слово 定金 («завдаток») і 订金 («передоплата») вимовляють однаково, але перше зазвичай не повертають, а друге повертають. Для великих справ звертайся до юриста: це лише урок мови.|In China a red seal or a fingerprint (按手印) often goes beside the signature. A company's seal (公章) counts for more than the director's signature: whoever holds it can bind the firm. Sums are written twice, in figures and in the "large" numerals 壹贰叁, which are hard to alter. 定金 ("deposit") and 订金 ("advance payment") sound the same, but the first is normally not refunded and the second is. For serious matters ask a lawyer: this is only a language lesson.
+S: 口说无凭，立字为据|Слово до справи не пришиєш, склади на письмі.|Spoken words are no proof; put it in writing.|Домовленість треба записати.|An agreement should be written down.
+B: Psalms 15:4|他发了誓，虽然自己吃亏也不更改|присягає, для себе хоча б і на зло, — і дотримує|who does not revise a costly oath
+F: ___证明李明同志是我公司职员。|兹|若,均|Цим засвідчуємо, що Лі Мін є працівником нашої компанії.|This is to certify that Li Ming is an employee of our company.
+F: 凡参加活动者，___可获得礼品一份。|均|兹,若|Кожен учасник заходу отримає подарунок.|All participants will receive a gift.
+F: 请于本月底前缴费，___不候。|逾期|即日,届时|Сплатіть до кінця місяця, прострочені заявки не розглядаються.|Please pay before the end of the month; late payments will not be accepted.
+F: 未经作者___，不得转载。|授权|公证,终止|Без дозволу автора передрук заборонено.|No reproduction without the author's authorization.
+O: 双方 于 昨日 签署 了 合同 。|Учора сторони підписали договір.|The two parties signed the contract yesterday.
+O: 请 务必 保管 好 收据 。|Обов'язково збережіть квитанцію.|Be sure to keep the receipt.
+X: 不候|bú hòu|не чекатимемо (офіц.)|we shall not wait (formal)
+X: 缴费|jiǎofèi|сплатити внесок|to pay a fee
+X: 昨日|zuórì|учора (книжне)|yesterday (written)
+
+# c2-04|谈判|Переговори|Negotiation
+G: Домовся про ціну й не втрать партнера. 视…而定, 退一步说, 看在…的面子上.|Agree on a price without losing your partner. 视…而定, 退一步说, 看在…的面子上.
+W: 拟|складати (проєкт); мати намір|to draft; to intend
+W: 磋商|консультуватися, вести переговори|to consult
+W: 协商|консультуватися|to consult
+W: 让步|піти на поступки|to make a concession
+W: 妥协|компроміс|to compromise
+W: 讨价还价|торгуватися|to bargain
+W: 僵局|глухий кут|deadlock
+W: 底线|крайня межа|bottom line
+W: 筹码|фішка; козир у переговорах|chip; bargaining chip
+W: 双赢|взаємовигідний|win-win
+W: 互补|доповнювати одне одного|to complement each other
+W: 洽谈|вести ділові переговори|to hold business talks
+W: 共识|спільна думка, консенсус|consensus
+W: 分歧|розбіжність (думок)|difference, divergence
+W: 诚意|щирість|sincerity
+W: 强硬|непоступливий|tough, unyielding
+W: 退让|поступитися|to give in
+W: 价位|рівень цін|price range
+W: 额外|додатковий|extra
+W: 求同存异|шукати спільне, лишаючи відмінне|to seek common ground while reserving differences
+W: 斩钉截铁|категорично|categorical
+W: 拍板|ухвалити рішення|to have the final say
+W: 权衡|зважувати|to weigh, to balance
+W: 利弊|переваги й вади|pros and cons
+W: 得不偿失|програти більше, ніж здобути|the loss outweighs the gain
+W: 划算|вигідний|good value
+W: 代理人|представник, агент|agent, proxy
+W: 董事会|рада директорів|board of directors
+W: 合资|спільне підприємство|joint venture
+W: 合约|контракт|contract
+W: 权益|права й інтереси|rights and interests
+W: 批发|гуртова торгівля|wholesale
+W: 供应链|ланцюг постачання|supply chain
+W: 订购|замовити|to order (goods)
+W: 样品|зразок (товару)|sample (product)
+W: 单价|ціна за одиницю|unit price
+W: 省事|легко, без клопоту|to save trouble
+W: 免得|щоб не|so as not to
+W: 年限|строк (у роках)|fixed number of years
+W: 得罪|образити|to offend
+D: 李明|王总，感谢您抽空。上次的样品我们很满意，今天想谈谈价格。|Пане Ван, дякуємо, що знайшли час. Зразками ми дуже задоволені, сьогодні хотіли б поговорити про ціну.|Mr Wang, thank you for making the time. We were very pleased with the samples. Today we'd like to talk about price.
+D: 王总|单价八十元，这已经是底线了。原材料涨了两成，我们几乎没有利润。|Вісімдесят юанів за штуку, це вже межа. Сировина подорожчала на двадцять відсотків, прибутку майже нема.|Eighty yuan apiece. That's already our bottom line. Materials have gone up twenty per cent, and we make almost no profit.
+D: 李明|我理解。不过同类产品，别的厂家的价位在七十左右。退一步说，就算您的质量更好，差距也不该这么大。|Розумію. Але в інших виробників такий товар коштує близько сімдесяти. Навіть якщо припустити, що ваш якісніший, різниця не мала б бути такою.|I understand. But other manufacturers price similar products at around seventy. Even granting that yours are better, the gap shouldn't be so large.
+D: 王总|价格可以商量，视订购数量而定。你们打算要多少？|Про ціну можна говорити, залежить від обсягу. Скільки ви берете?|The price is negotiable, depending on the quantity. How many are you thinking of?
+D: 李明|第一批五千件。如果合作顺利，每个季度追加一次。|Перша партія — п'ять тисяч. Якщо все піде добре, дозамовлятимемо щокварталу.|Five thousand in the first batch. If things go well, we'll add an order every quarter.
+D: 王总|五千件……七十六，不能再低了。|П'ять тисяч… Сімдесят шість, нижче не можу.|Five thousand … seventy-six. I can't go lower.
+D: 李明|王总，看在我们合作五年的面子上，七十三吧。运费我们承担，这样您省事，我们也划算，算是双赢。|Пане Ван, заради п'яти років нашої співпраці — сімдесят три. Доставку оплачуємо ми: вам менше клопоту, нам вигідно. Виграють обидва.|Mr Wang, for the sake of our five years of working together, make it seventy-three. We'll bear the freight: less trouble for you, good value for us. A win-win.
+D: 王总|你真会讨价还价！好，各让一步，七十四，三个月内付清。|Умієте ж ви торгуватися! Гаразд, кожен поступиться: сімдесят чотири, з повною оплатою за три місяці.|You do know how to bargain! All right, let's each give way: seventy-four, paid in full within three months.
+D: 李明|成交！合同我们今天就拟，免得夜长梦多。|Домовилися! Договір складемо сьогодні ж, щоб нічого не зірвалося.|Done! We'll draw up the contract today, before anything goes wrong.
+R: Залежить від: 视…而定|It depends on: 视…而定
+T: Книжне 看…决定. Між 视 і 而定 стоїть те, від чого залежить рішення: 视情况而定 «залежно від обставин».|The written form of 看…决定. Between 视 and 而定 stands what the decision depends on: 视情况而定 "depending on circumstances."
+E: 会议开多久，视讨论情况而定。|Скільки триватиме нарада, залежить від обговорення.|How long the meeting lasts depends on the discussion.
+E: 补偿金额视工作年限而定。|Розмір компенсації залежить від стажу.|The amount of compensation depends on length of service.
+R: Навіть якщо припустити: 退一步说|Even granting that: 退一步说
+T: Мовець на хвилину погоджується з чужою думкою, щоб показати: його висновок усе одно правильний. Далі зазвичай 就算 або 即使…也….|The speaker accepts the other view for a moment to show that the conclusion holds anyway. 就算 or 即使…也… usually follows.
+E: 退一步说，即使失败了，我们也学到了经验。|Навіть якщо припустити невдачу, ми однаково здобули досвід.|Even supposing we fail, we will still have gained experience.
+E: 退一步说，就算他有错，你也不该骂人。|Хай він і винен, та лаятися ти однаково не мав.|Granted that he was wrong, you still shouldn't have sworn at him.
+R: Заради когось: 看在…的面子上|For someone's sake: 看在…的面子上
+T: Прохання або поступка заради спільного знайомого чи давніх стосунків. Варіант — 看在…的份上. Поступившись, партнер «дає обличчя» (给面子), і наступного разу чекає того самого.|A request or concession for the sake of a mutual friend or an old relationship. A variant is 看在…的份上. By giving way the partner "gives face" (给面子) and will expect the same next time.
+E: 看在孩子的面子上，你们别吵了。|Заради дитини, не сваріться.|For the child's sake, stop quarrelling.
+E: 看在老朋友的份上，他答应帮忙。|Заради давньої дружби він погодився допомогти.|For old friendship's sake he agreed to help.
+X: 王总|Wáng zǒng|директор Ван (звертання)|Mr Wang (director)
+X: 抽空|chōukòng|знайти час|to find time
+X: 视|shì|залежно від, дивитися|to depend on, to look at
+X: 而定|ér dìng|(у 视…而定) визначатися|(in 视…而定) to be decided
+X: 退一步说|tuì yí bù shuō|навіть якщо припустити|even granting that
+X: 份上|fènshàng|(заради) з огляду на|for the sake of
+X: 追加|zhuījiā|додати (замовлення)|to add to (an order)
+X: 付清|fùqīng|сплатити повністю|to pay in full
+X: 夜长梦多|yè cháng mèng duō|зволікання шкодить|a long night brings many dreams, delay means trouble
+C: 判|半 (половина) + 刂 (ніж)|半 (half) + 刂 (knife)|Розрізати навпіл: розсудити. 谈判 «переговори», 判断 «судження», 判决 «вирок».|To cut in half: to judge. 谈判 "negotiation," 判断 "judgement," 判决 "verdict."
+C: 磋|石 (камінь) + 差 (звук)|石 (stone) + 差 (sound)|Обробляти слонову кістку, терти камінь об камінь. Так і в розмові: 磋商 «радитися, доки зійдемося».|To work ivory, to rub stone on stone. So too in talk: 磋商, "to confer until we agree."
+K: Чай, вечеря й «подумаємо»|Tea, dinner and "we'll think about it"|Переговори в Китаї часто починаються не з ціни, а зі знайомства: чай, спільні друзі, вечеря. Довіра між людьми (关系) важить не менше за умови. Прямого «ні» зазвичай не кажуть. Його заступають: 我们再研究研究 («ще вивчимо»), 有点儿困难 («трохи складно»), 考虑考虑 («подумаємо»). Мовчання — теж прийом: не поспішай заповнювати його знижкою. А після підпису розмова не закінчується: умови часом переглядають, якщо змінилися обставини.|Negotiations in China often begin not with price but with acquaintance: tea, mutual friends, dinner. Trust between people (关系) counts for as much as the terms. A plain "no" is rarely said. Its stand-ins are 我们再研究研究 ("we'll look into it further"), 有点儿困难 ("a little difficult") and 考虑考虑 ("we'll think about it"). Silence is a tactic too: don't rush to fill it with a discount. And the talking doesn't end at the signature: terms are sometimes revisited when circumstances change.
+S: 强扭的瓜不甜|Силоміць зірвана диня несолодка.|A melon wrenched from the vine is not sweet.|З примусу доброї угоди не буде.|Nothing good comes of forcing an agreement.
+B: Matthew 5:9|使人和睦的人有福了|Блаженні миротворці|Blessed are the peacemakers
+F: 去不去爬山，___天气而定。|视|看在,凭|Чи підемо в гори, залежить від погоди.|Whether we go hiking depends on the weather.
+F: 看___他妈妈的面子上，我原谅他了。|在|是,从|Заради його мами я йому пробачив.|I forgave him for his mother's sake.
+F: 谈了三个小时，双方终于达成了___。|共识|分歧,僵局|Після трьох годин сторони нарешті дійшли згоди.|After three hours of talks the two sides finally reached a consensus.
+F: 为了这么一点小钱得罪朋友，真 是___。|得不偿失|斩钉截铁,求同存异|Ображати друга через такі дрібні гроші — собі дорожче.|Offending a friend over so little money just isn't worth it.
+O: 双方 经过 磋商 ， 各 退 了 一 步 。|Порадившись, обидві сторони поступилися.|After consultation each side took a step back.
+O: 他 斩钉截铁 地 拒绝 了 对方 的 要求 。|Він категорично відхилив вимогу другої сторони.|He flatly refused the other side's demand.

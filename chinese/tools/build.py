@@ -138,7 +138,7 @@ def rich(t,li):
         q=tok(z,li,'text',True);
         return '{'+z+'|'+' '.join(p for _,p in q)+'}'
     return re.sub(f'[{HAN}][{HAN}，]*[{HAN}]|[{HAN}]',f,t)
-BK={'Micah':('Михея','Micah','弥迦书'),'Exodus':('Вихід','Exodus','出埃及记'),'Genesis':('Буття','Genesis','创世记'),'I Thessalonians':('1 Солунян','1 Thessalonians','帖撒罗尼迦前书'),'Ephesians':('Ефесян','Ephesians','以弗所书'),'John':('Івана','John','约翰福音'),'Psalms':('Псалом','Psalm','诗篇'),'Matthew':('Матвія','Matthew','马太福音'),'Isaiah':('Ісаї','Isaiah','以赛亚书'),'James':('Якова','James','雅各书'),'Philippians':('Филип’ян','Philippians','腓立比书'),'I John':('1 Івана','1 John','约翰一书'),'Ecclesiastes':('Екклезіяст','Ecclesiastes','传道书'),'Joshua':('Ісус Навин','Joshua','约书亚记'),'Proverbs':('Приповісті','Proverbs','箴言'),'Jeremiah':('Єремії','Jeremiah','耶利米书'),'Song of Solomon':('Пісня над піснями','Song of Songs','雅歌'),'I Peter':('1 Петра','1 Peter','彼得前书'),'Hebrews':('Євреїв','Hebrews','希伯来书'),'Romans':('Римлян','Romans','罗马书'),'Luke':('Луки','Luke','路加福音'),'II Corinthians':('2 Коринтян','2 Corinthians','哥林多后书'),'I Corinthians':('1 Коринтян','1 Corinthians','哥林多前书'),'Colossians':('Колосян','Colossians','歌罗西书'),'I Timothy':('1 Тимофія','1 Timothy','提摩太前书'),'Deuteronomy':('Повторення Закону','Deuteronomy','申命记'),'Galatians':('Галатів','Galatians','加拉太书'),'II Thessalonians':('2 Солунян','2 Thessalonians','帖撒罗尼迦后书'),'I Samuel':('1 Самуїлова','1 Samuel','撒母耳记上'),'II Timothy':('2 Тимофія','2 Timothy','提摩太后书'),'Acts':('Дії','Acts','使徒行传'),'Mark':('Марка','Mark','马可福音'),'Amos':('Амоса','Amos','阿摩司书'),'Revelation of John':('Об’явлення','Revelation','启示录')}
+BK={'Nehemiah':('Неемії','Nehemiah','尼希米记'),'Micah':('Михея','Micah','弥迦书'),'Exodus':('Вихід','Exodus','出埃及记'),'Genesis':('Буття','Genesis','创世记'),'I Thessalonians':('1 Солунян','1 Thessalonians','帖撒罗尼迦前书'),'Ephesians':('Ефесян','Ephesians','以弗所书'),'John':('Івана','John','约翰福音'),'Psalms':('Псалом','Psalm','诗篇'),'Matthew':('Матвія','Matthew','马太福音'),'Isaiah':('Ісаї','Isaiah','以赛亚书'),'James':('Якова','James','雅各书'),'Philippians':('Филип’ян','Philippians','腓立比书'),'I John':('1 Івана','1 John','约翰一书'),'Ecclesiastes':('Екклезіяст','Ecclesiastes','传道书'),'Joshua':('Ісус Навин','Joshua','约书亚记'),'Proverbs':('Приповісті','Proverbs','箴言'),'Jeremiah':('Єремії','Jeremiah','耶利米书'),'Song of Solomon':('Пісня над піснями','Song of Songs','雅歌'),'I Peter':('1 Петра','1 Peter','彼得前书'),'Hebrews':('Євреїв','Hebrews','希伯来书'),'Romans':('Римлян','Romans','罗马书'),'Luke':('Луки','Luke','路加福音'),'II Corinthians':('2 Коринтян','2 Corinthians','哥林多后书'),'I Corinthians':('1 Коринтян','1 Corinthians','哥林多前书'),'Colossians':('Колосян','Colossians','歌罗西书'),'I Timothy':('1 Тимофія','1 Timothy','提摩太前书'),'Deuteronomy':('Повторення Закону','Deuteronomy','申命记'),'Galatians':('Галатів','Galatians','加拉太书'),'II Thessalonians':('2 Солунян','2 Thessalonians','帖撒罗尼迦后书'),'I Samuel':('1 Самуїлова','1 Samuel','撒母耳记上'),'II Timothy':('2 Тимофія','2 Timothy','提摩太后书'),'Acts':('Дії','Acts','使徒行传'),'Mark':('Марка','Mark','马可福音'),'Amos':('Амоса','Amos','阿摩司书'),'Revelation of John':('Об’явлення','Revelation','启示录')}
 import unicodedata
 VERSES=json.load(open(H+'tools/verses.json',encoding='utf-8'))
 norm=lambda s:re.sub(r'[\s"“”„«»‘’\'ʼ]','',unicodedata.normalize('NFC',s.replace('\u0301','')).lower())
@@ -178,12 +178,18 @@ for li,le in enumerate(L):
         if w[4]:chars|=set(re.findall(f'[{HAN}]',w[0]))
 
 def main():
+    # words of the last level that no lesson uses: for the word list and the flashcards
+    MORE=[]
+    if os.path.exists(H+'lessons/c2-more.txt'):
+        for l in open(H+'lessons/c2-more.txt',encoding='utf-8'):
+            z,uk,en=l.rstrip('\n').split('|');z,_,py=z.rstrip('}').partition('{')
+            MORE.append([z,py or min(HSK[z],key=lambda x:-x[1])[0],uk,en,7])
     for lv in dict.fromkeys(l['lv'] for l in L):
         n={}
         for w,p,h in hskrows:
             lo={'A1':1,'A2':2,'B1':4,'B2':5,'C1':6,'C2':7}.get(lv)
             if lo and lo<=h<=MAXL[lv]:n[w,p.lower()]=n.get((w,p.lower()),0)+1
-        have={(w[0],w[1].lower()) for l in L for w in l['w'] if MAXL[l['lv']]<=MAXL[lv]}
+        have={(w[0],w[1].lower()) for l in L for w in l['w'] if MAXL[l['lv']]<=MAXL[lv]}|({(w[0],w[1].lower()) for w in MORE} if lv=='C2' else set())
         if n:print(lv,'HSK words:',sum(n.values()),'missing:',[k for k in n if k not in have])
     S=H+'data/'
     PL=[]
@@ -208,6 +214,10 @@ def main():
     for l in L:
         for c in [c for w in l['w'] if w[4] for c in re.findall(f'[{HAN}]',w[0])]+[c[0] for c in l['c']]:
             CHP.setdefault(c,[cpy(c),'a1' if l['lv'] in('A0','A1') else l['lv'].lower()])
+    for w in MORE:
+        for c in re.findall(f'[{HAN}]',w[0]):
+            if c not in CHP:CHP[c]=[ODD.get(c) or (w[1] if len(w[0])==1 else pinyin(w[0],style=Style.TONE)[w[0].index(c)][0]),'c2b']
+    J(MORE,'c2-more.json')
     J(CHP,'chars.json')
     for g in dict.fromkeys(v[1] for v in CHP.values()):
         old=json.load(open(S+f'strokes-{g}.json',encoding='utf-8')) if os.path.exists(S+f'strokes-{g}.json') else {}
