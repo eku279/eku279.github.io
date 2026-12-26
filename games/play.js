@@ -11,7 +11,7 @@
      speak(text), voice(): is there a voice on this device?
      cards: id => address of the flashcards, full: address of the Pilgrim's Progress game, chosen(id)
    })
-   Returns { stop() }. Nothing is saved and nobody is scored against anyone: a word that went wrong simply comes back. */
+   Returns { stop() }. The only thing saved is whether music and sounds are on. Nobody is scored against anyone: a word that went wrong simply comes back. */
 {
 const TXT = {
   uk: {
@@ -19,10 +19,10 @@ const TXT = {
     road: 'Дорога до дому на горі', roadT: 'Через болото, на гору й повз левів. Кожен крок — це слово, а в кінці на тебе чекають відчинені двері й вірш із Біблії.', roadGo: 'Вирушити',
     pairs: 'Знайди пару', pairsT: 'Відкривай по дві картки: слово і його переклад.', rain: 'Слова з неба', rainT: 'Вибери переклад, поки слово не торкнулося землі.',
     spell: 'Склади слово', spellT: 'Послухай слово й склади його з літер.', spellR: 'Склади слово з літер.', tones: 'Упіймай тон', tonesT: 'Послухай слово й вибери тон кожного складу.', tonesR: 'Пригадай, який тон має кожен склад. На цьому пристрої немає китайського голосу.',
-    back: 'Усі ігри', again: 'Ще раз', hear: 'Послухати', next: 'Далі', yes: 'Так', no: 'Ні', hint: 'Підказка', check: 'Перевірити',
+    back: 'Усі ігри', again: 'Ще раз', hear: 'Послухати', next: 'Далі', yes: 'Так', no: 'Ні', hint: 'Підказка', check: 'Перевірити', music: 'Музика', sounds: 'Звуки', both: 'Музика і звуки',
     bog: 'Болото', bogT: 'Стань на камінь із правильним словом.', hill: 'Гора', hillT: 'Послухай слово й вибери переклад.', hillR: 'Прочитай слово й вибери переклад.', lions: 'Леви', lionsT: 'Не бійся: леви на ланцюгах. Чи правильний тут переклад?', house: 'Дім на горі', houseT: 'Склади речення, і двері відчиняться.',
     right: 'Правильно.', tapRight: 'Правильна відповідь у рамці. Торкнися її, щоб іти далі.', lionNo: 'Правильна відповідь у рамці.', notNext: 'Зараз потрібне інше слово.',
-    arrived: 'Двері відчинено', first: (a, b) => `З першої спроби: ${a} з ${b}.`, moves: n => `Ходів: ${n}.`, repeat: 'Варто повторити', cards: 'Повторити на картках', story: 'Ця дорога нагадує книжку Джона Буньяна «Подорож пілігрима». За нею є окрема гра.', storyGo: 'Відкрити гру за книжкою',
+    arrived: 'Двері відчинено', first: (a, b) => `З першої спроби: ${a} з ${b}.`, moves: n => `Ходів: ${n}.`, repeat: 'Варто повторити', cards: 'Повторити на картках', story: 'Ця дорога нагадує книжку Джона Буньяна «Подорож пілігрима». За нею є окрема гра.', storyGo: 'Відкрити гру за книжкою', tune: { en: 'Музика: «О, благодать» (Amazing Grace), мелодія XIX століття.', zh: 'Музика: «Квітка жасмину» (茉莉花), китайська народна пісня.' }, made: 'Аранжування зроблено за допомогою ШІ (Claude), грає комп’ютер.',
     pairsDone: 'Усі пари знайдено', rainDone: 'Дощ скінчився', spellDone: 'Усі слова складено', tonesDone: 'Готово', of: (a, b) => `${a} з ${b}`, tone: ['легкий', '1-й тон', '2-й тон', '3-й тон', '4-й тон'], syl: 'Склад', closed: 'Закрита картка', was: 'Правильно: ',
   },
   en: {
@@ -30,18 +30,45 @@ const TXT = {
     road: 'The road to the house on the hill', roadT: 'Through the bog, up the hill and past the lions. Every step is a word, and an open door and a Bible verse are waiting at the end.', roadGo: 'Set out',
     pairs: 'Find the pair', pairsT: 'Turn over two cards at a time: a word and its meaning.', rain: 'Words from the sky', rainT: 'Choose the meaning before the word touches the ground.',
     spell: 'Spell it', spellT: 'Listen to the word and build it from letters.', spellR: 'Build the word from letters.', tones: 'Catch the tone', tonesT: 'Listen to the word and choose the tone of each syllable.', tonesR: 'Try to remember the tone of each syllable. This device has no Chinese voice.',
-    back: 'All games', again: 'Play again', hear: 'Listen', next: 'Next', yes: 'Yes', no: 'No', hint: 'Hint', check: 'Check',
+    back: 'All games', again: 'Play again', hear: 'Listen', next: 'Next', yes: 'Yes', no: 'No', hint: 'Hint', check: 'Check', music: 'Music', sounds: 'Sounds', both: 'Music and sounds',
     bog: 'The bog', bogT: 'Step on the stone with the right word.', hill: 'The hill', hillT: 'Listen to the word and choose its meaning.', hillR: 'Read the word and choose its meaning.', lions: 'The lions', lionsT: 'Don’t be afraid: the lions are chained. Is this the right meaning?', house: 'The house on the hill', houseT: 'Build the sentence and the door will open.',
     right: 'Correct.', tapRight: 'The right answer has a frame. Tap it to go on.', lionNo: 'The right answer has a frame.', notNext: 'Another word comes next.',
-    arrived: 'The door is open', first: (a, b) => `Right the first time: ${a} of ${b}.`, moves: n => `Turns: ${n}.`, repeat: 'Worth another look', cards: 'Review with flashcards', story: 'This road is a nod to John Bunyan’s book The Pilgrim’s Progress, which has a game of its own.', storyGo: 'Open the game of the book',
+    arrived: 'The door is open', first: (a, b) => `Right the first time: ${a} of ${b}.`, moves: n => `Turns: ${n}.`, repeat: 'Worth another look', cards: 'Review with flashcards', story: 'This road is a nod to John Bunyan’s book The Pilgrim’s Progress, which has a game of its own.', storyGo: 'Open the game of the book', tune: { en: 'Music: Amazing Grace, a tune from the 19th century.', zh: 'Music: Mo Li Hua (茉莉花), “Jasmine Flower”, a Chinese folk song.' }, made: 'Arranged with the help of AI (Claude) and played by computer.',
     pairsDone: 'You found every pair', rainDone: 'The sky is clear', spellDone: 'Every word is built', tonesDone: 'Done', of: (a, b) => `${a} of ${b}`, tone: ['light', '1st tone', '2nd tone', '3rd tone', '4th tone'], syl: 'Syllable', closed: 'Closed card', was: 'Correct: ',
   },
 };
 const SPEAKER = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const NOTE = off => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><ellipse cx="6.5" cy="18" rx="2.5" ry="2" fill="currentColor"/><ellipse cx="17.5" cy="16" rx="2.5" ry="2" fill="currentColor"/>${off ? '<path d="M3 3l18 18"/>' : ''}</svg>`;
 const calm = matchMedia('(prefers-reduced-motion:reduce)');
 const wait = ms => new Promise(ok => setTimeout(ok, calm.matches ? Math.min(ms, 250) : ms));
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const h = (tag, p = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(p)) k === 'class' ? e.className = v : k === 'html' ? e.innerHTML = v : k in e && k !== 'lang' ? e[k] = v : e.setAttribute(k, v); e.append(...kids.filter(x => x != null)); return e; };
+
+/* ---------- music and sounds ---------- */
+/* Amazing Grace for English, Mo Li Hua for Chinese. The music all but stops while a word is being spoken, and there is none in the tone game. */
+const sound = (() => {
+  const VOL = { right: .3, wrong: .3, tap: .22, done: .4, splash: .4, page: .2, jump: .12, gate: .45, roar: .22 }, LOOP = { en: [.5, 103.35714], zh: [.5, 133.13156] }, LOUD = .26, BUF = {}, on = { m: true, s: true };
+  try { Object.assign(on, JSON.parse(localStorage.getItem('game-sound') || '{}')); } catch {}
+  let AC = null, now = null, want = null, asked = {}, quiet = 0;
+  const get = (n, f) => { if (asked[n]) return; asked[n] = 1; fetch('/games/audio/' + n + '.mp3').then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => AC.decodeAudioData(b)).then(b => { BUF[n] = b; f?.(); }).catch(() => { asked[n] = 0; }); };
+  const S = {
+    on,
+    /* browsers allow sound only after a tap or a key */
+    wake() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch { return; } for (const n in VOL) get(n); S.music(want); } if (AC.state !== 'running' && !document.hidden) AC.resume().catch(() => {}); },
+    fx(n, v = 1) { if (!on.s || !AC || !BUF[n]) return; const s = AC.createBufferSource(), g = AC.createGain(); s.buffer = BUF[n]; g.gain.value = VOL[n] * v; s.connect(g); g.connect(AC.destination); s.start(); },
+    music(n) {
+      want = n; const go = on.m ? n : null; if (!AC) return;
+      if (now && now.n !== go) { const o = now; now = null; o.g.gain.setTargetAtTime(0, AC.currentTime, .4); o.s.stop(AC.currentTime + 2.5); }
+      if (!go || now) return; if (!BUF['music-' + n]) return get('music-' + n, () => S.music(want));
+      const s = AC.createBufferSource(), g = AC.createGain(); s.buffer = BUF['music-' + n]; s.loop = true; [s.loopStart, s.loopEnd] = LOOP[n]; g.gain.value = 0; g.gain.setTargetAtTime(quiet ? .02 : LOUD, AC.currentTime, .9); s.connect(g); g.connect(AC.destination); s.start(0, LOOP[n][0]); now = { n, s, g };
+    },
+    /* a word is spoken: step back until the voice has finished */
+    hush() { clearInterval(quiet); const t0 = Date.now(); if (now) now.g.gain.setTargetAtTime(.02, AC.currentTime, .06); quiet = setInterval(() => { const d = Date.now() - t0; if (d < 900 || d < 12000 && window.speechSynthesis?.speaking) return; clearInterval(quiet); quiet = 0; if (now) now.g.gain.setTargetAtTime(LOUD, AC.currentTime, .6); }, 250); },
+    set(k, v) { for (const x of k) on[x] = v; try { localStorage.setItem('game-sound', JSON.stringify(on)); } catch {} S.wake(); S.music(want); },
+  };
+  document.addEventListener('visibilitychange', () => { if (AC) document.hidden ? AC.suspend().catch(() => {}) : AC.resume().catch(() => {}); });
+  return S;
+})(), fx = sound.fx;
 
 /* ---------- words ---------- */
 const bare = m => m.replace(/\([^)]*\)/g, ' ');
@@ -182,37 +209,40 @@ function traveller(cv, brush, ink, red, paper, t = 0, up = false) {
 window.WordGames = (root, o) => {
   const t = TXT[o.ui], zh = o.lang === 'zh', LANG = zh ? 'zh' : 'en';
   let id = o.start && o.sets.some(s => s.id === o.start) ? o.start : o.sets[0].id, live = 0, keys = null, timers = [];
+  const say = text => { sound.hush(); o.speak(text); };
   root.classList.add('wg', zh ? 'wg-brush' : 'wg-pen'); root.setAttribute('translate', 'no');
   const css = n => { const p = h('i', { style: `color:var(--wg-${n})` }); root.append(p); const v = getComputedStyle(p).color; p.remove(); return v; };
   const look = () => ({ ink: css('draw'), red: css('red'), paper: css('paper') });
   const begin = (...kids) => { live++; keys = null; timers.forEach(f => f()); timers = []; root.replaceChildren(...kids); return live; };
   const word = (x, tag = 'b') => h(tag, { class: 'wg-w', lang: LANG }, x.w, zh && x.r ? h('small', { lang: 'zh-Latn' }, x.r) : null);
-  const speaker = (text, big) => h('button', { type: 'button', class: big ? 'wg-btn two' : 'wg-say', html: SPEAKER + (big ? `<span>${t.hear}</span>` : ''), onclick: () => o.speak(text), 'aria-label': t.hear });
+  const speaker = (text, big) => h('button', { type: 'button', class: big ? 'wg-btn two' : 'wg-say', html: SPEAKER + (big ? `<span>${t.hear}</span>` : ''), onclick: () => say(text), 'aria-label': t.hear });
   const btn = (text, f, two) => h('button', { type: 'button', class: 'wg-btn' + (two ? ' two' : ''), onclick: f }, text);
   const paint = (cv, w, hgt, stage, open, seed) => { const l = look(), A = artist(cv, w, hgt, zh, l.ink, l.red, seed); A.paper = l.paper; scenery(A, stage, open); };
   const onKey = e => { if (keys && !e.ctrlKey && !e.metaKey && !e.altKey && !/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)) keys(e); };
-  document.addEventListener('keydown', onKey);
+  document.addEventListener('keydown', onKey); root.addEventListener('pointerdown', sound.wake, true); root.addEventListener('keydown', sound.wake, true);
 
   /* ---------- the list of games ---------- */
   function menu() {
+    sound.music(null); const tick = (k, name) => h('label', {}, h('input', { type: 'checkbox', checked: sound.on[k], onchange: e => { sound.set(k, e.target.checked); if (k === 's') fx('right'); } }), name);
     const cv = h('canvas', { 'aria-hidden': 'true' }), sel = h('select', { id: 'wg-set' }), groups = {};
     for (const s of o.sets) { const op = h('option', { value: s.id }, s.name); if (!s.group) sel.append(op); else (groups[s.group] ||= sel.appendChild(h('optgroup', { label: s.group }))).append(op); }
     sel.value = id; sel.onchange = () => { id = sel.value; o.chosen?.(id); };
     const card = (k, f, art) => h('button', { type: 'button', class: 'wg-game', onclick: () => play(f) }, h('span', { class: 'wg-pic', html: art, 'aria-hidden': 'true' }), h('b', {}, t[k]), h('span', {}, t[k + 'T']));
     const box = (x, y, s, on) => `<g transform="translate(${x} ${y})"><rect width="40" height="50" rx="5" fill="${on ? 'var(--wg-paper)' : 'var(--wg-draw)'}" stroke="var(--wg-draw)" stroke-width="2.5"/><text x="20" y="33" text-anchor="middle" font-size="22" fill="var(--wg-draw)">${s}</text></g>`;
     const svg = x => `<svg viewBox="0 0 150 84">${x}</svg>`, me = begin(
-      h('section', { class: 'wg-hero' }, cv, h('div', {}, h('h1', {}, t.title), h('p', {}, t.lead), h('label', { class: 'wg-set' }, t.set, sel))),
+      h('section', { class: 'wg-hero' }, cv, h('div', {}, h('h1', {}, t.title), h('p', {}, t.lead), h('label', { class: 'wg-set' }, t.set, sel), h('div', { class: 'wg-hear' }, tick('m', t.music), tick('s', t.sounds)))),
       h('section', { class: 'wg-main' }, h('div', {}, h('h2', {}, t.road), h('p', {}, t.roadT)), btn(t.roadGo, () => play(road))),
       h('div', { class: 'wg-games' },
         card('pairs', pairs, svg(box(8, 18, zh ? '水' : 'A', 1) + box(55, 18, '', 0) + box(102, 18, zh ? '水' : 'A', 1))),
         card('rain', rain, svg(zh ? '<g stroke="var(--wg-draw)" stroke-width="2.5" fill="none"><path d="M75 2v14"/><rect x="60" y="16" width="30" height="5" fill="var(--wg-draw)"/><ellipse cx="75" cy="38" rx="27" ry="17" fill="var(--wg-red)"/><rect x="60" y="55" width="30" height="5" fill="var(--wg-draw)"/><path d="M70 60v14M75 60v18M80 60v14"/></g><text x="75" y="46" text-anchor="middle" font-size="22" fill="#fff">字</text>' : '<g stroke="var(--wg-draw)" stroke-width="2.5" fill="none" stroke-linejoin="round"><path d="M38 34a37 30 0 0 1 74 0q-9-7-18 0-9-7-19 0-10-7-19 0-9-7-18 0z" fill="var(--wg-paper)"/><path d="M38 34l24 22M112 34 88 56M56 34l12 22M94 34 82 56"/><rect x="54" y="56" width="42" height="22" fill="var(--wg-paper)"/></g><text x="75" y="73" text-anchor="middle" font-size="16" fill="var(--wg-red)">sky</text>')),
         zh ? card('tones', tones, `<div class="wg-four">${[1, 2, 3, 4].map(contour).join('')}</div>`) : card('spell', spell, svg(box(8, 18, 'c', 1) + box(55, 10, 'a', 1) + box(102, 18, 't', 1)))),
-      h('div', { class: 'wg-credit' }, h('p', {}, t.story + ' '), h('a', { href: o.full }, t.storyGo)));
+      h('div', { class: 'wg-credit' }, h('p', {}, t.story + ' '), h('a', { href: o.full }, t.storyGo), h('p', {}, t.tune[LANG] + ' ' + t.made)));
     let w0 = 0; const draw = () => { const w = root.clientWidth; if (!w || w === w0 || me !== live) return; w0 = w; const H = w < 620 ? 190 : 270; paint(cv, w, H, 'lions', false, 3); const l = look(), A = cv.getContext('2d'), tmp = document.createElement('canvas'); traveller(tmp, zh, l.ink, l.red, l.paper, 1); A.drawImage(tmp, w * (w < 620 ? .08 : .56), H * .5, 72, 92); };
     draw(); const ro = new ResizeObserver(draw); ro.observe(root); timers.push(() => ro.disconnect());
     const dark = matchMedia('(prefers-color-scheme:dark)'), re = () => { w0 = 0; draw(); }; dark.addEventListener('change', re); timers.push(() => dark.removeEventListener('change', re));
   }
   async function play(game) {
+    sound.music(game === tones ? null : LANG);
     const me = begin(h('p', { class: 'wg-msg' }, t.load)); if (root.getBoundingClientRect().top < 0 || root.getBoundingClientRect().top > (innerHeight < 520 ? 10 : 120)) root.scrollIntoView();
     try {
       const ws = unique(await o.words(id)), all = unique([...ws, ...await o.pool(id)]);
@@ -221,9 +251,11 @@ window.WordGames = (root, o) => {
       await game(ws, all);
     } catch (e) { console.error(e); if (live) { begin(top(), h('p', { class: 'wg-msg' }, t.err)); } }
   }
-  const top = extra => h('div', { class: 'wg-top' }, h('button', { type: 'button', class: 'wg-back', onclick: () => { menu(); root.scrollIntoView({ block: 'nearest' }); } }, '← ' + t.back), extra);
+  const top = extra => h('div', { class: 'wg-top' }, h('button', { type: 'button', class: 'wg-back', onclick: () => { menu(); root.scrollIntoView({ block: 'nearest' }); } }, '← ' + t.back), h('div', { class: 'wg-side' }, extra, mute()));
+  const mute = () => { const b = h('button', { type: 'button', class: 'wg-say', 'aria-label': t.both, onclick: () => { sound.set('ms', !sound.on.m && !sound.on.s); show(); } }), show = () => { const off = !sound.on.m && !sound.on.s; b.innerHTML = NOTE(off); b.setAttribute('aria-pressed', !off); }; show(); return b; };
   /* the last page of every game */
   function end(title, line, missed, game, ...more) {
+    if (line) fx('done');
     begin(top(), h('div', { class: 'wg-end' }, h('h2', { tabIndex: -1 }, title), line ? h('p', {}, line) : null, ...more,
       missed.length ? h('section', {}, h('h3', {}, t.repeat), h('ul', { class: 'wg-list' }, ...unique(missed).map(x => h('li', {}, speaker(x.w), h('div', {}, word(x), h('span', {}, x.m)))))) : null,
       h('div', { class: 'wg-row' }, btn(t.again, () => play(game)), missed.length && o.cards ? h('a', { class: 'wg-btn two', href: o.cards(id) }, t.cards) : null, btn(t.back, menu, 1))));
@@ -259,13 +291,13 @@ window.WordGames = (root, o) => {
       const pick = async b => {
         if (busy || !ok()) return; busy = true; const r = b.getBoundingClientRect(), s = scene.getBoundingClientRect(), tx = r.left - s.left + (two ? r.width / 2 - 36 : Math.min(22, r.width * .1)), ty = r.top - s.top - 84;
         if (b.good) {
-          B.forEach(y => { y.disabled = true; if (y !== b) y.classList.add('gone'); }); b.classList.add('ok'); msg.textContent = t.right; msg.className = 'wg-msg ok'; if (sayAfter) o.speak(x.w);
+          fx('right'); fx('jump'); B.forEach(y => { y.disabled = true; if (y !== b) y.classList.add('gone'); }); b.classList.add('ok'); msg.textContent = t.right; msg.className = 'wg-msg ok'; if (sayAfter) say(x.w);
           await move(tx, Math.max(-8, ty), two ? 420 : 460, 46); if (!ok()) return; await wait(sayAfter ? 650 : 420); if (!ok()) return;
           at++; slide(); b.classList.add('gone'); const [hx, hy] = home(); rock.classList.add('on'); await move(hx, hy, 420, 0); if (ok()) done(clean);
         } else {
           b.disabled = true; clean = false; b.classList.add('bad'); const [hx, hy] = pos;
-          if (two) { field.classList.add('roar'); await move(hx + 26, hy, 160, 0); await move(hx, hy, 300, 0); field.classList.remove('roar'); }
-          else { await move(tx, Math.max(-8, ty), 420, 40); if (!ok()) return; b.classList.add('sink'); await move(tx, Math.max(-8, ty) + 44, 260, 0); await move(hx, hy, 420, 30); }
+          if (two) { fx('roar'); field.classList.add('roar'); await move(hx + 26, hy, 160, 0); await move(hx, hy, 300, 0); field.classList.remove('roar'); }
+          else { fx('jump'); await move(tx, Math.max(-8, ty), 420, 40); if (!ok()) return; fx(stage === 'bog' ? 'splash' : 'wrong'); b.classList.add('sink'); await move(tx, Math.max(-8, ty) + 44, 260, 0); await move(hx, hy, 420, 30); }
           if (!ok()) return; B.find(y => y.good).classList.add('show'); msg.className = 'wg-msg no'; msg.textContent = two ? `${t.lionNo} ${x.w}: ${brief(x.m)}.` : t.tapRight; busy = false; B.find(y => y.good).focus({ preventScroll: true });
         }
       };
@@ -280,13 +312,13 @@ window.WordGames = (root, o) => {
       while (queue.length) {
         const [x, fresh] = queue.shift(); let clean;
         if (st === 'bog') { ask.replaceChildren(h('b', {}, brief(x.m))); clean = await leap(shuffle([[word(x, 'span'), true], ...wrongs(x, all, 2).map(y => [word(y, 'span'), false])]), x, true); }
-        else if (st === 'hill') { ask.replaceChildren(...(hears ? [speaker(x.w, 1)] : [word(x)])); if (hears) o.speak(x.w); clean = await leap(shuffle([[brief(x.m), true], ...wrongs(x, all, 2).map(y => [brief(y.m), false])]), x, !hears); }
+        else if (st === 'hill') { ask.replaceChildren(...(hears ? [speaker(x.w, 1)] : [word(x)])); if (hears) say(x.w); clean = await leap(shuffle([[brief(x.m), true], ...wrongs(x, all, 2).map(y => [brief(y.m), false])]), x, !hears); }
         else { const lie = Math.random() < .5 && wrongs(x, all, 1)[0]; ask.replaceChildren(word(x), h('span', {}, brief((lie || x).m))); clean = await leap([[t.yes, !lie], [t.no, !!lie]], x, true); }
         if (!ok()) return; if (fresh && clean) first++; if (!clean) { missed.push(x); if (fresh) { queue.push([x, false]); steps++; } }
         await wait(120); if (!ok()) return;
       }
     }
-    if (lines.length) { paint(back, W, H, 'house', true, 11); back.style.transform = ''; ask.replaceChildren(); task.textContent = t.arrived; msg.textContent = ''; await move(W * .72 - 36, H * .75 - 80, 800, 0); if (!ok()) return; man.classList.add('in'); await wait(900); if (!ok()) return; }
+    if (lines.length) { fx('gate'); paint(back, W, H, 'house', true, 11); back.style.transform = ''; ask.replaceChildren(); task.textContent = t.arrived; msg.textContent = ''; await move(W * .72 - 36, H * .75 - 80, 800, 0); if (!ok()) return; man.classList.add('in'); await wait(900); if (!ok()) return; }
     const cv = h('canvas', { 'aria-hidden': 'true' });
     end(t.arrived, t.first(first, count), missed, road, cv, verse ? h('figure', { class: 'wg-verse' }, h('blockquote', { lang: LANG }, verse.a, ' ', speaker(verse.a)), h('figcaption', {}, verse.aRef), h('blockquote', {}, verse.b), h('figcaption', {}, verse.bRef)) : null);
     root.querySelector('.wg-end').prepend(cv); paint(cv, root.querySelector('.wg-end').clientWidth, 200, 'house', true, 11);
@@ -298,9 +330,9 @@ window.WordGames = (root, o) => {
         ask.replaceChildren(h('b', {}, x.m)); msg.textContent = ''; msg.className = 'wg-msg'; field.className = 'wg-field'; field.replaceChildren();
         let mix = shuffle(x.p); if (mix.join() === x.p.join()) mix = [...mix].reverse();
         for (const p of mix) bank.append(h('button', { type: 'button', onclick: async e => {
-          const b = e.currentTarget, n = got.length; if (!ways.some(s => got.every((g, i) => s[i] === g) && s[n] === p)) { clean = false; wrong++; b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); msg.className = 'wg-msg no'; msg.textContent = t.notNext; if (wrong > 1) { const w = ways.find(s => got.every((g, i) => s[i] === g)); [...bank.children].find(y => y.textContent === w[n])?.classList.add('show'); } return; }
-          got.push(p); wrong = 0; line.append(h('span', {}, p)); b.remove(); [...bank.children].forEach(y => y.classList.remove('show')); msg.textContent = '';
-          if (!bank.children.length) { msg.className = 'wg-msg ok'; msg.textContent = t.right; line.classList.add('ok'); line.replaceChildren(h('span', {}, x.full)); o.speak(x.full); await wait(1500); if (ok()) { box.remove(); done(clean); } }
+          const b = e.currentTarget, n = got.length; if (!ways.some(s => got.every((g, i) => s[i] === g) && s[n] === p)) { fx('wrong'); clean = false; wrong++; b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); msg.className = 'wg-msg no'; msg.textContent = t.notNext; if (wrong > 1) { const w = ways.find(s => got.every((g, i) => s[i] === g)); [...bank.children].find(y => y.textContent === w[n])?.classList.add('show'); } return; }
+          fx(bank.children.length > 1 ? 'tap' : 'right'); got.push(p); wrong = 0; line.append(h('span', {}, p)); b.remove(); [...bank.children].forEach(y => y.classList.remove('show')); msg.textContent = '';
+          if (!bank.children.length) { msg.className = 'wg-msg ok'; msg.textContent = t.right; line.classList.add('ok'); line.replaceChildren(h('span', {}, x.full)); say(x.full); await wait(1500); if (ok()) { box.remove(); done(clean); } }
         } }, p));
         const box = h('div', { class: 'wg-build' }, line, bank); ask.after(box); keys = null;
       });
@@ -314,9 +346,9 @@ window.WordGames = (root, o) => {
     const cards = shuffle(six.flatMap(x => [[x, 0], [x, 1]])).map(([x, side], i) => {
       const face = side ? h('span', {}, brief(x.m)) : word(x, 'span'), b = h('button', { type: 'button', class: 'wg-card', 'aria-label': `${t.closed} ${i + 1}` }, h('i', {}), face);
       b.onclick = async () => {
-        if (busy || open.includes(b) || b.done) return; b.classList.add('open'); b.removeAttribute('aria-label'); b.x = x; open.push(b); if (!side) o.speak(x.w); if (open.length < 2) return;
-        turns++; count.textContent = t.moves(turns); const [p, q] = open; if (p.x === q.x) { p.done = q.done = true; p.classList.add('ok'); q.classList.add('ok'); open = []; msg.textContent = `${x.w}: ${brief(x.m)}`; if (!--left) { await wait(1100); if (me === live) end(t.pairsDone, t.moves(turns), [...bad].filter(([, n]) => n > 2).map(([y]) => y), pairs); } return; }
-        for (const y of [p, q]) bad.set(y.x, (bad.get(y.x) || 0) + 1); busy = true; await wait(1150); if (me !== live) return; for (const y of [p, q]) { y.classList.remove('open'); y.setAttribute('aria-label', t.closed); } open = []; busy = false;
+        if (busy || open.includes(b) || b.done) return; fx('page'); b.classList.add('open'); b.removeAttribute('aria-label'); b.x = x; open.push(b); if (!side) say(x.w); if (open.length < 2) return;
+        turns++; count.textContent = t.moves(turns); const [p, q] = open; if (p.x === q.x) { fx('right'); p.done = q.done = true; p.classList.add('ok'); q.classList.add('ok'); open = []; msg.textContent = `${x.w}: ${brief(x.m)}`; if (!--left) { await wait(1100); if (me === live) end(t.pairsDone, t.moves(turns), [...bad].filter(([, n]) => n > 2).map(([y]) => y), pairs); } return; }
+        fx('wrong', .5); for (const y of [p, q]) bad.set(y.x, (bad.get(y.x) || 0) + 1); busy = true; await wait(1150); if (me !== live) return; for (const y of [p, q]) { y.classList.remove('open'); y.setAttribute('aria-label', t.closed); } open = []; busy = false;
       };
       return b;
     });
@@ -331,9 +363,9 @@ window.WordGames = (root, o) => {
       const [x, fresh] = queue.shift(); if (fresh) n++; count.textContent = t.of(n, total);
       const good = await new Promise(done => {
         const drop = h('div', { class: 'wg-drop', style: `left:${12 + Math.random() * 46}%` }, h('i', {}), word(x)), B = shuffle([[x, true], ...wrongs(x, all, 3).map(y => [y, false])]).map(([y, g]) => { const b = h('button', { type: 'button' }, brief(y.m)); b.good = g; return b; });
-        sky.replaceChildren(drop); opts.replaceChildren(...B); msg.textContent = ''; msg.className = 'wg-msg'; if (hears) o.speak(x.w); let over = false;
+        sky.replaceChildren(drop); opts.replaceChildren(...B); msg.textContent = ''; msg.className = 'wg-msg'; if (hears) say(x.w); let over = false;
         const fall = drop.animate([{ transform: 'translateY(0)' }, { transform: `translateY(${sky.clientHeight - drop.offsetHeight}px)` }], { duration: Math.max(6500, 12000 - n * 420), fill: 'forwards' }); if (calm.matches) fall.effect.updateTiming({ easing: 'steps(6)' });
-        const fin = async b => { if (over || me !== live) return; over = true; keys = null; fall.pause(); const g = !!b?.good; B.forEach(y => { y.disabled = true; if (y.good) y.classList.add('ok'); }); if (b && !g) b.classList.add('bad'); drop.classList.add(g ? 'up' : 'down'); msg.className = 'wg-msg ' + (g ? 'ok' : 'no'); msg.textContent = g ? t.right : `${t.was}${x.w}: ${brief(x.m)}`; await wait(g ? 750 : 2100); if (me === live) done(g); };
+        const fin = async b => { if (over || me !== live) return; over = true; keys = null; fall.pause(); const g = !!b?.good; fx(g ? 'right' : 'wrong'); B.forEach(y => { y.disabled = true; if (y.good) y.classList.add('ok'); }); if (b && !g) b.classList.add('bad'); drop.classList.add(g ? 'up' : 'down'); msg.className = 'wg-msg ' + (g ? 'ok' : 'no'); msg.textContent = g ? t.right : `${t.was}${x.w}: ${brief(x.m)}`; await wait(g ? 750 : 2100); if (me === live) done(g); };
         fall.onfinish = () => fin(); timers.push(() => fall.cancel()); B.forEach(b => b.onclick = () => fin(b)); keys = e => { const b = B[+e.key - 1]; if (b) fin(b); };
         const hide = () => { if (!over) document.hidden ? fall.pause() : fall.play(); }; document.addEventListener('visibilitychange', hide); timers.push(() => document.removeEventListener('visibilitychange', hide));
       });
@@ -353,11 +385,11 @@ window.WordGames = (root, o) => {
         let i = 0, slips = 0; const slots = W.map(() => h('span', {})), line = h('div', { class: 'wg-slots', lang: 'en', 'aria-label': t.spell }, ...slots); let mix = shuffle(W); if (mix.join('') === x.w) mix = [...W].reverse();
         const bank = h('div', { class: 'wg-letters', lang: 'en' }, ...mix.map(c => h('button', { type: 'button', onclick: e => tap(e.currentTarget) }, c)));
         const tap = async b => {
-          if (i >= W.length || !b) return; if (b.textContent !== W[i]) { slips++; b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); return; }
-          slots[i++].textContent = b.textContent; b.disabled = true; b.classList.remove('show'); if (i === W.length) { keys = null; line.classList.add('ok'); msg.className = 'wg-msg ok'; msg.textContent = `${x.w} /${x.r}/: ${x.m}`; o.speak(x.w); await wait(1700); if (me === live) done(slips < 2); }
+          if (i >= W.length || !b) return; if (b.textContent !== W[i]) { fx('wrong', .6); slips++; b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); return; }
+          fx(i === W.length - 1 ? 'right' : 'tap'); slots[i++].textContent = b.textContent; b.disabled = true; b.classList.remove('show'); if (i === W.length) { keys = null; line.classList.add('ok'); msg.className = 'wg-msg ok'; msg.textContent = `${x.w} /${x.r}/: ${x.m}`; say(x.w); await wait(1700); if (me === live) done(slips < 2); }
         };
         const free = c => [...bank.children].find(b => !b.disabled && b.textContent.toLowerCase() === c.toLowerCase()), hint = btn(t.hint, () => { slips += 2; const b = free(W[i]); if (b) b.classList.add('show'); }, 1);
-        box.replaceChildren(h('p', { class: 'wg-ask' }, h('b', {}, x.m)), line, bank, h('div', { class: 'wg-row' }, hears ? speaker(x.w, 1) : null, hint)); if (hears) o.speak(x.w);
+        box.replaceChildren(h('p', { class: 'wg-ask' }, h('b', {}, x.m)), line, bank, h('div', { class: 'wg-row' }, hears ? speaker(x.w, 1) : null, hint)); if (hears) say(x.w);
         keys = e => { if (e.key.length !== 1 || !/[a-z’']/i.test(e.key)) return; const c = e.key === "'" ? '’' : e.key; tap(W[i] && W[i].toLowerCase() === c.toLowerCase() ? free(W[i]) : free(c)); };
       });
       if (me !== live) return; if (clean) first++; else missed.push(x);
@@ -374,9 +406,9 @@ window.WordGames = (root, o) => {
       const [x, syl, fresh] = queue.shift(); if (fresh) n++; count.textContent = t.of(n, total); msg.textContent = ''; msg.className = 'wg-msg';
       const good = await new Promise(done => {
         const pick = syl.map(() => null), go = btn(t.check, () => check()); go.disabled = true;
-        const rows = syl.map((s, i) => { const B = [1, 2, 3, 4, 0].map(k => { const b = h('button', { type: 'button', html: contour(k) + `<small>${t.tone[k]}</small>`, 'aria-pressed': 'false' }); b.onclick = () => { pick[i] = k; B.forEach(y => y.setAttribute('aria-pressed', y === b)); go.disabled = pick.includes(null); }; b.k = k; return b; }); return h('div', { class: 'wg-syl', role: 'group', 'aria-label': `${t.syl} ${i + 1}: ${s.s}` }, h('b', { lang: 'zh-Latn' }, s.s), h('div', {}, ...B)); });
-        const check = async () => { go.disabled = true; const g = pick.every((k, i) => k === syl[i].t); rows.forEach((r, i) => r.querySelectorAll('button').forEach(b => { b.disabled = true; if (b.k === syl[i].t) b.classList.add('ok'); else if (b.k === pick[i]) b.classList.add('bad'); })); o.speak(x.w); msg.className = 'wg-msg ' + (g ? 'ok' : 'no'); msg.textContent = `${g ? t.right : t.was.replace(': ', ':')} ${x.w} ${x.r}: ${x.m}`; go.replaceWith(btn(t.next, () => done(g))); root.querySelector('.wg-tones .wg-row .wg-btn:last-child').focus({ preventScroll: true }); };
-        box.replaceChildren(h('div', { class: 'wg-ask' }, h('b', { lang: 'zh', class: 'wg-big' }, x.w), h('span', {}, brief(x.m))), ...rows, h('div', { class: 'wg-row' }, hears ? speaker(x.w, 1) : null, go)); if (hears) o.speak(x.w);
+        const rows = syl.map((s, i) => { const B = [1, 2, 3, 4, 0].map(k => { const b = h('button', { type: 'button', html: contour(k) + `<small>${t.tone[k]}</small>`, 'aria-pressed': 'false' }); b.onclick = () => { fx('tap'); pick[i] = k; B.forEach(y => y.setAttribute('aria-pressed', y === b)); go.disabled = pick.includes(null); }; b.k = k; return b; }); return h('div', { class: 'wg-syl', role: 'group', 'aria-label': `${t.syl} ${i + 1}: ${s.s}` }, h('b', { lang: 'zh-Latn' }, s.s), h('div', {}, ...B)); });
+        const check = async () => { go.disabled = true; const g = pick.every((k, i) => k === syl[i].t); rows.forEach((r, i) => r.querySelectorAll('button').forEach(b => { b.disabled = true; if (b.k === syl[i].t) b.classList.add('ok'); else if (b.k === pick[i]) b.classList.add('bad'); })); fx(g ? 'right' : 'wrong'); setTimeout(() => { if (me === live) say(x.w); }, 450); msg.className = 'wg-msg ' + (g ? 'ok' : 'no'); msg.textContent = `${g ? t.right : t.was.replace(': ', ':')} ${x.w} ${x.r}: ${x.m}`; go.replaceWith(btn(t.next, () => done(g))); root.querySelector('.wg-tones .wg-row .wg-btn:last-child').focus({ preventScroll: true }); };
+        box.replaceChildren(h('div', { class: 'wg-ask' }, h('b', { lang: 'zh', class: 'wg-big' }, x.w), h('span', {}, brief(x.m))), ...rows, h('div', { class: 'wg-row' }, hears ? speaker(x.w, 1) : null, go)); if (hears) say(x.w);
       });
       if (me !== live) return; if (good && fresh) first++; if (!good) { missed.push(x); if (fresh) queue.push([x, syl, false]); }
     }
@@ -384,7 +416,7 @@ window.WordGames = (root, o) => {
   }
 
   menu(); if (o.play) play({ road, pairs, rain, spell, tones }[o.play] || road);
-  return { stop() { live = -1; timers.forEach(f => f()); timers = []; document.removeEventListener('keydown', onKey); root.classList.remove('wg', 'wg-brush', 'wg-pen'); root.removeAttribute('translate'); }, menu };
+  return { stop() { live = -1; timers.forEach(f => f()); timers = []; sound.music(null); document.removeEventListener('keydown', onKey); root.removeEventListener('pointerdown', sound.wake, true); root.removeEventListener('keydown', sound.wake, true); root.classList.remove('wg', 'wg-brush', 'wg-pen'); root.removeAttribute('translate'); }, menu };
 };
 window.WordGames.test = { syllables, toneWord, brief, clash, wrongs, SYL };
 }

@@ -12,25 +12,38 @@ try { done = JSON.parse(localStorage.getItem('passage-games') || '{}') || {}; } 
 { let s = null; try { s = localStorage.getItem('site-lang'); } catch {} lang = s ? (s === 'uk' ? 'uk' : 'en') : /^(uk|ru)/i.test(navigator.language || '') ? 'uk' : 'en'; }
 const tr = x => x == null ? '' : typeof x === 'string' ? x : x[lang === 'uk' ? 1 : 0];
 const UI = { h1: ['Walk the passage', 'Пройди уривок'], lead: ['Five short games, one for each of five lessons in Growing in Christ. Each takes a few minutes. Read the passage before you play or after it. This is a draft.', 'П’ять коротких ігор до п’яти уроків «Рости у Христі». Кожна триває кілька хвилин. Прочитай уривок до гри або після неї. Це чернетка.'],
-  back: ['← Growing in Christ', '← Рости у Христі'], lesson: ['Lesson', 'Урок'], done: ['Finished', 'Пройдено'], start: ['Begin', 'Почати'], menu: ['Menu', 'Меню'], on: ['Sound is on', 'Звук увімкнено'], off: ['Sound is off', 'Звук вимкнено'], next: ['Next', 'Далі'],
+  back: ['← Growing in Christ', '← Рости у Христі'], lesson: ['Lesson', 'Урок'], done: ['Finished', 'Пройдено'], start: ['Begin', 'Почати'], menu: ['Menu', 'Меню'], on: ['Sound is on', 'Звук увімкнено'], off: ['Sound is off', 'Звук вимкнено'], musOn: ['Music: on', 'Музика: увімкнено'], musOff: ['Music: off', 'Музика: вимкнено'], next: ['Next', 'Далі'],
   jump: ['Jump', 'Стрибок'], act: ['Act', 'Дія'], go: ['Go on', 'Грати далі'], again: ['Play again', 'Грати ще раз'], restart: ['Start over', 'Почати спочатку'], all: ['All the games', 'Усі ігри'], open: ['Open lesson', 'Відкрити урок'], read: ['Read the passage', 'Прочитати уривок'],
   paused: ['Paused', 'Пауза'], imagined: ['What the game adds', 'Що додано у грі'], finished: ['You reached the end', 'Кінець шляху'], walk: ['walk', 'іти'], space: ['Space', 'Пробіл'], hold: ['hold', 'тримай'],
   draft: ['<b>This is a draft.</b> Is something unclear, or not working? Write to <a href="https://www.instagram.com/edi2730/">@edi2730</a>. The games were made with AI (Claude).', '<b>Це чернетка.</b> Щось незрозуміло або не працює? Напиши <a href="https://www.instagram.com/edi2730/">@edi2730</a>. Ігри створено за допомогою ШІ (Claude).'],
   foot: [`Nothing you do here is sent anywhere. The games never show God in a picture. People and conversations that aren’t in the Bible are listed at the start of each game.`, 'Гра нікуди нічого не надсилає. Бога тут ніколи не зображено. На початку кожної гри сказано, яких людей і розмов немає в Біблії.'],
   nasb: ['English verses: New American Standard Bible®, Copyright © 1960, 1971, 1977, 1995 by The Lockman Foundation. Used by permission. All rights reserved. <a href="https://www.lockman.org">lockman.org</a>. Ukrainian verses: Ivan Ohienko’s translation.', 'Вірші українською: переклад Івана Огієнка. Англійські вірші: New American Standard Bible®, Copyright © 1960, 1971, 1977, 1995 by The Lockman Foundation. Used by permission. All rights reserved. <a href="https://www.lockman.org">lockman.org</a>'],
   more: ['Longer games', 'Довші ігри'], hw: ['Defend the town of Mansoul. After John Bunyan’s book.', 'Захисти місто Мансоул. За книжкою Джона Буньяна.'], pp: ['Walk with Christian from the City of Destruction to the Celestial City. After John Bunyan’s book.', 'Пройди з Християнином від міста Загибелі до Небесного Міста. За книжкою Джона Буньяна.'],
-  sound: ['Sounds: free recordings (CC0) from Freesound and Kenney.', 'Звуки: вільні записи (CC0) з Freesound і Kenney.'] };
+  sound: ['Music: old hymn tunes that go with the passages, in J. S. Bach’s settings, arranged and played by computer with the help of AI (Claude). “A Mighty Fortress” is in Stand Firm, Psalm 42 in Come and See. Sounds: free recordings (CC0) from Freesound and Kenney.', 'Музика: старовинні мелодії гімнів, дібрані до уривків, у гармонізаціях Й. С. Баха. Аранжування зроблено за допомогою ШІ (Claude), грає комп’ютер. У грі «Встояти» звучить «Твердиня наша», а в грі «Ходіть і побачте» — мелодія 42-го псалма. Звуки: вільні записи (CC0) з Freesound і Kenney.'] };
 const verse = v => `<q>${lang === 'uk' ? '«' + v.q[1].replace(/\.$/, '') + '»' + (/\.$/.test(v.q[1]) ? '.' : '') : '“' + v.q[0] + '”'}</q><cite>${tr(v.r)}</cite>`;
 const body = x => x && x.q ? verse(x) : tr(x);
 
 /* ---------- sound ---------- */
-let AC = null, muted = false; const SND = {};
+let AC = null; const SND = {};
+/* What the player wants to hear; the word games use the same setting. */
+const hear = { m: true, s: true }; try { Object.assign(hear, JSON.parse(localStorage.getItem('game-sound') || '{}')); } catch {}
+const silent = () => !hear.m && !hear.s, keepHear = () => { try { localStorage.setItem('game-sound', JSON.stringify(hear)); } catch {} };
 const VOL = { jump: .16, pick: .3, page: .1, block: .5, hurt: .4, knock: .7, gate: .6, bell: .4, pray: .45, fall: .4, swing: .35, hit: .5 };
 function audio() {
-  if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); for (const n in VOL) fetch('audio/' + n + '.mp3').then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => AC.decodeAudioData(b)).then(b => { SND[n] = b; }).catch(() => {}); } catch { return; } }
+  if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); for (const n in VOL) fetch('audio/' + n + '.mp3').then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => AC.decodeAudioData(b)).then(b => { SND[n] = b; }).catch(() => {}); } catch { return; } if (G) music(G.id); }
   if (AC.state !== 'running' && !document.hidden) AC.resume().catch(() => {});
 }
-function snd(n, v = 1, rate = 1) { if (muted || !AC || !SND[n]) return; const s = AC.createBufferSource(), g = AC.createGain(); s.buffer = SND[n]; s.playbackRate.value = rate; g.gain.value = VOL[n] * v; s.connect(g); g.connect(AC.destination); s.start(); }
+function snd(n, v = 1, rate = 1) { if (!hear.s || !AC || !SND[n]) return; const s = AC.createBufferSource(), g = AC.createGain(); s.buffer = SND[n]; s.playbackRate.value = rate; g.gain.value = VOL[n] * v; s.connect(g); g.connect(AC.destination); s.start(); }
+/* One tune for each game, audio/music-<id>.mp3, repeated between these two seconds. Only the last one is kept in memory. */
+const TUNE = { fold: [.5, 109.20587], stand: [.5, 103.37803], gaza: [.5, 119.77272], body: [.5, 93.96152], come: [.5, 118.55404] };
+let playing = null, tune = null, loading = null, wantTune = null;
+function music(id) {
+  wantTune = hear.m && TUNE[id] ? id : null;
+  if (playing && playing.id !== wantTune) { const o = playing; playing = null; o.g.gain.setTargetAtTime(0, AC.currentTime, .4); o.s.stop(AC.currentTime + 2.5); }
+  if (!wantTune || playing || !AC) return;
+  if (!tune || tune.id !== id) { if (loading === id) return; loading = id; fetch('audio/music-' + id + '.mp3').then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => AC.decodeAudioData(b)).then(b => { if (loading === id) loading = null; if (wantTune === id) { tune = { id, b }; music(id); } }).catch(() => { if (loading === id) loading = null; }); return; }
+  const s = AC.createBufferSource(), g = AC.createGain(); s.buffer = tune.b; s.loop = true; [s.loopStart, s.loopEnd] = TUNE[id]; g.gain.value = 0; g.gain.setTargetAtTime(.34, AC.currentTime, .9); s.connect(g); g.connect(AC.destination); s.start(0, TUNE[id][0]); playing = { id, s, g };
+}
 
 /* ---------- state ---------- */
 let G = null, W = 711, mode = 'home', scene = null, last = 0, T = 0, tint = 0;
@@ -206,23 +219,23 @@ function open(id, push = true) {
   G = GAMES.find(g => g.id === id); if (!G) return home(); if (push && location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
   scene = null; closeDlg(); tint = 0; Object.assign(P, { x: 80, vx: 0, vy: 0, on: true, face: 1, walk: 0, lock: false, hide: false, kind: 'person', gear: {}, pose: null, look: null, inv: 0, hold: 0 });
   L = level({}); L = G.build() || L; P.y = ground(P.x) ?? 320; L.safe = { x: P.x, y: P.y }; cam.x = 0; metWas = padWas = ''; $('#meters').innerHTML = ''; $('#toast').classList.remove('on'); goal(null);
-  mode = 'card'; $('#home').hidden = true; play.hidden = false; fit(); names(); render();
+  music(id); mode = 'card'; $('#home').hidden = true; play.hidden = false; fit(); names(); render();
   card(() => `<p class="k">${tr(UI.lesson)} ${G.lesson} · ${tr(G.ref)}</p><h2>${tr(G.title)}</h2><p>${tr(G.intro)}</p><p class="n"><b>${tr(UI.imagined)}:</b> ${tr(G.note)}</p><div class="acts"><button class="go" data-c="start">${tr(UI.start)}</button><button data-c="home">${tr(UI.all)}</button></div>`);
 }
 function finish() {
   mode = 'end'; done[G.id] = 1; try { localStorage.setItem('passage-games', JSON.stringify(done)); } catch {} snd('bell'); $('#toast').classList.remove('on');
   card(() => `<p class="k">${tr(UI.finished)}</p><h2>${tr(G.title)}</h2><blockquote>${verse(G.verse)}</blockquote><p>${tr(G.take)}</p><div class="acts">${lessonLink(G).replace('<a', '<a class="go"')}<a href="${bg(G)}" target="_blank" rel="noopener">${tr(UI.read)}</a><button data-c="again">${tr(UI.again)}</button><button data-c="home">${tr(UI.all)}</button></div>`);
 }
-function pause() { if (mode !== 'play') return; letGo(); mode = 'pause'; card(() => `<h2>${tr(UI.paused)}</h2><p>${tr(goalNow)}</p><div class="acts"><button class="go" data-c="resume">${tr(UI.go)}</button><button data-c="again">${tr(UI.restart)}</button><button data-c="home">${tr(UI.all)}</button></div>`); }
+function pause() { if (mode !== 'play') return; letGo(); mode = 'pause'; card(() => `<h2>${tr(UI.paused)}</h2><p>${tr(goalNow)}</p><div class="acts"><button class="go" data-c="resume">${tr(UI.go)}</button><button data-c="again">${tr(UI.restart)}</button><button data-c="music">${tr(hear.m ? UI.musOn : UI.musOff)}</button><button data-c="home">${tr(UI.all)}</button></div>`); }
 function resume() { $('#card').hidden = true; mode = 'play'; }
-$('#card').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; const k = b.dataset.c; snd('page'); if (k === 'home') home(); else if (k === 'again') { const id = G.id; open(id); $('#card').hidden = true; mode = 'play'; if (G.start) run(G.start()); } else { resume(); if (k === 'start' && G.start) run(G.start()); } });
-$('#menu').onclick = pause; $('#snd').onclick = () => { muted = !muted; names(); }; $('#lng').onclick = () => setLang(lang === 'uk' ? 'en' : 'uk');
+$('#card').addEventListener('click', e => { const b = e.target.closest('[data-c]'); if (!b) return; const k = b.dataset.c; snd('page'); if (k === 'music') { hear.m = !hear.m; keepHear(); names(); music(G.id); card(cardDraw); $('#card [data-c=music]').focus({ preventScroll: true }); } else if (k === 'home') home(); else if (k === 'again') { const id = G.id; open(id); $('#card').hidden = true; mode = 'play'; if (G.start) run(G.start()); } else { resume(); if (k === 'start' && G.start) run(G.start()); } });
+$('#menu').onclick = pause; $('#snd').onclick = () => { hear.m = hear.s = silent(); keepHear(); names(); audio(); if (G) music(G.id); if (mode === 'pause') $('#card').innerHTML = `<div>${cardDraw()}</div>`; }; $('#lng').onclick = () => setLang(lang === 'uk' ? 'en' : 'uk');
 
 /* ---------- start page ---------- */
-function names() { document.documentElement.lang = lang; $('#snd').innerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="${muted ? 'M16 9l5 6M21 9l-5 6' : 'M16 9c1.6 1.8 1.6 4.2 0 6M18.6 6.6c3 3.2 3 7.6 0 10.8'}" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`; $('#snd').setAttribute('aria-label', tr(muted ? UI.off : UI.on)); $('#menu').textContent = tr(UI.menu); $('#lng').textContent = lang === 'uk' ? 'EN' : 'УК'; $('#lng').setAttribute('aria-label', lang === 'uk' ? 'English' : 'Українська'); cv.setAttribute('aria-label', G ? tr(G.title) : ''); }
+function names() { document.documentElement.lang = lang; $('#snd').innerHTML = `<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="${silent() ? 'M16 9l5 6M21 9l-5 6' : 'M16 9c1.6 1.8 1.6 4.2 0 6M18.6 6.6c3 3.2 3 7.6 0 10.8'}" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`; $('#snd').setAttribute('aria-label', tr(silent() ? UI.off : UI.on)); $('#menu').textContent = tr(UI.menu); $('#lng').textContent = lang === 'uk' ? 'EN' : 'УК'; $('#lng').setAttribute('aria-label', lang === 'uk' ? 'English' : 'Українська'); cv.setAttribute('aria-label', G ? tr(G.title) : ''); }
 function setLang(l) { lang = l; try { localStorage.setItem('site-lang', l); } catch {} names(); padWas = metWas = ''; if (mode === 'home') home(); else { goal(goalNow); if (dlgDraw && !$('#dlg').hidden) dlgDraw(); if (!$('#card').hidden && cardDraw) $('#card').innerHTML = `<div>${cardDraw()}</div>`; $('#toast').classList.remove('on'); } }
 function home() {
-  mode = 'home'; G = null; L = null; scene = null; closeDlg(); $('#card').hidden = true; play.hidden = true; $('#home').hidden = false; history.replaceState(null, '', location.pathname + location.search); names();
+  music(null); mode = 'home'; G = null; L = null; scene = null; closeDlg(); $('#card').hidden = true; play.hidden = true; $('#home').hidden = false; history.replaceState(null, '', location.pathname + location.search); names();
   $('#h1').textContent = tr(UI.h1); $('#lead').textContent = tr(UI.lead); $('#back').textContent = tr(UI.back); document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
   $('#foot').innerHTML = [UI.draft, UI.foot, UI.nasb, UI.sound].map(x => `<p>${tr(x)}</p>`).join('');
   $('#list').innerHTML = GAMES.map(g => `<li><button data-g="${g.id}"><canvas width="960" height="480"></canvas><div><small>${tr(UI.lesson)} ${g.lesson} · ${tr(g.ref)}</small><h2>${tr(g.title)}</h2><p>${tr(g.line)}</p>${done[g.id] ? `<p class="done">${tr(UI.done)}</p>` : ''}</div></button></li>`).join('');
