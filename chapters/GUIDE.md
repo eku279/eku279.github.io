@@ -1,6 +1,6 @@
 # How the chapter devotionals are written
 
-One devotional for each chapter of the Bible, in Ukrainian and English, for https://eku279.github.io/chapters/. AI writes them, the page says so, and they are checked before they are published. John has its own daily series in `today`.
+One devotional for each chapter of the Bible, in Ukrainian and English, for https://eku279.github.io/chapters/. AI writes them, the page says so, and they are checked before they are published. John is here too; `today` also has a daily series on John, so read it and use other words.
 
 ## The reader
 A Ukrainian who comes from Instagram and may never have opened a Bible. Some are grieving, sick, displaced or living with war; some have been abused. Write for them: short, plain sentences, about B1 English, natural Ukrainian with informal «ти». Explain each church word the first time in a chapter (prophet, grace, repent, righteous, covenant, elders), or use an everyday word.
