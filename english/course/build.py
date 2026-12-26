@@ -150,8 +150,8 @@ def page(path, title, desc, body, level="", data=None):
 <header class="top"><a class="brand" href="{up}index.html">Англійська A0–C2</a>
 <nav><a href="{up}index.html#levels">Рівні</a><a href="{up}words.html">Слова</a></nav></header>
 <main id="main">{body}</main>
-<footer class="foot"><p>Безкоштовний відкритий курс. <a href="https://github.com/eku279/eku279.github.io/tree/main/english">Код і тексти на GitHub</a></p>
-<p>Уроки написано за допомогою ШІ, тож помилки можливі. Якщо помітиш, <a href="https://github.com/eku279/eku279.github.io/issues">напиши нам</a>.</p></footer>
+<footer class="foot"><p>Безкоштовний відкритий курс Едісона Ву. <a href="https://eku279.github.io/">Інші безкоштовні сторінки</a>. <a href="https://github.com/eku279/eku279.github.io/tree/main/english">Код і тексти на GitHub</a></p>
+<p>Уроки написано за допомогою ШІ, тож помилки можливі. Якщо помітиш, напиши в <a href="https://www.instagram.com/edi2730/">Instagram @edi2730</a>.</p></footer>
 {d}<script src="{up}assets/app.js"></script></body></html>
 """
     f = OUT / path; f.parent.mkdir(exist_ok=True); f.write_text(doc, encoding="utf-8")
