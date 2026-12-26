@@ -57,8 +57,11 @@ details summary{cursor:pointer;min-height:40px;display:flex;align-items:center;c
 <h2>Відкриті дані</h2>
 <p>Кожна відповідь поділена на фрази, і до кожної фрази прив’язано її вірші. Ліцензія CC0: переклад можна вільно використовувати, змінювати й поширювати в застосунках, на сайтах і в друкованих матеріалах без дозволу. Вона не стосується тексту Огієнка.</p>
 <p id="files"></p>
+<p>Під багатьма запитаннями є відео з каналу «Реформований пояснювач». Їх озвучує ШІ, і вони не завжди відповідають так само, як катехизис.</p>
 <p>Помітили помилку? Напишіть в <a href="https://www.instagram.com/edi2730/" target="_blank" rel="noopener">Instagram @edi2730</a>.</p>
 <p>Уклав Едісон Ву, Одеса. Англійський текст і вірші-докази: <a href="https://symbolics.dev/" target="_blank" rel="noopener">symbolics.dev</a> (CC0).</p>
+<h2>Дивись також</h2>
+<p><a href="https://eku279.github.io/growing/">Рости у Христі: 12 уроків</a><br><a href="https://eku279.github.io/reformed-library/#lang=uk">Реформатська бібліотека: усі відео</a><br><a href="https://eku279.github.io/glossary/">Церковний словник</a><br><a href="https://eku279.github.io/">Усі безкоштовні сторінки</a></p>
 </div></section>
 <script>
 {
@@ -292,7 +295,9 @@ const bg=o=>'https://www.biblegateway.com/passage/?search='+encodeURIComponent(o
 // first letters only, keeping the punctuation
 const hint=t=>t.replace(/[\p{L}’]+/gu,w=>w[0]+'\u2009·');
 const proofs=q=>{const f=q.s.filter(x=>x[2].length);return f.length?`<details><summary>Вірші</summary><ul>${f.map(x=>`<li>${q.s.length>1?`<i>${x[0]}</i> `:''}${x[2].map(p=>`<a href="${bg(p[0])}" target="_blank" rel="noopener">${p[1]}</a>`).join('; ')}</li>`).join('')}</ul></details>`:''};
-const body=(q,open)=>`<p class="a">${q.s.map(x=>x[0]).join(' ')}</p>${s.en?`<p class="e" lang="en">${q.a}</p>`:''}${proofs(q)}`;
+// videos.json is written by tools/connect.py; without it the page simply shows no videos
+let V=null;const vids=q=>{const v=V?.[s.c]?.[q.n];return v?`<details class="vid"><summary>Відео (${v.length})</summary><ul>${v.map(i=>`<li><a href="https://www.youtube.com/watch?v=${i}" target="_blank" rel="noopener">${V.v[i][0].replace(/&/g,'&amp;').replace(/</g,'&lt;')}</a> <i>${V.v[i][1]} хв</i></li>`).join('')}</ul></details>`:''};
+const body=(q,open)=>`<p class="a">${q.s.map(x=>x[0]).join(' ')}</p>${s.en?`<p class="e" lang="en">${q.a}</p>`:''}${proofs(q)}${vids(q)}`;
 function item(q){const id=s.c+q.n,ok=s.ok[s.c].includes(q.n),L=s.m=='l';return`<article class="q${L&&ok?' ok':''}" id="${id}" data-n="${q.n}"><span class="n">${q.n}</span><div><h3>${q.q}</h3>${s.en?`<p class="e" lang="en"><b>${q.e}</b></p>`:''}${L?`<div class="acts"><button class="btn" data-a="show">Показати відповідь</button><button class="lnk" data-a="hint">Перші літери</button></div>`:body(q)}</div></article>`}
 function draw(){const d=D[s.c],P=PARTS[s.c];$('t-w').setAttribute('aria-selected',s.c=='w');$('t-b').setAttribute('aria-selected',s.c=='b');$('m-r').setAttribute('aria-pressed',s.m=='r');$('m-l').setAttribute('aria-pressed',s.m=='l');$('en').checked=s.en;
  $('part').innerHTML=P.map(p=>`<option value="${p[0]}">${p[0]}. ${p[1]}</option>`).join('');
@@ -310,5 +315,6 @@ $('files').innerHTML=location.hostname.endsWith('github.io')?['westminster-short
 const pad=()=>document.documentElement.style.scrollPaddingTop=document.querySelector('.bar').offsetHeight+6+'px';new ResizeObserver(pad).observe(document.querySelector('.bar'));
 draw();pad();
 const go=()=>{const m=location.hash.match(/^#([wb])(\d+)$/);if(m&&D[m[1]][m[2]-1]){if(s.c!=m[1]){s.c=m[1];draw()}$(m[1]+m[2]).scrollIntoView()}};addEventListener('hashchange',go);go();
+fetch('videos.json').then(r=>r.ok?r.json():null).then(j=>{if(!j)return;V=j;const y=scrollY;draw();y&&!location.hash?scrollTo(0,y):go()}).catch(()=>{});
 }
 </script></body></html>
