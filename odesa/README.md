@@ -20,9 +20,9 @@ A guide for Chinese students coming to Odesa, Ukraine, to study music: what to t
 
 ## 说明 / Notes
 
-最后核对：2026年12月26日。带数字的内容在页面底部有来源，其余是一般性建议。由AI（Claude）协助整理，另一个AI（Gemini）看过主要的中文内容；没有经过律师或移民官员审核。
+最后核对：2026年12月26日。带数字的内容在页面底部有来源，其余是一般性建议。由AI（Claude）协助整理，另一个AI（Gemini）审读过全文；没有经过律师或移民官员审核。
 
-Last checked: 26 December 2026. Numbered statements have a source at the bottom of the page; the rest is general advice. Written with the help of AI (Claude), and a second AI (Gemini) reviewed most of the Chinese text. No lawyer or migration officer has checked it.
+Last checked: 26 December 2026. Numbered statements have a source at the bottom of the page; the rest is general advice. Written with the help of AI (Claude), and a second AI (Gemini) critiqued the whole text. No lawyer or migration officer has checked it.
 
 有错误或补充，请在 [Issues](https://github.com/eku279/eku279.github.io/issues) 留言。 / Corrections and additions are welcome in [Issues](https://github.com/eku279/eku279.github.io/issues).
 
