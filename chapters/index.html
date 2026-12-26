@@ -45,7 +45,7 @@ footer{background:var(--pale);padding-block:28px 40px}footer .in{display:grid;ga
 </style></head><body>
 <header class="hero">
 <div class="in bar"><a href="#" id="name">Біблія, розділ за розділом</a><div class="lang" role="group" aria-label="Мова / Language"><button id="l-uk" lang="uk" aria-pressed="true">Українська</button><button id="l-en" lang="en" aria-pressed="false">English</button></div></div>
-<div class="in head"><p class="day" id="day"></p><h1 id="title">Біблія, розділ за розділом</h1><p id="intro"></p></div>
+<div class="in head"><p class="day" id="day"></p><h1 id="title">Біблія, розділ за розділом</h1><p id="intro"></p><a href="#pick" data-topick hidden></a></div>
 <svg class="art" id="art" viewBox="0 0 900 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
 </header>
 <main id="app"></main>
@@ -76,7 +76,7 @@ const top_=(day,title,intro,art)=>{$('day').textContent=day;$('title').textConte
 function list(t){top_('',t.name,`${t.lead}<br>${t.count(I.reduce((n,b)=>n+b.ch.length,0))}`,'all');
 const few=I.length<7,part=(h,x)=>x?`${few?'':`<h2>${h}</h2>`}${x}`:'',one=b=>{const ol=`<ol>${b.ch.map(c=>`<li><a href="#${b.id}-${c[0]}"><b>${L=='uk'&&c[3]||c[0]}</b><span>${c[L=='uk'?1:2]}</span></a></li>`).join('')}</ol>`,p=`<p>${L=='uk'?b.introUk:b.introEn}</p>`;
 return few?`<div class="book"><h2>${b[L=='uk'?'titleUk':'titleEn']}</h2>${p}${ol}</div>`:`<details class="book"><summary><h3 style="display:inline">${b[L=='uk'?'titleUk':'titleEn']}</h3></summary>${p}${ol}</details>`};
-$('app').innerHTML=`<section class="books"><div class="in" style="margin-bottom:22px"><a class="btn" href="/sections/">${t.by}</a></div><div class="in${few?'':' all'}">${part(t.ot,I.filter(b=>b.n<40).map(one).join(''))}${part(t.nt,I.filter(b=>b.n>39).map(one).join(''))}</div></section>`}
+$('app').innerHTML=`<section class="choose"><div class="in"><div data-pick data-top></div></div></section><section class="books"><div class="in" style="margin-bottom:22px"><a class="btn" href="/sections/">${t.by}</a></div><div class="in${few?'':' all'}">${part(t.ot,I.filter(b=>b.n<40).map(one).join(''))}${part(t.nt,I.filter(b=>b.n>39).map(one).join(''))}</div></section>`}
 function chapter(B,D,t){const d=D[L],flat=I.flatMap(b=>b.ch.map(c=>[b,c])),i=flat.findIndex(x=>x[0].id==B.id&&x[1][0]==D.c),a=flat[i-1],z=flat[i+1],h=x=>`#${x[0].id}-${x[1][0]}`;
 top_(nm(B,D.c,D.lu),d.title,keep(d.story),B.id);
 $('app').innerHTML=keep(`<section class="vs"><div class="in"><h2>${t.read}</h2>${d.v.map(v=>`<p><sup>${v[0]}</sup>${v[1]}</p>`).join('')}<p class="ref">${nm(B,D.c,D.lu)}, ${t.ver}. ${t.whole}</p></div></section>
@@ -84,15 +84,16 @@ $('app').innerHTML=keep(`<section class="vs"><div class="in"><h2>${t.read}</h2>$
 <section class="pts"><div class="in">${d.points.map(p=>`<article><h3>${p[0]}</h3><p>${p[1]}</p></article>`).join('')}<article><h3>${t.gos}</h3><p>${d.gospel}</p></article>
 <div class="do"><h3>${t.ask}</h3><ol>${d.ask.map(q=>`<li>${q}</li>`).join('')}</ol><div class="step"><h3>${t.step}</h3><p>${d.step}</p></div></div></div></section>
 <section class="pray"><div class="in"><h2>${t.pray}</h2><p>${d.prayer}</p></div></section>
+<section class="choose"><div class="in"><div data-pick="${B.id} ${D.c}"></div></div></section>
 <section class="end"><div class="in"><div class="nx">${z?`<h3>${t.next}: ${nm(z[0],z[1][0],z[1][3])}</h3><p>${z[1][L=='uk'?1:2]}</p>`:''}<div class="nav">${z?`<a class="btn" href="${h(z)}">${t.nextb}</a>`:''}${a?`<a href="${h(a)}">${t.prev}</a>`:''}<a href="#">${t.all}</a></div></div>
 <p id="vid" hidden></p>
 <div class="nx"><h3>${t.req}</h3><p>${t.reqp}</p><a class="btn" href="https://www.instagram.com/edi2730/" target="_blank" rel="noopener">${t.reqb}</a></div></div></section>`);
 $("vid").dataset.verse=`${B.en} ${D.c}:1`;window.siteVideos?.()}
 async function draw(){const n=++seq,t=T[L];document.documentElement.lang=L;$('name').textContent=t.name;for(const k of['uk','en'])$('l-'+k).setAttribute('aria-pressed',k==L);$('foot').innerHTML=t.foot.map(x=>`<p>${x}</p>`).join('');
 try{I||=await get('index');const m=location.hash.match(/^#([\w-]+)-(\d+)$/),b=m&&I.find(b=>b.id==m[1]),has=b&&b.ch.some(c=>c[0]==m[2]);
-const B=has&&await get(b.id);if(n!=seq)return;if(B)chapter(B,B.ch.find(c=>c.c==m[2]),t);else list(t)}catch{if(n==seq)$('app').innerHTML=`<section><div class="in"><p>${t.fail}</p></div></section>`}}
+const B=has&&await get(b.id);if(n!=seq)return;if(B)chapter(B,B.ch.find(c=>c.c==m[2]),t);else list(t);window.sitePick?.()}catch{if(n==seq)$('app').innerHTML=`<section><div class="in"><p>${t.fail}</p></div></section>`}}
 for(const k of['uk','en'])$('l-'+k).onclick=()=>{L=k;draw()};
 addEventListener('hashchange',()=>draw().then(()=>scrollTo(0,0)));draw();
 }
-</script><script src="/next.js" data-page="chapters" defer></script>
+</script><script src="/pick.js" defer></script><script src="/next.js" data-page="chapters" defer></script>
 </body></html>

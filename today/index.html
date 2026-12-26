@@ -192,15 +192,16 @@ document.documentElement.lang=L=='ua'?'uk':'en';document.title=t.name;$('name').
 for(const k of['ua','en'])$('l-'+k).setAttribute('aria-pressed',k==L);
 $('day').textContent=`${t.day} ${D.n} · ${d.ref}`;$('title').textContent=d.title;$('intro').textContent=d.intro;
 $('art').innerHTML=ART[D.art]||ART.house;
-$('start').innerHTML=many?`<a href="#day-${last.n}"${cur(last)}>${t.today} ${last.n}</a><a href="#day-${DAYS[0].n}"${cur(DAYS[0])}>${t.first}</a>`:'';
+$('start').innerHTML=many?`<a href="#day-${last.n}"${cur(last)}>${t.today} ${last.n}</a><a href="#day-${DAYS[0].n}"${cur(DAYS[0])}>${t.first}</a><a href="#pick" data-topick></a>`:'<a href="#pick" data-topick></a>';
 $('app').innerHTML=keep(`<section class="vs"><div class="in"><h2>${t.read}</h2>${d.verses.map((v,j)=>`<p><sup>${(d.from||1)+j}</sup>${v}</p>`).join('')}<p class="ref">${d.ref}, ${t.ver}</p></div></section>
 <section class="main"><div class="in"><h2>${t.main}</h2><p>${d.main}</p></div></section>
 ${d.note?`<section class="note"><div class="in"><h2>${t.from}</h2><p>${d.note}</p></div></section>`:''}
 <section class="more"><details class="in"><summary>${t.more}</summary><div class="pts">${d.points.map(p=>`<article><h3>${p[0]}</h3>${p.slice(1).map(x=>`<p>${x}</p>`).join('')}</article>`).join('')}<article><h3>${t.gos}</h3><p>${d.gospel}</p></article></div><div class="do"><h3>${t.ask}</h3><ol>${d.ask.map(q=>`<li>${q}</li>`).join('')}</ol><div class="step"><h3>${t.step}</h3><p>${d.step}</p></div></div></details></section>
 <section class="pray"><div class="in"><h2>${t.pray}</h2><p class="big">${d.prayer}</p><hr><h2 id="others">${t.tog}</h2>${d.others.map(o=>`<article><h3>${o[0]}</h3><p>${o[1]}</p><p class="ref">${o[2]}</p></article>`).join('')}</div></section>
+<section class="choose"><div class="in"><div data-pick></div></div></section>
 <section class="end"><div class="in"><div class="nx" id="vid" hidden></div><div class="nx"><h3>${t.next}: ${d.next[0]}</h3><p>${d.next[1]}</p>${many?`<div class="nav">${b?`<a class="btn" href="#day-${b.n}">${t.nextb}</a>`:''}${a?`<a href="#day-${a.n}">${t.prev}</a>`:''}</div><details><summary>${t.all}</summary><div class="all">${DAYS.map(x=>`<a href="#day-${x.n}"${cur(x)}>${x.n}. ${x[L].ref}</a>`).join('')}</div></details>`:''}</div>
 <div class="nx"><h3>${t.grow}</h3><p>${t.growp}</p>${out(GROW,t.growb)}</div><div class="nx"><h3>${t.req}</h3><p>${t.reqp}</p>${out(IG,t.reqb)}</div></div></section>`);
-vids(d.ref,t);
+vids(d.ref,t);window.sitePick?.();
 $('foot').innerHTML=t.foot.map(x=>`<p>${x}</p>`).join('')};
 // Finds the day's videos by its reference, so a new day needs nothing extra. videos.json is written by tools/connect.py.
 let V=null;const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
@@ -212,5 +213,5 @@ const land=()=>{if(/pray$/.test(location.hash)&&hash()[0])$('others').scrollInto
 for(const k of['ua','en'])$('l-'+k).onclick=()=>{const o=$('app').querySelector('.more details').open;L=k;try{localStorage.setItem('today-lang',k)}catch{}draw();$('app').querySelector('.more details').open=o};
 addEventListener('hashchange',()=>{draw();land()});draw();if(location.hash)land();document.fonts?.ready.then(()=>{if(/pray$/.test(location.hash)&&scrollY)land()});
 }
-</script><script src="/next.js" data-page="today" defer></script>
+</script><script src="/pick.js" defer></script><script src="/next.js" data-page="today" defer></script>
 </body></html>

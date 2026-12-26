@@ -65,6 +65,8 @@ Almost every page ends with `<script src="/next.js" data-page="..." defer></scri
 - The résumé helper, the evidence folder and `dopomoha` promise to store nothing, so they don't load `next.js`: their links are in their own HTML, and `?l=en` opens them in English.
 - Those three, `napriam` and the Odesa guide link only to practical pages, not to Bible pages.
 
+- **Choosing a reading:** `pick.js` draws the menus «Обери, що читати» (book, chapter, whole chapter or passage) on `today`, `chapters` and `sections`, from the two `data/index.json` files. New readings appear in the menus by themselves. Keep `data-pick`, `data-topick` and the `pick.js` line when you edit those pages.
+
 ## Pages that open without internet
 
 `svitlo`, `den`, `susidy` and `odesa/power` are needed most when the power and the internet are gone, so they load `/offline.js`. After one visit in Chrome or Safari the browser keeps a copy (`/sw.js` does it), and a line under the header says so. With internet the reader always gets the newest page. The day planner also keeps the last schedule it loaded and shows when that was.
