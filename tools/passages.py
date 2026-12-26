@@ -175,6 +175,12 @@ def games():
         verses = re.findall(r"\br: ?\['([^']+ \d+:\d+(?:–\d+)?)'", page)
         add("game", f"Пройди уривок: {uk}", f"Walk the passage: {en}", f"/games/bible/#{name}", refs(". ".join(verses)), refs(main))
 
+    for name in ("ruth", "jonah", "nehemiah"):
+        page = read(f"games/stories/{name}.js")
+        en, uk = re.search(r"\btitle: \['([^']+)', '([^']+)'\]", page).groups()
+        verses = re.findall(r"'((?:Ruth|Jonah|Nehemiah) \d+:\d+)'", page)
+        add("game", f"Три історії: {uk}", f"Three stories: {en}", f"/games/stories/#{name}", refs(". ".join(verses)))
+
 
 def main():
     for job in (today, by_chapter, growing, first_steps, talks, grief, catechisms, words, courses, games, pilgrim):

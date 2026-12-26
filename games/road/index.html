@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><title>Світло на дорозі</title>
+<meta name="claude:search" content="A winding night road with 66 lamps, one for each book of the Bible, in Ukrainian and English. The reader lights a lamp for each chapter read and opens short games on each book: put the story in order, which chapter is it, build the verse and a fading verse. No points and no streaks.">
+<meta name="description" content="Дорога з 66 лампами, по одній на кожну книгу Біблії, і короткі ігри до розділів. · A road with 66 lamps, one for each book of the Bible, and short games on the chapters.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="canonical" href="https://eku279.github.io/games/road/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://eku279.github.io/games/road/"><meta property="og:title" content="Світло на дорозі"><meta property="og:description" content="Прочитай розділ Біблії й засвіти лампу. І чотири короткі гри до кожної книги."><meta property="og:image" content="https://eku279.github.io/games/road/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b2a1b'/%3E%3Cpath d='M11 10h10v14H11z' fill='%23f4c443'/%3E%3Cpath d='M9 9l4-4h6l4 4zM8 24h16v3H8z' fill='%23eef5e9'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;600;800&display=swap">
+<style>
+/* Always night: the only light on the road comes from the lamps. Same type as chapters/. */
+:root{color-scheme:dark;--bg:#0b2a1b;--ink:#eef5e9;--soft:#a9bfae;--gold:#f4c443;--line:#2b4c35;--link:#f4c443;--pale:#103523}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 Geologica,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:800;line-height:1.12;margin:0;text-wrap:balance}p{margin:0;text-wrap:pretty}a{color:var(--link);text-underline-offset:3px}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.in{max-width:1000px;margin:auto;padding-inline:max(18px,4vw)}
+.sky{background:linear-gradient(#071c2b,#0f3140 70%,#0b2a1b)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:10px}.bar>a{color:#fff;font-weight:800;text-decoration:none;min-height:44px;display:flex;align-items:center;line-height:1.2}
+.lang{display:flex;border:2px solid #fff;border-radius:999px;overflow:hidden;flex:none}.lang button{border:0;background:none;min-height:44px;padding:0 14px;font-size:15px}.lang [aria-pressed=true]{background:#fff;color:#14482c;font-weight:600}
+.head{display:grid;gap:12px;padding-block:22px 0}.head h1{font-size:clamp(36px,9.5vw,60px);line-height:1.03}.head>p{max-width:54ch;font-size:18px}
+blockquote{margin:6px 0 0;font-size:19px;font-weight:600;line-height:1.4;color:#ffe9a8}blockquote cite{display:block;font:400 15px Geologica,sans-serif;color:var(--soft);margin-top:3px}
+#hill{display:block;width:100%;height:clamp(96px,17vw,170px);margin-top:14px}
+.now{padding-block:20px 6px;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;justify-content:space-between}.now p{font-size:19px;font-weight:600;max-width:44ch}
+.mode{border:2px solid var(--soft);background:none;border-radius:999px;min-height:48px;padding:8px 18px;font-size:16px;font-weight:600}.mode[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#13281b}
+.part{padding-top:26px}.part h2{font-size:24px}
+.road{position:relative;margin-top:8px}.road svg.way{position:absolute;inset:0;width:100%;height:100%}
+.road button{position:absolute;border:0;background:none;padding:0;width:var(--w);height:118px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;line-height:1.12;font-size:14px;text-align:center;gap:3px;text-shadow:0 0 6px #0b2a1b,0 0 6px #0b2a1b}
+.road button svg{flex:none;overflow:visible;margin-bottom:12px}.road button span{height:32px;hyphens:auto;overflow-wrap:break-word;max-width:100%}
+.road button:hover span{text-decoration:underline}
+footer{background:var(--pale);margin-top:44px;padding-block:28px 40px}footer .in{display:grid;gap:12px;font-size:15px}
+.link{border:0;background:none;padding:8px 0;min-height:44px;text-decoration:underline;color:var(--link);justify-self:start;text-align:start}
+#book{border:0;padding:0;width:min(620px,100%);max-width:100%;max-height:min(86vh,100%);background:#123c2b;color:var(--ink);border-radius:26px;margin:auto}#book::backdrop{background:#06170ed0}
+#book>div{padding:20px;display:grid;gap:14px}#book header{display:flex;justify-content:space-between;gap:14px;align-items:start}#book h2{font-size:28px}#book h3{font-size:18px}
+#book .x{flex:none;border:2px solid var(--soft);background:none;border-radius:999px;min-height:44px;padding:0 16px;font-size:15px}
+#chs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:8px}
+#chs a,#chs button,#chs i{display:grid;place-items:center;width:100%;min-height:48px;border-radius:12px;border:2px solid #4b7359;background:none;color:inherit;text-decoration:none;font-style:normal;font-weight:600}#chs .on{background:var(--gold);border-color:var(--gold);color:#13281b}#chs i{opacity:.4;border-style:dashed}
+.gm{display:flex;flex-wrap:wrap;gap:10px}.gm button{border:2px solid var(--soft);background:none;border-radius:999px;min-height:50px;padding:8px 18px;font-weight:600;font-size:16px}
+#sure{display:flex;flex-wrap:wrap;gap:10px;align-items:center}[hidden]{display:none!important}
+@media(max-width:560px){#book{margin:auto 0 0;border-radius:26px 26px 0 0;width:100%}}
+</style></head><body>
+<header class="sky"><div class="in">
+<div class="bar"><a href="/chapters/" id="back">Біблія, розділ за розділом</a><div class="lang" role="group" aria-label="Мова / Language"><button id="l-uk" lang="uk" aria-pressed="true">Українська</button><button id="l-en" lang="en" aria-pressed="false">English</button></div></div>
+<div class="head"><h1 id="h1">Світло на дорозі</h1><p id="lead">Прочитай розділ Біблії й засвіти лампу. Можна читати в будь-якому порядку й робити перерви: лампи не гаснуть.</p><blockquote id="ps">Для моєї ноги Твоє слово світильник, то світло для стежки моєї.<cite>Псалми 119:105, переклад Огієнка</cite></blockquote></div></div>
+<svg id="hill" viewBox="0 0 900 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg></header>
+<main class="in"><div class="now"><p id="count" role="status"></p><button class="mode" id="mode" type="button" aria-pressed="false"></button></div><div id="map"></div></main>
+<footer><div class="in"><div id="foot" style="display:grid;gap:12px"></div><button class="link" id="wipe" type="button"></button><div id="sure" hidden><span></span><button class="mode" type="button"></button><button class="mode" type="button"></button></div></div></footer>
+<dialog id="book" aria-labelledby="bh"><div></div></dialog>
+<script src="/chapters/games.js"></script>
+<script>
+{
+const $ = i => document.getElementById(i), { lamps, offers, open, words, ROOT } = ChapterGames;
+const S = {
+  uk: { back: 'Біблія, розділ за розділом', h: 'Світло на дорозі', lead: 'Прочитай розділ Біблії й засвіти лампу. Можна читати в будь-якому порядку й робити перерви: лампи не гаснуть.', ps: ['Для моєї ноги Твоє слово світильник, то світло для стежки моєї.', 'Псалми 119:105, переклад Огієнка'],
+    parts: ['Закон', 'Історія Ізраїля', 'Пісні та мудрість', 'Пророки', 'Євангелія та Дії', 'Листи та Об’явлення'], none: 'Дорога ще темна. Прочитай один розділ, і засвітиться перша лампа.', count: (n, b) => `Прочитано розділів: ${n}. Книг, у яких є світло: ${b} із 66.`,
+    mode: 'Позначати прочитане', modeP: 'Торкнися розділу, щоб засвітити його або погасити.', readP: 'Торкнися розділу, щоб його прочитати.', games: 'Ігри до цієї книги', verse: 'Ігри з окремими віршами є на сторінці кожного розділу.', close: 'Закрити', soon: 'Розділ із пунктирною рамкою ще не готовий.', of: (a, b) => `прочитано ${a} з ${b}`, wipe: 'Погасити всі лампи', sure: 'Погасити всі? Повернути їх не можна.', y: 'Так, погасити', n: 'Ні', fail: 'Не вдалося завантажити список. Онови сторінку.',
+    foot: ['<b>Це чернетка.</b> Лампи зберігаються тільки в цьому браузері. Нікому нічого не надсилається.', 'Лампа нагадує, що ти вже читаєш. Бог приймає людину через віру в Христа, а не за кількість прочитаних розділів.', 'Сторінку й ігри створено за допомогою ШІ (Claude).'] },
+  en: { back: 'The Bible, chapter by chapter', h: 'Light on the road', lead: 'Read a chapter of the Bible and light a lamp. Read in any order and take breaks: the lamps don’t go out.', ps: ['Your word is a lamp to my feet and a light to my path.', 'Psalm 119:105, Berean Standard Bible'],
+    parts: ['The Law', 'The history of Israel', 'Songs and wisdom', 'The prophets', 'The Gospels and Acts', 'Letters and Revelation'], none: 'The road is still dark. Read one chapter and the first lamp will be lit.', count: (n, b) => `Chapters read: ${n}. Books with some light: ${b} of 66.`,
+    mode: 'Mark what I’ve read', modeP: 'Tap a chapter to light it or put it out.', readP: 'Tap a chapter to read it.', games: 'Games on this book', verse: 'The games with single verses are on each chapter’s own page.', close: 'Close', soon: 'A chapter with a dashed border isn’t ready yet.', of: (a, b) => `${a} of ${b} read`, wipe: 'Put out all the lamps', sure: 'Put them all out? This can’t be undone.', y: 'Yes, put them out', n: 'No', fail: 'The list could not be loaded. Please refresh the page.',
+    foot: ['<b>This is a draft.</b> Your lamps are saved only in this browser. Nothing is sent to anyone.', 'A lamp only reminds you what you have read. God accepts people through faith in Christ, not for the number of chapters they read.', 'The page and the games were made with AI (Claude).'] } };
+const PARTS = [[1, 5], [6, 17], [18, 22], [23, 39], [40, 44], [45, 66]];
+const N = [50,40,27,36,34,24,21,4,31,24,22,25,29,36,10,13,10,42,150,31,12,8,66,52,5,48,12,14,3,9,1,4,7,3,3,3,2,14,4,28,16,24,21,28,16,16,13,6,6,4,4,5,3,6,4,3,1,13,5,5,3,5,1,1,1,22];
+let L = 'uk', I, mark = false, cur; try { const s = localStorage.getItem('site-lang'); if (s && s !== 'uk') L = 'en'; } catch {}
+const esc = s => String(s).replace(/[&<>"]/g, m => `&#${m.charCodeAt()};`);
+
+/* the hill in the header: created things only */
+$('hill').innerHTML = `<circle cx="740" cy="74" r="17" fill="#fff3cf"/>${[[60,30],[150,58],[240,22],[330,64],[420,28],[520,52],[600,20],[668,70],[830,64],[870,24]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.7" fill="#fff3cf" opacity=".8"/>`).join('')}<path d="M0 118c150-60 300-40 440-12s300 26 460-22v90H0z" fill="#0f3a33"/><path d="M0 146c180-46 360-30 520-8s260 8 380-10v46H0z" fill="#0b2a1b"/><path d="M430 170c40-12 60-20 20-28s-10-18 34-26 22-14 4-18" fill="none" stroke="#6d7a52" stroke-width="7" stroke-linecap="round"/><g transform="translate(560 86)"><path d="M0 60V8" stroke="#dfe8d5" stroke-width="5"/><circle cx="0" cy="0" r="40" fill="#f4c443" opacity=".18"/><path d="M-9-13H9V11H-9z" fill="#f4c443"/><path d="M-13-13l6-9H7l6 9zM-13 11h26v5h-26z" fill="#dfe8d5"/></g>`;
+
+function lamp(f) { // f: how much of the book is read, 0 to 1
+  const on = f > 0; return `<svg viewBox="-22 -44 44 66" width="44" height="66" aria-hidden="true">${on ? `<circle r="${17 + 15 * f}" cy="-16" fill="#f4c443" opacity="${(.14 + .2 * f).toFixed(2)}"/>` : ''}<path d="M0 22V0" stroke="#8ba08f" stroke-width="3.5"/><path d="M-8-27H8V-5H-8z" fill="${on ? `rgb(${Math.round(176 + 68 * f)},${Math.round(130 + 66 * f)},${Math.round(44 + 23 * f)})` : '#0d2118'}" stroke="#8ba08f" stroke-width="2"/>${on ? '<path d="M0-23c4 5 4 12 0 14-4-2-4-9 0-14z" fill="#fff6d8"/>' : ''}<path d="M-12-27l6-8H6l6 8zM-11-5h22v4h-22z" fill="#8ba08f"/></svg>`;
+}
+const nm = b => (b.id === 'psalms' ? { uk: 'Псалми', en: 'Psalms' }[L] : b[L]);
+const read = b => (lamps.all()[b.id] || []).length;
+function map() {
+  const W = $('map').clientWidth, per = Math.min(8, Math.floor(W / 84)), w = W / per, RH = 132;
+  $('map').innerHTML = PARTS.map(([a, z], p) => {
+    const bs = I.filter(b => b.n >= a && b.n <= z), rows = Math.ceil(bs.length / per);
+    const at = i => { const r = i / per | 0, k = i % per, c = r % 2 ? per - 1 - k : k; return [c * w + w / 2, r * RH + 62 + Math.sin(i * 1.7) * 5]; };
+    let d = ''; bs.forEach((b, i) => { const [x, y] = at(i); if (!i) { d = `M${x - w / 2} ${y + 6}L${x} ${y}`; return; } const [u, v] = at(i - 1); if (Math.abs(v - y) > 40) { const s = x > W / 2 ? 1 : -1, e = Math.min(w / 2 - 2, 40) * s; d += `C${u + e * 1.3} ${v} ${x + e * 1.3} ${y} ${x} ${y}`; } else d += `C${(u + x) / 2} ${v} ${(u + x) / 2} ${y} ${x} ${y}`; });
+    return `<section class="part"><h2>${S[L].parts[p]}</h2><div class="road" style="height:${rows * RH}px;--w:${w}px"><svg class="way" aria-hidden="true"><path d="${d}" fill="none" stroke="#4d5a3a" stroke-width="13" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#6d7a52" stroke-width="7" stroke-linecap="round"/></svg>${bs.map((b, i) => { const [x, y] = at(i), n = read(b); return `<button type="button" data-b="${esc(b.id)}" style="left:${x - w / 2}px;top:${y - 66 - 3}px" aria-label="${esc(nm(b))}, ${S[L].of(n, N[b.n - 1])}">${lamp(Math.min(1, n / N[b.n - 1]))}<span>${esc(nm(b))}</span></button>`; }).join('')}</div></section>`;
+  }).join('');
+  const all = I.map(read), n = all.reduce((a, b) => a + b, 0); $('count').textContent = n ? S[L].count(n, all.filter(Boolean).length) : S[L].none;
+}
+function book() {
+  const b = cur, s = S[L], lit = lamps.all()[b.id] || [], ready = new Map(b.ch.map(c => [c[0], c])), g = offers(b.id, b.ch.map(c => c[0])), missing = b.ch.length < N[b.n - 1];
+  $('book').firstElementChild.innerHTML = `<header><h2 id="bh">${esc(b[L === 'uk' ? 'titleUk' : 'titleEn'])}</h2><button class="x" type="button">${s.close}</button></header><p>${esc(L === 'uk' ? b.introUk : b.introEn)}</p><p style="color:var(--soft);font-size:15px">${mark ? s.modeP : s.readP}${missing ? ' ' + s.soon : ''}</p><ol id="chs">${Array.from({ length: N[b.n - 1] }, (_, i) => { const c = ready.get(i + 1), on = lit.includes(i + 1), t = c && L === 'uk' && c[3] || i + 1, l = c ? esc(c[L === 'uk' ? 1 : 2]) : ''; return `<li>${mark ? `<button type="button" data-c="${i + 1}" aria-pressed="${on}" class="${on ? 'on' : ''}">${t}</button>` : c ? `<a href="${ROOT}chapters/#${b.id}-${i + 1}" class="${on ? 'on' : ''}" title="${l}">${t}</a>` : `<i>${i + 1}</i>`}</li>`; }).join('')}</ol>${g.length ? `<h3>${s.games}</h3><div class="gm">${g.map(x => `<button type="button" data-g="${x}">${words[L][x]}</button>`).join('')}</div>` : ''}<p style="font-size:15px;color:var(--soft)">${s.verse}</p>`;
+}
+function draw() {
+  const s = S[L]; document.documentElement.lang = L; document.title = s.h; $('back').textContent = s.back; $('h1').textContent = s.h; $('lead').textContent = s.lead; $('ps').innerHTML = `${s.ps[0]}<cite>${s.ps[1]}</cite>`;
+  for (const k of ['uk', 'en']) $('l-' + k).setAttribute('aria-pressed', k === L);
+  $('mode').textContent = s.mode; $('mode').setAttribute('aria-pressed', mark); $('foot').innerHTML = s.foot.map(x => `<p>${x}</p>`).join(''); $('wipe').textContent = s.wipe;
+  const [q, y, n] = $('sure').children; q.textContent = s.sure; y.textContent = s.y; n.textContent = s.n; if (I) map();
+}
+$('map').onclick = e => { const b = e.target.closest('[data-b]'); if (!b) return; cur = I.find(x => x.id === b.dataset.b); book(); $('book').showModal(); $('book').scrollTop = 0; };
+$('book').onclick = e => {
+  if (e.target === $('book') || e.target.closest('.x')) return $('book').close();
+  const g = e.target.closest('[data-g]'), c = e.target.closest('[data-c]');
+  if (g) open(cur.id, null, g.dataset.g); if (c) { const n = +c.dataset.c, y = $('book').scrollTop; lamps.set(cur.id, n, !lamps.has(cur.id, n)); book(); $('book').scrollTop = y; $('book').querySelector(`[data-c="${n}"]`).focus({ preventScroll: true }); }
+};
+$('book').addEventListener('close', () => { const id = cur.id; map(); document.querySelector(`[data-b="${id}"]`)?.focus({ preventScroll: true }); });
+$('mode').onclick = () => { mark = !mark; draw(); };
+$('wipe').onclick = () => { $('sure').hidden = false; $('wipe').hidden = true; };
+{ const [, y, n] = $('sure').children, shut = () => { $('sure').hidden = true; $('wipe').hidden = false; }; y.onclick = () => { lamps.clear(); shut(); draw(); }; n.onclick = shut; }
+for (const k of ['uk', 'en']) $('l-' + k).onclick = () => { L = k; try { localStorage.setItem('site-lang', k); } catch {} draw(); };
+let wide = 0; new ResizeObserver(() => { const w = $('map').clientWidth; if (I && w !== wide) { wide = w; map(); } }).observe($('map'));
+addEventListener('pageshow', e => { if (e.persisted && I) map(); });
+draw(); fetch(ROOT + 'chapters/data/index.json').then(r => r.json()).then(x => { I = x; draw(); }).catch(() => { $('count').textContent = S[L].fail; });
+}
+</script><script src="/next.js" data-page="road" defer></script><script src="/report.js" defer></script>
+</body></html>

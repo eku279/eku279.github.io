@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uk" translate="no" class="notranslate">
+<head>
+<meta charset="utf-8">
+<title>Три історії · Three stories</title>
+<meta name="claude:search" content="Three short side-scrolling Bible games in Ukrainian and English: Ruth gathers grain in the field of Boaz until evening, Jonah runs from God by ship and ends up on the road to Nineveh, and Nehemiah rebuilds a wall while keeping watch. Flat illustrated landscapes. Works with a keyboard or with touch buttons on a phone.">
+<meta name="description" content="Рут, Йона й Неемія: три короткі гри, українською та англійською. · Ruth, Jonah and Nehemiah: three short games, in Ukrainian and English.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="canonical" href="https://eku279.github.io/games/stories/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://eku279.github.io/games/stories/"><meta property="og:title" content="Три історії · Three stories"><meta property="og:description" content="Рут, Йона й Неемія: три короткі гри, українською та англійською. · Ruth, Jonah and Nehemiah: three short games."><meta property="og:image" content="https://eku279.github.io/games/stories/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2314482c'/%3E%3Cpath d='M16 28V9M16 14l-5-4M16 14l5-4M16 20l-5-4M16 20l5-4M16 9l0-4' stroke='%23f4c443' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="../bible/style.css">
+<style>#list li,#list li:nth-child(-n+2){grid-column:span 2}@media(max-width:760px){#list li,#list li:nth-child(-n+2){grid-column:auto}}#btns [data-k=jump]{display:none}#play.port .three #btns{grid-template-columns:1fr}</style>
+</head>
+<body>
+<main id="home">
+  <header class="top"><a id="back" href="/chapters/"></a><div class="lang" role="group" aria-label="Мова · Language"><button data-lang="uk">Українська</button><button data-lang="en">English</button></div></header>
+  <h1 id="h1"></h1><p id="lead"></p>
+  <ul id="list"></ul>
+  <section id="more"></section>
+  <footer><div id="foot"></div></footer>
+</main>
+<div id="play" hidden>
+  <div id="stage">
+    <canvas id="cv"></canvas>
+    <div id="hud"><div id="left"><p id="goal" role="status"></p><div id="meters"></div></div><div id="tools"><button id="lng"></button><button id="snd"></button><button id="menu"></button></div></div>
+    <p id="toast" role="status"></p>
+  </div>
+  <div id="under">
+    <div id="pad"><div id="walk"><i data-d="-1">◀</i><i data-d="1">▶</i></div><div id="btns"><button data-k="act"></button><button data-k="hold" hidden></button><button data-k="jump"></button></div></div>
+    <p id="keys"></p>
+  </div>
+  <div id="dlg" hidden><p id="who"></p><div id="say"></div><div id="opts"></div></div>
+  <div id="card" hidden></div>
+</div>
+<script>
+/* The engine and the drawings are those of games/bible/; this page gives them other words, links and sounds. Verses: Berean Standard Bible and Огієнко, word for word. */
+window.SET = {
+  audio: '../bible/audio/',
+  link: g => `<a href="/chapters/#${g.chapter}">${tr(['Read the chapter', 'Читати розділ'])}</a>`,
+  more: () => `<h2>${tr(['More games', 'Ще ігри'])}</h2><p><a href="/games/road/">${tr(['Light on the road', 'Світло на дорозі'])}</a><br>${tr(['A lamp for each chapter you read, and short games on every book.', 'Лампа за кожен прочитаний розділ і короткі ігри до книг Біблії.'])}</p><p><a href="/games/bible/">${tr(['Walk the passage', 'Пройди уривок'])}</a><br>${tr(['Five short games for the lessons in Growing in Christ.', 'П’ять коротких ігор до уроків «Рости у Христі».'])}</p>`,
+  noJump: true,
+  ui: {
+    finished: ['The end of the story', 'Кінець історії'],
+    h1: ['Three stories', 'Три історії'], lead: ['Ruth, Jonah and Nehemiah. Each game takes about five minutes. Read the book before you play or after it. This is a draft.', 'Рут, Йона й Неемія. Кожна гра триває хвилин п’ять. Прочитай книгу до гри або після неї. Це чернетка.'],
+    back: ['← The Bible, chapter by chapter', '← Біблія, розділ за розділом'],
+    foot: ['Nothing you do here is sent anywhere. The games never show God in a picture. What the Bible doesn’t say is listed at the start of each game.', 'Гра нікуди нічого не надсилає. Бога тут ніколи не зображено. На початку кожної гри сказано, чого немає в Біблії.'],
+    nasb: ['English verses: Berean Standard Bible, public domain. Ukrainian verses: Ivan Ohienko’s translation.', 'Вірші українською: переклад Івана Огієнка. Англійські вірші: Berean Standard Bible, суспільне надбання.'],
+    sound: ['Music: old hymn tunes in J. S. Bach’s settings, arranged and played by computer with the help of AI (Claude): “Der Herr ist mein getreuer Hirt” for Ruth, Psalm 42 for Jonah, “A Mighty Fortress” for Nehemiah. Sounds: free recordings (CC0) from Freesound and Kenney.', 'Музика: старовинні мелодії гімнів у гармонізаціях Й. С. Баха. Аранжування зроблено за допомогою ШІ (Claude), грає комп’ютер. У Рут звучить «Der Herr ist mein getreuer Hirt», у Йони — мелодія 42-го псалма, у Неемії — «Твердиня наша». Звуки: вільні записи (CC0) з Freesound і Kenney.'],
+  },
+};
+</script>
+<script src="../bible/engine.js"></script>
+<script src="../bible/art.js"></script>
+<script src="kit.js"></script>
+<script src="ruth.js"></script>
+<script src="jonah.js"></script>
+<script src="nehemiah.js"></script>
+<script>boot();</script>
+<script src="/next.js" data-page="stories" defer></script><script src="/report.js" defer></script>
+</body>
+</html>

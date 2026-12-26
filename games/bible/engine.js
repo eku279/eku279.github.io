@@ -1,5 +1,6 @@
 /* The engine for the five passage games. Each game file adds one object to GAMES; art.js draws.
    Text is always a pair [English, Ukrainian]. A Bible quotation is {q:[en, uk], r:[reference, reference]}, copied word for word (NASB 1995, Огієнко). */
+const SET = window.SET || {}; // games/stories/ uses this engine too and sets its own words, sounds and links before loading it
 const GAMES = [], $ = s => document.querySelector(s), H = 400;
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v, lerp = (a, b, t) => a + (b - a) * t;
 const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
@@ -20,6 +21,7 @@ const UI = { h1: ['Walk the passage', 'Пройди уривок'], lead: ['Five
   nasb: ['English verses: New American Standard Bible®, Copyright © 1960, 1971, 1977, 1995 by The Lockman Foundation. Used by permission. All rights reserved. <a href="https://www.lockman.org">lockman.org</a>. Ukrainian verses: Ivan Ohienko’s translation.', 'Вірші українською: переклад Івана Огієнка. Англійські вірші: New American Standard Bible®, Copyright © 1960, 1971, 1977, 1995 by The Lockman Foundation. Used by permission. All rights reserved. <a href="https://www.lockman.org">lockman.org</a>'],
   more: ['Longer games', 'Довші ігри'], hw: ['Defend the town of Mansoul. After John Bunyan’s book.', 'Захисти місто Мансоул. За книжкою Джона Буньяна.'], pp: ['Walk with Christian from the City of Destruction to the Celestial City. After John Bunyan’s book.', 'Пройди з Християнином від міста Загибелі до Небесного Міста. За книжкою Джона Буньяна.'],
   sound: ['Music: old hymn tunes that go with the passages, in J. S. Bach’s settings, arranged and played by computer with the help of AI (Claude). “A Mighty Fortress” is in Stand Firm, Psalm 42 in Come and See. Sounds: free recordings (CC0) from Freesound and Kenney.', 'Музика: старовинні мелодії гімнів, дібрані до уривків, у гармонізаціях Й. С. Баха. Аранжування зроблено за допомогою ШІ (Claude), грає комп’ютер. У грі «Встояти» звучить «Твердиня наша», а в грі «Ходіть і побачте» — мелодія 42-го псалма. Звуки: вільні записи (CC0) з Freesound і Kenney.'] };
+Object.assign(UI, SET.ui);
 const verse = v => `<q>${lang === 'uk' ? '«' + v.q[1].replace(/\.$/, '') + '»' + (/\.$/.test(v.q[1]) ? '.' : '') : '“' + v.q[0] + '”'}</q><cite>${tr(v.r)}</cite>`;
 const body = x => x && x.q ? verse(x) : tr(x);
 
@@ -30,7 +32,7 @@ const hear = { m: true, s: true }; try { Object.assign(hear, JSON.parse(localSto
 const silent = () => !hear.m && !hear.s, keepHear = () => { try { localStorage.setItem('game-sound', JSON.stringify(hear)); } catch {} };
 const VOL = { jump: .16, pick: .3, page: .1, block: .5, hurt: .4, knock: .7, gate: .6, bell: .4, pray: .45, fall: .4, swing: .35, hit: .5 };
 function audio() {
-  if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); for (const n in VOL) fetch('audio/' + n + '.mp3').then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => AC.decodeAudioData(b)).then(b => { SND[n] = b; }).catch(() => {}); } catch { return; } if (G) music(G.id); }
+  if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); for (const n in VOL) fetch((SET.audio || 'audio/') + n + '.mp3').then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => AC.decodeAudioData(b)).then(b => { SND[n] = b; }).catch(() => {}); } catch { return; } if (G) music(G.id); }
   if (AC.state !== 'running' && !document.hidden) AC.resume().catch(() => {});
 }
 function snd(n, v = 1, rate = 1) { if (!hear.s || !AC || !SND[n]) return; const s = AC.createBufferSource(), g = AC.createGain(); s.buffer = SND[n]; s.playbackRate.value = rate; g.gain.value = VOL[n] * v; s.connect(g); g.connect(AC.destination); s.start(); }
@@ -38,10 +40,11 @@ function snd(n, v = 1, rate = 1) { if (!hear.s || !AC || !SND[n]) return; const 
 const TUNE = { fold: [.5, 109.20587], stand: [.5, 103.37803], gaza: [.5, 119.77272], body: [.5, 93.96152], come: [.5, 118.55404] };
 let playing = null, tune = null, loading = null, wantTune = null;
 function music(id) {
+  const own = GAMES.find(g => g.id === id); if (own && own.tune) id = own.tune;
   wantTune = hear.m && TUNE[id] ? id : null;
   if (playing && playing.id !== wantTune) { const o = playing; playing = null; o.g.gain.setTargetAtTime(0, AC.currentTime, .4); o.s.stop(AC.currentTime + 2.5); }
   if (!wantTune || playing || !AC) return;
-  if (!tune || tune.id !== id) { if (loading === id) return; loading = id; fetch('audio/music-' + id + '.mp3').then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => AC.decodeAudioData(b)).then(b => { if (loading === id) loading = null; if (wantTune === id) { tune = { id, b }; music(id); } }).catch(() => { if (loading === id) loading = null; }); return; }
+  if (!tune || tune.id !== id) { if (loading === id) return; loading = id; fetch((SET.audio || 'audio/') + 'music-' + id + '.mp3').then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => AC.decodeAudioData(b)).then(b => { if (loading === id) loading = null; if (wantTune === id) { tune = { id, b }; music(id); } }).catch(() => { if (loading === id) loading = null; }); return; }
   const s = AC.createBufferSource(), g = AC.createGain(); s.buffer = tune.b; s.loop = true; [s.loopStart, s.loopEnd] = TUNE[id]; g.gain.value = 0; g.gain.setTargetAtTime(.34, AC.currentTime, .9); s.connect(g); g.connect(AC.destination); s.start(0, TUNE[id][0]); playing = { id, s, g };
 }
 
@@ -152,7 +155,7 @@ let padWas = '';
 function pads() {
   const m = [lang, near && near.label[0], !!L.hold, L.hold && L.hold[0], !!L.act, L.actName && L.actName[0]].join(); if (m === padWas) return; padWas = m;
   const a = $('#btns [data-k=act]'), h = $('#btns [data-k=hold]'); a.textContent = tr(near ? near.label : L.actName || UI.act); a.classList.toggle('near', !!near); a.classList.toggle('off', !near && !L.act); h.hidden = !L.hold; $('#pad').classList.toggle('three', !!L.hold); if (L.hold) h.textContent = tr(L.hold); $('#btns [data-k=jump]').textContent = tr(UI.jump);
-  $('#keys').innerHTML = `<kbd>←</kbd><kbd>→</kbd>${tr(UI.walk)}<kbd>${tr(UI.space)}</kbd>${tr(UI.jump).toLowerCase()}<kbd>E</kbd>${tr(near ? near.label : L.actName || UI.act).toLowerCase()}` + (L.hold ? `<kbd>S</kbd>${tr(L.hold).toLowerCase()} (${tr(UI.hold)})` : '');
+  $('#keys').innerHTML = `<kbd>←</kbd><kbd>→</kbd>${tr(UI.walk)}${SET.noJump ? '' : `<kbd>${tr(UI.space)}</kbd>${tr(UI.jump).toLowerCase()}`}<kbd>${SET.noJump ? tr(UI.space) : 'E'}</kbd>${tr(near ? near.label : L.actName || UI.act).toLowerCase()}` + (L.hold ? `<kbd>S</kbd>${tr(L.hold).toLowerCase()} (${tr(UI.hold)})` : '');
 }
 let metWas = '';
 function meters() { const m = L.meters.map(q => tr(q.t) + Math.round(q.v() * 40)).join('|'); if (m === metWas) return; metWas = m; const box = $('#meters'); if (box.childElementCount !== L.meters.length || box.dataset.l !== lang) { box.dataset.l = lang; box.innerHTML = L.meters.map(q => `<div>${tr(q.t)}<span><i></i></span></div>`).join(''); } L.meters.forEach((q, i) => { box.children[i].querySelector('i').style.width = clamp(q.v(), 0, 1) * 100 + '%'; }); }
@@ -197,7 +200,7 @@ const letGo = () => { keys.l = keys.r = keys.jump = keys.hold = 0; document.quer
 const KEY = { ArrowLeft: 'l', KeyA: 'l', ArrowRight: 'r', KeyD: 'r', Space: 'jump', ArrowUp: 'jump', KeyW: 'jump', KeyS: 'hold', ArrowDown: 'hold', KeyE: 'act', Enter: 'act' };
 addEventListener('keydown', e => {
   if (mode === 'home') return; audio(); if (e.code === 'Escape') { mode === 'pause' ? resume() : pause(); return; }
-  const k = KEY[e.code]; if (!k) return; if (e.target.closest && e.target.closest('button,a') && (e.code === 'Enter' || e.code === 'Space')) return;
+  let k = KEY[e.code]; if (SET.noJump && k === 'jump') k = 'act'; if (!k) return; if (e.target.closest && e.target.closest('button,a') && (e.code === 'Enter' || e.code === 'Space')) return;
   e.preventDefault(); if (e.repeat) return; if (!$('#dlg').hidden) { const b = $('#opts .next'); if (b && (k === 'act' || k === 'jump')) b.click(); return; }
   if (k === 'act') tap.act = 1; else { keys[k] = 1; if (k === 'jump') P.buf = .14; }
 });
@@ -214,17 +217,18 @@ addEventListener('contextmenu', e => { if (e.target.closest('#play')) e.preventD
 /* ---------- cards: start, pause, end ---------- */
 function card(draw) { cardDraw = draw; $('#card').innerHTML = `<div>${draw()}</div>`; $('#card').hidden = false; $('#card').scrollTop = 0; $('#card .go').focus({ preventScroll: true }); }
 const bg = g => `https://www.biblegateway.com/passage/?search=${encodeURIComponent(g.pass)}&version=${lang === 'uk' ? 'UKR' : 'NASB1995'}`;
-const lessonLink = g => `<a href="${SITE}/growing/#lesson-${g.lesson}"${NEW}>${tr(UI.open)} ${g.lesson}</a>`;
+const kicker = g => (g.lesson ? `${tr(UI.lesson)} ${g.lesson} · ` : '') + tr(g.ref);
+const lessonLink = g => SET.link ? SET.link(g) : `<a href="${SITE}/growing/#lesson-${g.lesson}"${NEW}>${tr(UI.open)} ${g.lesson}</a>`;
 function open(id, push = true) {
   G = GAMES.find(g => g.id === id); if (!G) return home(); if (push && location.hash !== '#' + id) history.replaceState(null, '', '#' + id);
   scene = null; closeDlg(); tint = 0; Object.assign(P, { x: 80, vx: 0, vy: 0, on: true, face: 1, walk: 0, lock: false, hide: false, kind: 'person', gear: {}, pose: null, look: null, inv: 0, hold: 0 });
   L = level({}); L = G.build() || L; P.y = ground(P.x) ?? 320; L.safe = { x: P.x, y: P.y }; cam.x = 0; metWas = padWas = ''; $('#meters').innerHTML = ''; $('#toast').classList.remove('on'); goal(null);
   music(id); mode = 'card'; $('#home').hidden = true; play.hidden = false; fit(); names(); render();
-  card(() => `<p class="k">${tr(UI.lesson)} ${G.lesson} · ${tr(G.ref)}</p><h2>${tr(G.title)}</h2><p>${tr(G.intro)}</p><p class="n"><b>${tr(UI.imagined)}:</b> ${tr(G.note)}</p><div class="acts"><button class="go" data-c="start">${tr(UI.start)}</button><button data-c="home">${tr(UI.all)}</button></div>`);
+  card(() => `<p class="k">${kicker(G)}</p><h2>${tr(G.title)}</h2><p>${tr(G.intro)}</p><p class="n"><b>${tr(UI.imagined)}:</b> ${tr(G.note)}</p><div class="acts"><button class="go" data-c="start">${tr(UI.start)}</button><button data-c="home">${tr(UI.all)}</button></div>`);
 }
 function finish() {
   mode = 'end'; done[G.id] = 1; try { localStorage.setItem('passage-games', JSON.stringify(done)); } catch {} snd('bell'); $('#toast').classList.remove('on');
-  card(() => `<p class="k">${tr(UI.finished)}</p><h2>${tr(G.title)}</h2><blockquote>${verse(G.verse)}</blockquote><p>${tr(G.take)}</p><div class="acts">${lessonLink(G).replace('<a', '<a class="go"')}<a href="${bg(G)}" target="_blank" rel="noopener">${tr(UI.read)}</a><button data-c="again">${tr(UI.again)}</button><button data-c="home">${tr(UI.all)}</button></div>`);
+  card(() => `<p class="k">${tr(UI.finished)}</p><h2>${tr(G.title)}</h2><blockquote>${verse(G.verse)}</blockquote><p>${tr(G.take)}</p><div class="acts">${lessonLink(G).replace('<a', '<a class="go"')}${SET.link ? '' : `<a href="${bg(G)}" target="_blank" rel="noopener">${tr(UI.read)}</a>`}<button data-c="again">${tr(UI.again)}</button><button data-c="home">${tr(UI.all)}</button></div>`);
 }
 function pause() { if (mode !== 'play') return; letGo(); mode = 'pause'; card(() => `<h2>${tr(UI.paused)}</h2><p>${tr(goalNow)}</p><div class="acts"><button class="go" data-c="resume">${tr(UI.go)}</button><button data-c="again">${tr(UI.restart)}</button><button data-c="music">${tr(hear.m ? UI.musOn : UI.musOff)}</button><button data-c="home">${tr(UI.all)}</button></div>`); }
 function resume() { $('#card').hidden = true; mode = 'play'; }
@@ -238,12 +242,12 @@ function home() {
   music(null); mode = 'home'; G = null; L = null; scene = null; closeDlg(); $('#card').hidden = true; play.hidden = true; $('#home').hidden = false; history.replaceState(null, '', location.pathname + location.search); names();
   $('#h1').textContent = tr(UI.h1); $('#lead').textContent = tr(UI.lead); $('#back').textContent = tr(UI.back); document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
   $('#foot').innerHTML = [UI.draft, UI.foot, UI.nasb, UI.sound].map(x => `<p>${tr(x)}</p>`).join('');
-  $('#list').innerHTML = GAMES.map(g => `<li><button data-g="${g.id}"><canvas width="960" height="480"></canvas><div><small>${tr(UI.lesson)} ${g.lesson} · ${tr(g.ref)}</small><h2>${tr(g.title)}</h2><p>${tr(g.line)}</p>${done[g.id] ? `<p class="done">${tr(UI.done)}</p>` : ''}</div></button></li>`).join('');
-  $('#more').innerHTML = `<h2>${tr(UI.more)}</h2><p><a href="${SITE}/games/holy-war/">${tr(['The Holy War', 'Духовна війна'])}</a><br>${tr(UI.hw)}</p><p><a href="${SITE}/pilgrim/">${tr(['The Pilgrim’s Progress', 'Подорож Пілігрима'])}</a><br>${tr(UI.pp)}</p>`;
+  $('#list').innerHTML = GAMES.map(g => `<li><button data-g="${g.id}"><canvas width="960" height="480"></canvas><div><small>${kicker(g)}</small><h2>${tr(g.title)}</h2><p>${tr(g.line)}</p>${done[g.id] ? `<p class="done">${tr(UI.done)}</p>` : ''}</div></button></li>`).join('');
+  $('#more').innerHTML = SET.more ? SET.more() : `<h2>${tr(UI.more)}</h2><p><a href="${SITE}/games/holy-war/">${tr(['The Holy War', 'Духовна війна'])}</a><br>${tr(UI.hw)}</p><p><a href="${SITE}/pilgrim/">${tr(['The Pilgrim’s Progress', 'Подорож Пілігрима'])}</a><br>${tr(UI.pp)}</p>`;
   GAMES.forEach((g, i) => poster(g, $('#list').children[i].querySelector('canvas')));
 }
 function poster(g, k) { const x = k.getContext('2d'), keep = [L, W, G]; G = g; L = level({}); L = g.build() || L; W = 800; x.setTransform(1.2, 0, 0, 1.2, 0, 0); g.poster(x); [L, W, G] = keep; Object.assign(P, { gear: {}, kind: 'person', look: null }); }
 document.querySelector('.lang').onclick = e => { const b = e.target.closest('[data-lang]'); if (b) setLang(b.dataset.lang); };
 $('#list').onclick = e => { const b = e.target.closest('[data-g]'); if (b) { audio(); open(b.dataset.g); } };
 addEventListener('hashchange', () => { const h = location.hash.slice(1); if (GAMES.some(g => g.id === h)) open(h, false); else if (/^(uk|en)$/.test(h)) setLang(h); });
-function boot() { GAMES.sort((a, b) => a.lesson - b.lesson); const h = location.hash.slice(1); if (/^(uk|en)$/.test(h)) lang = h; if (GAMES.some(g => g.id === h)) open(h, false); else home(); document.fonts?.ready.then(() => mode === 'home' && home()); requestAnimationFrame(frame); }
+function boot() { GAMES.sort((a, b) => (a.lesson || 0) - (b.lesson || 0)); const h = location.hash.slice(1); if (/^(uk|en)$/.test(h)) lang = h; if (GAMES.some(g => g.id === h)) open(h, false); else home(); document.fonts?.ready.then(() => mode === 'home' && home()); requestAnimationFrame(frame); }
