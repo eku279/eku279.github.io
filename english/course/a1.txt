@@ -224,7 +224,7 @@ mc: Simon’s new name is ___. | Andrew | Jesus | Peter*
 mc: What does “Peter” mean? | rock* | sea | friend
 write: Опиши людину, яку ти любиш: хто це, скільки їй років, ким вона працює, яка в неї зовнішність. 6 речень.
 model: This is my grandfather. His name is Petro. He’s seventy-two years old. He’s a farmer. He’s tall, and he has a white beard. His eyes are blue and very kind.
-culture: Mr., Mrs., Ms. | *Mr.* кажуть про чоловіка, *Mrs.* про заміжню жінку, *Ms.* про будь-яку жінку, і це найбезпечніший варіант. Після них іде прізвище: *Ms. Koval*. По батькові в англійській не існує, а до вчителя звертаються *Mr. Brown*, а не *teacher*.
+culture: Mr., Mrs., Ms. | *Mr.* кажуть про чоловіка, *Mrs.* про заміжню жінку, *Ms.* про будь-яку жінку, і це найбезпечніший варіант. Після них іде прізвище: *Ms. Koval*. По батькові англійською не звертаються, а вчителеві кажуть *Mr. Brown*, а не *teacher*.
 idiom: to have a sweet tooth | любити солодке | I have a sweet tooth. I love cake!
 idiom: like two peas in a pod | як дві краплі води | The sisters are like two peas in a pod.
 
@@ -299,7 +299,7 @@ goal: Запитаєш про звички й скажеш «ні».
 x You like tea? | Do you like tea? | У розмові так іноді кажуть, але повне запитання починається з Do.
 x She doesn’t works. | She doesn’t work. | S лише одне, і воно вже в doesn’t.
 x I no like it. | I don’t like it. | Заперечення робимо через don’t.
-say: *Do you* у швидкій мові звучить як /dʒə/: «джя». *Don’t* має довгий звук /oʊ/.
+say: *Do you* у швидкій мові звучить як /dʒə/, майже одне слово. *Don’t* має довгий звук /oʊ/.
 v: like | подобатися, любити | I like this song.
 v: want | хотіти | Do you want tea?
 v: need | потребувати | I need your help.
@@ -307,7 +307,7 @@ v: understand | розуміти | I don’t understand.
 v: think | думати | I think it’s good.
 v: drink | пити | He doesn’t drink coffee.
 v: eat | їсти | We eat at home.
-v: smoke | курити | I don’t smoke.
+v: smoke | палити, курити | I don’t smoke.
 v: drive | водити машину | Does she drive?
 v: answer | відповідь; відповідати | I don’t know the answer.
 v: again | знову, ще раз | Can you say it again?
@@ -340,8 +340,8 @@ goal: Назвеш час, день і домовишся про зустріч.
 | 7:30 | *seven thirty* | *half past seven* |
 | 7:45 | *seven forty-five* | *quarter to eight* |
 | 7:10 | *seven ten* | *ten past seven* |
-Увага: *half past seven* це 7:30, тобто «пів на **восьму**». Британці ще кажуть просто *half seven*, і це теж 7:30!
-Замість 19:00 зазвичай кажуть *7 p.m.* (після полудня), а 07:00 це *7 a.m.* (до полудня).
+Увага: *half past seven* — це 7:30, тобто «пів на **восьму**». Британці ще кажуть просто *half seven*, і це теж 7:30!
+Замість 19:00 зазвичай кажуть *7 p.m.* (після полудня), а 07:00 — це *7 a.m.* (до полудня).
 # At, on, in
 | Прийменник | З чим | Приклади |
 | *at* | година, точний момент | *at six, at night* |
@@ -474,7 +474,7 @@ goal: Скажеш, що є в місті чи кімнаті.
 + Is there a toilet here? – Yes, there is. | Тут є туалет? – Так.
 + There aren’t any buses at night. | Уночі автобусів немає.
 x In my city is a big park. | There is a big park in my city. | Не починай з місця, починай з There is.
-x There is many people. | There are many people. | People це множина.
+x There is many people. | There are many people. | People — це множина.
 say: *There’s* звучить /ðɛrz/. *There are* у швидкій мові зливається: /ðɛrər/.
 v: town | містечко, місто | It’s a small town.
 v: street | вулиця | Our street is quiet.
@@ -501,7 +501,7 @@ mc: There ___ any shops here. | isn’t | aren’t* | not
 mc: – Is there a park? – Yes, ___ | there is.* | it is. | there’s.
 gap: There ___ five rooms in the house. | are
 gap: Are there ___ good restaurants here? | any
-ord: There is a small market near the station | Біля вокзалу є маленький ринок
+ord: There is a small market near the station / Near the station there is a small market | Біля вокзалу є маленький ринок
 ord: Is there a toilet here? | Тут є туалет?
 lis: There’s a bank. | There’s a park. | There’s a bank.*
 
@@ -522,7 +522,7 @@ goal: Поясниш, де лежить річ, і опишеш свою ква�
 + Where are my glasses? – They’re on the shelf. | Де мої окуляри? – На полиці.
 + The cat is under the chair. | Кіт під стільцем.
 + She’s at work. | Вона на роботі.
-x on the kitchen | in the kitchen | Українське «на кухні» англійською «всередині кухні».
+x on the kitchen | in the kitchen | Українською «на кухні», а англійською завжди in the kitchen.
 x at home of Olha | at Olha’s | «В Ольги вдома»: at Olha’s.
 say: *Kitchen* /ˈkɪtʃɪn/ (кухня) і *chicken* /ˈtʃɪkɪn/ (курка) легко сплутати. Скажи їх по черзі п’ять разів.
 v: flat | квартира (брит.) | Our flat is small.
@@ -677,7 +677,7 @@ mc: Where does Jesus stop? | under the tree* | behind the house | in the shop
 mc: Where does Jesus stay today? | in a hotel | at Zacchaeus’s house* | in the tree
 write: Поясни другові, як дійти від зупинки до твого дому. Потім опиши одну кімнату: що в ній є і де воно стоїть.
 model: Go straight from the bus stop and turn right at the pharmacy. My house is next to the park. There’s a big table in my room. There’s a lamp on the table and a picture above the bed.
-culture: Перший поверх | У Британії *ground floor* це наш перший поверх, а *first floor* уже другий. У США *first floor* це перший, як у нас. Перевіряй, перш ніж натискати кнопку в ліфті!
+culture: Перший поверх | У Британії *ground floor* — це наш перший поверх, а *first floor* — уже другий. У США *first floor* — це перший, як у нас. Перевіряй, перш ніж натискати кнопку в ліфті!
 idiom: Make yourself at home | почувайся як удома | Come in! Make yourself at home.
 idiom: in the middle of nowhere | у глушині | Their house is in the middle of nowhere.
 
@@ -700,9 +700,9 @@ goal: Скажеш, які продукти є вдома, а які треба 
 + There’s some cheese in the fridge. | У холодильнику є сир.
 + There aren’t any eggs. | Яєць немає.
 + Can I have some bread, please? | Можна хліба, будь ласка?
-x two breads | two loaves of bread | Bread незлічуване.
+x two breads | two loaves of bread | Bread — незлічуване слово.
 x We don’t have some sugar. | We don’t have any sugar. | У запереченні потрібне any.
-x The money are here. | The money is here. | Money в англійській однина.
+x The money are here. | The money is here. | Money в англійській — однина.
 say: *Some* у реченні слабке: /səm/. *Sugar* читається з /ʃ/: /ˈʃʊɡər/.
 v: milk | молоко | We need some milk.
 v: cheese | сир (твердий) | I like cheese.
@@ -750,7 +750,7 @@ goal: Запитаєш про кількість і скажеш «багато�
 + I don’t have much money. | У мене небагато грошей.
 + She has a lot of friends. | У неї багато друзів.
 x How much apples? | How many apples? | Яблука можна порахувати, отже many.
-x many money | a lot of money | Money незлічуване.
+x many money | a lot of money | Money — незлічуване слово.
 say: *How much is it?* звучить злито: /haʊ mʌtʃ ɪz ɪt/. *A lot of* у швидкій мові /ə ˈlɑːtə/.
 v: how much | скільки (незлічуване, ціна) | How much is this?
 v: how many | скільки (злічуване) | How many eggs?
@@ -1055,7 +1055,7 @@ mc: She usually ___ a dress, but today she’s wearing jeans. | wears* | is wear
 gap: It ___ (rain) now. Take an umbrella. | is raining / ’s raining / s raining
 gap: Water ___ (boil) at 100 degrees. | boils
 gap: We ___ (need) help now. | need
-ord: I usually walk to work but today I am driving | Зазвичай я ходжу на роботу пішки, але сьогодні їду машиною
+ord: I usually walk to work but today I am driving / Today I am driving but I usually walk to work | Зазвичай я ходжу на роботу пішки, але сьогодні їду машиною
 
 == I have to, I must | Мушу, треба, не треба
 goal: Скажеш про обов’язки й поясниш лікареві, що болить.
@@ -1071,7 +1071,7 @@ goal: Скажеш про обов’язки й поясниш лікареві
 | *You **don’t have to** go.* | Тобі не обов’язково йти. |
 + I have to get up at five. | Мені треба встати о п’ятій.
 + You must see a doctor. | Ти мусиш піти до лікаря.
-+ You mustn’t smoke here. | Тут не можна курити.
++ You mustn’t smoke here. | Тут не можна палити.
 # У лікаря
 *My back hurts.* (Болить спина.) *I have a headache.* (Болить голова.) *I have a fever.* (Маю температуру.)
 + My leg hurts. | У мене болить нога.
@@ -1131,7 +1131,7 @@ mc: Does he stop shouting? | Yes, he does. | No, he doesn’t.*
 mc: What does he want? | money | bread | to see*
 write: Подивися у вікно або на фото. Опиши, хто там є, що люди роблять зараз і в що вдягнені. 6 речень.
 model: I’m looking out of the window. It’s raining. A woman is walking with her dog. She’s wearing a green coat. Two boys are standing under a tree. They’re laughing.
-culture: Розмова про погоду | *Lovely day, isn’t it?* у Британії майже те саме, що «привіт». Погода безпечна тема, з якої легко почати розмову з незнайомою людиною. Згодься й додай щось своє: *Yes, it’s very warm!*
+culture: Розмова про погоду | *Lovely day, isn’t it?* у Британії майже те саме, що «привіт». Погода — безпечна тема, з якої легко почати розмову з незнайомою людиною. Згодься й додай щось своє: *Yes, it’s very warm!*
 idiom: It’s raining cats and dogs | ллє як із відра | Take an umbrella! It’s raining cats and dogs.
 idiom: under the weather | нездужати | I’m a little under the weather today.
 
@@ -1204,7 +1204,7 @@ goal: Розкажеш, що сталося, за допомогою -ed.
 + The bus stopped and I opened the door. | Автобус зупинився, і я відчинив двері.
 Англійське *I worked* може означати і «я працював», і «я попрацював». Різницю видно з решти речення.
 x I yesterday worked. | I worked yesterday. | Час стоїть наприкінці або на самому початку речення.
-x She lives in Lviv last year. | She lived in Lviv last year. | Last year вказує на минуле, тож потрібне -ed. Закінчення -s у минулому часі немає.
+x She lives in Lviv last year. | She lived in Lviv last year. | Last year вказує на минуле, тож потрібна форма lived. Lives — це теперішній час.
 say: *-ed* має три звуки. /t/: *worked, watched, stopped*. /d/: *lived, opened, played*. /ɪd/ лише після t і d: *wanted, needed*. Не кажи «воркед», правильно /wɜːrkt/.
 v: start | починати | The movie started at six.
 v: finish | закінчувати | I finished my homework.
@@ -1282,7 +1282,7 @@ d: Officer | When did you get off the bus? | Коли ви вийшли з ав�
 d: Woman | At nine. Then I went to a café and bought a coffee. | О дев’ятій. Потім пішла в кафе й купила каву.
 d: Officer | Did you have your bag in the café? | У кафе сумка була у вас?
 d: Woman | Yes! I took my money from the bag. It’s in the café! | Так! Я діставала з неї гроші. Вона в кафе!
-mc: buy → | buyed | bought* | brought // Brought це минуле від bring.
+mc: buy → | buyed | bought* | brought // Brought — це минуле від bring.
 mc: Did you ___ him? | saw | see* | seen
 mc: I ___ go to work yesterday. | didn’t* | wasn’t | don’t
 mc: – Did she come? – Yes, she ___. | did* | came did | was
@@ -1331,7 +1331,7 @@ d: Mykola | No, I’m going to take the train. And you? | Ні, поїздом. 
 d: Halyna | I’m going to stay at home and learn English! | А я буду вдома вчити англійську!
 d: Mykola | Good plan. Then we can travel together next year. | Добрий план. А тоді наступного року поїдемо разом.
 mc: She ___ going to call you. | is* | – | does
-mc: Look at that suitcase! It’s going to ___! | open* | opens | opening
+mc: Look at that suitcase! It’s going to ___! | fall* | falls | falling
 mc: What ___ they going to do? | do | are* | is
 mc: See you ___ week! | next* | the next | in next
 gap: We’re ___ to move to Lviv. | going
@@ -1360,7 +1360,7 @@ mc: What did the father do? | He waited at home. | He ran to his son.* | He was 
 mc: Who was angry? | the father | the other son* | the pigs
 write: Розкажи про день у минулому, який ти добре пам’ятаєш: коли це було, де, з ким, що сталося. 7–8 речень.
 model: Last summer we went to Lviv. We took the train at night. In the morning my sister wanted coffee, and we found a small café. It was very old and beautiful. Suddenly it started to rain. We didn’t have an umbrella, so we stayed in the café for three hours. It was the best day of our trip!
-culture: Дата цифрами | У Британії 05/03 це 5 березня, а в США 3 травня. Щоб ніхто не помилився, пиши місяць словом: *March 5, 2027*.
+culture: Дата цифрами | У Британії 05/03 — це 5 березня, а в США — 3 травня. Щоб ніхто не помилився, пиши місяць словом: *March 5, 2027*.
 idiom: once in a blue moon | дуже рідко | We eat out once in a blue moon.
 idiom: Better late than never | краще пізно, ніж ніколи | You came! Better late than never.
 
@@ -1376,7 +1376,7 @@ goal: Порівняєш двох людей, два міста чи дві ре
 | на -y | y → ier | *happy → happier* |
 | довгий, 2 і більше складів | *more* + | *more expensive* |
 | особливі | | *good → better, bad → worse, far → further* |
-Українське «ніж» і «від» це *than*.
+Українське «ніж» і «від» — це *than*.
 + My brother is taller than me. | Мій брат вищий за мене.
 + Kyiv is bigger than Odesa. | Київ більший за Одесу.
 + This book is more interesting than that one. | Ця книжка цікавіша за ту.
@@ -1384,7 +1384,7 @@ goal: Порівняєш двох людей, два міста чи дві ре
 Щоб сказати «такий самий, як», візьми *as … as*: *She is as tall as her mother.*
 x more bigger | bigger | Або -er, або more. Разом не вживаємо.
 x taller then me | taller than me | Then означає «потім».
-x better from | better than | «Кращий від» це better than.
+x better from | better than | «Кращий від» — це better than.
 say: *Than* у реченні слабке: /ðən/. *-er* звучить /ər/, а в британській просто /ə/: *bigger* /ˈbɪɡə/.
 v: than | ніж, від | He is older than me.
 v: better | кращий, краще | This one is better.
@@ -1598,7 +1598,7 @@ mc: What did Jesus wash? | the plates | the disciples’ feet* | the table
 mc: When was this dinner? | the evening before Jesus died* | on the third day | last week
 mc: What does the greatest love give? | a big house | its life* | a place at the table
 mc: Why did Jesus come? | to serve* | to eat | to travel
-write: Напиши листа новому другові в іншій країні: хто ти, де живеш, що любиш, що робив або робила торік і які маєш плани. 80–100 слів.
+write: Напиши листа новому другові в іншій країні: хто ти, де живеш, що любиш, що цікавого було торік і які маєш плани. 80–100 слів.
 model: Hi Kate, My name is Olha and I’m from Odesa. It’s a big city in the south of Ukraine, near the sea. I live with my husband and our two cats. I’m a nurse, so I’m often tired, but I love my job. In my free time I like drawing and reading. Last year I started to learn English because I want to talk to people from other countries. Next summer we’re going to visit my sister in Poland. She’s older than me, and she’s my best friend. What do you like doing? Write soon! Best wishes, Olha
 culture: «Вибач» по-британськи | Британці кажуть *sorry* дуже часто: коли їх зачепили, коли не розчули, коли хочуть пройти. Якщо не розчуєш, скажи *Sorry?* з голосом угору. Коротке *What?* звучить грубувато.
 idiom: the best of both worlds | поєднання двох переваг | I live near the sea and near the city. It’s the best of both worlds.

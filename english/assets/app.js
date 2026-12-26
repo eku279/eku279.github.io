@@ -49,7 +49,7 @@ $$("[data-hide]").forEach(b => b.onclick = () => {
 
 // ---------- exercises ----------
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const norm = s => s.toLowerCase().replace(/[’‘`´]/g, "'").replace(/[.?!,]+$/g, "").replace(/\s+/g, " ").trim();
+const norm = s => s.toLowerCase().replace(/[’‘`´]/g, "'").replace(/^'/, "").replace(/[.?!,]+$/g, "").replace(/\s+/g, " ").trim();
 const KEEP = /^(I|I’m|Taras|Ukraine|Kyiv|Odesa|Lviv|English|Monday|Friday)$/;
 const NOTE = { mc: "", gap: "Впиши слово.", ord: "Склади речення.", lis: "Послухай і вибери." };
 

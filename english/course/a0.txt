@@ -130,7 +130,7 @@ v: too | теж, також | Nice to meet you too.
 v: friend | друг, подруга | Max is my friend.
 v: thank you | дякую | Thank you, Ira.
 d: Olha | Hello! What’s your name? | Привіт! Як тебе звати?
-d: Max | Hi! I’m Max. And you? | Привіт! Я Макс. А тебе?
+d: Max | Hi! I’m Max. And you? | Привіт! Я Макс. А тебе як звати?
 d: Olha | My name is Olha. | Мене звати Ольга.
 d: Max | Nice to meet you, Olha. | Приємно познайомитися, Ольго.
 d: Olha | Nice to meet you too. | Мені теж приємно.
@@ -481,7 +481,7 @@ v: please | будь ласка (прохання) | Water, please.
 v: water | вода | Can I have water, please?
 v: coffee | кава | A coffee, please.
 v: tea | чай | Tea or coffee?
-v: money | гроші | How much money?
+v: money | гроші | I need money.
 v: price | ціна | The price is ten euros.
 v: hundred | сто | It’s a hundred hryvnias.
 v: shopping | покупки | I like shopping.
@@ -489,7 +489,7 @@ v: excuse me | перепрошую (щоб звернутися) | Excuse me, h
 v: sorry | вибач, вибачте | Sorry, I’m late.
 v: open | відчинений | The shop is open.
 v: closed | зачинений | The shop is closed.
-d: Taras | Good morning! Can I have a tea, please? | Доброго ранку! Можна чай, будь ласка?
+d: Taras | Good morning! Can I have a cup of tea, please? | Доброго ранку! Можна чашку чаю, будь ласка?
 d: Seller | Of course. Is that all? | Звісно. Це все?
 d: Taras | How much is this cake? | Скільки коштує це тістечко?
 d: Seller | It’s forty-five hryvnias. | Сорок п’ять гривень.
@@ -499,8 +499,8 @@ d: Taras | Thank you. Goodbye! | Дякую. До побачення!
 mc: 40 = | fourty | forty* | fourteen // Four має літеру u, а forty її не має.
 mc: How much ___ these books? | is | are*
 mc: Подаєш комусь каву. Що скажеш? | Please. | Here you are.* | Excuse me.
-mc: Хочеш звернутися до незнайомої людини: | Excuse me!* | Sorry you! | Here you are!
-gap: Can I ___ a coffee, please? | have
+mc: Хочеш звернутися до незнайомої людини: | Excuse me!* | Please! | Here you are!
+gap: Can I ___ a coffee, please? | have / get
 gap: 35 = thirty-___ | five
 gap: How ___ is it? – Ten euros. | much
 lis: thirty | thirteen | thirty*
