@@ -13,6 +13,7 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 | `rodyna` | Нова віра, та сама родина / New faith, same family: calm replies for a new believer's relatives (draft) |
 | `nedilia` | Моя перша неділя / My first Sunday: what happens in an evangelical church, and signs of a healthy or harmful one (draft) |
 | `udvoh` | Удвох над Біблією / Two people, one Bible: twelve meetings alongside the lessons of `growing`; the ticks stay in the reader's own browser (draft) |
+| `arminianism` | Непомітні небезпеки армініанства у служінні / The subtle dangers of Arminianism in ministry: seven dangers, the Arminian answers, faults of the Reformed, questions for a team (draft). Not linked from any page and marked `noindex` until Edison decides otherwise; then take the `robots` line out, add doors, and run `tools/sitemap.py`. Quotes NASB 1995 and Ohienko: keep the notice |
 | `istoria` | Моя історія / My story: a tool for writing a short testimony. It must never save or send what people write (draft) |
 | `workbook` | Як читати уривок Біблії, a workbook that teaches the six study steps of `growing` on three passages, with a blank sheet and a print version |
 | `english` | English course for Ukrainian speakers |
