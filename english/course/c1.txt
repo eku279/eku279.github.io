@@ -35,7 +35,7 @@ v: unprecedented | безпрецедентний | It was an unprecedented cris
 v: grandeur | велич, пишнота | We admired the grandeur of the mountains.
 d: Critic | Your first novel begins, “Never had there been such a winter.” Why? | Ваш перший роман починається словами «Never had there been such a winter». Чому?
 d: Novelist | Because it sounds like snow falling on an empty street. | Бо це звучить як сніг, що падає на порожню вулицю.
-d: Critic | Not only did it win a prize, but it also sold a million copies. | Він не лише здобув премію, а й розійшовся мільйоном примірників.
+d: Critic | Not only did it win a prize, but it also sold a million copies. | Він не лише здобув премію, а й розійшовся мільйонним накладом.
 d: Novelist | Little did I know that my editor had wanted to cut that line. | Я й гадки не мала, що редактор хотів викреслити той рядок.
 d: Critic | When did you find out? | Коли ви дізналися?
 d: Novelist | Only when he retired did he confess. | Лише вийшовши на пенсію, він зізнався.
@@ -44,9 +44,9 @@ mc: Not until the next day ___ what had happened. | did we learn* | we learned |
 mc: No sooner had she sat down ___ the bell rang. | than* | when | then
 mc: ___ the noise that nobody could sleep. | Such was* | So was | Such did
 mc: Only after the war ___. | did they return* | they returned | returned they did
-gap: Under no circumstances ___ you sign it without reading. (слід) | should
+gap: Under no circumstances ___ you sign it without reading. (слід) | should / must
 gap: Little ___ she know that we were planning a party. | did
-gap: Hardly had he spoken ___ the lights went out. | when
+gap: Hardly had he spoken ___ the lights went out. | when / before
 ord: Never have I heard such beautiful singing | Ніколи я не чув такого гарного співу
 ord: Not only did he apologize but he also paid | Він не лише вибачився, а й заплатив
 
@@ -100,7 +100,7 @@ gap: ___ happened was that we missed the turn. | What
 gap: ___ she did was smile. (лише те, що) | All
 gap: Gone ___ the days when bread cost a cent. | are
 ord: What surprised me was how calm she was | Мене здивувало, яка вона була спокійна
-ord: Tired though she was she kept working | Хоч яка була втомлена, вона працювала далі
+ord: Tired though she was she kept working / She kept working tired though she was | Хоч яка була втомлена, вона працювала далі
 
 == Emphatic do, own, very | Підсилення: do, own, very
 goal: Підкреслиш, заперечиш чи потвердиш одним маленьким словом.
@@ -147,9 +147,9 @@ mc: He says I didn’t call, but I ___. | did call* | do called | did called
 mc: I have no idea ___. | whatsoever* | whosoever | at least
 mc: This is the ___ place where we first met. | very* | much | own
 mc: ___ have some more cake! | Do* | Does | Did
-gap: The president ___ opened the hospital. (особисто, він) | himself
+gap: The president ___ opened the hospital. (особисто, він) | himself / personally
 gap: Not a ___ mistake! Well done! (жодної) | single
-gap: She built the house with her ___ hands. | own
+gap: She built the house with her ___ hands. | own / bare
 ord: What on earth are you doing here | Що ж ти тут таке робиш?
 ord: I do hope you will be able to come | Дуже сподіваюся, що ти зможеш прийти
 
@@ -201,18 +201,22 @@ mc: – Is the store open? – I ___. | think so* | think it | so think
 mc: – I can’t sing. – ___ | Neither can I.* | So can I. | Neither I can.
 mc: The population of Lviv is smaller than ___ of Kharkiv. | that* | those | one
 mc: – Will we be late? – I ___. | hope not* | don’t hope so | hope no
-gap: He told me to wait, and I did ___. | so
+gap: He told me to wait, and I did ___. (так і зробив, стисло й формально) | so
 gap: I’d love to help, but I’m not able ___. | to
 gap: The red shoes are nicer than the black ___. | ones
 ord: I would tell you if I knew / If I knew I would tell you | Я б сказав, якби знав
 ord: She has never been there and neither have I | Вона там ніколи не була, і я теж
 
 --- wrap
-read: He made himself nothing | Він применшив Себе Самого
+read: He made himself nothing | Він умалив Самого Себе
 r: Philippi was a proud Roman colony. Rank was everything there: citizens carved their titles in stone, one honor on top of another, so that no passerby could fail to be impressed. To the small church in this city Paul wrote from prison, and what worried him was not persecution but competition. Among those who followed Christ, too, the race for status had begun.
 r: His answer is a poem that runs in the opposite direction. Though he was in very nature God, Christ did not cling to his position. Down he came, step by step: from glory to a human body, from a human body to the life of a servant, from the life of a servant to death, and not just any death. Death on a cross, no less, a punishment so shameful that Roman citizens were spared it. Never had a career gone so steeply downhill.
 r: Only then does the poem turn. “Therefore God exalted him to the highest place.” The very name that had been written above a condemned man is now the name at which every knee will bow, in heaven and on earth and under the earth. Not a single tongue will be silent.
 r: Little did the proud citizens of Philippi suspect that in a house nearby a handful of people, slaves and merchants among them, were learning a new kind of ambition. “Have the same mind,” Paul told them, “as Christ Jesus.” What he asked for was not self-hatred. It was freedom: the freedom of those who no longer need to be looked at.
+v: carve | вирізьбити | They carved his name in stone.
+v: passerby | перехожий | A passerby helped us.
+v: glory | слава, велич | Glory to God!
+v: knee | коліно | My knee hurts.
 v: rank | ранг, звання | He holds a high rank in the army.
 v: status | статус, становище | They compete for status.
 v: persecution | переслідування | They fled from persecution.
@@ -272,13 +276,13 @@ d: Member | I second that. It’s essential that everyone be there. | Підтр
 d: Chair | Mr. Koval insists that he was never told. | Пан Коваль запевняє, що йому не сказали.
 d: Member | Then I suggest that he check his spam folder. | Тоді пропоную йому перевірити спам.
 d: Chair | Be that as it may, we need his vote. | Хай там як, нам потрібен його голос.
-d: Member | Come what may, I’ll drive to his house and get him. | Хоч би що, я поїду до нього й привезу.
+d: Member | Come what may, I’ll drive to his house and get him. | Хоч би що сталося, я поїду до нього й привезу.
 mc: The judge ordered that he ___ released. | be* | is | was being
 mc: I recommend that she ___ a lawyer. | see* | sees | saw
 mc: It is crucial that the door ___ open. | not be left* | isn’t left be | doesn’t left
 mc: She insists that she ___ him yesterday. (факт) | saw* | see | sees
-gap: They demanded that he ___ (resign). | resign
-gap: It’s vital that every child ___ (have) enough to eat. | have
+gap: They demanded that he ___ (resign). | resign / should resign
+gap: It’s vital that every child ___ (have) enough to eat. | have / should have
 gap: ___ what may, I’ll keep my promise. | Come
 ord: I suggest that he not drive tonight | Раджу йому не сідати сьогодні за кермо
 ord: It is essential that she be told the truth | Дуже важливо, щоб їй сказали правду
@@ -331,11 +335,11 @@ mc: She’s practiced for months. She’s ___ do well. | bound to* | bound | bin
 mc: You’d better ___ late again. | not be* | not to be | don’t be
 mc: Офіційний план: The queen ___ open the new bridge. | is to* | had better | dares
 mc: The engine ___ start! | won’t* | mustn’t | isn’t to
-gap: It’s highly ___ that he’ll agree. (малоймовірно) | unlikely
+gap: It’s highly ___ that he’ll agree. (малоймовірно) | unlikely / improbable
 gap: You may ___ be right. (цілком) | well
 gap: You are ___ to a full refund. (маєте право) | entitled
 ord: You had better tell her the truth | Краще скажи їй правду
-ord: There is bound to be a mistake somewhere | Десь тут неодмінно є помилка
+ord: There is bound to be a mistake somewhere / Somewhere there is bound to be a mistake | Десь тут неодмінно є помилка
 
 == Perfect and passive -ing and to forms | Перфектні й пасивні форми -ing і to
 goal: Покажеш без зайвих слів, що дія була раніше або спрямована на підмет.
@@ -435,15 +439,15 @@ mc: Were it ___ for my sister, I would have given up. | not* | no | n’t
 mc: Had I ___ the letter, I would never have believed it. | not read* | didn’t read | no read
 gap: ___ she to resign, who would replace her? | Were
 gap: Had it not ___ for the doctor, he would have died. | been
-gap: ___ your support, we would have failed. (без) | Without
-ord: Had I known I would have called you | Якби я знав, я б тобі подзвонив
-ord: Should you need anything please let me know | Якщо вам щось знадобиться, дайте мені знати
+gap: ___ your support, we would have failed. (без) | Without / But for
+ord: Had I known I would have called you / I would have called you had I known | Якби я знав, я б тобі подзвонив
+ord: Should you need anything please let me know / Please let me know should you need anything | Якщо вам щось знадобиться, дайте мені знати
 
 --- wrap
 read: The wisdom of a king | Мудрість царя
 r: Two women stood before the young King Solomon, and there were no witnesses. They shared a house, the first explained, and each had recently given birth to a son. One night the other woman’s baby died. “She got up while I was asleep, took my son from my side and put her dead child in his place. Had I not looked closely in the morning light, I would never have known.” “No!” cried the other. “The living one is mine!” And so they argued on, each insisting that the child was hers.
 r: A lesser judge might well have sent them both away. Solomon asked that a sword be brought. “Cut the living child in two,” he ordered, “and give half to each.”
-r: The king’s command was bound to shock, and it was meant to. It forced into the open what no questioning could have revealed. The true mother, her heart burning for her son, cried out: “Please, my lord, give her the child! Don’t kill him!” She would rather lose him than see him harmed. The other said coldly, “Neither of us shall have him. Cut him in two.”
+r: The king’s command was bound to shock, and it was meant to. It forced into the open what no questioning could have revealed. The true mother, her heart burning for her son, cried out: “Please, my lord, give her the child! Don’t kill him!” She would rather lose him than see him harmed. But the other said, “Neither of us shall have him. Cut him in two.”
 r: “Give the first woman the living baby,” said Solomon. “Do not kill him. She is his mother.”
 r: All Israel is said to have been in awe of the king, having seen that God’s wisdom was in him. Yet a greater than Solomon was still to come: one who, rather than demand the sword for the guilty, would himself be pierced in their place.
 v: wisdom | мудрість | Wisdom comes with age.
@@ -453,7 +457,6 @@ v: in awe of | у благоговінні перед | The crowd was in awe of 
 v: pierce | пронизати | A soldier pierced his side.
 v: harm | шкодити; шкода | I don’t want to harm you.
 v: give birth to | народити | She gave birth to twins.
-v: coldly | холодно | “No,” she said coldly.
 v: the guilty | винні | The guilty were punished.
 verse: I Kings 3:26
 mc: Why was the case so difficult? | There were no witnesses.* | The king was old. | Both babies had died.
@@ -506,14 +509,14 @@ d: Supervisor | Who broke it? | Хто його розбив?
 d: Student | The sentence doesn’t say. | У реченні не сказано.
 d: Supervisor | Why not? | Чому?
 d: Student | Because I wrote the sentence. And I broke the window. | Бо речення писав я. І вікно розбив теж я.
-d: Supervisor | Then nominalization has done its job. | Тоді номіналізація своє зробила.
+d: Supervisor | Then nominalization has done its job. | Тоді номіналізація зробила свою справу.
 mc: The company expanded rapidly. This ___ required new staff. | expansion* | expand | expanding of
 mc: Найясніше: | The council investigated the fire.* | The council conducted the performance of an investigation. | An investigation of the fire’s occurrence was carried out by the council.
 mc: Her sudden ___ worried everyone. | disappearance* | disappear | disappeared
 mc: The plural of “analysis” is ___. | analyses* | analysises | analysis
 gap: Their ___ (refuse) to negotiate prolonged the strike. | refusal
 gap: There was a sharp ___ (grow) in sales. | growth
-gap: His ___ (fail) taught him patience. | failure
+gap: His ___ (fail) taught him patience. | failure / failures
 ord: The failure of the talks came as no surprise | Провал переговорів нікого не здивував
 ord: His refusal to answer spoke for itself | Його відмова відповідати промовляла сама за себе
 
@@ -672,6 +675,9 @@ r: Few books of the ancient world open with so carefully balanced a sentence as 
 r: “Many,” he begins, “have undertaken to compile an account of the events fulfilled among us.” He does not dismiss their work; he builds on it. His sources are named by category: “those who from the beginning were eyewitnesses and servants of the word.” Next comes the claim to thorough investigation (“having carefully followed everything from the first”), and then the purpose: “so that you may know the certainty of the things you have been taught.”
 r: It is worth noticing what Luke does not say. There is no hedging about the events themselves. He writes “certainty,” not “probability.” Nor, on the other hand, does he pretend to have been present. A historian who admits what he did not see is arguably more trustworthy than one who claims to have seen everything.
 r: Then, with the very next sentence, the style changes completely. The polished Greek gives way to the plain, biblical rhythm of an old priest, a childless wife, and a prayer that seemed to have gone unanswered. The careful researcher steps back. What follows, he implies, is not his achievement; it is news.
+v: fulfill | здійснити, сповнити | God fulfilled his promise.
+v: dismiss | відкинути; звільнити | Don’t dismiss my idea.
+v: achievement | досягнення | It’s a great achievement.
 v: account | розповідь, опис; рахунок | He gave an account of the journey.
 v: physician | лікар | Luke was a physician.
 v: eyewitness | очевидець | She was an eyewitness to the crash.
@@ -743,9 +749,9 @@ mc: They finally ___ an agreement. | reached* | arrived | made up
 mc: She was ___ disappointed. | bitterly* | highly | heavily
 mc: Don’t wake him. He’s ___ asleep. | fast* | quick | strong
 gap: Please ___ in mind that shops close early. | bear / keep
-gap: We need to ___ a decision by Friday. (дійти) | reach / make
-gap: The new evidence ___ light on the case. (пролили) | shed
-ord: I caught a glimpse of her in the crowd | Я побачив її мигцем у натовпі
+gap: We need to ___ a decision by Friday. (дійти) | reach / make / come to
+gap: The new evidence ___ light on the case. (пролили) | shed / cast / threw
+ord: I caught a glimpse of her in the crowd / In the crowd I caught a glimpse of her | Я побачив її мигцем у натовпі
 ord: This raises an interesting question | Це порушує цікаве питання
 
 == Near synonyms: slim, thin, skinny | Близькі синоніми: slim, thin, skinny
@@ -763,6 +769,7 @@ goal: Вибереш серед майже однакових слів саме 
 | *glance* | кинути погляд |
 | *glare* | дивитися гнівно |
 | *peer* | вдивлятися |
+Так само з ходьбою:
 | Дієслова ходьби | Відтінок |
 | *stroll* | прогулюватися |
 | *stride* | крокувати широко |
@@ -776,7 +783,7 @@ goal: Вибереш серед майже однакових слів саме 
 x You look skinny in that dress! (комплімент) | You look slim in that dress! | Skinny радше критика.
 x very freezing | absolutely freezing / very cold | Крайні слова з very не поєднуємо.
 x a high man | a tall man | Про людей і дерева tall, про гори й стіни high.
-say: Сильні прикметники самі просять наголосу: *I’m FReezing! It was HUGE!* Голос робить те, що українською робить «страшенно».
+say: Сильні прикметники самі просять наголосу: *I’m FREEzing! It was HUGE!* Голос робить те, що українською робить «страшенно».
 v: slim | стрункий | She’s tall and slim.
 v: skinny | худющий | He was a skinny kid.
 v: gaze | довго дивитися, милуватися | They gazed at the stars.
@@ -803,8 +810,8 @@ mc: The baby was asleep, so I ___ out of the room. | tiptoed* | strode | stagger
 mc: It was ___ freezing. | absolutely* | very | a bit of
 mc: Похвала фігурі: | slim* | skinny | bony
 mc: They sat by the sea and ___ at the sunset. | gazed* | glared | peered angrily
-gap: a ___ building (високий) | tall
-gap: He hurt his foot, and now he’s ___ (кульгає). | limping
+gap: a ___ building (високий) | tall / high
+gap: He hurt his foot, and now he’s ___ (кульгає). | limping / hobbling
 gap: She just ___ at the headline and turned the page. (кинула погляд) | glanced
 ord: We strolled along the river after dinner / After dinner we strolled along the river | Після вечері ми прогулялися вздовж річки
 ord: I was absolutely furious with him | Я був просто розлючений на нього
@@ -854,9 +861,9 @@ mc: Похвала людині, яка не марнує грошей: | thrift
 mc: He’s ___ for his cruelty. | notorious* | renowned | celebrated
 mc: “We had to let him go” = | We fired him.* | He escaped. | He went on vacation.
 mc: Осудливе слово: | nosy* | curious | interested
-gap: positive: determined; negative: ___ (упертий) | stubborn
-gap: positive: confident; negative: ___ (пихатий) | arrogant
-gap: A polite word for “die” is “pass ___.” | away
+gap: positive: determined; negative: ___ (упертий) | stubborn / obstinate
+gap: positive: confident; negative: ___ (пихатий) | arrogant / conceited / haughty
+gap: A polite word for “die” is “pass ___.” | away / on
 ord: The word has a slightly negative connotation | Це слово має трохи негативне забарвлення
 ord: He is not stubborn but determined | Він не впертий, а рішучий
 
@@ -926,6 +933,7 @@ r: Hardly any poem has been translated into English as often as the twenty-third
 r: Take the verb that most English Bibles render “follow” in the final verse: “Surely goodness and mercy shall follow me all the days of my life.” In English, to follow is a mild activity; ducklings follow. The Hebrew *radaph* is far stronger. Elsewhere it is regularly used of armies and enemies: to pursue, to chase, to hunt down. David, who knew what it was to be pursued, picks up the vocabulary of his worst years and hands it over to God’s kindness. It is goodness that is hot on his heels.
 r: Or consider the word translated “mercy.” *Hesed* has no real equivalent. “Loving-kindness” (a word invented by a sixteenth-century translator, Miles Coverdale), “steadfast love,” “loving devotion”: each sheds light on one side of it. It is the loyalty of someone who has made a promise and would sooner die than break it.
 r: There is one more pair to weigh. “You prepare a table before me in the presence of my enemies.” Not after they have gone, but while they are still glaring. The psalm offers peace, though not always quiet. And it ends neither in the green pastures nor in the valley, but at home: “I will dwell in the house of the Lord forever.”
+v: presence | присутність | I felt God’s presence.
 v: render | передати, перекласти | How would you render this line?
 v: pursue | переслідувати; прагнути | The soldiers pursued them.
 v: chase | гнатися | The dog chased the cat.
@@ -942,7 +950,7 @@ mc: Where else is the Hebrew verb “radaph” used, according to the text? | of
 mc: Who first used the word “loving-kindness”? | Miles Coverdale* | David | King James
 mc: “Peace, though not always quiet” means that ___. | God gives peace even while enemies are near* | the psalm is noisy | David lived in a city
 write: Візьми одне українське слово, яке важко перекласти (наприклад, «затишок», «тужити», «свій»), і поясни його англомовному читачеві: словникове значення, відтінки, з чим сполучується, приклад із життя. 200–230 слів.
-model: Every language has a word it keeps in the kitchen, and in Ukrainian it is *zatyshok*. Dictionaries render it as “coziness” or “comfort,” and both are more or less right. Neither is good enough. “Comfort” can be bought: a comfortable hotel, a comfortable shoe. “Cozy” is what real estate agents say about an apartment in which you cannot stretch out your arms. *Zatyshok* is related to *tysha*, silence, and to a verb meaning “to grow calm.” Its oldest sense, still alive in weather forecasts and among fishermen, is a sheltered place where the wind does not reach. A bay can have it. So can a sentence, or a person. You do not say that a room is *zatyshok*; you say that someone has created it, usually with very little: a lamp instead of the ceiling light, a tablecloth, bread. In the winter of blackouts, my neighbor used to carry a single candle down to the shelter and put it on an upturned bucket. There were forty of us, two dogs and a baby. The wind outside was not a figure of speech. Nobody would have called that basement comfortable. But when she had lit the candle and moved over to make room on the bench, an old man took off his hat and said, to no one in particular, “Well, there it is. *Zatyshok*.” I have never found a better definition.
+model: Every language has a word it keeps in the kitchen, and in Ukrainian it is *zatyshok*. Dictionaries render it as “coziness” or “comfort,” and both are more or less right. Neither is good enough. “Comfort” can be bought: a comfortable hotel, a comfortable shoe. “Cozy” is what real estate agents say about an apartment in which you cannot stretch out your arms. *Zatyshok* is related to *tysha*, silence, and to a verb meaning “to grow calm.” Its oldest sense, still alive in weather forecasts and among fishermen, is a sheltered place where the wind does not reach. A bay can have it. So can a sentence, or a person. You do not say that a room is *zatyshok*; you say that someone has created it, with very little: a lamp instead of the ceiling light, a tablecloth, bread. In the winter of blackouts, my neighbor used to carry a single candle down to the shelter and put it on an upturned bucket. There were forty of us, two dogs and a baby. The wind outside was not a figure of speech. Nobody would have called that basement comfortable. But when she had lit the candle and moved over to make room on the bench, an old man took off his hat and said, to no one in particular, “Well, there it is. *Zatyshok*.” I have never found a better definition.
 culture: Goody two-shoes | Так іронічно звуть надто правильну людину. Вислів із дитячої книжки 1765 року про бідну дівчинку, яка нарешті отримала пару черевиків. Колись це була похвала, тепер *Don’t be such a goody two-shoes* — насмішка. Забарвлення слів із часом змінюється.
 idiom: a wolf in sheep’s clothing | вовк в овечій шкурі | Be careful. He’s a wolf in sheep’s clothing.
 idiom: through thick and thin | і в радості, і в біді | She stood by me through thick and thin.
@@ -994,7 +1002,7 @@ mc: Kobylianska argues ___ education sets women free. | that* | about | on that
 mc: Найкраще перефразування «Many people distrust banks»: | Distrust of banks is widespread.* | Many persons distrust banking houses. | People hate money.
 mc: Copying without naming the source is ___. | plagiarism* | a paraphrase | a quotation
 gap: In ___ words, the plan failed. (інакше кажучи) | other
-gap: The article ___ that sleep is essential. (зазначає) | states / notes / points out / says
+gap: The article ___ that sleep is essential. (зазначає) | states / notes / points out / says / mentions / reports / observes / argues / claims / asserts / maintains
 gap: Can you ___ up the main points in one sentence? | sum
 ord: The author argues that silence can be a form of speech | Автор доводить, що мовчання може бути формою мовлення
 ord: The report states that crime has fallen | У звіті зазначено, що злочинність зменшилася
@@ -1045,7 +1053,7 @@ mc: Критика: | The plot is far-fetched.* | The film is gripping. | It’s
 mc: I would recommend it ___ anyone who loves the sea. | to* | for to | at
 gap: A film that makes you think is thought-___. | provoking
 gap: The ending left me ___. (не зачепила) | cold
-gap: Despite a slow ___, the novel is worth reading. | start / beginning
+gap: Despite a slow ___, the novel is worth reading. | start / beginning / opening
 ord: The ending is predictable but moving | Кінцівка передбачувана, але зворушлива
 ord: The characters are far more interesting than the plot | Персонажі значно цікавіші за сюжет
 
@@ -1099,7 +1107,7 @@ gap: We’d be ___ to wait another week. (готові) | willing / prepared / r
 gap: Just to ___, we’ve agreed on 520. (підтвердити) | confirm
 gap: With all due ___, I see it differently. | respect
 ord: Would you be willing to meet us halfway | Чи готові ви піти нам назустріч?
-ord: We could accept that provided you pay in advance | Ми могли б погодитися за умови, що ви заплатите наперед
+ord: We could accept that provided you pay in advance / Provided you pay in advance we could accept that | Ми могли б погодитися за умови, що ви заплатите наперед
 
 == Chairing a meeting | Ведемо нараду
 goal: Проведеш нараду вчасно, даси слово всім і закінчиш чіткими рішеннями.
@@ -1152,7 +1160,7 @@ mc: “Any abstentions?” питає про тих, хто ___. | утрима�
 gap: ___ those in favor? | All
 gap: I’m conscious ___ the time, so let’s wrap up. | of
 gap: Everyone voted yes. The decision was ___. | unanimous
-ord: Let us hear from someone who has not spoken yet | Послухаймо того, хто ще не говорив
+ord: Let us hear from someone who has not spoken yet / Let us hear from someone who has not yet spoken | Послухаймо того, хто ще не говорив
 ord: Could we come back to that later | Можна повернутися до цього пізніше?
 
 --- wrap
@@ -1161,6 +1169,8 @@ r: The question before the assembly in Jerusalem, around the year 49, could hard
 r: The minutes of that meeting, as summarized in Acts 15, make instructive reading. First, everyone was heard: there was “much discussion.” Then Peter took the floor. He did not argue from theory but from what he had witnessed: God had given these people his Spirit, making no distinction. “Why, then, do you test God by placing on their necks a yoke that neither we nor our fathers have been able to bear? We believe it is through the grace of our Lord Jesus that we are saved, just as they are.”
 r: The whole assembly fell silent. Paul and Barnabas reported on what God had done. Finally James, who appears to have been chairing the meeting, drew the threads together. He quoted the prophets, stated the principle, and proposed a resolution: “We should not make it difficult for the Gentiles who are turning to God.”
 r: On the heart of the matter there was no compromise: grace, and nothing added to it. The new believers were told to keep away from sexual immorality and, in matters of food that might wound Jewish consciences, to show consideration. The decision was put in writing, and trusted men were assigned to deliver it in person. When the letter was read aloud in Antioch, the people were glad. Not every meeting ends that way.
+v: circumcise | обрізати | They were not circumcised.
+v: sexual immorality | розпуста | The letter warns against sexual immorality.
 v: assembly | зібрання | The assembly fell silent.
 v: dispute | суперечка | The dispute was settled.
 v: settle | залагодити; оселитися | They settled the argument.
@@ -1228,9 +1238,9 @@ mc: У якій вимові не чути r у слові car? | південн
 mc: “Wee” in Scotland means ___. | small* | we | green
 mc: “Y’all” is typical of ___. | the southern United States* | London | Australia
 mc: The main goal of pronunciation practice is ___. | being clear* | having no accent | sounding like a king
-gap: How do you ___ this word? (вимовляти) | pronounce
+gap: How do you ___ this word? (вимовляти) | pronounce / say
 gap: She speaks ___ a slight Irish accent. | with
-gap: I couldn’t ___ his accent. Was he from Wales? | place
+gap: I couldn’t ___ his accent. Was he from Wales? | place / identify / recognize / pinpoint
 ord: I am still getting used to the accent | Я ще звикаю до цього акценту
 ord: Everyone speaks with some kind of accent | Кожен говорить з якимось акцентом
 
@@ -1274,7 +1284,7 @@ d: Neighbor | Lovely day! | Чудовий день!
 d: Danylo | It’s raining sideways. | Дощ іде боком.
 d: Neighbor | Refreshing, isn’t it? I see your fence has gone for a walk. | Освіжає, правда? Бачу, ваш паркан пішов погуляти.
 d: Danylo | It fell on my car. | Він упав на мою машину.
-d: Neighbor | Ah. That’s a bit of a nuisance. | А. Трохи незручно.
+d: Neighbor | Ah. That’s a bit of a nuisance. | А. Трохи прикро.
 d: Danylo | Are you pulling my leg, or do you always talk like this? | Ви з мене жартуєте чи завжди так говорите?
 d: Neighbor | I’m not entirely joking. I’ll get my coat and help you. | Не зовсім жартую. Візьму пальто й допоможу.
 mc: “Not bad at all” from a Brit usually means ___. | very good* | terrible | average
@@ -1331,9 +1341,9 @@ mc: The speaker ___; the listener ___. | implies … infers* | infers … implie
 mc: “Even Peter passed the exam” suggests that ___. | Peter was expected to fail* | Peter is the best | nobody passed
 mc: “When did you stop cheating?” presupposes that ___. | you used to cheat* | you never cheated | you will cheat
 mc: “He admitted that he had been there” suggests ___. | he hadn’t wanted to say so* | he was proud of it | he wasn’t there
-gap: What are you ___? Do you think I stole it? (натякаєш) | implying / suggesting
+gap: What are you ___? Do you think I stole it? (натякаєш) | implying / suggesting / insinuating
 gap: Read between the ___: she wants to leave. | lines
-gap: What can we ___ from these facts? (зробити висновок) | infer / conclude / deduce
+gap: What can we ___ from these facts? (зробити висновок) | infer / conclude / deduce / gather
 ord: What are you trying to imply | На що ти намагаєшся натякнути?
 ord: She was reluctant to answer my question | Вона неохоче відповідала на моє запитання
 
@@ -1348,6 +1358,7 @@ goal: Розпізнаєш образи, які прийшли зі стадіо
 | *touch base* | коротко зв’язатися | бейсбол |
 | *out of left field* | ні сіло ні впало | бейсбол |
 # З моря
+| Ідіома | Значення |
 | *all hands on deck* | усі до роботи |
 | *learn the ropes* | увійти в курс справи |
 | *in deep water* | у халепі |
@@ -1355,6 +1366,7 @@ goal: Розпізнаєш образи, які прийшли зі стадіо
 | *to run a tight ship* | тримати лад |
 | *in the same boat* | в однаковому становищі |
 # Зі сцени
+| Ідіома | Значення |
 | *break a leg!* | ні пуху ні пера! |
 | *steal the show* | затьмарити всіх |
 | *behind the scenes* | за лаштунками |
@@ -1402,6 +1414,9 @@ r: So the Lord sent Nathan, and Nathan told a story. There were two men in a cer
 r: David, once a shepherd himself, burned with anger. He missed the subtext entirely. “As surely as the Lord lives, the man who did this deserves to die! He must pay for that lamb four times over, because he had no pity.”
 r: Two words in Hebrew, four in English: “You are the man.”
 r: He could have thrown the prophet in prison. Instead he said, “I have sinned against the Lord.” Judgment was not Nathan’s last word, though: once David had confessed, he also brought the news David least deserved: “The Lord has taken away your sin.” What a king could not infer, he had to be told; and what no king could earn, he was given.
+v: pregnant | вагітна | She’s pregnant with twins.
+v: ewe lamb | овечка, ягничка | He had one little ewe lamb.
+v: judgment | суд, вирок | Judgment belongs to God.
 v: decent | пристойний, порядний | He’s a decent man.
 v: chilling | моторошний | It was a chilling silence.
 v: flock | отара; зграя | The flock followed the shepherd.
@@ -1523,7 +1538,7 @@ mc: A flat “Thank you” may sound ___. | cold* | excited | surprised
 mc: У списку голос піднімаємо: | на всіх пунктах, крім останнього* | лише на останньому | ніде
 gap: He speaks in a ___ voice, and everyone falls asleep. (монотонний) | monotonous / monotone
 gap: I don’t like your ___ of voice. | tone
-gap: Your voice can ___ warmth even without words. (передати) | convey
+gap: Your voice can ___ warmth even without words. (передати) | convey / express / communicate
 ord: It is not what you said but how you said it | Річ не в тому, що ти сказав, а в тому, як
 ord: Her tone of voice conveyed genuine sympathy | Тон її голосу передавав щире співчуття
 
@@ -1574,7 +1589,7 @@ mc: The last line of a joke is the ___. | punchline* | headline | deadline
 mc: “Show, don’t tell”: | Her hands were shaking.* | She was nervous. | She felt fear.
 mc: To make a long story ___, we got married. | short* | shortly | brief
 gap: We took the wrong train and ended ___ in Poland. | up
-gap: You won’t ___ what happened to me yesterday! | believe
+gap: You won’t ___ what happened to me yesterday! | believe / guess
 gap: ___, back at the house, the soup was burning. (тим часом) | Meanwhile
 ord: You will never guess who was sitting there | Ти нізащо не вгадаєш, хто там сидів
 ord: We ended up sleeping at the station | Зрештою ми ночували на вокзалі
@@ -1630,7 +1645,7 @@ mc: “Either we ban all cars or we all die” is ___. | a false dilemma* | a st
 mc: ___, it’s expensive. Even so, it’s worth it. | Granted* | Given that | Grant
 mc: To steel-man an argument means to ___. | present it in its strongest form* | attack the speaker | ignore it
 gap: The ___ of proof is on the one who makes the claim. | burden
-gap: The argument is ___: it relies on one example. (хибний, з вадою) | flawed
+gap: The argument is ___: it relies on one example. (хибний, з вадою) | flawed / faulty
 gap: It’s risky. ___ so, I think we should try. | Even
 ord: Our case rests on three main points | Наша позиція спирається на три головні тези
 ord: The evidence points in the opposite direction | Докази вказують у протилежний бік
@@ -1641,7 +1656,10 @@ r: It was, by any standard, an uneven debate. On one side sat King Agrippa and h
 r: “You have permission to speak for yourself,” said Agrippa. Paul stretched out his hand. He began with a courtesy that was also a fact: he counted himself fortunate, he said, to make his defense before someone so familiar with Jewish customs. Then, instead of listing arguments, he told a story. Mind you, it was a story with a structure: what he had been, whom he had met, what had changed. “At midday, O king, I saw on the road a light from heaven, brighter than the sun…”
 r: When he reached the resurrection, Festus could contain himself no longer. “You are out of your mind, Paul! Your great learning is driving you insane!” A lesser speaker might have answered the insult. Paul answered the claim: “I am not insane, most excellent Festus. What I am saying is true and reasonable. These things were not done in a corner.” Then, turning his back on the interruption, as it were, he put a question to the one person in the room who could not dodge it. “King Agrippa, do you believe the prophets? I know you do.”
 r: The hall must have held its breath. “In so short a time,” said Agrippa, “do you mean to persuade me to become a Christian?” Whether he was joking, or hiding behind a joke, we cannot tell; the Greek allows for both.
-r: “Short time or long,” Paul replied, “I pray to God that not only you but all who are listening to me today may become what I am.” And then, with a glance at his wrists and perfect timing: “except for these chains.”
+r: “Short time or long,” Paul replied, “I pray to God that not only you but all who are listening to me today may become what I am.” And then, with perfect timing: “except for these chains.”
+v: courtesy | чемність, ґречність | He began with a courtesy.
+v: midday | полудень | We met at midday.
+v: contain yourself | стриматися | I couldn’t contain myself.
 v: pomp | пишнота | They entered with great pomp.
 v: governor | намісник, губернатор | The governor listened in silence.
 v: defense | захист | He spoke in his own defense.
