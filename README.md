@@ -7,6 +7,7 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 | `today` | Слово на сьогодні, a passage from John and prayers for each day |
 | `pytannia` | Розмова на кухні, honest questions that keep people from believing, linked to the lessons. Ukrainian, English and a Chinese set for students (`#zh`) |
 | `growing` | Рости у Христі, 12 short lessons |
+| `workbook` | Як читати уривок Біблії, a workbook that teaches the six study steps of `growing` on three passages, with a blank sheet and a print version |
 | `english` | English course for Ukrainian speakers |
 | `chinese` | Chinese course in Ukrainian and English (draft; more levels are being added) |
 | `koly` | Коли болить, help for grief and hard times |

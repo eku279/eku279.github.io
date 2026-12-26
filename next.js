@@ -14,6 +14,7 @@ const NAME = {
   bible: ['/bible/', 'Знайти за уривком Біблії', 'Find by Bible passage'],
   today: ['/today/', 'Слово на сьогодні', 'Today’s reading'],
   growing: ['/growing/', 'Рости у Христі', 'Growing in Christ'],
+  workbook: ['/workbook/', 'Як читати уривок Біблії', 'How to read a Bible passage'],
   pytannia: ['/pytannia/', 'Розмова на кухні', 'Kitchen Talk', '餐桌上的真心话'],
   koly: ['/koly/', 'Коли болить', 'When it hurts'],
   library: ['', 'Реформатська бібліотека', 'Reformed Library'],
@@ -31,6 +32,7 @@ const NAME = {
 const NEXT = {
   today: [['pytannia', ...ASK], ['library', 'Усі відео на Євангеліє від Івана', 'All videos and episodes on the Gospel of John', '', lib('book=43')], ['bible', ...FIND], ['koly', 'Якщо зараз важко: прості поради й слова, які можна сказати Богові', 'If life is hard right now: simple advice and words to pray, in Ukrainian']],
   growing: [['today', ...JOHN], ['bible', ...FIND], ['koly', 'Якщо зараз важко: прості поради й слова, які можна сказати Богові', 'If life is hard right now: simple advice and words to pray, in Ukrainian'], ['church', 'Готові запити до ШІ, якщо ти ведеш групу або навчаєш інших', 'Ready-made AI prompts if you lead a group or teach others']],
+  workbook: [['growing', '12 коротких уроків для тих, хто щойно повірив', '12 short lessons for new believers'], ['today', ...JOHN], ['bible', ...FIND]],
   pytannia: [['bible', ...FIND], ['library', 'Відео про те, хто такий Ісус', 'Videos on who Jesus is', '', lib('topic=christ')], ['catechism', 'Короткі відповіді про основи віри', 'Short answers about the basics of the faith'], ['students', '', '', '签证、住房、安全和学习'], ['glossary', '', '', '四百个教会常用词，中文、英文、乌克兰文对照']],
   koly: [ // Ukrainian only
     ['pytannia', 'Якщо Бог є, чому йде війна? Ще 11 чесних запитань', '', '', '/pytannia/#war'], ['library', 'Відео про страждання', '', '', lib('topic=suffering')], ['dokazy', 'Якщо війна пошкодила чи забрала дім', 'If the war damaged or took your home'], ['rezume', 'Якщо потрібна робота', 'If you need work']],
