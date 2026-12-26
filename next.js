@@ -27,6 +27,7 @@ const NAME = {
   rezume: ['/rezume/', 'Резюме разом', 'A résumé, together'],
   dokazy: ['/dokazy/', 'Папка доказів', 'Evidence folder'],
   dopomoha: ['/dopomoha/', 'Яка допомога мені належить?', 'What help am I entitled to?'],
+  dorosle: ['/dorosle/', 'Доросле життя', 'Adult life'],
   students: ['/odesa/', '', '', '敖德萨音乐留学生指南'],
 };
 /* page: [where, Ukrainian, English, Chinese, another address]. A line shows only in the languages it has. */
@@ -42,9 +43,10 @@ const NEXT = {
   glossary: [['interpreter', ...SERMON], ['bible', ...FIND], ['growing', 'Короткі уроки, де пояснено 42 із цих слів', '42 of these words, explained inside short lessons', '', '/growing/#words'], ['chinese', 'Безкоштовний курс китайської', 'A free Chinese course'], ['pytannia', '', '', ASK[2]]],
   interpreter: [['bible', ...FIND], ['library', 'Відео на будь-який уривок Біблії українською та англійською', 'Videos on any Bible passage, in Ukrainian and English', '', lib('')], ['catechism', 'Основи віри українською та англійською', 'The basics of the faith in Ukrainian and English'], ['church', 'Готові запити до ШІ для уроку, вікторини чи оголошення', 'Ready-made AI prompts for a lesson, a quiz or an announcement']],
   bible: [['library', 'Відео на будь-який уривок Біблії українською та англійською', 'Videos on any Bible passage, in Ukrainian and English', '', lib('')], ['growing', '12 коротких уроків для тих, хто щойно повірив', '12 short lessons for new believers'], ['today', ...JOHN]],
+  dorosle: [['rezume', 'Допоможе скласти резюме й підготуватися до співбесіди', 'Helps you write a résumé and prepare for the interview'], ['dopomoha', 'Виплати й субсидії, якщо вдома не вистачає грошей', 'Payments and subsidies if your family is short of money'], ['koly', 'Якщо зараз важко: прості поради й слова, які можна сказати Богові', 'If life is hard right now: simple advice and words to pray, in Ukrainian'], ['english', 'Безкоштовний курс англійської від A0 до C2', 'A free English course, explained in Ukrainian']],
   library: [['bible', ...FIND], ['growing', '12 коротких уроків для тих, хто щойно повірив', '12 short lessons for new believers'], ['today', ...JOHN], ['pytannia', ...ASK]],
   books: [['today', ...JOHN], ['english', '', 'A free English course for Ukrainian speakers']],
-  english: [['today', 'Короткий уривок з Біблії на кожен день українською та англійською', ''], ['chinese', 'Безкоштовний курс китайської з поясненнями українською', ''], ['rezume', 'Допоможе скласти резюме й підготуватися до співбесіди', '']],
+  english: [['today', 'Короткий уривок з Біблії на кожен день українською та англійською', ''], ['chinese', 'Безкоштовний курс китайської з поясненнями українською', ''], ['rezume', 'Допоможе скласти резюме й підготуватися до співбесіди', ''], ['dorosle', 'Гроші, житло й перша робота: інструкція для студентів', '']],
   chinese: [['english', 'Безкоштовний курс англійської від A0 до C2', 'A free English course, explained in Ukrainian'], ['glossary', '400 церковних слів українською, англійською та китайською', '400 church words in English, Ukrainian and Chinese'], ['today', ...JOHN]],
 };
 const HEAD = { uk: 'Куди далі', en: 'Where to go next', zh: '接下来' }, AT = { uk: 0, en: 1, zh: 2 };

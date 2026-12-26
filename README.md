@@ -18,6 +18,7 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 | `rezume` | Résumé helper for job seekers |
 | `dokazy` | Evidence folder: claims to the Register of Damage for Ukraine (draft, not checked by a lawyer) |
 | `dopomoha` | What help am I entitled to: payments, subsidies and other help for people on low incomes (draft) |
+| `dorosle` | Adult life: a manual for Ukrainian university students, with a budget calculator, renting, first job, health and food (draft). Figures and ticks stay in the reader's own browser |
 | `books` | Bible picture books |
 | `odesa` | Guides to Odesa: for Chinese music students, for Ukrainians from other regions, and for English speakers from abroad |
 | `bible` | Find by Bible passage: everything on the site about a chapter |
