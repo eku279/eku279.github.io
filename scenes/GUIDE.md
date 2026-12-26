@@ -18,7 +18,7 @@ Check: `python3 tools/scenes.py <id>` and look at `/tmp/sheets/<id>.jpg`.
 ## The ideas
 | File | Picture |
 |---|---|
-| genesis | 15:5: a few goat-hair tents on a plain under a sky full of stars; stars brighten slowly, a tent flap moves, embers-free |
+| genesis | 15:5: a few goat-hair tents on a plain under a sky full of stars; stars brighten slowly, a tent flap moves |
 | exodus | 14:21-22: a dry path between two walls of sea water, far desert hills; the water breathes and glints |
 | leviticus | 23 and Exodus 27: the tabernacle's white linen hangings on posts at dawn, bronze basin; cloth sways, light on the water |
 | numbers | 13:23: a great cluster of grapes on a pole, pomegranates and figs, valley of Eshcol behind; the cluster swings |
@@ -50,7 +50,7 @@ Check: `python3 tools/scenes.py <id>` and look at `/tmp/sheets/<id>.jpg`.
 | obadiah | 1:3-4: the high red cliffs of Edom, an eagle circling its nest |
 | jonah | 1 and 2: the ship on a heavy sea (keep the look of the old still picture), the great fish passing below |
 | micah | 4:3-4: a plough on tilled earth, a vine and a fig tree beside a small house |
-| nahum | 1:7: a mountain stronghold, the mist clears around it |
+| nahum | 1:7: a fortified hill town of that time (flat roofs, a sloping stone wall, no castle), the mist clears around it |
 | habakkuk | 3:17-19: a deer on the heights at dawn, a bare fig tree |
 | zephaniah | 3:13: a flock lying down in an evening pasture, breathing, tall grass |
 | haggai | 1:8: timber coming down from the hills on an ox cart, stacked beams |
