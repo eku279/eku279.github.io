@@ -111,3 +111,8 @@ li[data-pct],a[data-pct]{position:relative}
 [data-pct]::before{left:auto;right:0}.after a[data-pct]{align-self:stretch;padding-right:60px}.unit li[data-pct]{padding-right:0}.unit li[data-pct] a{padding-right:52px}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{body{background:none;font-size:12pt}.top,.foot,.np,.say,.tools,.score,.btn{display:none!important}.sheet{border:0;max-width:none;padding:0}.sheet::before{display:none}}
+
+/* games.html: the colours of /games/play.css */
+.wg-pen{--wg-paper:var(--paper);--wg-ink:var(--ink);--wg-soft:var(--soft);--wg-line:var(--line);--wg-draw:var(--blue);--wg-red:var(--red);--wg-link:var(--blue);--wg-fill:var(--blue);--wg-on:light-dark(#fff,#0e1220);--wg-good:var(--good);--wg-bad:var(--red);--wg-stone:var(--paper);--wg-stone2:var(--wash);--wg-shade:var(--wash);--wg-word:var(--en);--wg-text:var(--ua);
+--wg-back:repeating-linear-gradient(45deg,var(--blue) 0 2px,var(--wash) 2px 9px);--wg-sky:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/24px 24px}
+@media(max-width:400px){.top{padding-inline:14px;gap:10px}.top nav{gap:14px}}

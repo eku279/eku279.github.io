@@ -277,4 +277,28 @@ if (deck && window.WORDS) {
   const h = location.hash.slice(1); if (h && [...deck.options].some(o => o.value === h)) deck.value = h;
   deck.onchange = reset; dir.onchange = next; find.oninput = show; reset();
 }
+
+// ---------- games: the script is /games/play.js, shared with the Chinese course ----------
+const gbox = $("#games");
+if (gbox && window.WordGames && window.WORDS) {
+  const levels = [...new Set(WORDS.map(w => w[4]))], units = id => id.includes("-") ? [id] : Object.keys(UNITS).filter(k => k.startsWith(id + "-"));
+  const sets = levels.flatMap(l => [{ id: l, name: `Рівень ${l.toUpperCase()}: усі слова`, group: `Рівень ${l.toUpperCase()}` }, ...units(l).map(k => ({ id: k, name: `${l.toUpperCase()}, розділ ${k.split("-")[1]}: ${UNITS[k]}`, group: `Рівень ${l.toUpperCase()}` }))]);
+  const words = id => WORDS.filter(w => (id.includes("-") ? w[4] + "-" + w[5] : w[4]) === id).map(w => ({ w: w[0], r: w[1], m: w[2] }));
+  const cut = s => s.replace(/[.?!]$/, "").split(" ").map((t, k) => k || KEEP.test(t) ? t : t[0].toLowerCase() + t.slice(1));
+  // start with the unit after the last finished lesson's level, or with the one named in the address
+  const last = Object.keys(S.done).filter(k => /^[abc]\d-u\d+$/.test(k)).map(k => k.replace("-u", "-")).filter(k => UNITS[k]).sort().pop();
+  let game;
+  const open = () => {
+    if (game) game.stop();
+    game = WordGames(gbox, {
+      lang: "en", ui: "uk", sets, start: [location.hash.slice(1), last, S.place && S.place + "-1", "a0-1"].find(x => sets.some(s => s.id === x)),
+      words, pool: id => words(id.slice(0, 2)),
+      lines: id => units(id).flatMap(k => TESTS[k]).filter(q => q.t === "ord").map(q => ({ p: cut(q.a), also: (q.b || []).map(cut), full: q.a, m: q.q })),
+      verse: id => { const v = VERSES[shuffle(units(id))[0]]; return { a: v[0], aRef: v[1] + ", BSB", b: v[2], bRef: v[3] + ", переклад Івана Огієнка" }; },
+      speak: t => { run++; speak(t.replace("…", ",")); }, voice: () => !!voice,
+      cards: id => "words.html#" + id, full: "/pilgrim/#uk", chosen: id => history.replaceState(null, "", "#" + id),
+    });
+  };
+  addEventListener("hashchange", open); open();
+}
 })();

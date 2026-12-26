@@ -29,6 +29,7 @@ Everything is plain text and static pages. No accounts, no tracking; progress st
 - `course/placement.txt`: which lesson exercises the "Який у мене рівень?" page (`placement.html`) may ask. It gives up to five a level, moves up after four right answers and down after two wrong ones, and suggests the lowest level that was not passed
 - `course/fetch.py`: looks up transcriptions and Bible verses
 - `assets/`: styles, exercises, flashcards
+- `games.html`: word games. The script is `/games/play.js`, shared with the Chinese course; `assets/app.js` gives it the words
 
 After a change:
 

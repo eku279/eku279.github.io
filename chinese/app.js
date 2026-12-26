@@ -3,10 +3,10 @@ const T = {
   uk: {
     name: 'Китайська з нуля', lead: 'Безкоштовні уроки: граматика, слова, ієрогліфи й культура. Усі рівні від A0 до C2: 150 уроків.',
     start: 'Почати з першого уроку', go: 'Продовжити', trace: 'Напиши 学 («вчитися») пальцем або мишкою', again: 'Показати ще раз',
-    nav: { home: 'Уроки', words: 'Слова', characters: 'Ієрогліфи', review: 'Повторення', plan: 'План', about: 'Про курс' },
+    nav: { home: 'Уроки', words: 'Слова', games: 'Ігри', characters: 'Ієрогліфи', review: 'Повторення', plan: 'План', about: 'Про курс' },
     a0: 'Звуки, тони, перші ієрогліфи й речення', a1: 'Усі 300 слів і основна граматика HSK 1', a2: 'Ще 700 слів і граматика HSK 2 і 3', b1: 'Ще 1000 слів і граматика HSK 4', b2: 'Ще 1600 слів і граматика HSK 5', c1: 'Ще 1800 слів і граматика HSK 6', c2: 'Понад 900 найважливіших слів HSK 7–9, стиль, література й переклад', lessons: 'уроків', done: 'пройдено', test: 'Перевірка рівня',
     draft: 'Це чернетка. Тексти написав ШІ (Claude), і їх ще не перевіряв носій китайської мови. Знайдеш помилку — напиши @edi2730 в Instagram.',
-    dlg: 'Діалог', words: 'Слова', gram: 'Граматика', chars: 'Ієрогліфи', cult: 'Китай і китайці', say: 'Прислів’я', verse: 'Вірш із Біблії', prac: 'Вправи',
+    dlg: 'Діалог', words: 'Слова', gram: 'Граматика', chars: 'Ієрогліфи', cult: 'Китай і китайці', say: 'Прислів’я', verse: 'Вірш із Біблії', prac: 'Вправи', playL: 'Пограти зі словами уроку', gAll: 'усі слова', gLesson: 'урок',
     py: 'Піньїнь', tr: 'Переклад', all: 'Слухати все', slow: 'Повільно', tap: 'Торкнися слова, щоб побачити переклад.', extra: 'поза списком HSK', rest: 'C2 · слова поза уроками', showMore: 'Показати ще', addC2: 'Додати слова HSK 7–9 поза уроками', dropC2: 'Прибрати слова HSK 7–9 поза уроками',
     show: 'Порядок рисок', write: 'Написати', lit: 'Дослівно', next: 'Далі', prev: 'Назад', finish: 'Урок пройдено', finished: 'Пройдено ✓',
     listen: 'Послухай і вибери', mean: 'Що це означає?', find: 'Вибери китайською', fill: 'Встав слово', order: 'Склади речення', check: 'Перевірити', clear: 'Очистити',
@@ -25,10 +25,10 @@ const T = {
   en: {
     name: 'Chinese from zero', lead: 'Free lessons in grammar, words, characters and culture. All levels from A0 to C2: 150 lessons.',
     start: 'Start with lesson one', go: 'Continue', trace: 'Write 学 ("to learn") with your finger or mouse', again: 'Show it again',
-    nav: { home: 'Lessons', words: 'Words', characters: 'Characters', review: 'Review', plan: 'Plan', about: 'About' },
+    nav: { home: 'Lessons', words: 'Words', games: 'Games', characters: 'Characters', review: 'Review', plan: 'Plan', about: 'About' },
     a0: 'Sounds, tones, first characters and sentences', a1: 'All 300 words and the core grammar of HSK 1', a2: '700 more words and the grammar of HSK 2 and 3', b1: '1,000 more words and the grammar of HSK 4', b2: '1,600 more words and the grammar of HSK 5', c1: '1,800 more words and the grammar of HSK 6', c2: 'Over 900 key words of HSK 7–9, style, literature and translation', lessons: 'lessons', done: 'done', test: 'Level check',
     draft: 'This is a draft. The texts were written by AI (Claude), and no native speaker of Chinese has checked them yet. If you find a mistake, write to @edi2730 on Instagram.',
-    dlg: 'Dialogue', words: 'Words', gram: 'Grammar', chars: 'Characters', cult: 'China and its people', say: 'Saying', verse: 'Bible verse', prac: 'Practice',
+    dlg: 'Dialogue', words: 'Words', gram: 'Grammar', chars: 'Characters', cult: 'China and its people', say: 'Saying', verse: 'Bible verse', prac: 'Practice', playL: 'Play with the words of this lesson', gAll: 'all words', gLesson: 'lesson',
     py: 'Pinyin', tr: 'Translation', all: 'Play all', slow: 'Slow', tap: 'Tap a word to see what it means.', extra: 'not on the HSK list', rest: 'C2 · words outside the lessons', showMore: 'Show more', addC2: 'Add the HSK 7–9 words outside the lessons', dropC2: 'Remove the HSK 7–9 words outside the lessons',
     show: 'Stroke order', write: 'Write it', lit: 'Literally', next: 'Next', prev: 'Back', finish: 'Mark lesson as done', finished: 'Done ✓',
     listen: 'Listen and choose', mean: 'What does it mean?', find: 'Choose the Chinese', fill: 'Fill in the word', order: 'Build the sentence', check: 'Check', clear: 'Clear',
@@ -182,7 +182,7 @@ const P = {
     app.innerHTML = `<div class="in"><p class="tr" style="display:block">${l.lv} · ${+l.id.slice(3)}</p><h1 class="zh" style="font-size:clamp(34px,7vw,56px)">${zh(l.zt)} ${say(l.zh)}</h1><p style="font-size:21px;font-weight:600;margin:0">${esc(l[S.lang])}</p><p>${esc(l.g[i])}</p>
       <div class="tools"><button data-tg="py" aria-pressed="${!!S.py}">${t().py}</button><button data-tg="tr" aria-pressed="${!!S.tr}">${t().tr}</button><button data-tg="slow" aria-pressed="${slow}">${t().slow}</button></div></div>
       <section class="soft"><div class="in"><h2>${t().dlg}</h2><p class="tr" style="display:block">${t().tap}</p>${l.d.map(d => `<div class="line">${say(plain(d[1]))}<div><span class="who" lang="zh">${esc(d[0])}</span><div class="zh">${zh(d[1])}</div><p class="tr">${esc(d[2 + i])}</p></div></div>`).join('')}<button class="btn" id="all">${t().all}</button></div></section>
-      <div class="in"><h2>${t().words}</h2><div class="words">${l.w.map(w => word(w)).join('')}</div></div>
+      <div class="in"><h2>${t().words}</h2><div class="words">${l.w.map(w => word(w)).join('')}</div><p style="margin:18px 0 0"><a class="btn two" href="#games-${l.id}">${t().playL}</a></p></div>
       <div class="in"><h2>${t().gram}</h2>${l.r.map(r => `<div class="g"><h3>${rich(r.t[i])}</h3><p>${rich(r.x[i])}</p>${r.p ? `<div class="pat">${rich(r.p[i])}</div>` : ''}${r.y.length ? `<div class="ys">${r.y.map(y => `<button data-say="${y[1]}">${y[0]}<span lang="zh">${y[1]}</span></button>`).join('')}</div>` : ''}<div class="two2" style="gap:0 40px">${r.e.map(e => `<div class="line ex">${say(plain(e[0]))}<div><div class="zh">${zh(e[0])}</div><p class="tr">${esc(e[1 + i])}</p></div></div>`).join('')}</div></div>`).join('')}</div>
       <section class="soft"><div class="in"><h2>${t().chars}</h2><div class="two2">${l.c.map((c, j) => `<div class="ch"><div><div class="grid" id="c${j}" data-c="${c[0]}"></div></div><div><h3><span lang="zh">${c[0]}</span> ${esc(c[1])}</h3><p style="margin:0">${rich(c[2 + i])}</p><p style="margin:4px 0 0">${rich(c[4 + i])}</p><div class="row"><button class="lnk" data-anim="c${j}">${t().show}</button><button class="lnk" data-quiz="c${j}">${t().write}</button></div></div></div>`).join('')}</div></div></section>
       <div class="in two2 k"><div><h2>${esc(l.k[i])}</h2><p>${rich(l.k[2 + i])}</p></div>
@@ -264,8 +264,29 @@ const P = {
       $('#again').onclick = () => { PT = null; draw(); };
     }
   },
+  // The games come from /games/play.js, which the English course uses too.
+  async games(from) {
+    await play(); if (!location.hash.startsWith('#games')) return;
+    const i = ix(), of = id => L.filter(l => l.id === id || l.lv.toLowerCase() === id), last = L.filter(l => S.done[l.id]).pop();
+    const as = w => ({ w: w[0], r: w[1], m: w[2 + i] });
+    const sets = levels().flatMap(v => [{ id: v.toLowerCase(), name: `${v}: ${t().gAll}`, group: v }, ...L.filter(l => l.lv === v).map(l => ({ id: l.id, name: `${v}, ${t().gLesson} ${+l.id.slice(3)}: ${l[S.lang]}`, group: v }))]);
+    app.innerHTML = '<div class="in"><div id="games"></div></div>';
+    GAME = WordGames($('#games'), {
+      lang: 'zh', ui: S.lang, sets, start: from || (last ? last.id : S.place ? S.place.toLowerCase() + '-01' : 'a0'),
+      words: id => { const ls = of(id), w = pool(ls.flatMap(l => l.w)); return (w.length >= 6 || ls.length > 1 ? w : pool([...ls[0].w, ...L.slice(Math.max(0, L.indexOf(ls[0]) - 2), L.indexOf(ls[0]) + 1).flatMap(l => l.w)])).map(as); },
+      pool: id => pool(L.filter(l => l.lv === of(id)[0].lv).flatMap(l => l.w)).map(as),
+      lines: async id => { const ls = of(id); await load(ls[0].lv); return ls.flatMap(l => l.o).map(o => ({ p: o[0].filter(x => !/^[，。？！：；]$/.test(x)), full: o[0].join(''), m: o[1 + i] })); },
+      verse: async id => { const l = shuffle(of(id))[0]; await load(l.lv); return { a: l.b.z, aRef: l.b.rz + ', 和合本', b: l.b[S.lang], bRef: i ? l.b.re + ', BSB' : l.b.ru + ', переклад Івана Огієнка' }; },
+      speak, voice: () => !!voice(), cards: () => '#review', full: '/pilgrim/#' + S.lang, chosen: id => history.replaceState(null, '', '#games-' + id),
+    });
+  },
   about() { app.innerHTML = `<div class="in"><h1>${t().nav.about}</h1><div style="margin-top:14px">${ABOUT[S.lang]}</div></div>`; },
 };
+let GAME, PLAY; // the open game, and its script
+const play = () => PLAY = PLAY || new Promise((ok, no) => {
+  document.head.append(Object.assign(document.createElement('link'), { rel: 'stylesheet', href: '/games/play.css' }));
+  document.head.append(Object.assign(document.createElement('script'), { src: '/games/play.js', onload: ok, onerror: () => { PLAY = null; no(); } }));
+});
 let PT = null, BANK; // the placement run, kept while the reader switches language
 const placement = () => BANK = BANK || fetch('data/placement.json').then(r => { if (!r.ok) throw 0; return r.json(); }).catch(e => { BANK = null; throw e; });
 const word = (w, all) => `<div class="word">${say(w[0])}<div><span class="zh" lang="zh">${esc(w[0])}</span><i>${esc(w[1])}</i><small>${esc(w[2 + ix()])}</small>${w[4] ? '' : `<em>${t().extra}</em>`}</div></div>`;
@@ -291,11 +312,12 @@ function route() {
   document.documentElement.lang = S.lang; document.title = (l ? l.zh + ' · ' : '') + t().name; $('#logo').textContent = t().name; $('#lang').textContent = S.lang === 'uk' ? 'EN' : 'УКР';
   $('#lang').setAttribute('aria-label', S.lang === 'uk' ? 'English' : 'Українська');
   document.body.classList.toggle('nopy', !S.py); document.body.classList.toggle('notr', !S.tr);
-  const pg = l ? 'home' : h.startsWith('test') ? 'home' : P[h] ? h : 'home';
+  if (GAME) { GAME.stop(); GAME = null; }
+  const pg = l ? 'home' : h.startsWith('test') ? 'home' : h.startsWith('games') ? 'games' : P[h] ? h : 'home';
   $('#nav').innerHTML = Object.entries(t().nav).map(([k, v]) => `<a href="#${k}"${k === pg ? ' aria-current="page"' : ''}>${v}</a>`).join('');
   $('#foot').innerHTML = `<p>${t().draft}</p><p>© 2026 Edison Wu · MIT · <a href="#about">${t().nav.about}</a> · <a href="/">${S.lang === 'uk' ? 'Усі безкоштовні сторінки' : 'All free pages'}</a></p>`;
   const bad = () => { app.innerHTML = `<div class="in"><p>${t().err}</p></div>`; };
-  if (l) P.lesson(l).then(() => window.siteVideos?.()).catch(bad); else if (h.startsWith('test-') && levels().includes(h.slice(5).toUpperCase())) P.test(h.slice(5).toUpperCase()).catch(bad); else Promise.resolve(P[pg]()).catch(bad);
+  if (l) P.lesson(l).then(() => window.siteVideos?.()).catch(bad); else if (h.startsWith('test-') && levels().includes(h.slice(5).toUpperCase())) P.test(h.slice(5).toUpperCase()).catch(bad); else Promise.resolve(P[pg](h.slice(6))).catch(bad);
 }
 addEventListener('hashchange', () => { route(); scrollTo(0, 0); });
 $('#lang').onclick = () => { S.lang = S.lang === 'uk' ? 'en' : 'uk'; save(); route(); };

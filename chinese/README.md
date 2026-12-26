@@ -30,6 +30,7 @@ Each lesson has a dialogue, words, grammar with examples, two or three character
 - `lessons/roadmap.txt`: the plan the levels were written from.
 - `data/*.json`: made from the lessons by `tools/build.py`. Don't edit by hand.
 - `lib/`: Hanzi Writer.
+- The word games (`#games`, or `#games-a1-05` for one lesson) use `/games/play.js`, shared with the English course; `app.js` gives it the words.
 
 ## Changing a lesson
 
