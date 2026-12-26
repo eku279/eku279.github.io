@@ -1,0 +1,912 @@
+{
+ "id": "ecclesiastes",
+ "n": 21,
+ "en": "Ecclesiastes",
+ "uk": "Екклезіяста",
+ "titleEn": "Ecclesiastes",
+ "titleUk": "Екклезіяст",
+ "introEn": "A wise king looks honestly at work, pleasure, injustice and death, and asks what lasts. A book for anyone who is tired of easy answers.",
+ "introUk": "Мудрий цар чесно дивиться на працю, втіхи, несправедливість і смерть та питає, що залишається. Книга для тих, хто втомився від легких відповідей.",
+ "ch": [
+  {
+   "c": 1,
+   "en": {
+    "title": "Chasing the wind",
+    "story": "The writer calls himself the Teacher. He is a son of David and a king in Jerusalem. He looks at the sun, the wind and the rivers, which move all the time and never arrive. People seem to him just the same: they work, they die and they are forgotten.",
+    "main": "The Teacher asks what a person gains from all his work “under the sun”, in this life as we see it. He finds nothing that stays. The Bible lets this heavy question stand at the start of the book and doesn’t hurry to answer it.",
+    "gospel": "Paul uses the same thought: the whole world was subjected to futility, but in hope, because God will set it free from decay (Romans 8:20–21). That hope rests on Jesus, who came into our short life, died for sinners and rose to a life that doesn’t end. Whoever turns from sin and trusts Him shares this hope.",
+    "step": "Go outside or to a window for five minutes and watch the sky. Tell God what in your life seems pointless right now.",
+    "prayer": "God, my days pass like a breath, and I can’t hold them. You don’t pass away. Show me what lasts, and don’t let me spend my life running after the wind. Amen.",
+    "points": [
+     [
+      "Life like a breath",
+      "The word translated “futility” means a breath or vapour in Hebrew. On a cold morning you see it for a second, and then it is gone. The Teacher isn’t saying that life is worth nothing. He is saying that we can’t hold on to it, just as we can’t catch the wind."
+     ],
+     [
+      "Knowing more can hurt more",
+      "The Teacher was wiser than any king before him in Jerusalem. He found that wisdom also brings sorrow, because a wise person sees clearly how much is broken. If you are sad because you see the world as it is, this book understands you."
+     ]
+    ],
+    "ask": [
+     "What do you work hardest for, and how long will it last?",
+     "Which part of life feels to you like chasing the wind?"
+    ],
+    "v": [
+     [
+      2,
+      "“Futility of futilities,” says the Teacher, “futility of futilities! Everything is futile!”"
+     ],
+     [
+      8,
+      "All things are wearisome, more than one can describe; the eye is not satisfied with seeing, nor the ear content with hearing."
+     ],
+     [
+      14,
+      "I have seen all the things that are done under the sun, and have found them all to be futile, a pursuit of the wind."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Ловлення вітру",
+    "story": "Автор називає себе Проповідником. Він син Давидів і цар у Єрусалимі. Він дивиться на сонце, вітер і річки: усе безперестанку рухається й нікуди не доходить. Так само, здається йому, і з людьми: вони трудяться, помирають, і їх забувають.",
+    "main": "Проповідник питає, що людина має з усієї своєї праці «під сонцем», тобто в житті, яке ми бачимо. Він не знаходить нічого, що залишилося б. Біблія ставить це важке питання на самому початку книги й не поспішає з відповіддю.",
+    "gospel": "Апостол Павло каже про те саме: увесь створений світ підкорився марноті, але з надією, бо Бог визволить його від тління (Римлян 8:20–21). Ця надія тримається на Ісусі. Він увійшов у наше коротке життя, помер за грішників і воскрес до життя, яке не закінчується. Хто відвертається від гріха й довіряється Йому, той має цю надію.",
+    "step": "Вийди надвір або стань біля вікна на п’ять хвилин і подивися на небо. Розкажи Богові, що зараз здається тобі марним.",
+    "prayer": "Боже, мої дні минають, мов подих, і я не можу їх утримати. А Ти не минаєш. Покажи мені, що залишається, і не дай витратити життя на гонитву за вітром. Амінь.",
+    "points": [
+     [
+      "Життя, мов подих",
+      "Слово «марнота» в єврейській мові означає подих або пару. Холодного ранку її видно якусь мить, а потім вона зникає. Проповідник не каже, що життя нічого не варте. Він каже, що його не втримати, як не зловити вітру."
+     ],
+     [
+      "Більше знаєш, більше болить",
+      "Проповідник був мудріший за всіх, хто правив у Єрусалимі до нього. І він побачив, що мудрість приносить також біль, бо мудра людина ясно бачить, скільки всього зламано. Якщо тобі сумно, бо ти бачиш світ таким, яким він є, ця книга тебе розуміє."
+     ]
+    ],
+    "ask": [
+     "Заради чого ти працюєш найбільше і як довго воно протриває?",
+     "Що у твоєму житті нагадує ловлення вітру?"
+    ],
+    "v": [
+     [
+      2,
+      "Наймарніша марнота, сказав Проповідник, наймарніша марнота, марнота усе!"
+     ],
+     [
+      8,
+      "Повні труду всі речі, людина сказати всього не потрапить! Не насититься баченням око, і не наповниться слуханням ухо..."
+     ],
+     [
+      14,
+      "Я бачив усі справи, що чинились під сонцем: й ось усе це марнота та ловлення вітру!..."
+     ]
+    ]
+   }
+  },
+  {
+   "c": 2,
+   "en": {
+    "title": "He had everything he wanted",
+    "story": "The Teacher tries wine and laughter. He builds houses, plants gardens, collects gold, singers and many women. He denies himself nothing. Then he looks at it all and says that nothing was gained.",
+    "main": "Pleasure and success can’t carry the weight of a whole life. Death takes them away, and someone else gets what we worked for. At the end of the chapter the Teacher sees something better: food, drink and work are good when we receive them from God’s hand.",
+    "gospel": "Jesus told a story about a rich man who filled his barns and died that same night. He had stored up much for himself and was not rich toward God (Luke 12:16–21). Jesus did the opposite. He gave Himself up for people who live for themselves. Come to Him with your emptiness, leave the life that is only for yourself, and trust Him. He gives what no garden and no gold can give: peace with God.",
+    "step": "Eat one meal today without a screen. Before you eat, thank God for three things on the table.",
+    "prayer": "Lord, I look for joy in many places and come back empty. Thank You for bread, for rest and for work. Teach me to enjoy Your gifts and to love You more than the gifts. Amen.",
+    "points": [
+     [
+      "“So I hated life”",
+      "The richest man in the city writes these words. Pleasure didn’t protect him from despair, and he doesn’t hide it. If you hate your life too, you are not strange, and you don’t have to stay alone with it. Your life belongs to God, who gave it. Please tell someone you trust today. If you think about ending your life, call for help now; in Ukraine the number 7333 is there for this."
+     ],
+     [
+      "The same bread, received differently",
+      "In the first part of the chapter the Teacher does everything for himself. He writes “for myself” again and again. At the end he speaks of God’s hand. A simple supper can bring more joy than a palace when you take it as a gift and say thank you."
+     ]
+    ],
+    "ask": [
+     "What did you once think would make you happy, and what happened when you got it?",
+     "What good thing on your table today can you receive from God’s hand?"
+    ],
+    "v": [
+     [
+      10,
+      "Anything my eyes desired, I did not deny myself. I refused my heart no pleasure. For my heart took delight in all my work, and this was the reward for all my labor."
+     ],
+     [
+      11,
+      "Yet when I considered all the works that my hands had accomplished and what I had toiled to achieve, I found everything to be futile, a pursuit of the wind; there was nothing to be gained under the sun."
+     ],
+     [
+      24,
+      "Nothing is better for a man than to eat and drink and enjoy his work. I have also seen that this is from the hand of God."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Він мав усе, чого хотів",
+    "story": "Проповідник пробує вино та сміх. Він будує доми, садить сади, збирає золото, співаків і багатьох жінок. Він ні в чому собі не відмовляє. А потім дивиться на все це й каже, що користі немає.",
+    "main": "Втіхи й успіх не можуть бути опорою для цілого життя. Смерть їх забирає, і те, над чим ми трудилися, дістається комусь іншому. Наприкінці розділу Проповідник бачить щось краще: їжа, питво і праця добрі, коли ми приймаємо їх із Божої руки.",
+    "gospel": "Ісус розповів про багача, який наповнив свої комори й тієї ж ночі помер. Він багато зібрав для себе, але не багатів у Бога (Луки 12:16–21). Ісус зробив навпаки: віддав Себе за людей, які живуть для себе. Прийди до Нього зі своєю порожнечею, залиш життя тільки для себе й довірся Йому. Він дає те, чого не дадуть ні сади, ні золото: мир із Богом.",
+    "step": "З’їж сьогодні один раз без телефона. Перед їжею подякуй Богові за три речі на столі.",
+    "prayer": "Господи, я шукаю радості всюди й повертаюся з порожніми руками. Дякую Тобі за хліб, відпочинок і працю. Навчи мене тішитися Твоїми дарами й любити Тебе більше за них. Амінь.",
+    "points": [
+     [
+      "«І життя я зненавидів»",
+      "Це пише найбагатша людина в місті. Втіхи не вберегли його від розпачу, і він цього не приховує. Якщо ти теж ненавидиш своє життя, з тобою немає нічого дивного, і не треба лишатися з цим наодинці. Твоє життя належить Богові, Який його дав. Розкажи сьогодні комусь, кому довіряєш. Якщо думаєш про те, щоб піти з життя, шукай допомоги зараз: в Україні для цього є номер 7333."
+     ],
+     [
+      "Той самий хліб, але інакше",
+      "У першій частині розділу Проповідник усе робить «для себе» і повторює це знову й знову. Наприкінці він говорить про Божу руку. Проста вечеря може дати більше радості, ніж палац, коли приймаєш її як дарунок і дякуєш."
+     ]
+    ],
+    "ask": [
+     "Що, як тобі здавалося, мало зробити тебе щасливою людиною, і що з того вийшло?",
+     "Що добре на своєму столі ти можеш сьогодні прийняти з Божої руки?"
+    ],
+    "v": [
+     [
+      10,
+      "І всього, чого очі мої пожадали, я їм не відмовлював: я не стримував серця свого від жодної втіхи, бо тішилось серце моє від усякого труду мого, і це була частка моя від усякого труду свого!"
+     ],
+     [
+      11,
+      "Та коли я звернувся до всіх своїх чинів, що їх поробили були мої руки, і до труду, що я потрудився був, роблячи, й ось усе це марнота та ловлення вітру, і немає під сонцем нічого корисного!..."
+     ],
+     [
+      24,
+      "Нема ліпшого земній людині над те, щоб їсти та пити, і щоб душа її бачила добре із труду свого. Та й оце все, я бачив, воно з руки Бога!"
+     ]
+    ]
+   }
+  },
+  {
+   "c": 3,
+   "en": {
+    "title": "A time to weep, a time to laugh",
+    "story": "Here is one of the best-known poems in the Bible: there is a time to be born and a time to die, a time to weep and a time to laugh. Then the Teacher asks what we gain from our work. He sees unfair courts, and he sees that people die just as animals do.",
+    "main": "We don’t choose most of our seasons, and we can’t see how they fit together. God can. He makes everything beautiful in its time, and He has put into us a longing for more than these short years.",
+    "gospel": "When the right time came, God sent His Son (Galatians 4:4–5). Jesus had His own time to be born, to weep and to die, and on the third day He rose. So for the person who trusts in Him, death is not the last season. He gives eternal life to all who leave their sin and believe in Him.",
+    "step": "Read verses 1 to 8 slowly. Choose the line that is yours today and make it a one-sentence prayer.",
+    "prayer": "God, my times are in Your hands. When it is time to weep, let me weep with You. When it is time to laugh, teach me to thank You. Give me the eternal life that my heart longs for, through Jesus. Amen.",
+    "points": [
+     [
+      "Is God saying that war and killing are good?",
+      "No. The poem describes life in a broken world and doesn’t call every part of it good. A few lines later the Teacher sees wickedness in the very place where people came for justice. He holds on to one thing: “God will judge the righteous and the wicked.” Evil has a time, and it also has an end."
+     ],
+     [
+      "Eternity in the heart",
+      "People live only a short time, like animals. But we ask why, we miss those who have died, and we want life to have no end. The Teacher says that God Himself put eternity in our hearts. We can’t see His whole work from beginning to end, so we have to trust the One who can."
+     ]
+    ],
+    "ask": [
+     "Which line of the poem describes your season now?",
+     "When do you feel most strongly that you were made for more than this life?"
+    ],
+    "v": [
+     [
+      1,
+      "To everything there is a season, and a time for every purpose under heaven:"
+     ],
+     [
+      4,
+      "a time to weep and a time to laugh, a time to mourn and a time to dance,"
+     ],
+     [
+      11,
+      "He has made everything beautiful in its time. He has also set eternity in the hearts of men, yet they cannot fathom the work that God has done from beginning to end."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Час плакати і час сміятися",
+    "story": "Тут один із найвідоміших віршів Біблії: є час родитися і час помирати, час плакати і час сміятися. Далі Проповідник питає, яка користь від нашої праці. Він бачить несправедливі суди й бачить, що люди помирають так само, як тварини.",
+    "main": "Більшість пір свого життя ми не обираємо і не розуміємо, як вони складаються разом. Бог розуміє. Він усе робить прекрасним свого часу, і Він поклав у нас прагнення чогось більшого за ці короткі роки.",
+    "gospel": "Коли настав потрібний час, Бог послав Свого Сина (Галатів 4:4–5). В Ісуса був час народитися, плакати й померти, а на третій день Він воскрес. Тому для того, хто довіряється Йому, смерть не остання пора. Він дає вічне життя всім, хто залишає свій гріх і вірить у Нього.",
+    "step": "Повільно прочитай вірші 1–8. Обери рядок, який сьогодні твій, і зроби з нього молитву на одне речення.",
+    "prayer": "Боже, мої часи в Твоїх руках. Коли час плакати, дай мені плакати з Тобою. Коли час сміятися, навчи дякувати Тобі. Дай мені через Ісуса вічне життя, якого прагне моє серце. Амінь.",
+    "points": [
+     [
+      "Невже Бог каже, що війна і вбивство добрі?",
+      "Ні. Вірш описує життя у зламаному світі й не називає добрим усе, що в ньому є. За кілька рядків Проповідник бачить беззаконня саме там, де люди шукали справедливого суду. І він тримається одного: «Судитиме Бог справедливого й несправедливого». Зло має свій час, але має і свій кінець."
+     ],
+     [
+      "Вічність у серці",
+      "Людина живе недовго, як і тварина. Але ми питаємо «чому», сумуємо за померлими й хочемо, щоб життя не закінчувалося. Проповідник каже, що вічність у наше серце поклав Сам Бог. Ми не бачимо всього, що Він робить, від початку до кінця. Тому нам треба довіритися Тому, Хто бачить."
+     ]
+    ],
+    "ask": [
+     "Який рядок цього вірша описує твою теперішню пору?",
+     "Коли ти найсильніше відчуваєш, що ти для чогось більшого, ніж це життя?"
+    ],
+    "v": [
+     [
+      1,
+      "Для всього свій час, і година своя кожній справі під небом:"
+     ],
+     [
+      4,
+      "час плакати й час реготати, час ридати і час танцювати,"
+     ],
+     [
+      11,
+      "усе Він прегарним зробив свого часу, і вічність поклав їм у серце, хоч не розуміє людина тих діл, що Бог учинив, від початку та аж до кінця..."
+     ]
+    ]
+   }
+  },
+  {
+   "c": 4,
+   "en": {
+    "title": "Tears with no one to comfort",
+    "story": "The Teacher sees people crushed by those who have power, and nobody comforts them. He sees others who work only out of envy, and a rich man with no family who never asks for whom he is working. Then he says why two are better than one.",
+    "main": "Power, envy and loneliness can break a person. The Teacher doesn’t have a quick cure. He looks at the tears and says twice that there was no comforter. We need someone beside us, and God made us for that.",
+    "gospel": "The Bible calls God “the God of all comfort” (2 Corinthians 1:3). He sees the tears that nobody else counts. Jesus Himself was arrested and killed by powerful men, and His friends left Him. He died in the place of sinners and rose, and one day God will wipe away every tear from the eyes of His people (Revelation 21:3–4). You can come to Him now: leave your sin with Him and trust Him.",
+    "step": "Write today to one person who is often alone. Ask one real question and wait for the answer.",
+    "prayer": "Lord, You see everyone who cries where nobody hears. Comfort them and stop the hands that hurt them. Send me a friend, and make me a friend to someone. Amen.",
+    "points": [
+     [
+      "When he praises the dead",
+      "The Teacher sees so much evil that he calls the dead better off. This is a cry of grief at cruelty. It is not advice to die, and the end of life stays in God’s hands. If you have such thoughts, don’t carry them alone. Tell someone near you today, or call a helpline; in Ukraine it is 7333. Verse 10 is about this very thing: when one falls, someone must be there to lift him up."
+     ],
+     [
+      "Two are better than one",
+      "The examples are simple. A friend lifts you when you fall, warms you on a cold night and stands next to you when someone attacks. This isn’t only about marriage. It fits a friend, a sister, a neighbour. If you have been hurt by someone near you, a safe helper from outside can be that second person."
+     ]
+    ],
+    "ask": [
+     "Whose tears have you noticed lately?",
+     "Whom can you call when you fall, and who could call you?"
+    ],
+    "v": [
+     [
+      1,
+      "Again I looked, and I considered all the oppression taking place under the sun. I saw the tears of the oppressed, and they had no comforter; the power lay in the hands of their oppressors, and there was no comforter."
+     ],
+     [
+      9,
+      "Two are better than one, because they have a good return for their labor."
+     ],
+     [
+      10,
+      "For if one falls down, his companion can lift him up; but pity the one who falls without another to help him up!"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Сльози, яких ніхто не втішає",
+    "story": "Проповідник бачить людей, яких гнітять ті, хто має силу, і нікому їх утішити. Він бачить інших, які трудяться тільки із заздрощів, і самотнього багача, який ніколи не питає себе, для кого працює. А потім каже, чому двом краще, ніж одному.",
+    "main": "Насильство, заздрість і самотність можуть зламати людину. Проповідник не має швидких ліків. Він дивиться на сльози й двічі каже, що потішителя немає. Нам потрібен хтось поруч, і такими створив нас Бог.",
+    "gospel": "Біблія каже, що наш Бог — «Бог потіхи всілякої» (2 Коринтян 1:3). Він бачить сльози, яких ніхто інший не рахує. Самого Ісуса схопили й убили люди, що мали владу, а друзі Його покинули. Він помер замість грішників і воскрес, і колись Бог зітре кожну сльозу з очей Свого народу (Об’явлення 21:3–4). До Нього можна прийти вже зараз: віддай Йому свій гріх і довірся Йому.",
+    "step": "Напиши сьогодні людині, яка часто буває сама. Постав одне щире запитання й дочекайся відповіді.",
+    "prayer": "Господи, Ти бачиш кожного, хто плаче там, де ніхто не чує. Утіш їх і зупини руки, які завдають болю. Пошли мені друга і навчи мене бути другом для інших. Амінь.",
+    "points": [
+     [
+      "Коли він хвалить померлих",
+      "Проповідник бачить стільки зла, що каже: померлим краще. Це крик болю від людської жорстокості. Це не порада помирати, і кінець життя лишається в Божих руках. Якщо в тебе бувають такі думки, не неси їх наодинці. Скажи сьогодні комусь поруч або подзвони на лінію допомоги, в Україні це 7333. Вірш 10 саме про це: коли хтось падає, потрібен той, хто підведе."
+     ],
+     [
+      "Двом краще, ніж одному",
+      "Приклади дуже прості. Друг підведе, коли ти падаєш, зігріє холодної ночі й стане поруч, коли хтось нападає. Це не тільки про шлюб. Це і про подругу, і про брата, і про сусідку. Якщо тебе кривдить хтось близький, такою другою людиною може стати надійна людина ззовні."
+     ]
+    ],
+    "ask": [
+     "Чиї сльози тобі довелося помітити останнім часом?",
+     "Кому ти можеш подзвонити, коли падаєш, і хто може подзвонити тобі?"
+    ],
+    "v": [
+     [
+      1,
+      "І знов я побачив всі утиски, що чинились під сонцем, і сльоза ось утискуваних, та немає для них потішителя, і насилля з руки, що їх гноблять, і немає для них потішителя..."
+     ],
+     [
+      9,
+      "Краще двом, як одному, бо мають хорошу заплату за труд свій,"
+     ],
+     [
+      10,
+      "і якби вони впали, підійме одне свого друга! Та горе одному, як він упаде, й нема другого, щоб підвести його..."
+     ]
+    ]
+   }
+  },
+  {
+   "c": 5,
+   "en": {
+    "title": "Few words, empty hands",
+    "story": "The chapter has two parts. First the Teacher speaks about coming to God’s house: listen more, speak less, keep your promises. Then he speaks about money, which grows and still leaves a person hungry.",
+    "main": "God is great, and we are small. This changes how we talk to Him and how we hold what we own. We come with few words, and one day we leave with empty hands. Between those two we can enjoy what He gives.",
+    "gospel": "We brought nothing into the world, and we can’t carry anything out of it (1 Timothy 6:7). But Jesus, who was rich, became poor for our sake (2 Corinthians 8:9). We can’t buy God’s favour with gifts, promises or long prayers. Christ gave His life for sinners, and we come to Him with open hands, sorry for our sin and trusting Him.",
+    "step": "Sit in silence for two minutes. Then say one short, honest sentence to God.",
+    "prayer": "Father in heaven, You are great and I am small. Teach me to listen. Thank You for what I have today, and free me from always wanting more. Amen.",
+    "points": [
+     [
+      "You don’t have to impress God",
+      "Some people brought many words and a sacrifice (a gift killed at the altar), but didn’t listen. The Teacher tells them to be quiet and hear. This is freeing for someone who doesn’t know how to pray. Three true words are better than a long speech that you don’t mean."
+     ],
+     [
+      "Money never says “enough”",
+      "A worker sleeps well, and the rich man lies awake. Money can be saved until it harms its owner, or lost in one bad deal. The Teacher doesn’t praise poverty, and he sees that the poor are oppressed. He wants us to know what money can’t do."
+     ]
+    ],
+    "ask": [
+     "What would you say to God if you had only three words?",
+     "What does money promise you that it hasn’t given?"
+    ],
+    "v": [
+     [
+      2,
+      "Do not be quick to speak, and do not be hasty in your heart to utter a word before God. After all, God is in heaven and you are on earth. So let your words be few."
+     ],
+     [
+      10,
+      "He who loves money is never satisfied by money, and he who loves wealth is never satisfied by income. This too is futile."
+     ],
+     [
+      15,
+      "As a man came from his mother’s womb, so he will depart again, naked as he arrived. He takes nothing for his labor to carry in his hands."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Мало слів і порожні руки",
+    "story": "У розділі дві частини. Спершу Проповідник говорить про те, як приходити до Божого дому: більше слухати, менше говорити й тримати обіцянки. Потім він говорить про гроші, які ростуть, а людина все одно голодна.",
+    "main": "Бог великий, а ми малі. Від цього залежить, як ми говоримо з Ним і як ставимося до того, що маємо. Ми приходимо до Нього з небагатьма словами, а з цього світу підемо з порожніми руками. Поки живемо, можемо тішитися тим, що Він дає.",
+    "gospel": "Ми нічого не принесли у світ і нічого не зможемо винести (1 Тимофія 6:7). Але Ісус, бувши багатий, задля нас став бідний (2 Коринтян 8:9). Божої ласки не купиш дарами, обіцянками чи довгими молитвами. Христос віддав Своє життя за грішників, і ми приходимо до Нього з порожніми руками, шкодуючи про свій гріх і довіряючись Йому.",
+    "step": "Посидь дві хвилини в тиші. Потім скажи Богові одне коротке чесне речення.",
+    "prayer": "Отче Небесний, Ти великий, а моє життя мале. Навчи мене слухати. Дякую за те, що маю сьогодні. Звільни мене від вічного «хочу ще». Амінь.",
+    "points": [
+     [
+      "Не треба справляти враження на Бога",
+      "Дехто приносив багато слів і жертву (дар на вівтарі), але не слухав. Проповідник радить замовкнути й почути. Це звільняє того, хто не вміє молитися. Три правдиві слова кращі за довгу промову, у яку сам не віриш."
+     ],
+     [
+      "Гроші ніколи не кажуть «досить»",
+      "Трудящий спить солодко, а багач не може заснути. Багатство можна берегти собі на лихо, а можна втратити за один невдалий день. Проповідник не вихваляє бідність і бачить, що бідних гноблять. Він хоче, щоб ми знали, чого гроші не можуть."
+     ]
+    ],
+    "ask": [
+     "Які три слова ти скажеш Богові, якщо більше не можна?",
+     "Що обіцяють тобі гроші і чого вони так і не дали?"
+    ],
+    "v": [
+     [
+      1,
+      "Не квапся своїми устами, і серце твоє нехай не поспішає казати слова перед Божим лицем, Бог бо на небі, а ти на землі, тому то нехай нечисленними будуть слова твої!"
+     ],
+     [
+      9,
+      "Хто срібло кохає, той не насититься сріблом, хто ж кохає багатство з прибутком, це марнота також!"
+     ],
+     [
+      14,
+      "як він вийшов нагий із утроби матері своєї, так відходить ізнов, як прийшов, і нічого не винесе він з свого труду, що можна б узяти своєю рукою!..."
+     ]
+    ]
+   }
+  },
+  {
+   "c": 6,
+   "en": {
+    "title": "A full life and still hungry",
+    "story": "A man has riches, honour, a hundred children and a very long life. But he can’t enjoy any of it. The Teacher ends the chapter with two questions: who knows what is good for us, and who can tell us what comes after?",
+    "main": "To have good things is one gift, and to enjoy them is another. Both come from God. Without Him a person can live two thousand years and die unsatisfied.",
+    "gospel": "The Teacher asks what is good for a person, and he leaves the question open. Jesus answered it with Himself: “I am the bread of life. Whoever comes to Me will never hunger” (John 6:35). To come to Him means to believe that He died for sinners and rose, and to stop feeding on what only leaves us empty. He feeds the soul with God Himself.",
+    "step": "Name one thing in your room that you once dreamed of having. Thank God for it.",
+    "prayer": "Lord, my heart runs from one wish to the next and isn’t full. You know what is good for me, and I don’t. Feed me with the bread that Jesus gives. Amen.",
+    "points": [
+     [
+      "The hard words about a stillborn child",
+      "The Teacher says that a child who died before birth has more rest than this man. These words hurt anyone who has lost a baby. He isn’t measuring what the child was worth, and he isn’t calling such a loss good. He is speaking about the man who had everything and never rested. If this is your grief, God sees it, and you may tell Him about it."
+     ],
+     [
+      "What the eye can see",
+      "“Better what the eye can see than the wandering of desire.” Desire is always somewhere else: another home, another face, another year. What God has given stands in front of you now. The Teacher asks us to look at it before it is gone."
+     ]
+    ],
+    "ask": [
+     "What do you have that you no longer notice?",
+     "What does your desire keep running after?"
+    ],
+    "v": [
+     [
+      7,
+      "All a man’s labor is for his mouth, yet his appetite is never satisfied."
+     ],
+     [
+      9,
+      "Better what the eye can see than the wandering of desire. This too is futile and a pursuit of the wind."
+     ],
+     [
+      12,
+      "For who knows what is good for a man during the few days in which he passes through his fleeting life like a shadow? Who can tell a man what will come after him under the sun?"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Повне життя, а голод лишається",
+    "story": "Чоловік має багатство, славу, сотню дітей і дуже довге життя. Але нічим із цього він не може тішитися. Наприкінці розділу Проповідник ставить два запитання: хто знає, що для нас добре, і хто скаже, що буде після нас?",
+    "main": "Мати добре — один дар, а тішитися ним — інший. Обидва від Бога. Без Нього можна прожити дві тисячі років і так і не насититися.",
+    "gospel": "Проповідник питає, що для людини добре, і лишає питання відкритим. Ісус відповів на нього Собою: Він назвав Себе хлібом життя й сказав, що той, хто приходить до Нього, не голодуватиме (Івана 6:35). Прийти до Нього означає повірити, що Він помер за грішників і воскрес, і більше не живитися тим, що лишає нас порожніми. Він насичує душу Самим Богом.",
+    "step": "Знайди у своїй кімнаті одну річ, про яку колись мріялося. Подякуй за неї Богові.",
+    "prayer": "Господи, моє серце біжить від одного бажання до іншого й не насичується. Ти знаєш, що для мене добре, а я не знаю. Нагодуй мене хлібом, який дає Ісус. Амінь.",
+    "points": [
+     [
+      "Важкі слова про ненароджену дитину",
+      "Проповідник каже, що дитині, яка померла до народження, спокійніше, ніж цьому чоловікові. Ці слова болять кожному, хто втратив немовля. Він не міряє, чого варта дитина, і не називає таку втрату доброю. Він говорить про чоловіка, який мав усе й ніколи не знав спокою. Якщо це твоє горе, Бог його бачить, і ти можеш розказати Йому про нього."
+     ],
+     [
+      "Те, що бачать очі",
+      "«Краще бачити очима, аніж мандрувати жаданнями». Бажання завжди десь-інде: в іншому домі, біля іншої людини, в іншому році. А те, що дав Бог, стоїть перед тобою зараз. Проповідник просить побачити це, поки воно не зникло."
+     ]
+    ],
+    "ask": [
+     "Що ти маєш, але вже не помічаєш?",
+     "За чим постійно біжить твоє бажання?"
+    ],
+    "v": [
+     [
+      7,
+      "Увесь труд людини для рота її, і пожадання її не виповнюються."
+     ],
+     [
+      9,
+      "Краще бачити очима, аніж мандрувати жаданнями, і також це марнота та ловлення вітру..."
+     ],
+     [
+      12,
+      "Бо хто знає, що добре людині в житті, за небагатьох днів марного життя її, які пробуває вона, немов тінь? Та й що хто розкаже людині, що буде під сонцем по ній?"
+     ]
+    ]
+   }
+  },
+  {
+   "c": 7,
+   "en": {
+    "title": "What a funeral can teach",
+    "story": "This chapter is a collection of short wise sayings. Some of them surprise us: a house of mourning is better than a house of feasting, and a rebuke is better than a song. Near the end the Teacher admits that wisdom was too far away for him to reach.",
+    "main": "Hard days show us things that good days hide. God made both. A wise person lets sorrow teach the heart, and admits that nobody on earth is without sin.",
+    "gospel": "“There is no righteous man on earth who does good and never sins.” The New Testament says the same about all of us (Romans 3:23). Then it tells of the only exception. Jesus never sinned, and He suffered for sins once for all, the righteous for the unrighteous, to bring us to God (1 Peter 3:18). God accepts everyone who admits their sin and relies on Him.",
+    "step": "Think of one person who is grieving. Send them a short message, or sit with them, without advice.",
+    "prayer": "God, You made the good day and the hard day. Give me a heart that learns from both. There is sin in me. Have mercy on me because of Jesus, who never sinned. Amen.",
+    "points": [
+     [
+      "Why is a house of mourning better?",
+      "The Teacher doesn’t say that grief is pleasant, or that you must be thankful for a death. At a funeral we stop pretending that we will live for ever. We remember who matters and what we have put off. Loud laughter can cover this truth, but a quiet hour next to a grieving friend shows it."
+     ],
+     [
+      "“Overly righteous”? And what about women?",
+      "“Do not be overly righteous” warns people who trust their own goodness and wear themselves out trying to look perfect. It is not permission to sin a little. Later the Teacher says that he found one upright man in a thousand and no such woman. He tells us what he found in his own life, and he doesn’t say that women are worth less. His conclusion is about everyone: God made people upright, and all of us have gone our own way."
+     ]
+    ],
+    "ask": [
+     "What has a sad day shown you that a happy one didn’t?",
+     "Where do you try to look better than you are?"
+    ],
+    "v": [
+     [
+      2,
+      "It is better to enter a house of mourning than a house of feasting, since death is the end of every man, and the living should take this to heart."
+     ],
+     [
+      14,
+      "In the day of prosperity, be joyful, but in the day of adversity, consider this: God has made one of these along with the other, so that a man cannot discover anything that will come after him."
+     ],
+     [
+      20,
+      "Surely there is no righteous man on earth who does good and never sins."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Чого може навчити похорон",
+    "story": "Цей розділ складається з коротких мудрих висловів. Деякі дивують: дім жалоби кращий за дім бенкету, а докір кращий за пісню. Під кінець Проповідник визнає, що до мудрості йому не дотягнутися.",
+    "main": "Важкі дні показують те, що ховають добрі. І ті, і ті вчинив Бог. Мудра людина дає смуткові навчити своє серце й визнає, що на землі немає нікого без гріха.",
+    "gospel": "На землі немає праведної людини, яка робила б добро й не грішила. Новий Заповіт каже це про всіх нас (Римлян 3:23). А потім говорить про єдиний виняток. Ісус ніколи не згрішив і раз постраждав за гріхи, праведний за неправедних, щоб привести нас до Бога (1 Петра 3:18). Бог приймає кожного, хто визнає свій гріх і покладається на Нього.",
+    "step": "Згадай людину, яка зараз у горі. Напиши їй кілька слів або просто посидь поруч, без порад.",
+    "prayer": "Боже, Ти даєш і добрий день, і важкий. Дай мені серце, яке вчиться від обох. У мені є гріх. Помилуй мене заради Ісуса, Який ніколи не згрішив. Амінь.",
+    "points": [
+     [
+      "Чому дім жалоби кращий?",
+      "Проповідник не каже, що горе приємне або що треба дякувати за чиюсь смерть. На похороні ми перестаємо вдавати, що житимемо тут вічно. Ми згадуємо, хто нам дорогий і що ми відклали. Гучний сміх може заглушити цю правду, а тиха година біля друга в горі її показує."
+     ],
+     [
+      "«Справедливим занадто»? І що з жінками?",
+      "«Не будь справедливим занадто» — застереження тим, хто покладається на власну доброту й виснажує себе, щоб здаватися бездоганним. Це не дозвіл трохи грішити. Далі Проповідник каже, що знайшов одну людину з тисячі, а жінки між ними не знайшов. Він розповідає, що бачив у своєму житті, і не каже, що жінки менше варті. Його висновок про всіх: Бог створив людей праведними, а ми всі пішли своїми дорогами."
+     ]
+    ],
+    "ask": [
+     "Що показав тобі сумний день, чого не показав веселий?",
+     "Де ти намагаєшся здаватися кращою людиною, ніж є насправді?"
+    ],
+    "v": [
+     [
+      2,
+      "Краще ходити до дому жалоби, ніж ходити до дому бенкету, бо то кінець кожній людині, і живий те до серця свого бере!"
+     ],
+     [
+      14,
+      "За доброго дня користай із добра, за злого ж розважуй: Одне й друге вчинив Бог на те, щоб людина нічого по собі не знайшла!"
+     ],
+     [
+      20,
+      "Немає людини праведної на землі, що робила б добро й не грішила,"
+     ]
+    ]
+   }
+  },
+  {
+   "c": 8,
+   "en": {
+    "title": "When justice is late",
+    "story": "The Teacher lives in a world of strong kings and slow courts. He has seen wicked people buried with praise. He has seen good people suffer what the wicked deserve. He doesn’t find the reason.",
+    "main": "Crime often goes unpunished for a long time, and people grow bold in doing evil. The Teacher says so openly. Then he says what he knows even without seeing it: it will go well with those who fear God, and it will not go well with the wicked.",
+    "gospel": "God’s justice can seem slow because He is patient and gives time to repent, that is, to turn from evil to Him (2 Peter 3:9). At the cross we see that He never treats evil as a small thing: Jesus bore the judgment that sinners deserved. Those who trust in Him are forgiven, and all other evil will still come before the Judge. So you can leave revenge to Him and still look for lawful justice.",
+    "step": "Write down one “why” that has no answer. Under it write one thing you know is true about God.",
+    "prayer": "Righteous God, I have seen evil go unpunished, and it hurts. You see it all. Give justice to those who wait for it, and keep my heart from hatred. Give me patience until Your day. Amen.",
+    "points": [
+     [
+      "What does it mean to fear God?",
+      "It doesn’t mean to hide from Him in terror. A person who fears God takes Him seriously. They know that He sees, that He is holy and that His word is above the word of any king. In this chapter kings do whatever they please, but no king has power over the day of his death."
+     ],
+     [
+      "Some questions stay open",
+      "A man can go without sleep day and night and still not understand what God is doing. If someone says that he can explain exactly why you are suffering, the Teacher doesn’t believe him. You may say, “I don’t know why.” This is not weak faith."
+     ]
+    ],
+    "ask": [
+     "What injustice makes it hardest for you to trust God?",
+     "What do you know about God even when you don’t understand Him?"
+    ],
+    "v": [
+     [
+      11,
+      "When the sentence for a crime is not speedily executed, the hearts of men become fully set on doing evil."
+     ],
+     [
+      12,
+      "Although a sinner does evil a hundred times and still lives long, yet I also know that it will go well with those who fear God, who are reverent in His presence."
+     ],
+     [
+      17,
+      "I saw every work of God, and that a man is unable to comprehend the work that is done under the sun. Despite his efforts to search it out, he cannot find its meaning; even if the wise man claims to know, he is unable to comprehend."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Коли справедливість запізнюється",
+    "story": "Проповідник живе у світі сильних царів і повільних судів. Він бачив, як безбожних ховають із почестями. Він бачив, як добрі люди терплять те, на що заслужили злі. Причини він не знаходить.",
+    "main": "Злочин часто довго лишається без кари, і люди чинять зло дедалі сміливіше. Проповідник говорить про це прямо. А потім каже те, що знає, хоч і не бачить: тим, хто боїться Бога, буде добре, а безбожним добре не буде.",
+    "gospel": "Божа справедливість здається повільною, бо Він терпить і дає час на покаяння, тобто на те, щоб відвернутися від зла й повернутися до Нього (2 Петра 3:9). На хресті видно, що зло для Нього ніколи не дрібниця: Ісус узяв на Себе суд, на який заслужили грішники. Хто довіряється Йому, має прощення, а все інше зло ще постане перед Суддею. Тому помсту можна лишити Богові й далі шукати справедливості законним шляхом.",
+    "step": "Запиши одне «чому», на яке немає відповіді. Під ним напиши одну правду про Бога, яку ти знаєш.",
+    "prayer": "Праведний Боже, я бачу зло без кари, і це болить. Ти бачиш усе. Дай справедливість тим, хто на неї чекає, і бережи моє серце від ненависті. Дай терпіння дочекатися Твого дня. Амінь.",
+    "points": [
+     [
+      "Що означає боятися Бога?",
+      "Це не означає ховатися від Нього з жаху. Хто боїться Бога, той сприймає Його серйозно. Він знає, що Бог бачить, що Він святий і що Його слово вище за слово будь-якого царя. У цьому розділі царі роблять що хочуть, але жоден не має влади над днем смерті."
+     ],
+     [
+      "Деякі питання лишаються відкритими",
+      "Людина може не спати ні вдень, ні вночі й усе одно не зрозуміти, що робить Бог. Якщо хтось каже, що точно знає, чому ти страждаєш, Проповідник йому не повірив би. Можна сказати: «Я не знаю чому». Це не слабка віра."
+     ]
+    ],
+    "ask": [
+     "Яка несправедливість найбільше заважає тобі довіряти Богові?",
+     "Що ти знаєш про Бога навіть тоді, коли не розумієш Його?"
+    ],
+    "v": [
+     [
+      11,
+      "Що скоро не чиниться присуд за вчинок лихий, тому серце людських синів повне ними, щоб чинити лихе."
+     ],
+     [
+      12,
+      "Хоч сто раз чинить грішний лихе, а Бог суд відкладає йому, однако я знаю, що тим буде добре, хто Бога боїться, хто перед обличчям Його має страх!"
+     ],
+     [
+      17,
+      "і коли я побачив усякий чин Бога, тоді я пізнав, що не може людина збагнути чину, під сонцем учиненого! Тому скільки людина не трудиться, щоб дошукатись цього, то не знайде, і коли й мудрий скаже, що знає, не зможе знайти!..."
+     ]
+    ]
+   }
+  },
+  {
+   "c": 9,
+   "en": {
+    "title": "While you are alive",
+    "story": "Everyone dies, the good and the bad. Nobody knows the hour, just as a fish doesn’t know about the net. So the Teacher says: eat your bread with joy, love the one beside you, and work with all your strength. He ends with a poor man who saved a city and was forgotten.",
+    "main": "Death is certain and its time is hidden. The Teacher draws a surprising conclusion from this. He tells us to receive today with joy, because today is where God has put us.",
+    "gospel": "Nobody can escape this net by being quick, strong or clever. But Jesus went into death and came out alive. He said, “I am the resurrection and the life. Whoever believes in Me will live, even though he dies” (John 11:25). He calls us to turn to Him and believe while we are alive, because after death comes judgment (Hebrews 9:27).",
+    "step": "Take one job that you have been doing half-heartedly. Do it today with all your strength.",
+    "prayer": "God, I don’t know my last day, but You do. Thank You that I am alive today. Teach me to eat, love and work with joy. Lead me to Jesus, who has defeated death. Amen.",
+    "points": [
+     [
+      "Better a live dog",
+      "A lion is far stronger than any dog. Still the Teacher says that a live dog is better than a dead lion. While you are alive, there is hope. If you are tired of living, hear this: your life is in God’s hands, it isn’t over, and you can ask for help today, from a doctor, a friend or a helpline (7333 in Ukraine)."
+     ],
+     [
+      "“The dead know nothing”",
+      "The Teacher describes what we see from here, “under the sun”. The dead no longer take part in our work, love and quarrels. He isn’t explaining everything that comes after death. In chapter 12 he says that the spirit returns to God, and later the Bible tells us much more."
+     ]
+    ],
+    "ask": [
+     "What would you do differently this week if you remembered that your days are numbered?",
+     "What simple joy do you keep putting off?"
+    ],
+    "v": [
+     [
+      4,
+      "There is hope, however, for anyone who is among the living; for even a live dog is better than a dead lion."
+     ],
+     [
+      7,
+      "Go, eat your bread with joy, and drink your wine with a cheerful heart, for God has already approved your works:"
+     ],
+     [
+      10,
+      "Whatever you find to do with your hands, do it with all your might, for in Sheol, where you are going, there is no work or planning or knowledge or wisdom."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Поки ти живеш",
+    "story": "Помирають усі, і добрі, і злі. Ніхто не знає своєї години, як риба не знає про сітку. Тому Проповідник каже: їж свій хліб із радістю, люби того, хто поруч, працюй на повну силу. Наприкінці він згадує бідного чоловіка, який урятував місто, а його забули.",
+    "main": "Смерть певна, а час її прихований. Проповідник робить із цього несподіваний висновок. Він кличе прийняти сьогоднішній день із радістю, бо саме сюди поставив нас Бог.",
+    "gospel": "З цієї сітки не вирватися ні швидкому, ні сильному, ні розумному. Але Ісус увійшов у смерть і вийшов живий. Він назвав Себе воскресінням і життям та сказав, що той, хто вірить у Нього, житиме, хоч і помре (Івана 11:25). Він кличе навернутися до Нього й повірити, поки ми живемо, бо після смерті суд (Євреїв 9:27).",
+    "step": "Обери одну справу, яку робиш абияк. Зроби її сьогодні на повну силу.",
+    "prayer": "Боже, я не знаю свого останнього дня, а Ти знаєш. Дякую, що сьогодні я живу. Навчи мене їсти, любити й працювати з радістю. Приведи мене до Ісуса, Який переміг смерть. Амінь.",
+    "points": [
+     [
+      "Краще собаці живому",
+      "Лев значно сильніший за будь-якого собаку. І все-таки Проповідник каже, що живому собаці краще, ніж мертвому левові. Поки людина живе, є надія. Якщо в тебе немає сил жити, почуй це: твоє життя в Божих руках, воно не закінчене, і сьогодні можна попросити допомоги в лікаря, у друга чи на лінії підтримки (в Україні це 7333)."
+     ],
+     [
+      "«Померлі нічого не знають»",
+      "Проповідник описує те, що видно звідси, «під сонцем». Померлі вже не беруть участі в нашій праці, любові й сварках. Він не пояснює всього, що буде після смерті. У розділі 12 він каже, що дух вертається до Бога, а далі Біблія відкриває значно більше."
+     ]
+    ],
+    "ask": [
+     "Що ти зробиш інакше цього тижня, якщо пам’ятатимеш, що твої дні полічені?",
+     "Яку просту радість ти постійно відкладаєш?"
+    ],
+    "v": [
+     [
+      4,
+      "Хто знаходиться поміж живих, той має надію, бо краще собаці живому, ніж левові мертвому!"
+     ],
+     [
+      7,
+      "Тож іди, їж із радістю хліб свій, та з серцем веселим вино своє пий, коли Бог уподобав Собі твої вчинки!"
+     ],
+     [
+      10,
+      "Все, що всилі чинити рука твоя, теє роби, бо немає в шеолі, куди ти йдеш, ні роботи, ні роздуму, ані знання, ані мудрости!"
+     ]
+    ]
+   }
+  },
+  {
+   "c": 10,
+   "en": {
+    "title": "Dead flies in the perfume",
+    "story": "More short sayings follow, this time about foolishness. The Teacher speaks of bad rulers, loose tongues, dull axes and leaking roofs. Most of the pictures come from an ordinary working day.",
+    "main": "A little foolishness can spoil much good, as a few dead flies spoil expensive perfume. Wisdom is often something small done in time: you sharpen the axe, mend the roof or keep silent.",
+    "gospel": "Jesus said that the mouth speaks what fills the heart, and that we will answer for every careless word (Matthew 12:34–36). So our problem is deeper than bad habits. God’s own wisdom looked foolish to many: a Saviour who died on a cross (1 Corinthians 1:23–24). Those who come to Him sorry for what they have said and done, and who trust Him, are forgiven and learn to speak in a new way.",
+    "step": "Mend one small thing you have been putting off, or take back one sharp word.",
+    "prayer": "Lord, set a guard over my mouth. Show me the small foolish things that I excuse. Forgive me for words that hurt people, and teach me the wisdom that comes from You. Amen.",
+    "points": [
+     [
+      "Small things, large damage",
+      "One sentence said in anger can end a friendship. A leak that nobody repairs brings down the ceiling. The Teacher isn’t trying to frighten us with every mistake. He asks us not to call a thing harmless only because it is small."
+     ],
+     [
+      "A calm answer to an angry boss",
+      "If a ruler is angry with you, the Teacher says, stay calm and don’t rush away from your post, because calmness can settle great offences. This is wise advice for an ordinary quarrel at work. It isn’t a command to stay where someone beats or threatens you. There the wise thing is to go to a safe place and ask for help."
+     ]
+    ],
+    "ask": [
+     "Which small thing are you calling harmless?",
+     "Which of your words this week did good, and which did damage?"
+    ],
+    "v": [
+     [
+      1,
+      "As dead flies bring a stench to the perfumer’s oil, so a little folly outweighs wisdom and honor."
+     ],
+     [
+      10,
+      "If the axe is dull and the blade unsharpened, more strength must be exerted, but skill produces success."
+     ],
+     [
+      12,
+      "The words of a wise man’s mouth are gracious, but the lips of a fool consume him."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Мертві мухи в пахощах",
+    "story": "Далі знову короткі вислови, цього разу про глупоту. Проповідник говорить про поганих правителів, нестримані язики, тупі сокири й діряві дахи. Майже всі образи взяті зі звичайного робочого дня.",
+    "main": "Дрібка глупоти псує багато доброго, як кілька мертвих мух псують дорогу оливу. А мудрість часто є малою справою, зробленою вчасно: нагострити сокиру, полагодити дах, промовчати.",
+    "gospel": "Ісус сказав, що уста говорять те, чим переповнене серце, і що ми відповімо за кожне порожнє слово (Матвія 12:34–36). Отже, наша біда глибша за погані звички. А Божа мудрість багатьом здалася глупотою: Спаситель, Який помер на хресті (1 Коринтян 1:23–24). Хто приходить до Нього, шкодуючи про сказане й зроблене, і довіряється Йому, той має прощення і вчиться говорити по-новому.",
+    "step": "Полагодь одну дрібницю, яку давно відкладаєш, або попроси вибачення за одне гостре слово.",
+    "prayer": "Господи, постав сторожу біля моїх уст. Покажи мені дрібну глупоту, яку я виправдовую. Прости за слова, які поранили людей, і навчи мудрості, що від Тебе. Амінь.",
+    "points": [
+     [
+      "Мала річ, велика шкода",
+      "Одне речення, сказане в гніві, може закінчити дружбу. Протікання, якого ніхто не лагодить, валить стелю. Проповідник не хоче залякати нас кожною помилкою. Він просить не називати річ безпечною тільки тому, що вона мала."
+     ],
+     [
+      "Спокій перед чиїмось гнівом",
+      "Якщо на тебе розгнівався володар, каже Проповідник, не кидай свого місця, бо лагідність залагоджує навіть великі провини. Це мудра порада для звичайної сварки на роботі. Це не наказ лишатися там, де тебе б’ють чи погрожують. Там мудро піти в безпечне місце й попросити допомоги."
+     ]
+    ],
+    "ask": [
+     "Яку малу річ ти називаєш безпечною?",
+     "Які твої слова цього тижня принесли добро, а які шкоду?"
+    ],
+    "v": [
+     [
+      1,
+      "Мертві мухи псують та зашумовують оливу мироварника, так трохи глупоти псує мудрість та славу."
+     ],
+     [
+      10,
+      "Як залізо ступіє, й хтось леза не вигострить, той мусить напружити свою силу, та мудрість зарадить йому!"
+     ],
+     [
+      12,
+      "Слова з уст премудрого милість, а губи безумного нищать його:"
+     ]
+    ]
+   }
+  },
+  {
+   "c": 11,
+   "en": {
+    "title": "Sow without seeing the harvest",
+    "story": "The Teacher now speaks about giving, sowing and being young. We don’t know what will come, he says, so be generous, get on with your work, and enjoy the light while you have it.",
+    "main": "If you wait until nothing can go wrong, you will never sow. We don’t understand all that God does, and we don’t have to. We can do good today and leave the result with Him.",
+    "gospel": "The Teacher speaks to a young man who can enjoy life and will also answer to God for it. The New Testament tells us who the Judge is: Jesus, whom God raised from the dead (Acts 17:31). The same Jesus first came to save. He took the guilt of sinners on Himself. Turn to Him now, while the light is still sweet, and you will meet the Judge as your Saviour.",
+    "step": "Do one good thing today whose result you will never see.",
+    "prayer": "God, You make everything, and I don’t know Your ways. Give me courage to sow and to share. Teach me to be glad in the light, and to live so that I am not afraid of Your judgment. Amen.",
+    "points": [
+     [
+      "Bread on the water",
+      "To throw bread on water looks like losing it. The Teacher tells us to share widely, with seven people or even eight, because nobody knows what trouble is coming. In hard times neighbours who share often keep each other going. This is wise advice and not a promise that every gift will be paid back."
+     ],
+     [
+      "Joy with open eyes",
+      "“Rejoice, O young man, while you are young.” God isn’t against joy. But the same verse says that He will bring us to judgment for all we do. The two belong together. Joy becomes lighter when you have nothing to hide."
+     ]
+    ],
+    "ask": [
+     "What good thing are you putting off until conditions are perfect?",
+     "With whom could you share something, even though you don’t have much?"
+    ],
+    "v": [
+     [
+      1,
+      "Cast your bread upon the waters, for after many days you will find it again."
+     ],
+     [
+      4,
+      "He who watches the wind will fail to sow, and he who observes the clouds will fail to reap."
+     ],
+     [
+      6,
+      "Sow your seed in the morning, and do not rest your hands in the evening, for you do not know which will succeed, whether this or that, or if both will equally prosper."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Сіяти, не бачачи врожаю",
+    "story": "Тепер Проповідник говорить про щедрість, сівбу й молодість. Ми не знаємо, що буде, каже він, тому ділися, берися до праці й тішся світлом, поки воно є.",
+    "main": "Якщо чекати, доки ніщо не зможе піти не так, ніколи не посієш. Ми не розуміємо всього, що робить Бог, і не мусимо. Можна зробити добро сьогодні, а наслідок лишити Йому.",
+    "gospel": "Проповідник звертається до юнака, який може тішитися життям і відповість за нього перед Богом. Новий Заповіт каже, Хто буде Суддею: Ісус, Якого Бог воскресив із мертвих (Дії 17:31). Той самий Ісус спершу прийшов спасти. Він узяв на Себе вину грішників. Навернися до Нього тепер, поки світло солодке, і ти зустрінеш Суддю як свого Спасителя.",
+    "step": "Зроби сьогодні одне добро, наслідку якого ніколи не побачиш.",
+    "prayer": "Боже, Ти робиш усе, а я не знаю Твоїх доріг. Дай мені сміливості сіяти й ділитися. Навчи мене радіти світлу й жити так, щоб не боятися Твого суду. Амінь.",
+    "points": [
+     [
+      "Хліб на воді",
+      "Кинути хліб на воду — це ніби втратити його. Проповідник радить ділитися з багатьма, із сімома й навіть вісьмома, бо ніхто не знає, яке лихо надійде. У важкі часи сусіди, які діляться, часто допомагають одне одному вистояти. Це мудра порада, а не обіцянка, що кожен дар повернеться."
+     ],
+     [
+      "Радість із відкритими очима",
+      "«Тішся, юначе, своїм молодецтвом». Бог не проти радості. Але той самий вірш каже, що за все Він приведе нас на суд. Ці дві речі йдуть разом. Радіти легше, коли немає чого приховувати."
+     ]
+    ],
+    "ask": [
+     "Яке добро ти відкладаєш до кращих умов?",
+     "З ким ти можеш чимось поділитися, навіть якщо маєш небагато?"
+    ],
+    "v": [
+     [
+      1,
+      "Хліб свій пускай по воді, бо по багатьох днях знов знайдеш його."
+     ],
+     [
+      4,
+      "Хто вважає на вітер, не буде той сіяти, а хто споглядає на хмари, не буде той жати."
+     ],
+     [
+      6,
+      "Сій ранком насіння своє, та й під вечір хай не спочиває рука твоя, не знаєш бо ти, котре вийде на краще тобі, оце чи оте, чи обоє однаково добрі."
+     ]
+    ]
+   }
+  },
+  {
+   "c": 12,
+   "en": {
+    "title": "Before the silver cord breaks",
+    "story": "The Teacher describes old age like a house that is growing dark: hands tremble, eyes grow dim, doors close. Then the body returns to dust and the spirit returns to God. The book ends with one short conclusion.",
+    "main": "After all his searching the Teacher says: remember your Creator early, fear Him and keep His commandments. Everything “under the sun” passes away, but God remains, and nothing we do is hidden from Him.",
+    "gospel": "The book ends with judgment: God will look at every deed, also at the hidden ones. If this is so, who can stand? Christ kept God’s commandments for people who have broken them. God put our sin on Him, and gives His righteousness, a clean record before God, to everyone who believes in Him (2 Corinthians 5:21). A person who has been forgiven like this begins to obey out of love.",
+    "step": "Call or visit an older person. Ask what they would tell you about life, and listen.",
+    "prayer": "My Creator, I want to remember You now and not only at the end. My hidden things are open before You. Cover my guilt with the righteousness of Jesus, and teach me to fear You and to love Your commandments. Amen.",
+    "points": [
+     [
+      "Old age without make-up",
+      "The poem is honest and tender. The strong men stoop, the songs grow faint, and a road that was once easy feels dangerous. If you are old or ill, or you care for someone who is, you can hear that God knows what this is like. Weakness doesn’t make a person less precious to the One who made them."
+     ],
+     [
+      "Remember now",
+      "The Teacher speaks to the young, because it is easy to say “later”. But he doesn’t say that it is too late for anyone else. As long as the silver cord isn’t broken, you can still turn to God."
+     ]
+    ],
+    "ask": [
+     "What do you usually put off with the word “later”?",
+     "How does it change today for you that God sees also what is hidden?"
+    ],
+    "v": [
+     [
+      1,
+      "Remember your Creator in the days of your youth, before the days of adversity come and the years approach of which you will say, “I find no pleasure in them,”"
+     ],
+     [
+      7,
+      "before the dust returns to the ground from which it came and the spirit returns to God who gave it."
+     ],
+     [
+      13,
+      "When all has been heard, the conclusion of the matter is this: Fear God and keep His commandments, because this is the whole duty of man."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Поки не порвався срібний шнурок",
+    "story": "Проповідник описує старість, мов дім, у якому темніє: руки тремтять, очі слабнуть, двері зачиняються. Потім тіло вертається в порох, а дух до Бога. Книга закінчується одним коротким висновком.",
+    "main": "Після всіх пошуків Проповідник каже: пам’ятай свого Творця змолоду, бійся Його й виконуй Його заповіді. Усе «під сонцем» минає, а Бог лишається, і ніщо з наших діл від Нього не сховане.",
+    "gospel": "Книга закінчується судом: Бог розгляне кожну справу, навіть потаємну. Якщо так, хто встоїть? Христос виконав Божі заповіді за людей, які їх порушили. Бог поклав на Нього наш гріх, а Його праведність, тобто чисте ім’я перед Богом, дає кожному, хто вірить у Нього (2 Коринтян 5:21). Людина, якій стільки прощено, починає слухатися Бога з любові.",
+    "step": "Подзвони літній людині або відвідай її. Запитай, що вона сказала б тобі про життя, і послухай.",
+    "prayer": "Творче мій, я хочу пам’ятати про Тебе тепер, а не лише наприкінці. Усе моє потаємне відкрите перед Тобою. Покрий мою вину праведністю Ісуса й навчи мене боятися Тебе та любити Твої заповіді. Амінь.",
+    "points": [
+     [
+      "Старість без прикрас",
+      "Вірш чесний і ніжний. Сильні зігнулися, пісні затихають, дорога, колись легка, лякає. Якщо ти в літах чи хворієш або доглядаєш когось такого, знай: Бог розуміє, як це. Слабкість не робить людину менш дорогою для Того, Хто її створив."
+     ],
+     [
+      "Пам’ятай тепер",
+      "Проповідник звертається до молодих, бо легко сказати «потім». Але він не каже, що для інших уже пізно. Поки срібний шнурок не порвався, до Бога ще можна повернутися."
+     ]
+    ],
+    "ask": [
+     "Що ти зазвичай відкладаєш словом «потім»?",
+     "Що змінює для тебе те, що Бог бачить і потаємне?"
+    ],
+    "v": [
+     [
+      1,
+      "І пам’ятай в днях юнацтва свого про свого Творця, аж поки не прийдуть злі дні, й не наступлять літа, про які говорити ти будеш: Для мене вони неприємні!"
+     ],
+     [
+      7,
+      "І вернеться порох у землю, як був, а дух вернеться знову до Бога, що дав був його!"
+     ],
+     [
+      13,
+      "Підсумок усього почутого: Бога бійся, й чини Його заповіді, бо належить це кожній людині!"
+     ]
+    ]
+   }
+  }
+ ]
+}
