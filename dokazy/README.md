@@ -7,23 +7,21 @@ A free page that helps a family prepare a claim about damaged, destroyed or inac
 **Чернетка / Draft.** https://eku279.github.io/dokazy/
 
 ## What it does
-1. Asks a few questions and shows which claim categories fit (prepares A3.1, A3.2, A3.3 and A3.6; links to the official page for A1.1, A1.2 and A3.7).
-2. Records what happened, in the person's own words.
-3. Lists the kinds of evidence the official pages name and checks each added file: format, whether it opens, date and place of the photo.
-4. Adds up amounts for each claim and writes out how they were worked out.
-5. Saves a ZIP with a summary, a list of items and the files, sorted by topic and unchanged.
+1. Asks a few questions, answered by tapping, and shows which claim categories fit (A3.1, A3.2, A3.3 and A3.6; links to the official page for A1.1, A1.2 and A3.7).
+2. Gives a checklist of documents to gather, what to have ready and how to work out the amount.
+3. Explains how to file in Diia and prints the checklist, a blank table for items and costs, and a sample neighbour's statement.
 
 ## Privacy
-Everything runs in the browser. The page makes no network requests, uses no cookies or storage, and loads no outside fonts or scripts. A content security policy blocks connections.
+There is nothing to type and nothing to upload. The page makes no network requests, uses no cookies or storage, and loads no outside fonts or scripts. A content security policy blocks connections.
 
 ## Files
 - `rules.json`: categories, evidence lists and sources in Ukrainian and English. Reuse it in your own project.
 - `template.html`: the page. `build.py` puts `rules.json` into it and writes `index.html`.
-- `tests/test_page.py`: browser tests with made-up families and real file types.
+- `tests/test_page.py`: browser tests with made-up families.
 
 ```
 python3 build.py
-pip install playwright pillow && playwright install chromium
+pip install playwright && playwright install chromium
 python3 tests/test_page.py
 ```
 

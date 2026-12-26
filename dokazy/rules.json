@@ -65,8 +65,8 @@
     "Forced move within Ukraine"
    ],
    "who": [
-    "Окрема заява про сам переїзд. Ця сторінка її не готує.",
-    "A separate claim about the move itself. This page doesn't prepare it."
+    "Окрема заява про сам переїзд. Ця сторінка про неї докладно не розповідає.",
+    "A separate claim about the move itself. This page doesn't cover it in detail."
    ],
    "prepare": false,
    "url": "https://rd4u.coe.int/uk/a1.1-involuntary-internal-displacement"
@@ -104,7 +104,6 @@
     "A3.2",
     "A3.6"
    ],
-   "folder": "1 Право власності",
    "title": [
     "Що майно ваше",
     "That the property is yours"
@@ -145,7 +144,6 @@
    "cats": [
     "A3.3"
    ],
-   "folder": "2 Проживання",
    "title": [
     "Що ви там жили",
     "That you lived there"
@@ -184,7 +182,6 @@
     "A3.2",
     "A3.3"
    ],
-   "folder": "3 Подія і пошкодження",
    "title": [
     "Що сталося і що пошкоджено",
     "What happened and what was damaged"
@@ -229,7 +226,6 @@
    "cats": [
     "A3.6"
    ],
-   "folder": "4 Втрата доступу",
    "title": [
     "Що доступу до майна немає",
     "That you can't reach the property"
@@ -264,7 +260,6 @@
     "A3.2",
     "A3.6"
    ],
-   "folder": "5 Вартість",
    "title": [
     "Скільки це коштувало або коштує ремонт",
     "What it was worth, or what the repair costs"
@@ -301,7 +296,6 @@
    "cats": [
     "A3.3"
    ],
-   "folder": "6 Витрати на переїзд і нове житло",
    "title": [
     "Витрати на переїзд і нове житло",
     "Costs of moving and new housing"
@@ -347,5 +341,158 @@
    "Посібник Project Expedite Justice та ВАР, березень 2026",
    "https://nizhynrada.gov.ua/files/2026-04-06/BjSTcNOUDW.pdf"
   ]
+ ],
+ "prepare": [
+  {
+   "cats": [
+    "A3.1",
+    "A3.2",
+    "A3.3",
+    "A3.6"
+   ],
+   "items": [
+    [
+     "Точна адреса, площа, кількість кімнат і поверх",
+     "Exact address, area, number of rooms and floor"
+    ],
+    [
+     "Дата події, хоча б приблизна",
+     "Date of the event, at least roughly"
+    ],
+    [
+     "Що сталося: коли, куди влучило або як ви втратили доступ, хто це бачив",
+     "What happened: when, what was hit or how you lost access, who saw it"
+    ]
+   ]
+  },
+  {
+   "cats": [
+    "A3.1",
+    "A3.2",
+    "A3.3"
+   ],
+   "items": [
+    [
+     "Що саме пошкоджено, знищено або втрачено",
+     "What exactly was damaged, destroyed or lost"
+    ]
+   ]
+  },
+  {
+   "cats": [
+    "A3.1",
+    "A3.2",
+    "A3.6"
+   ],
+   "items": [
+    [
+     "Коли майно стало вашим і чи є запис у Державному реєстрі прав",
+     "When the property became yours, and whether it is in the State Register"
+    ],
+    [
+     "Хто ще є співвласником і які в кого частки",
+     "Who the other co-owners are, and their shares"
+    ]
+   ]
+  },
+  {
+   "cats": [
+    "A3.2"
+   ],
+   "items": [
+    [
+     "Для чого ви використовували це приміщення",
+     "What you used the premises for"
+    ]
+   ]
+  },
+  {
+   "cats": [
+    "A3.1",
+    "A3.2"
+   ],
+   "items": [
+    [
+     "Номер повідомлення про пошкодження в Дії, номер і дата акта обстеження",
+     "Number of the damage report in Diia, number and date of the inspection report"
+    ]
+   ]
+  },
+  {
+   "cats": [
+    "A3.3"
+   ],
+   "items": [
+    [
+     "Відколи ви там жили, з ким і чи були там зареєстровані",
+     "Since when you lived there, with whom, and whether you were registered there"
+    ],
+    [
+     "Куди ви переїхали",
+     "Where you moved"
+    ]
+   ]
+  },
+  {
+   "cats": [
+    "A3.1",
+    "A3.2",
+    "A3.3"
+   ],
+   "items": [
+    [
+     "Яку компенсацію призначила держава і скільки ви вже отримали",
+     "What compensation the state awarded and how much you have received"
+    ]
+   ]
+  },
+  {
+   "cats": [
+    "A3.1",
+    "A3.2",
+    "A3.3",
+    "A3.6"
+   ],
+   "items": [
+    [
+     "Номер кримінального провадження, якщо воно є",
+     "Criminal case number, if there is one"
+    ],
+    [
+     "Орієнтовна сума і як ви її порахували",
+     "Approximate amount and how you worked it out"
+    ]
+   ]
+  }
+ ],
+ "amount": [
+  {
+   "cats": [
+    "A3.1",
+    "A3.2"
+   ],
+   "text": [
+    "Майно пошкоджене? Рахуйте ремонт. Знищене? Рахуйте його вартість. Якщо майно спільне, рахуйте тільки свою частку.",
+    "Damaged? Count the repairs. Destroyed? Count its value. If the property is co-owned, count only your own share."
+   ]
+  },
+  {
+   "cats": [
+    "A3.6"
+   ],
+   "text": [
+    "Беріть вартість майна до 24 лютого 2022 року. Якщо воно спільне, рахуйте тільки свою частку.",
+    "Use the value of the property before 24 February 2022. If it is co-owned, count only your own share."
+   ]
+  },
+  {
+   "cats": [
+    "A3.3"
+   ],
+   "text": [
+    "Рахуйте звичайні речі, переїзд і нове житло. Пройдіться подумки кімнатами: кухня, спальня, ванна, коридор, балкон. Спільні витрати родини вказуйте тільки в одній заяві.",
+    "Count ordinary belongings, moving and new housing. Walk through the rooms in your mind: kitchen, bedroom, bathroom, hall, balcony. Put costs the family shared in one claim only."
+   ]
+  }
  ]
 }
