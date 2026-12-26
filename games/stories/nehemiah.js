@@ -24,7 +24,7 @@ GAMES.push({
       { who: ['A goldsmith and a perfume-maker', 'Золотар і парфумер'], say: ['We usually hold small tools. But we can lift stones too (Nehemiah 3:8).', 'Ми звикли до дрібних інструментів. Але й каміння піднімемо (Неемії 3:8).'], a: 'man', b: 'girl' },
       { who: ['The priests', 'Священники'], say: Q('each of the priests made repairs in front of his own house', 'направляли священики, кожен навпроти дому свого', 'Nehemiah 3:28', 'Неемії 3:28'), a: 'boaz', b: 'man2' },
       { who: ['People from Tekoa', 'Люди з Текоа'], say: ['Our nobles refused to work. We came without them (Nehemiah 3:5).', 'Наші вельможі відмовилися працювати. Ми прийшли без них (Неемії 3:5).'], a: 'man2', b: 'man' },
-      { who: ['A tired builder', 'Стомлений будівничий'], say: ['We have no strength left, and there is still so much rubble (Nehemiah 4:10). But with you we’ll go on.', 'Сили вже немає, а каміння ще стільки (Неемії 4:4). Але з тобою працюватимемо далі.'], a: 'man', b: 'man2' },
+      { who: ['A tired builder', 'Стомлений будівничий'], say: ['We have no strength left, and there is still so much rubble (Nehemiah 4:10). But with you we’ll go on.', 'Сили вже немає, а уламків ще стільки (Неемії 4:4). Але з тобою працюватимемо далі.'], a: 'man', b: 'man2' },
       { who: ['The merchants', 'Купці'], say: ['Our shops can wait (Nehemiah 3:32).', 'Крамниці зачекають (Неемії 3:32).'], a: 'girl', b: 'man' }];
     const S = L.secs = X.map((x, i) => ({ x, i, n: 0, h: .16 + hash(i + 2) * .1, up: 0, done: false, open: false })); let carry = false, now = 0;
     L.wallArt = c => {
@@ -58,7 +58,7 @@ GAMES.push({
       if (now === 1) yield* mock(); if (now === 3) yield* letter();
     }
     function* mock() {
-      yield* say(['Tobiah, an enemy', 'Товійя, ворог'], ['If a fox climbed up on that wall, it would fall down!', 'Якщо на той мур вилізе лисиця, він завалиться!']); yield* say(null, ['Laughter comes first, then threats. The enemies plan to attack while the people are working.', 'Спершу насмішки, потім погрози. Вороги задумали напасти, поки люди працюють.']);
+      yield* say(['Tobiah, an enemy', 'Товійя, ворог'], ['If a fox climbed up on that wall, it would fall down!', 'Якщо на той мур вилізе лисиця, він завалиться!']); yield* say(null, ['Mocking comes first, then threats. The enemies plan to attack while the people are working.', 'Спершу насмішки, потім погрози. Вороги задумали напасти, поки люди працюють.']);
       yield* ask(null, ['What does Nehemiah do?', 'Що робить Неемія?'], [
         [['He prays and posts a guard.', 'Молиться й ставить сторожу.']],
         [['He prays and leaves the wall unguarded.', 'Молиться, а мур лишає без сторожі.'], ['He does pray. And then he does what he can.', 'Він справді молиться. А потім робить те, що може.']],
@@ -84,7 +84,7 @@ GAMES.push({
       else if (L.hold) {
         if (P.hold) { held += dt; L.threat = Math.max(0, L.threat - dt * .5); } else L.threat = Math.min(1, L.threat + dt * .11);
         if (held > .4 && L.threat <= 0) { L.hold = null; L.meters = []; $('#meters').innerHTML = ''; metWas = ''; snd('pick'); toast(['They see that the wall is guarded, and turn back.', 'Вони бачать, що мур стережуть, і повертають назад.']); goal(['Go on building', 'Будуй далі']); }
-        else if (L.threat >= 1) { L.threat = .55; if (s.n > 1) { s.n--; snd('fall', .6); } toast(['The builders are frightened and drop a stone. Hold “Watch”.', 'Будівничі лякаються й упускають камінь. Тримай «Пильнуй».']); }
+        else if (L.threat >= 1) { L.threat = .55; if (s.n > 1) { s.n--; snd('fall', .6); } toast(['The builders are frightened and drop a stone. Hold “Watch”.', 'Будівничі лякаються, і камінь випадає в них із рук. Тримай «Пильнуй».']); }
       }
     };
   },
