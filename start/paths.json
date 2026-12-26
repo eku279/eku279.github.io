@@ -1,6 +1,216 @@
-{"paths":[
-{"id":"john","uk":["Хто такий Ісус? Євангеліє від Івана за 21 день","Один розділ на день. Іван був учнем Ісуса й написав цю книгу, щоб люди повірили в Нього (Івана 20:31)."],"en":["Who is Jesus? The Gospel of John in 21 days","One chapter a day. John was a disciple of Jesus, and he wrote this book so that people would believe in Him (John 20:31)."],"items":["john 1","john 2","john 3","john 4","john 5","john 6","john 7","john 8","john 9","john 10","john 11","john 12","john 13","john 14","john 15","john 16","john 17","john 18","john 19","john 20","john 21"]},
-{"id":"nights","uk":["Сім псалмів для важких ночей","Псалми — це молитви й пісні. Ці сім можна читати, коли страшно або не спиться."],"en":["Seven psalms for hard nights","The psalms are prayers and songs. Read these seven when you are afraid or can’t sleep."],"items":["psalms 3","psalms 4","psalms 13","psalms 23","psalms 46","psalms 77","psalms 121"]},
-{"id":"story","uk":["Уся біблійна історія за 12 читань","Від створення світу до нової землі: головні події одна за одною."],"en":["The story of the whole Bible in 12 readings","From the creation of the world to the new earth: the main events, one after another."],"items":["genesis 1","genesis 3","genesis 12","exodus 12","2-samuel 7","isaiah 53","luke 2","luke 23","luke 24","acts 2","romans 5","revelation 21"]},
-{"id":"ruth","uk":["Книга Рут за чотири дні","Коротка історія про двох вдів, голод і довгу дорогу додому."],"en":["The book of Ruth in four days","A short story about two widows, a famine and a long road home."],"items":["ruth 1","ruth 2","ruth 3","ruth 4"]}
-]}
+{
+ "paths": [
+  {
+   "id": "john",
+   "uk": [
+    "Хто такий Ісус? Євангеліє від Івана за 21 день",
+    "Один розділ на день. Іван був учнем Ісуса й написав цю книгу, щоб люди повірили в Нього (Івана 20:31)."
+   ],
+   "en": [
+    "Who is Jesus? The Gospel of John in 21 days",
+    "One chapter a day. John was a disciple of Jesus, and he wrote this book so that people would believe in Him (John 20:31)."
+   ],
+   "items": [
+    "john 1",
+    "john 2",
+    "john 3",
+    "john 4",
+    "john 5",
+    "john 6",
+    "john 7",
+    "john 8",
+    "john 9",
+    "john 10",
+    "john 11",
+    "john 12",
+    "john 13",
+    "john 14",
+    "john 15",
+    "john 16",
+    "john 17",
+    "john 18",
+    "john 19",
+    "john 20",
+    "john 21"
+   ]
+  },
+  {
+   "id": "nights",
+   "uk": [
+    "Сім псалмів для важких ночей",
+    "Псалми — це молитви й пісні. Ці сім можна читати, коли страшно або не спиться."
+   ],
+   "en": [
+    "Seven psalms for hard nights",
+    "The psalms are prayers and songs. Read these seven when you are afraid or can’t sleep."
+   ],
+   "items": [
+    "psalms 3",
+    "psalms 4",
+    "psalms 13",
+    "psalms 23",
+    "psalms 46",
+    "psalms 77",
+    "psalms 121"
+   ]
+  },
+  {
+   "id": "story",
+   "uk": [
+    "Уся біблійна історія за 12 читань",
+    "Від створення світу до нової землі: головні події одна за одною."
+   ],
+   "en": [
+    "The story of the whole Bible in 12 readings",
+    "From the creation of the world to the new earth: the main events, one after another."
+   ],
+   "items": [
+    "genesis 1",
+    "genesis 3",
+    "genesis 12",
+    "exodus 12",
+    "2-samuel 7",
+    "isaiah 53",
+    "luke 2",
+    "luke 23",
+    "luke 24",
+    "acts 2",
+    "romans 5",
+    "revelation 21"
+   ]
+  },
+  {
+   "id": "ruth",
+   "uk": [
+    "Книга Рут за чотири дні",
+    "Коротка історія про двох вдів, голод і довгу дорогу додому."
+   ],
+   "en": [
+    "The book of Ruth in four days",
+    "A short story about two widows, a famine and a long road home."
+   ],
+   "items": [
+    "ruth 1",
+    "ruth 2",
+    "ruth 3",
+    "ruth 4"
+   ]
+  }
+ ],
+ "needs": [
+  {
+   "id": "fear",
+   "uk": [
+    "Мені страшно",
+    "Якщо небезпека поруч, спершу подбай про укриття й безпеку. Читання почекає."
+   ],
+   "en": [
+    "I’m afraid",
+    "If danger is near, get to a safe place first. The reading can wait."
+   ],
+   "items": [
+    "psalms 27",
+    "psalms 46",
+    "psalms 56",
+    "isaiah 41",
+    "mark 4-35",
+    "matthew 6-25"
+   ]
+  },
+  {
+   "id": "grief",
+   "uk": [
+    "У мене горе",
+    "Ісус теж плакав біля гробу друга (Івана 11:35). Тут можна читати повільно й зупинятися."
+   ],
+   "en": [
+    "I’m grieving",
+    "Jesus wept at a friend’s grave too (John 11:35). You can read slowly here, and stop."
+   ],
+   "items": [
+    "john 11",
+    "psalms 34",
+    "psalms 42",
+    "lamentations 3",
+    "1-thessalonians 4",
+    "revelation 21"
+   ]
+  },
+  {
+   "id": "anger",
+   "uk": [
+    "Я злюся",
+    "Свій гнів можна принести Богові. Якщо тебе кривдять, шукай безпечне місце й людей, які допоможуть."
+   ],
+   "en": [
+    "I’m angry",
+    "You can bring your anger to God. If someone is hurting you, look for a safe place and people who will help."
+   ],
+   "items": [
+    "psalms 37",
+    "habakkuk 1",
+    "psalms 94",
+    "james 1",
+    "romans 12",
+    "jonah 4"
+   ]
+  },
+  {
+   "id": "lonely",
+   "uk": [
+    "Мені самотньо",
+    "Напиши сьогодні хоча б одній людині, якій довіряєш."
+   ],
+   "en": [
+    "I feel lonely",
+    "Write to at least one person you trust today."
+   ],
+   "items": [
+    "psalms 142",
+    "genesis 16",
+    "1-kings 19",
+    "psalms 102",
+    "psalms 139",
+    "psalms 68"
+   ]
+  },
+  {
+   "id": "guilt",
+   "uk": [
+    "Мене мучить провина",
+    "Якщо хтось скривдив тебе, винна та людина, а не ти."
+   ],
+   "en": [
+    "I feel guilty",
+    "If someone has hurt you, that person is to blame, not you."
+   ],
+   "items": [
+    "psalms 32",
+    "psalms 51",
+    "luke 15",
+    "luke 18-9",
+    "john 21",
+    "1-john 1"
+   ]
+  },
+  {
+   "id": "doubt",
+   "uk": [
+    "Мені важко вірити",
+    "У Біблії люди ставлять Богові прямі запитання. Свої теж можна поставити."
+   ],
+   "en": [
+    "I find it hard to believe",
+    "People in the Bible ask God direct questions. You can ask yours too."
+   ],
+   "items": [
+    "mark 9",
+    "john 20",
+    "psalms 73",
+    "psalms 77",
+    "matthew 11",
+    "luke 24"
+   ]
+  }
+ ]
+}
