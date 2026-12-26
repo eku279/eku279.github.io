@@ -6,6 +6,7 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 |---|---|
 | `today` | Слово на сьогодні, a passage from John and prayers for each day |
 | `growing` | Рости у Христі, 12 short lessons |
+| `english` | English course for Ukrainian speakers |
 | `koly` | Коли болить, help for grief and hard times |
 | `catechism` | Two Reformed catechisms in Ukrainian, as open data |
 | `glossary` | Church glossary in English, Ukrainian and Chinese |
