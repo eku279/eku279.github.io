@@ -20,6 +20,12 @@ The same page holds a second guide, for Ukrainians moving to Odesa from other re
 
 **https://eku279.github.io/odesa/ua/** (English: https://eku279.github.io/odesa/?g=ua&l=en)
 
+## Moving to Odesa
+
+The same page holds a third guide, for English speakers coming from abroad to live, work or volunteer: visas and permits, dual citizenship, the route, housing, money and tax, wartime safety, doctors, Ukrainian phrases. In English only. Switch at the top of the page. No second AI has reviewed this one yet.
+
+**https://eku279.github.io/odesa/en/**
+
 ## 内容 / Contents
 
 - 来之前：该不该来、签证和文件、行李、路线 / Before you come: deciding, visa and papers, packing, the route

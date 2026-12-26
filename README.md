@@ -17,7 +17,7 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 | `rezume` | Résumé helper for job seekers |
 | `dokazy` | Evidence folder: claims to the Register of Damage for Ukraine (draft, not checked by a lawyer) |
 | `books` | Bible picture books |
-| `odesa` | Guides to Odesa: for Chinese music students, and for Ukrainians from other regions |
+| `odesa` | Guides to Odesa: for Chinese music students, for Ukrainians from other regions, and for English speakers from abroad |
 | `bible` | Find by Bible passage: everything on the site about a chapter |
 | `tools` | Scripts that GitHub runs every Monday |
 
