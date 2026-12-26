@@ -1,0 +1,612 @@
+{
+ "id": "song-of-songs",
+ "n": 22,
+ "en": "Song of Songs",
+ "uk": "Пісня над піснями",
+ "titleEn": "Song of Songs",
+ "titleUk": "Пісня над піснями",
+ "introEn": "Love poems about a man and a woman who delight in each other.",
+ "introUk": "Вірші про кохання чоловіка й жінки, які тішаться одне одним.",
+ "ch": [
+  {
+   "id": "1-1",
+   "r": "1:1–7",
+   "ru": "1:1–7",
+   "en": {
+    "title": "Don’t stare at my dark skin",
+    "story": "The most beautiful song in the Bible begins with a woman who misses the man she loves. She asks for his kiss, praises his good name and explains why she is sunburnt: her brothers made her work in the vineyards. Then she asks where she can find him at midday.",
+    "main": "This is a poem about love between a man and a woman, and God has put it in His book. Longing is nothing to be ashamed of here. A tired, sunburnt woman may speak first, and she may want to be loved without hiding.",
+    "gospel": "She asks people not to stare. We are afraid that whoever sees us exactly will turn away, and before God there is more to hide than sunburn. He sees our sin too. Jesus came to people whom others avoided, and He carried their guilt to the cross. Bring Him what you usually cover. He doesn’t turn away anyone who comes to Him, leaves sin behind and believes (John 6:37).",
+    "step": "Do one small thing today for your own tired body: sleep earlier, drink water, or make the doctor’s appointment you keep putting off.",
+    "prayer": "Lord, You know what the years have done to me. Thank You that I don’t have to hide from You. Wash away my guilt, and teach me to look at others without contempt. Amen.",
+    "points": [
+     [
+      "Is this really in the Bible?",
+      "Yes. Many Christians have read the Song as a picture of Christ and His people, and Paul does compare marriage with that love (Ephesians 5:31–32). But first it says what it seems to say: affection and desire in marriage are a good gift of God. We needn’t look for a secret message in every kiss."
+     ],
+     [
+      "Other people’s work on her face",
+      "She has looked after everybody’s vineyard except her own. Her skin shows what her family demanded of her. She says two things together, “I am dark, yet lovely,” and she doesn’t wait until she looks better before she loves. Maybe your body also carries traces of hard years. They don’t make you less worth knowing."
+     ]
+    ],
+    "ask": [
+     "What do you hope that nobody will notice about you?",
+     "Whose vineyard are you keeping while your own is neglected?"
+    ],
+    "v": [
+     [
+      2,
+      "Let him kiss me with the kisses of his mouth! For your love is more delightful than wine."
+     ],
+     [
+      5,
+      "I am dark, yet lovely, O daughters of Jerusalem, like the tents of Kedar, like the curtains of Solomon."
+     ],
+     [
+      6,
+      "Do not stare because I am dark, for the sun has gazed upon me. My mother’s sons were angry with me; they made me a keeper of the vineyards, but my own vineyard I have neglected."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Не дивіться, що я смаглява",
+    "story": "Найкраща пісня Біблії починається голосом жінки, яка тужить за коханим. Вона хоче його поцілунку, хвалить його добре ім’я й пояснює, чому така засмагла: брати змусили її працювати у виноградниках. А потім питає, де знайти його опівдні.",
+    "main": "Це поезія про кохання чоловіка й жінки, і Бог дав їй місце у Своїй книзі. Туги тут ніхто не соромиться. Втомлена, обпалена сонцем жінка може заговорити першою й хотіти, щоб її любили без прикрас.",
+    "gospel": "Вона просить на неї не дивитися. Ми теж боїмося, що хто побачить нас як є, той відвернеться, а перед Богом ховаємо щось більше, ніж засмагу. Він бачить і наш гріх. Ісус приходив до тих, кого інші обминали, і поніс їхню провину на хрест. Принеси Йому те, що звично прикриваєш. Він не вижене нікого, хто приходить до Нього, лишає гріх і вірує (Івана 6:37).",
+    "step": "Зроби сьогодні щось мале для свого втомленого тіла: ляж раніше, випий води або запишися до лікаря, якого давно відкладаєш.",
+    "prayer": "Господи, Ти знаєш, що зробили зі мною роки. Дякую, що від Тебе не треба ховатися. Змий мою провину й навчи дивитися на інших без зневаги. Амінь.",
+    "points": [
+     [
+      "Таке справді є в Біблії?",
+      "Так. Багато християн читали Пісню як образ Христа та Його народу, і Павло справді порівнює шлюб із цією любов’ю (Ефесян 5:31–32). Але насамперед вона каже те, що каже: ніжність і бажання в шлюбі — добрий Божий дар. Не треба шукати таємного змісту в кожному поцілунку."
+     ],
+     [
+      "Чужа робота на її обличчі",
+      "Вона доглядала всі виноградники, крім власного. На її шкірі видно, чого від неї вимагала рідня. Вона каже про себе дві речі разом: чорна й гарна. І не чекає, поки матиме кращий вигляд, щоб кохати. Може, і твоє тіло несе сліди важких років. Через них ти не менш варта людина."
+     ]
+    ],
+    "ask": [
+     "Чого в собі ти волієш нікому не показувати?",
+     "Чий виноградник ти стережеш, поки твій власний заростає?"
+    ],
+    "v": [
+     [
+      2,
+      "Нехай він цілує мене поцілунками уст своїх, бо ліпші кохання твої від вина!"
+     ],
+     [
+      5,
+      "Дочки єрусалимські, я чорна та гарна, немов ті намети кедарські, мов занавіси Соломонові!"
+     ],
+     [
+      6,
+      "Не дивіться на те, що смуглявенька я, бож сонце мене опалило, сини неньки моєї на мене розгнівалися, настановили мене сторожити виноградники, та свого виноградника власного не встерегла я!..."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "1-8",
+   "r": "1:8–17",
+   "ru": "1:8–17",
+   "en": {
+    "title": "They say it to each other’s face",
+    "story": "He answers her: follow the tracks of the flock, and you will find me. Then both begin to praise each other. He compares her with a royal mare, she compares him with myrrh and henna blossom, and the grass under the trees is house enough for them.",
+    "main": "Good love finds words. Each of them praises the other, and neither makes the other small. Affection that is spoken gives safety to the one who hears it.",
+    "gospel": "Kind words heal a lot, but they can’t take away guilt, and even the best husband or wife can’t carry that for us. Jesus, who knows the worst about us, laid down His life for us, and He called His disciples friends (John 15:13–15). His love isn’t blind: He names our sin and calls us away from it. Listen to His voice, turn round and trust Him, and you will be loved by Someone who knows everything.",
+    "step": "Tell a person close to you one thing you value in them. Be exact, and leave out every “but”.",
+    "prayer": "God, thank You for every good word I have received. Forgive the sharp ones I have spoken. Put true and kind words into my mouth today, and comfort those who hear none. Amen.",
+    "points": [
+     [
+      "From “do not stare” to “how beautiful”",
+      "A few lines earlier she was ashamed of her sunburnt face. Now she hears what the man who loves her sees. He doesn’t laugh at her worry and doesn’t say that looks aren’t important. Notice that she answers in the same way: “How handsome you are, my beloved!” Men need to hear it as well."
+     ],
+     [
+      "And if nobody says such things to me?",
+      "Then this passage may hurt. It is a love song and not a test that everyone has to pass. The Bible honors people who live alone, and Jesus Himself was not married. If sweet words were once used to control or deceive you, you may be careful, and you may take your time."
+     ]
+    ],
+    "ask": [
+     "Which kind sentence from years ago do you still remember?",
+     "What good thing do you think about someone and never say?"
+    ],
+    "v": [
+     [
+      8,
+      "If you do not know, O fairest of women, follow the tracks of the flock, and graze your young goats near the tents of the shepherds."
+     ],
+     [
+      15,
+      "How beautiful you are, my darling! Oh, how very beautiful! Your eyes are like doves."
+     ],
+     [
+      16,
+      "How handsome you are, my beloved! Oh, how delightful! The soft grass is our bed."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Вони кажуть це одне одному",
+    "story": "Він відповідає їй: іди слідами отари і знайдеш. Потім обоє починають хвалити одне одного. Він порівнює її з царською лошицею, вона його — з миррою та квітом хни, а трава під деревами їм за дім.",
+    "main": "Добра любов знаходить слова. Кожне з них хвалить друге, і ніхто нікого не принижує. Сказана ніжність дає спокій тому, хто її чує.",
+    "gospel": "Добре слово багато зцілює, але провини не знімає, і найкращий чоловік чи дружина не понесе її за нас. Ісус знає про нас найгірше, а життя за нас віддав і назвав Своїх учнів друзями (Івана 15:13–15). Його любов не сліпа: Він називає наш гріх гріхом і кличе лишити його. Послухай Його голосу, навернися й довірся Йому, і тебе любитиме Той, хто знає все.",
+    "step": "Скажи близькій людині, що саме ти в ній цінуєш. Конкретно й без жодного «але».",
+    "prayer": "Боже, дякую за кожне добре слово, яке мені подарували. Прости мої гострі слова. Вклади сьогодні в мої уста правдиве й лагідне й утіш тих, хто нічого доброго не чує. Амінь.",
+    "points": [
+     [
+      "Від «не дивіться» до «яка ти прекрасна»",
+      "Кількома рядками раніше вона соромилася свого засмаглого обличчя. Тепер вона чує, що бачить той, хто її кохає. Він не сміється з її тривоги й не відмахується. І вона відповідає так само: «Який ти прекрасний, о мій ти коханий». Чоловікам теж треба це чути."
+     ],
+     [
+      "А якщо мені ніхто такого не каже?",
+      "Тоді цей уривок може заболіти. Це пісня про кохання, а не іспит, який мусить скласти кожен. Біблія шанує людей, що живуть без пари, та й Сам Ісус не був одружений. Якщо колись солодкими словами тебе обманювали чи тримали в покорі, можна поводитися обережно й не поспішати."
+     ]
+    ],
+    "ask": [
+     "Яке добре слово, сказане багато років тому, ти досі пам’ятаєш?",
+     "Що хороше ти про когось думаєш, але ніколи не кажеш?"
+    ],
+    "v": [
+     [
+      8,
+      "Якщо ти не знаєш цього, вродливіша посеред жінок, то вийди собі за слідами отари, і випасуй при шатрах пастуших козлятка свої."
+     ],
+     [
+      15,
+      "Яка ти прекрасна, моя ти подруженько, яка ти хороша! Твої очі немов голубині!"
+     ],
+     [
+      16,
+      "Який ти прекрасний, о мій ти коханий, який ти приємний! а ложе нам зелень!"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "3-1",
+   "r": "3:1–5",
+   "ru": "3:1–5",
+   "en": {
+    "title": "Up at night, looking for him",
+    "story": "At night she reaches for the man she loves, and he isn’t there. She goes out, searches streets and squares, asks the watchmen and at last finds him. She holds him and won’t let go. Then she warns the young women of Jerusalem not to awaken love before its time.",
+    "main": "Love makes us strong, and it also makes us open to pain. The poem doesn’t hide the empty place at night. Because love is so powerful, the woman asks her friends to treat it carefully and not to rush it.",
+    "gospel": "The poem is about a woman and a man, and it should stay that way. But Jesus did speak of a search that He makes Himself: He came to seek and to save the lost (Luke 19:10). We didn’t go out to look for Him first. He walked our dark streets as far as the cross. If you hear Him call you, stop running, leave what is wrong, and entrust yourself to Him.",
+    "step": "Before you go to bed, say to God the name of the person you miss, and add one sentence about them.",
+    "prayer": "God, You see me at night when I can’t sleep. Be near when a place beside me is empty. Teach me to wait without growing hard, and heal what was hurt in me too early. Amen.",
+    "points": [
+     [
+      "The empty side of the bed",
+      "Whoever has lost someone, or waits for someone who is far away, knows verse 1. “I sought him, but did not find him.” For her the night ends well. For some of us it doesn’t end that way, and the Bible doesn’t scold us for reaching out a hand in the dark."
+     ],
+     [
+      "“Until the time is right”",
+      "She says this three times in the Song. She has nothing against love: she is glad of it. But she knows that desire, once awake, doesn’t go back to sleep on command. Waiting for marriage is no punishment. And if someone woke it in you too early, by pressure or by force, the guilt is theirs and not yours."
+     ]
+    ],
+    "ask": [
+     "Whom do you miss when the house is quiet?",
+     "Where are you hurrying something that needs time?"
+    ],
+    "v": [
+     [
+      1,
+      "On my bed at night I sought the one I love; I sought him, but did not find him."
+     ],
+     [
+      4,
+      "I had just passed them when I found the one I love. I held him and would not let go until I had brought him to my mother’s house, to the chamber of the one who conceived me."
+     ],
+     [
+      5,
+      "O daughters of Jerusalem, I adjure you by the gazelles and does of the field: Do not arouse or awaken love until the time is right."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Серед ночі вона йде його шукати",
+    "story": "Уночі вона шукає коханого, а його нема. Вона виходить, обходить вулиці й майдани, питає сторожів і нарешті знаходить. Обіймає й не відпускає. А тоді просить єрусалимських дівчат не будити кохання завчасно.",
+    "main": "Кохання дає силу, і воно ж робить нас вразливими. Пісня не приховує порожнього місця поруч уночі. Саме тому, що любов така сильна, жінка просить подруг берегти її й не квапити.",
+    "gospel": "Ця пісня про жінку й чоловіка, хай так і лишається. Але Ісус справді говорив про пошук, на який вийшов Сам: Він прийшов знайти й спасти загублене (Луки 19:10). Не ми перші вирушили по Нього. Це Він пройшов нашими темними вулицями аж до хреста. Якщо чуєш, що Він тебе кличе, спинися, лиши лихе й ввір себе Йому.",
+    "step": "Перед сном назви Богові ім’я людини, за якою сумуєш, і додай про неї одне речення.",
+    "prayer": "Боже, Ти бачиш мене вночі, коли не спиться. Будь поруч, коли місце біля мене порожнє. Навчи мене чекати й не черствіти і зціли те, що зранили в мені зарано. Амінь.",
+    "points": [
+     [
+      "Порожня половина ліжка",
+      "Хто когось утратив або чекає когось здалеку, той розуміє перший вірш: шукала і не знайшла. Для неї ця ніч закінчується добре. Не в кожного з нас так, і Біблія не докоряє тому, хто простягає руку в темряву."
+     ],
+     [
+      "Не будити завчасно",
+      "У Пісні вона просить про це тричі. Проти кохання вона нічого не має, вона йому рада. Але знає: розбуджене бажання не засне на наказ. Чекати до шлюбу — не покарання. А якщо хтось розбудив це в тобі зарано, тиском чи силою, винен він, а не ти."
+     ]
+    ],
+    "ask": [
+     "За ким ти сумуєш, коли в домі стає тихо?",
+     "Що ти підганяєш, хоч воно потребує часу?"
+    ],
+    "v": [
+     [
+      1,
+      "По ночах на ложі своїм я шукала того, кого покохала душа моя... Шукала його, та його не знайшла..."
+     ],
+     [
+      4,
+      "Небагато пройшла я від них, та й знайшла я того, кого покохала душа моя: схопила його, й не пустила його, аж поки його не ввела у дім неньки своєї, та в кімнату тієї, що в утробі носила мене!..."
+     ],
+     [
+      5,
+      "Заклинаю я вас, дочки єрусалимські, газелями чи польовими оленями, щоб ви не сполохали, щоб не збудили кохання, аж доки йому до вподоби!..."
+     ]
+    ]
+   }
+  },
+  {
+   "id": "3-6",
+   "r": "3:6–11",
+   "ru": "3:6–11",
+   "en": {
+    "title": "A wedding carriage with sixty guards",
+    "story": "A column of smoke and perfume rises from the desert. It is Solomon’s carriage, with silver posts, a purple seat and sixty armed men around it. The women of Zion, which is Jerusalem, are called to come and look at the king on his wedding day.",
+    "main": "A wedding is worth celebrating. The poem spends gold, purple and incense on the day of the king’s joy, and his mother has placed the crown on his head. Public promises and shared joy give love a home.",
+    "gospel": "For some readers this procession has never come, or it ended at a cemetery. The New Testament speaks of another wedding, when Christ will take His people to Himself, and it calls those blessed who are invited (Revelation 19:7–9). One doesn’t need a partner for that. The Bridegroom gave His life for His bride and is faithful as no king has been. His invitation goes to sinners: come, let go of your sin, believe in Him.",
+    "step": "Send good wishes or an old photo to a couple you know, or thank someone who has stayed faithful to you.",
+    "prayer": "Lord, thank You for days when people laugh and dance together. Protect young couples in dangerous times. Comfort those who stand at the side of the road, and prepare me for Your great feast. Amen.",
+    "points": [
+     [
+      "Swords beside the bridegroom",
+      "The guards are there against “the terror of the night”. Even this shining day needs protection. Whoever has married in wartime understands that at once: joy and danger can stand in the same photograph. The danger doesn’t make the joy wrong."
+     ],
+     [
+      "But Solomon had hundreds of wives",
+      "True, and the Bible says that they turned his heart away from God (1 Kings 11:3–4). It never recommends that. The poem sings of one day, and the story tells what became of the man. A splendid beginning doesn’t carry a marriage: faithfulness does, on days without incense."
+     ]
+    ],
+    "ask": [
+     "Which happy day of your life do you like to remember, and who was there?",
+     "What helps love to last when the party is over?"
+    ],
+    "v": [
+     [
+      7,
+      "Behold, it is Solomon’s carriage, escorted by sixty of the mightiest men of Israel."
+     ],
+     [
+      9,
+      "King Solomon has made his carriage out of the timber of Lebanon."
+     ],
+     [
+      11,
+      "Come out, O daughters of Zion, and gaze at King Solomon, wearing the crown his mother bestowed on the day of his wedding— the day of his heart’s rejoicing."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Весільні ноші й шістдесят охоронців",
+    "story": "З пустелі підіймається стовп диму й пахощів. Це несуть Соломона: срібні стовпці, пурпурове сидіння, а довкола шістдесят озброєних лицарів. Сіонських дочок, тобто жінок Єрусалима, кличуть подивитися на царя в день його весілля.",
+    "main": "Весілля варте свята. На день царської радості поет не шкодує золота, пурпуру й ладану, а вінець цареві поклала на голову мати. Привселюдні обітниці й спільна радість дають коханню дім.",
+    "gospel": "У когось такого весілля не було, а в когось усе закінчилося на цвинтарі. Новий Заповіт говорить про інше весілля, коли Христос прийме до Себе Свій народ, і називає блаженними, тобто щасливими, тих, хто запрошений (Об’явлення 19:7–9). Для цього не треба мати пару. Цей Наречений віддав життя за Свою наречену й вірний, як жоден цар. Він запрошує грішників: прийди, лиши свій гріх, повір у Нього.",
+    "step": "Надішли добрі побажання чи стару світлину подружжю, яке знаєш, або подякуй тому, хто лишився вірним тобі.",
+    "prayer": "Господи, дякую за дні, коли люди разом сміються й танцюють. Бережи молоді подружжя в небезпечний час. Утіш тих, хто стоїть обабіч дороги, і приготуй мене до Свого великого свята. Амінь.",
+    "points": [
+     [
+      "Мечі біля нареченого",
+      "Охорона стоїть «проти страху нічного». Навіть такий сяйливий день треба захищати. Хто одружувався під час війни, зрозуміє це відразу: радість і небезпека можуть бути на одній світлині. Через небезпеку радість не стає неправильною."
+     ],
+     [
+      "Але ж у Соломона були сотні дружин",
+      "Так, і Біблія каже, що вони відвернули його серце від Бога (1 Царів 11:3–4). Вона ніде цього не радить. Пісня співає про один день, а історія розповідає, що потім сталося з цією людиною. Блискучий початок шлюбу не втримає. Його тримає вірність у дні без ладану."
+     ]
+    ],
+    "ask": [
+     "Який щасливий день свого життя ти любиш згадувати і хто там був?",
+     "Що допомагає любові тривати, коли свято минуло?"
+    ],
+    "v": [
+     [
+      7,
+      "Ось ложе його, Соломонове, шістдесят лицарів навколо нього, із лицарів славних Ізраїлевих!"
+     ],
+     [
+      9,
+      "Ноші зробив собі цар Соломон із ливанських дерев:"
+     ],
+     [
+      11,
+      "Підіть і побачте, о дочки сіонські, царя Соломона в вінку, що ним мати його увінчала його в день весілля його та в день радости серця його!"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "5-1",
+   "r": "5:1–9",
+   "ru": "5:1–9",
+   "en": {
+    "title": "She opened the door too late",
+    "story": "After the joy of the wedding comes a bad night, perhaps a dream. He knocks. She has already washed and undressed, and she hesitates. When she opens, he has gone. She searches the city, the watchmen beat her, and she asks the other women for help.",
+    "main": "Even two people who love each other miss each other sometimes. A small “not now”, a disappointed departure, and suddenly there is distance. The poem doesn’t give one of them the blame. It shows how much she wants to close the gap again.",
+    "gospel": "The Song doesn’t say that the man at the door is Jesus. It does show what we are like: we want love and we open too slowly. In the New Testament it is God who acts first toward people who weren’t even looking for Him. While we were His enemies, we were offered peace through the death of His Son (Romans 5:10). Don’t leave that offer standing in the rain. Turn to Him, admit your sin, trust Him today.",
+    "step": "Write to someone you have been distant from: “I’d like to hear from you.” Do it only if contact with that person is safe.",
+    "prayer": "God, I am often too tired for the people I love. Wake my heart. Protect everyone who goes home tonight in fear, and bring to light what is done to them. Amen.",
+    "points": [
+     [
+      "Tired love",
+      "She isn’t cold. She is in bed and her feet are washed. Marriages often grow silent over such small things: one asks at the wrong hour, and the other answers without thinking. It is worth getting up, and it is worth asking again kindly. Nobody has a right to force the door, and in the poem he goes away instead."
+     ],
+     [
+      "The men who should have protected her",
+      "The watchmen hit her and take her cloak. It may be part of the dream, but such things do happen to women in real cities. The poem doesn’t say that she earned it by going out. If somebody hurts you, at home, in the street or in uniform, it isn’t your fault. Go to a safe place, tell someone you trust, and get help."
+     ]
+    ],
+    "ask": [
+     "With whom has a small “not now” become a long silence?",
+     "Who could help you if you didn’t want to search alone?"
+    ],
+    "v": [
+     [
+      2,
+      "I sleep, but my heart is awake. A sound! My beloved is knocking: “Open to me, my sister, my darling, my dove, my flawless one. My head is drenched with dew, my hair with the dampness of the night.”"
+     ],
+     [
+      6,
+      "I opened for my beloved, but he had turned and gone. My heart sank at his departure. I sought him, but did not find him. I called, but he did not answer."
+     ],
+     [
+      8,
+      "O daughters of Jerusalem, I adjure you, if you find my beloved, tell him I am sick with love."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Вона відчинила запізно",
+    "story": "Після весільної радості приходить погана ніч, може, сон. Він стукає. Вона вже вмилася, роздяглась і вагається. Коли відчиняє, його нема. Вона шукає по місту, сторожі б’ють її, і вона просить інших жінок допомогти.",
+    "main": "Навіть двоє, що кохають, часом розминаються. Маленьке «не зараз», розчарований відхід, і раптом між ними відстань. Пісня не призначає винного. Вона показує, як дуже жінка хоче цю відстань подолати.",
+    "gospel": "Пісня не каже, що чоловік під дверима — це Ісус. Але вона показує, які ми: хочемо любові й відчиняємо надто повільно. У Новому Заповіті Бог перший робить крок до тих, хто Його й не шукав. Ми були Йому ворогами, а Він дає примирення через смерть Свого Сина (Римлян 5:10). Не лишай Його за порогом. Навернися, визнай свій гріх і довірся Йому сьогодні.",
+    "step": "Напиши тому, від кого тебе віддалило: «Хочу почути, як ти». Але тільки якщо спілкування з цією людиною безпечне.",
+    "prayer": "Боже, я часто занадто втомлююся, щоб любити близьких. Розбуди моє серце. Захисти кожного, хто сьогодні йде додому зі страхом, і виведи на світло те, що з ними роблять. Амінь.",
+    "points": [
+     [
+      "Втомлена любов",
+      "Вона не байдужа. Вона вже в ліжку, і ноги помиті. Шлюби часто замовкають через такі дрібниці: одне просить невчасно, друге відповідає не подумавши. Варто підвестися, і варто лагідно попросити ще раз. А виламувати двері ніхто не має права, і в пісні він натомість відходить."
+     ],
+     [
+      "Ті, хто мав би її захистити",
+      "Сторожі б’ють її й здирають покривало. Можливо, це частина сну, але таке стається з жінками й у справжніх містах. Пісня не каже, що вона сама винна, бо вийшла з дому. Якщо хтось тебе кривдить, удома, на вулиці чи людина у формі, це не твоя вина. Іди в безпечне місце, скажи людині, якій довіряєш, і шукай допомоги."
+     ]
+    ],
+    "ask": [
+     "З ким маленьке «не зараз» переросло в довге мовчання?",
+     "Хто міг би тобі допомогти, щоб не шукати наодинці?"
+    ],
+    "v": [
+     [
+      2,
+      "Я сплю, моє ж серце чуває... Ось голос мого коханого!... Стукає... Відчини мені, сестро моя, о моя ти подруженько, голубко моя, моя чиста, бо росою покрилася вся моя голова, мої кучері краплями ночі!..."
+     ],
+     [
+      6,
+      "Відчинила своєму коханому, а коханий мій зник, відійшов!... Душі не ставало в мені, як він говорив... Я шукала його, та його не знайшла... Я гукала його, та він не відізвався до мене..."
+     ],
+     [
+      8,
+      "Заклинаю я вас, дочки єрусалимські, як мого коханого стрінете ви, що йому повісте? Що я хвора з кохання!"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "5-10",
+   "r": "5:10–16",
+   "ru": "5:10–16",
+   "en": {
+    "title": "This is my beloved, this is my friend",
+    "story": "The other women ask what is so special about him. She answers with pictures: gold, ravens, doves by a stream, lilies, marble, the cedars of Lebanon. And she finishes with a simple word: he is my friend.",
+    "main": "She doesn’t complain about the man who has gone away: she describes what she treasures in him. Love looks carefully and remembers. Its best word at the end isn’t “handsome” but “friend”.",
+    "gospel": "She can name ten things about the man she loves. What could we say about Jesus? The Gospels tell of One who touched the sick, defended the accused, told the truth to the powerful and prayed for those who crucified Him (Luke 23:34). He did it for sinners, so that we could be brought back to God. Get to know Him from the Gospels. And when you see who He is, don’t only admire Him: let go of your sin and trust yourself to Him.",
+    "step": "Write five exact sentences about someone you love or have lost. If they are alive, read them to that person.",
+    "prayer": "Lord, thank You for faces and voices I will never forget. Let me see the people near me while they are here. And open my eyes for Jesus, until I can say who He is to me. Amen.",
+    "points": [
+     [
+      "Odd compliments",
+      "Hair like a raven and cheeks like a bed of spices sound strange to us. She isn’t drawing him from a photo. She takes the most precious things she knows and says: this is what he is worth to me. Your own pictures would be different. The point is that she has looked at him long enough to have some."
+     ],
+     [
+      "Missing someone who is gone",
+      "People in mourning often do just what she does. They tell strangers about his hands, her voice, the way he laughed. It isn’t weakness, and there is no date by which it has to stop. If you have lost someone, you may describe them out loud."
+     ]
+    ],
+    "ask": [
+     "What three words describe a person you love?",
+     "What do you find beautiful in Jesus, and what is still strange to you?"
+    ],
+    "v": [
+     [
+      10,
+      "My beloved is dazzling and ruddy, outstanding among ten thousand."
+     ],
+     [
+      16,
+      "His mouth is most sweet; he is altogether lovely. This is my beloved, and this is my friend, O daughters of Jerusalem."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Оце мій коханий, оце мій друг",
+    "story": "Жінки питають, чим він особливий. Вона відповідає образами: золото, ворон, голубки над водою, лілеї, мармур, ливанські кедри. А закінчує простим словом: це мій друг.",
+    "main": "Вона не нарікає на того, хто пішов, а розповідає, що їй у ньому дороге. Любов уважно дивиться й пам’ятає. І найкраще слово вона лишає на кінець: він їй друг.",
+    "gospel": "Про коханого вона може назвати десять речей. А що ми сказали б про Ісуса? Євангелія розповідають про Того, хто торкався хворих, захищав обвинувачених, казав правду сильним і молився за тих, хто Його розпинав (Луки 23:34). Він зробив це для грішників, щоб повернути нас до Бога. Пізнавай Його з Євангелій. А коли побачиш, хто Він, не спиняйся на захопленні: лиши гріх і ввір Йому себе.",
+    "step": "Напиши п’ять точних речень про того, кого любиш або кого вже нема. Якщо людина жива, прочитай їй.",
+    "prayer": "Господи, дякую за обличчя й голоси, яких я не забуду. Дай мені бачити рідних, поки вони поруч. І відкрий мені очі на Ісуса, аж доки я зможу сказати, хто Він для мене. Амінь.",
+    "points": [
+     [
+      "Дивні компліменти",
+      "Кучері, як ворон, і щоки, як грядка бальзаму, — для нас це чудно. Вона не змальовує його з фотографії. Вона бере найдорожче, що знає, і каже: ось чого він для мене вартий. У тебе образи були б інші. Важливо, що вона дивилася на нього досить довго, щоб їх мати."
+     ],
+     [
+      "Коли сумуєш за тим, кого нема",
+      "У жалобі люди часто роблять те саме. Розповідають незнайомим про його руки, її голос, про те, як він сміявся. Це не слабкість, і немає дати, до якої треба перестати. Якщо помер хтось із твоїх, можна описувати цю людину вголос."
+     ]
+    ],
+    "ask": [
+     "Які три слова описують людину, яку ти любиш?",
+     "Що в Ісусі для тебе прекрасне, а що ще незрозуміле?"
+    ],
+    "v": [
+     [
+      10,
+      "Коханий мій білий й рум’яний, визначніший він від десяти тисяч інших..."
+     ],
+     [
+      16,
+      "Уста його солодощі, і він увесь пожадання... Оце мій коханий, й оце мій дружок, дочки єрусалимські!"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "7-1",
+   "r": "7:1–9",
+   "ru": "7:2–10",
+   "en": {
+    "title": "Nothing about her is shameful to him",
+    "story": "The husband looks at his wife from her sandals to her hair and praises her openly. He speaks of jewels, wheat, a tower, Mount Carmel and a palm tree. She answers him just as warmly in the last lines.",
+    "main": "The Bible isn’t embarrassed by the human body. Between husband and wife, looking, touching and desire are clean, because God made them. The poem speaks about it in pictures, with joy and with respect.",
+    "gospel": "Our bodies matter so much to God that His Son took on a human body, was tired and hungry in it, was beaten in it and rose in it. Paul writes to people with a very messy past that they were washed and that their bodies belong to the Lord (1 Corinthians 6:11–13). This is offered to everyone who turns from sin to Christ and trusts Him: He forgives what we did with our bodies, and He is gentle with what was done to us.",
+    "step": "Say thank you to God for one part of your body that has served you faithfully for years, your feet for example.",
+    "prayer": "Creator, You made my body, and You don’t despise it. Forgive me where I have used others with my eyes or hands. Heal what others have broken in me, and teach us tenderness. Amen.",
+    "points": [
+     [
+      "Why doesn’t he say it directly?",
+      "He uses images instead of naming everything bluntly, and that is part of the love. Pornography shows everything and knows nobody. Here a man speaks to one woman whom he knows, who is safe with him and who wants him too. That is a great difference, and it is why this page belongs in a marriage and not on a screen."
+     ],
+     [
+      "If your body has been hurt",
+      "Some readers can’t hear such words without fear, because someone used their body or mocked it. What happened to you wasn’t love, and it hasn’t made you dirty. You needn’t force yourself to like this poem. A good counselor or doctor can help, and God isn’t impatient with you."
+     ]
+    ],
+    "ask": [
+     "What did you learn about your body as a child, in words or in silence?",
+     "How can one tell respect from mere wanting?"
+    ],
+    "v": [
+     [
+      1,
+      "How beautiful are your sandaled feet, O daughter of the prince! The curves of your thighs are like jewels, the handiwork of a master."
+     ],
+     [
+      6,
+      "How fair and pleasant you are, O love, with your delights!"
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Він нічого в ній не соромиться",
+    "story": "Чоловік дивиться на дружину від черевичків до кучерів і відкрито її хвалить. Він говорить про намисто, пшеницю, башту, гору Кармел і пальму. В останніх рядках вона відповідає йому так само ніжно.",
+    "main": "Біблія не ніяковіє перед людським тілом. Між чоловіком і дружиною погляд, дотик і бажання чисті, бо їх створив Бог. Пісня говорить про це образами, з радістю й повагою.",
+    "gospel": "Наше тіло таке важливе для Бога, що Його Син прийняв людське тіло, у ньому втомлювався й голодував, у ньому Його били, і в ньому Він воскрес. Людям із дуже заплутаним минулим Павло пише, що вони обмиті і що їхнє тіло для Господа (1 Коринтян 6:11–13). Це дано кожному, хто відвертається від гріха до Христа й довіряє Йому: Він прощає те, що ми зробили тілом, і лагідний до того, що зробили з нами.",
+    "step": "Подякуй Богові за одну частину свого тіла, яка роками тобі вірно служить, наприклад за ноги.",
+    "prayer": "Творче, Ти створив моє тіло і не гордуєш ним. Прости мені, якщо мої очі чи руки когось використали. Зціли те, що в мені зламали інші, і навчи нас ніжності. Амінь.",
+    "points": [
+     [
+      "Чому він не каже прямо?",
+      "Він добирає образи, а не називає все грубо, і це теж частина любові. Порнографія показує все й не знає нікого. Тут чоловік говорить до однієї жінки, яку він знає, якій із ним безпечно і яка хоче бути з ним. Різниця величезна. Тому місце цієї сторінки в шлюбі, а не на екрані."
+     ],
+     [
+      "Якщо твоє тіло скривдили",
+      "Дехто не може чути таких слів без страху, бо його тілом користувалися або з нього глузували. Те, що з тобою зробили, не було любов’ю, і брудною людиною воно тебе не робить. Не треба змушувати себе любити цей вірш. Може допомогти добрий психолог чи лікар, а Бог тебе не підганяє."
+     ]
+    ],
+    "ask": [
+     "Чого тебе в дитинстві навчили про тіло, словами чи мовчанкою?",
+     "Як відрізнити повагу від простого бажання мати?"
+    ],
+    "v": [
+     [
+      2,
+      "Хороші які стали ноги твої в черевичках, князівно моя! Заокруглення стегон твоїх мов намисто, руками мистецькими виточене!"
+     ],
+     [
+      7,
+      "Яка ти прекрасна й приємна яка, о кохання в розкошах!"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "7-10",
+   "r": "7:10–13",
+   "ru": "7:11–14",
+   "en": {
+    "title": "Let’s go and see if the vines are budding",
+    "story": "“I belong to my beloved, and his desire is for me,” the wife says. She invites him to leave the city: they will spend the night among wildflowers, get up early, and see what is in bloom. She has kept good things for him, new ones and old ones.",
+    "main": "Love needs time that belongs to nobody else. She doesn’t wait until he thinks of it. She plans a walk, and she knows that love lives both from what is familiar and from what is new.",
+    "gospel": "Neither the best marriage nor the loveliest spring brings the garden of Eden back. We have lost it through our sin, and we feel this in our closest relationships. Christ died and rose to put right what is broken between us and God, and from there He begins to change how we treat each other. Ask Him to begin with you: tell Him where you have sinned, and rely on Him.",
+    "step": "Invite someone, a husband, wife, friend or child, for a walk today, and look for something that is budding or green, even in winter.",
+    "prayer": "Father, thank You for vineyards, for early mornings and for people we may belong to. Give tired couples an hour together. Go also with those who walk alone, and make our love faithful. Amen.",
+    "points": [
+     [
+      "“His desire is for me”",
+      "After the first sin God said that desire and power would become tangled between husband and wife (Genesis 3:16). Here the same rare Hebrew word for desire returns, and there is no struggle in it: he longs for her, and she is safe. This is how God meant it."
+     ],
+     [
+      "“New as well as old”",
+      "A long marriage can do that too: the same bench, the same joke, and then something you never knew about the other. If you are caring for a sick husband or wife, a walk to the window may be your vineyard. And whoever has nobody to go with is allowed to go out and look at the blossom as well."
+     ]
+    ],
+    "ask": [
+     "What did you once enjoy with someone and then stop doing?",
+     "What new thing would you like to learn about a person you know well?"
+    ],
+    "v": [
+     [
+      10,
+      "I belong to my beloved, and his desire is for me."
+     ],
+     [
+      12,
+      "Let us go early to the vineyards to see if the vine has budded, if the blossom has opened, if the pomegranates are in bloom— there I will give you my love."
+     ],
+     [
+      13,
+      "The mandrakes send forth a fragrance, and at our door is every delicacy, new as well as old, that I have treasured up for you, my beloved."
+     ]
+    ]
+   },
+   "uk": {
+    "title": "Ходімо глянути, чи розпустився виноград",
+    "story": "Дружина каже: я належу коханому, і він прагне мене. Вона кличе його за місто: переночувати в селах, устати рано й подивитися, що зацвіло. Вона приберегла для нього добрі плоди, нові й старі.",
+    "main": "Коханню потрібен час, який не належить нікому іншому. Вона не чекає, поки він здогадається, а сама придумує прогулянку. І знає, що любов живе і звичним, і новим.",
+    "gospel": "Ні найкращий шлюб, ні найгарніша весна не повернуть саду Едему. Ми втратили його через свій гріх і відчуваємо це в найближчих стосунках. Христос помер і воскрес, щоб виправити зламане між нами й Богом, а звідти Він починає змінювати й те, як ми ставимося одне до одного. Попроси Його почати з тебе: скажи Йому, у чому твій гріх, і поклади на Нього надію.",
+    "step": "Поклич когось сьогодні на прогулянку, чоловіка, дружину, друга чи дитину, і пошукайте щось зелене або з бруньками, навіть узимку.",
+    "prayer": "Отче, дякую за виноградники, ранні ранки й людей, яким ми можемо належати. Дай утомленим подружжям годину разом. Іди й поруч із тими, хто гуляє на самоті, і зроби нашу любов вірною. Амінь.",
+    "points": [
+     [
+      "Він прагне мене",
+      "Після першого гріха Бог сказав, що між чоловіком і дружиною переплетуться бажання і влада (Буття 3:16). Тут вертається те саме рідкісне єврейське слово, і боротьби в ньому нема: він прагне її, а їй безпечно. Так це задумав Бог."
+     ],
+     [
+      "Плоди «нові та старі»",
+      "Довгий шлюб теж так уміє: та сама лавка, той самий жарт, а потім щось, чого ти про нього чи про неї ще не знаєш. Якщо ти доглядаєш хвору дружину чи хворого чоловіка, вашим виноградником може бути дорога до вікна. А кому піти нема з ким, той теж може вийти подивитися на цвіт."
+     ]
+    ],
+    "ask": [
+     "Що вам колись було добре робити разом, а потім це забулося?",
+     "Що нове тобі хотілося б дізнатися про людину, яку ти добре знаєш?"
+    ],
+    "v": [
+     [
+      11,
+      "Я належу своєму коханому, а його пожадання до мене!"
+     ],
+     [
+      13,
+      "Устанемо рано, й ходім у сади-виногради, подивимося, чи зацвів виноград, чи квітки розцвілись, чи гранатові яблуні порозцвітали?... Там кохання своє тобі дам!"
+     ],
+     [
+      14,
+      "Видадуть пах мандрагори, при наших же входах всілякі коштовні плоди, нові та старі, що я їх заховала для тебе, коханий ти мій!"
+     ]
+    ]
+   }
+  }
+ ]
+}
