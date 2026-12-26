@@ -14,6 +14,7 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 | `interpreter` | Sermon interpreter's helper, English and Ukrainian |
 | `church` | AI helper for churches |
 | `rezume` | Résumé helper for job seekers |
+| `dokazy` | Evidence folder: claims to the Register of Damage for Ukraine (draft, not checked by a lawyer) |
 | `books` | Bible picture books |
 | `odesa` | Guides to Odesa: for Chinese music students, and for Ukrainians from other regions |
 | `tools` | Scripts that GitHub runs every Monday |
