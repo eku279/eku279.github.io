@@ -176,6 +176,6 @@ The home page also describes the Channel Manager tool. Google's sign-in settings
 
 ## Giving link
 
-One English line with the Allegro giving link stands on the home page (under "Who makes this"), `books`, each book's own page, and the Reformed Library. Copy it to each new book page. Do not add it anywhere else or translate it into Ukrainian or Chinese: the other pages are for people in need, new believers or people who do not believe yet.
+One English line with the Allegro giving link stands on the home page (under "Who makes this"), `books`, each book's own page, the Reformed Library, and the English part of the [GitHub profile page](https://github.com/eku279/eku279). Copy it to each new book page. Do not add it anywhere else or translate it into Ukrainian or Chinese: the other pages are for people in need, new believers or people who do not believe yet.
 
 Found a mistake? [Open an issue](https://github.com/eku279/eku279.github.io/issues/new) or write to [@edi2730](https://www.instagram.com/edi2730/) on Instagram, in Ukrainian or English.
