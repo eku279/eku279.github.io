@@ -1,6 +1,6 @@
 /* The map is one SVG; the view glides to the part that matters. x = (longitude - 9) * 80, y = (44.5 - latitude) * 100. */
 {
-const { tr, el, btn, shuffle, verse, chime, page, screen, ROOT } = Shelf, NS = 'http://www.w3.org/2000/svg', CALM = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const { tr, el, btn, shuffle, verse, fx, page, screen, ROOT } = Shelf, NS = 'http://www.w3.org/2000/svg', CALM = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const W = { which: ['Which journey?', 'Яка подорож?'], next: ['Where to next? Tap the town on the map or below.', 'Куди далі? Торкнися міста на карті або внизу.'], no: x => [`Not ${x}. Read the hint once more.`, `Не туди: ${x}. Прочитай підказку ще раз.`], on: ['Go on', 'Далі'], go: ['Set out', 'Вирушити'], read: ['Read Acts', 'Читати Дії'], letter: ['Open the letter:', 'Відкрити лист:'], end: ['The end of the journey', 'Кінець подорожі'], all: ['Other journeys', 'Інші подорожі'], nextJ: ['Next journey', 'Наступна подорож'], map: ['Map of the eastern Mediterranean', 'Карта східного Середземномор’я'] };
 const at = t => [(TOWN[t][0] - 9) * 80, (44.5 - TOWN[t][1]) * 100], nm = t => TOWN[t][Shelf.uk ? 3 : 2];
 let s = null, view = [900, 200, 1400, 1000], raf = 0; const map = el('div');
@@ -36,7 +36,7 @@ function chart() {
   return c;
 }
 const light = (c, i) => { i == null ? delete c.dataset.on : c.dataset.on = i; c.querySelectorAll('.way').forEach(p => p.classList.toggle('on', +p.dataset.i === i)); };
-function menu() { s = null; const c = chart(); screen(c, el('h2', { textContent: tr(W.which) }), el('div', { className: 'pick' }, ...JOURNEY.map((j, i) => el('button', { type: 'button', style: `--way:${WAY[i]}`, onpointerenter: () => light(c, i), onpointerleave: () => light(c), onfocus: () => light(c, i), onblur: () => light(c), onclick: () => { s = { j: i, i: 0, step: 'intro' }; draw(true); } }, el('b', { textContent: tr(j.t) }), el('span', { textContent: tr(j.r) }))))); }
+function menu() { s = null; const c = chart(); screen(c, el('h2', { textContent: tr(W.which) }), el('div', { className: 'pick' }, ...JOURNEY.map((j, i) => el('button', { type: 'button', style: `--way:${WAY[i]}`, onpointerenter: () => light(c, i), onpointerleave: () => light(c), onfocus: () => light(c, i), onblur: () => light(c), onclick: () => { fx('page'); s = { j: i, i: 0, step: 'intro' }; draw(true); } }, el('b', { textContent: tr(j.t) }), el('span', { textContent: tr(j.r) }))))); }
 const box = el('div', { style: 'display:grid;gap:14px' }), fill = (...k) => box.replaceChildren(...k.filter(Boolean));
 function draw(first) {
   if (!s) return menu(); const J = JOURNEY[s.j]; if (!svg.isConnected) { screen(svg, box); view = frame([J.from, J.stops[0][0], J.stops[1][0]]); } if (first) document.querySelector('main').scrollIntoView({ block: 'start' });
@@ -45,13 +45,16 @@ function draw(first) {
   if (s.step === 'ask') { fill(el('p', { className: 'big soft', textContent: tr(st[2]) }), el('p', { className: 'say', role: 'status', textContent: tr(W.next) }), el('div', { className: 'pick' }, ...s.opts.map(t => { const b = btn(nm(t), () => choose(t)); b.style.fontWeight = 600; b.dataset.t = t; if (s.bad.has(t)) b.classList.add('no'); return b; }))); paint(); }
   if (s.step === 'there') { const l = was[5] && LETTER[was[5]], go = btn(W.on, () => { if (s.i < J.stops.length) ask(); else { s.step = 'end'; draw(); } }, true);
     fill(el('h2', { className: 'soft', textContent: nm(was[0]) }), el('p', { textContent: tr(was[3]) }), l && el('p', { style: 'color:var(--soft)', textContent: tr(l[1]) }), el('div', { className: 'acts' }, go, el('a', { href: `${ROOT}chapters/#acts-${was[1]}`, textContent: `${tr(W.read)} ${was[1]}` }), l && el('a', { href: `${ROOT}chapters/#${l[0][0]}-1`, textContent: `${tr(W.letter)} ${tr([l[0][1], l[0][2]])}` }))); paint(); go.focus({ preventScroll: true }); }
-  if (s.step === 'end') { chime(); s.opts = null; const go = s.j < JOURNEY.length - 1 && btn(W.nextJ, () => { s = { j: s.j + 1, i: 0, step: 'intro' }; draw(true); }, true); fill(el('h2', { textContent: tr(W.end) }), verse(J.verse), el('div', { className: 'acts' }, go, btn(W.all, menu))); look(frame([J.from, ...J.stops.map(x => x[0])])); }
+  if (s.step === 'end') { fx('done'); s.opts = null; const go = s.j < JOURNEY.length - 1 && btn(W.nextJ, () => { s = { j: s.j + 1, i: 0, step: 'intro' }; draw(true); }, true); fill(el('h2', { textContent: tr(W.end) }), verse(J.verse), el('div', { className: 'acts' }, go, btn(W.all, menu))); look(frame([J.from, ...J.stops.map(x => x[0])])); }
 }
 function ask() { const st = JOURNEY[s.j].stops[s.i], here = s.i ? JOURNEY[s.j].stops[s.i - 1][0] : JOURNEY[s.j].from; s.opts = shuffle([st[0], ...st[4]]); s.bad = new Set(); s.step = 'ask'; draw(); look(frame([here, ...s.opts])); }
+/* The sound of the way: a splash by sea, four steps by land. SEA: the stops of each journey that Paul reached by ship (Acts 13:4, 13:13, 14:26; 16:11, 17:14, 18:18, 18:21; 20:1, 20:6, 20:15, 21:3, 21:7; 27:1-28:13). */
+const SEA = [[0, 2, 7], [2, 5, 7, 8], [1, 3, 4, 5, 6], [0, 1, 2, 3, 4, 5]];
+const travel = () => { if (SEA[s.j].includes(s.i - 1)) fx('splash', 1, 450); else for (let i = 0; i < 4; i++) fx('tap', i % 2 ? .7 : 1, 450 + i * 230); };
 function choose(t) {
   if (!s || s.step !== 'ask' || s.bad.has(t)) return; const st = JOURNEY[s.j].stops[s.i];
-  if (t !== st[0]) { s.bad.add(t); box.querySelector('.say').textContent = tr(W.no(nm(t))); box.querySelector(`[data-t="${t}"]`).classList.add('no'); paint(); return; }
-  s.i++; s.opts = null; s.step = 'move'; s.run = 0; paint(); const len = () => svg.querySelector('#leg'), t0 = performance.now(), L = len().getTotalLength(), mine = s;
+  if (t !== st[0]) { fx('wrong'); s.bad.add(t); box.querySelector('.say').textContent = tr(W.no(nm(t))); box.querySelector(`[data-t="${t}"]`).classList.add('no'); paint(); return; }
+  fx('right'); s.i++; s.opts = null; s.step = 'move'; s.run = 0; paint(); travel(); const len = () => svg.querySelector('#leg'), t0 = performance.now(), L = len().getTotalLength(), mine = s;
   const step = n => { if (s !== mine) return; const k = CALM ? 1 : Math.min(1, (n - t0) / 1300), p = len().getPointAtLength(L * k); s.dot = [p.x, p.y]; paint(); const leg = len(); leg.setAttribute('stroke-dasharray', `${L * k} ${L * 2}`); if (k < 1) return void requestAnimationFrame(step); s.dot = null; s.run = null; s.step = 'there'; draw(); };
   cancelAnimationFrame(raf); requestAnimationFrame(step);
 }

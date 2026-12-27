@@ -194,6 +194,16 @@ The newer pages load `/report.js`. It adds one line with a link to Instagram and
 
 A report sent on GitHub wakes an AI agent, which prepares a correction for Edison to approve. It never publishes anything by itself. How it works and how to switch it off: `.github/agent/README.md`.
 
+## Sounds
+
+`sounds.js` plays short, quiet sounds and draws the switch “Sounds: On / Off” for the pages that have no sound code of their own: `games/paul`, `timeline`, `catechism` and `promise` (through `games/shelf.js`), `games/road` and the reading games and lamps on the chapter pages (`chapters/games.js`), `line`, `shahrai`, and the exercises of both language courses. The files are in `games/audio`. The bigger games, the word games and `silly` have their own sounds.
+
+- One choice for the site: the switch and the word games share `game-sound` in the reader’s own browser. Sounds are on until somebody turns them off.
+- For a new page: `<script src="/sounds.js"></script>`, then `window.Sounds?.play('right')` and `Sounds.button()`. Its first lines list the sounds. The page must work without the file.
+- Silent on purpose: `koly`, `dytyna`, `ne-naodyntsi`, all prayers and readings, `level` (it must not give answers away), the pages that open without internet, the part of `promise` about the cross, chapters about grief or violence (`QUIET` and `HARD` in `chapters/games.js`) and four events in `timeline` (`QUIET`).
+- No sirens, alarms, explosions or ringing phones anywhere: many visitors live with air raids.
+- In the Chinese course a word is spoken only after the chime. In `paul`, `SEA` lists the stops he reached by ship, from Acts.
+
 ## Music from Suno
 
 `music.js` puts a “Music: Off / On” switch in the header of the home page, `today`, `chapters`, `sections`, `silly`, `games/road`, `games/paul`, `games/timeline` and `games/catechism`. “On” opens Suno’s own player (`suno.com/embed/…?autoplay=true`), which starts the tune by itself; if a browser blocks that, the visitor taps Play, so the player must stay visible. “Off” takes the player away. The switch can’t see what happens inside the player: after the tune ends it still says “On”. Suno doesn’t document this setting, so test it if the music stops starting. No music file is stored here: Edison doesn’t want the tunes downloaded, and Suno no longer gives other sites a direct address of a file.
@@ -207,10 +217,10 @@ A report sent on GitHub wakes an AI agent, which prepares a correction for Ediso
 
 `buzz.js` gives the games and exercises short vibrations: a tick for a button, a double one for a right answer, a heavier one for a wrong answer or a blow, a longer one at the end of a game. It works on Android phones (Chrome, Edge, Opera, Samsung Internet). Safari has no vibration for web pages, and since iOS 26.5 a page can no longer use the detour some sites had found, so on iPhones nothing happens.
 
-- **Which sound feels like what:** `FEEL` next to the sound function of each game (`games/bible/engine.js`, `games/kit/kit.js`, `games/two-by-two/sound.js`, `games/holy-war/game.js`, `games/yellow-cart`), and one `Buzz.on(…)` line in `pilgrim` and at the end of each silly game. The patterns are in `P` in `buzz.js`. It works while the sound is off.
-- **Exercises:** `english`, `chinese`, `line`, `shahrai` and `chytannia` vibrate for right and wrong answers. `level` doesn't: a test shouldn't tell.
+- **Which sound feels like what:** `FEEL` next to the sound function of each game (`games/bible/engine.js`, `games/kit/kit.js`, `games/two-by-two/sound.js`, `games/holy-war/game.js`, `games/yellow-cart`), `FEEL` in `sounds.js` for all pages that take their sounds from there, and one `Buzz.on(…)` line in `pilgrim` and at the end of each silly game. The patterns are in `P` in `buzz.js`. It works while the sound is off.
+- **Exercises:** `english`, `chinese`, `line` and `shahrai` (through `sounds.js`) and `chytannia` vibrate for right and wrong answers. `level` doesn't: a test shouldn't tell.
 - **The switch** “Vibration: on / off” stands in the footer of `games`, `silly` and of those pages that have a footer, and holds for the whole site (`site-buzz` in the reader's own browser). It only shows on phones that can vibrate. People who reduce motion have it off until they turn it on.
-- **Never** on `koly`, `ne-naodyntsi`, `dytyna` or in the readings themselves. Also silent: the last stage of `christiana` (`quiet`), the cross in `promise` and the games on hard chapters. No long or alarm-like pattern: many readers live with air raid alerts.
+- **Never** on `koly`, `ne-naodyntsi`, `dytyna` or in the readings themselves. Also still: the last stage of `christiana` (`quiet`) and everything that `sounds.js` leaves silent, because there both come from the same call. No long or alarm-like pattern: many readers live with air raid alerts.
 
 ## Motion
 

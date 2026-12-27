@@ -70,7 +70,7 @@ footer{border-top:1.5px solid var(--line);padding-block:26px 44px;font-size:15px
 </main>
 <footer><div class="in" id="foot"></div></footer>
 
-<script src="/buzz.js"></script>
+<script src="/sounds.js"></script>
 <script>{
 let lang='uk';const $=i=>document.getElementById(i),L=a=>a[lang==='uk'?0:1];
 const LINK=['<u>[посилання]</u>','<u>[link]</u>'];
@@ -145,7 +145,7 @@ const GROUP=[['Покажіть сторінку на екрані або пер
 const SHEET=()=>`<h3>${L(['Вас кваплять? Покладіть слухавку.','Being rushed? Hang up.'])}</h3><ol><li>${L(['Не називайте кодів, PIN і трьох цифр на звороті картки.','Don’t give codes, your PIN or the three digits on the back of your card.'])}</li><li>${L(['Не відкривайте посилань про виплати.','Don’t open links about payments.'])}</li><li>${L(['Самі подзвоніть у банк або рідним.','Call the bank or your family yourself.'])}</li></ol>
 ${[['Телефон мого банку','My bank’s number'],['Кому подзвоню, перш ніж платити','Who I’ll call before I pay']].map(x=>`<div class="ln"><span>${L(x)}</span><i></i></div>`).join('')}
 <p>${L(['Гроші вже забрали? Спершу банк, потім кіберполіція:','Money already gone? First the bank, then the cyber police:'])} <b style="white-space:nowrap">0 800 505 170</b></p>`;
-let n=0,A=[];
+let n=0,A=[];const fx=x=>window.Sounds?.play(x);
 const phone=q=>{const w=L(q.who),voice=q.k==='call'||q.k==='voice',kind={sms:['СМС','SMS'],chat:['Месенджер','Messenger'],call:['Вхідний дзвінок','Incoming call'],voice:['Вхідний дзвінок','Incoming call']}[q.k];
 return `<div class="phone"><div class="scr"><div class="st"><span>14:26</span><span>${L(kind)}</span></div><div class="who"><i aria-hidden="true">${q.who[1]==='Unknown number'?'?':w[0]}</i><div><b>${w}</b><span>${L(voice?['розмова триває','call in progress']:['щойно','just now'])}</span></div></div>
 <div class="bub">${voice?`<div class="wave" aria-hidden="true">${[9,18,26,14,22,11,25,17,8,20,24,12,19,10,23,15].map(h=>`<s style="height:${h}px"></s>`).join('')}</div>`:''}${L(q.m)}</div><div class="tag">${L(['Навчальний приклад','Practice example'])} ${n+1} / ${Q.length}</div></div></div>`};
@@ -157,7 +157,7 @@ $('again').onclick=()=>{n=0;A=[];draw(1)}}
 else{const q=Q[n],a=A[n],done=a!==undefined;
 g.innerHTML=dots()+`<div class="ctx" tabindex="-1" id="res"><b>${L(['Ситуація','The situation'])}</b>${L(q.ctx)}</div>`+phone(q)+(done?`<div class="ans" id="ans" tabindex="-1"><h3 class="${q.s?'r':'g'}">${L(q.s?['Це шахраї','This is a scam']:['Це справжнє','This is genuine'])}</h3><p>${L(a===q.s?['Ви відповіли правильно.','You got it right.']:q.s?['Легко помилитися: повідомлення для того й написане.','An easy mistake: the message was written for that.']:['Обережність не завадить, але тут усе гаразд.','It’s good to be careful, but this one is fine.'])}</p><ul>${q.f.map(x=>`<li>${L(x)}</li>`).join('')}</ul><p><b>${L(['Що робити.','What to do.'])}</b> ${L(q.d)}</p><button type="button" id="next">${L(n+1<Q.length?['Далі','Next']:['Мій результат','My result'])}</button></div>`
 :`<div class="btns"><button type="button" class="bad" id="bs">${L(['Це шахраї','It’s a scam'])}</button><button type="button" class="good" id="bg">${L(['Справжнє','It’s genuine'])}</button></div>`);
-if(done)$('next').onclick=()=>{n++;draw(1)};else{const say=v=>{A[n]=v;window.Buzz?.(v===q.s?'good':'bad');draw(2)};$('bs').onclick=()=>say(1);$('bg').onclick=()=>say(0)}}
+const say=v=>{A[n]=v;fx(v===q.s?'right':'wrong');draw(2)};if(done)$('next').onclick=()=>{n++;fx(n<Q.length?'page':'done');draw(1)};else{$('bs').onclick=()=>say(1);$('bg').onclick=()=>say(0)}}
 if(focus){const e=$(focus===2?'ans':'res');e.focus({preventScroll:true});e.scrollIntoView({block:focus===2?'nearest':'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}
 const li=a=>a.map(x=>`<li>${L(x)}</li>`).join('');
 function all(){document.documentElement.lang=lang;document.title=L(T.h1);document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=L(T[e.dataset.t]));
@@ -168,7 +168,7 @@ $('foot').innerHTML=`<p>${L(['Едісон Ву, Одеса. Сторінка б
 <li><a href="https://thepage.ua/ua/news/shahrayi-atakuyut-pid-chas-trivog-yak-stres-pozbavlyaye-ukrayinciv-groshej" target="_blank" rel="noopener">${L(['The Page: дані НБУ та п’ять найпоширеніших схем, вересень 2026','The Page: National Bank data and the five most common schemes, September 2026'])}</a></li>
 <li><a href="https://kobelyaky-miskrada.gov.ua/news/358495-kiberpoliciia-i-cpd-poperedzaiut-saxrayi-maskuiut-fisingovu-sxemu-pid-golosuvannia-za-ditiaci-maliunki" target="_blank" rel="noopener">${L(['Кіберполіція та ЦПД про «голосування за дитячі малюнки»','Cyber police and the Centre for Countering Disinformation on fake drawing contests'])}</a></li></ul>`;
 draw(0)}
-const pick=l=>{lang=l;try{localStorage.setItem('site-lang',l)}catch(e){}all()};$('b-uk').onclick=()=>pick('uk');$('b-en').onclick=()=>pick('en');$('pr').onclick=()=>print();
+const pick=l=>{lang=l;try{localStorage.setItem('site-lang',l)}catch(e){}all()};$('b-uk').onclick=()=>pick('uk');$('b-en').onclick=()=>pick('en');$('pr').onclick=()=>print();if(window.Sounds){const b=Sounds.button();b.style.marginTop='14px';document.querySelector('[data-t=priv]').after(b)}
 try{const g=localStorage.getItem('site-lang');if(g==='en'||g==='uk')lang=g}catch(e){}all();
 }</script>
 <script src="/next.js" data-page="shahrai" defer></script>

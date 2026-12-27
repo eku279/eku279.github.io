@@ -77,8 +77,7 @@ footer{background:var(--shut);color:#fff}footer .in{padding-block:32px 42px;disp
 </style>
 <footer><div class="in" id="foot"></div></footer>
 <div id="print"></div>
-<script src="/buzz.js"></script>
-<script src="data.js"></script>
+<script src="/sounds.js"></script><script src="data.js"></script>
 <script>
 {
 const T = {
@@ -156,20 +155,23 @@ ${s.ex ? `<section><h2>${t().ex}</h2>${verses(s.ex.v)}${ps(s.ex.p)}</section>` :
 <section><h2>${t().prac}</h2>${s.d.map((_, j) => `<div class="drill" id="d${j}" tabindex="-1"></div>`).join('')}</section>
 <section><h2>${t().own}</h2><label for="own">${x(q)}</label>${ref ? `<p>${bg(ref, t().read + ': ' + x(lab))}</p>` : ''}<textarea id="own" maxlength="3000" placeholder="${t().ownp}">${esc(st.own[s.id] || '')}</textarea><p class="note">${t().save} ${t().show}</p></section>
 <div class="nav"><button class="btn" data-h="${n ? n.id : 'whole'}">${n ? t().nx + ': ' + x(n.n) : t().whole1}</button><button class="link" data-h="">${t().home}</button></div></div>`;
+  if (window.Sounds) app.querySelector('.drill').before(Sounds.button());
   s.d.forEach((d, j) => run($('#d' + j), d, s.id + j));
   $('#own').addEventListener('input', e => { st.own[s.id] = e.target.value; save(); });
 }
 
 /* The exercises. Each one draws itself inside its box. */
-const judge = ok => { window.Buzz?.(ok ? 'good' : 'bad'); return `<b>${ok ? t().yes : t().no}</b>`; };
+const judge = ok => `<b>${ok ? t().yes : t().no}</b>`;
 const focus = el => el && el.focus({ preventScroll: true });
 function end(box, d, key, score) {
-  const n = size(d); if (!(st.best[key] >= score)) st.best[key] = score; save();
+  const n = size(d); fx(score == n ? 'done' : 'page'); if (!(st.best[key] >= score)) st.best[key] = score; save();
   box.innerHTML = `<h3>${t().got} ${score} ${t().of} ${n}</h3><p>${score == n ? t().full : t().some}</p><p><button class="link">${t().again}</button></p>`;
   box.querySelector('button').onclick = () => { run(box, d, key); focus(box); }; focus(box); box.scrollIntoView({ block: 'nearest' });
 }
 function choices(d, ord) { return `<div class="opts">${ord.map(i => `<button data-i="${i}">${x(d.o[i])}</button>`).join('')}</div>`; }
+const fx = (n, v, wait) => window.Sounds?.play(n, v, wait);
 function mark(box, sel, right, mine) {
+  fx(right == mine ? 'right' : 'wrong');
   box.querySelectorAll(sel + ' button').forEach(b => { b.disabled = true; const i = +b.dataset.i;
     if (i == right) { b.classList.add('right'); b.insertAdjacentHTML('beforeend', `<span class="tag">${t().right}</span>`); }
     else if (i == mine) { b.classList.add('wrong'); b.insertAdjacentHTML('beforeend', `<span class="tag">${t().yours}</span>`); } });
@@ -189,16 +191,16 @@ function run(box, d, key) {
       box.innerHTML = `<h3>${x(d.q)}</h3><ol class="path"></ol><div class="opts">${ord.map(i => `<button data-i="${i}">${x(d.it[i])}</button>`).join('')}</div><div class="out" aria-live="polite" tabindex="-1"></div>`;
       const o = box.querySelector('.out');
       box.querySelector('.opts').onclick = e => { const b = e.target.closest('button'); if (!b) return;
-        if (+b.dataset.i != at) { slip = true; window.Buzz?.('bad'); o.innerHTML = `<p>${t().ordno}</p>`; return; }
-        if (!slip) score++; slip = false; box.querySelector('.path').insertAdjacentHTML('beforeend', `<li>${x(d.it[at])}</li>`); b.remove(); o.innerHTML = ''; window.Buzz?.('pick');
+        if (+b.dataset.i != at) { slip = true; fx('wrong'); o.innerHTML = `<p>${t().ordno}</p>`; return; }
+        if (!slip) score++; slip = false; fx(at < d.it.length - 1 ? 'tap' : 'right'); box.querySelector('.path').insertAdjacentHTML('beforeend', `<li>${x(d.it[at])}</li>`); b.remove(); o.innerHTML = '';
         if (++at == d.it.length) { o.innerHTML = `<p>${x(d.f)}</p><p><button class="btn">${t().next}</button></p>`; o.querySelector('button').onclick = () => end(box, d, key, score); focus(o); } else focus(box.querySelector('.opts button')); }; },
     cut() {
       const on = new Set(), off = L == 'uk' ? 2 : 1;
       box.innerHTML = `<h3>${x(d.q)}</h3><p class="count">${t().cuts} ${bg(d.bg, x(d.ref))}</p><div class="cut">${d.it.map((v, i) => `<p><sup>${i + off}</sup>${x(v)}</p>${i < d.it.length - 1 ? `<button data-i="${i + 1}" aria-pressed="false">${t().cut}</button>` : ''}`).join('')}</div><p><button class="btn" data-c disabled>${t().chk}</button></p><div class="out" aria-live="polite" tabindex="-1"></div>`;
       const c = box.querySelector('[data-c]');
       box.querySelector('.cut').onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; const i = +b.dataset.i;
-        if (on.has(i)) on.delete(i); else if (on.size < 2) on.add(i); else return; const p = on.has(i); b.setAttribute('aria-pressed', p); b.textContent = p ? '✂ ' + t().isc : t().cut; c.disabled = on.size != 2; };
-      c.onclick = () => { const ok = d.cuts.every(i => on.has(i)); c.remove(); box.querySelectorAll('.cut button').forEach(b => { b.disabled = true; if (d.cuts.includes(+b.dataset.i) && !on.has(+b.dataset.i)) { b.classList.add('miss'); b.textContent = t().miss; } else if (!on.has(+b.dataset.i)) b.textContent = ''; });
+        if (on.has(i)) on.delete(i); else if (on.size < 2) on.add(i); else return; const p = on.has(i); fx('tap'); b.setAttribute('aria-pressed', p); b.textContent = p ? '✂ ' + t().isc : t().cut; c.disabled = on.size != 2; };
+      c.onclick = () => { const ok = d.cuts.every(i => on.has(i)); fx(ok ? 'right' : 'wrong'); c.remove(); box.querySelectorAll('.cut button').forEach(b => { b.disabled = true; if (d.cuts.includes(+b.dataset.i) && !on.has(+b.dataset.i)) { b.classList.add('miss'); b.textContent = t().miss; } else if (!on.has(+b.dataset.i)) b.textContent = ''; });
         const o = box.querySelector('.out'); o.innerHTML = `${judge(ok)}<p>${x(d.f)}</p><p><button class="btn">${t().next}</button></p>`; o.querySelector('button').onclick = () => end(box, d, key, ok ? 1 : 0); focus(o); o.scrollIntoView({ block: 'nearest' }); }; },
     ctx() {
       const ord = mix(d.o.length); let one = -1;
@@ -217,12 +219,12 @@ function run(box, d, key) {
 function whole() {
   let at = 0; const bad = [];
   app.innerHTML = `<section class="sk"><div class="in"><h1 tabindex="-1">${t().whole}</h1><p>${t().wholep}</p></div></section><div class="body">${verse('lk18')}<div class="drill" id="w" tabindex="-1"></div><div class="nav"><button class="link" data-h="">${t().home}</button></div></div>`;
-  const box = $('#w');
+  const box = $('#w'); if (window.Sounds) box.before(Sounds.button());
   const draw = () => { const f = F[at]; box.innerHTML = `<p class="count">${at + 1} ${t().of} 8. ${x(S[at].n)}</p>${f.v ? verse(f.v) : ''}<h3>${x(f.q)}</h3>${choices(f, mix(3))}<div class="out" aria-live="polite" tabindex="-1"></div>`;
     box.querySelector('.opts').onclick = e => { const b = e.target.closest('button'); if (!b || b.disabled) return; const i = +b.dataset.i, ok = i == f.a; if (!ok) bad.push(at); mark(box, '.opts', f.a, i);
       const o = box.querySelector('.out'); o.innerHTML = `${judge(ok)}<p>${x(f.f)}</p><p><button class="btn">${at == 7 ? t().last : t().next}</button></p>`; focus(o); o.scrollIntoView({ block: 'nearest' });
       o.querySelector('button').onclick = () => { if (++at < 8) { draw(); focus(box); box.scrollIntoView({ block: 'start' }); } else fin(); }; }; };
-  const fin = () => { box.innerHTML = `<h2>${t().fin}: ${8 - bad.length} ${t().of} 8</h2><p>${bad.length ? t().finp : t().finall}</p>${bad.length ? bad.map(i => `<button class="link" data-h="${S[i].id}">${x(S[i].n)}</button>`).join('') : ''}<div class="acts" style="margin:0"><a class="btn" href="/workbook/#blank-start">${t().blank}</a><button class="link" id="ag">${t().again}</button></div>`; $('#ag').onclick = () => { whole(); scrollTo(0, 0); }; focus(box); box.scrollIntoView({ block: 'start' }); };
+  const fin = () => { fx(bad.length ? 'page' : 'done'); box.innerHTML = `<h2>${t().fin}: ${8 - bad.length} ${t().of} 8</h2><p>${bad.length ? t().finp : t().finall}</p>${bad.length ? bad.map(i => `<button class="link" data-h="${S[i].id}">${x(S[i].n)}</button>`).join('') : ''}<div class="acts" style="margin:0"><a class="btn" href="/workbook/#blank-start">${t().blank}</a><button class="link" id="ag">${t().again}</button></div>`; $('#ag').onclick = () => { whole(); scrollTo(0, 0); }; focus(box); box.scrollIntoView({ block: 'start' }); };
   draw();
 }
 function group() {
