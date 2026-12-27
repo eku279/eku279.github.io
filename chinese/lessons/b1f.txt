@@ -47,7 +47,7 @@ D: 李明|考虑了一年了。这是我的梦想，也是理想的机会。|Ц�
 D: 安娜|既然是你的梦想，你就去吧！我支持你。|Якщо це твоя мрія, то їдь! Я тебе підтримую.|Since it's your dream, go! I support you.
 D: 小雨|好是好，不过一个人在国外，困难一定不少。|Добре-то добре, але самому за кордоном, певно, буде нелегко.|It's good, all right, but alone in another country you're bound to have difficulties.
 D: 安娜|我也是一个人来中国的。开始的时候不轻松，然而我从来没后悔。|Я теж приїхала до Китаю сама. Спочатку було нелегко, проте я ніколи не шкодувала.|I came to China alone too. It wasn't easy at first, yet I have never regretted it.
-D: 李明|在学习方面，你们有什么意见？|А щодо навчання маєте поради?|Do you have any advice about the studies?
+D: 李明|在学习方面，你们有什么建议？|А щодо навчання маєте поради?|Do you have any advice about the studies?
 D: 安娜|提前学好外语，不要怕提问题。|Заздалегідь добре вивчи мову й не бійся питати.|Learn the language well beforehand, and don't be afraid to ask questions.
 R: Раз уже…, то…: 既然……，就……|Since…, then…: 既然……，就……
 T: Перша частина — факт, який обом відомий, друга — висновок або порада. Коли факту ще немає, кажуть 如果.|The first part is a fact both people know, and the second a conclusion or advice. If it is not yet a fact, use 如果.
@@ -264,10 +264,10 @@ W: 自|від, з (книжне)|from, since (written)
 D: 王老师|一个父亲有两个儿子。小儿子对他说：“把我应该得{dé}的钱给我吧。”|Один батько мав двох синів. Молодший сказав йому: «Дай мені гроші, що мені належать».|A father had two sons. The younger said to him, "Give me the money that should be mine."
 D: 王老师|父亲虽然伤心，但是答应了。没过{guò}几天，小儿子就去了很远的地方。|Батько засмутився, але погодився. За кілька днів молодший син поїхав далеко.|The father was sad but agreed. A few days later the younger son went far away.
 D: 王老师|他天天玩，浪费了所有的钱，只好去打工，给别人养猪。|Він щодня розважався, розтратив усі гроші, і довелося йти в найми пасти свиней.|He enjoyed himself every day and wasted all the money, so he had to take a job feeding someone's pigs.
-D: 王老师|他饿极了，连猪吃的东西都想吃。这时他终于醒了：“我要回到父亲那里去！”|Він був такий голодний, що ладен був їсти й те, що їли свині. Тут він нарешті отямився: «Повернуся до батька!»|He was so hungry that he wanted to eat even what the pigs ate. Then at last he came to himself: "I will go back to my father!"
+D: 王老师|他饿极了，连猪吃的东西都想吃。这时他终于明白了：“我要回到父亲那里去！”|Він був такий голодний, що ладен був їсти й те, що їли свині. Тут він нарешті отямився: «Повернуся до батька!»|He was so hungry that he wanted to eat even what the pigs ate. Then at last he came to himself: "I will go back to my father!"
 D: 王老师|他离家还远，父亲就看见了他，跑过去抱住他。|Він був іще далеко від дому, а батько побачив його, побіг і обійняв.|He was still far from home when his father saw him, ran to him and hugged him.
 D: 王老师|儿子说：“父亲，我错了，我不配做你的儿子。”|Син сказав: «Батьку, я завинив, я не гідний бути твоїм сином».|The son said, "Father, I was wrong. I am not worthy to be your son."
-D: 王老师|父亲却说：“快拿最好的衣服给他穿！我这个儿子失去了，现在又回来了！”|А батько сказав: «Мерщій принесіть йому найкращий одяг! Мій син був пропав, а тепер повернувся!»|But the father said, "Quick, bring the best clothes for him! This son of mine was lost, and now he is back!"
+D: 王老师|父亲却说：“快拿最好的衣服给他穿！我这个儿子本来不见了，现在又回来了！”|А батько сказав: «Мерщій принесіть йому найкращий одяг! Мій син був пропав, а тепер повернувся!»|But the father said, "Quick, bring the best clothes for him! This son of mine was lost, and now he is back!"
 D: 安娜|多么感人啊！儿子忘了父亲，父亲却从来没有忘记他。|Як зворушливо! Син забув батька, а батько ніколи його не забував.|How moving! The son forgot his father, but the father never forgot him.
 R: Зв'язки в розповіді|Links in a story
 T: Добру розповідь тримають слова часу й повороту: 没过几天 «за кілька днів», 这时 «тут, тієї миті», 接着 «далі», 最终 «зрештою», 却 «а». Підмет, якщо він той самий, удруге не називають.|Words of time and of turning hold a story together: 没过几天 "a few days later," 这时 "at that moment," 接着 "next," 最终 "in the end," 却 "but." If the subject is the same, do not repeat it.
