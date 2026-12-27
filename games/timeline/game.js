@@ -30,7 +30,9 @@ function draw(note) {
     const a = s.line[i - 1], b = s.line[i]; if (a && a.n > x.n) { ring('wrong'); say.textContent = tr(W.after(a)); e.currentTarget.classList.add('no'); return; } if (b && b.n < x.n) { ring('wrong'); say.textContent = tr(W.before(b)); e.currentTarget.classList.add('no'); return; }
     s.line.splice(i, 0, x); s.rest.shift(); s.just = x; ring(s.rest.length ? 'right' : 'done'); draw(s.rest.length ? tr(W.ok) + ' ' + tr(W.put) : ''); document.querySelector('.just')?.scrollIntoView({ block: 'nearest' });
   } }));
+  const still = QUIET.includes(x?.h);   // no tick on iPhones either (/buzz.js)
   const line = el('ol', { className: 'line' }, ...s.line.flatMap((e, i) => (x ? [slot(i), card(e)] : [card(e)])), x && slot(s.line.length));
+  if (still) line.querySelectorAll('button').forEach(b => { b.dataset.still = ''; });
   screen(x && el('div', { className: 'new' }, el('div', { className: 'set soft' }, el('span', { textContent: tr([`${s.line.length + 1} of 8`, `${s.line.length + 1} з 8`]) }), el('b', { textContent: tr(x.t) }))), say, line, !x && el('div', { className: 'acts' }, btn(W.again, () => start(s.k), true), btn(W.sets, menu)));
 }
 page({ title: ['What came when?', 'Що за чим?'], lead: ['The Bible tells one long story. Put its events in order.', 'Біблія розповідає одну довгу історію. Розстав її події по порядку.'], foot: [['The order follows the Bible’s own account. Events whose order isn’t certain are left out.', 'Порядок такий, як у самій Біблії. Подій, порядок яких невідомий напевно, тут немає.']], draw });

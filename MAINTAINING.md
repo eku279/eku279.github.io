@@ -215,7 +215,9 @@ A report sent on GitHub wakes an AI agent, which prepares a correction for Ediso
 
 ## Vibration
 
-`buzz.js` gives the games and exercises short vibrations: a tick for a button, a double one for a right answer, a heavier one for a wrong answer or a blow, a longer one at the end of a game. It works on Android phones (Chrome, Edge, Opera, Samsung Internet). Safari has no vibration for web pages, and since iOS 26.5 a page can no longer use the detour some sites had found, so on iPhones nothing happens.
+`buzz.js` gives the games and exercises short vibrations: a tick for a button, a double one for a right answer, a heavier one for a wrong answer or a blow, a longer one at the end of a game. It works on Android phones (Chrome, Edge, Opera, Samsung Internet). Safari has no vibration for web pages, and since iOS 26.5 a page can no longer use the detour some sites had found, so on iPhones nothing happens, except in one game.
+
+- **Trial on iPhones:** in `games/timeline` a tap on a button gives one light tick, through a hidden switch that the finger flips (`TRIAL` in `buzz.js`). It is the same for right and wrong answers, and Apple may close this way too. Don't add it to other pages until Edison has felt it and said yes.
 
 - **Which sound feels like what:** `FEEL` next to the sound function of each game (`games/bible/engine.js`, `games/kit/kit.js`, `games/two-by-two/sound.js`, `games/holy-war/game.js`, `games/yellow-cart`), `FEEL` in `sounds.js` for all pages that take their sounds from there, and one `Buzz.on(…)` line in `pilgrim` and at the end of each silly game. The patterns are in `P` in `buzz.js`. It works while the sound is off.
 - **Exercises:** `english`, `chinese`, `line` and `shahrai` (through `sounds.js`) and `chytannia` vibrate for right and wrong answers. `level` doesn't: a test shouldn't tell.

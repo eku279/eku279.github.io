@@ -1,5 +1,5 @@
 /* Short vibrations for the games and exercises, on phones that let a web page vibrate: Android with Chrome, Edge, Opera or Samsung Internet.
-   Safari has no vibration for web pages, so on an iPhone nothing happens and the switch stays hidden.
+   Safari has no vibration for web pages, so on an iPhone nothing happens and the switch stays hidden. One game tries a way round it: see TRIAL.
      Buzz('good')                      one vibration, by its name in P
      Buzz.on(sounds, { yes: 'good' })  the object's sound functions vibrate too, also while the sound is off
      Buzz.taps(when)                   a light tick for every button on the page, but not for the arrows a player holds down (#pad);
@@ -14,6 +14,22 @@ window.Buzz ||= (() => {
     good: [3, [20, 55, 32]], bad: [3, [55, 60, 55]], hurt: [3, [75]], thud: [3, [50]], start: [3, [24, 45, 45]], big: [4, [130]], win: [5, [24, 60, 24, 60, 80]],
   };
   const can = typeof navigator.vibrate === 'function' && matchMedia('(any-pointer:coarse)').matches, calm = matchMedia('(prefers-reduced-motion:reduce)');
+  /* Trial on iPhones, in one game only (since 27 December 2026). Safari plays one light tick when a finger flips its own on/off switch, and since iOS 26.5
+     only a real finger counts. So each button gets a see-through label for a hidden switch: the tap flips the switch, then the button is clicked as usual.
+     Always the same tick, so it can't tell right from wrong. A button with data-still stays still. To end the trial: TRIAL = false. The idea is from ios-haptics (MIT). */
+  const TRIAL = location.pathname.startsWith('/games/timeline/'), probe = document.createElement('input'); probe.type = 'checkbox'; probe.setAttribute('switch', '');
+  const apple = TRIAL && !can && probe.switch === true && (/iPhone|iPad|iPod/.test(navigator.userAgent) || navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const lay = b => {
+    if (b.querySelector(':scope>.tick') || b.matches('[data-still],.sfx')) return;
+    const l = document.createElement('label'), i = probe.cloneNode(); l.className = 'tick'; l.setAttribute('aria-hidden', 'true');
+    l.style.cssText = 'position:absolute;inset:0;margin:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent'; i.style.cssText = 'position:absolute;width:1px;height:1px;margin:0;visibility:hidden';
+    i.addEventListener('click', e => e.stopPropagation());
+    l.addEventListener('click', e => {
+      if (e.target !== l) return; e.stopPropagation(); if (b.disabled || !on()) e.preventDefault();
+      window.Sounds?.warm(); setTimeout(() => b.click());   // the button may remove itself, so the switch goes first
+    });
+    if (getComputedStyle(b).position === 'static') b.style.position = 'relative'; l.append(i); b.append(l);
+  };
   const last = {}; let until = 0, rank = -1, ticking = false, held = 0;
   const on = () => { let v = null; try { v = localStorage.getItem('site-buzz'); } catch {} return v == null ? !calm.matches : v === '1'; };
   const Buzz = (name, gap = 60) => {   // gap: the same name again only after so many milliseconds
@@ -35,10 +51,11 @@ window.Buzz ||= (() => {
     const b = document.createElement('button'), box = own || document.createElement('div'); b.type = 'button';
     b.style.cssText = 'all:revert;justify-self:start;-webkit-tap-highlight-color:transparent;font:inherit;color:inherit;background:none;border:1px solid currentColor;border-radius:999px;min-height:44px;padding:0 16px;cursor:pointer';
     const draw = () => { b.textContent = (T[/^zh/.test(R.lang) ? 'zh' : R.lang === 'uk' ? 'uk' : 'en'])[on() ? 0 : 1]; b.setAttribute('aria-pressed', on()); };
-    b.onclick = () => { const v = !on(); try { localStorage.setItem('site-buzz', v ? '1' : '0'); } catch {} if (!v) navigator.vibrate(0); draw(); if (v) { delete last.good; Buzz('good'); } };
+    b.onclick = () => { const v = !on(); try { localStorage.setItem('site-buzz', v ? '1' : '0'); } catch {} if (!v) navigator.vibrate?.(0); draw(); if (v) { delete last.good; Buzz('good'); } };
     box.classList.add('buzz'); if (own) own.hidden = false; else { const c = ['wrap', 'in'].find(x => foot.querySelector(':scope>.' + x)); if (c) box.classList.add(c); box.style.marginTop = '14px'; foot.append(box); }
     box.append(b); draw(); new MutationObserver(draw).observe(R, { attributes: true, attributeFilter: ['lang'] });
   };
-  if (can && self === top) document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', place) : place();
+  if (apple) { const go = () => { const all = () => document.querySelectorAll('main button').forEach(lay); all(); new MutationObserver(all).observe(document.querySelector('main'), { childList: true, subtree: true }); }; document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', go) : go(); }
+  if ((can || apple) && self === top) document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', place) : place();
   return Buzz;
 })();
