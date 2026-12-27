@@ -334,7 +334,7 @@ function end(k){
  k==='tenant'||k==='time'||k==='direct'?sfx.sad():sfx.win();
  const all=count()===9&&isNew;
  $('panel').classList.add('big');show('hud',false);show('title');$('title').textContent=t;show('lede');$('lede').textContent=`Фінал ${count()} з 9${isNew?', новий':', ви тут уже були'}`;
- show('extra');$('extra').innerHTML=`<dl class="stats"><div><dt>Часу всередині</dt><dd>${secs().replace(/ seconds?/,' s')}</dd></div><div><dt>Ключів було</dt><dd>${S.keys}</dd></div><div><dt>Ключів було треба</dt><dd>0</dd></div></dl>`;
+ show('extra');$('extra').innerHTML=`<dl class="stats"><div><dt>Часу всередині</dt><dd>${secs().replace(/ seconds?/,' s')}</dd></div><div><dt>Ключів було</dt><dd>${S.keys}</dd></div><div><dt>Ключів знадобилося</dt><dd>0</dd></div></dl>`;
  say(txt+(all?' Ви знайшли всі способи вийти з кімнати, яку ніколи не замикали. Оповідачеві більше нічого приховувати, і він питає, чи не потрібен вам ключ.':''),[['Повернутися туди',start,1],['Знайдені фінали',list]]);
 }
 function list(){open(`<h2 id="dt">Фіналів знайдено: ${count()} з 9</h2><ol class="ends">${Object.keys(E).map(k=>found[k]?`<li class="yes"><b>${E[k][0]}</b><span>Знайдено</span></li>`:`<li class="no"><b>Ще не знайдено</b><span>${E[k][1]}</span></li>`).join('')}</ol><button class="go" data-x>Закрити список</button>${count()?'<button id="wipe">Забути всі фінали</button>':''}`,onclose&&$('dlg').open?onclose:null);

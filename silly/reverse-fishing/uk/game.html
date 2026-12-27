@@ -133,7 +133,7 @@ const FISH=[
  art:sard(8,-39,'#2d63b8')+sard(-10,-13,RED)+sard(10,13,'#2d63b8')+sard(-8,39,'#d08f1f'),
  land:['Перше питання: ми когось упіймали. Підтримано.','Комітет вітає вас у діжці.'],
  say:['Стан: прийнятний. Троє «за», одна дивилася на човен.','Гарна форма. Ухвалили сказати це один раз і йти далі.','Голова питає, чи воно щось робить. На вигляд нічого.','На нашу думку, ви просторі. Від нас це висока похвала.','Різне? Є капелюх. Капелюх узято до уваги.'],
- big:'Пропозицію повірити в цей вимір ухвалено, з невеликою перевагою.',small:'Воно саме себе запакувало. Ми всі зворушені. Норми однаково немає.',
+ big:'Пропозицію повірити в цей вимір ухвалено, з невеликою перевагою.',small:'Воно саме себе запакувало. Ми всі зворушені. І все одно менше за норму.',
  free:['Винесено одноголосно. Винесено й буквально.','Засідання закрито. Просимо повернутися на верхній рівень.'],lost:['Комітет шкодує. Комітет створить менший комітет.','Пішло під час голосування.'],no:['З пірса відповіді немає. Так і запишемо в протокол.','Робимо перерву. За десять хвилин спробуємо точнісінько те саме.']}
 ];
 
@@ -144,7 +144,7 @@ const ENDS={
  away:{t:'Екземпляр, який зірвався',x:'Вас так і не витягли. До вечора у вас буде два метри десять. До п’ятниці ви протягнете Антона аж до маяка. Нічого з цим не вдієте.'},
  set:{t:'Повна колекція',x:'Вас упіймали всі п’ять рибалок. Вони порівняли фотографії й побачили, що це та сама людина. Коротка мовчанка, а потім грамота.'},
  record:{t:'Екземпляр сезону',x:'Ви найдовша людина, яку витягли з цього пірса, відколи ведуть записи, а ведуть їх з обіду. Табличка вже виготовляється. Її прикріплять знизу, де ви її не побачите.'},
- regular:{t:'Місцева знаменитість',x:'Одна й та сама риба впіймала вас двічі. Тепер ви вважаєтеся місцевими. Вам дали ім’я, і його вживають, коли ви проходите над головою. Воно означає «знову оце».'},
+ regular:{t:'Місцева знаменитість',x:'Одна й та сама риба впіймала вас двічі. Тепер вас вважають своєю людиною. Вам дали ім’я, і його вживають, коли ви проходите над головою. Воно означає «знову оце».'},
  fair:{t:'Пристойна риболовля',x:'Вас упіймали, похвалили в межах розумного й повернули. Риба вдома сказала, що добре вже просто вибратися з дому. Ви комусь іншому сказали те саме про той самий день.'}
 };
 const endFor=()=>{
@@ -233,7 +233,7 @@ const escaped=()=>{const c=cur();S.escapes++;setMode('free');S.y0=S.py;SFX.end()
 const landed=()=>{const c=cur();setMode('landed');SFX.plop();ui({say:'Вас витягли.',act:'',alt:'',m:null,cap:null})};
 const show=h=>{$('veil').innerHTML=h;$('veil').hidden=false;$('veil').scrollTop=0;const b=$('veil').querySelector('button');if(b)b.focus({preventScroll:true})};
 const measure=()=>{const c=cur();setMode('measure');
- show(`<div class="card"><h2>${c.F.n} хоче вас поміряти</h2><div id="bd">${board('flat')}</div><p class="quote">Норма тут ${c.F.lim} см. Як ляжете?</p><div class="three"><button data-p="flat">Рівно</button><button data-p="stretch">Витягтися</button><button data-p="curl">Калачиком</button></div></div>`);
+ show(`<div class="card"><h2>${c.F.n} хоче вас поміряти</h2><div id="bd">${board('flat')}</div><p class="quote">Норма тут ${c.F.lim} см. Як ляжете?</p><div class="three"><button data-p="flat">Лежати рівно</button><button data-p="stretch">Витягтися</button><button data-p="curl">Калачиком</button></div></div>`);
  $('veil').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{$('veil').querySelectorAll('button').forEach(x=>x.disabled=true);$('bd').innerHTML=board(b.dataset.p);SFX.click();setTimeout(()=>snap(b.dataset.p),850/speed)})};
 const snap=pose=>{const c=cur();SFX.shut();S.fed=S.catches.reduce((a,x)=>a+BAITS[x.b].k,0)+c.B.k;
  const len=Math.round(pose==='flat'?rnd(168,174):pose==='stretch'?rnd(180,189):rnd(84,118)),kg=+(70+S.fed+rnd(-.2,.2)).toFixed(1),under=len<c.F.lim;
@@ -247,7 +247,7 @@ const endPic=k=>{const L=S.catches,last=L[L.length-1];if(last)return photo(last.
 const LEAF=`<div class="leaf"><h3>Отже, ви менші за норму</h3><p>Короткий порадник для повернених осіб</p><ul><li>Це не вирок. Це рулетка.</li><li>Більшість людей досягає повної довжини, коли встає.</li><li>Вас можуть упіймати знову. Будь ласка, вдайте здивування, для них це багато важить.</li><li>Не чекайте біля поручня. Ми про вас не забудемо. Ми просто будемо зайняті.</li><li>Бережіть листівку від води. Нам не вдалося.</li></ul></div>`;
 const finish=()=>{const k=endFor(),E=ENDS[k],n=S.catches.length,first=!saved.ends.includes(k);if(first)saved.ends.push(k);store();setMode('end');S.end=k;SFX.end();$('count').textContent='';
  const best=n?Math.max(...S.catches.map(c=>c.len))+' см':'Немає';ui({say:'Кінець пірса.',act:'',alt:'',m:null,cap:null});
- show(`<div class="card"><h2>${E.t}</h2>${k==='leaflet'?LEAF:endPic(k)}<p>${E.x}</p><div class="nums"><div><span class="big">${n}</span>Витягли разів</div><div><span class="big">${S.escapes}</span>Зірвалися разів</div><div><span class="big">${best}</span>Найбільша довжина</div></div><p>${first?'Новий фінал. ':''}Фіналів знайдено: ${saved.ends.length} з 7.</p><div class="row"><button class="go" id="again">Пройтися ще раз</button><button id="eb">Книга рекордів</button></div></div>`);
+ show(`<div class="card"><h2>${E.t}</h2>${k==='leaflet'?LEAF:endPic(k)}<p>${E.x}</p><div class="nums"><div><span class="big">${n}</span>Разів витягли</div><div><span class="big">${S.escapes}</span>Разів зірвалися</div><div><span class="big">${best}</span>Найбільша довжина</div></div><p>${first?'Новий фінал. ':''}Фіналів знайдено: ${saved.ends.length} з 7.</p><div class="row"><button class="go" id="again">Пройтися ще раз</button><button id="eb">Книга рекордів</button></div></div>`);
  $('again').onclick=begin;$('eb').onclick=()=>openBook()};
 let under=null;
 const openBook=()=>{if($('book'))return;under=$('veil').hidden?null:[...$('veil').childNodes];S.pause=true;S.hold=false;

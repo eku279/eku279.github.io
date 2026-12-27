@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,indexifembedded">
 <link rel="canonical" href="https://eku279.github.io/silly/staring-contest-with-a-fish/uk/">
-<title>Гляделки з рибою</title>
+<title>Переглядки з рибою</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@900&family=Libre+Franklin:wght@400;600;800&display=swap">
 <style>
@@ -415,12 +415,12 @@ const endList=()=>`<ul>${Object.keys(END).map(k=>mem.found.includes(k)?`<li><b>$
 
 function title(){
  S.round=0;const run=mem.run;
- show(`<h1>Гляделки з рибою</h1><p>Одна людина. Одна риба. Чотири матчі. Повіки є лише в когось одного, і це не фаворит.</p>
+ show(`<h1>Переглядки з рибою</h1><p>Одна людина. Одна риба. Чотири матчі. Повіки є лише в когось одного, і це не фаворит.</p>
  <div class="btns">${run?btn('cont','Повертатися далі',`Підготовка: ${ROUND[run.round]||ROUND[1]}`,'go'):''}${btn('new',run?'Почати нову кар’єру':'Почати','',run?'':'go')}</div>
  <details><summary>Способів програти знайдено: ${mem.found.length} з ${Object.keys(END).length}</summary>${endList()}</details>`,'tank',
  {new:()=>{S=fresh();mem.run=null;save();intro()},cont:()=>{S=Object.assign(fresh(),run);S.round===3&&S.pressed?press():camp()}});
 }
-function intro(){show(`<h2>Суперник</h2><div class="row"><span>Бернард</span><span>340 грамів</span><span>Виграв усе, не програв нічого</span></div><p>Він живе в задній кімнаті зоомагазину в Пелворті. Його ще ніхто не переміг у гляделки. Навесні спробував один листоноша. Тепер він працює деінде.</p><p>Ви зайшли по абажур. Він подивився на вас. Ви подивилися на нього. Потім ви кліпнули, а він ні, і продавець це бачив.</p><p>Ви попросили про справжній матч. Запала тиша. Риба нічого не сказала.</p><div class="btns">${btn('go','До преси','','go')}</div>`,'tank',{go:press})}
+function intro(){show(`<h2>Суперник</h2><div class="row"><span>Бернард</span><span>340 грамів</span><span>Виграв усе, не програв нічого</span></div><p>Він живе в задній кімнаті зоомагазину в Пелворті. Його ще ніхто не передивився. Навесні спробував один листоноша. Тепер він працює деінде.</p><p>Ви зайшли по абажур. Він подивився на вас. Ви подивилися на нього. Потім ви кліпнули, а він ні, і продавець це бачив.</p><p>Ви попросили про справжній матч. Запала тиша. Риба нічого не сказала.</p><div class="btns">${btn('go','До преси','','go')}</div>`,'tank',{go:press})}
 
 function press(){
  const r=S.round;if(r===3){S.pressed=true;finalCopy=JSON.parse(JSON.stringify(S));checkpoint()}

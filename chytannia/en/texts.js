@@ -4,7 +4,7 @@
 const TEXTS = [
 { id: 't1', l: 1, title: 'A room near the university', kind: 'Rental ad',
   p: [
-    { t: 'Room for rent in a two-room apartment, a five-minute walk from the Polytechnic University. Third floor, no elevator. I live in the other room myself.' },
+    { t: 'Room for rent in a two-room apartment, a five-minute walk from the Polytechnic University. Third floor, no elevator. I live in the other room.' },
     { t: 'The price is 5,000 UAH a month. Water and internet are included. We split the electricity and heating bills in half: last winter that came to 1,200–1,500 UAH a month per person, and in summer about 300 UAH.' },
     { t: 'On the day you move in, you pay for the first month and leave a {deposit|money the owner keeps as a guarantee and then gives back} of 5,000 UAH. I return the deposit on the day you move out if everything in the room is undamaged and you told me at least a month ahead.' },
     { t: 'I’m looking for a female student who doesn’t smoke. There is already a cat in the apartment, so I don’t accept other animals. Guests are welcome until 9 p.m.' },
@@ -21,9 +21,9 @@ const TEXTS = [
   p: [
     { t: 'The rain began when Marko was already at the bus stop. He had no umbrella. What he did have was wet sneakers, a dead phone and a two in chemistry that he still had to tell them about at home.' },
     { t: 'An older woman with a big blue umbrella came and stood nearby. She glanced at Marko, then at the sky, and took a step closer. Now the umbrella covered them both.' },
-    { t: '“I’m not going far,” she said. “And you?” “To the last stop,” Marko {muttered|answered in a low voice, not wanting to talk} and turned away.' },
+    { t: '“I’m not going far,” she said. “And you?” “To the last stop,” Marko {muttered|answered briefly, not wanting to talk} and turned away.' },
     { t: 'A minibus pulled up. The woman folded the umbrella, pushed it into Marko’s hands and said, “The rain is always heavier at the last stop.” He jumped in, and the doors closed before he could answer. Through the wet window Marko saw her turn up her collar and walk quickly down the street.' },
-    { t: 'All the way home he held the umbrella on his knees. Long ago someone had carved two letters into the wooden handle: “O. K.”' },
+    { t: 'The whole way he held the umbrella on his knees. Long ago someone had carved two letters into the wooden handle: “O. K.”' },
     { t: 'The next day the sun was shining. Marko left home twenty minutes earlier than usual. He stood at the same stop with the blue umbrella under his arm and looked closely at every woman who passed.' },
     { t: '“What’s the umbrella for? It’s not going to rain,” laughed a classmate. “I know,” said Marko. And he let a minibus go by. And then another one.' } ],
   q: [
@@ -57,7 +57,7 @@ const TEXTS = [
   p: [
     { t: 'The school newspaper “The Break” asked 100 students how many hours they sleep before a school day. 50 eighth graders and 50 eleventh graders answered. Nobody measured anything: each gave a number themselves.' },
     { t: 'Here is the result (number of students):', chart: [['Grade 8', [['under 6 h', 5], ['6 to 8 h', 20], ['8 h or more', 25]]], ['Grade 11', [['under 6 h', 18], ['6 to 8 h', 24], ['8 h or more', 8]]]] },
-    { t: 'Specialists in sleep medicine advise teenagers to sleep 8 to 10 hours a day. Among the eighth graders, every second one sleeps at least 8 hours. Among the eleventh graders, only eight do.' },
+    { t: 'Specialists in sleep medicine advise teenagers to sleep 8 to 10 hours a day. Among the eighth graders, one in two sleeps at least 8 hours. Among the eleventh graders, only eight do.' },
     { t: 'We also asked what keeps them from going to bed earlier. Eleventh graders most often named studying for the final exams, and eighth graders named their phones.' },
     { t: 'The {editors’|the people who prepare the newspaper} conclusion is simple: because of exam preparation, eleventh graders sleep too little, and so they do worse at school. We ask the teachers to give them less homework.' } ],
   q: [
@@ -65,17 +65,17 @@ const TEXTS = [
     { s: 'u', q: 'How many of all 100 students sleep less than the specialists advise?', o: ['67', '44', '42', '23'], a: 0, at: [1, 2], m: '8 to 10 hours a day', h: 'The advice is at least 8 hours. Which two rows do you need to add for each grade?', w: 'In Grade 8, 5 + 20 = 25; in Grade 11, 18 + 24 = 42. Together that’s 67 out of 100.' },
     { s: 'e', q: '“Nobody measured anything.” What does that mean for the results?', o: ['They can’t be taken into account at all', 'They are exact, because everyone knows how they sleep', 'They are approximate, because people may have been wrong', 'They were invented by the newspaper’s editors'], a: 2, at: [0], m: 'each gave a number themselves', h: 'Do you always know exactly when you fell asleep?', w: 'People often don’t notice when they fall asleep. A survey like this shows the general picture, but not the exact hours.' },
     { s: 'e', q: 'Which part of the editors’ conclusion doesn’t rest on the survey?', o: ['Eleventh graders sleep less', 'Eleventh graders do worse at school', 'Exam preparation gets in the way of eleventh graders’ sleep', 'The phone keeps eighth graders from going to bed'], a: 1, at: [4], m: 'and so they do worse at school', h: 'Remember what the newspaper asked the students about and what it didn’t.', w: 'Nobody was asked about grades. It may be true, but the survey doesn’t prove it.' },
-    { s: 'u', q: 'Which statement do these data support?', o: ['In every school in Ukraine, older students sleep less', 'Phones harm sleep more than exams do', 'With less homework, students will sleep 8 hours', 'At this school, eighth graders more often sleep 8 hours'], a: 3, at: [1, 2], m: 'Among the eighth graders, every second one sleeps at least 8 hours.', h: 'Who exactly was asked? Choose the statement that stays within those limits.', w: 'Only two groups at one school were asked. The numbers say nothing about other schools, the harm of phones or the future.' } ],
+    { s: 'u', q: 'Which statement do these data support?', o: ['In every school in Ukraine, older students sleep less', 'Phones harm sleep more than exams do', 'With less homework, students will sleep 8 hours', 'At this school, eighth graders more often sleep 8 hours'], a: 3, at: [1, 2], m: 'Among the eighth graders, one in two sleeps at least 8 hours.', h: 'Who exactly was asked? Choose the statement that stays within those limits.', w: 'Only two groups at one school were asked. The numbers say nothing about other schools, the harm of phones or the future.' } ],
   think: 'What other question should the newspaper have asked for its conclusion about schoolwork to be well founded?' },
 
 { id: 't5', l: 3, title: 'The box by the board', kind: 'Two opinions about phones in class',
   p: [
     { who: 'Olena, biology teacher', t: 'Last year phones lay on the desks in my class, and this year we put them in a box by the board. For the first two weeks everyone was angry. Then the breaks grew noisy: students began talking to each other again.' },
     { who: 'Olena', t: 'I don’t think phones are evil. But even when it lies face down, your hand reaches out to check whether there’s anything new. I didn’t compare grades, so I can’t say that the children do better at school now. I only see that they ask questions more often.' },
-    { who: 'Olena', t: 'During an air raid alert, everyone takes their phone from the box and brings it to the shelter. We agreed on this with the parents.' },
+    { who: 'Olena', t: 'During an air raid alert, everyone takes their phone from the box and takes it to the shelter. We agreed on this with the parents.' },
     { who: 'Taras, grade 10', t: 'The box solves the teacher’s problem, not mine. The phone really is distracting, I know that from my own experience. But after school there won’t be a box, and I’ll have to put it away myself. So why not learn that in class?' },
     { who: 'Taras', t: 'Besides, sometimes you need your phone. When the lights went out in chemistry, we read the rest of the {chapter|a part of a textbook} on our phones.' },
-    { who: 'Taras', t: 'I suggest something else: the phone lies on the desk face down. Anyone who picks it up without permission hands it over until the end of the day. That way the one who broke the rule answers for it, not the whole class.' } ],
+    { who: 'Taras', t: 'I suggest something else: the phone lies on the desk face down. Anyone who picks it up without permission gives it up for the rest of the day. That way the one who broke the rule answers for it, not the whole class.' } ],
   q: [
     { s: 'u', q: 'What do both of them agree on?', o: ['Phones should be kept in a box', 'A phone can be distracting in class', 'Students do better at school without a phone', 'The whole class answers when a rule is broken'], a: 1, at: [1, 3], m: 'The phone really is distracting', h: 'Compare paragraphs 2 and 4.', w: 'Olena writes that your hand reaches for the phone, and Taras admits it openly. What they argue about is what to do with it.' },
     { s: 'f', q: 'What did Olena, in her own words, not check?', o: ['Whether the students were angry about the box', 'Whether the students ask questions more often', 'Whether the parents agree with the rule for alerts', 'Whether the students’ grades got better'], a: 3, at: [1], m: 'I didn’t compare grades', h: 'She talks about this in paragraph 2.', w: 'She honestly separates what she saw from what she doesn’t know. That makes her words easier to trust.' },
