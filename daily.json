@@ -1,0 +1,225 @@
+{
+ "today": {
+  "n": 2,
+  "uk": {
+   "ref": "Івана 1:6–8",
+   "title": "Чоловік, який вказував на Світло",
+   "verse": "Був один чоловік, що від Бога був посланий, йому ймення Іван.",
+   "at": "Івана 1:6"
+  },
+  "en": {
+   "ref": "John 1:6–8",
+   "title": "The man who pointed to the Light",
+   "verse": "There came a man who was sent from God. His name was John.",
+   "at": "John 1:6"
+  }
+ },
+ "games": [
+  {
+   "href": "/pilgrim/",
+   "img": "/games/pilgrim.webp",
+   "name": [
+    "Подорож Пілігрима",
+    "The Pilgrim’s Progress"
+   ],
+   "text": [
+    "Християнин іде з Міста Загибелі до Небесного Міста. Дванадцять етапів: стрибки, бої, молитва й книга Божих обітниць.",
+    "Christian walks from the City of Destruction to the Celestial City. Twelve stages of leaping, fighting and praying, with a book of God’s promises to fill."
+   ]
+  },
+  {
+   "href": "/games/christiana/",
+   "img": "/games/christiana.webp",
+   "name": [
+    "Подорож Християни",
+    "Christiana’s journey"
+   ],
+   "text": [
+    "Дружина Християнина вирушає слідом із чотирма синами й подругою. Дев’ять коротких етапів: іти разом і нікого не лишити позаду.",
+    "Christian’s wife follows him with her four sons and a friend. Nine short stages: walk together and leave nobody behind."
+   ]
+  },
+  {
+   "href": "/games/holy-war/",
+   "img": "/games/holy-war.webp",
+   "name": [
+    "Духовна війна",
+    "The Holy War"
+   ],
+   "text": [
+    "Захисти місто Мансоул: постав капітанів біля п’яти брам і знайди зрадників на вулицях. Шість битв.",
+    "Defend the town of Mansoul: post captains at its five gates and catch the traitors in its streets. Six battles."
+   ]
+  },
+  {
+   "href": "/games/stories/",
+   "img": "/games/stories.webp",
+   "name": [
+    "Біблійні історії",
+    "Bible stories"
+   ],
+   "text": [
+    "Йосип, Рут, Ілля, Йона, Даниїл, Естер і Неемія: сім коротких пригод.",
+    "Joseph, Ruth, Elijah, Jonah, Daniel, Esther and Nehemiah: seven short adventures."
+   ]
+  },
+  {
+   "href": "/games/paul/",
+   "img": "/games/paul.webp",
+   "name": [
+    "Дорогами Павла",
+    "Paul’s journeys"
+   ],
+   "text": [
+    "Обирай на карті, куди Павло піде далі, і відкривай його листи.",
+    "Choose on the map where Paul goes next, and open his letters."
+   ]
+  },
+  {
+   "href": "/games/two-by-two/",
+   "img": "/games/two-by-two.webp",
+   "name": [
+    "По двоє",
+    "Two by Two"
+   ],
+   "text": [
+    "Ти з родини Ноя. Обійди шість країв, здобудь довіру тварин, збери їх парами і знайди п’ять речей, яких ще бракує ковчегу.",
+    "You belong to Noah’s family. Walk through six lands, win the trust of the animals, bring them home in pairs and find the five things the ark still needs."
+   ]
+  },
+  {
+   "href": "/games/nehemiah/",
+   "img": "/games/nehemiah.webp",
+   "name": [
+    "Мур Неемії",
+    "Nehemiah’s Wall"
+   ],
+   "text": [
+    "П’ятдесят два дні й десять загонів, щоб відбудувати мур Єрусалима. Хто вартує, той не будує.",
+    "Fifty-two days and ten teams to rebuild the wall of Jerusalem. Whoever stands guard can’t build."
+   ]
+  },
+  {
+   "href": "/games/joseph/",
+   "img": "/games/joseph.webp",
+   "name": [
+    "Йосип: сім років",
+    "Joseph: Seven Years"
+   ],
+   "text": [
+    "Збери зерно за сім добрих років і роздай за сім голодних. А потім заходять брати, які тебе продали.",
+    "Store grain in seven good years and share it out in seven hungry ones. Then the brothers who sold you walk in."
+   ]
+  },
+  {
+   "href": "/games/tyndale/",
+   "img": "/games/tyndale.webp",
+   "name": [
+    "Контрабандисти Тіндейла",
+    "Tyndale’s Smugglers"
+   ],
+   "text": [
+    "1526 рік. Сховай заборонений Новий Завіт серед сукна й бочок так, щоб митники нічого не знайшли. Сім головоломок і справжня історія.",
+    "1526. Hide a forbidden New Testament among cloth and barrels so that the searchers find nothing. Seven puzzles and the true story."
+   ]
+  },
+  {
+   "href": "/games/bible/",
+   "img": "/games/bible.webp",
+   "name": [
+    "Дев’ять коротких ігор",
+    "Nine short games"
+   ],
+   "text": [
+    "Ідоли, що падають, стрибок через прірву, п’ятеро свідків, вівця в темряві, обладунки з Ефесян 6, дорога до Гази, шлях до церкви й самарянка. До уроків «Рости у Христі».",
+    "Idols that keep falling, a jump nobody can make, five witnesses, a sheep in the dark, the armor of Ephesians 6, the road to Gaza, a walk to church and the woman of Samaria. For the lessons in Growing in Christ."
+   ]
+  }
+ ],
+ "asks": [
+  {
+   "href": "/pytannia/#war",
+   "text": [
+    "Якщо Бог є, чому йде війна?",
+    "If there is a God, why is there a war?"
+   ]
+  },
+  {
+   "href": "/pytannia/#proof",
+   "text": [
+    "Наука все пояснила. Де докази, що Бог є?",
+    "Science has explained everything. Where is the proof of God?"
+   ]
+  },
+  {
+   "href": "/pytannia/#hell",
+   "text": [
+    "Якщо Бог любить, навіщо пекло?",
+    "If God is love, why is there a hell?"
+   ]
+  },
+  {
+   "href": "/pytannia/#bible",
+   "text": [
+    "«Біблію писали люди й сто разів переписали»",
+    "“People wrote the Bible, and it was copied a hundred times”"
+   ]
+  },
+  {
+   "href": "/pytannia/#risen",
+   "text": [
+    "«Мертві не воскресають»",
+    "“Dead people don’t rise”"
+   ]
+  },
+  {
+   "href": "/pytannia/#only",
+   "text": [
+    "Усі релігії про одне. Чому саме Ісус?",
+    "All religions say the same thing. Why Jesus?"
+   ]
+  },
+  {
+   "href": "/pytannia/#russia",
+   "text": [
+    "«Росіяни теж із хрестами й теж моляться»",
+    "“The Russians wear crosses and pray too”"
+   ]
+  },
+  {
+   "href": "/pytannia/#money",
+   "text": [
+    "«Церква — це бізнес»",
+    "“The church is a business”"
+   ]
+  },
+  {
+   "href": "/pytannia/#sect",
+   "text": [
+    "А ви не секта?",
+    "Are you a sect?"
+   ]
+  },
+  {
+   "href": "/pytannia/#good",
+   "text": [
+    "Я добра людина. Навіщо мені спасіння?",
+    "I’m a good person. Why do I need saving?"
+   ]
+  },
+  {
+   "href": "/pytannia/#soul",
+   "text": [
+    "«У мене Бог у душі. І мене хрестили»",
+    "“I have God in my heart. And I was baptized”"
+   ]
+  },
+  {
+   "href": "/pytannia/#forgive",
+   "text": [
+    "«Мене Бог не простить»",
+    "“God won’t forgive me”"
+   ]
+  }
+ ]
+}

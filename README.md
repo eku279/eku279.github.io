@@ -1,181 +1,69 @@
-# eku279.github.io
+<!-- The front page for visitors: keep it short. How each page works, and every rule for editing it, is in MAINTAINING.md. Add new notes there. -->
 
-Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: https://eku279.github.io/
+# The door is open · Двері відчинено
 
-Безкоштовні сторінки про Біблію, віру й допомогу у важкі часи. Кожна сторінка має українську й англійську версії. Робить Едісон Ву, Одеса.
+[English](#english) · [Українська](#українська)
 
-The videos and podcast behind many of these pages have their own index, the [Reformed Library](https://eku279.github.io/reformed-library/) ([code](https://github.com/eku279/reformed-library)).
+<a href="https://eku279.github.io/#en"><img src=".github/preview.gif" width="760" alt="A painted courtyard with coloured doors. The middle one opens on today's Bible verse, a question and a game. Then a page on Psalm 1 and the start of the game Two by Two."></a>
 
-| Folder | Page |
-|---|---|
-| [`today`](https://eku279.github.io/today/) | Слово на сьогодні, a passage from John and prayers for each day |
-| [`start`](https://eku279.github.io/start/) | З чого почати / Where to start: short reading paths for people who are new to the Bible. «Що в тебе зараз?» (What are you going through?, `#needs`) gives six readings for each of six feelings; what someone picks there is never stored. Both lists are in `start/paths.json`; the readings themselves are those of `chapters` and `sections` |
-| [`topics`](https://eku279.github.io/topics/) | Знайти за темою / Find by topic: 39 topics, each with a page that joins readings, lessons, questions, doctrines, words, help and videos. To add or change a topic, edit `topics/topics.json`; `tools/topics.py` looks up the titles and writes the pages |
-| [`chapters`](https://eku279.github.io/chapters/) | Біблія, розділ за розділом: a short devotional on each of the 1,189 chapters. The texts are in `chapters/data`, one file per book; `index.json` is the menu. Each chapter has its own address, `chapters/john-3/` and `chapters/john-3/en/`: those pages are written by `tools/readings.py`, so never edit them. How the texts are written: `chapters/GUIDE.md`; `tools/chapters.py` builds the data |
-| [`sections`](https://eku279.github.io/sections/) | Біблія, уривок за уривком: the same, but one devotional for each headed passage (where the NASB 1995 begins a new heading; only the verse numbers are taken from it). A passage that is one whole chapter links to `chapters`. Each passage has its own address, `sections/john-3-1/` and `…/en/`, written by `tools/readings.py`. Rules: `sections/GUIDE.md`; `tools/sections.py` builds them |
-| [`pytannia`](https://eku279.github.io/pytannia/) | Розмова на кухні, honest questions that keep people from believing, linked to the lessons. Ukrainian, English and a Chinese set for students (`#zh`) |
-| [`apologetics`](https://eku279.github.io/apologetics/) | Готові відповісти / Ready to answer: 21 conversations that train believers to answer questions about the faith, with practice replies, videos and a printable group sheet each. The texts are in `apologetics/*.txt`, the look in `template.html`; `tools/apologetics.py` builds `index.html` (it needs `data/items.json` of the Reformed Library), so never edit `index.html` by hand. Keep the statements about other faiths true to their own official sources. Quotes single verses from NASB 1995 and Огієнко: keep the notice |
-| [`growing`](https://eku279.github.io/growing/) | Рости у Христі, 12 short lessons |
-| [`rodyna`](https://eku279.github.io/rodyna/) | Нова віра, та сама родина / New faith, same family: calm replies for a new believer's relatives |
-| [`nedilia`](https://eku279.github.io/nedilia/) | Моя перша неділя / My first Sunday: what happens in an evangelical church, and signs of a healthy or harmful one |
-| [`udvoh`](https://eku279.github.io/udvoh/) | Удвох над Біблією / Two people, one Bible: twelve meetings alongside the lessons of `growing`; the ticks stay in the reader's own browser |
-| [`arminianism`](https://eku279.github.io/arminianism/) | Непомітні небезпеки армініанства у служінні / The subtle dangers of Arminianism in ministry: seven dangers, the Arminian answers, faults of the Reformed, questions for a team. Reviewed by Gemini and opened to everyone on 27 December 2026. Quotes NASB 1995 and Ohienko: keep the notice |
-| [`istoria`](https://eku279.github.io/istoria/) | Моя історія / My story: a tool for writing a short testimony. It must never save or send what people write |
-| [`workbook`](https://eku279.github.io/workbook/) | Як читати уривок Біблії, a workbook that teaches the six study steps of `growing` on three passages, with a blank sheet and a print version |
-| [`line`](https://eku279.github.io/line/) | Залишайся на лінії / Stay on the line: a trainer in the eight Bible study skills of the Charles Simeon Trust’s First Principles course, in Ukrainian and English. Each skill has an idea, an example, exercises and a passage to try alone; `#whole` uses all eight on Luke 18:9–14, `#group` is a plan for eight meetings. All the words are in `data.js`. The exercises are our own: never copy the Trust’s course material here. Answers and notes stay in the reader’s own browser |
-| [`english`](https://eku279.github.io/english/) | English course for Ukrainian speakers, explained in Ukrainian; the same course explained in English under `english/en/` |
-| [`chinese`](https://eku279.github.io/chinese/) | Chinese course in Ukrainian and English (more levels are being added) |
-| [`level`](https://eku279.github.io/level/) | Level check in English and Chinese, about 5 minutes, with a result to send to a teacher. `#english` and `#chinese` open one test. The questions come from the two courses: run `tools/level.py` after changing them |
-| [`counsel`](https://eku279.github.io/counsel/) | Одягнути нове / Put on the new: 23 Bible lessons on personal struggles, in Ukrainian and English. The subjects follow the 24 chapters of John C. Broger's *Self-Confrontation*; the book is under copyright, so never paste or translate its text here. `lessons.json` holds the texts, and the same data stands inside `index.html` (`const D`): change both. The reader's notes stay in their own browser. Keep the safety boxes and check their phone numbers |
-| [`koly`](https://eku279.github.io/koly/) | Коли болить / When it hurts, help for grief and hard times. English: `koly/en`, with verses from the Berean Standard Bible |
-| [`doctrines`](https://eku279.github.io/doctrines/) | У що вірять християни / What Christians believe: 30 doctrines in Ukrainian and English, as a page and as open data. Change `doctrines/doctrines.txt`, then run `tools/doctrines.py` |
-| [`tulip`](https://eku279.github.io/tulip/) | Благодать від початку до кінця / Grace from first to last: the five points of Calvinism, with answers on 32 disputed verses, in Ukrainian and English. Change `tulip/texts.txt`, then run `tools/tulip.py`, which also lists any quotation it can’t find in `tulip/verses.json`. Two readings are shown where Reformed teachers differ, and the hardest verses say that they are hard: keep that |
-| [`catechism`](https://eku279.github.io/catechism/) | Two Reformed catechisms in Ukrainian, as open data. `catechism/en` shows the English originals and can show the Ukrainian beside them |
-| [`glossary`](https://eku279.github.io/glossary/) | Church glossary in English, Ukrainian and Chinese |
-| [`interpreter`](https://eku279.github.io/interpreter/) | Sermon interpreter's helper, English and Ukrainian |
-| [`church`](https://eku279.github.io/church/) | AI helper for churches |
-| [`svitlo`](https://eku279.github.io/svitlo/) | A blackout plan for churches: what to prepare, a service without power, what to power first |
-| [`den`](https://eku279.github.io/den/) | Plan your day around the power: a day planner for families in power cuts |
-| [`susidy`](https://eku279.github.io/susidy/) | Printable neighbour check-in sheets for long power cuts |
-| [`ukryttia`](https://eku279.github.io/ukryttia/) | Ігри в укритті / Games for the shelter: builds a plan of quiet games for 10, 20 or 40 minutes from a list of 24 (`G`, in the page's script); it opens without internet |
-| [`ne-naodyntsi`](https://eku279.github.io/ne-naodyntsi/) | Не наодинці / Not alone: a leader's kit for a church grief support group, six meetings. No psychologist has checked it. Keep the notice at the top that asks churches not to run a group from it until one has |
-| [`dytyna`](https://eku279.github.io/dytyna/) | Коли дитина сумує / When a child grieves: a guide for parents and Sunday school teachers. Keep the notice at the top that no child psychologist has checked it |
-| [`club`](https://eku279.github.io/club/) | Після заняття / After class: one page for each club and for the Chinese Bible study, in Ukrainian, English and Chinese, with the film, the reading and the lesson of the last meeting. `#skinia`, `#thursday`, `#friday` and `#chinese` open one group. For a new meeting add one line to `club/weeks.json`: `from` is when the class starts (Kyiv time; it shows from then on), `ref` the passage, `read` the folders in `sections`, and, only if there is one, `film` (the YouTube id) and `lesson` (the folder and number in `english`, and its English title). `?preview` shows the coming meetings too. The slides with the QR codes are `club/<group>.png`: the codes never change, so never rename a group. On purpose it isn't on the home page or in Google, because the films are unlisted. Never put names, times or addresses there |
-| [`dzvinok`](https://eku279.github.io/dzvinok/) | Дзвінок щочетверга / A call every Thursday: a church kit for weekly calls to lonely older people. Paper only: it has no fields for names |
-| [`voda`](https://eku279.github.io/voda/) | Drinking water in Odesa: the free city pump rooms, how much water to keep at home, and a notice to print. Repairs change often: see `voda/README.md` |
-| [`rezume`](https://eku279.github.io/rezume/) | Résumé helper for job seekers, with a step for veterans: civilian words for military work (`MIL`), interview questions (`VQ`) and contacts (`VL`). No veteran has checked that step yet |
-| [`napriam`](https://eku279.github.io/napriam/) | Find your direction: for Ukrainian university students, what AI changes in 15 fields and a plan for one month |
-| [`dokazy`](https://eku279.github.io/dokazy/) | Evidence folder: claims to the Register of Damage for Ukraine (not checked by a lawyer) |
-| [`dopomoha`](https://eku279.github.io/dopomoha/) | What help am I entitled to: payments, subsidies and other help for people on low incomes |
-| [`shahrai`](https://eku279.github.io/shahrai/) | Це шахраї? / Is this a scam? Ten practice messages and calls, a sheet to print and a ten-minute group plan. The messages are in `Q`, in the page's script; links in them are never real addresses |
-| [`dorosle`](https://eku279.github.io/dorosle/) | Adult life: a manual for Ukrainian university students, with a budget calculator, renting, first job, health and food. Figures and ticks stay in the reader's own browser |
-| [`chytannia`](https://eku279.github.io/chytannia/) | Вчитайся / Read closely: a reading trainer for Ukrainian teenagers, six texts on three levels with a PDF for teachers. English: `chytannia/en`. The texts and questions are in `texts.js`. Answers stay in the reader's own browser |
-| [`uroky`](https://eku279.github.io/uroky/) | Чверть години / A quarter of an hour: twelve 15-minute lessons for teachers in school shelters, with a PDF. English: `uroky/en`. They are in `lessons.js`. Keep the subjects calm |
-| [`klub`](https://eku279.github.io/klub/) | Після уроків / After class: a kit for a church homework club, six sessions, safety rules and forms, with a PDF. English: `klub/en`. The sessions are in `sessions.js`. Keep the notice that no child protection specialist has checked the safety rules |
-| [`plakaty`](https://eku279.github.io/plakaty/) | Плакати з QR-кодами / Posters with QR codes: twelve A4 posters with cards to cut out, for churches, shelters and dorms. The words are in `plakaty/posters.json`; `tools/posters.py` makes the PDFs, the previews and the list on the page. Printed codes can't be changed: never move or delete a page that has a poster. Before printing many, check the helpline number on the `koly` poster |
-| [`doma`](https://eku279.github.io/doma/) | Школа вдома / School at home: a homeschool page for parents, ages 3 to 18 (not checked by a teacher). All the words (32 lessons, library, week) are in `lessons.js`, each as [Ukrainian, English]. Bible is its own subject; every other lesson has one optional note, `f`, on faith. Verses are paraphrased, not quoted; psalm numbers in the Ukrainian text follow Ohienko. The steps for registering home education come from Ministry order No. 8: check its newest version. Ticks stay in the reader’s own browser |
-| [`books`](https://eku279.github.io/books/) | Bible picture books, in English and Ukrainian (`books/uk`). A new book needs both PDFs. The Ukrainian pages and books quote Ohienko and leave out the giving line |
-| [`styles`](https://eku279.github.io/styles/) | Style menu: 126 looks for Bible videos, slides and covers, in English and Ukrainian (`styles/uk`; its descriptions are in `styles/uk/styles.json`, the names stay in English). A public copy, made on 27 December 2026, of Edison’s private page; it does not update by itself. `styles.json` has one style per line, the pictures are in `img` (400 × 500). The list a visitor makes stays in their own browser. Linked from `church`. The footer names the Bible translations and the photographer whose work is in the pictures: keep it |
-| [`pilgrim`](https://eku279.github.io/pilgrim/) | Подорож Пілігрима / The Pilgrim's Progress, a side-scrolling game after John Bunyan's book, in Ukrainian and English. One file; `#stage-6` opens one stage. The links shown after a stage are in `AFTER`, in the page's script. Each stage opens on a picture, `art/stage-1.webp` to `stage-12.webp` (820 × 820), made with Higgsfield. They show no one at the gate or the Interpreter's door and an empty cross: keep it that way. The moving strokes over them (embers, smoke, rays) are in `SCENES`, in the page's script |
-| [`games`](https://eku279.github.io/games/) | A page with all the games. `play.js` and `play.css` are the word games of both courses (`english/games.html`, `chinese/#games`): the road, pairs, words from the sky, spelling, tones. They read the words, sentences and verses from the lessons, so new lessons need no work here. Music and sounds are in `games/audio`; the two tunes were made with Google Gemini. The music steps back while a word is spoken, a word waits until the chime is over, and the tone game has no music |
-| [`games/bible`](https://eku279.github.io/games/bible/) | Пройди уривок / Walk the passage, nine short games on Bible passages, in Ukrainian and English. Each opens from the end of one lesson of `growing`: `#idols` (1), `#leap` (2), `#third` (3), `#turn` (4), `#fold` (5), `#stand` (9), `#gaza` (10), `#body` (11), `#come` (12). `engine.js` runs all nine, `art.js` draws, and each game’s words are in its own file, as [English, Ukrainian]. Five games have their own hymn tune, `audio/music-<game>.mp3`; the first four borrow one of those (`tune` in the game’s file). In `turn` the left button does nothing at first on purpose (`L.noLeft`): the player can’t turn until Ephesians 2:4–5. Linked from the home page, `games`, those lessons and the passage finder |
-| [`games/road`](https://eku279.github.io/games/road/) | Світло на дорозі / Light on the road: 66 lamps, one for each book of the Bible, which the reader lights chapter by chapter, and the games on whole books. No points, no streaks; the lamps stay in the reader’s own browser. The games themselves (build the verse, fading verse, what came first, which chapter) are in `chapters/games.js`, which the chapter pages use too. They read `chapters/data`, so new chapters need no work here. The rules for hard chapters are at the top of that file |
-| [`games/stories`](https://eku279.github.io/games/stories/) | Біблійні історії / Bible stories: Joseph, Ruth 2, Elijah and the widow, Jonah, Daniel 1 and 6, Esther 4–8 and Nehemiah 2–6, in Ukrainian and English. They run on `games/bible/engine.js`; `window.SET` in the page gives it their own words and links. Verses: Berean Standard Bible and Огієнко, checked by `tools/test_stories.py`. Never pictured: God, an angel, Jonah going into the sea, the gallows in Esther. The death of the widow’s son (1 Kings 17:17) and Jonah’s wish to die are left to the chapter pages |
-| [`games/paul`](https://eku279.github.io/games/paul/) | Дорогами Павла / Paul’s journeys, on a map. `data.js` holds the towns, hints and texts; `land.js` is the coastline (Natural Earth, public domain) |
-| [`games/timeline`](https://eku279.github.io/games/timeline/) | Що за чим? / What came when?. The events are one list in `game.js`, in the order in which they happened |
-| [`games/promise`](https://eku279.github.io/games/promise/) | Обіцяно і сповнено / Promise and fulfilment: 27 promises and where the New Testament takes them up. Only pairs that the New Testament makes itself. `data.js` holds them; the verses are checked by `tools/test_stories.py`. The part about the cross makes no sound |
-| [`games/christiana`](https://eku279.github.io/games/christiana/) | Подорож Християни / Christiana’s journey, nine short stages after Part Two of The Pilgrim’s Progress. It runs on `games/bible/engine.js` and `games/stories/kit.js`; `kit.js` holds the people and helpers, `one.js` stages 1–4, `two.js` stages 5–9. Never pictured: God, the Keeper of the gate, the Interpreter, an angel. Left out on purpose: the assault after the gate, the hanged men, the dead in Doubting Castle, Christiana’s longing to be gone. The last stage is about dying: it says so before it starts, it says that nobody chooses the day, and it ends without a bell. Keep that |
-| [`games/catechism`](https://eku279.github.io/games/catechism/) | Запитання й відповіді / Questions and answers, on the two catechisms. It reads `catechism/*.json`. `games/shelf.js` and `shelf.css` are shared by these three pages |
-| [`games/holy-war`](https://eku279.github.io/games/holy-war/) | Духовна війна / The Holy War, a tower defense game after John Bunyan’s book, in Ukrainian and English. `text.js` holds all the words, `art.js` the drawings, `game.js` the rules. No voices; the music was made with Gemini, the sounds are CC0. The torches, smoke and dust are in `fx-sheet.js`, made with [PixelFX](https://github.com/patch-gg/pixelfx) (MIT, see `fx-license.txt`) by `tools/holy_war_fx.mjs`; nothing in them may flash, and a torch’s light keeps one strength. Linked from the home page, lesson 9 of `growing` and the passage finder |
-| [`games/nehemiah`](https://eku279.github.io/games/nehemiah/) | Мур Неемії / Nehemiah’s Wall, a small strategy game on Nehemiah 1–6, in Ukrainian and English. The pace (`R` in `game.js`) was set with automatic players: test again after changing it |
-| [`games/joseph`](https://eku279.github.io/games/joseph/) | Йосип: сім років / Joseph: Seven Years, a story and grain-keeping game on Genesis 37–50, in Ukrainian and English. After “What would you do?” no answer counts as wrong, and the game shows what Joseph did: keep it that way |
-| [`games/tyndale`](https://eku279.github.io/games/tyndale/) | Контрабандисти Тіндейла / Tyndale’s Smugglers, seven packing puzzles with the story of the first printed English New Testament, in Ukrainian and English. The voyages are in `rules.js`; each was checked to have an answer at its highest number of books. `text.js` ends with a page on the Bible in Ukrainian |
-| `games/kit` | What those three games share: people, scenery, the panel, story lines, sound (`kit.js`, `kit.css`). In each game `text.js` holds all the words, as [English, Ukrainian] |
-| [`games/two-by-two`](https://eku279.github.io/games/two-by-two/) | Two by Two, a long pixel role-playing game about Noah (Genesis 6–9), in Ukrainian and English (it follows the site’s language switch, and has its own in the title menu and under Options). `data.js` holds the animals, moves, people, lands and verses with their English texts, `words.js` the Ukrainian ones: `UK` maps each English text to its Ukrainian one, so a changed English text needs its key changed there too, and `XEN`/`XUK` build the sentences with an animal’s name, `map.js` builds the lands, `battle.js` the contests, `game.js` the walking, menus and story, `ui.js` the screen and buttons, `art.js` every picture, `sound.js` the tunes. The tunes for the road, the camp and the contests were made with Google Gemini: they are in `audio/`, and their loop times are in `FILES` in `sound.js`. If one does not load, a built-in tune plays; the ending always plays Old Hundredth that way. The game saves in the player’s own browser. Linked from the home page, `games`, the topic on faith, the passage finder (and so from the readings on Genesis 6–9), `doma`, `books` and the other Bible games |
-| [`games/yellow-cart`](https://eku279.github.io/games/yellow-cart/) | Yellow cart 12-in-1, three pixel games (a platformer, a tower defense and an undersea shooter) in four versions each, behind one menu, in the spirit of old 100-in-1 cartridges. One file, no lesson in it. The Ukrainian version is under `uk/`; its pixel letters are the `CYR` table in the script. To add a version, add a line to `LIST` in the page's script; to add a game, add a function to `GAMES`. The tunes are original and played by the page itself. Linked from `games` |
-| [`silly`](https://eku279.github.io/silly/) | Silly games: a menu of pointless comedy games, in English and Ukrainian, with no lesson in them. Linked from the home page, the games page, `english`, `club` and `dorosle` (one game), and open to search engines. `/silly/?l=en` keeps every game in English, and `#group` opens the menu with only the three group games. Only the inner `game.html` files are marked `noindex,indexifembedded`, so that searches lead to the page with the bar. Each game is one file, `silly/<name>/game.html`; the `index.html` beside it shows it under a bar with “All games” and “Another one”. To add a game: its folder, a card in `silly/index.html`, a picture in `silly/pics` and its name in `silly/list.js`, then `tools/sitemap.py`. The Ukrainian menu is `silly/uk/`, and each game’s Ukrainian version is under its own `uk/`; both are written by `tools/twins.mjs` (see “Two languages on every page”) |
-| [`odesa`](https://eku279.github.io/odesa/) | Guides to Odesa: for Chinese music students, for Ukrainians from other regions, and for English speakers from abroad |
-| [`odesa/30`](https://eku279.github.io/odesa/30/) | Перші 30 днів в Одесі / Your first 30 days in Odesa: a calendar for people just evacuated, with a second tab for a church that welcomes a family. The tasks are in `P`, in the page's script. Sums, limits and phone numbers were checked on 26 December 2026; when they change in `dopomoha`, change them here too |
-| [`odesa/power`](https://eku279.github.io/odesa/power/) | Blackout basics for newcomers in Odesa, in Chinese, English and Ukrainian (`UK` in the page's script) |
-| [`bible`](https://eku279.github.io/bible/) | Find by Bible passage: everything on the site about a chapter |
-| `tools` | Scripts that GitHub runs every Monday |
+## English
 
-`tools/connect.py` links the catechism, the daily reading and the two courses to videos in the [Reformed Library](https://github.com/eku279/reformed-library). To change which videos stand under a catechism question, edit `catechism/videos-map.json`. `tools/check_links.py` looks for broken links. `tools/sitemap.py` writes `sitemap.xml`, the page list for Google.
+Free pages about the Bible, faith and help for hard times, in Ukrainian and English. No sign-up, no payment. Made in Odesa, Ukraine, by Edison Wu.
 
-After every change GitHub also runs the tests of `dokazy` and `dopomoha` (`.github/workflows/tests.yml`). If one fails, it sends an email.
+**[Open the site](https://eku279.github.io/#en)**
 
-## Bible texts and pictures
+### Three places to start
 
-- `today`, `chapters` and `sections` go through whole books of the Bible, so their English verses are from the Berean Standard Bible (public domain; the text is in `interpreter/bible`). The NASB may not be used there: its publisher allows up to 1,000 verses, but not a whole book.
-- `growing`, `rodyna`, `nedilia`, `udvoh`, `istoria`, `workbook`, `line`, `pytannia`, `doctrines`, `tulip`, `apologetics` and `books` quote single passages from the NASB 1995. Keep the notice with the link to www.Lockman.org on those pages.
-- `counsel` quotes the Berean Standard Bible in English and Biblica's Open New Ukrainian Translation in Ukrainian (CC BY-SA 4.0: keep the notice in its footer). That translation counts most psalms one lower.
-- `games/bible` quotes single verses: NASB 1995 in English (keep the notice on its start page), Огієнко in Ukrainian. It never pictures God, Jesus or an angel: the Shepherd in John 10 is only heard, and only in words from that chapter.
-- `games/nehemiah`, `games/joseph` and `games/tyndale` quote single verses: NASB 1995 in English (the notice is on each “About this game” page: keep it), Огієнко in Ukrainian. They never picture God. Each “About” page also says what the game adds to the Bible or to history.
-- `games/two-by-two` quotes single verses from the Berean Standard Bible in English and Ohienko in Ukrainian (Genesis 6:19 there, where the English has 6:20); the notes on the animals are paraphrases. It never pictures God and gives Him no words that are not in the Bible: keep it that way. Options → About says what the game adds to Genesis.
-- `games/holy-war` quotes seven single verses: Berean Standard Bible in English, Огієнко in Ukrainian. It never pictures Emmanuel, only his banners and people around him: keep it that way.
-- The music in those three games is in the public domain too, in Bach’s settings: Old Hundredth (`nehemiah`), “Aus tiefer Not” (`tyndale`) and “Was Gott tut, das ist wohlgetan” (`joseph`). `tools/music/stories.py` arranges it; the loop times are in `LOOP` at the top of each `game.js`.
-- The hymn tunes in `games/bible` are in the public domain: "Der Herr ist mein getreuer Hirt" (`fold`), "A Mighty Fortress" (`stand`), "O Lamm Gottes, unschuldig" (`gaza`), "Praise to the Lord, the Almighty" (`body`) and the Genevan Psalm 42 (`come`), all in Bach's settings. `tools/music` arranges and plays them with free instruments (MuseScore_General, MIT). If a tune is rendered again, copy its new loop times into `TUNE` in `games/bible/engine.js`. The loop times of the word games are in `LOOP` in `games/play.js`.
-- The `share.png` files (1200 × 630) are the pictures people see when someone shares a link.
+| [![A tree by the water](scenes/share/psalms-en.jpg)](https://eku279.github.io/chapters/) | [![Noah's ark and pairs of animals](games/two-by-two.webp)](https://eku279.github.io/games/) | [![An armchair with a blanket](home/koly.webp)](https://eku279.github.io/koly/en/) |
+|---|---|---|
+| **[The Bible, chapter by chapter](https://eku279.github.io/chapters/)**<br>A short reading for each of the 1,189 chapters: verses, the main point, questions and a prayer. | **[Games](https://eku279.github.io/games/)**<br>Gather the animals with Noah, rebuild Nehemiah’s wall or walk with John Bunyan’s pilgrim, all in the browser. | **[When it hurts](https://eku279.github.io/koly/en/)**<br>For grief, loneliness, sleepless nights and fear: simple advice, and words you can say to God. |
 
-## An address for every reading and topic
+There is much more: English and Chinese courses, help with money and papers, plans for power cuts, and tools for churches.
 
-`tools/readings.py` writes a page for each chapter and passage in both languages (5,654 in all), and `tools/topics.py` one for each topic, so that Google can list them and a shared link shows its own title and picture. The look of all of them is in `chapters/read.css` and `chapters/read.js`; the share pictures are in `scenes/share` (`tools/share_pictures.py`).
+### How you can help
 
-- After a change to the texts, GitHub writes the pages again by itself (`.github/workflows/readings.yml`), about a minute later.
-- “More on this chapter” shows up to three pages on the same verses, chosen from `bible/passages.json`, and the topics of that reading.
-- Old links such as `/chapters/#john-3` still work: the lists send them on. Don’t take that out, because people have shared such links.
-- Titles that are somebody’s words (“Dead people don’t rise”) stand in quotation marks (`said` in `tools/readings.py`), so that an objection never looks like our own claim.
+- **Tell me about a mistake.** [Open an issue](https://github.com/eku279/eku279.github.io/issues/new) or write to [@edi2730](https://www.instagram.com/edi2730/) on Instagram, in Ukrainian or English. A wrong word counts too.
+- **Check a page in your field.** AI helped make the texts, voices and pictures, and some pages still need a person who knows the subject:
+  - a pastor for the [church glossary](https://eku279.github.io/glossary/) and the [catechisms](https://eku279.github.io/catechism/en/)
+  - a psychologist for the [grief group kit](https://eku279.github.io/ne-naodyntsi/) and [When a child grieves](https://eku279.github.io/dytyna/)
+  - a lawyer for the [evidence folder](https://eku279.github.io/dokazy/)
+  - a teacher for [School at home](https://eku279.github.io/doma/)
+- **Use the open data.** The [glossary](glossary) has 400 church words in English, Ukrainian and Chinese (MIT). The two [Reformed catechisms](catechism) are in Ukrainian (CC0).
+- **Put up a poster.** The [posters with QR codes](https://eku279.github.io/plakaty/) are for churches, shelters and dorms.
 
-## Who has checked what
+### For developers
 
-Edison took the draft labels off on 27 December 2026. The notices that say who has **not** checked a page yet (a pastor, a lawyer, a psychologist, a teacher, a native speaker), and that AI made it, are true and stay until somebody has.
+Plain HTML, CSS and JavaScript, with a few Python scripts. To run it on your computer:
 
-## How the pages stay connected
+```sh
+git clone --depth 1 https://github.com/eku279/eku279.github.io
+cd eku279.github.io
+python3 -m http.server
+```
 
-Almost every page ends with `<script src="/next.js" data-page="..." defer></script>`. Keep that line when you edit or replace a page.
+Then open http://localhost:8000. [MAINTAINING.md](MAINTAINING.md) explains every folder and the rules for changing it. The code is under the MIT license; the texts and pictures have rules of their own in [LICENSE](LICENSE).
 
-- **Where to go next:** `next.js` writes this block at the top of the footer. Its links are in one list, `NEXT`. If a page has more than seven, the first six show and the rest open with a tap, so put the best ones first.
-- **Language:** a choice made on one page is saved as `site-lang` (`uk`, `en` or `zh`), and the other pages read it before they draw.
-- **Bible chapters:** `<p data-verse="John 3:16" hidden></p>` turns into links to the reading on that chapter, to videos and to the passage page.
-- **From the Reformed Library:** when somebody picks a chapter or a topic there, a line “To read” leads to the pages here. Its list for topics is `taxonomy/site_pages.json` in that repository: when a page here gets a new address, change it there too.
-- **Songs:** a chapter page names the song on that chapter. `tools/connect.py` finds them in the Reformed Library: they are the Shorts titled like “Until the Rain (2 Samuel 21)”. New ones come in with the Monday check.
-- **Bible passages:** `tools/passages.py` reads the references on every page and writes `bible/passages.json` for the passage page. Run it after adding lessons, or leave it to the Monday check.
-- **Topics:** `<p data-topic="/counsel/#anger" hidden></p>` turns into links to the topic pages, from `topics/map.json`. Kitchen Talk, Ready to answer and «Коли болить» get such a line under each article by themselves.
-- **Words:** `glossary/glossary.json` is the one word list. After changing it, run `python3 tools/words.py`. That updates the glossary page, the table files and the interpreter's helper, and checks the words in Growing in Christ.
-- The résumé helper, the evidence folder and `dopomoha` promise to store nothing, so they don't load `next.js`: their links are in their own HTML, and `?l=en` opens them in English.
-- Those three, `napriam`, `chytannia`, `klub`, `uroky` and the Odesa guide link only to practical pages, not to Bible pages.
+## Українська
 
-- **Choosing a reading:** `pick.js` draws the menus «Обери, що читати» (book, chapter, whole chapter or passage) on `today`, `chapters` and `sections`, from the two `data/index.json` files. New readings appear in the menus by themselves. The same script adds the share buttons, the paths of `start` (an address with `?path=john`) and «Продовжити» (Continue), which is kept only in the reader’s own browser. Keep `data-pick`, `data-topick`, `data-resume`, `data-way`, `data-share` and the `pick.js` line when you edit those pages.
+Безкоштовні сторінки про Біблію, віру й допомогу у важкі часи, українською та англійською. Реєструватися чи платити ніде не треба. Робить Едісон Ву, Одеса.
 
-## Two languages on every page
+**[Відкрити сайт](https://eku279.github.io/)**
 
-Every page exists in Ukrainian and English. Most pages hold both and have a switch. Some are written in one language, and `tools/twins.mjs` writes the other version at an address of its own: `klub`, `uroky`, `chytannia`, `catechism`, `koly` (English under `en/`), `books`, `styles`, `games/yellow-cart`, `silly`, `privacy.html` (Ukrainian under `uk/`, `privacy.uk.html`). The English course writes both of its versions itself: `english/course/build.py`.
+### З чого почати
 
-- Never edit a page under those `en/` or `uk/` folders by hand. Change the original page, then its sentences in `tools/twins/<id>.json`, and run `node tools/twins.mjs`. Its first lines explain how to list and add sentences that have no translation yet.
-- GitHub runs it too after a change (`.github/workflows/twins.yml`) and shows a warning when a sentence has no translation.
-- In `config.json`, `base` names a second file of sentences that several entries share (`silly.json`), `fonts: true` swaps web fonts without Ukrainian letters for similar ones that have them, and `replace` changes bits of the finished page (word forms, single words, addresses). After a change in a silly game, open its Ukrainian version once and play it.
-- A new page written in one language: put `<!--twin-->…<!--/twin-->` and the `<a class="twin">` link in it like in `klub/index.html`, and add it to `tools/twins/config.json`.
-- `twin.js` opens the version the reader has chosen on another page. A shared link always opens as it is.
-- The PDFs `klub/en/kit.pdf`, `uroky/en/lessons.pdf` and `chytannia/en/texts.pdf` are the printed versions of those pages: print them again after a change.
+- **[Біблія, розділ за розділом](https://eku279.github.io/chapters/)**: коротке читання на кожен із 1189 розділів. У ньому є вірші, головна думка, запитання й молитва.
+- **[Ігри](https://eku279.github.io/games/)**: збери тварин разом із Ноєм, відбудуй мур Неемії або вируши в дорогу з пілігримом Джона Буньяна. Усе працює в браузері.
+- **[Коли болить](https://eku279.github.io/koly/)**: про втрату, самотність, безсоння і страх. Прості поради й слова, які можна сказати Богові.
 
-## Pages that open without internet
+### Як допомогти
 
-`svitlo`, `den`, `susidy`, `ukryttia` and `odesa/power` are needed most when the power and the internet are gone, so they load `/offline.js`. `chytannia`, `uroky` and `klub` do too, for lessons without internet. After one visit in Chrome or Safari the browser keeps a copy (`/sw.js` does it), and a line under the header says so. With internet the reader always gets the newest page. The day planner also keeps the last schedule it loaded and shows when that was.
+- **Напиши про помилку** [на GitHub](https://github.com/eku279/eku279.github.io/issues/new) або в Instagram [@edi2730](https://www.instagram.com/edi2730/). Навіть якщо це одне слово.
+- **Перевір сторінку зі своєї галузі.** Тексти, озвучення й малюнки створено за допомогою ШІ, і деякі сторінки ще має перевірити фахівець:
+  - пастор: [церковний словник](https://eku279.github.io/glossary/) і [катехизиси](https://eku279.github.io/catechism/)
+  - психолог: [«Не наодинці»](https://eku279.github.io/ne-naodyntsi/) і [«Коли дитина сумує»](https://eku279.github.io/dytyna/)
+  - юрист: [«Папка доказів»](https://eku279.github.io/dokazy/)
+  - учитель: [«Школа вдома»](https://eku279.github.io/doma/)
+- **Користуйся відкритими даними:** [словник](glossary) на 400 церковних слів українською, англійською та китайською (MIT) і два [реформатські катехизиси](catechism) українською (CC0).
+- **Повісь плакат** [із QR-кодом](https://eku279.github.io/plakaty/) у церкві, укритті чи гуртожитку.
 
-- To add a page: a line in `FILES` in `sw.js`, and `<script src="/offline.js" defer></script>` in the page. Don't add `rezume`, `dokazy` or `dopomoha`: they promise to store nothing.
-- To switch it off: replace the whole of `sw.js` with `self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('offline ')).map(n=>caches.delete(n)))).then(()=>self.registration.unregister())));` and take the `offline.js` line out of the pages. Don't just delete `sw.js`: phones that saved a page would keep the old keeper.
-- `python3 tools/test_offline.py` opens each page, takes the site away and opens it again. GitHub runs it after every change.
-
-## "What do you need today?"
-
-The home page starts with six buttons (`#need` in `index.html`). Each opens a short list of links, written as something a person would say. A new page that answers a need gets a line there as well as its door. The doors stand in groups that open with a tap (`.grp`). Keep each list at six lines or fewer. What people tap is never stored or sent.
-
-## Visit counter
-
-`count.js` counts how often a page is opened, without cookies, through [GoatCounter](https://www.goatcounter.com/). `next.js` loads it. It has been on since 27 December 2026; the numbers are at https://edi2730.goatcounter.com. Emptying `CODE` in that file turns it off. It sends the page's address without anything after `#` or `?`, and "poster" if someone came from a printed code (`?qr`).
-
-- Never add it to `rezume`, `dokazy` or `dopomoha`: they promise to send nothing. `istoria` and `games/bible` are left out in `SKIP`.
-- Not counting your own visits: open https://eku279.github.io/#nocount once in each browser you use (`#count` undoes it).
-- The lessons of the English course don't load `next.js`, so only its menu, unit and tool pages are counted.
-
-## License
-
-See `LICENSE`: the code is MIT, folders with their own license file follow that file, and the lessons, stories and pictures may be shared unchanged and free of charge.
-
-## "Found a mistake?"
-
-The newer pages load `/report.js`. It adds one line with a link to Instagram and one to a new GitHub issue; a tap on Instagram copies a first line that names the page. `<p data-report></p>` decides where the line goes; without it, it goes to the end of the footer. `dokazy` and `dopomoha` may not load scripts, so their links are written in `template.html`.
-
-A report sent on GitHub wakes an AI agent, which prepares a correction for Edison to approve. It never publishes anything by itself. How it works and how to switch it off: `.github/agent/README.md`.
-
-## Motion
-
-The home page (doors, ivy, cat), `pytannia` (tea), `koly` (stars, smoke, lit windows), `pilgrim` (stage pictures) and `growing` (four lessons) have small animations, written in CSS, SVG and canvas inside each page: no video files, no libraries. `chapters` and `sections` show one moving picture for each book of the Bible from `scenes` (rules and ideas: `scenes/GUIDE.md`, check: `tools/scenes.py`). Keep three rules: nothing flashes or blinks, nothing moves behind or over text that people read, and everything stands still for people who set their device to reduce motion.
-
-The home page also describes the Channel Manager tool. Google's sign-in settings for that tool may point to this address, so keep that section and `privacy.html`. `googlee4f469806b3f8bdd.html` proves to Google Search Console whose site this is: keep it too.
-
-## Giving link
-
-One English line with the Allegro giving link stands on the home page (under "Who makes this"), `books`, each book's own page, the Reformed Library, and the English part of the [GitHub profile page](https://github.com/eku279/eku279). Copy it to each new book page. Do not add it anywhere else or translate it into Ukrainian or Chinese: the other pages are for people in need, new believers or people who do not believe yet.
-
-Found a mistake? [Open an issue](https://github.com/eku279/eku279.github.io/issues/new) or write to [@edi2730](https://www.instagram.com/edi2730/) on Instagram, in Ukrainian or English.
+Як влаштовано сайт, описано в [MAINTAINING.md](MAINTAINING.md) (англійською).
