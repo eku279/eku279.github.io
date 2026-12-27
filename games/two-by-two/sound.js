@@ -1,7 +1,14 @@
 'use strict';
 /* Music and sounds. Songs listed in FILES play from audio/<name>.mp3; all others are played live by the little synth below.
-   "end" is Old 100th (Louis Bourgeois, 1551), public domain. The other synth tunes were written for this game. */
-const FILES = {};
+   "end" is Old 100th (Louis Bourgeois, 1551), public domain. The other synth tunes were written for this game.
+   The three recorded tunes were made with Google Gemini. from and to are the loop, in seconds. */
+const FILES = {
+  road: { file: 'road.mp3', from: 16.93, to: 64.945, vol: .7 },
+  night: { file: 'road.mp3', from: 16.93, to: 64.945, vol: .42, rate: .84 },
+  camp: { file: 'camp.mp3', from: 7.17, to: 51.971, vol: .65 },
+  battle: { file: 'battle.mp3', from: 4.18, to: 62.715, vol: .62 },
+  keeper: { file: 'battle.mp3', from: 4.18, to: 62.715, vol: .68, rate: 1.06 }
+};
 const SONGS = {
   road: { bpm: 138, m: 'D5 2 B4 1 D5 1 G5 2 F#5 1 E5 1 D5 3 B4 1 G4 2 A4 2 B4 2 C5 1 B4 1 A4 2 F#4 2 G4 3 A4 1 B4 2 r 2 D5 2 B4 1 D5 1 G5 2 F#5 1 E5 1 D5 3 E5 1 D5 2 B4 2 C5 2 B4 2 A4 2 F#4 2 G4 6 r 2 E5 2 E5 1 F#5 1 G5 2 E5 2 D5 2 B4 2 G4 4 C5 2 C5 1 D5 1 E5 2 C5 2 B4 3 A4 1 B4 4 E5 2 F#5 2 G5 2 A5 2 B5 3 A5 1 G5 2 D5 2 E5 2 C5 2 A4 2 F#5 2 G5 6 r 2', c: 'G 8 G 8 D 8 G 8 G 8 G 8 Am 4 D 4 G 8 C 8 G 8 C 8 G 8 Em 8 G 8 C 4 D 4 G 8', drum: 1 },
   camp: { bpm: 104, m: 'F#4 2 A4 2 D5 2 C#5 2 B4 2 A4 2 B4 2 D5 2 B4 2 A4 6 G4 2 B4 2 A4 2 F#4 2 A4 2 F#4 2 E4 2 F#4 2 G4 2 A4 6 F#4 2 A4 2 D5 2 C#5 2 D5 2 E5 2 F#5 2 E5 2 D5 2 B4 6 G4 2 B4 2 D5 2 C#5 2 A4 2 F#4 2 E4 2 G4 2 C#5 2 D5 6', c: 'D 6 A 6 G 6 D 6 G 6 D 6 Em 6 A 6 D 6 A 6 Bm 6 G 6 G 6 D 6 A 6 D 6' },
