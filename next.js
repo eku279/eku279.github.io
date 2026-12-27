@@ -2,7 +2,7 @@
    1. Adds "Where to go next" to the top of the footer. To change a page's links, edit NEXT below.
    2. Remembers the language the reader picked on one page (localStorage "site-lang": uk, en or zh), so the next page opens in it.
       Each page reads that key itself, before it draws.
-   3. Fills <p data-verse="John 3:16" hidden></p> with links to videos on that chapter and to /bible/. bible/chapters.json is written by tools/connect.py.
+   3. Fills <p data-verse="John 3:16" hidden></p> with links to videos on that chapter and to /bible/, and on the chapter pages also to the song on that chapter. bible/chapters.json is written by tools/connect.py.
    4. Fills <p data-topic="/counsel/#anger" hidden></p> with links to the topic pages (topics/map.json, from tools/topics.py).
    5. Loads /count.js, the visit counter without cookies.
    Not on /rezume/, /dokazy/ and /dopomoha/: they promise to store nothing, so their links are in their own HTML and their language comes in the address (?l=en). */
@@ -82,6 +82,7 @@ const NAME = {
   ukryttia: ['/ukryttia/', 'Ігри в укритті', 'Games for the shelter'],
   kit: ['/ne-naodyntsi/', 'Не наодинці', 'Not alone'],
   dytyna: ['/dytyna/', 'Коли дитина сумує', 'When a child grieves'],
+  club: ['/club/', 'Після заняття', 'After class', '课后'],
   dzvinok: ['/dzvinok/', 'Дзвінок щочетверга', 'A call every Thursday'],
   students: ['/odesa/', '', '', '敖德萨音乐留学生指南'],
 };
@@ -112,6 +113,7 @@ const NEXT = {
   workbook: [['line', 'Вісім навичок вивчення Біблії з вправами й відповіддю одразу', 'Eight Bible study skills, with exercises that answer you at once'], ['topics', ...TOPIC], ['growing', '12 коротких уроків для тих, хто щойно повірив', '12 short lessons for new believers'], ['udvoh', 'Дванадцять зустрічей для нового й зрілого вірянина', 'Twelve meetings for a new believer and a mature one'], ['walk', ...WALK], ['today', ...JOHN], ['bible', ...FIND], ['sections', ...SECTIONS]],
   pytannia: [['start', ...START], ['apologetics', 'Уже віриш? Потренуйся відповідати на такі запитання', 'Already believe? Practice answering questions like these'], ['topics', ...TOPIC], ['bible', ...FIND], ['library', 'Відео про те, хто такий Ісус', 'Videos on who Jesus is', '', lib('topic=christ')], ['catechism', 'Короткі відповіді про основи віри', 'Short answers about the basics of the faith'], ['students', '', '', '签证、住房、安全和学习'], ['glossary', '', '', '四百个教会常用词，中文、英文、乌克兰文对照'], ['pilgrim', ...PILGRIM]],
   koly: [
+    ['dytyna', 'Для дорослих, поруч із якими сумує дитина. Дитячий психолог цих порад ще не перевіряв', 'For adults beside a grieving child. No child psychologist has checked it yet'],
     ['pytannia', 'Якщо Бог є, чому йде війна? Ще 11 чесних запитань', 'If God exists, why is there war? And 11 more honest questions', '', '/pytannia/#war'], ['library', 'Відео про страждання', 'Videos about suffering', '', lib('topic=suffering')], ['dokazy', 'Якщо війна пошкодила чи забрала дім', 'If the war damaged or took your home'], ['dopomoha', 'Якщо не вистачає грошей на життя', 'If there isn’t enough to live on'], ['rezume', 'Якщо потрібна робота', 'If you need work']],
   catechism: [['pairs', 'Гра: добери відповідь до запитання', 'A game: match the question with its answer'], ['topics', ...TOPIC], ['tulip', 'П’ять пунктів кальвінізму і відповіді на 32 складні вірші', 'The five points of Calvinism, with answers on 32 disputed verses'], ['doctrines', '30 вчень Біблії простими словами: від Писання до нового творіння', '30 teachings of the Bible in plain words, from Scripture to the new creation'], ['bible', ...FIND], ['today', ...JOHN], ['rodyna', 'Спокійні відповіді рідним, які не розуміють твоєї віри', 'Calm replies for a family that doesn’t understand your faith'], ['church', 'Готові запити до ШІ для уроку, вікторини чи оголошення', 'Ready-made AI prompts for a lesson, a quiz or an announcement']],
   plakaty: [['church', 'Готові запити до ШІ для уроку, вікторини чи оголошення', 'Ready-made AI prompts for a lesson, a quiz or an announcement'], ['susidy', 'Аркуші для друку: як навідувати сусідів, коли довго немає світла', 'Printable sheets for looking in on neighbours in long power cuts'], ['svitlo', 'План для церкви: що підготувати й що живити спочатку', 'A plan for a church: what to prepare and what to power first']],
@@ -145,6 +147,7 @@ const NEXT = {
   books: [['today', ...JOHN], ['english', 'Безкоштовний курс англійської від A0 до C2', 'A free English course for Ukrainian speakers'], ['doma', ...HOMESCHOOL]],
   english: [['today', 'Короткий уривок з Біблії на кожен день українською та англійською', ''], ['level', ...LEVEL], ['chinese', 'Безкоштовний курс китайської з поясненнями українською', ''], ['rezume', 'Допоможе скласти резюме й підготуватися до співбесіди', ''], ['dorosle', 'Гроші, житло й перша робота: інструкція для студентів', ''], ['napriam', 'Студентам: які завдання бере на себе ШІ й куди рухатися далі', ''], ['games', 'Дві пригоди за книжками Джона Буньяна й ігри зі словами', '']],
   games: [['growing', '12 коротких уроків для тих, хто щойно повірив', '12 short lessons for new believers'], ['pytannia', ...ASK], ['english', 'Безкоштовний курс англійської від A0 до C2', 'A free English course, explained in Ukrainian'], ['chinese', 'Безкоштовний курс китайської від A0 до C2', 'A free Chinese course from A0 to C2'], ['level', ...LEVEL], ['doma', ...HOMESCHOOL]],
+  club: [['level', ...LEVEL], ['pytannia', ...ASK], ['start', ...START], ['english', 'Безкоштовний курс англійської від A0 до C2', 'A free English course, explained in Ukrainian'], ['students', '', '', '签证、住房、安全和学习']],
   level: [['english', 'Безкоштовний курс англійської від A0 до C2', 'A free English course, explained in Ukrainian'], ['chinese', 'Безкоштовний курс китайської від A0 до C2', 'A free Chinese course from A0 to C2']],
   chinese: [['english', 'Безкоштовний курс англійської від A0 до C2', 'A free English course, explained in Ukrainian'], ['glossary', '400 церковних слів українською, англійською та китайською', '400 church words in English, Ukrainian and Chinese'], ['today', ...JOHN], ['games', 'Дві пригоди за книжками Джона Буньяна й ігри зі словами', 'Two adventures after John Bunyan’s books, and word games'], ['level', ...LEVEL]],
 };
@@ -204,7 +207,8 @@ window.siteVideos = async () => {
     if (!n || el.firstChild) continue;
     const uk = lang() === 'uk', link = (l, k, t) => (n[k] ? [`<a href="${LIB}${l}&book=${b}&ch=${m[2]}" style="color:inherit">${t}</a> (${n[k]})`] : []);
     const videos = n[0] + n[1] ? (uk ? 'Відео й подкасти про цей розділ Біблії: ' : 'Videos and podcasts on this Bible chapter: ') + [...link('uk', 0, uk ? 'українською' : 'in Ukrainian'), ...link('en', 1, uk ? 'англійською' : 'in English')].join(', ') + '. ' : '';
-    el.innerHTML = videos + `<a href="/bible/#${BOOKS[b - 1].replace('Psalm', 'Psalms').replace('Solomon', 'Songs').toLowerCase().replace(/ /g, '-')}-${m[2]}" style="color:inherit">${uk ? 'Усе про цей розділ' : 'Everything on this chapter'}</a>`;
+    const song = page === 'chapters' && n[2] ? `${uk ? 'Пісня за цим розділом (англійською)' : 'A song on this chapter'}: <a href="https://youtu.be/${n[2][0]}" target="_blank" rel="noopener" style="color:inherit">${uk ? '«' : '“'}${n[2][1].replace(/&/g, '&amp;').replace(/</g, '&lt;')}${uk ? '»' : '”'}</a>.<br>` : '';
+    el.innerHTML = song + videos + `<a href="/bible/#${BOOKS[b - 1].replace('Psalm', 'Psalms').replace('Solomon', 'Songs').toLowerCase().replace(/ /g, '-')}-${m[2]}" style="color:inherit">${uk ? 'Усе про цей розділ' : 'Everything on this chapter'}</a>`;
     el.hidden = false;
   }
 };

@@ -1,0 +1,28 @@
+{
+ "clubs": {
+  "skinia":   {"lang": "uk", "name": ["Англійський клуб «Скинія»", "Skinia English Club", "Skinia英语俱乐部"]},
+  "thursday": {"lang": "en", "name": ["Англійський клуб, четвер", "Thursday English Club", "周四英语俱乐部"]},
+  "friday":   {"lang": "uk", "name": ["Англійський клуб, п’ятниця", "Friday English Club", "周五英语俱乐部"]},
+  "chinese":  {"lang": "zh", "name": ["Китайська біблійна група", "Chinese Bible study", "中文查经班"]}
+ },
+ "weeks": [
+  {"club": "thursday", "from": "2026-12-31T10:00", "ref": "luke 2:41-52", "film": "VSzZrvBDzGk", "read": ["luke-2-41"]},
+  {"club": "friday", "from": "2027-01-02T13:00", "ref": "luke 2:41-52", "film": "VSzZrvBDzGk", "read": ["luke-2-41"]},
+  {"club": "thursday", "from": "2027-01-07T10:00", "ref": "luke 3:1-20", "film": "8f7htbPGStY", "read": ["luke-3-1"], "lesson": ["a2/13", "Should and shouldn’t"]},
+  {"club": "chinese", "from": "2027-01-07T16:00", "ref": "luke 2:41-52", "film": "Cq1eCtcjLXs", "read": ["luke-2-41"]},
+  {"club": "friday", "from": "2027-01-08T13:00", "ref": "luke 3:1-20", "film": "8f7htbPGStY", "read": ["luke-3-1"], "lesson": ["b1/19", "Be allowed to, be supposed to"]},
+  {"club": "skinia", "from": "2027-01-09T13:00", "ref": "luke 1:1-25", "read": ["luke-1-1", "luke-1-5"], "lesson": ["a2/14", "Have to, must, can in the past"]},
+  {"club": "thursday", "from": "2027-01-14T10:00", "ref": "luke 3:21-38", "film": "JYypSk_OXDs", "read": ["luke-3-21", "luke-3-23"], "lesson": ["a1/03", "My, your, his: whose is it?"]},
+  {"club": "chinese", "from": "2027-01-14T16:00", "ref": "luke 3:1-20", "film": "gURFVVmAkbM", "read": ["luke-3-1"]},
+  {"club": "friday", "from": "2027-01-15T13:00", "ref": "luke 3:21-38", "film": "JYypSk_OXDs", "read": ["luke-3-21", "luke-3-23"], "lesson": ["b1/09", "Passive: is made, was built"]},
+  {"club": "skinia", "from": "2027-01-16T13:00", "ref": "luke 1:26-38", "read": ["luke-1-26"]},
+  {"club": "thursday", "from": "2027-01-21T10:00", "ref": "luke 4:1-13", "film": "RBR8lOe_kn4", "read": ["luke-4-1"], "lesson": ["a2/11", "First Conditional: if it rains…"]},
+  {"club": "chinese", "from": "2027-01-21T16:00", "ref": "luke 3:21-38", "film": "08KIjnCDBPg", "read": ["luke-3-21", "luke-3-23"]},
+  {"club": "friday", "from": "2027-01-22T13:00", "ref": "luke 4:1-13", "film": "RBR8lOe_kn4", "read": ["luke-4-1"], "lesson": ["b1/06", "Second Conditional: if I were you"]},
+  {"club": "skinia", "from": "2027-01-23T13:00", "ref": "luke 1:39-56", "read": ["luke-1-39", "luke-1-46"]},
+  {"club": "thursday", "from": "2027-01-28T10:00", "ref": "luke 4:14-37", "film": "mUS0zhysU9s", "read": ["luke-4-14"], "lesson": ["a2/02", "Past Simple or Past Continuous"]},
+  {"club": "chinese", "from": "2027-01-28T16:00", "ref": "luke 4:1-13", "film": "wu0FIvqjv0M", "read": ["luke-4-1"]},
+  {"club": "friday", "from": "2027-01-29T13:00", "ref": "luke 4:14-37", "film": "mUS0zhysU9s", "read": ["luke-4-14"], "lesson": ["b1/02", "Past Perfect: what had happened before"]},
+  {"club": "skinia", "from": "2027-01-30T13:00", "ref": "luke 1:57-80", "film": "xkKzWAi87Sw", "read": ["luke-1-57", "luke-1-67"]}
+ ]
+}

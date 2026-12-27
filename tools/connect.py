@@ -3,12 +3,13 @@
 Reads the library's public list and writes three small files the pages load:
   catechism/videos.json  the hand-picked videos for each question (from videos-map.json)
   today/videos.json      every video on a passage in John, so each new day finds its own
-  bible/chapters.json    how many videos each Bible chapter has: [Ukrainian, English with the podcast]
+  bible/chapters.json    how many videos each Bible chapter has: [Ukrainian, English with the podcast], and the song on it if there is one: [video id, title]
 A video that has left the library drops out here, so no page links to a dead video.
 
     python3 tools/connect.py [path to a local library.json]
 """
 import json
+import re
 import sys
 import urllib.request
 from pathlib import Path
@@ -16,6 +17,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LIBRARY = "https://eku279.github.io/reformed-library/library.json"
 JOHN = 43
+SONG = re.compile(r"(.+) \((?:[1-3] )?[A-Z][A-Za-z ]+ \d+\)")   # the song videos are the Shorts titled "Until the Rain (2 Samuel 21)": a whole chapter, no verses
 
 
 def load(path=None):
@@ -58,6 +60,10 @@ def chapters(items):
     for i in items:
         for key in {(r[0], c) for r in i.get("r", []) if len(r) > 1 for c in ([r[1]] if r[1] else [])}:
             out.setdefault(key, [0, 0])[0 if i["s"] == 1 else 1] += 1
+    for i in items:
+        song = SONG.fullmatch(i["t"]) if i["s"] == 0 and i.get("k") else None
+        if song and len(i.get("r", [])) == 1 and len(row := out.get(tuple(i["r"][0][:2]), [0, 0, 0])) == 2:
+            row.append([i["i"], song[1].replace("'", "’")])
     return {f"{b}.{c}": n for (b, c), n in sorted(out.items())}
 
 
