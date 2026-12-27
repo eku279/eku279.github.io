@@ -234,6 +234,7 @@ def games():
         verses = re.findall(r"\br: \['([^']+ \d+:\d+(?:–\d+)?)', '", read(f"games/{name}/text.js"))
         add("game", uk, en, f"/games/{name}/", refs(". ".join(verses)))
     verses = re.findall(r"verse\(V\.\w+, '([^']+ \d+:\d+)'\)", read("games/two-by-two/game.js"))
+    add("game", "Усі дісталися берега", "All Safe to Land", "/games/voyage/", [], refs("Acts 27:1–28:2"))
     add("game", "По двоє", "Two by Two", "/games/two-by-two/", refs(". ".join(verses)), refs("Genesis 6:5–9:17"))
     for name in ("idols", "leap", "third", "turn", "fold", "stand", "gaza", "body", "come"):
         page = read(f"games/bible/{name}.js")

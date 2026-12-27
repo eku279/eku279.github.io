@@ -1,0 +1,2210 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10374a">
+<title>Усі дісталися берега / All Safe to Land</title>
+<meta name="description" content="Гра за Діями 27: проведи корабель Павла крізь бурю й допоможи всім 276 людям дістатися берега. Українською та англійською. A free game on Acts 27: guide Paul’s ship through the storm and help all 276 people reach land.">
+<link rel="canonical" href="https://eku279.github.io/games/voyage/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://eku279.github.io/games/voyage/"><meta property="og:title" content="Усі дісталися берега / All Safe to Land"><meta property="og:description" content="Гра за Діями 27: проведи корабель Павла крізь бурю й допоможи всім 276 людям дістатися берега. Українською та англійською.">
+<meta property="og:image" content="https://eku279.github.io/games/voyage/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310374a'/%3E%3Cpath d='M15 4v15H6zM17 7l8 12h-8z' fill='%23fff2d2'/%3E%3Cpath d='M4 21h24l-4 6H8z' fill='%23ffbf49'/%3E%3C/svg%3E">
+<meta name="claude:search" content="A bilingual English and Ukrainian browser game about the sea voyage and shipwreck in Acts 27, for phones and desktop. The player steers a Roman grain ship through eight illustrated scenes, throws cargo over, takes soundings, shares bread and guides all 276 people ashore on Malta. Illustrated sea, ship and storm; Bible verses in both languages; a Bible game or voyage game.">
+<style>
+:root{--ink:#0c3041;--deep:#082737;--sun:#ffbf49;--paper:#fff2d2;--faint:#bfdbd5;--rule:#fbedc83a;--book:Georgia,'Times New Roman',serif;--sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;font-family:var(--sans);background:#124757;color:var(--ink);font-size:16px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;overflow:hidden;overscroll-behavior:none}
+h1,h2,h3,p,blockquote{margin:0}
+button,a{color:inherit;touch-action:manipulation;cursor:pointer}
+button{position:relative;font:inherit;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:10px;color:inherit;background:none;min-height:46px;min-width:46px;padding:0 16px;border:0;border-radius:13px;line-height:1.16;font-size:16px;transition:transform .14s ease,box-shadow .14s ease,background-color .16s ease;user-select:none}
+button:not(:disabled):active{transform:translateY(2px)}
+button:disabled{cursor:default}
+:focus-visible{outline:3px solid #fffefa;outline-offset:3px;box-shadow:0 0 0 7px #064770!important}
+[hidden]{display:none!important}
+.sr{position:fixed;overflow:hidden;clip-path:inset(50%);height:1px;width:1px;white-space:nowrap}
+svg{display:block;flex-shrink:0}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#grain{mix-blend-mode:overlay;opacity:.92}
+#app,main{position:absolute;inset:0}
+#bar{position:absolute;z-index:4;top:max(24px,env(safe-area-inset-top));left:clamp(18px,3.4vw,72px);right:clamp(18px,3.4vw,72px);display:flex;justify-content:space-between;pointer-events:none;align-items:center}
+.toolbar,.switch{display:flex;align-items:center}
+.toolbar{gap:12px}
+#bar button,.switch{pointer-events:auto}
+.chrome,.switch{border-radius:50px;background:#fff5dbec;box-shadow:0 2px 0 #102f424a,inset 0 0 0 1px #142d3933;color:var(--ink)}
+.switch{padding:0 2px;gap:0}
+.switch button{padding:0 10px;font-size:15px;letter-spacing:.3px;isolation:isolate;border-radius:25px}
+.switch button[aria-pressed=true]{color:#fff4dc}
+.switch button[aria-pressed=true]:before{content:'';position:absolute;inset:4px 1px;border-radius:22px;z-index:-1;background:var(--ink)}
+.iconBtn{padding:0;border-radius:50%}
+.mappill{padding:0 19px 0 14px;font-size:17px}
+.smallmap{display:none}
+.primary{font-size:18px;color:#0b2a39;padding:11px 23px;min-height:51px;background:linear-gradient(178deg,#ffdb7b,#ffb33f);box-shadow:inset 0 2px 0 #fff0a6,0 3px 0 #be681f,0 5px 10px #081c2b50}
+.primary:active:not(:disabled){box-shadow:inset 0 2px 0 #ffecb0,0 1px 0 #9e541c}
+@media (hover:hover){
+ button:not(:disabled):hover{transform:translateY(-1px)}
+ .primary:hover{box-shadow:inset 0 2px 0 #fff0a6,0 3px 0 #be681f,0 5px 10px #081c2b50}.chrome:hover,.switch button[aria-pressed=false]:hover{background:#fff4d6}
+}
+#masthead{position:absolute;left:26%;transform:translate(-50%,-50%);top:42%;text-align:center;color:#0a2c3a;display:flex;flex-direction:column;align-items:center;--display:min(9.6vw,14.85vh);--size:var(--display)}
+#masthead h1{font-family:'Times New Roman',Times,'Liberation Serif',serif;line-height:.88;font-weight:700;font-size:var(--size);letter-spacing:-.042em;margin:.16em 0 .29em;white-space:nowrap;text-shadow:0 .022em #fff1c2ad;-webkit-text-stroke:.008em}
+:lang(uk) #masthead{--size:min(6.27vw,11.4vh);left:26.1%}
+:lang(uk) #masthead h1{line-height:.98;margin:.21em 0 .36em}
+.eyebrow{font-size:clamp(15px,1.4vw,24px);letter-spacing:.145em;text-transform:uppercase;font-weight:750;display:flex;align-items:center;justify-content:center;gap:16px;line-height:1.12;white-space:nowrap}
+.flourish{position:relative;height:1.5px;width:clamp(38px,4.1vw,90px);background:currentColor}
+.flourish:after{content:'';height:7px;width:7px;position:absolute;right:0;top:50%;transform:translateY(-50%) rotate(45deg);background:currentColor}
+.flourish:last-child{transform:rotate(180deg)}
+#launch{position:relative;display:flex;flex-direction:column;align-items:center;gap:clamp(14px,2.1vh,24px)}
+#launch .primary{border:2px solid #0f3040;box-shadow:inset 0 2px 0 #fff1af,0 4px 0 #0a2d3c,0 7px 16px #052c3c36;border-radius:50px;min-height:clamp(58px,8.5vh,86px);font-size:clamp(19px,min(1.82vw,3.1vh),34px);gap:18px;padding:10px 1.38em}
+#launch .primary:active{box-shadow:inset 0 2px 0 #fff1bc,0 1px 0 #0a2d3c}
+#launch .primary svg{width:1.25em;height:1.25em}
+.allgames{color:var(--paper);font-size:16px;font-weight:650;min-height:44px;margin:-8px 0 -10px;padding:0 14px;display:flex;align-items:center;text-underline-offset:4px;text-shadow:0 1px 4px #052433,0 0 10px #052433}
+.sheetBody .links{display:grid;gap:2px}
+.people{padding:5px 13px;border-radius:28px;background:#052a3fbd;display:flex;gap:9px;align-items:center;font-size:clamp(16px,1.32vw,22px);font-weight:650;color:var(--paper);text-shadow:0 1px 4px #052433}
+@media(max-width:680px),(max-height:530px){
+ #bar{top:max(12px,env(safe-area-inset-top));left:12px;right:12px}
+ .toolbar{gap:7px}.mappill{font-size:15px;gap:6px;padding:0 12px}.mappill svg{width:22px}
+ .largemap{display:none}.smallmap{display:inline}
+ .switch button{padding:0 6px;font-size:15px}
+}
+@media(max-aspect-ratio:91/100){
+ #masthead,:lang(uk) #masthead{top:calc(34px + 19.4%);left:50%;--display:min(19vw,9.3vh)}
+ :lang(uk) #masthead{--size:min(13.5vw,8vh)}
+ #masthead h1,:lang(uk) #masthead h1{margin:.17em 0 0}
+ #launch{position:absolute;bottom:max(env(safe-area-inset-bottom),3.3%);left:50%;transform:translateX(-50%);white-space:nowrap}
+ #launch .primary{min-width:min(71vw,360px);min-height:clamp(54px,8vh,76px);font-size:clamp(19px,4.7vw,28px)}
+ .eyebrow{font-size:clamp(15px,2.5vw,22px)}
+}
+@media(max-height:560px) and (min-aspect-ratio:91/100){
+ #masthead,:lang(uk) #masthead{top:53%}#launch .primary{min-height:46px;padding:7px 19px;font-size:17px}
+ .eyebrow{font-size:15px}.flourish{width:30px}#launch .people{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+/* In play */
+#play{display:flex;align-items:flex-end;justify-content:center;padding:0 15px max(3.1vh,env(safe-area-inset-bottom))}
+#caption{position:absolute;top:max(24px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:#08283aeb;color:var(--paper);border:1px solid #fff1c061;border-radius:44px;display:flex;align-items:center;min-height:46px;padding:7px 18px;gap:15px;font-weight:650;white-space:nowrap}
+#caption span{display:flex;align-items:center;gap:8px}
+#caption span+span{border-left:1px solid #fff0bd55;padding-left:15px}
+#caption svg{color:#ffc360}
+#panel,dialog{background:#0b2d3e;color:var(--paper);border:1.5px solid #efcf89c7;border-radius:24px;box-shadow:0 7px 26px #02131e80,0 2px 0 #041c2c,inset 0 0 0 4px #13394a}
+#panel{width:min(760px,100%);position:relative;max-height:calc(100dvh - 96px);overflow:auto;padding:10px 27px 23px;text-align:center;scrollbar-color:#aac2be #103647;scrollbar-width:thin}
+.sceneHead,.sheetHead,.row,.summary{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.sceneHead{border-bottom:1px solid var(--rule);padding:0 0 7px;gap:4px}
+.sceneHead h2{font-size:18px;display:flex;gap:12px;align-items:center;line-height:1.14;text-align:left}
+.sceneHead b,.num{color:#ffca68;font-weight:800;letter-spacing:.055em;font-variant-numeric:tabular-nums}
+.readLink{font-weight:600;gap:8px;flex:none;padding:0 6px;color:var(--faint)}
+.readLink svg{color:#f0ce8c}
+h3{font-weight:730;font-size:clamp(21px,2.1vw,28px);letter-spacing:-.018em;line-height:1.11;text-wrap:balance}
+.playBody{display:flex;flex-direction:column;gap:14px;padding-top:18px;align-items:stretch}
+.playBody>p,.copy{font-size:18px;line-height:1.38;color:#e1eee5;text-wrap:pretty}
+.playBody p.small,.small{font-size:16px;line-height:1.35;color:var(--faint)}
+.playBody .kicker,.kicker{color:#ffd283;font-size:16px;font-weight:700;letter-spacing:.055em;line-height:1.25}
+blockquote{font-family:var(--book);font-size:clamp(21px,2vw,26px);line-height:1.29;color:#fff4d9;letter-spacing:0;text-wrap:pretty}
+blockquote p{display:inline}
+cite{font-family:var(--sans);font-size:16px;font-weight:650;letter-spacing:.02em;white-space:nowrap;font-style:normal;color:#f9c677;display:block;padding-top:10px}
+.actions{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}
+.actions>.primary{min-width:190px}
+.secondary,.option,.dirBtn,.place{border:1px solid #86b1b0;background:#174355;color:#fff3d4;min-height:50px;gap:9px}
+.secondary:disabled,.option:disabled,.dirBtn:disabled,.place:disabled,.primary:disabled{opacity:.6}
+@media (hover:hover){.secondary:hover:not(:disabled),.option:hover:not(:disabled),.dirBtn:hover:not(:disabled),.place:hover:not(:disabled),.sceneRow:hover:not(:disabled),.readLink:hover{background:#26576a}}
+.row>*{flex:1}
+.playBody .row,.playBody .gauge,.playBody .instrument,.playBody .statsline,.playBody .groupgrid{width:min(100%,560px);align-self:center}
+.playBody .instrument{position:relative;max-width:460px}
+.statsline{font-size:16px;font-weight:660;line-height:1.32;display:flex;gap:9px;justify-content:space-between;align-items:center;color:#c8e4e0;font-variant-numeric:tabular-nums}
+.statsline>*{display:inline-flex;align-items:center;gap:7px}
+.statsline strong,.high{color:#ffd381}
+.track{position:relative;height:9px;background:#021b28;border-radius:18px;overflow:hidden;border:1px solid #416573}
+.track span{position:absolute;top:0;bottom:0;left:0;background:#f8bf60}
+.beads{display:flex;gap:7px;align-items:center;justify-content:center}
+.beads i{display:block;border:1px solid #8baba6;border-radius:10px;width:clamp(24px,5vw,43px);height:10px}
+.beads i.filled{background:#ffcc73;border-color:#ffcc73}
+.stepcount{font-size:16px;color:#d0eae3;font-weight:650;min-width:53px}
+.gauge{box-sizing:content-box;position:relative;height:24px;margin:8px 0;border-radius:8px;background:#031e2b;box-shadow:inset 0 0 0 1px #5d8493}
+#band{position:absolute;top:-2px;height:28px;width:39.4%;border:2px solid #ffdb82;border-radius:6px;background:repeating-linear-gradient(135deg,#6d542b 0 6px,#b18946 6px 12px)}
+#needle{position:absolute;width:6px;top:-7px;height:38px;transform:translateX(-50%);border-radius:10px;background:#fff8d2;box-shadow:0 0 0 2px #001a27}
+.gauge.fit #needle{width:10px}
+.instrument svg{width:100%;height:100%;border-radius:12px}
+.chart{height:100px;background:#125567;overflow:hidden}
+.dirBtn{display:flex;gap:10px;min-height:56px;font-size:18px}
+.dirBtn svg{width:25px;height:25px}
+.selected,.dirBtn.active{border:2px solid #ffcc69;box-shadow:inset 0 0 0 2px #0c2b38;background:#236075}
+.helm{display:flex;align-items:center;gap:11px;justify-content:center;color:#fdd278;font-size:18px;font-weight:720}
+.helm b{display:flex;align-items:center;gap:8px}
+.helm svg{width:34px;height:34px}
+#hint{text-wrap:balance;min-height:1.35em}
+.depth{height:90px;background:#114c5d}
+.depth span{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:19px;font-weight:750}
+.groupgrid{display:grid;gap:8px;grid-template-columns:repeat(3,1fr)}
+.option{padding:8px;min-height:55px}
+.portrait{display:flex;flex-direction:column;gap:5px;position:relative}
+.portrait svg{height:82px;width:82px}
+.portrait>.tick{position:absolute;right:5px;top:6px}
+.tick svg{width:22px;height:22px}
+.option.checked,.place.checked{opacity:1;color:#a1ccc5;background:#092737;border-color:#24737c}
+.option.checked svg,.place.checked svg{color:#ffcb72}
+.place{flex-direction:column;gap:8px;padding:12px 3px}
+.place svg{width:33px;height:33px;color:#ffcc78}
+.number{font-variant-numeric:tabular-nums}
+#panel:focus{outline:none}
+#panel[data-step=finish] h3{font-family:var(--book);font-size:clamp(27px,3vw,40px);color:#ffd17c}
+#panel[data-step=finish] p{font-size:20px}
+dialog{width:min(610px,calc(100vw - 26px));max-height:calc(100dvh - 35px);padding:0;scrollbar-color:#aac2be #103647;overscroll-behavior:contain}
+dialog::backdrop{background:#031520aa;backdrop-filter:blur(4px)}
+.sheetHead{padding:16px 22px 12px;border-bottom:1px solid var(--rule);position:sticky;top:0;background:#0b2d3e;z-index:2;flex-wrap:wrap;gap:8px}
+.sheetHead h2{font-size:22px;line-height:1.1;display:flex;align-items:center;gap:5px;letter-spacing:-.02em}
+.sheetHead .toolbar{margin-left:auto}
+.sheetHead .toolbar .chrome{background:#e8eadb}
+.sheetBody{padding:18px 24px 26px;display:flex;flex-direction:column;gap:15px;line-height:1.45}
+.sheetBody h3{font-size:19px;color:#ffcc74}
+.sheetBody a{color:#ffde91;display:inline-flex;align-items:center;min-height:44px}
+.sheetBody blockquote{text-align:left;font-size:21px;border-bottom:1px solid var(--rule);padding:0 0 14px}
+.sceneList{display:grid;gap:6px}
+.sceneRow{width:100%;justify-content:flex-start;text-align:left;border-radius:12px;border:1px solid #588186;min-height:56px;padding:8px 15px;gap:16px}
+.sceneRow:disabled{color:#afc5c2;border-color:transparent;background:#082635}
+.sceneRow:disabled b{color:#a1b9ba}
+.sceneRow svg{margin-left:auto}
+.sceneRow.now{border-color:#ffcb70;background:#194553}
+.sceneRow span{display:flex;gap:5px;flex-direction:column}
+.sceneRow small{color:#b6d8d5;font-size:15px;font-weight:450}
+.summary{padding-bottom:10px;border-bottom:1px solid var(--rule);font-size:17px}
+.summary strong{color:#ffca6a;white-space:nowrap}
+.navgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.navgrid button{padding:7px 12px}
+.toggle{min-height:48px;justify-content:space-between;text-align:left}
+.toggle strong{color:#ffce72}
+@media(max-width:880px){
+ #caption{top:max(83px,calc(env(safe-area-inset-top) + 58px));height:36px;min-height:36px;font-size:15px;gap:10px;padding:3px 13px}
+ #caption span{gap:6px}#caption svg{width:19px}
+ #caption span+span{padding-left:10px}
+}
+@media(max-width:680px),(max-height:620px){
+ #play{padding:0 9px max(10px,env(safe-area-inset-bottom))}
+ #caption{top:max(67px,calc(env(safe-area-inset-top) + 54px))}
+ #panel{padding:5px 15px 17px;border-radius:19px;max-height:calc(100dvh - 125px)}
+ .playBody{gap:12px;padding-top:13px}
+ .sceneHead{padding-bottom:4px}
+ .sceneHead h2{font-size:16px;gap:7px}
+ .readLink{font-size:15px;gap:5px;padding:0 0 0 3px}.readLink svg{width:19px}
+ .actions,.row{gap:8px}
+ button{font-size:16px}
+ .playBody>p,.copy{font-size:16px;line-height:1.31}
+ .playBody p.small,.small,.stepcount,.kicker,.playBody p.kicker,.statsline{font-size:15px}
+ blockquote{font-size:20px;line-height:1.25}
+ cite{font-size:15px;padding-top:8px}
+ .dirBtn,.option,.secondary,.primary{padding:8px;gap:6px}
+ .dirBtn{font-size:16px}.dirBtn svg{width:22px}
+ .row.three .dirBtn{flex-direction:column;gap:5px;padding:6px 2px}
+ .primary{font-size:17px;min-height:48px}
+ .actions>.primary{min-width:0;flex:1;padding:10px 13px}
+ .portrait{font-size:15px;padding:6px 1px}.portrait svg{width:66px;height:66px}
+ .portrait>.tick{right:0;top:0}.tick svg{width:20px;height:20px}
+ .place{font-size:15px}
+ .chart{height:88px}
+ .depth span{font-size:17px;right:8px}
+ .sheetHead{padding:10px 14px 10px;gap:6px}
+ .sheetHead h2{font-size:20px}
+ .sheetBody{padding:14px 16px 20px}
+ .sceneRow{padding:7px 12px;gap:10px}
+ .navgrid button{padding:8px 6px}
+ .helm{font-size:17px;gap:8px}
+ #panel[data-step=finish] p{font-size:17px}
+}
+@media(max-height:560px) and (min-aspect-ratio:91/100){
+ #caption{display:none}
+ #panel{max-height:calc(100dvh - 80px)}
+ .playBody{gap:8px;padding-top:8px}
+ .chart{height:65px}
+}
+@media(max-width:350px){.mappill .smallmap{display:none}.row.three{gap:5px}.option{font-size:15px}.option svg{width:19px}.portrait svg{height:59px;width:59px}.tick svg{height:18px;width:18px}.mappill{padding:0 9px}}
+
+
+/* The tasks share a panel, but each one uses a different instrument. */
+.loadDeck,.grainArt,.crossing{height:100px;border-radius:13px;background:#0a2334;overflow:hidden}
+.loadDeck{touch-action:none;cursor:grab}
+.loadDeck:active{cursor:grabbing}
+.grainArt{background:#123f50}
+.crossing{height:96px;background:#0d5468}
+#gapHint{min-height:2.65em;text-wrap:balance}
+.lanes .lane{padding:5px 3px;font-size:16px;gap:3px;min-width:44px;min-height:49px}
+.lane span:not([hidden]){display:inline-flex}
+.lanes .lane svg{width:16px;height:16px}
+[data-act="pour"]{touch-action:none;-webkit-touch-callout:none}
+#panel[data-step=grain] .statsline,#panel[data-step=cargo] .statsline,#panel[data-step=tackle] .statsline{max-width:460px}
+@media(max-width:680px){
+ .lanes{gap:5px}
+ .lanes .lane{font-size:15px}
+ .crossing{height:90px}
+ .loadDeck,.grainArt{height:88px}
+ #panel[data-step=rescue] .statsline{font-size:15px}
+}
+/* On short, wide screens the scene keeps its own portion of the viewport.
+   All game controls stay in the other portion. The reading drawer can scroll. */
+body.side{--edge:max(6px,env(safe-area-inset-left));--foot:max(5px,env(safe-area-inset-bottom));--picture:max(calc(var(--edge) + 246px),clamp(248px,40vw,390px));-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body.side #art,body.side #grain{width:var(--picture);height:100%;right:auto}
+body.side #bar{left:var(--edge);right:auto;width:calc(var(--picture) - var(--edge) - 6px);top:max(6px,env(safe-area-inset-top));gap:4px}
+body.side #bar .mappill,body.side #bar .iconBtn{min-width:44px;min-height:44px;width:44px;padding:0}
+body.side #bar .mappill span{display:none}
+body.side #bar .toolbar{gap:5px}
+body.side #bar .switch button{font-size:15px;padding:0 5px;min-width:44px;min-height:44px}
+body.side #caption{display:flex;left:calc(var(--picture)/2);top:calc(max(6px,env(safe-area-inset-top)) + 50px);padding:2px 8px;gap:7px;min-height:31px;height:31px;font-size:15px}
+body.side #caption span{gap:4px}
+body.side #caption svg{width:18px}
+body.side #play{align-items:center;justify-content:flex-end;padding:5px max(6px,env(safe-area-inset-right)) var(--foot) calc(var(--picture) + 5px)}
+body.side #panel{padding:2px 12px 10px;max-height:calc(100dvh - 5px - var(--foot));width:100%;border-radius:16px}
+body.side .sceneHead{padding-bottom:0}
+body.side .sceneHead h2{font-size:16px;gap:5px}
+body.side .readLink{font-size:15px;min-height:44px;padding:0 1px 0 3px}
+body.side .playBody{gap:6px;padding-top:7px}
+body.side .playBody>p,body.side .playBody p.small,body.side .statsline,body.side .small,body.side .stepcount,body.side #panel[data-step=finish] p{font-size:15px;line-height:1.2}
+body.side h3{font-size:19px;line-height:1.1}
+body.side blockquote{font-size:18px;line-height:1.18}
+body.side cite{padding-top:4px}
+body.side #panel button{font-size:15px;min-height:44px}
+body.side #panel .primary,body.side #panel .dirBtn,body.side #panel .secondary,body.side #panel .option{padding:5px 6px;gap:5px}
+body.side #panel .row.three .dirBtn{flex-direction:row;padding:4px;gap:4px}
+body.side #panel .row.three svg{height:18px;width:18px}
+body.side #panel .lanes .lane{padding:4px 1px;gap:3px}
+body.side #panel .chart,body.side #panel .depth,body.side .grainArt,body.side .loadDeck,body.side .crossing{height:68px}
+body.side #panel .gauge{height:18px;margin:6px 0}
+body.side #band{height:22px}
+body.side #needle{height:30px;top:-6px}
+body.side .helm svg{height:26px;width:26px}
+body.side .groupgrid,body.side .row{gap:5px}
+body.side .place{flex-direction:row;gap:4px;padding:4px}
+body.side .place svg{width:22px;height:22px}
+body.side #gapHint{min-height:2.4em}
+body.side .portrait svg{width:60px;height:60px}
+body.side .portrait .tick svg{width:19px;height:19px}
+body.side #panel[data-step=finish] h3{font-size:23px}
+body.side .kicker{letter-spacing:.025em}
+/* Preserve the touch targets if the phone's fonts wrap onto extra lines. */
+body.side #panel.tight{padding:1px 8px 8px}
+body.side #panel.tight .playBody{padding-top:4px;gap:3px}
+body.side #panel.tight blockquote{font-size:17px;line-height:1.15}
+body.side #panel.tight .instrument{height:56px}
+body.side #panel.tight h3{font-size:18px}
+body.side #panel.tight .portrait svg{height:50px;width:50px}
+body.side #panel.tight .portrait .tick svg{height:19px;width:19px}
+</style>
+</head>
+<body>
+<canvas id="art" aria-hidden="true"></canvas>
+<canvas id="grain" aria-hidden="true"></canvas>
+<div id="app">
+<header id="bar"></header>
+<main id="home"></main>
+<main id="play" hidden>
+<div id="caption"></div>
+<section id="panel" aria-labelledby="sname"></section>
+</main>
+</div>
+<dialog id="sheet" aria-labelledby="sheetTitle"></dialog>
+<div id="announce" class="sr" aria-live="polite" aria-atomic="true"></div>
+<script type="application/json" id="scripture">
+{
+ "en_source": "Berean Standard Bible (public domain)",
+ "uk_source": "Biblica® Open New Ukrainian Translation © 2022 Biblica, Inc., CC BY-SA 4.0",
+ "verses": {
+  "27:1": {
+   "en": "When it was decided that we would sail for Italy, Paul and some other prisoners were handed over to a centurion named Julius, who belonged to the Imperial Regiment.",
+   "uk": "Коли було вирішено, що ми попливемо до Італії, Павла та інших ув’язнених передали сотникові, на ім’я Юлій, з когорти Августа."
+  },
+  "27:2": {
+   "en": "We boarded an Adramyttian ship about to sail for ports along the coast of Asia, and we put out to sea. Aristarchus, a Macedonian from Thessalonica, was with us.",
+   "uk": "Ми сіли на адрамітський корабель, який мав плисти до кількох міст Азії, і відпливли. З нами був Аристарх, македонець із Солуня."
+  },
+  "27:3": {
+   "en": "The next day we landed at Sidon, and Julius treated Paul with consideration, allowing him to visit his friends and receive their care.",
+   "uk": "Наступного дня ми пристали в Сидоні. Юлій добре ставився до Павла й дозволив йому піти до своїх друзів та отримати догляд."
+  },
+  "27:4": {
+   "en": "After putting out from there, we sailed to the lee of Cyprus because the winds were against us.",
+   "uk": "Відчаливши звідти, ми попливли під укриттям Кіпру, тому що вітри були протилежні;"
+  },
+  "27:5": {
+   "en": "And when we had sailed across the open sea off the coast of Cilicia and Pamphylia, we came to Myra in Lycia.",
+   "uk": "перетнувши відкрите море, що омиває береги Килікії та Памфілії, причалили до Міри в Лікії."
+  },
+  "27:6": {
+   "en": "There the centurion found an Alexandrian ship sailing for Italy and put us on board.",
+   "uk": "Там сотник знайшов олександрійський корабель, який плив до Італії, і посадив нас на нього."
+  },
+  "27:7": {
+   "en": "After sailing slowly for many days, we arrived off Cnidus. When the wind impeded us, we sailed to the lee of Crete, opposite Salmone.",
+   "uk": "Повільно пропливши багато днів, ми насилу дісталися до Кніду. Оскільки вітер не дозволяв триматися потрібного напрямку, ми попливли біля Криту навпроти Салмона."
+  },
+  "27:8": {
+   "en": "After we had moved along the coast with difficulty, we came to a place called Fair Havens, near the town of Lasea.",
+   "uk": "З труднощами минувши його, припливли до одного міста, що зветься Добра Пристань, поблизу якого було місто Ласея."
+  },
+  "27:9": {
+   "en": "By now much time had passed, and the voyage had already become dangerous because it was after the Fast. So Paul advised them,",
+   "uk": "Як минуло багато часу й плавання вже стало небезпечним, бо й піст проминув, Павло радив:"
+  },
+  "27:10": {
+   "en": "“Men, I can see that our voyage will be filled with disaster and great loss, not only to ship and cargo, but to our own lives as well.”",
+   "uk": "«Я бачу, що наша подорож буде з труднощами та великими втратами не тільки для вантажу та корабля, але й для нашого життя»."
+  },
+  "27:11": {
+   "en": "But contrary to Paul’s advice, the centurion was persuaded by the pilot and by the owner of the ship.",
+   "uk": "Проте сотник більше послухався керманича та власника корабля, ніж Павлових слів."
+  },
+  "27:12": {
+   "en": "Since the harbor was unsuitable to winter in, the majority decided to sail on, if somehow they could reach Phoenix to winter there. Phoenix was a harbor in Crete facing both southwest and northwest.",
+   "uk": "Через те, що пристань не була придатна для зимівлі, більшість вирішила відплисти звідти, щоб, якщо можна, дістатися до Фініка й перезимувати в порту на Криті, відкритому для південно-західних та північно-західних вітрів."
+  },
+  "27:13": {
+   "en": "When a gentle south wind began to blow, they thought they had their opportunity. So they weighed anchor and sailed along, hugging the coast of Crete.",
+   "uk": "Тож як повіяв південний вітер, подумали, що досягли бажаного, і, піднявши вітрила, попливли вздовж Криту."
+  },
+  "27:14": {
+   "en": "But it was not long before a cyclone called the Northeaster swept down across the island.",
+   "uk": "Та незабаром зі сторони острова зірвався ураганний вітер, що зветься Евракілон."
+  },
+  "27:15": {
+   "en": "Unable to head into the wind, the ship was caught up. So we gave way and let ourselves be driven along.",
+   "uk": "Він підхопив корабель, так що неможливо було протистояти, ми піддалися вітрові й нас понесло."
+  },
+  "27:16": {
+   "en": "Passing to the lee of a small island called Cauda, we barely managed to secure the lifeboat.",
+   "uk": "Підпливши до маленького острівця, що зветься Клавдою, ми ледве змогли втримати рятувальний човен."
+  },
+  "27:17": {
+   "en": "After hoisting it up, the crew used ropes to undergird the ship. And fearing that they would run aground on the sandbars of Syrtis, they lowered the sea anchor and were driven along.",
+   "uk": "Коли ж його підняли, намагалися канатами обв’язати корабель. Побоюючись, щоб не попасти на мілину Сирту, опустили вітрила; і так нас понесло."
+  },
+  "27:18": {
+   "en": "We were tossed so violently that the next day the men began to jettison the cargo.",
+   "uk": "Наступного дня нас так сильно кидала буря, що ми почали викидати вантаж."
+  },
+  "27:19": {
+   "en": "On the third day, they threw the ship’s tackle overboard with their own hands.",
+   "uk": "Третього дня ми власними руками викидали корабельне знаряддя."
+  },
+  "27:20": {
+   "en": "When neither sun nor stars appeared for many days and the great storm continued to batter us, we abandoned all hope of being saved.",
+   "uk": "Оскільки ні сонце, ні зорі не з’являлися багато днів, а шторм не зменшувався, ми втратили вже всяку надію на порятунок."
+  },
+  "27:21": {
+   "en": "After the men had gone a long time without food, Paul stood up among them and said, “Men, you should have followed my advice not to sail from Crete. Then you would have averted this disaster and loss.",
+   "uk": "Оскільки давно нічого не їли, Павло став посеред них та промовив: «Люди, треба було послухати моєї поради й не відпливати з Криту, тоді б ви не зазнали такої біди та шкоди."
+  },
+  "27:22": {
+   "en": "But now I urge you to keep up your courage, because you will not experience any loss of life, but only of the ship.",
+   "uk": "А тепер закликаю вас бути бадьорими, бо ніхто з вас не втратить життя, тільки корабель розіб’ється."
+  },
+  "27:23": {
+   "en": "For just last night an angel of God, whose I am and whom I serve, stood beside me",
+   "uk": "Цієї ночі мені з’явився ангел Бога, Якому я належу і Якому служу."
+  },
+  "27:24": {
+   "en": "and said, ‘Do not be afraid, Paul; you must stand before Caesar. And look, God has granted you the lives of all who sail with you.’",
+   "uk": "Він сказав мені: „Павле, не бійся! Ти повинен стати перед Кесарем. І ось Бог дарував тобі всіх, хто пливе з тобою“."
+  },
+  "27:25": {
+   "en": "So take courage, men, for I believe God that it will happen just as He told me.",
+   "uk": "Тому, люди, будьте бадьорі! Я вірю Богові, і все буде так, як мені сказано."
+  },
+  "27:26": {
+   "en": "However, we must run aground on some island.”",
+   "uk": "Нас має викинути на якийсь острів»."
+  },
+  "27:27": {
+   "en": "On the fourteenth night we were still being driven across the Adriatic Sea. About midnight the sailors sensed they were approaching land.",
+   "uk": "Коли настала чотирнадцята ніч, нас усе ще носило по Адріатичному морю. Десь опівночі моряки стали припускати, що ми наближаємося до якоїсь землі."
+  },
+  "27:28": {
+   "en": "They took soundings and found that the water was twenty fathoms deep. Going a little farther, they took another set of soundings that read fifteen fathoms.",
+   "uk": "Помірявши глибину, виявили двадцять сажнів. Пропливши ще трохи, знову поміряли, і було п’ятнадцять сажнів."
+  },
+  "27:29": {
+   "en": "Fearing that we would run aground on the rocks, they dropped four anchors from the stern and prayed for daybreak.",
+   "uk": "Побоюючись, щоб не натрапити на скелясті місця, скинули з корми чотири якорі й молилися, щоб скоріше настав день."
+  },
+  "27:30": {
+   "en": "Meanwhile, the sailors attempted to escape from the ship. Pretending to lower anchors from the bow, they let the lifeboat down into the sea.",
+   "uk": "А коли моряки намагалися втекти з корабля й опускали рятувальний човен у море, вдаючи, ніби бажають спустити якорі з передньої частини,"
+  },
+  "27:31": {
+   "en": "But Paul said to the centurion and the soldiers, “Unless these men remain with the ship, you cannot be saved.”",
+   "uk": "Павло сказав сотникові та воїнам: «Якщо вони не залишаться на кораблі, ви не зможете врятуватися»."
+  },
+  "27:32": {
+   "en": "So the soldiers cut the ropes to the lifeboat and set it adrift.",
+   "uk": "Тоді воїни перерізали канати рятувального човна, і він впав у море."
+  },
+  "27:33": {
+   "en": "Right up to daybreak, Paul kept urging them all to eat: “Today is your fourteenth day in constant suspense, without taking any food.",
+   "uk": "Коли почало розвиднятись, Павло закликав усіх поїсти, кажучи: «Сьогодні вже чотирнадцятий день, як ви перебуваєте в очікуванні, нічого не ївши."
+  },
+  "27:34": {
+   "en": "So for your own preservation, I urge you to eat something, because not a single hair of your head will be lost.”",
+   "uk": "Тому прошу вас поїсти, бо це сприятиме вашому порятунку; жоден із вас навіть волосини з голови не втратить»."
+  },
+  "27:35": {
+   "en": "After he had said this, Paul took bread and gave thanks to God in front of them all. Then he broke it and began to eat.",
+   "uk": "Сказавши це, узяв хліб, подякував Богові перед усіма, розламав та почав їсти."
+  },
+  "27:36": {
+   "en": "They were all encouraged and took some food themselves.",
+   "uk": "Тоді всі підбадьорились і стали їсти."
+  },
+  "27:37": {
+   "en": "In all, there were 276 of us on board.",
+   "uk": "А всіх нас на кораблі було двісті сімдесят шість осіб."
+  },
+  "27:38": {
+   "en": "After the men had eaten their fill, they lightened the ship by throwing the grain into the sea.",
+   "uk": "Як всі наїлися, то стали облегшувати корабель, викидаючи зерно в море."
+  },
+  "27:39": {
+   "en": "When daylight came, they did not recognize the land, but they sighted a bay with a sandy beach, where they decided to run the ship aground if they could.",
+   "uk": "Коли настав день, вони не розпізнали землі, але побачили якусь затоку з піщаним берегом, до якого вирішили причалити кораблем, якщо зможуть."
+  },
+  "27:40": {
+   "en": "Cutting away the anchors, they left them in the sea as they loosened the ropes that held the rudders. Then they hoisted the foresail to the wind and made for the beach.",
+   "uk": "Відрізавши якорі, залишили їх у морі; водночас розв’язали канати з керма й, піднявши мале вітрило за вітром, попрямували до берега."
+  },
+  "27:41": {
+   "en": "But the vessel struck a sandbar and ran aground. The bow stuck fast and would not move, and the stern was being broken up by the pounding of the waves.",
+   "uk": "Однак, наскочивши на мілину між двома течіями, ніс корабля застряг і став нерухомий, а корму розбивало силою хвиль."
+  },
+  "27:42": {
+   "en": "The soldiers planned to kill the prisoners so none of them could swim to freedom.",
+   "uk": "Тоді воїни вирішили вбити всіх в’язнів, щоб ніхто, випливши, не втік."
+  },
+  "27:43": {
+   "en": "But the centurion, wanting to spare Paul’s life, thwarted their plan. He commanded those who could swim to jump overboard first and get to land.",
+   "uk": "Проте сотник, бажаючи врятувати Павла, утримав їх від цього наміру. Він наказав тим, хто вміє плавати, стрибати першими та дістатися берега,"
+  },
+  "27:44": {
+   "en": "The rest were to follow on planks and various parts of the ship. In this way everyone was brought safely to land.",
+   "uk": "а іншим – рятуватися на дошках або на рештках корабля. І таким чином усі дісталися до суші."
+  },
+  "28:1": {
+   "en": "Once we were safely ashore, we learned that the island was called Malta.",
+   "uk": "Урятувавшись, ми дізналися, що острів називається Мальта."
+  },
+  "28:2": {
+   "en": "The islanders showed us extraordinary kindness. They kindled a fire and welcomed all of us because it was raining and cold.",
+   "uk": "Мешканці острова виявили до нас надзвичайну гостинність. Вони, запаливши вогонь, прийняли всіх нас, тому що падав дощ і було холодно."
+  }
+ }
+}
+</script>
+<script>
+'use strict';
+(() => {
+const $ = id => document.getElementById(id);
+const bible = JSON.parse($('scripture').textContent);
+/* Interface copy, [English, українська]. Scripture is a separate, unedited
+   copy of verses.json in #scripture. Never assemble quotations from UI copy. */
+const words = {
+ title:['All Safe to Land','Усі дісталися берега'],
+ titleArt:['All Safe<br>to Land','Усі дісталися<br>берега'],
+ acts:['Acts','Дії'], map:['Voyage map','Мапа подорожі'],mapShort:['Scenes','Сцени'],
+ begin:['Begin voyage','Вирушаймо'],resume:['Continue voyage','Продовжити'],
+ aboard:['276 aboard','276 на борту'], all:['276 people','276 людей'], safe:['276 ashore','276 на березі'],
+ language:['Language','Мова'],soundOn:['Turn sound on','Увімкнути звук'],soundOff:['Turn sound off','Вимкнути звук'],
+ about:['About this game','Про гру'],pause:['Pause','Пауза'],close:['Close','Закрити'],
+ english:['EN','EN'],ukrainian:['УКР','УКР'],
+ from:['Myra','Міра'],via:['Cnidus','Кнід'],cape:['Salmone','Салмон'],harbor:['Fair Havens','Добра Пристань'],end:['Malta','Мальта'],
+};
+const tr=(k,...args)=>(words[k]?.[lang==='uk'?1:0]??k).replace(/%([0-9])/g,(_,i)=>args[Number(i)-1]);
+Object.assign(words,{
+ s0:['Slow winds','Повільне плавання'],s1:['The advice','Порада'],s2:['The Northeaster','Евракілон'],s3:['Paul stands up','Павло встає'],s4:['Midnight soundings','Глибина опівночі'],s5:['Bread at daybreak','Хліб на світанку'],s6:['To the beach','До берега'],s7:['Malta','Мальта'],
+ range:['Acts %1','Дії %1'],read:['Read the passage','Прочитати уривок'],next:['Continue','Далі'],setSail:['Set sail','Напнути вітрила'],hear:['Hear the advice','Вислухати поради'],
+ embark:['Myra · Bound for Italy','Міра · Курс на Італію'],
+ prologue:['Paul is a prisoner on his way to Italy. Help guide the grain ship along the coast.','Павла везуть до Італії як в’язня. Допоможи провести корабель із зерном уздовж узбережжя.'],
+ shelter:['Sail against the wind in a zigzag. Stay between the dashed lines, where the coast shelters you.','Вітер зустрічний. Рухайся зигзагом між пунктирними лініями, де берег затуляє від вітру.'],
+ tackHint:['Choose a direction to start.','Обери напрямок, щоб рушити.'],
+ lee:['Zigzag between the dashed lines.','Рухайся зигзагом між пунктирними лініями.'],rough:['Exposed · Change tack','Сильний вітер · Зміни курс'],
+ turnSea:['Turn out to sea to keep moving.','Щоб рушити, поверни до моря.'],
+ turnLand:['Turn toward land to keep moving.','Щоб рушити, поверни до суші.'],
+ inshore:['Toward land','До суші'],offshore:['Out to sea','До моря'],
+ tack2:['Turn again before you leave the dashed channel. A wide turn strains the hull.','Поверни, поки корабель між лініями. Якщо вийдеш за них, хвилі битимуть у корпус.'],
+ tack3:['One more stretch along Crete. Keep the ship between the lines.','Ще трохи вздовж Криту. Тримай корабель між лініями.'],
+ hull:['Hull','Корпус'],landfall:['Along Crete','Уздовж Криту'],fair:['At Fair Havens','У Добрій Пристані'],
+ counsel:['Winter is near','Наближається зима'],
+ paul:['Paul','Павло'],pilot:['Pilot','Керманич'],owner:['Owner','Власник'],centurion:['Julius','Юлій'],
+ council:['Whose view will you hear?','Чию думку хочеш почути?'],
+ everyone:['Hear all three before you decide.','Вислухай усіх трьох, перш ніж вирішувати.'],
+ pilotView:['The pilot favors sailing on. Phoenix is farther along this same coast, and the ship can stay close to land.','Керманич хоче плисти далі. Фінік на тому ж узбережжі, тож корабель може триматися близько до суші.'],
+ ownerView:['The owner also wants to sail. A better winter harbor would give the ship and its cargo more shelter.','Власник теж хоче продовжити плавання. На зиму кораблю з вантажем потрібна захищеніша гавань.'],
+ consider:['Weigh the options','Зважити варіанти'],winter:['A harbor for winter','Гавань для зимівлі'],backToCouncil:['Back to the group','До решти'],
+ vote:['What would you do?','Яке твоє рішення?'],voteHint:['Julius must make the decision. You can weigh the risks for yourself.','Вирішувати Юлію. А ти можеш самостійно зважити ризики.'],
+ wait:['Stay here','Залишитися'],leave:['Sail to Phoenix','Плисти до Фініка'],
+ picked0:['You chose to stay','Твій вибір — залишитися'],picked1:['You chose to sail','Твій вибір — плисти далі'],
+ chose:['The centurion’s decision','Рішення сотника'],wind:['A south wind','Південний вітер'],
+ day1:['Day 1','День 1'],day2:['Day 2','День 2'],day3:['Day 3','День 3'],
+ gale:['The wind turns','Вітер змінився'],driven:['Driven by the wind','Вітром несе в море'],
+ steer:['Steer with the waves','Спрямовуй корабель за хвилями'],
+ steerHelp:['Match the wave arrow with the helm before the crest reaches you.','Поверни кермо за стрілкою, поки не набігла хвиля.'],
+ steerCalm:['Choose the direction of the wave arrow.','Обери напрямок, який показує стрілка.'],
+ wave:['Wave %1 of %2','Хвиля %1 з %2'],left:['Left','Ліворуч'],straight:['Ahead','Прямо'],right:['Right','Праворуч'],
+ helm:['Helm','Кермо'],steady:['Riding the swell','На гребені хвилі'],hit:['The hull took a knock.','Хвиля вдарила в корпус.'],
+ haul:['Haul in the lifeboat','Підтягни човен'],haulBtn:['Haul','Тягнути'],
+ timeIt:['Act when the pointer is inside the striped band.','Дій, коли вказівник у смугастій ділянці.'],
+ freeTime:['Take your time. The crew will match the waves.','Не поспішай. Моряки підлаштуються під хвилі.'],
+ inBand:['In position','Час діяти'],waiting:['Wait for the band','Дочекайся смугастої ділянки'],
+ missed:['Try the next wave.','Спробуй на наступній хвилі.'],
+ helpGiven:['The crew will help with the timing. Go when ready.','Моряки допоможуть вловити мить. Дій, коли зручно.'],
+ onTime:['In time','Вчасно'],late:['Overboard · Late','За бортом із запізненням'],
+ boat:['In the lee of Cauda','Під захистом Клавди'],
+ bind:['Brace the hull','Зміцни корпус'],bindHelp:['Pass each rope underneath, then pull it tight on the opposite side.','Проведи кожен канат під корпусом і затягни з іншого борту.'],
+ ropeNo:['Rope %1 of 3','Канат %1 з 3'],under:['Pass under','Провести'],tight:['Pull tight','Затягнути'],
+ secured:['Lines secured','Канати закріплено'],cargo:['Throw the cargo over','Скинь вантаж за борт'],cargoBtn:['Throw a crate','Скинути ящик'],
+ cargoDone:['A lighter hold','У трюмі легшає'],tackle:['Throw the tackle over','Скинь корабельне знаряддя'],gearBtn:['Throw tackle','Скинути знаряддя'],gear:['The last bundle','Останній оберемок'],
+ timed:['Loads on time','Вчасно скинуто'],adrift:['Days without sun or stars','Дні без сонця й зірок'],
+ still:['Take a quiet moment','Зупинитися на мить'],
+ rise:['On the storm-tossed deck','На палубі під час бурі'],promise:['The promise','Обіцянка'],report:['Paul’s account','Розповідь Павла'],courage:['Courage','Мужність'],island:['An island ahead','Попереду острів'],
+ quiet:['Hands return to the ropes','Моряки знову беруться за канати'],quietText:['There is still work to do. With courage returning, the crew can face the next watch together.','Роботи ще багато. Моряки підбадьорилися й готові разом заступити на вахту.'],
+ takeWatch:['Take the night watch','Заступити на вахту'],
+ midnight:['The fourteenth night','Чотирнадцята ніч'],deep:['First sounding','Перший промір'],shoal:['A little farther on','Трохи далі'],
+ leadHelp:['Let out five fathoms of line at a time until the lead touches bottom.','Спускай лот по п’ять сажнів, доки він не торкнеться дна.'],
+ fathoms:['%1 fathoms','%1 сажнів'],drop:['Lower the lead','Опустити лот'],bottom:['Bottom reached','Лот торкнувся дна'],measure:['Sound again','Проміряти ще раз'],
+ soundings:['The water is shallower','Вода мілішає'],anchor:['Set four stern anchors','Спусти з корми чотири якорі'],dropAnchor:['Drop anchor','Скинути якір'],fast:['Holding fast','На якорі'],
+ escape:['The lifeboat is lowered','Човен спускають на воду'],stay:['Paul’s warning','Застереження Павла'],
+ release:['Free the empty boat','Відпусти порожній човен'],releaseHelp:['Help the soldiers cut both ropes. The sailors stay on board.','Допоможи воїнам перерізати обидва канати. Моряки залишаються на кораблі.'],
+ cut:['Cut rope %1','Різати канат %1'],cutLoose:['The boat drifts away','Човен відносить хвилями'],
+ daybreak:['The first light','Перше світло'],food:['Time to eat','Час поїсти'],thanks:['Bread is broken','Хліб розламано'],
+ share:['Share the bread','Роздай хліб'],shareHelp:['Choose a group, then pass them bread. Each group represents 46 people.','Обери групу й передай їй хліб. У кожній групі по 46 людей.'],
+ group:['Group %1','Група %1'],pass:['Pass the bread','Передати хліб'],fed:['Fed','Поїли'],strength:['Crew strength','Сили команди'],ate:['Strength returns','Сили повертаються'],count:['Every person counted','Порахували всіх'],
+ grain:['Empty the grain sacks','Висип зерно за борт'],tip:['Tip a sack','Висипати мішок'],lighter:['Ready for the shallows','Готові до мілководдя'],
+ beforeBeach:['The ship will break up','Корабель розіб’ється'],beforeText:['You haven’t failed. Even the best sailing can’t save this ship. Every one of the 276 will reach land. Help them get there together.','Тут немає твоєї провини. Навіть найдосвідченіші моряки не врятують корабель. Усі 276 людей дістануться берега. Допоможи їм у цьому.'],
+ beachBtn:['Make for the beach','До берега'],bay:['An unfamiliar bay','Незнайома затока'],unmoor:['Cut the anchor lines','Переріж якірні канати'],cutAnchor:['Cut line %1','Різати канат %1'],
+ rudders:['Free both steering oars','Звільни обидва кермові весла'],loosen:['Untie','Розв’язати'],foresail:['Hoist the foresail','Підніми мале вітрило'],hoist:['Hoist','Підняти'],sail:['Under sail','Під вітрилом'],
+ aim:['Aim for the sand','Прямуй до піщаного берега'],aimHelp:['Each turn, the current pushes you one space. Steer against it to finish between the flags.','З кожним ходом течія зносить корабель на одну поділку. Кермуй проти течії, щоб вийти між прапорцями.'],
+ align:['The breakers hold you here. Steer toward the center.','Буруни не пускають далі. Скеруй корабель до середини.'],current:['Current','Течія'],course:['Course','Курс'],toGo:['Moves left','Лишилося ходів'],
+ strike:['On the sandbar','На мілині'],plan:['A plan stopped in time','Намір, якому завадили'],spared:['Julius intervenes','Юлій втручається'],
+ rescue:['Help everyone ashore','Допоможи всім дістатися суші'],rescue1:['Swim with the swell. Three groups go first.','Пливи за хвилями. Першими пливуть три групи.'],rescue2:['Guide the other three groups in on planks.','Допоможи решті трьом групам доплисти на дошках.'],
+ swim:['Swim','Плисти'],paddle:['Paddle','Веслувати'],ashore:['Ashore','На березі'],saved:['Together on land','Разом на березі'],
+ malta:['The name of the island','Назва острова'],rain:['Cold rain','Холодний дощ'],fire:['Build a fire together','Допоможи розкласти багаття'],fireHelp:['Help the islanders lay dry grass, twigs and then driftwood.','Допоможи місцевим зібрати спершу суху траву, потім гілочки й нарешті дрова.'],grass:['Grass','Трава'],twigs:['Twigs','Гілочки'],logs:['Wood','Дрова'],light:['Light the fire','Розпалити вогонь'],
+ warm:['Make room by the fire','Місце біля вогню для всіх'],welcome:['The islanders invite the travelers closer. Choose a place for each group to warm up.','Місцеві кличуть подорожніх ближче. Знайди місце біля вогню для кожної групи.'],
+ place:['Place %1','Місце %1'],together:['A place for everyone','Усім вистачило місця'],reflect:['Take a moment by the fire. Think back to the night the sailors tried to leave.','Перепочинь біля вогню. Пригадай ніч, коли моряки намагалися покинути корабель.'],
+ finishBtn:['Count everyone ashore','Порахувати всіх на березі'],finish:['All 276 safe on Malta','Усі 276 на березі Мальти'],
+ question:['Why did it matter that the sailors stayed when God had already promised everyone would live?','Чому було важливо, щоб моряки залишилися на кораблі, якщо Бог уже пообіцяв зберегти всім життя?'],
+ discuss:['Talk together','До розмови'],home:['Title screen','На головну'],again:['Sail again','Плисти знову'],stats:['Seamanship','Морська вправність'],before:['Hull before the sandbar','Корпус до мілини'],
+ scenes:['Scenes','Сцени'],now:['Current scene','Поточна сцена'],done:['Completed','Пройдено'],locked:['Locked','Поки недоступно'],
+ restart:['Restart scene','Почати сцену заново'],back:['Back','Назад'],resumeBtn:['Resume','Продовжити гру'],paused:['Paused','Пауза'],retry:['Try again','Спробуй ще'],
+ progress:['Your latest step is saved on this device. Choose a reached scene to pick up there.','Останній крок збережено на цьому пристрої. Можна повернутися до кожної відкритої сцени.'],
+ noSave:['Browser storage is unavailable. Your progress lasts while this page stays open.','Браузер не зберігає даних. Прогрес доступний, поки сторінку відкрито.'],
+ introMap:['Reach each scene to unlock it here.','Тут відкриватимуться нові сцени, коли ти до них дійдеш.'],
+ controls:['Controls','Керування'],
+ how:['Tap or click the controls. With a keyboard, use Tab and Enter or Space. Arrow keys steer. Esc pauses or closes a page. Open the book in each scene for the full passage.','Торкайся кнопок або натискай їх мишею. На клавіатурі обирай кнопки клавішею Tab і натискай Enter або пробіл. Стрілки змінюють курс. Esc ставить гру на паузу або закриває вікно. Книжка відкриває весь уривок.'],
+ calmMode:['Calm waves & untimed play','Спокійні хвилі й гра без таймера'],system:['Set by your device','За налаштуваннями пристрою'],on:['On','Так'],off:['Off','Ні'],
+ added:['What the game adds','Що додано у грі'],
+ adds:['You help the crew on Paul’s voyage. The pictures, routes, timing, advice summaries, groups of travelers and tasks by the fire are imagined for play. The story and the outcome stay the same whichever course you choose.','Ти допомагаєш команді під час подорожі Павла. Малюнки, схеми руху, тривалість дій, виклад міркувань моряків, поділ на групи й завдання біля вогню придумані для гри. Хоч який курс обереш, перебіг і кінець історії незмінні.'],
+ addsMore:['The log tracks the hull, loads thrown in time and crew strength. No choice or score affects anyone’s survival. The book shows the full text of Acts 27:1-28:2 in a separate typeface.','У журналі видно стан корпусу, вчасно скинутий вантаж і сили команди. Усі виживуть незалежно від рішень чи балів. У книжці повний текст Дій 27:1–28:2 подано окремим шрифтом.'],
+ references:['Bible text','Біблійний текст'],bibleEN:['Berean Standard Bible (public domain)','Berean Standard Bible (public domain)'],bibleUK:['Biblica® Відкритий Новий Переклад Українською © 2022 Biblica, Inc.,','Biblica® Відкритий Новий Переклад Українською © 2022 Biblica, Inc.,'],
+ license:['CC BY-SA 4.0','CC BY-SA 4.0'],credit:['Built with AI (GPT-6.3 Astra) and checked by two other AIs, Claude and Gemini. Directed by Edison Wu.','Створено за допомогою ШІ (GPT-6.3 Astra), перевірено двома іншими ШІ: Claude і Gemini. Керівник проєкту: Edison Wu.'],
+ log:['Voyage log','Судновий журнал'],crewNote:['The crew regains strength by eating. The ship is lost on the sandbar whatever its condition.','Їжа повертає команді сили. На мілині корабель розіб’ється незалежно від стану корпусу.'],
+ unit:['%1 / %2','%1 / %2'],goScene:['Scene %1','Сцена %1'],oneMore:['Match the next arrow','Далі за стрілкою'],offCourse:['Point the helm toward the gap.','Спрямуй кермо до проходу.'],
+ deckHint:['The deck is tilting. Slide the load to the lower side or tap its arrow.','Палуба хилиться. Посунь вантаж до нижчого борту або натисни його стрілку.'],
+ deckSide:['Low rail','Нижчий борт'], loadName:['Crate %1','Ящик %1'], coilName:['Coil %1','Бухта %1'],
+ pour:['Tip the sack','Нахилити мішок'],pourHint:['Hold to pour, or tap a few times.','Утримуй кнопку, щоб висипати зерно, або натисни кілька разів.'],
+ pourStill:['Tip one sack at a time into the sea.','Висипай зерно в море по одному мішку.'],sack:['Sack %1 of 6','Мішок %1 із 6'],
+ swimmers:['Swimmers','Плавці'],boards:['On planks','На дошках'],
+ gapHint:['Pick the side where the wave opens.','Обери бік, де у хвилі є прохід.'],
+ gapStart:['Choose a lane to set out. Aim for the opening.','Вибери напрямок, щоб рушити в прохід між хвилями.'],
+ gapWait:['Safe by the ship. Choose the opening to try again.','Усі в безпеці біля корабля. Вибери прохід і спробуй ще раз.'],
+ gapFree:['Take your time. Choose the opening in each wave.','Не поспішай. Знайди прохід у кожній хвилі.'],
+ gap:['Opening','Прохід'],mid:['Middle','Центр'],breakers:['Wave %1 of 3','Хвиля %1 з 3'],lane:['Course','Курс'],
+ allGames:['All games','Усі ігри'],more:['More on this site','Ще на цьому сайті'],reading:['A short reading on Acts 27','Коротке читання на Дії 27'],journeys:['Paul’s journeys: a game on a map','Дорогами Павла: гра на мапі'],
+ mistake:['Found a mistake? Write on Instagram','Є помилка? Напиши в Instagram'],
+ audioError:['Sound is unavailable in this browser.','У цьому браузері звук недоступний.']
+});
+
+/* The print. All distances here are CSS pixels. Static sky and land are repainted
+   on a change of view. Boats, spray and foam sample the same moving waterline. */
+const canvas=$('art'), ctx=canvas.getContext('2d',{alpha:false}), sky=document.createElement('canvas');
+let C=ctx,W=0,H=0,D=1,water=0,horizon=0,shipX=0,shipSize=1,sunX=0,weather='clear',storm=0,skyKey='',seaTime=0,viewH=0;
+const PI=Math.PI, sin=Math.sin,cos=Math.cos, clamp=(v,l=0,h=1)=>Math.max(l,Math.min(h,v)), mix=(a,b,u)=>a+(b-a)*u;
+function rng(seed){return ()=>((seed=Math.imul(1664525,seed)+1013904223>>>0)/4294967296)}
+function shape(path,fill,stroke,w=1){
+  const p=typeof path==='string'?new Path2D(path):path;
+  if(fill){C.fillStyle=fill;C.fill(p)}
+  if(stroke){C.strokeStyle=stroke;C.lineWidth=w;C.stroke(p)}
+}
+function poly(coords,fill,stroke,w){
+  let p=new Path2D();p.moveTo(coords[0],coords[1]);for(let i=2;i<coords.length;i+=2)p.lineTo(coords[i],coords[i+1]);
+  if(fill)p.closePath();shape(p,fill,stroke,w);
+}
+function line(x,y,a,b,s,w=1){poly([x,y,a,b],null,s,w)}
+function oval(x,y,rx,ry,color,stroke,w=1,rot=0){let p=new Path2D();p.ellipse(x,y,rx,ry,rot,0,PI*2);shape(p,color,stroke,w)}
+function box(x,y,w,h,color){C.fillStyle=color;C.fillRect(x,y,w,h)}
+function grad(g,colors){colors.forEach((c,i)=>g.addColorStop(i/(colors.length-1),c));return g}
+function linear(x,y,a,b,...colors){return grad(C.createLinearGradient(x,y,a,b),colors)}
+function radial(x,y,r,...colors){return grad(C.createRadialGradient(x,y,0,x,y,r),colors)}
+function place(x,y,s=1,angle=0){C.save();C.translate(x,y);if(angle)C.rotate(angle);C.scale(s,s)}
+function pop(){C.restore()}
+function surface(target,w,h,d){target.width=Math.ceil(w*d);target.height=Math.ceil(h*d);
+ const c=target.getContext('2d');c.setTransform(d,0,0,d,0,0);c.lineJoin='round';c.lineCap='round';return c}
+let side=false,detail=0,lag=0,slowBudget=0;
+function fitScene(){
+ const next=!home&&innerHeight<=535&&innerWidth>=610&&innerWidth/innerHeight>=1.4;
+ if(next===side)return;
+ side=next;document.body.classList.toggle('side',side);
+ resize()
+}
+// Sustained rendering cost lowers only decorative work. Controls always use RAF.
+function observeFrame(elapsed,painting){
+ if(reduced||document.hidden||modal||detail>=2||elapsed<=0||elapsed>220)return;
+ const busy=painting>20||elapsed>40;
+ slowBudget+=elapsed;
+ lag=clamp(lag+(busy?elapsed:-elapsed*.48),0,1800);
+ if(slowBudget>1600&&lag>850){
+   detail++;lag=slowBudget=0;
+   if(detail===2&&D>1.15){
+     D=1.15;surface(canvas,W,H,D);skyKey='';layoutArt();paint(seaTime)
+   }
+ }
+}
+function resize(){
+ W=side?Math.round(canvas.getBoundingClientRect().width):window.innerWidth;H=window.innerHeight;D=Math.min(devicePixelRatio||1,detail===2?1.15:2,Math.max(1,Math.sqrt(2250000/(W*H))));
+ surface(canvas,W,H,D);
+ let grain=$('grain'), paper=document.createElement('canvas'), p=surface(paper,240,240,1), pixels=p.createImageData(240,240),r=rng(1933);
+ for(let i=0;i<pixels.data.length;i+=4){
+  let v=r()<.51?5:255;pixels.data[i]=v;pixels.data[i+1]=v;pixels.data[i+2]=v;pixels.data[i+3]=r()*23;
+ }p.putImageData(pixels,0,0);
+ const screen=surface(grain,W,H,Math.min(D,1.4));
+ screen.fillStyle=screen.createPattern(paper,'repeat');screen.fillRect(0,0,W,H);
+ skyKey='';
+}
+const palettes={
+ clear:{sky:['#61b5c9','#9ed7d6','#ffdea2','#f89e64'],cloud:['#f59b69','#ffca88','#ffe3ac','#fff2ca'],land:['#c68872','#976874','#4a5963','#183f49'],sea:['#30999b','#107688','#075166','#063349','#03243a'],foam:['#6ed5c7','#d7f4d9']},
+ sunset:{sky:['#4885a0','#f9ae75','#ffcc7c','#db6949'],cloud:['#be5d57','#fb9758','#ffd28a','#fff1b1'],land:['#b96058','#67455a','#293e55','#102d43'],sea:['#327880','#23596d','#103e55','#0a2d45','#071f33'],foam:['#76b2aa','#fff0c7']},
+ gale:{sky:['#071727','#142b3a','#385060','#81919a'],cloud:['#122431','#1c3543','#324c58','#617681'],land:['#6d7880','#49555d','#203345','#112131'],sea:['#2f5f6b','#154655','#082f42','#051e31','#031422'],foam:['#519399','#c8e3d6']},
+ lost:{sky:['#142130','#223543','#475963','#8b948e'],cloud:['#21303d','#253c4a','#415766','#67797c'],land:['#515858','#414650','#2f3d46','#1c242b'],sea:['#38505e','#1f4350','#133343','#0a2539','#031728'],foam:['#628897','#b1c8c8']},
+ night:{sky:['#030f21','#111d36','#273953','#516573'],cloud:['#0f1a2e','#162742','#253650','#394c65'],land:['#354055','#28334b','#182c3c','#0e1b30'],sea:['#294863','#17334d','#11283f','#0a1c30','#051325'],foam:['#40627e','#a8bfca']},
+ dawn:{sky:['#455e72','#708a97','#d7b397','#f9d496'],cloud:['#54687c','#83939e','#d7b2a3','#ffdda5'],land:['#8f8385','#776e79','#41505b','#1d3744'],sea:['#5e9394','#2a707a','#185567','#103748','#052639'],foam:['#75babc','#f4ebcf']},
+ shore:{sky:['#4c7984','#abbabb','#d4c1a1','#e1c89d'],cloud:['#677c89','#84939b','#b5b5a9','#f0d3a8'],land:['#8b8480','#656e70','#3b5254','#1e3841'],sea:['#6b9899','#3b888d','#146071','#0a4157','#042339'],foam:['#87c9bd','#f3f2d6']}
+};
+let P=palettes.clear;
+function layoutArt(){
+ const n=home?-1:S.scene, key=home?'cover':step().id;
+ weather=n<1?'clear':n===1?'sunset':n===2&&!['adrift','dark'].includes(key)?'gale':n<=3?'lost':n===4?'night':n===5?'dawn':'shore';
+ P=palettes[weather];
+ storm=({clear:.08,sunset:.1,gale:1,lost:.53,night:.52,dawn:.34,shore:n===7?.07:.5})[weather];
+ const tall=W/H<.91;
+ viewH=(home||side)?H:Math.max(125,$('panel').getBoundingClientRect().top);
+ if(home){
+   water=H*(tall?.706:.698);horizon=H*(tall?.607:.566);
+   shipX=W*(tall?.50:.721);shipSize=Math.min(W*(tall?.88:.535)/554,H*(tall?.352:.553)/420);
+   sunX=W*(tall?.877:.469);
+ }else{
+   const top=side?90:W<=880?104:72, gap=Math.max(72,viewH-top);
+   water=top+gap*.81;horizon=top+gap*.57;
+   const tow=n===2&&['gale','driven','steer','haul'].includes(key);
+   shipX=W*(n===6?.405:n===4||tow?.56:.5);shipSize=Math.min(W*(n===6?.68:tow?.78:.83)/554,gap*.76/420);
+   if(n===6&&atLeast('strike')){
+     water=top+gap*.63;horizon=top+gap*.42;
+     shipSize=Math.min(W/656,gap/239)
+   }
+   if(weather==='gale'&&!reduced){shipSize*=.93;water-=gap*.04;horizon-=gap*.06}
+   sunX=W*(n===1?.24:.79);
+ }
+ let sig=[W,H,D,weather,n===7,Math.round(horizon),home,S?.leg||0].join('_');
+ if(sig!==skyKey){skyKey=sig;paintSky();shipCacheKey=''}
+}
+function cloud(x,y,w,h,r,flip=false){
+ let col=P.cloud;
+ place(x,y);if(flip)C.scale(-1,1);
+ // Taper the clouds into long wind streaks and cut smaller lit edges into them.
+ const a=[];let peak=.29+r()*.2;
+ for(let j=0;j<=56;j++){
+  const f=j/56;
+  const m=Math.pow(sin(PI*f),.84)*(.17+.72*Math.exp(-((f-peak)**2)/.024)+.28*Math.exp(-((f-.72)**2)/.01));
+  a.push([-w/2+f*w,-h*m*(.8+.13*sin(f*42)+r()*.1),(.013+r()*.036)*w,h*(.02+m*.23*r())])
+ }
+ let b=new Path2D();b.moveTo(-.59*w,h*.04);
+ for(let [u,v,rx,ry] of a)b.lineTo(u,v);
+ b.lineTo(w*.69,-.04*h);b.lineTo(w*.32,.08*h);b.lineTo(w*.05,.08*h);b.lineTo(-w*.13,.15*h);b.closePath();
+ shape(b,col[2]);
+ for(let [u,v,rx,ry] of a)oval(u,v,rx,ry,col[2]);
+ C.save();C.clip(b);
+ let lower=new Path2D();lower.moveTo(-w*.55,0);
+ for(let [u,v,rx,ry] of a)lower.lineTo(u,v*.66+ry*.12);
+ lower.lineTo(w*.5,h);lower.lineTo(-w*.5,h);
+ shape(lower,col[1]);pop();
+ for(let j=0;j<25;j++){let u=(r()-.5)*w*.99;let v=-r()*h*.27;
+   oval(u,v,(.02+r()*.2)*w,.007*h+r()*.033*h,j%3?col[1]:col[2],null,1,-.018)}
+ for(let j=0;j<17;j++){let u=(r()-.5)*w*1.14,v=r()*h*.16;oval(u,v,(.03+r()*.12)*w,.004*h+r()*.019*h,j%2?col[0]:col[1])}
+ pop()
+}
+function ridge(side,width,height,dy,k,r,town){
+ place(side===1?0:W,horizon+dy);C.scale(side,1);
+ const color=P.land[k], pts=[];
+ function top(f){
+   return -height*(1-f)**.72*(.74+.12*sin(f*9+1.5*k)+.14*sin(f*20+k)+.036*sin(f*55)+.025*cos(f*118))
+ }
+ const len=Math.ceil(width/3);
+ for(let j=0;j<=len;j++){let f=j/len;pts.push(width*f,top(f)-height*r()*.037)}
+ poly([...pts,width*.98,1,0,1],color);
+ for(let j=0;j<26;j++){
+   let f=r()*.94,x=f*width,y=top(f);
+   C.globalAlpha=.15+r()*.16;
+   poly([x,y,x+r()*width*.07,y*.65,x+width*.12,0,x+width*.04,0,x-width*.015,y*.4],k>1?'#101d2a':'#ffbf8b')
+ }
+ C.globalAlpha=1;
+ if(town){
+   let u=clamp(width/285,.42,1.6);
+   for(let j=0;j<85;j++){
+     let f=.16+r()*.71,x=f*width,y=top(f)*(.1+r()*.6),w=u*(3+r()*10),h=u*(r()*7+3);
+     if(j%6===1){oval(x,y-h,1.9*u,h*1.55,color);line(x,y,x,y-h*2,color,1.4*u);continue}
+     box(x,y-h,w,h,'#ae5a3b');box(x,y-h,w*.7,h,['#ffde94','#e99055','#ffbd79'][j%3]);
+     poly([x-1,y-h,x+w*.3,y-h-u*2,x+w-1,y-h-u*2,x+w+1,y-h],'#913f35');
+     if(w>7)box(x+2*u,y-h*.72,u*1.6,2.1*u,'#4d403c')
+   }
+   for(let j=0;j<16;j++){let f=r()*.9,x=f*width,y=top(f);oval(x,y,1.7*u,(5+r()*10)*u,color)}
+ }
+ for(let j=0;j<20;j++)oval(r()*width,-r()*2,r()*width*.08+2,1+r()*height*.055,color);
+ pop();
+}
+function paintSky(){
+ C=surface(sky,W,Math.ceil(horizon+64),D);
+ let r=rng(9817),h=horizon,l=Math.min(h,W*.72),day=weather==='clear'||weather==='sunset';
+ box(0,0,W,h+64,linear(0,0,0,h*1.05,...P.sky));
+ if(day){
+   // Diffuse reflected light behind the lettering.
+   let cx=W*(W/H<.91?.5:.25),cy=h*.58;
+   box(0,0,W,h,radial(cx,cy,Math.max(W*.42,h*.7),'#fff2c5b0','#ffebbb75','#ffe5af00'));
+   let radius=Math.min(l*(home?.148:.14),W*.108),sy=h-radius*(home?1.54:.94);
+   box(0,0,W,h+20,radial(sunX,sy,radius*3.9,'#ffed9be6','#ffcf668f','#ffbc7400'));
+   oval(sunX,sy,radius,radius,'#fff4bd');oval(sunX,sy,radius*.94,radius*.94,'#fff7d1')
+ }
+ for(let j=0;j<70;j++){
+   let x=r()*W,y=h*r(),u=r()*l;
+   oval(x,y,u*.39,r()*1.2,'#fdf6d213',null,1,-.065)
+ }
+ if(day){
+  const tall=W/H<.91;
+  for(let j=0;j<12;j++){
+    let f=r();C.globalAlpha=.46+r()*.3;
+    cloud(f*W,h*(.83+.17*r()),l*(.15+r()*.45),l*(.02+r()*.08),r)
+  }
+  C.globalAlpha=.92;
+  cloud(.02*W,h*.83,l*.86,l*.18,r,true);
+  cloud(.985*W,h*.754,l*.88,l*.23,r);
+  cloud(.926*W,h*.833,l*.59,l*.075,r,true);
+  cloud(.58*W,h*.86,l*.51,l*.12,r,true);
+  cloud(.87*W,h*.9,l*.8,l*.05,r);
+  if(!tall){
+   cloud(.05*W,h*.416,l*.52,l*.08,r,true);
+   cloud(.54*W,h*.6,l*.5,l*.08,r);
+   cloud(.998*W,h*.37,l*.98,l*.18,r);
+  }else{
+   cloud(.008*W,h*.55,l*.34,l*.125,r,true);
+   cloud(.99*W,h*.45,l*.36,l*.115,r)
+  }
+ }else{
+   for(let j=0;j<14;j++){
+    C.globalAlpha=.33+r()*.4;cloud(r()*W,h*(.06+r()*.84),W*(.41+r()*.75),h*(.09+.26*r()),r)
+   }
+   for(let j=0;j<70;j++){
+    let x=r()*W,y=r()*h;C.globalAlpha=r()*.085;
+    poly([x,y,x+l*.52,y-h*.2,x+l*.24,y-h*.04,x-l*.38,y+h*.14],'#182736');
+   }
+ }
+ C.globalAlpha=1;
+ if(day||weather==='shore'||weather==='dawn'){
+  const right=day?.375:.48;
+  ridge(1,W*.48,l*.129,0,0,r);ridge(-1,W*.66,l*.112,0,0,r);
+  ridge(-1,W*right,l*.215,3,1,r);ridge(1,W*.31,l*.19,3,1,r);
+  ridge(1,W*(day?.182:.13),l*.216,7,2,r,day&&S?.leg!==1);
+  ridge(-1,W*(day?.152:.307),l*(day?.263:.345),9,2,r,day);
+  ridge(1,W*.071,l*.197,12,3,r);ridge(-1,W*.077,l*.2,14,3,r);
+ }else if(weather==='gale')ridge(1,W*.19,l*.12,1,2,r);
+ C=ctx;
+}
+function birds(t){
+ if(weather!=='clear'&&weather!=='sunset')return;
+ const tall=W/H<.91,pts=[[0,0,1],[.085,-.085,.71],[.051,.092,.56],[-.05,.115,.42],[.17,-.045,.4]];
+ const u=Math.min(W,horizon*1.53);
+ for(let [x,y,s] of pts){
+   place(W*(tall?.132:.462)+u*(x+.014*sin(t*.23+s)),horizon*(tall?.645:.378)+u*y+sin(t*.62+s*3)*u*.009,u*s*.00122,-.21+.22*sin(11*s));
+   C.scale(1,.85+.24*sin(t*1.38+s*20));
+   shape('M-22 -6 Q-8 -7 0 0 Q8 -11 23 -9 Q11 -7 3 3 L-1 5 Q-10 -3 -22 -6','#193b45');pop();
+ }
+}
+function waveY(x,t,layer=0){
+ const u=Math.min(W/900,Math.max(.32,viewH/600)), scale=u*(1+.29*layer);
+ const k=x/(scale*55)+t*(.64+storm*.36)/(1+layer*.16)+1.4*layer;
+ const m=sin(k+.4*sin(k*1.32-t*.25))+.47*sin(k*1.72+t*.36)+.22*cos(k*3.3+.32*t);
+ if(weather==='gale'&&!reduced){
+   // Long travelling swell carries the hull. Smaller crests run across it.
+   const base=clamp(shipSize,.33,1.65),phase=(x-shipX)/(base*103)+t*1.62+layer*1.42;
+   const deep=sin(phase+.18*sin(.52*t))+.21*sin(2*phase+.44);
+   return base*(deep*48+12*m)*(1+.095*layer)
+ }
+ return m*scale*(9+storm*16)*(reduced?.28:1);
+}
+function seaLine(y,depth,t,level,shade,light,front=false){
+ // A wave is a ribbon with a face, a band of cut highlights and a broken lip.
+ let u=Math.min(W/850,Math.max(.38,viewH/610)), unit=u*(1+level*.29);
+ let step=Math.max(3.4,W/230,unit*7)*[1,1.38,1.95][detail], a=[],b=[],br=[],tw=t*.31+level*19;
+ let height=depth*unit*(11+storm*12)*(weather==='gale'&&!reduced?1.29:1);
+ for(let i=-2;i<=W/step+3;i++){
+  let x=i*step,w=waveY(x,t,level)*depth,k=x/(unit*25)+tw;
+  let fine=(sin(2.7*k+cos(1.1*k))+sin(5.3*k)+sin(9.8*k))*.085;
+  let top=y+w+height*fine;
+  let lip=Math.max(.02,.51-w/(height||1)*.55+sin(k*1.1+tw)*.32+sin(k*2.9)*.15);
+  a.push(x,top);b.push(top+height*(.4+lip*1.3+sin(k)*.26),x);br.push(top+height*lip*.42,x);
+ }
+ b.reverse();br.reverse();poly([...a,W+60,H+60,-60,H+60],shade);poly([...a,...b],light);
+ let r=rng((level*127+1957)|0);
+ if(depth>.27){
+  C.globalAlpha=front?.67:.35;
+  poly([...a,...br],P.foam[0]);C.globalAlpha=1;
+  for(let j=0;j<a.length/2-7;j+=detail===2?2:1){
+   const x=a[j*2],v=a[j*2+1],y2=a[j*2+7],dx=step*3,k=x/(unit*28)+tw;
+   let swell=clamp((y-v)/height+.23);
+   let power=swell*(.72+.21*sin(k*2+tw));
+   const p=r(),bias=r(),len=r();
+   if(power>.11){
+     let v0=v+bias*height*.22;
+     C.globalAlpha=clamp(power*(front?1.5:.94))*clamp((power-.11)/.19);
+     poly([x,v0,x+dx*.45,v0-power*height*.2,x+dx*(.69+len*.43),y2+height*.18,x+dx*.39,v0+power*height*.36],P.foam[1]);
+     if(p>.48)oval(x+dx*.5,v0-power*bias*height*.68,unit*power*(1+len*1.7),unit*power*(.6+len*1.4),P.foam[1]);
+   }
+   C.globalAlpha=.16+bias*.28;
+   let sh=height*(.8+p*2.6);
+   poly([x,v+sh,x+dx*(.3+len),y2+sh+height*.16,x+dx*.32,v+sh+height*bias*.25],p<.6?light:P.foam[0]);
+  }C.globalAlpha=1
+ }
+}
+function distantSea(t){
+ let h=horizon+1;
+ C.drawImage(sky,0,0,sky.width/D,sky.height/D);
+ box(0,h+14,W,H-h,P.sea[0]);
+ C.save();C.globalCompositeOperation='destination-over';box(0,h,W,20,P.sea[0]);pop();
+ let u=water-h;
+ // Reintroduce the tips of land over the horizon line.
+ box(0,h,W,u+16,linear(0,h,0,h+u*1.24,...P.sea.slice(0,3)));
+ if(weather==='clear'||weather==='sunset'||weather==='shore'||weather==='dawn'){
+   let r=rng(879);for(let side of [1,-1]){
+     let width=W*(side===1?.17:weather==='shore'?.31:.155);
+     place(side===1?0:W,h);C.scale(side,1);
+     for(let i=0;i<65;i++){
+       let x=r()*width, y=r()*10*(1-x/width);
+       oval(x,y,2+r()*width*.12,1+r()*4,P.land[x>width*.47?2:3])
+     }pop()
+   }
+ }
+ let r=rng(254);
+ for(let i=0;i<[350,190,88][detail];i++){
+  let x=r()*W,k=r(),y=h+u*k,sz=Math.min(W/730,1.6);
+  let glow=(weather==='clear'||weather==='sunset'||weather==='dawn')&&Math.abs(x-sunX)<W*(.064+r()*.06);
+  let d=(2+r()*22)*sz;
+  C.globalAlpha=.26+r()*.41;
+  oval(x+cos(t*.56+i)*d*.53,y+sin(t*.53+i)*k*3,d*(1+k),(.32+r()*.72)*(1+k),glow?'#ffd584':i%3?P.sea[2]:P.foam[0])
+ }C.globalAlpha=1;
+ seaLine(h+u*.44,.27,t,-1.86,P.sea[1],P.sea[0]);
+ seaLine(h+u*.68,.48,t,-1.18,P.sea[2],P.sea[1]);
+ seaLine(water-u*.126,.77,t,-.57,P.sea[2],P.sea[1]);
+}
+function foreground(t){
+ let u=Math.min(W/900,viewH/600);
+ seaLine(water,1,t,0,P.sea[2],P.sea[1],true);
+ let d=Math.max((H-water)/5,27*u);
+ for(let j=1;j<=5;j++){
+  if(water+d*(j-.6)>H+65)break;
+  seaLine(water+d*(j-.07),1,t,j,P.sea[Math.min(4,j+2)],P.sea[Math.min(3,j+1)],true);
+ }
+}
+function rain(t){
+ if(weather==='clear'||weather==='sunset')return;
+ const gale=weather==='gale'&&!reduced;
+ let r=rng(4157),num=Math.min(gale?740:410,Math.round(W*H*(gale?.00146:.0006)))*[1,.68,.43][detail],strength=weather==='shore'?.44:storm;
+ for(let i=0;i<num;i++){
+  let k=r(),speed=(192+270*k*strength)*(gale?1.37:1),dx=gale?27:9*strength+3;
+  let x=((1+r()-(t*speed*(gale?.84:.51)/(W+40))%1)%1)*(W+40);
+  let y=((r()+t*speed/(H+100))%1)*(H+100)-50;
+  C.globalAlpha=gale?.105+.22*k:.083+.19*k;
+  line(x,y,x-dx*k,y+k*dx*(gale?1.18:1.98),'#cde7e7',1);
+ }C.globalAlpha=1
+}
+
+/* The Alexandrian ship. Its waterline runs from -200 to +185 at y = 0.
+   Cache changes in rigging, cargo and crew separately from pitch and heave. */
+const shipCache=document.createElement('canvas');
+let shipCacheKey='';
+const ink='#251e23',rope='#493032',gold='#efad50',darkWood='#572c26';
+function cord(x,y,X,Y,bow=0,w=1.35,color=rope){
+ let p=new Path2D();p.moveTo(x,y);p.quadraticCurveTo((x+X)/2,(y+Y)/2+bow,X,Y);shape(p,null,color,w)
+}
+function timber(x,y,X,Y,w=5){
+ line(x,y,X,Y,ink,w+1.8);line(x,y,X,Y,'#783a22',w);line(x+1,y-1,X+1,Y-1,'#d78b45',w*.3)
+}
+function bundle(x,y,s,theta=0){place(x,y,s,theta);
+ shape('M-10 -2 Q-12 -10 -4 -16 L-6 -20 L3 -19 L2 -15 Q11 -6 9 0 Z','#cb843d',ink,1.5);
+ line(-4,-15,3,-15,rope,2);line(-4,-11,-8,-5,'#ffe2a0',2);pop()}
+function sailor(x,y,s,i,working=false){
+ let tunic=['#b83f24','#ecc382','#c87735','#487577','#b66746','#e4d1a6'][i%6];place(x,y,s,i%2?-.1:.09);
+ line(-3,-9,-4,1,ink,2.9);line(3,-9,4,1,ink,2.9);
+ shape('M-6 -6L-5 -21Q-1 -25 4 -21L6 -6Z',tunic,ink,1.5);
+ line(-3,-16,-3,-7,'#662d2a',1.7);
+ oval(0,-26,4.4,5.5,'#bc7748',ink,1);
+ shape('M-4 -23 Q-8 -34 3 -32 L6 -29 L0 -28 L-2 -24Z',ink);
+ if(i%2===0)line(-4,-29,5,-30,'#e7c177',1.8);
+ line(3,-20,7,-14,ink,3.5);line(7,-14,working?13:8,working?-20:-10,'#c88a5a',2.7);pop()
+}
+function sail(big,tilt,raised){
+ // The camber of every stitched panel follows the same quadratic section.
+ const a=big?[-151,-318,104,-337,-125+tilt,-119,123+tilt,-122]:[136,-211,250,-234,149,-118,248,-142];
+ const [lx,ly,rx,ry,bx,by,ex,ey]=a;
+ const u=big?1:.53;
+ function pt(f,g){
+   const z=sin(PI*g),m=sin(PI*f);
+   return [mix(mix(lx,rx,f),mix(bx,ex,f),g)+(18+14*f)*z*u,mix(mix(ly,ry,f)+m*6*u,mix(by,ey,f)+(29+6*sin(f*PI*2))*m*u,g)+(1-raised)*g*(-(by-ly)+u*10)-sin(g*PI)*f*3]
+ }
+ function patch(l,h,s,e,fill,stroke,w){
+   const p=new Path2D();
+   for(let j=0;j<=15;j++){let a=pt(mix(l,h,j/15),s);j?p.lineTo(...a):p.moveTo(...a)}
+   for(let j=1;j<=15;j++)p.lineTo(...pt(h,mix(s,e,j/15)));
+   for(let j=1;j<=15;j++)p.lineTo(...pt(mix(h,l,j/15),e));
+   for(let j=1;j<=15;j++)p.lineTo(...pt(l,mix(e,s,j/15)));
+   shape(p,fill,stroke,w)
+ }
+ const dx=big?10:5;
+ timber(lx-dx,ly+1,rx+dx,ry-1,5*u+1.8);
+ for(let j=0;j<=16;j++){
+   let [x,y]=pt(j/16,0);cord(x-2,y-3,x+2,y+8*u,1,1.65,ink)
+ }
+ if(!raised){
+   line(lx,ly+6,rx,ry+6,'#d8b57d',11*u+1);
+   for(let j=0;j<17;j++){let [x,y]=pt(j/16,0);oval(x,y+7*u,11*u,5.4*u,j%2?'#dab574':'#f7d899',rope,.76);line(x,y-2,x-1,y+13*u,rope,1.6)}
+   return
+ }
+ patch(0,1,0,1,linear(lx,ly,rx+19*u,ry+71*u,'#ba6336','#f3be72','#ffe0a0','#fff2c6','#ffdda1'),rope,2);
+ let panels=big?10:6;
+ for(let j=0;j<panels;j++){
+   let f=j/panels,d=(j+1)/panels,l=pt(f,.5),h=pt(d,.5);
+   patch(f,d,.012,.997,linear(...l,...h,'#9d3f1b31','#f7933706','#fff2ca22','#ffffd74f'),'#8c4a2448',.74);
+   let a=pt(f,.01),b=pt(f+.04,.39),c=pt(f+.025,.022);
+   poly([...a,...b,...c],'#88472235');
+   poly([...pt(f,.99),...pt(f+.033,.72),...pt(f+.029,.999)],'#88472242')
+ }
+ for(let f of [.27,.50,.72]){patch(0,1,f,f+.006,'#84351b45')}
+ patch(0,1,0,.021,'#863a22');
+ patch(0,1,.027,.065,'#c34725');
+ patch(0,1,.888,.9,'#ce562b');
+ patch(0,1,.913,.963,'#bb4022');
+ patch(0,1,.968,.984,'#ef862e');
+ patch(0,.018,0,1,'#a03921a8');patch(.99,1,0,1,'#c16b34a0');
+ for(let j=0;j<=panels;j++){
+   let f=j/panels;
+   for(let g of [.26,.5,.72]){
+     let [x,y]=pt(f,g);
+     line(x-2*u,y,x+1.5*u,y+1.3*u,'#874325bb',1.28);
+     cord(x,y,x-2*u,y+7*u,1,1,'#86452aac')
+   }
+   let [x,y]=pt(f,1);oval(x,y,2*u,1.7*u,ink)
+ }
+ // Angular creases and shadow cast by the yard.
+ poly([...pt(0,1),...pt(.19,.57),...pt(.07,.89)],'#782c2147');
+ poly([...pt(.99,.01),...pt(.74,.21),...pt(.95,.045)],'#bb5c253e');
+ poly([...pt(0,0),...pt(.12,.21),...pt(.04,.02)],'#9b412341');
+ if(big){
+  cord(bx,by,-189,-70,10,2.3);cord(ex,ey,190,-75,10,2.2);
+  cord(bx,by,-70,-39,19,1.4);cord(ex,ey,93,-53,5,1.4)
+ }else{cord(bx,by,99,-52,10,1.6);cord(ex,ey,221,-74,5,1.9)}
+}
+function hull(wreck){
+ if(wreck){
+   shape('M-3 -49L153 -66Q219 -72 242 -107Q225 12 153 47H-9L-36 31L-13 13L-45 7L-8 1L-29 -14L0 -25L-49 -36Z','#71351d',ink,3);
+   for(let j=0;j<7;j++)cord(-19+sin(j*42)*16,-40+j*11,210-j*6,-70+j*15,12,6,j%2?'#bc7040':'#8e4c2f');
+   line(-15,-45,205,-80,'#d69547',6);return
+ }
+ // Swept-up stern, planks, sheer strakes and waterline.
+ const h='M-240 -154Q-221 -88 -149 -67Q-25 -38 133 -64Q214 -75 242 -108Q229 7 140 37Q24 60 -124 31Q-216 8 -229 -74Z';
+ shape(h,linear(-90,-88,-95,30,'#bd7337','#8e4423','#562d25','#261e22'),ink,4);
+ C.save();C.clip(new Path2D(h));
+ for(let j=0;j<14;j++){
+  let f=j*7;
+  shape('M-247 '+(-139+f)+' C-190 '+(-17+f)+' 170 '+(-20+f)+' 250 '+(-110+f),null,j%2?'#ec953649':'#301c1fbf',j%2?2.5:3);
+ }
+ for(let j=0;j<39;j++){
+   let x=-233+j*12;line(x,-38,x+sin(j*.4)*5,21,'#28192439',.8)
+ }
+ pop();
+ for(let [off,w,c] of [[24,12,ink],[21,6,'#bc4120'],[14,3,gold],[0,10,ink],[-1,5,gold],[39,5,'#351d20'],[37,2,'#c07b39']]){
+  place(0,off);shape('M-238 -145 Q-220 -86 -149 -66 Q-29 -37 133 -63 Q212 -73 241 -104',null,c,w);pop()
+ }
+ shape('M-218 -85Q-145 -32 25 -44Q-109 -24 -218 -76Z','#8f2c1a');
+ // Rail and deck fittings.
+ for(let j=0;j<=23;j++){
+   let f=j/23,x=mix(-173,184,f),y=-78+26*sin(f*PI);
+   line(x,y,x-1,y-11,ink,3.5);
+   line(x+1,y,x,y-11,'#bd7736',1);
+   oval(x+3,y+9,2,2,'#edaa4d')
+ }
+ cord(-177,-90,186,-89,54,3.7,ink);cord(-177,-91,186,-90,54,1.2,'#ffc469');
+ // Eye and cheek of the bow.
+ shape('M162 -57Q198 -67 224 -77Q203 -33 176 -42Z','#bd4722',ink,2);
+ shape('M172 -55Q199 -71 212 -66Q206 -46 177 -48Z','#f5c073',ink,2);
+ oval(194,-57,8,7,'#102733','#f9da89',1.4);oval(196,-59,2,2,'#fff6ce');
+ shape('M213 -31Q239 -40 266 -55L257 -38L202 -12Z','#643220',ink,3);
+ line(224,-34,259,-47,gold,3);
+ shape('M226 -91Q242 -112 241 -125Q258 -115 239 -83L224 -70Z','#b4401f',ink,2);line(231,-85,242,-109,gold,3);
+ // High stern ornament carved from a single curved timber.
+ shape('M-218 -87 Q-262 -163 -229 -173 Q-207 -179 -211 -160 Q-220 -147 -225 -160 Q-218 -157 -220 -165 Q-241 -172 -232 -136 L-199 -93Z','#a54a23',ink,2.5);
+ shape('M-218 -99Q-257 -177 -221 -170',null,gold,3);
+ for(let j=0;j<3;j++)line(-236+j*3,-129+j*9,-223+j*3,-136+j*9,gold,2.7);
+ for(let j=0;j<11;j++){
+    let x=-138+j*27,y=-23-13*((x+5)/143)**2;
+    oval(x,y,4.9,3.6,ink);line(x-3,y+4,x+4,y+3,'#a75b2d',1.7)
+ }
+}
+function buildVessel(state){
+ const {wreck,main,fore,tilt,loads,ties,people,oars}=state;
+ if(wreck){
+   timber(-95,-3,44,-61,8);timber(25,-38,78,-104,6);
+   cord(-90,-1,79,-103,48,2);cord(77,-99,211,-74,53,1.8);
+   shape('M42 -53L77 -100L86 -87L70 -85L60 -68L77 -66L52 -44Z','#e8c08c',rope,1);
+   hull(true);
+   shape('M157 -56Q192 -63 220 -75Q203 -39 177 -42Z','#ba4225',ink,2);
+   oval(194,-57,15,7,'#fdc880',ink,1.6,-.34);oval(194,-57,6,6,ink);
+   return
+ }
+ timber(-21,-44,-21,-387,8);
+ timber(89,-58,205,-262,5);
+ for(let j=0;j<6;j++){line(-26,-368+j*3,-16,-369+j*3,rope,2)}
+ timber(-25,-371,-17,-372,5);oval(-21,-389,5,5,gold,ink,1.6);
+ cord(-21,-379,-222,-125,24,2.5);cord(-21,-377,242,-102,17,2);
+ cord(-21,-388,202,-259,35,1.3);
+ cord(-148,-318,-20,-370,13,2);cord(-20,-370,103,-337,4,2);
+ cord(130,-211,205,-260,9,1.6);cord(205,-260,251,-234,5,1.5);
+ cord(-153,-317,-186,-82,23,1.5);cord(110,-337,201,-65,18,1.8);
+ cord(203,-260,240,-107,5,1.6);cord(258,-239,242,-108,7);
+ cord(-149,-317,-223,-120,6);cord(-150,-319,103,-336,68);
+ for(let j=0;j<6;j++)cord(-21,-344,-114+19*j,-45,1,1.8);
+ for(let j=1;j<35;j++){
+   let k=j/35;line(-21-93*k,-344+299*k,-21-13*k,-344+299*k,rope,1.23)
+ }
+ // Stern awning and wheat sacks.
+ for(let j=0;j<4;j++)timber(-188+j*22,-112,-188+j*22,-55,2.3);
+ shape('M-204 -117 Q-162 -140 -129 -113L-114 -101L-200 -110Z','#a73621',ink,1.8);
+ shape('M-205 -117Q-181 -125 -157 -123L-179 -110Z','#e76826');line(-202,-110,-114,-101,gold,3);
+ for(let j=0;j<loads;j++)bundle(33+(j%5)*18,-55-Math.floor(j/5)*13,.96,j*.36%1-.5);
+ if(people)for(let j=0;j<10;j++){
+   let x=[-177,-153,-119,-86,-57,6,56,108,143,167][j],y=-48-(x/33)**2;
+   sailor(x,y,j%3===2?1.13:.95,j,j%4===1)
+ }
+ hull(false);
+ sail(true,tilt,main);
+ sail(false,0,fore);
+ for(let j=0;j<3;j++){
+   cord(-20+j*4,-338,-98+j*18,-46,4,1.25,'#392327af');
+   cord(107,-332,102+j*17,-56,4,1.2,'#50342aa3')
+ }
+ for(let j=0;j<3;j++){oval(-98+j*18,-46,3.8,5,'#9b5935',ink,2)}
+ for(let j=0;j<ties;j++){
+   let x=-83+64*j;
+   for(let k=0;k<2;k++)cord(x+k*4,-62,x+8+k*4,32,0,4,'#391e19');
+   for(let k=0;k<2;k++)cord(x+k*4,-62,x+8+k*4,32,0,2,'#e5b273')
+ }
+ // Paired quarter rudders.
+ for(let i=0;i<2;i++){
+   place(-166+32*i,-57+9*i,1,oars&(1<<i)?.57+i*.06:.86);
+   timber(0,-40,0,76,5.3);
+   shape('M0 10Q-13 16 -13 74L-7 92L6 83L6 22Z','#8b4526',ink,3);
+   line(-8,38,-9,74,gold,2);line(2,-8,6,-2,'#eec073',5);
+   for(let j=0;j<4;j++)line(-6,-4+j*3,6,-4+j*3,'#e3a453',1.6);pop()
+ }
+ if(weather!=='clear'&&weather!=='sunset'){
+   C.save();C.globalCompositeOperation='source-atop';
+   box(-300,-430,600,550,weather==='night'?'#0d2345ae':weather==='dawn'||weather==='shore'?'#23415537':'#12283e73');pop()
+ }
+}
+function vesselState(){
+ const n=home?-1:S.scene, id=home?'':step().id;
+ let fore=n<2?1:0;
+ if(n===6&&id==='foresail')fore=S.count/3;
+ if(n===6&&atLeast('aim'))fore=1;
+ return {wreck:n===6&&atLeast('strike'),main:n<2?1:0,fore,tilt:n===0?8*S.dir:0,
+  loads:n<2?10:n===2&&!atLeast('tackle')?10-(id==='cargo'?S.count:0):n<5?6:n===5&&!atLeast('lighter')?6-(id==='grain'?S.count:0):0,
+  ties:n<2?0:n===2&&!atLeast('secured')?id==='bind'?Math.floor(S.count/2):0:3,people:n!==3&&n<6||n===6&&!atLeast('strike'),oars:n!==6||atLeast('foresail')?3:id==='rudders'?S.mask:0};
+}
+function splash(x,y,size,t,side){
+ if(reduced)return;
+ let r=rng(513);
+ for(let j=0;j<(weather==='gale'?[81,50,28]:[34,22,13])[detail];j++){
+   const f=(r()+t*(.54+.26*r()))%1,b=r(),u=r();
+   let dx=size*(f*(.46+u)*side+b-.5),dy=size*(4*f*(1-f)*u*u);
+   C.globalAlpha=(1-f)*.88;
+   oval(x+dx,y-dy,size*(.015+.046*b),size*(.016+.023*u),P.foam[1])
+ }C.globalAlpha=1;
+}
+function drawVessel(t){
+ const state=vesselState(),u=shipSize,key=JSON.stringify(state)+weather+u;
+ if(key!==shipCacheKey){
+   shipCacheKey=key;let scale=Math.max(.7,Math.min(3,u*D*1.08));
+   C=surface(shipCache,600,532,scale);C.translate(300,420);buildVessel(state);C=ctx
+ }
+ let x=shipX;
+ const l=waveY(x-u*141,t),r=waveY(x+u*147,t);
+ let y=state.wreck?water-6*u:water+(l+r)*.25+waveY(x,t)*.5+u*3;
+ let angle=state.wreck?.112:clamp(Math.atan2(r-l,288*u)*.78,-.21,.21)-.028;
+ if(weather==='gale'&&!reduced){
+   angle=clamp(Math.atan2(r-l,288*u),-.345,.345)-.015;
+   y=water+(l+r)*.18+waveY(x,t)*.64;
+ }
+ if(!home&&step().id==='steer'&&!reduced)angle+=S.dir*.046*Math.exp(-tick*1.5);
+ if(!state.wreck&&!home)y+=(100-S.hull)*u*.086;
+ if(!home&&['anchor','fast','escape','stay','release','cutLoose','bay','unmoor'].includes(step().id)||!home&&S.scene===5){
+  let held=step().id==='anchor'?S.count:4;
+  for(let j=0;j<held;j++)if(step().id!=='unmoor'||!(S.mask&1<<j))line(x-201*u,y-64*u,x-(210+j*29)*u,y+107*u,'#dcb784',2.6*u)
+ }
+ place(x,y,u,angle);
+ C.drawImage(shipCache,-300,-420,600,532);
+ if(!state.wreck){
+   let flap=sin(t*1.86)*6;
+   shape('M-25 -384 Q-47 '+(-394+flap)+' -77 -380 Q-103 '+(-369-flap)+' -122 -380 L-100 -363 L-120 -347 Q-92 -344 -72 -355 Q-46 '+(-373+flap)+' -25 -361 Z',weather==='night'?'#823833':'#c8371e',darkWood,1.3);
+   shape('M-26 -379 Q-45 '+(-390+flap)+' -74 -378 Q-103 '+(-365-flap)+' -115 -374 Q-97 -360 -72 -373 Q-49 '+(-382+flap)+' -26 -376','#fc8b39');
+   line(-21,-387,-21,-362,ink,2)
+ }
+ pop();
+ if(!home&&((S.scene===2&&['gale','driven','steer','haul'].includes(step().id))||(S.scene===4&&['escape','stay','release','cutLoose'].includes(step().id)))){
+   let k=step().id==='haul'?S.count/5:0,loose=step().id==='cutLoose',bx=x-u*(300-k*114+(loose?66:0)),by=water+waveY(bx,t)-k*89*u;
+   if(!loose)for(let j=0;j<2;j++)if(step().id!=='release'||!(S.mask&1<<j))cord(bx+u*(j*65-34),by-12*u,x-209*u,y-78*u,14*u,2*u,'#daa465');
+   place(bx,by,u,angle*.6);shape('M-48 -20Q0 -9 45 -20Q40 6 22 8H-24Q-40 3 -48 -20','#9c4f2f',ink,2);cord(-48,-20,45,-20,7,3,gold);pop()
+ }
+ if(!state.wreck){
+   for(let j of [1,-1]){
+     let tx=x+u*(j>0?202:-187),ty=water+waveY(tx,t);
+     splash(tx,ty+3,u*((j===1?25:17)+storm*(weather==='gale'?68:33)),t,j)
+   }
+ }
+ if(!home&&S.scene===6&&state.wreck){
+   for(let i=0;i<7;i++){
+    let ax=x-(34+i*22)*u,ay=water+waveY(ax,t);
+    place(ax,ay,u,sin(t*.87+i*3)*.27);timber(-19,-4,18,-10,9);pop()
+   }
+ }
+}
+
+/* Faces are constructed from ink contours. The only person visible in the
+   telling of 27:23–24 is Paul. No supernatural figure or voice is used. */
+function portrait(n,draw){
+ const paul=n===0,cap=n===1,skin=cap?'#b8734d':n===2?'#c58a5a':'#ca8855',hair=paul?'#493430':cap?'#2b2830':'#382726',cloth=['#b75b2e','#216171','#723538','#893429'][n];
+ draw('M15 242 L24 169Q26 154 69 138L88 118 130 118 145 137Q188 143 198 174L213 248Z',cloth,'#2a2630',3);
+ draw('M82 122L92 92L134 102L136 139L118 171L80 144Z','#964b32','#312831',2);
+ draw('M78 126Q105 149 130 143L142 132L160 143L111 240H70L53 153Z','#ead0a1','#502f2c',2);
+ draw('M32 243L49 154L79 124Q88 160 147 177Q117 191 93 242Z',cloth);
+ draw('M64 129Q65 149 125 177Q86 173 54 155L72 173L37 245H11L23 166Q24 147 64 129','#000f253f');
+ draw('M78 128Q88 159 144 176Q109 196 101 242L115 245Q129 195 163 175Q113 165 80 122Z','#efa446');
+ draw('M131 138L146 130Q171 145 187 151Q150 159 133 197L118 244H91Q98 186 125 166Z','#172f3b','#222634',2);
+ draw('M192 156Q137 175 119 245H207L198 178Z',cloth);
+ draw('M189 157Q157 163 130 225Q155 183 190 175M132 192Q135 170 161 150Q143 158 132 192','#f1b56b');
+ draw('M32 168L50 153L32 230ZM76 178Q92 198 119 189Q92 195 76 178M188 187L192 236H167Z','#231f2f69');
+ draw('M72 90Q52 44 77 27Q106 4 137 25Q153 32 151 68L158 85L150 89L146 117Q146 130 123 133L97 125L79 102Z',skin,'#2a2125',2.5);
+ draw('M106 22Q146 17 147 59L138 54L122 55L100 46L93 72L77 67Q66 34 106 22','#ebac6b');
+ draw('M150 61L157 85L145 85Z','#efae70');
+ draw('M120 64L135 69L129 78L112 84L115 73Z','#ae5a36');
+ draw('M114 58Q128 51 140 59L142 62L132 59L112 63Z',hair);
+ draw('M121 67Q130 61 138 66L132 69L123 69Z','#241e23');
+ draw('M120 68L128 67L129 69L123 70Z','#fde1a8');
+ draw('M136 85Q140 89 151 87L147 90L139 91Z','#653529');
+ draw('M70 69Q59 64 62 80Q66 97 83 92L89 100L91 84Z',skin,'#422b29',2);
+ draw('M68 76Q69 68 77 80L74 82L77 89L70 85Z','#8f4431');
+ if(paul){
+  draw('M75 73Q57 68 59 51Q61 30 89 22L82 35Q95 28 101 38L90 40L95 45Q93 51 83 51Q91 57 85 65L91 82L85 91Z',hair,'#32272a',1.7);
+  draw('M62 57Q66 36 80 34L72 45L88 40L73 52L85 48L77 63Z','#9b8170')
+ }else{
+  draw('M61 73Q48 64 56 44Q48 30 72 25Q73 10 93 14Q106 0 117 16Q136 8 139 22Q160 25 150 44L133 39L123 46L108 40L95 53L84 54L83 86L76 67Z',hair,'#2a2327',2);
+  draw('M67 51L73 35L95 29L83 35L105 32L82 46Z','#97715a');
+  if(cap){draw('M57 53L54 29Q97 -6 133 14L151 36L151 43Q108 29 57 53Z','#bb4e26','#361f24',3);draw('M56 40Q128 16 148 35Q110 23 56 45Z','#e6a15c')}
+ }
+ if(n!==3){
+   draw('M81 77L91 72Q94 91 107 93L123 89L136 98L145 99L149 94Q153 107 149 122L143 120L144 '+(paul?'141':'129')+'L134 133L126 '+(paul?'148':'138')+'L99 132L88 124L88 110L82 113Z',hair,'#2d2328',1.5);
+   draw('M112 95Q129 85 140 90L151 94L151 99L134 95L113 102Z',hair);
+   draw('M132 102L147 102L144 104L138 105Z','#d57b56');
+   draw('M90 84L95 100L100 110L99 101L113 128L100 119L91 110M136 111L140 132L130 123L129 136L120 121L122 131L111 115L125 124L122 111Z',paul?'#a28776':'#795346')
+ }else{
+  draw('M132 100L149 98L144 102L135 102Z','#70352a');
+  draw('M52 55Q39 0 107 5Q152 5 157 41L64 60Z','#b48950','#38252b',2);
+  draw('M53 44L125 28L164 38L154 48L126 42L52 55Z','#ffce70','#472826',1.8);
+  draw('M66 56L97 46L95 111L80 116L64 83Z','#ac7841','#46292a',2);
+  draw('M72 59L88 55L90 101L83 92Z','#eab561')
+ }
+}
+function portraitIcon(n){
+ let p='';
+ portrait(n,(d,f,s,w)=>{p+='<path d="'+d+'" fill="'+f+'" stroke="'+(s||'none')+'" stroke-width="'+(w||1)+'"/>'});
+ return '<svg viewBox="25 0 160 160" aria-hidden="true" style="border-radius:50%;background:#f0c58b">'+p+'</svg>'
+}
+function character(){
+ const id=step().id;
+ if(S.scene===3&&id!=='quiet'||id==='stay'||id==='thanks')return 0;
+ if(id==='council')return S.person;
+ if(id==='chose')return 3;
+ return -1
+}
+function deck(n,t){
+ const h=viewH,offset=W<881?102:70,u=Math.max(.3,Math.min((h-offset+8)/225,W/264));
+ place(W/2,h+14,1,reduced?0:sin(t*.46)*.015);
+ for(let s of [-1,1]){
+   place(W*.24*s,0);C.scale(s,1);
+   timber(-28,-h*1.2,45,-24,10*u);
+   for(let j=0;j<3;j++)cord(-73-j*19,-h*1.12,44-j*30,0,14,3*u,'#37262b');
+   for(let j=1;j<10;j++)line(-65+j*10,-h+j*h*.11,-144+j*12,-h+j*h*.11,rope,2*u);
+   pop()
+ }
+ box(-W,-h*.13,W*2,H+90,linear(0,-h*.13,0,H-h,'#492e2e','#331f26','#181925'));
+ for(let j=0;j<11;j++){
+   let y=-h*.10+j*j*7;
+   line(-W,y,W,y,'#271f28',4);line(-W,y+2,W,y+2,'#654636',1.4)
+ }
+ for(let i=-W;i<W;i+=55*u)timber(i,-h*.22,i,-h*.09,5*u);
+ timber(-W,-h*.21,W,-h*.21,12*u);timber(-W,-h*.13,W,-h*.13,6*u);
+ pop();
+ place(W/2-u*110,h-u*232,u);portrait(n,shape);pop()
+}
+function drawShore(t){
+ const n=S.scene,id=step().id,h=viewH,u=Math.min(W/380,h/378);
+ if(n!==7){
+  if(n!==6)return;
+  let y=water-22*u;
+  if(atLeast('strike')){
+   const shoreX=f=>W*(.71+.29*Math.exp(-4.2*f)+.013*sin(16*f)+.005*sin(51*f));
+   const start=y-35*u,sand=[],r=rng(492);
+   for(let j=0;j<=90;j++){let f=j/90;sand.push(shoreX(f),start+f*(H-start))}
+   poly([...sand,W+40,H+30,W+40,start],linear(0,start,0,H,'#f4cd8a','#b57b52','#664535'));
+   poly(sand,null,'#cce4c5',7*u);poly(sand,null,'#ffebbf',3*u);
+   for(let j=0;j<200;j++){
+    let f=r(),w=shoreX(f),py=start+f*(H-start);
+    oval(w+(W-w)*r(),py,(1+r()*5)*u,(.3+r()*1.55)*u,j%2?'#6c482e65':'#ffe3a073');
+    if(j%4===0)oval(w-8*u,py,(1+r()*6)*u,1.5*u,'#fff1caaf')
+   }
+   if(id==='rescue'||id==='saved'){
+     if(id==='rescue'){
+       let prog=(S.count%3+.18+crossing()*.79)/3,px=W*(.41+.34*prog),board=S.count>=9;
+       for(let i=0;i<3;i++){
+        let x=px+(i-1)*31*u,y0=water+(h-water)*(.45+(i%2)*.24+(S.lane>=0?(S.lane-1)*.10:0))+sin(i+t*.9)*4*u;
+        place(x,y0,u);
+        if(board)timber(-17,2,21,1,6);
+        oval(0,-8,5,6,'#bd7649','#391f24',1.4);
+        oval(-1,-12,5,3,'#3c2422');
+        line(-6,0,5,-1,i===0?'#efa644':'#cc6944',5);
+        line(2,-1,12,-3,'#dfa274',3);
+        cord(-14,1,14,3,3,3,'#caede1');pop()
+       }
+     }
+     for(let i=0;i<(id==='saved'?6:Math.floor(S.count/3));i++)sailor(W*(.85+.05*(i%3)),water+(h-water)*(.27+.32*Math.floor(i/3))+(i%2)*5*u,u*.91,i)
+   }
+  }
+  return
+ }
+ const y=h*.835,cx=W*.5;
+ shape(`M-6 ${h*.58} Q${W*.45} ${h*.81} ${W+6} ${h*.63}V${H+10}H-6Z`,'#624747','#ffda9d',2*u);
+ box(0,h*.715,W,H,linear(0,h*.715,0,h*1.46,'#624747','#382d33','#17212a'));
+ let r=rng(382);
+ for(let j=0;j<170;j++){
+   let py=r()*(H-h*.7)+h*.7;oval(r()*W,py,3+r()*9*u,1+r()*3*u,['#352833','#a47654','#504046'][j%3])
+ }
+ const lit=atLeast('warm'),stepN=id==='fire'?S.count:lit?3:0;
+ place(cx,y,u);
+ if(lit){const g=radial(0,-20,156,'#ffb442d9','#ff761253','#ff952400');oval(0,-20,156,156,g)}
+ let seated=id==='warm'?S.mask:atLeast('together')?15:0;
+ for(let i of [6,0,1,2,3,4,5]){
+   if(i>=3&&!(seated&(1<<[3,0,2,1][i-3])))continue;
+   let x=[-101,96,-145,142,-57,54,-35][i],v=[-25,-23,-4,4,15,17,-39][i];
+   place(x,v,1);C.scale(x<0?1:-1,1);
+   let color=['#a84124','#176273','#995c36','#a15e37','#19525d','#8c3828','#634845'][i];
+   let size=[1,.94,.89,1.06,.93,.85,.86][i];C.scale(size,size);
+   oval(0,1,22,4,'#150f1d5c');
+   line(-6,-22,-9,0,'#241c27',6);line(5,-23,10,0,'#241c27',6);
+   shape('M-5 -68Q-20 -64 -23 -12Q-4 -8 16 -16L14 -58Z',color,'#28222c',1.8);
+   oval(0,-73,10,13,'#cf875b','#352125',1.7);
+   shape('M-13 -51Q-23 -89 3 -88Q13 -84 12 -77L4 -80Q-4 -77 1 -61Z',i%2?'#dbb582':'#332528');
+   shape('M-18 -54L-8 -57L-14 -16L-22 -14Z','#281b2b45');
+   line(5,-77,8,-77,'#32232a',1.6);line(10,-74,12,-71,'#cf875b',2);
+   line(-3,-56,9,-41,'#e0aa79',5);line(9,-41,20,-43,'#e0aa79',5);
+   shape('M-11 -65L1 -62L9 -47L-11 -39Z',color);
+   if(lit){line(7,-61,13,-48,'#f4af6a',1.8);line(14,-35,15,-16,'#f4af6a',1.8)}
+   pop()
+ }
+ if(stepN>0)for(let i=0;i<18;i++)line(0,4,(r()-.5)*74,r()*-18,'#efb35e',1.8);
+ if(stepN>1)for(let i=0;i<12;i++)line(-34,r()*10,31,r()*-13,'#4d2623',3.8);
+ if(stepN>2){
+  timber(-38,-8,28,9,9);timber(-27,7,32,-11,10);
+  if(lit){
+   let m=sin(t*1.55)*5;
+   shape('M-19 -5 Q-38 -26 -20 -57 Q-19 -38 -10 -40 Q-17 -67 '+m+' -81 Q1 -53 17 -42 L20 -60 Q35 -26 19 -7 Q5 2 -19 -5','#f2611c');
+   shape('M-13 -4 Q-27 -18 -13 -38 L-7 -27 Q0 -40 6 -61 Q5 -36 16 -24 Q20 -3 6 -2Z','#ffb526');
+   shape('M-6 -4 Q-16 -12 2 -39 Q0 -24 10 -17 Q14 -1 -6 -4','#fff098')
+  }
+ }
+ for(let j=0;j<10;j++)oval(48*cos(j*.63),sin(j*.63)*8+7,8,4,j%3?'#38272b':'#975d43');
+ pop()
+}
+function fling(){
+ if(!fx||reduced)return;
+ const f=fx.age,u=shipSize;
+ place(shipX+(fx.side||1)*u*(112+f*184),water-u*(65+310*f*(1-f)-85*f),u,f*5);
+ if(fx.id==='cargo'){box(-13,-14,27,28,'#ae5d27');for(let i of [-12,12]){line(-13,i,13,i,gold,3);line(i,-12,i,12,gold,3)}line(-13,-12,13,12,ink,3)}
+ else if(fx.id==='grain'){bundle(0,0,1.5);for(let i=0;i<10;i++)oval(-12+sin(i)*13,-15-i*5,1,3,gold)}
+ else for(let j=0;j<4;j++)oval(j,0,12,21,null,'#c78747',2.5,.35*j);
+ pop()
+}
+function paint(t){
+ distantSea(t);birds(t);
+ let person=home?-1:character();
+ if(home||person<0&&S.scene!==7)drawVessel(t);
+ if(!home)fling();
+ foreground(t);
+ if(person>=0)deck(person,t);
+ if(!home)drawShore(t);
+ rain(t);
+}
+
+
+/* Scene order, reading cues and checkpoint state. Each entry is either a full
+   verse number or a playable / narrative step. All timing uses visible time. */
+const routes = [
+ ['embark','tack1','tack2','landfall','tack3','fair'],
+ ['counsel','council','winter','vote','chose','wind'],
+ ['gale','driven','steer','haul','boat','bind','secured','cargo','cargoDone','tackle','gear','adrift'],
+ ['rise','promise','report','report2','courage','island','quiet'],
+ ['midnight','deep','shoal','soundings','anchor','fast','escape','stay','release','cutLoose'],
+ ['daybreak','food','thanks','share','ate','count','grain','lighter','beforeBeach'],
+ ['bay','unmoor','rudders','foresail','sail','aim','strike','plan','spared','rescue','saved'],
+ ['malta','rain','fire','warm','together','finish']
+];
+const readings={embark:6,landfall:7,fair:8,counsel:9,winter:12,chose:11,wind:13,gale:14,driven:15,boat:16,secured:17,cargoDone:18,gear:19,adrift:20,rise:21,promise:22,report:23,report2:24,courage:25,island:26,midnight:27,soundings:28,fast:29,escape:30,stay:31,cutLoose:32,daybreak:33,food:34,thanks:35,ate:36,count:37,lighter:38,bay:39,sail:40,strike:41,plan:42,spared:43,saved:44,malta:45,rain:46};
+const breaks=[1,9,14,21,27,33,39,45,47];
+const reference=n=>n>44?'28:'+(n-44):'27:'+n;
+const range=n=>reference(breaks[n])+'–'+(n===7?2:breaks[n+1]-1);
+const lengths={haul:5,bind:6,cargo:4,tackle:3,anchor:4,release:2,grain:6,unmoor:4,rudders:2,foresail:3,rescue:18,steer:6,aim:7};
+const timedSteps={haul:'haulBtn',anchor:'dropAnchor',foresail:'hoist'};
+const phases=['left','straight','right'],roles=['paul','pilot','owner'];
+const waveDirs=[-1,1,0,1,-1,0],currents=[1,-1,-1,1,-1,1,1];
+const media=matchMedia('(prefers-reduced-motion: reduce)'),storageKey='voyage27-v1';
+const asked=(()=>{const l=new URLSearchParams(location.search).get('l');let k=null;try{k=localStorage.getItem('site-lang')}catch{}
+ return ['uk','en'].includes(l)?l:['uk','en'].includes(k)?k:null})();
+let lang=asked||(/^en\b/i.test(navigator.language)?'en':'uk'),home=true,started=false,sound=false,calm=false,reduced=media.matches;
+let S,slots=[],passed=[],storage=true,modal='',origin=null,dialogStack=[],tick=0,feedback='',fx=null;
+const step=()=>({id:routes[S.scene][S.index]});
+const isTack=id=>['tack1','tack2','tack3'].includes(id);
+const atLeast=id=>S.index>=routes[S.scene].indexOf(id);
+const fresh=()=>({count:0,mask:0,person:-1,choice:-1,dir:0,position:.5,dist:0,stalled:0,miss:0,started:false,off:false,history:[],pour:0,lane:-1});
+function initial(n=0,previous=null){
+ let stats=previous?{hull:previous.hull,crew:previous.crew,cargo:previous.cargo}:{hull:100,crew:100,cargo:0};
+ return {scene:n,index:0,leg:0,...stats,...fresh()}
+}
+function loadGame(){
+ S=initial();
+ try{
+  const file=JSON.parse(localStorage.getItem(storageKey));
+  if(!file||!Array.isArray(file.slots)||!file.slots.length)return;
+  if(!file.slots.every((s,i)=>s.scene===i&&routes[i]?.[s.index]&&s.hull>=0&&s.crew>=0&&Number.isInteger(s.count)&&Array.isArray(s.history)))return;
+  if(!file.slots[file.last])return;
+  slots=file.slots;
+  // Preserve the route indices, cargo tally and every completed rescue stroke from draft 1.
+  for(const slot of slots){
+    slot.pour=clamp(Number(slot.pour)||0,0,.999);
+    slot.lane=-1;
+    if(routes[slot.scene][slot.index]==='rescue')slot.started=false
+  }
+  S=slots[file.last];passed=file.passed||[];started=true;calm=!!file.calm;reduced=media.matches||calm;
+  if(!asked&&['uk','en'].includes(file.language))lang=file.language;
+ }catch{storage=false}
+}
+function save(){
+ if(!started||!storage)return;
+ try{localStorage.setItem(storageKey,JSON.stringify({slots,passed,last:S.scene,language:lang,calm}))}
+ catch{storage=false}
+}
+function enter(n,restart=false,previous=null){
+ started=true;home=false;
+ if(!slots[n]||restart)slots[n]=initial(n,previous||slots[n-1]);
+ S=slots[n];tick=0;feedback='';fx=null;
+ // Resume sailing from rest, so an interruption cannot cause damage.
+ if(isTack(step().id))S.dir=0;
+ if(['steer','rescue'].includes(step().id)){S.started=false;S.lane=-1}
+ save();render(true)
+}
+function advance(){
+ if(step().id==='adrift')S.crew=22;
+ const id=step().id;
+ if(S.index===routes[S.scene].length-1){
+  passed[S.scene]=true;
+  if(S.scene<7)enter(S.scene+1,!!passed[S.scene+1],S);
+  return
+ }
+ if(id==='gear')S.crew=Math.min(S.crew,28);
+ if(id==='council'&&S.mask!==7)return;
+ const vote=S.choice;
+ S.index++;Object.assign(S,fresh());feedback='';tick=0;
+ const next=step().id;
+ if(next==='chose')S.choice=vote;
+ if(isTack(next))S.leg=Number(next.at(-1))-1;
+ if(next==='finish')passed[7]=true;
+ save();render(true)
+}
+function hurt(amount){
+ S.hull=Math.max(12,S.hull-amount)
+}
+function note(text){$('announce').textContent=text}
+function refresh(focusAction){
+ renderBody();layoutArt();save();
+ if(focusAction)focusButton(focusAction);
+}
+function moveTack(dir){
+ if(S.stalled===dir){note(tr(dir<0?'turnSea':'turnLand'));return}
+ if(S.dir!==dir){S.history.push([S.dist,S.position]);if(S.history.length>90)S.history.shift();effect('rope')}
+ S.dir=dir;S.stalled=0;S.started=true;save();updateInstruments()
+}
+function channel(f){
+ return .5+.073*sin(PI*2*f+S.leg*1.3)+.034*sin(f*11+S.leg)
+}
+function sailStep(dt){
+ if(!S.dir)return;
+ let old=S.dist;
+ S.dist+=dt*(S.off?.040:.070);
+ S.position+=S.dir*dt*.175;
+ const diff=S.position-channel(S.dist),off=Math.abs(diff)>.217;
+ if(off&&!S.off){hurt(2);note(tr('rough'));effect('wood')}
+ S.off=off;
+ if(!S.off&&S.dir*diff>.128&&S.dir*(diff-S.dir*.175*dt)<=.128)note(tr(S.dir===1?'turnLand':'turnSea'));
+ if(Math.abs(diff)>.318){
+   S.stalled=S.dir;S.dir=0;S.position=channel(S.dist)+S.stalled*.318;save();note(tr(S.stalled===-1?'turnSea':'turnLand'))
+ }
+ if(Math.floor(old*4)!==Math.floor(S.dist*4))save();
+ if(S.dist>=1){advance();return}
+ updateInstruments()
+}
+function waveTurn(dir){
+ let correct=dir===waveDirs[S.count];
+ if(!correct){hurt(4);effect('wood')}else effect('water');
+ if(dir!==null)S.dir=dir;
+ feedback=correct?'steady':'hit';S.count++;S.started=true;tick=0;
+ note(tr(feedback));
+ if(S.count>=lengths.steer){advance();return}
+ refresh(dir===null?null:'dir'+dir)
+}
+function beachTurn(dir){
+ const drift=currents[S.count]||0;
+ S.position=clamp(S.position+(dir+drift)*.135,.095,.905);
+ S.dir=dir;
+ if(S.count<7)S.count++;
+ effect('water');
+ if(S.count>=7&&Math.abs(S.position-.5)<.122){advance();return}
+ refresh('dir'+dir);
+ note(tr(S.count<7?'current':'align')+(S.count<7?' '+tr(phases[currents[S.count]+1]):''))
+}
+function manual(){return reduced||S.miss>=2}
+function gauge(){
+ const target=.5+.085*sin(S.count*1.4+S.scene);
+ const ptr=manual()?target:.5-.475*cos(tick*1.95);
+ return {target,ptr,fit:Math.abs(ptr-target)<=.197};
+}
+function timingAction(id){
+ if(!gauge().fit){
+   S.miss++;if(id==='anchor'||id==='haul')hurt(2);
+   feedback=S.miss>=2?'helpGiven':'missed';effect('rope');note(tr(feedback));refresh('work');return
+ }
+ feedback='';S.count++;S.miss=0;tick=0;
+ effect('rope');
+ if(S.count>=lengths[id]){advance();return}
+ refresh('work')
+}
+/* The crew heaves a load over the low rail. A late throw still clears it. */
+const isLoad=id=>id==='cargo'||id==='tackle';
+let loadDrag=null,holding=null;
+function lean(){
+ const first=(S.count+(step().id==='cargo'?0:1))%2?-1:1;
+ return first*(reduced?1:cos(tick*Math.PI/3.6))
+}
+function castLoad(side){
+ const timely=side*lean()>=-.08;
+ if(timely)S.cargo++;
+ feedback=timely?'onTime':'late';note(tr(feedback));
+ const id=step().id;S.count++;tick=0;
+ fx={id,age:0,side};loadDrag=null;effect('water');
+ dirty=true;if(S.count>=lengths[id])advance();else refresh(side>0?'castR':'castL')
+}
+function drawLoad(){
+ const v=lean(),dir=v>=0?1:-1;
+ $('deckSlope').setAttribute('transform','rotate('+(v*7)+' 160 55)');
+ const x=loadDrag?loadDrag.dx:10*v;
+ $('looseLoad').setAttribute('transform','translate('+x+' 0)');
+ const label=tr(dir===1?'right':'left');
+ if($('lowRail').textContent!==label){
+   $('lowRail').textContent=label;
+   $('railArrow').setAttribute('transform',dir===1?'translate(213 35)':'translate(107 35) scale(-1 1)')
+ }
+}
+function spill(amount){
+ if(home||modal||step().id!=='grain')return;
+ dirty=true;S.pour=clamp(S.pour+amount);
+ if(S.pour>=.999){
+   holding=null;S.count++;S.pour=0;tick=0;effect('water');
+   note(counter(S.count,6));
+   if(S.count===6){advance();return}
+   refresh('pour')
+ }else drawGrain()
+}
+function drawGrain(){
+ const a=S.pour;
+ $('grainSack').setAttribute('transform','rotate('+(a*67)+' 115 48)');
+ $('pourAmount').textContent=Math.round(100*a)+'%';
+ $('grainFlow').style.opacity=a>0&&holding?'1':'0';
+ $('grainFlow').setAttribute('stroke-dashoffset',String(-tick*42));
+ $('grainFill').setAttribute('transform','translate(0 '+(a*52)+')')
+}
+function endPour(){
+ if(!holding)return;
+ const h=holding;holding=null;
+ if(h.id===S.count&&step().id==='grain'&&!home&&!modal){
+   if(S.pour-h.from<.25)spill(.25-(S.pour-h.from));
+   if(step().id==='grain')drawGrain();
+   save()
+ }
+}
+function startPour(token){
+ if(modal||home||step().id!=='grain'||holding)return;
+ if(reduced){spill(1);return}
+ holding={id:S.count,from:S.pour,token}
+}
+function releaseHands(){
+ const drag=loadDrag,held=holding;
+ holding=null;loadDrag=null;
+ if(!home&&drag&&isLoad(step().id))drawLoad();
+ if(!home&&held&&step().id==='grain')drawGrain()
+}
+document.addEventListener('pointerdown',e=>{
+ if(modal||home||e.button!==0||!e.isPrimary)return;
+ const load=e.target.closest('#loadDeck');
+ if(load&&isLoad(step().id)){
+   load.setPointerCapture(e.pointerId);
+   loadDrag={token:e.pointerId,x:e.clientX,scale:320/load.getBoundingClientRect().width,dx:0}
+ }
+ const pour=e.target.closest('[data-act="pour"]');
+ if(pour){
+   e.preventDefault();pour.setPointerCapture(e.pointerId);startPour(e.pointerId)
+ }
+});
+document.addEventListener('pointermove',e=>{
+ if(loadDrag?.token===e.pointerId){
+  loadDrag.dx=clamp((e.clientX-loadDrag.x)*loadDrag.scale,-127,127);drawLoad()
+ }
+});
+document.addEventListener('pointerup',e=>{
+ if(loadDrag?.token===e.pointerId){
+   const dx=loadDrag.dx;loadDrag=null;
+   if(Math.abs(dx)>48)castLoad(Math.sign(dx));else drawLoad();
+   dirty=true
+ }
+ if(holding?.token===e.pointerId)endPour();
+});
+document.addEventListener('pointercancel',releaseHands);
+window.addEventListener('blur',releaseHands);
+document.addEventListener('keyup',e=>{
+ if(holding?.token===e.key){e.preventDefault();endPour()}
+});
+/* Six groups of 46. A group must clear three successive wave fronts.
+   Each passage is visible for four seconds. Nobody is removed on a miss. */
+const channels=[0,2,1, 2,1,0, 1,0,2, 0,1,2, 2,0,1, 1,2,0];
+const laneKey=i=>['left','mid','right'][i];
+function crossing(){return S.started&&!manual()?clamp(tick/4):0}
+function guide(lane){
+ S.lane=lane;
+ if(manual()){resolveWave();return}
+ if(!S.started){S.started=true;tick=0;feedback=''}
+ drawCrossing();save()
+}
+function resolveWave(){
+ const hit=S.lane===channels[S.count],focus='lane'+S.lane;
+ tick=0;
+ if(!hit){
+   S.count-=S.count%3;S.miss++;S.started=false;feedback='gapWait';note(tr('gapWait'))
+ }else{
+   S.count++;effect('water');feedback='';
+   if(S.count===18){advance();return}
+   if(S.count%3===0){
+     S.miss=0;S.started=false;note(tr('ashore')+' '+S.count/3*46)
+   }else note(tr('gap')+' '+tr(laneKey(channels[S.count])))
+ }
+ S.lane=-1;dirty=true;refresh(focus)
+}
+function drawCrossing(){
+ const f=crossing(),lane=S.lane;
+ $('foamWall').setAttribute('transform','translate(0 '+(f*49)+')');
+ $('groupMark').setAttribute('transform','translate('+((lane>=0?lane:1)*100+50)+' 73)');
+ $('groupMark').setAttribute('opacity',lane===-1?'.68':'1');
+ const signal=feedback==='gapWait'?'gapWait':manual()?'gapFree':S.started?'gapHint':'gapStart';
+ if($('gapHint').textContent!==tr(signal))$('gapHint').textContent=tr(signal);
+ for(let i=0;i<3;i++){
+  const button=$('lane'+i),selected=i===lane;
+  if(button.getAttribute('aria-pressed')!==String(selected)){
+    button.setAttribute('aria-pressed',selected);
+    button.classList.toggle('selected',selected);button.querySelector('span').hidden=!selected
+  }
+ }
+}
+
+function useTask(action){
+ const id=step().id,idx=+action.slice(4);
+ if(id==='rescue'&&action.startsWith('lane')){guide(idx);return}
+ if(isLoad(id)&&(action==='castL'||action==='castR')){castLoad(action==='castR'?1:-1);return}
+ if(id==='grain'&&action==='pour'){spill(reduced?1:.25);save();return}
+ if(action==='next'){advance();return}
+ if(action==='toward'||action==='seaward'){moveTack(action==='toward'?-1:1);return}
+ if(action.startsWith('dir')){
+   if(id==='steer')waveTurn(+action.slice(3));else if(id==='aim')beachTurn(+action.slice(3));return
+ }
+ if(id==='council'){
+   if(action==='return'){let old=S.person;S.person=-1;refresh(S.mask===7?'next':'pick'+((old+1)%3));return}
+   if(action.startsWith('pick')){S.person=idx;S.mask|=1<<idx;refresh('return');note(tr(roles[idx]));return}
+ }
+ if(id==='vote'){S.choice=idx;advance();return}
+ if(id in timedSteps&&action==='work'){timingAction(id);return}
+ if(id==='deep'||id==='shoal'){
+   if(action==='lower'){S.count++;effect('water');refresh(S.count===(id==='deep'?4:3)?'next':'lower');note(tr('fathoms',S.count*5))}
+   return
+ }
+ if(id==='share'){
+   if(action==='bread'&&S.person>=0){
+    S.mask|=1<<S.person;S.person=-1;S.count++;S.crew=22+13*S.count;effect('wood');
+    if(S.count===6){advance();return}
+    refresh('pick'+[0,1,2,3,4,5].find(i=>!(S.mask&1<<i)));note(tr('fed')+' '+46*S.count)
+   }else if(action.startsWith('pick')){S.person=idx;refresh('bread')}
+   return
+ }
+ if(action.startsWith('pick')){
+   if(id==='bind'&&idx!==S.count%2||id==='fire'&&idx!==[1,2,0][S.count])return;
+   S.count++;S.mask|=1<<idx;effect(['fire','warm'].includes(id)?'wood':'rope');
+   if(S.count===(lengths[id]||{warm:4}[id])){advance();return}
+   if(id==='bind')refresh('pick'+(S.count%2));
+   else if(id==='fire')refresh(S.count===3?'next':'pick'+[1,2,0][S.count]);
+   else refresh('pick'+[0,1,2,3].find(i=>!(S.mask&1<<i)))
+ }
+}
+function logic(dt){
+ if(fx){fx.age+=dt;if(fx.age>1)fx=null}
+ if(home)return;
+ tick+=dt;
+ const id=step().id;
+ if(isTack(id))sailStep(dt);
+ else if(id==='rescue'){
+   if(S.started&&!manual()&&tick>=4)resolveWave();else if(S.started&&!manual())drawCrossing()
+ }
+ else if(isLoad(id)&&!reduced)drawLoad();
+ else if(id==='grain'&&holding)spill(dt/1.6);
+ else if(id==='steer'&&S.started&&!reduced&&tick>=4.6)waveTurn(null);
+ else if(id in timedSteps||id==='steer')updateInstruments()
+}
+
+const icons={
+ map:'<path d="m2 5 6-2 8 3 6-2v15l-6 2-8-3-6 2zM8 3v15m8-12v15"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M10.8 11H12v5.4M11.9 7.4h.2" stroke-width="2.6"/>',
+ mute:'<path d="M11 4 5 9H2v6h3l6 5zM16 9l6 6m-6 0 6-6"/>',
+ sound:'<path d="M11 4 5 9H2v6h3l6 5zM15 8q4 4 0 8m3-11q7 7 0 14"/>',
+ pause:'<path stroke-width="3.5" d="M8 5v14m8-14v14"/>',
+ arrow:'<path stroke-width="2.25" d="M3 12h17M13 5l7 7-7 7"/>',
+ people:'<circle cx="12" cy="7" r="3"/><path d="M17 20v-2a5 5 0 0 0-10 0v2zM5.6 5.7a2.5 2.5 0 0 0 0 5M3.8 18H1v-1a4 4 0 0 1 3-4m14.4-7.3a2.5 2.5 0 0 1 0 5m1.8 7.3H23v-1a4 4 0 0 0-3-4"/>'
+};
+const icon=(k,n=22)=>'<svg viewBox="0 0 24 24" width="'+n+'" height="'+n+'" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">'+(icons[k]||'')+'</svg>';
+function btn(id,content,cls='secondary',attr=''){
+ return '<button type="button" data-act="'+id+'" class="'+cls+'" '+attr+'>'+content+'</button>'
+}
+const iconBtn=(k,p,label=k,style='chrome')=>btn(k,icon(p,24),style+' iconBtn','aria-label="'+tr(label)+'" title="'+tr(label)+'"');
+function tools(right='about'){
+ return '<div class="toolbar"><div class="switch" role="group" aria-label="'+tr('language')+'">'+['en','uk'].map(k=>btn(k,tr(k==='en'?'english':'ukrainian'),'','lang="'+k+'" aria-pressed="'+(lang===k)+'"')).join('')+'</div>'+iconBtn('sound',sound?'sound':'mute',sound?'soundOff':'soundOn')+iconBtn(right,right==='about'?'info':right)+'</div>'
+}
+function topbar(){
+ $('bar').innerHTML=btn('map',icon('map',23)+'<span class="largemap">'+tr('map')+'</span><span class="smallmap">'+tr('mapShort')+'</span>','mappill chrome','aria-label="'+tr('map')+'"')+tools(home?'about':'pause')
+}
+function cover(){
+ $('home').innerHTML='<div id="masthead"><div class="eyebrow"><i class="flourish"></i>'+tr('acts')+' 27:1–28:2<i class="flourish"></i></div><h1>'+tr('titleArt')+'</h1></div><div id="launch">'+btn('go',tr(started?(step().id==='finish'?'again':'resume'):'begin')+icon('arrow'),'primary')+'<div class="people">'+icon('people',23)+tr('aboard')+'</div><a class="allgames" href="/games/">'+tr('allGames')+'</a></div>';
+ positionLaunch()
+}
+function positionLaunch(){
+ if(!home)return;
+ let target=W/H<=.91?$('home'):$('masthead');
+ if($('launch').parentElement!==target)target.append($('launch'))
+}
+Object.assign(icons,{
+ book:'<path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/>',
+ close:'<path d="M5 5l14 14m0-14L5 19"/>',
+ back:'<path d="m10 4-8 8 8 8M2 12h20"/>',
+ check:'<path stroke-width="2.6" d="m4 12 5.5 5.5L20 6"/>',
+ lock:'<rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+ ship:'<path d="M2 14h20l-3 5H5zM11 11V2L4 11zm3-7v7h6zM3 22q2-2 4 0 2-2 5 0 2-2 5 0 2-2 4 0"/>',
+ left:'<path stroke-width="2.4" d="M20 12H4m7-7-7 7 7 7"/>',right:'<path stroke-width="2.4" d="M4 12h16m-7-7 7 7-7 7"/>',
+ straight:'<path stroke-width="2.4" d="M12 21V3m-7 7 7-7 7 7"/>',
+ down:'<path stroke-width="2.4" d="M12 3v18m-7-7 7 7 7-7"/>',
+ anchor:'<circle cx="12" cy="5" r="3"/><path d="M12 8v14M6 10h12M2 15q0 5 10 7 10-2 10-7m-2 2 2-2 1 3M1 18l1-3 2 2"/>',
+ bread:'<path d="M2 14C1 7 7 4 12 4s11 3 10 10l-2 5H4zM7 6l2 5m2-6 2 5m2-5 2 5"/>',
+ log:'<path d="M6 3H3v18h17V3H6v18m4-13h6m-6 5h6"/>',
+ restart:'<path d="M3 12a9 9 0 1 1 3 7M3 5v7h7"/>',
+ home:'<path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/>',
+ scissors:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="m8 8 13 13M8 16 21 3"/>',
+ grass:'<path d="M12 21Q9 11 2 7q8 1 10 8V3q3 5 2 11 5-7 8-6-5 6-6 13z"/>',
+ twigs:'<path d="M4 21 18 3M7 17l-1-8m5 3 8-2m-6 11 8-7M7 4l3 4"/>',
+ logs:'<path d="M5 14 17 5q5-2 5 5l-11 9M9 12l-6-2q-2-2-1-6l11 4m4 6 4 3v4L9 18"/><circle cx="7.8" cy="17" r="4"/>',
+ fire:'<path d="M12 22Q-1 20 6 8l2 5Q13 7 11 2q6 1 6 9l3-3q4 11-8 14zm0 0q-6-3 1-9l2 5z"/>',
+ sail:'<path d="M5 4h14l2 12H3zM12 2v20M5 21h14"/>',
+ help:'<path d="M7 8a5 5 0 1 1 7 5q-2 1-2 3m0 4h.1"/>',
+ waves:'<path d="M2 8q2-3 5 0t5 0q2-3 5 0t5 0M2 13q2-3 5 0t5 0q2-3 5 0t5 0M2 18q2-3 5 0t5 0q2-3 5 0t5 0"/>'
+});
+function verse(no){
+ const ref=reference(no);
+ return `<blockquote data-ref="${ref}"><p>${bible.verses[ref][lang]}</p><cite>${tr('range',ref)}</cite></blockquote>`
+}
+const kicker=k=>'<p class="kicker">'+tr(k)+'</p>';
+const heading=(k,...args)=>'<h3>'+tr(k,...args)+'</h3>';
+const copy=k=>'<p>'+tr(k)+'</p>';
+const actions=(a)=>'<div class="actions">'+a+'</div>';
+const row=(a,cls='')=>'<div class="row '+cls+'">'+a+'</div>';
+const proceed=(k='next')=>actions(btn('next',tr(k)+icon('arrow'),'primary'));
+const counter=(a,b)=>tr('unit',a,b);
+const marks=(a,b)=>`<div class="beads">${Array.from({length:b},(_,i)=>'<i class="'+(i<a?'filled':'')+'"></i>').join('')}<span class="stepcount">${counter(a,b)}</span></div>`;
+const badge=(t,i='check')=>icon(i,20)+t;
+function scriptPanel(id){
+ const next={embark:'setSail',counsel:'hear',adrift:'still',island:'next',food:'next',malta:'next'};
+ let top=tr(id==='report2'?'report':id);
+ if(S.scene===2&&id!=='adrift')top=tr(id==='gear'?'day3':id==='cargoDone'?'day2':'day1')+' · '+top;
+ if(S.scene===3)top=tr('paul')+' · '+top;
+ if(id==='saved')top=tr('ashore')+' · '+counter(276,276);
+ if(id==='chose')top=tr('picked'+S.choice)+' · '+top;
+ return '<p class="kicker">'+top+'</p>'+verse(readings[id])+(id==='embark'?copy('prologue'):'')+proceed(next[id])
+}
+function compass(){
+ return `<g transform="translate(292 69)" fill="#ffe6a6"><circle r="9" fill="none" stroke="#e8cd96" stroke-width="1"/><path d="M0 -14L2 -2L11 0L2 2L0 13L-2 2L-11 0L-2 -2Z"/></g>`
+}
+function tackPanel(){
+ const ports=['from','via','cape','harbor'];
+ let upper='',lower='',land='';
+ for(let i=0;i<=48;i++){
+   let f=i/48,x=(308*f+6).toFixed(1),y=channel(f)*90;
+   upper+=x+','+(y-19.53).toFixed(1)+' ';lower+=x+','+(y+19.53).toFixed(1)+' ';
+   land+=x+','+(y-32+sin(i*2.8)*2+cos(i*1.91)*2).toFixed(1)+' '
+ }
+ return `<div class="statsline"><strong>${tr(ports[S.leg])}</strong>${icon('arrow',18)}<strong>${tr(ports[S.leg+1])}</strong></div>
+ <div class="instrument chart"><svg viewBox="0 0 320 90" preserveAspectRatio="none" aria-hidden="true">
+ <path fill="#1e7781" d="M${upper} L${lower.trim().split(' ').reverse().join(' ')}Z"/>
+ <path fill="#bd9359" stroke="#f6d58d" stroke-width="2.5" d="M0 -2 L0 8 ${land} 320 10 320 -1Z"/>
+ <path stroke="#c5efdc" stroke-width="1.4" fill="none" stroke-dasharray="6 4" d="M${upper}M${lower}"/>
+ <path d="M81 78h-25l6-4m-6 4 6 4m139-5h-25l6-4m-6 4 6 4" fill="none" stroke="#b8d7cc" stroke-width="1.7"/>
+ ${compass()}<path d="M309 28v26" stroke="#ffdc88" stroke-width="2"/><path fill="#ffcc58" d="M309 28l-14 5 14 6"/>
+ <polyline id="trail" points="" fill="none" stroke="#ffce70" stroke-width="1.8"/>
+ <path id="sloop" d="M10 0L-7 6L-5 0L-7 -6Z" fill="#ffda72" stroke="#0a2b3b" stroke-width="1.5"/>
+ </svg></div>
+ <p class="small" id="hint"></p>
+ ${row(btn('toward',icon('straight')+tr('inshore'),'dirBtn')+btn('seaward',icon('down')+tr('offshore'),'dirBtn'))}`
+}
+function directionButtons(){
+ return row(phases.map((k,i)=>btn('dir'+(i-1),icon(k)+tr(k),'dirBtn')).join(''),'three')
+}
+function steerPanel(){
+ let dir=phases[waveDirs[S.count]+1];
+ return kicker('day1')+heading('steer')+copy(reduced?'steerCalm':'steerHelp')+
+ `<div class="helm">${tr('wave',S.count+1,6)}<b>${icon(dir)}${tr(dir)}</b></div>
+ <div class="track"><span id="beat"></span></div>
+ <div class="statsline"><span>${tr(feedback||'helm')}</span><strong>${tr('hull')} ${S.hull}%</strong></div>`+directionButtons()
+}
+function councilPanel(){
+ if(S.person>=0){
+   return kicker(roles[S.person])+(S.person===0?verse(10):copy(S.person===1?'pilotView':'ownerView'))+actions(btn('return',icon('back')+tr('backToCouncil'),'primary'))
+ }
+ return heading('council')+copy('everyone')+row(roles.map((k,i)=>{
+    let done=Boolean(S.mask&1<<i);
+    return btn('pick'+i,portraitIcon(i)+tr(k)+(done?'<span class="tick">'+icon('check')+'</span>':''),'option portrait'+(done?' selected':''),'aria-pressed="'+done+'"')
+ }).join(''))+(S.mask===7?proceed('consider'):marks(roles.filter((_,i)=>S.mask&1<<i).length,3))
+}
+function timedPanel(id){
+ let out=id==='haul'?kicker('day1'):'';
+ out+=heading(id)+marks(S.count,lengths[id]);
+ if(!manual()){
+  out+='<div class="gauge" id="gauge"><span id="band"></span><i id="needle"></i></div><div class="statsline"><span id="cue"></span><strong>'+tr(feedback||'')+'</strong></div>'+copy('timeIt')
+ }else out+=copy(S.miss>=2?'helpGiven':'freeTime');
+ return out+actions(btn('work',icon(({anchor:'anchor',foresail:'sail'})[id]||'down')+tr(timedSteps[id]),'primary'))
+}
+function workPanel(id){
+ if(id==='bind')return kicker('day1')+heading('bind')+copy('bindHelp')+marks(Math.floor(S.count/2),3)+row(['under','tight'].map((k,i)=>btn('pick'+i,icon(i?'straight':'down')+tr(k),i===S.count%2?'primary':'secondary',S.count%2===i?'':'disabled')).join(''));
+ let n=lengths[id];
+ const actionName=id==='release'?'cut':id==='unmoor'?'cutAnchor':'loosen';
+ return heading(id)+(id==='release'?copy('releaseHelp'):'')+marks(S.count,n)+
+ `<div class="${id==='unmoor'?'navgrid':'row'}">${Array.from({length:n},(_,i)=>{
+   let done=(S.mask&1<<i),label=tr(actionName,i+1);
+   return btn('pick'+i,(done?icon('check'):icon(id==='rudders'?i===0?'left':'right':'scissors'))+label,'option'+(done?' checked':''),done?'disabled':'')
+ }).join('')}</div>`
+}
+function depthPanel(id){
+ let total=id==='deep'?4:3,hit=S.count===total,y=S.count*16+6;
+ return heading(id)+copy('leadHelp')+
+ `<div class="instrument depth"><svg viewBox="0 0 300 92" preserveAspectRatio="none" aria-hidden="true">
+ <path transform="translate(0 ${(total-4)*16})" d="M0 78L20 74 35 80 65 76 78 80 91 78 114 81 150 76 181 82 245 71 300 78V110H0Z" fill="#b09160"/>
+ <path d="M0 8q10-6 20 0t20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0 20 0" fill="none" stroke="#7ac6c2" stroke-width="2"/>
+ <path d="M92 0V${y}" stroke="#f3cd85" stroke-width="2"/>
+ ${Array.from({length:S.count},(_,i)=>'<circle cx="92" cy="'+(y-i*16-6)+'" r="3" fill="#e3af54"/>').join('')}
+ <path d="M90 ${y-4}h4l3 11h-10z" fill="#ffdd93" stroke="#392c20"/></svg><span>${tr('fathoms',S.count*5)}</span></div>
+ ${hit?'<strong class="high">'+tr('bottom')+'</strong>'+proceed(id==='deep'?'measure':'next'):actions(btn('lower',icon('down')+tr('drop'),'primary'))}`
+}
+function sharePanel(){
+ return heading('share')+copy('shareHelp')+`<div class="statsline"><span>${tr('strength')} ${S.crew}%</span><strong>${tr('fed')} ${counter(46*S.count,276)}</strong></div>
+ <div class="groupgrid">${Array.from({length:6},(_,i)=>{
+  const done=S.mask&1<<i;
+  return btn('pick'+i,icon(done?'check':S.person===i?'bread':'people')+(i+1),'option'+(done?' checked':S.person===i?' selected':''),'aria-label="'+tr('group',i+1)+'" aria-pressed="'+(S.person===i)+'" '+(done?'disabled':''))
+ }).join('')}</div>`+actions(btn('bread',icon('bread')+tr('pass'),'primary',S.person<0?'disabled':''))
+}
+function aimPanel(){
+ let x=150+(S.position-.5)*300,y=74-S.count*7;
+ return heading('aim')+copy(S.count<7?'aimHelp':'align')+
+ `<div class="instrument chart"><svg viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true">
+ <path d="M0 19L42 28 62 15 96 23Q150 9 204 23L249 31 300 16V0H0Z" fill="#d9ad65" stroke="#fae5a2" stroke-width="3"/>
+ <path d="M114 19V3l-15 5 15 5M186 19V3l15 5-15 5" fill="#c24b2a" stroke="#45241c" stroke-width="1.5"/>
+ <path d="M114 20V90M186 20V90" stroke="#f9f2d2" stroke-width="1.5" stroke-dasharray="5 4"/>
+ <path d="M${x} ${y-11}l-8 20 8-3 8 3z" fill="#ffe081" stroke="#072736" stroke-width="2"/>
+ </svg></div><div class="statsline"><strong>${S.count<7?tr('current')+' '+icon(phases[currents[S.count]+1]):tr('course')}</strong><span>${tr('toGo')} ${7-S.count}</span></div>`+directionButtons()
+}
+function firePanel(id){
+ const fire=id==='fire',n=fire?3:4,order=[1,2,0],items=['logs','grass','twigs'];
+ return heading(id)+copy(fire?'fireHelp':'welcome')+marks(S.count,n)+
+ row((fire?order:[0,1,2,3]).map(i=>{
+  const done=S.mask&1<<i,select=!done&&(!fire||order[S.count]===i);
+  return btn('pick'+i,icon(done?'check':fire?items[i]:'people')+(fire?tr(items[i]):i+1),'place'+(done?' checked':fire&&select?' selected':''),(select?'':'disabled ')+(fire?'':'aria-label="'+tr('place',i+1)+'"'))
+ }).join(''))+(fire&&S.count===3?proceed('light'):'')
+}
+function loadsPanel(id){
+ const crate=id==='cargo',n=lengths[id];
+ const item=crate?
+ '<rect x="136" y="13" width="48" height="41" rx="3" fill="#b56735"/><path d="M137 20h46m-46 27h46M143 19l34 28M143 47l34-28" stroke="#f5bf69" stroke-width="5"/><path d="M142 14v39m36-39v39" stroke="#562f20" stroke-width="3"/>':
+ '<ellipse cx="160" cy="35" rx="25" ry="19" fill="#ad6938"/><g stroke="#ffda86" stroke-width="4" fill="none"><ellipse cx="160" cy="35" rx="22" ry="16"/><ellipse cx="160" cy="35" rx="15" ry="10"/><ellipse cx="160" cy="35" rx="8" ry="4"/></g><path d="M176 18l-10 32m5-34-10 34" stroke="#432d26" stroke-width="4"/>';
+ return kicker(crate?'day2':'day3')+heading(id)+copy('deckHint')+
+ `<div class="instrument loadDeck" id="loadDeck">
+ <svg viewBox="0 0 320 90" aria-hidden="true">
+ <path d="M0 72Q40 51 80 72T160 72T240 72T320 72V90H0Z" fill="#116977"/>
+ <g id="deckSlope"><path d="M14 54H306L274 69H46Z" fill="#ba7139" stroke="#452625" stroke-width="3"/>
+ <path d="M14 54H306" stroke="#ffd887" stroke-width="4"/>
+ <path id="railArrow" d="M0 -3H41V-11L62 0L41 11V3H0Z" fill="#ffcf71"/>
+ <g id="looseLoad" stroke="#2d2126" stroke-width="2">${item}</g></g></svg></div>
+ <div class="statsline"><span>${tr(crate?'loadName':'coilName',S.count+1)} / ${n}</span><strong>${tr('deckSide')} · <span id="lowRail"></span></strong></div>
+ ${row(btn('castL',icon('left')+tr('left'),'dirBtn')+btn('castR',tr('right')+icon('right'),'dirBtn'))}
+ <div class="small">${feedback?tr(feedback)+' · ':''}${tr('timed')} ${counter(S.cargo,7)}</div>`
+}
+function grainPanel(){
+ return heading('grain')+copy(reduced?'pourStill':'pourHint')+
+ `<div class="instrument grainArt">
+ <svg viewBox="0 0 300 100" aria-hidden="true">
+ <defs><clipPath id="sackMask"><path d="M96 21L142 21Q163 52 145 70Q121 78 83 66Q73 46 96 21Z"/></clipPath></defs>
+ <path d="M0 67H122L136 100H0Z" fill="#7b4127" stroke="#eda853" stroke-width="4"/>
+ <path d="M136 87Q156 73 177 87T218 87T259 87T300 87V104H136Z" fill="#188092" stroke="#bfeacf" stroke-width="3"/>
+ <path id="grainFlow" d="M141 32Q177 37 185 86M140 33Q187 38 199 87M137 35Q174 43 178 81" fill="none" stroke="#ffe2a1" stroke-linecap="round" stroke-width="3" stroke-dasharray="2 6"/>
+ <g id="grainSack">
+ <path d="M95 22L85 10H147L141 23Q168 50 145 70Q114 80 83 66Q69 45 95 22Z" fill="#a96535" stroke="#3d2422" stroke-width="3"/>
+ <g clip-path="url(#sackMask)"><path id="grainFill" d="M68 20H170V83H68Z" fill="#ebbb71"/></g>
+ <path d="M94 21H142M112 56l4-25m-2 14-9-11m8 16 12-11" stroke="#7a492b" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+ </svg></div><div class="statsline"><span>${tr('sack',S.count+1)}</span><strong id="pourAmount"></strong></div>
+ ${actions(btn('pour',icon('down')+tr('pour'),'primary'))}`
+}
+function crossingPanel(){
+ const index=channels[S.count],planks=S.count>=9;
+ const swimmer=planks?'<path d="M-16 6L14 -7" stroke="#ffd288" stroke-width="6"/>':'<path d="M-15 2l7-5M8 4l7-6" stroke="#f6c387" stroke-width="4"/>';
+ let water='';
+ for(let i=0;i<3;i++){
+   water+='<g transform="translate('+i*100+' 0)">'+(index===i?
+    '<path d="M15 14V3l13 4-13 4m70 3V3L72 7l13 4" stroke="#ffce6d" fill="#ffce6d" stroke-width="2"/><path d="M40 14L50 6L60 14" fill="none" stroke="#ffedbd" stroke-width="3"/>':
+    '<path d="M1 7Q14 -1 27 7T52 7T77 7T99 7V21Q86 26 70 20T42 21T14 19L1 23Z" fill="#2798a0"/><path d="M1 7Q14 -1 27 7T52 7T77 7T99 7" stroke="#daf4dd" stroke-width="4" fill="none"/>')+'</g>'
+ }
+ return `<div class="statsline"><span>${tr(planks?'boards':'swimmers')} · ${Math.floor(S.count/3)+1}/6</span><strong>${tr('ashore')} ${counter(Math.floor(S.count/3)*46,276)}</strong></div>
+ <p id="gapHint"></p>
+ <div class="instrument crossing"><svg viewBox="0 0 300 90" preserveAspectRatio="none" aria-hidden="true">
+ <path d="M0 0H300V9Q270 4 240 10T180 10T120 10T60 10T0 10Z" fill="#ddae71" stroke="#ffdda4" stroke-width="2"/>
+ <path d="M100 14V90M200 14V90" stroke="#d5eed3" stroke-width="1" stroke-dasharray="3 5" opacity=".6"/>
+ <g id="foamWall" transform="translate(0 0)"><g transform="translate(0 10)">${water}</g></g>
+ <g id="groupMark" stroke-linecap="round">${swimmer}<circle r="8" fill="#ffbe55" stroke="#032136" stroke-width="2"/><path d="M-4 2L0 -3L4 2" stroke="#082536" stroke-width="2" fill="none"/></g>
+ </svg></div>
+ <div class="statsline"><span>${tr('breakers',S.count%3+1)}</span><strong>${tr('gap')} · ${tr(laneKey(index))}</strong></div>
+ ${row([0,1,2].map(i=>btn('lane'+i,'<span hidden>'+icon('check',16)+'</span>'+tr(laneKey(i)),'dirBtn lane','id="lane'+i+'"')).join(''),'lanes')}`
+}
+function taskPanel(id){
+ if(isLoad(id))return loadsPanel(id);
+ if(id==='grain')return grainPanel();
+ if(id==='rescue')return crossingPanel();
+ if(readings[id])return scriptPanel(id);
+ if(isTack(id))return tackPanel();
+ if(id in timedSteps)return timedPanel(id);
+ if(['release','unmoor','rudders','bind'].includes(id))return workPanel(id);
+ switch(id){
+ case 'council':return councilPanel();
+ case 'vote':return heading(id)+copy('voteHint')+row(btn('pick0',tr('wait'))+btn('pick1',tr('leave')));
+ case 'steer':return steerPanel();
+ case 'quiet':return heading('quiet')+copy('quietText')+proceed('takeWatch');
+ case 'deep':case 'shoal':return depthPanel(id);
+ case 'share':return sharePanel();
+ case 'beforeBeach':return heading(id)+copy('beforeText')+proceed('beachBtn');
+ case 'aim':return aimPanel();
+ case 'fire':case 'warm':return firePanel(id);
+ case 'together':return heading(id)+copy('reflect')+proceed('finishBtn');
+ case 'finish':return heading(id)+kicker('discuss')+copy('question')+row(btn('log',icon('log')+tr('log'))+btn('home',icon('home')+tr('home'),'primary'));
+ }
+}
+function updateInstruments(){
+ const id=step().id;
+ if(id==='rescue'){drawCrossing();return}
+ if(id==='grain'){drawGrain();return}
+ if(isLoad(id)){drawLoad();return}
+ if(isTack(id)){
+  const point=(x,y)=>(11+x*296).toFixed(1)+','+(90*y).toFixed(1);
+  let pos=point(S.dist,S.position);
+  $('sloop').setAttribute('transform','translate('+pos+') rotate('+(S.dir*30)+')');
+  $('trail').setAttribute('points',S.history.map(a=>point(...a)).concat(pos).join(' '));
+  const msg=tr(S.stalled?S.stalled===-1?'turnSea':'turnLand':!S.dir?'tackHint':S.off?'rough':'lee')+' · '+Math.floor(100*S.dist)+'%';
+  if($('hint').textContent!==msg)$('hint').textContent=msg;
+  for(const [i,el] of [...document.querySelectorAll('.dirBtn')].entries()){
+    const active=S.dir===2*i-1;
+    el.classList.toggle('active',active);el.setAttribute('aria-pressed',active);
+    el.disabled=(S.stalled===2*i-1)
+  }
+ }else if(id==='steer')$('beat').style.width=(S.started&&!reduced?clamp(1-tick/4.6)*100:100)+'%';
+ else if(id in timedSteps&&$('needle')){
+   let g=gauge();
+   $('needle').style.left=(100*g.ptr)+'%';$('band').style.left=(100*(g.target-.197))+'%';
+   $('gauge').classList.toggle('fit',g.fit);
+   let txt=tr(g.fit?'inBand':'waiting');if($('cue').textContent!==txt)$('cue').textContent=txt
+ }
+}
+function focusButton(k,root=$('panel')){
+ let el=root.querySelector('button[data-act="'+k+'"]:not(:disabled)')||root.querySelector('.playBody button:not(:disabled)');if(el)el.focus({preventScroll:true})
+}
+function fitPanel(){
+ const panel=$('panel');
+ panel.classList.toggle('tight',false);
+ if(!side)return;
+ if(panel.scrollHeight>panel.clientHeight||panel.scrollWidth>panel.clientWidth)panel.classList.toggle('tight',true);
+ panel.scrollTop=0
+}
+function renderBody(){
+ let n=S.scene,id=step().id;
+ let focused=document.activeElement?.dataset?.act;
+ $('caption').innerHTML='<span>'+icon('people',21)+tr(n===7||id==='saved'?'safe':n===6&&atLeast('strike')?'all':'aboard')+'</span>'+
+ (n<=2||n===4?'<span>'+icon('ship',21)+'<b id="hull" aria-label="'+tr('hull')+' '+S.hull+'%"> '+S.hull+'%</b></span>':n===5?'<span>'+icon('bread',21)+S.crew+'%</span>':'');
+ $('panel').dataset.step=id;
+ $('panel').innerHTML=`<div class="sceneHead"><h2 id="sname"><b>${String(n+1).padStart(2,'0')}</b>${tr('s'+n)}</h2>${btn('read',icon('book',21)+range(n),'readLink','aria-label="'+tr('read')+' · '+tr('range',range(n))+'"')}</div><div class="playBody">${taskPanel(id)}</div>`;
+ updateInstruments();fitPanel();if(focused&&focused!=='read')focusButton(focused)
+}
+
+/* Modal pages hold game time. Keyboard focus returns to the opener. */
+function mapPage(){
+ let rows=routes.map((_,i)=>{
+   let active=i===S.scene&&started,reached=i<=Math.max(0,slots.length-1),state=passed[i]?'done':active?'now':!reached?'locked':'';
+   return btn('scene'+i,'<b class="num">'+('0'+(i+1))+'</b><span>'+tr('s'+i)+'<small>'+tr('range',range(i))+'</small></span>'+icon(!reached?'lock':passed[i]?'check':'arrow'), 'sceneRow'+(active?' now':''),(reached?'':'disabled ')+(active?'aria-current="step" ':'')+'aria-label="'+tr('s'+i)+(state?' · '+tr(state):'')+'"')
+ }).join('');
+ return '<p class="small">'+tr(!storage?'noSave':started?'progress':'introMap')+'</p><div class="sceneList">'+rows+'</div><div class="navgrid">'+btn('read',badge(tr('references'),'book'))+btn('about',badge(tr('about'),'info'))+'</div>'
+}
+function logPage(){
+ return [['before',S.hull+'%'],['timed',counter(S.cargo,7)],['strength',S.crew+'%']].map(([k,value])=>'<div class="summary"><span>'+tr(k==='before'&&S.scene<6?'hull':k)+'</span><strong>'+value+'</strong></div>').join('')+copy('crewNote')+actions(btn('map',badge(tr('map'),'map')))
+}
+function passage(){
+ let n=S.scene,html=heading('s'+n);
+ for(let j=breaks[n];j<breaks[n+1];j++)html+=verse(j);
+ return html+actions(btn('close',tr('close'),'primary'))
+}
+function calmButton(){
+ return btn('calm',tr('calmMode')+'<strong>'+tr(reduced?'on':'off')+'</strong>','secondary toggle','aria-pressed="'+reduced+'"'+(media.matches?' disabled':''))+(media.matches?'<span class="small">'+tr('system')+'</span>':'')
+}
+function aboutPage(){
+ return heading('title')+copy('adds')+copy('addsMore')+heading('controls')+copy('how')+calmButton()+heading('references')+copy('bibleEN')+
+ '<p>'+tr('bibleUK')+' <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">'+tr('license')+'</a></p><p class="small">'+tr('credit')+'</p>'+heading('more')+
+ '<p class="links"><a href="/games/">'+tr('allGames')+'</a><a href="/games/paul/">'+tr('journeys')+'</a><a href="/chapters/acts-27/'+(lang==='en'?'en/':'')+'">'+tr('reading')+'</a><a href="https://ig.me/m/edi2730" target="_blank" rel="noopener">'+tr('mistake')+'</a></p>'
+}
+function pausePage(){
+ return actions(btn('close',tr('resumeBtn')+icon('arrow'),'primary'))+
+ '<div class="navgrid">'+[['restart','restart'],['map','map'],['log','log'],['about','info'],['read','book'],['home','home']].map(([k,i])=>btn(k,icon(i,20)+tr(k))).join('')+'</div>'+calmButton()+'<p class="small">'+tr(storage?'progress':'noSave')+'</p>'
+}
+function drawSheet(){
+ let root=$('sheet'),before=root.scrollTop,name=modal==='read'?tr('range',range(S.scene)):tr(modal==='pause'?'paused':modal);
+ root.innerHTML=`<div class="sheetHead"><h2 id="sheetTitle">${dialogStack.length?iconBtn('prev','back','back',''):''}${name}</h2>${tools('close')}</div><div class="sheetBody">${({map:mapPage,read:passage,log:logPage,about:aboutPage,pause:pausePage})[modal]()}</div>`;
+ if(!root.open)root.showModal();root.scrollTop=before
+}
+function showPage(name,sub=false){
+ releaseHands();
+ if(!modal)origin=document.activeElement?.dataset?.act;
+ if(sub&&modal!==name)dialogStack.push([modal,$('sheet').scrollTop]);
+ modal=name;drawSheet();$('sheet').scrollTop=0;
+ let first=$('sheet').querySelector('[data-act="close"]');first?.focus({preventScroll:true});audioLevel();save()
+}
+function hidePage(restore=true){
+ if(!modal)return;
+ modal='';dialogStack=[];$('sheet').close();$('sheet').replaceChildren();audioLevel();
+ if(restore&&origin)document.querySelector('#app button[data-act="'+origin+'"]')?.focus({preventScroll:true})
+}
+function previousPage(){
+ if(!dialogStack.length){hidePage();return}
+ const [name,pos]=dialogStack.pop();showPage(name);$('sheet').scrollTop=pos
+}
+function render(announce=false){
+ releaseHands();
+ const old=document.activeElement?.dataset?.act;
+ fitScene();
+ document.documentElement.lang=lang;document.title=tr('title');
+ $('home').hidden=!home;$('play').hidden=home;
+ topbar();
+ if(home)cover();else renderBody();
+ layoutArt();audioLevel();paint(seaTime);
+ if(modal)drawSheet();
+ if(announce&&!home){
+   $('panel').scrollTop=0;
+   const {id}=step();
+   note(tr('s'+S.scene)+'. '+$('panel').querySelector('.playBody').innerText);
+   if(usingKeys)focusButton(id==='fire'?'pick1':'next')
+ }else if(old){
+  (modal?$('sheet'):$('app')).querySelector('button[data-act="'+old+'"]')?.focus({preventScroll:true})
+ }
+}
+
+
+/* No samples, alarm tones or voices. Filtered noise and a soft resonant decay.
+   The AudioContext is created only by the sound button. */
+let ac,master,seaGain,airGain,noise,windFilter;
+function soundChain(input,frequency,gain,Q=1){
+ const filter=ac.createBiquadFilter(),g=ac.createGain();
+ filter.type='bandpass';filter.frequency.value=frequency;filter.Q.value=Q;g.gain.value=gain;
+ input.connect(filter);filter.connect(g);g.connect(master);
+ return {filter,g}
+}
+function audioLevel(){
+ if(!ac||!master)return;
+ const t=ac.currentTime;
+ master.gain.setTargetAtTime(sound&&!modal&&!document.hidden?.54:0,t,.07);
+ seaGain.gain.setTargetAtTime(.32+storm*.21,t,.6);
+ airGain.gain.setTargetAtTime(.05+storm*.185,t,.7);
+ windFilter.frequency.setTargetAtTime(580+storm*180,t,1)
+}
+async function audioToggle(){
+ if(sound){sound=false;audioLevel();return}
+ try{
+   if(!ac){
+    ac=new (window.AudioContext||window.webkitAudioContext)();
+    master=ac.createGain();master.gain.value=0;master.connect(ac.destination);
+    noise=ac.createBuffer(1,ac.sampleRate*6,ac.sampleRate);let data=noise.getChannelData(0);
+    let r=rng(271);for(let i=0;i<data.length;i++)data[i]=2*r()-1;
+    let wash=ac.createBufferSource();wash.buffer=noise;wash.loop=true;
+    seaGain=soundChain(wash,230,.25,.73).g;
+    let wind=soundChain(wash,760,.09,1.24);airGain=wind.g;windFilter=wind.filter;
+    for(let [dest,hz,power] of [[seaGain,.135,.14],[airGain,.093,.036]]){
+      let mod=ac.createOscillator(),amount=ac.createGain();mod.frequency.value=hz;amount.gain.value=power;
+      mod.connect(amount);amount.connect(dest.gain);mod.start()
+    }wash.start()
+   }
+   await ac.resume();sound=true;audioLevel()
+ }catch{sound=false;note(tr('audioError'))}
+}
+function effect(k){
+ if(!sound||!ac||document.hidden||modal)return;
+ let t=ac.currentTime,duration=k==='rope'?.55:k==='wood'?.26:.89,src=ac.createBufferSource();
+ src.buffer=noise;
+ const chain=soundChain(src,k==='water'?650:k==='wood'?146:1080,0,k==='wood'?5:1.15);
+ const g=chain.g.gain;
+ g.setValueAtTime(0,t);g.linearRampToValueAtTime(k==='wood'?.74:.24,t+.042);
+ if(k==='rope')for(let j=1;j<8;j++)g.linearRampToValueAtTime(.18/(1+j*.09)*(j%2?.36:1),t+.04+j*.045);
+ g.exponentialRampToValueAtTime(.001,t+duration);
+ src.start(t,Math.random()*3,duration);src.onended=()=>{src.disconnect();chain.filter.disconnect();chain.g.disconnect()}
+}
+
+
+/* Single command path for pointer, touch and keyboard. */
+let usingKeys=false,last=0,lastDraw=0,dirty=true,lastHit=-500;
+function command(action){
+ if(['en','uk'].includes(action)){
+   lang=action;render();save();return
+ }
+ if(action==='sound'){
+   audioToggle().then(()=>{
+    topbar();if(modal)drawSheet();
+    if(usingKeys)focusButton('sound',modal?$('sheet'):$('bar'))
+   });return
+ }
+ if(action==='calm'){calm=!calm;changeMotion();save();return}
+ if(action==='prev'){previousPage();return}
+ if(action==='close'){hidePage();return}
+ if(action==='home'){hidePage(false);save();home=true;fx=null;render();if(usingKeys)focusButton('go',$('home'));return}
+ if(['map','about','pause','read','log'].includes(action)){showPage(action,!!modal);return}
+ if(action==='restart'){hidePage(false);enter(S.scene,true);return}
+ if(action.startsWith('scene')){
+  let n=+action.slice(5);if(n>slots.length||n>7)return;
+  hidePage(false);enter(n,!!passed[n]&&slots[n]?.index===routes[n].length-1);return
+ }
+ if(home&&action==='go'){
+  if(started&&step().id==='finish')enter(0,true);else enter(S.scene);return
+ }
+ if(home||modal)return;
+ useTask(action)
+}
+document.addEventListener('pointerdown',()=>usingKeys=false);
+document.addEventListener('click',e=>{
+ const el=e.target.closest('button[data-act]');
+ if(!el||el.disabled)return;
+ const a=el.dataset.act;
+ if(a==='pour'&&e.detail>0)return;
+ if(el.closest('.playBody')){
+  const now=performance.now();
+  if(now-lastHit<135)return;lastHit=now
+ }
+ command(a);dirty=true
+});
+$('sheet').addEventListener('cancel',e=>{e.preventDefault();previousPage()});
+document.addEventListener('keydown',e=>{
+ usingKeys=true;
+ if(e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.repeat&&['Enter',' ','Escape'].includes(e.key)){e.preventDefault();return}
+ if(modal||home)return;
+ if(e.key==='Escape'){e.preventDefault();showPage('pause');return}
+ const id=step().id;
+ let k=null;
+ if(id==='grain'&&[' ','Enter'].includes(e.key)&&(e.target.closest('[data-act="pour"]')||!e.target.closest('button,a'))){
+  e.preventDefault();if(!e.repeat)startPour(e.key);return
+ }
+ if(isLoad(id))k=({ArrowLeft:'castL',ArrowRight:'castR'})[e.key];
+ if(id==='rescue')k=({ArrowLeft:'lane0',ArrowUp:'lane1',ArrowRight:'lane2','1':'lane0','2':'lane1','3':'lane2'})[e.key];
+ if(isTack(id))k=({ArrowLeft:'toward',ArrowUp:'toward',ArrowRight:'seaward',ArrowDown:'seaward'})[e.key];
+ if(id==='steer'||id==='aim')k=({ArrowLeft:'dir-1',ArrowRight:'dir1',ArrowUp:'dir0'})[e.key];
+ if(k){e.preventDefault();if(!e.repeat){command(k);dirty=true}return}
+ if(e.key===' '&&!e.target.closest('button,a')){
+  e.preventDefault();$('panel').querySelector('.playBody .primary:not(:disabled)')?.click()
+ }
+});
+document.addEventListener('visibilitychange',()=>{
+ last=0;audioLevel();
+ if(document.hidden){
+  save();if(!home&&!modal)showPage('pause');
+  if(ac)ac.suspend().catch(()=>{})
+ }else if(ac&&sound)ac.resume().catch(()=>{})
+});
+window.addEventListener('pagehide',save);
+let redraw=()=>{fitScene();resize();positionLaunch();if(!home)fitPanel();layoutArt();paint(seaTime);dirty=true};
+window.addEventListener('resize',redraw);
+const changeMotion=()=>{
+ const next=media.matches||calm;
+ if(reduced!==next){
+   releaseHands();
+   if(!home&&step().id==='rescue'){S.started=false;S.lane=-1;tick=0}
+ }
+ reduced=next;render()
+};
+if(media.addEventListener)media.addEventListener('change',changeMotion);else media.addListener(changeMotion);
+function frame(ms){
+ requestAnimationFrame(frame);
+ if(document.hidden||modal){last=0;return}
+ const elapsed=last?ms-last:0;
+ let dt=clamp(elapsed/1000,0,.15);last=ms;
+ logic(dt);
+ if(!reduced)seaTime+=dt*(!home&&['adrift','rise','promise','report','report2','courage','island','quiet'].includes(step().id)?.23:.84);
+ if(!home&&$('hull')&&$('hull').textContent.trim()!==String(S.hull)+'%'){$('hull').textContent=S.hull+'%';$('hull').setAttribute('aria-label',tr('hull')+' '+S.hull+'%')}
+ let cost=0;
+ if(dirty||!reduced&&ms-lastDraw>=[28,34,47][detail]){const start=performance.now();paint(seaTime);cost=performance.now()-start;lastDraw=ms;dirty=false}
+ observeFrame(elapsed,cost);
+}
+loadGame();resize();render();requestAnimationFrame(frame);
+
+
+})();
+</script>
+<noscript>Усі дісталися берега / All Safe to Land. Гра за Діями 27: проведи корабель Павла крізь бурю й допоможи всім 276 людям дістатися берега. JavaScript.</noscript>
+<!-- The Bible passage in this game: Acts 27:1–28:2 -->
+<script src="/next.js" data-page="voyage" defer></script>
+</body>
+</html>
