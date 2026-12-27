@@ -204,14 +204,15 @@ A report sent on GitHub wakes an AI agent, which prepares a correction for Ediso
 - No sirens, alarms, explosions or ringing phones anywhere: many visitors live with air raids.
 - In the Chinese course a word is spoken only after the chime. In `paul`, `SEA` lists the stops he reached by ship, from Acts.
 
-## Music from Suno
+## Music
 
-`music.js` puts a “Music: Off / On” switch in the header of the home page, `today`, `chapters`, `sections`, `silly`, `games/road`, `games/paul`, `games/timeline` and `games/catechism`. “On” opens Suno’s own player (`suno.com/embed/…?autoplay=true`), which starts the tune by itself; if a browser blocks that, the visitor taps Play, so the player must stay visible. “Off” takes the player away. The switch can’t see what happens inside the player: after the tune ends it still says “On”. Suno doesn’t document this setting, so test it if the music stops starting. No music file is stored here: Edison doesn’t want the tunes downloaded, and Suno no longer gives other sites a direct address of a file.
+`music.js` puts a “Music: Off / On” switch in the header of the home page, `today`, `chapters`, `sections`, `silly`, `games/road`, `games/paul`, `games/timeline` and `games/catechism`. One tap starts the tune and it repeats until the next tap. Edison asked for exactly one click and no second player, so don't go back to an embedded one (Suno's player often needed a second click). The tunes are files in `/audio`: nothing is loaded before the tap, and nothing is sent to anybody.
 
-- The seven tunes were made on 27 December 2026 in Edison’s Suno account: The Courtyard Door (home), No Reason Whatsoever (`silly`), Room to Read (`today`, `chapters`, `sections`), Sixty-Six Lamps (`road`), Sail for Macedonia (`paul`), What Came First (`timeline`), Question and Answer (`catechism`). Instrumental only. They are unlisted on Suno, which is enough for the player. If one is deleted there, its player here stops working.
-- To change a tune, put its number into `TUNES` in `music.js`. For a new page, add a line there and the page’s name to `TUNED` in `next.js`.
-- Nothing is loaded from Suno before the tap, and the line beside the switch says what Suno learns. Keep both: several of these pages promise that nothing is sent. The footers of `road` and of the pages in `TUNED` in `games/shelf.js` mention the player too.
-- No Suno player on `koly`, `games/promise` (its part about the cross is silent) or the pages that open without internet. The other games play their own music from files.
+- The seven tunes were made on 27 December 2026 with Google Gemini: `courtyard` (home), `no-reason` (`silly`), `room-to-read` (`today`, `chapters`, `sections`), `lamps` (`road`), `macedonia` (`paul`), `first` (`timeline`), `question` (`catechism`). Instrumental only. The line beside the switch says that the music was made with AI: keep it.
+- How a file is made ready: silence cut off at both ends, levelled to about −23 LUFS (quiet, because an iPhone ignores a volume set by a page), a 2 to 3 second fade at the end and 1.5 seconds of silence before it repeats, mp3 at 80 kbps, no more than about 2 MB.
+- To change a tune, add a file with a new name and put the name into `TUNES` in `music.js`; under the old name, browsers may go on playing the old tune for a while. For a new page, add a line there and the page's name to `TUNED` in `next.js`.
+- It has to be an `<audio>` element that starts inside the tap itself. Otherwise browsers block it, or an iPhone set to silent stays silent.
+- No music on `koly`, `dytyna`, `ne-naodyntsi`, `games/promise` (its part about the cross is silent) or the pages that open without internet. The other games play their own music from files.
 
 ## Vibration
 

@@ -1,24 +1,23 @@
-/* Music from Suno: a switch in the header, Off and On. On opens Suno's own player on the page and starts the tune (?autoplay=true; where a browser blocks that, the player waits for a tap on Play).
+/* Quiet music for a page: a switch in the header, “Music: Off / On”. One tap starts the tune, the next one stops it, and it goes on by itself until then.
    next.js loads this on the pages in TUNED; silly/index.html loads it itself: <script src="/music.js" data-page="silly" defer></script>
-   The music is not stored here: the player streams it from suno.com. Nothing is asked from Suno before the tap, because several of these pages promise that nothing is sent.
-   To change a tune: put the last part of its address (suno.com/song/…) into TUNES. A tune doesn't have to be published on Suno, but one that is deleted there falls silent here.
-   Each line: page: [song on Suno, where the switch goes: after the first element that matches]. */
+   The tunes are files on this site (/audio), made with Google Gemini, so nothing is sent to anybody. A file is loaded only after the tap.
+   Each line of TUNES: page: [file, where the switch goes: after the first element that matches]. How a file is made ready: MAINTAINING.md, "Music". */
 {
 const TUNES = {
-  home: ['86586623-7ae6-40f5-a649-6fbe88b42603', '.head .acts'],            // The Courtyard Door
-  silly: ['bd1efb73-e031-4dca-8035-326639669a7e', 'header .do'],            // No Reason Whatsoever
-  reading: ['097f3937-7b5b-4c99-86eb-b79fb04856b0', '.hero .head > :last-child'],   // Room to Read
-  road: ['9dee113c-31a4-4834-a010-68f5a9decdc0', '.head > :last-child'],    // Sixty-Six Lamps
-  paul: ['1cc4491d-dbf3-4dd0-8b79-eb7753021d56', '#lead'],                  // Sail for Macedonia
-  timeline: ['b795b57d-1be7-4512-b4e7-615a3bbec568', '#lead'],              // What Came First
-  pairs: ['d26b0355-1707-4e07-8c1b-af1af8e694c8', '#lead'],                 // Question and Answer
+  home: ['courtyard', '.head .acts'],
+  silly: ['no-reason', 'header .do'],
+  reading: ['room-to-read', '.hero .head > :last-child'],
+  road: ['lamps', '.head > :last-child'],
+  paul: ['macedonia', '#lead'],
+  timeline: ['first', '#lead'],
+  pairs: ['question', '#lead'],
 };
 TUNES.today = TUNES.chapters = TUNES.sections = TUNES.reading;
-const T = {   // name, off, on, the note while it is off, the note while it is on, the player's name for screen readers
-  uk: ['Музика', 'Вимкнено', 'Увімкнено', 'Музика зазвучить у плеєрі Suno. Сервіс отримає дані про відвідування і може зберегти файли cookie.', 'Музику створено за допомогою ШІ Suno.', 'Музичний плеєр Suno'],
-  en: ['Music', 'Off', 'On', 'Plays in Suno’s player. Suno will see your visit and may store cookies.', 'The music was made with Suno’s AI.', 'Suno music player'],
+const T = {   // name, off, on, beside it while it plays, when the file can't be played
+  uk: ['Музика', 'Вимкнено', 'Увімкнено', 'Створено за допомогою ШІ (Gemini).', 'Не вдалося завантажити музику. Спробуй пізніше.'],
+  en: ['Music', 'Off', 'On', 'Made with AI (Gemini).', 'The music couldn’t be loaded. Try again later.'],
 };
-const [song, place] = TUNES[document.currentScript.dataset.page] || [], spot = song && document.querySelector(place), R = document.documentElement;
+const [file, place] = TUNES[document.currentScript.dataset.page] || [], spot = file && document.querySelector(place), R = document.documentElement;
 if (spot) {
   const css = document.createElement('style');
   // On: the track is filled and the knob is a hole in it, so the difference shows on every header colour.
@@ -26,30 +25,34 @@ if (spot) {
 .tune button{display:inline-flex;align-items:center;gap:10px;font:inherit;font-weight:600;color:inherit;background:none;border:2px solid currentColor;border-radius:999px;min-height:44px;padding:6px 16px;cursor:pointer}
 .tune i{flex:none;box-sizing:border-box;width:44px;height:24px;border:2px solid currentColor;border-radius:999px;background:radial-gradient(circle at 10px 50%,currentColor 7px,transparent 7.6px)}
 .tune [aria-checked=true] i{background:radial-gradient(circle at calc(100% - 10px) 50%,transparent 7px,currentColor 7.6px)}
-.tune em{font-style:normal;min-width:1.7em}.tune em:lang(uk){min-width:5.6em}
-.tune div{flex:0 0 100%}.tune div:empty{display:none}
-.tune iframe{display:block;width:100%;max-width:360px;height:120px;border:0;border-radius:14px;background:#1e2130}.tune>span{flex:1 1 190px;max-width:52ch}
+.tune em{font-style:normal;min-width:1.7em}.tune em:lang(uk){min-width:5.6em}.tune>span:empty{display:none}
 @media print{.tune{display:none}}`;
   document.head.append(css);
   const el = (tag, o) => Object.assign(document.createElement(tag), o);
-  const box = el('div', { className: 'tune' }), btn = el('button', { type: 'button' }), name = el('span'), knob = el('i'), state = el('em'), note = el('span'), pane = el('div');
+  const box = el('div', { className: 'tune' }), btn = el('button', { type: 'button' }), name = el('span'), knob = el('i'), state = el('em'), note = el('span');
   btn.setAttribute('role', 'switch'); btn.append(name, knob, state);   // a screen reader says "Music, switch, on" from aria-label and aria-checked
-  let player = null;
+  note.setAttribute('role', 'status');
+  let tune = null, on = false, failed = false;
   const draw = () => {
     const t = T[R.lang === 'uk' ? 'uk' : 'en'];
-    name.textContent = '♪ ' + t[0]; state.textContent = player ? t[2] : t[1]; note.textContent = player ? t[4] : t[3];
-    btn.setAttribute('aria-label', t[0]); btn.setAttribute('aria-checked', !!player);
-    if (player) player.title = t[5];
+    name.textContent = '♪ ' + t[0]; state.textContent = on ? t[2] : t[1]; note.textContent = failed ? t[4] : on ? t[3] : '';
+    btn.setAttribute('aria-label', t[0]); btn.setAttribute('aria-checked', on);
   };
-  btn.onclick = () => {
-    if (player) { player.remove(); player = null; }   // taking the player away stops the sound
-    else {
-      player = el('iframe', { scrolling: 'no', referrerPolicy: 'no-referrer', allow: 'autoplay; encrypted-media', src: `https://suno.com/embed/${song}?autoplay=true` });
-      pane.append(player);   // after the switch, so that the next Tab goes into it; 120px is just enough to show all of it
+  const set = (v, bad = false) => { on = v; failed = bad; draw(); };
+  const sync = () => tune && set(!tune.paused);   // what the switch says is what the tune does
+  // An <audio> element and not Web Audio: an iPhone set to silent plays the first and mutes the second. It has to start inside the tap itself.
+  const start = () => {
+    if (!tune) {
+      tune = el('audio', { src: `/audio/${file}.mp3`, loop: true });
+      tune.addEventListener('playing', sync);
+      tune.addEventListener('pause', sync);      // also when a call or another app stops it
+      tune.addEventListener('error', () => { tune?.pause(); tune = null; set(false, true); });
     }
-    draw();
+    set(true); tune.play()?.catch(() => tune && set(!tune.paused, tune.paused && on));   // "off" before it had loaded is no failure
   };
-  box.append(btn, note, pane); draw(); spot.after(box);
+  btn.onclick = () => { if (on) { set(false); tune?.pause(); } else start(); };
+  box.append(btn, note); draw(); spot.after(box);
+  addEventListener('pagehide', () => { tune?.pause(); set(false); });   // the back button can bring the page up again as it was
   new MutationObserver(draw).observe(R, { attributes: true, attributeFilter: ['lang'] });
 }
 }
