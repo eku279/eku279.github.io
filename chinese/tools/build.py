@@ -28,7 +28,7 @@ for f in FILES:
             cur=dict(id=p[0],lv=p[0][:2].upper(),zh=p[1],uk=p[2],en=p[3],w=[],d=[],r=[],c=[],f=[],o=[]);L.append(cur);continue
         k=k[0]
         need=dict(G=2,W=3,X=4,D=4,R=2,T=2,P=1,E=3,C=5,K=4,S=5,B=4,F=5,O=3)
-        if k in need and len(p)!=need[k] and not(k=='B' and len(p)==5):warn.append(f'{f}:{n} {k} has {len(p)} fields: {l[:70]}');continue
+        if k in need and len(p)!=need[k] and not(k=='B' and len(p)==5) and not(k=='O' and len(p)==4):warn.append(f'{f}:{n} {k} has {len(p)} fields: {l[:70]}');continue
         if k=='G':cur['g']=p
         elif k=='W':
             z,_,py=p[0].rstrip('}').partition('{');mx_=MAXL[cur['lv']]
@@ -180,8 +180,15 @@ for li,le in enumerate(L):
             if x in D and D[x][3]>li:warn.append(f'{I} option {x} later')
     le['f']=nf
     no=[]
-    for z,u,e in le['o']:
-        parts=[re.sub(r'\{.*?\}','',x) for x in z.split(' ')];tk=tok(z,li,'order');no.append([parts,u,e,' '.join(p for _,p in tk if p)])
+    for z,u,e,*more in le['o']:
+        bare=lambda s:[re.sub(r'\{.*?\}','',x) for x in s.split(' ')]
+        spoken=lambda s:' '.join(p for _,p in tok(s,li,'order') if p)
+        parts=bare(z);no.append([parts,u,e,spoken(z)])
+        # other right orders of the same words
+        ways=[w.strip() for w in more[0].split('/')] if more else []
+        for w in ways:
+            if sorted(bare(w))!=sorted(x for x in parts if x not in '，。？！：；'):warn.append(f'{I} other words in: {w}')
+        if ways:no[-1].append([[bare(w),spoken(w)] for w in ways])
     le['o']=no
     # the right answer gets pinyin, unless it is itself about pinyin or a reading
     nm=[]

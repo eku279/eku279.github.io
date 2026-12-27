@@ -64,8 +64,8 @@ B: I Thessalonians 5:17|不住地祷告|Безперестанку моліть�
 F: 我一下课___回家。|就|才,都|Щойно закінчаться уроки, я йду додому.|I go home as soon as class ends.
 F: 我学汉语学了一年___。|了|的,过|Я вже рік вчу китайську.|I've been learning Chinese for a year.
 F: 现在七点一___。|刻|半,周|Зараз чверть на восьму.|It's a quarter past seven.
-O: 他 每天 跑步 半 个 小时 。|Він щодня бігає пів години.|He runs for half an hour every day.
-O: 我 有时 在 网上 买 东西 。|Я іноді купую речі в інтернеті.|I sometimes buy things online.
+O: 他 每天 跑步 半 个 小时 。|Він щодня бігає пів години.|He runs for half an hour every day.|每天 他 跑步 半 个 小时
+O: 我 有时 在 网上 买 东西 。|Я іноді купую речі в інтернеті.|I sometimes buy things online.|有时 我 在 网上 买 东西
 
 # a2-14|祝你生日快乐！|З днем народження!|Happy birthday!
 G: Дві дії водночас, послідовність; вечірка.|Two things at once, first and then; a party.
@@ -263,7 +263,7 @@ C: 坏|土 (земля) + 不|土 (earth) + 不|Підказка: земля, я
 K: Де шукати загублене|Where to look for lost things|Загублене в Китаї шукають у 失物招领处 (shīwù zhāolǐng chù), столі знахідок: він є на вокзалах, у метро й великих магазинах. Поліція — 110, швидка — 120, пожежники — 119. Якщо зник паспорт, іноземцеві спершу потрібна довідка з поліції, а тоді вже консульство. Тому варто тримати копію паспорта в телефоні.|Lost things in China end up at a 失物招领处 (shīwù zhāolǐng chù), a lost and found office, in stations, the metro and large shops. The police are 110, an ambulance 120 and the fire service 119. If a passport is lost, a foreigner first needs a police report and then goes to the consulate. It helps to keep a copy of your passport on your phone.
 S: 车到山前必有路|Доїдеш до гори — дорога знайдеться.|When the cart reaches the mountain, there will be a road.|Не хвилюйся наперед: вихід буде.|Do not worry ahead of time; a way will open.
 B: Luke 15:6|我失去的羊已经找着了|знайшов я вівцю свою тую загублену|I have found my lost sheep
-F: 我的词典___同学借走了。|被|把,让我|Мій словник узяв одногрупник.|My dictionary was borrowed by a classmate.
+F: 我的词典___同学借走了。|被|把,比|Мій словник узяв одногрупник.|My dictionary was borrowed by a classmate.
 F: ___，包在咖啡店，没丢。|放心|害怕,难过|Не хвилюйся, сумка в кав'ярні, вона не загубилася.|Don't worry, the bag is in the café. It isn't lost.
 F: 她___生气了，没跟我说话。|好像|怎么办,被|Вона, здається, розсердилася: не розмовляє зі мною.|She seems angry; she hasn't spoken to me.
 O: 我 的 护照 不见 了 。|Мій паспорт зник.|My passport has disappeared.
@@ -333,8 +333,8 @@ B: James 4:15|主若愿意，我们就可以活着，也可以做这事|Як с�
 F: 如果下雨，我们___不去公园了。|就|才,还|Якщо піде дощ, ми не підемо в парк.|If it rains, we won't go to the park.
 F: 只有努力学习，___能得到好成绩。|才|就,也|Гарну оцінку дістанеш, лише якщо старанно вчитимешся.|Only if you study hard will you get good marks.
 F: 我们打算去旅游，___还没买。|机票|节日,假期|Ми плануємо подорож, а квитків на літак ще не купили.|We are planning a trip, but we haven't bought the plane tickets yet.
-O: 只要 有 时间 ， 我 就 去 。|Якщо матиму час, то піду.|As long as I have time, I'll go.
-O: 他 昨天 十点 才 回家 。|Учора він повернувся додому аж о десятій.|He didn't get home until ten yesterday.
+O: 只要 有 时间 ， 我 就 去 。|Якщо матиму час, то піду.|As long as I have time, I'll go.|我 只要 有 时间 就 去 / 只要 我 有 时间 就 去
+O: 他 昨天 十点 才 回家 。|Учора він повернувся додому аж о десятій.|He didn't get home until ten yesterday.|昨天 他 十点 才 回家 / 昨天 十点 他 才 回家
 X: 公园|gōngyuán|парк|park
 
 # a2-18|天气越来越冷|Стає дедалі холодніше|It's getting colder and colder
@@ -390,7 +390,7 @@ T: Після прикметника 极了 означає «надзвичай�
 E: 这儿的菜好吃极了！|Тут неймовірно смачно!|The food here is absolutely delicious!
 E: 这件衣服差不多花了三百块。|Ця річ коштувала майже триста юанів.|This piece of clothing cost almost three hundred yuan.
 C: 变|亦 + 又|亦 + 又|Традиційна форма 變 складніша: 23 риски проти восьми.|The traditional form 變 is more complex: 23 strokes against eight.
-C: 静|青 (qīng, звук) + 争|青 (qīng, the sound) + 争|青 дає вимову ще в 请, 晴, 清: одна родина звучання.|青 also gives the sound in 请, 晴 and 清: one family of sounds.
+C: 静|青 (ключ) + 争 (звук)|青 (the radical) + 争 (the sound)|争 дає вимову, як і в 净 (jìng). А в 请, 晴, 清 навпаки: там звук дає 青.|争 gives the sound, as in 净 (jìng). In 请, 晴 and 清 it is the other way round: there 青 gives the sound.
 K: Шеньчжень: з містечка в мегаполіс|Shenzhen: from small town to megacity|Наприкінці 1970-х Шеньчжень біля Гонконгу був містечком серед рибальських сіл. 1980 року там створили особливу економічну зону. Тепер у місті понад 17 мільйонів мешканців, а міські автобуси перевели на електрику ще 2017 року. За такими змінами китайці старшого віку розповідають про своє життя: «до» і «після».|In the late 1970s Shenzhen, next to Hong Kong, was a small town among fishing villages. In 1980 it became a special economic zone. Today it has more than 17 million people, and its city buses had all gone electric by the end of 2017. Older people in China often tell their life stories through such changes: "before" and "after."
 S: 女大十八变，越变越好看|Дівчина росте — вісімнадцять разів міняється, і щоразу кращає.|A growing girl changes eighteen times, prettier each time.|Жартівливий комплімент дівчині, яку давно не бачили.|A playful compliment for a girl you have not seen for a long time.
 B: II Corinthians 5:17|旧事已过，都变成新的了|стародавнє минуло, ото сталось нове|The old has passed away. Behold, the new has come
@@ -529,8 +529,8 @@ B: John 10:27|我的羊听我的声音|Мого голосу слухають в
 F: 声音太小，我听___清楚。|不|没有,别|Дуже тихо, мені погано чути.|It's too quiet. I can't hear clearly.
 F: 我找___我的手机了！|到|住,完|Я знайшов свій телефон!|I've found my phone!
 F: 我给她写了一___信。|封|本,件|Я написав їй листа.|I wrote her a letter.
-O: 你 听得懂 我 的 话 吗 ？|Ти розумієш, що я кажу?|Can you understand what I'm saying?
-O: 我 终于 收到 你 的 邮件 了 。|Я нарешті отримав твій лист.|I've received your email at last.
+O: 你 听得懂 我 的 话 吗 ？|Ти розумієш, що я кажу?|Can you understand what I'm saying?|我 的 话 你 听得懂 吗
+O: 我 终于 收到 你 的 邮件 了 。|Я нарешті отримав твій лист.|I've received your email at last.|我 终于 收到 了 你 的 邮件 / 你 的 邮件 我 终于 收到 了
 X: 听得懂|tīng de dǒng|(можу) зрозуміти на слух|can understand (by listening)
 
 # a2-21|他不但认真，而且很热情|Він не лише старанний, а й привітний|He is not only careful but also warm
@@ -598,7 +598,7 @@ B: Colossians 3:23|都要从心里做|робіть від душі|work at it wi
 F: 他___会唱歌，而且会跳舞。|不但|除了,虽然|Він не лише співає, а й танцює.|He can not only sing but also dance.
 F: 除了星期天，我每天___上班。|都|还,而且|Я працюю щодня, крім неділі.|I work every day except Sunday.
 F: 对我___，这件事很重要。|来说|以外,关于|Для мене це дуже важливо.|This is very important to me.
-O: 除了 汉语 ， 他 还 会 说 英语 。|Крім китайської, він ще говорить англійською.|Besides Chinese, he can also speak English.
+O: 除了 汉语 ， 他 还 会 说 英语 。|Крім китайської, він ще говорить англійською.|Besides Chinese, he can also speak English.|他 除了 汉语 还 会 说 英语
 O: 经理 正在 开会 。|Керівник саме на нараді.|The manager is in a meeting.
 
 # a2-22|你应该多休息|Тобі треба більше відпочивати|You should rest more
@@ -714,8 +714,8 @@ B: I Timothy 6:10|贪财是万恶之根|корень усього лихого �
 F: 苹果二十块，香蕉八块，___二十八块。|一共|看来,分开|Яблука двадцять, банани вісім, разом двадцять вісім.|Apples twenty, bananas eight, twenty-eight altogether.
 F: ___学好汉语，他每天听录音。|为了|关于,离|Щоб добре вивчити китайську, він щодня слухає записи.|He listens to recordings every day in order to learn Chinese well.
 F: 一公斤是两___。|斤|毛,角|Один кілограм — це два цзіні.|One kilogram is two jin.
-O: 为了 健康 ， 她 每天 运动 。|Заради здоров'я вона щодня займається спортом.|She exercises every day for her health.
-O: 这 种 茶 多少 钱 一 斤 ？|Скільки коштує цзінь цього чаю?|How much is a jin of this tea?
+O: 为了 健康 ， 她 每天 运动 。|Заради здоров'я вона щодня займається спортом.|She exercises every day for her health.|她 为了 健康 每天 运动 / 她 每天 为了 健康 运动
+O: 这 种 茶 多少 钱 一 斤 ？|Скільки коштує цзінь цього чаю?|How much is a jin of this tea?|这 种 茶 一 斤 多少 钱 / 一 斤 这 种 茶 多少 钱
 X: 录音|lùyīn|запис (звуку)|recording
 
 # a2-24|我的家乡|Моє рідне місто|My home town

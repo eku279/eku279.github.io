@@ -28,13 +28,13 @@ E: 他是哪国人？|З якої він країни?|Which country is he from?
 E: 谁是老师？|Хто вчитель?|Who is the teacher?
 C: 国|囗 (межа) + 玉 (нефрит)|囗 (border) + 玉 (jade)|Коштовність усередині кордонів: країна.|A treasure inside a border: a country.
 C: 朋|月 + 月|月 + 月|Дві однакові частини поруч. У давнину це були дві низки мушель, які правили за гроші.|Two equal parts side by side. In ancient writing they were two strings of shells used as money.
-K: Що означають назви країн|What country names mean|中国 дослівно «серединна держава». Деякі назви добирали за першим звуком і приємним знаком: 美国 (Měiguó, «прекрасна країна») — США, 英国 (Yīngguó) — Велика Британія, 德国 (Déguó) — Німеччина. 乌克兰 просто передає звучання: Wū-kè-lán.|中国 literally means "middle country." Some names take one sound and a pleasant character: 美国 (Měiguó, "beautiful country") is the USA, 英国 (Yīngguó) is Britain and 德国 (Déguó) is Germany. 乌克兰 simply copies the sound: Wū-kè-lán.
+K: Що означають назви країн|What country names mean|中国 дослівно «серединна держава». Деякі назви добирали за одним зі звуків і приємним знаком: 美国 (Měiguó, «прекрасна країна») — США, 英国 (Yīngguó) — Велика Британія, 德国 (Déguó) — Німеччина. 乌克兰 просто передає звучання: Wū-kè-lán.|中国 literally means "middle country." Some names take one sound and a pleasant character: 美国 (Měiguó, "beautiful country") is the USA, 英国 (Yīngguó) is Britain and 德国 (Déguó) is Germany. 乌克兰 simply copies the sound: Wū-kè-lán.
 S: 四海之内皆兄弟|Між чотирма морями всі — брати.|Within the four seas all are brothers.|Далекі люди теж можуть стати близькими. Вислів походить із «Бесід і суджень» Конфуція.|People from far away can become close. The saying goes back to the Analects of Confucius.
 B: Philippians 3:20|我们却是天上的国民|Життя ж наше на небі|our citizenship is in heaven
 F: 你是___国人？|哪|谁,什么|З якої ти країни?|Which country are you from?
 F: 这是我___朋友。|的|是,也|Це мій друг.|This is my friend.
 F: ___是你的老师？|谁|哪,吗|Хто твій учитель?|Who is your teacher?
-O: 认识 你 很 高兴 。|Радий (рада) знайомству.|Nice to meet you.
+O: 认识 你 很 高兴 。|Радий (рада) знайомству.|Nice to meet you.|很 高兴 认识 你
 O: 他 是 我 的 同学 。|Він мій одногрупник.|He is my classmate.
 
 # a1-02|我爱我家|Я люблю свою родину|I love my family
@@ -127,7 +127,7 @@ B: Psalms 90:12|求你指教我们怎样数算自己的日子|Навчи нас 
 F: 你妹妹___岁？|几|谁,什么|Скільки років твоїй сестричці?|How old is your little sister?
 F: 105 = 一百___五|零|十,二|сто п'ять|one hundred and five
 F: 你的电话是___？|多少|几,谁|Який у тебе номер телефону?|What is your phone number?
-O: 我 今年 二十 岁 。|Мені двадцять років.|I am twenty years old.
+O: 我 今年 二十 岁 。|Мені двадцять років.|I am twenty years old.|今年 我 二十 岁
 O: 他 的 儿子 三 岁 。|Його синові три роки.|His son is three.
 
 # a1-04|今天星期几？|Який сьогодні день?|What day is it today?
@@ -169,7 +169,7 @@ B: Psalms 118:24|这是耶和华所定的日子|Це день, що його с�
 F: 今天星期___？|几|多少,什么|Який сьогодні день тижня?|What day is it today?
 F: 我很忙，你___？|呢|吗,的|Я зайнятий, а ти?|I'm busy, and you?
 F: Неділя — це 星期___.~Sunday is 星期___.|天|七,月|Сім днів, але не 星期七.|There are seven days, but no 星期七.
-O: 明天 我 有 中文 课 。|Завтра в мене урок китайської.|I have Chinese class tomorrow.
+O: 明天 我 有 中文 课 。|Завтра в мене урок китайської.|I have Chinese class tomorrow.|我 明天 有 中文 课
 O: 今天 不 是 星期一 。|Сьогодні не понеділок.|Today is not Monday.
 
 # a1-05|现在几点？|Котра година?|What time is it?
@@ -227,7 +227,7 @@ B: Ecclesiastes 3:1|凡事都有定期|Для всього свій час|To ev
 F: 现在___点？|几|多少,什么|Котра година?|What time is it?
 F: 2:00 = ___点|两|二,十|друга година|two o'clock
 F: 我睡八个___。|小时|点,分|Я сплю вісім годин.|I sleep for eight hours.
-O: 我 早上 六点 起床 。|Я встаю о шостій ранку.|I get up at six in the morning.
+O: 我 早上 六点 起床 。|Я встаю о шостій ранку.|I get up at six in the morning.|早上 六点 我 起床 / 早上 我 六点 起床
 O: 你 什么 时候 睡觉 ？|Коли ти лягаєш спати?|When do you go to bed?
 
 # a1-06|我的一天|Мій день|My day
@@ -275,8 +275,8 @@ B: Matthew 6:11|我们日用的饮食，今日赐给我们|Хліба нашог
 F: 我每天八点___。|上班|早饭,时间|Щодня о восьмій я йду на роботу.|I start work at eight every day.
 F: 你什么___有时间？|时候|小时,时间|Коли в тебе є час?|When do you have time?
 F: 妈妈___晚饭。|做|写,听|Мама готує вечерю.|Mum is making dinner.
-O: 我 中午 十二点 吃 午饭 。|Я обідаю о дванадцятій.|I eat lunch at twelve noon.
-O: 星期日 我们 休息 。|У неділю ми відпочиваємо.|We rest on Sunday.
+O: 我 中午 十二点 吃 午饭 。|Я обідаю о дванадцятій.|I eat lunch at twelve noon.|中午 十二点 我 吃 午饭 / 中午 我 十二点 吃 午饭
+O: 星期日 我们 休息 。|У неділю ми відпочиваємо.|We rest on Sunday.|我们 星期日 休息
 
 # a1-07|我的手机在哪儿？|Де мій телефон?|Where is my phone?
 G: Скажи, де лежать речі в кімнаті.|Say where things are in a room.
@@ -323,7 +323,7 @@ S: 在家靠父母，出门靠朋友|Удома спирайся на батьк
 B: Joshua 1:9|耶和华─你的神必与你同在|з тобою Господь, Бог твій|the LORD your God is with you
 F: 我的手机在___？|哪儿|什么,谁|Де мій телефон?|Where is my phone?
 F: 书在桌子___。(на)~书在桌子___。(on)|上|里,下|Книжка на столі.|The book is on the table.
-F: 杯子里___茶。|有|在,是|У чашці є чай.|There is tea in the cup.
+F: 杯子里___茶。|有|在,不|У чашці є чай.|There is tea in the cup.
 O: 我 的 电脑 在 房间 里 。|Мій комп'ютер у кімнаті.|My computer is in the room.
 O: 椅子 下边 有 什么 ？|Що під стільцем?|What is under the chair?
 

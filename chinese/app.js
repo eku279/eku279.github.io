@@ -142,7 +142,7 @@ function wordQ(ws, n, all) {
   });
 }
 const fillQ = f => ({ k: 'fill', h: `<div class="zh" lang="zh">${esc(f.q[ix()])}</div>`, o: shuffle([[f.a, true, 1], ...f.w.map(x => [x, false, 1])]), a: f.a, tr: f.t[ix()], s: /[A-Za-zА-яІіЇїЄє=]/.test(f.q[1]) ? f.a : f.q[1].replace('___', f.a) });
-const ordQ = o => ({ k: 'order', parts: o[0].filter(x => !/^[，。？！：；]$/.test(x)), full: o[0].join(''), h: `<div style="font-size:19px;font-weight:600">${esc(o[1 + ix()])}</div>`, py: o[3] });
+const ordQ = o => ({ k: 'order', parts: o[0].filter(x => !/^[，。？！：；]$/.test(x)), full: o[0].join(''), also: o[4] || [], h: `<div style="font-size:19px;font-weight:600">${esc(o[1 + ix()])}</div>`, py: o[3] });
 // common mistakes: the wrong and the right version, what it means and why
 const misX = m => { const i = ix(); return m.y[i].some(x => x[1]) ? m.x[i].replace(/\s/g, '') : m.x[i]; };
 const misRow = m => { const i = ix(), r = plain(m.y[i]), py = m.y[i].some(x => x[1]); return `<div class="mis"><p class="x"><b role="img" aria-label="${t().misNo}">✗</b><span lang="zh">${esc(misX(m))}</span></p><div class="v"><b role="img" aria-label="${t().misYes}">✓</b><div class="zh">${py ? zh(m.y[i]) : `<span lang="zh">${esc(r)}</span>`}</div>${py ? say(r) : ''}</div><p class="tr">${esc(m.t[i])}</p><p class="why">${rich(m.w[i])}</p></div>`; };
@@ -165,7 +165,7 @@ function quiz(el, qs, onEnd) {
     if (q.k !== 'order') { const o = q.o[b.dataset.k]; if (!o) return; $$('.opts button', box).forEach((x, k) => { x.disabled = true; if (q.o[k][1]) x.classList.add('good'); }); if (!o[1]) b.classList.add('bad'); return end(box, q, o[1]); }
     const slot = $('.slot', box), op = $('.opts', box);
     if ('cl' in b.dataset) $$('button', slot).forEach(x => op.append(x));
-    else if ('ck' in b.dataset) { const got = $$('button', slot).map(x => x.textContent).join(''); if (!got) return; $$('button', box).forEach(x => { x.disabled = true; }); end(box, q, got === q.parts.join('')); }
+    else if ('ck' in b.dataset) { const got = $$('button', slot).map(x => x.textContent).join(''); if (!got) return; $$('button', box).forEach(x => { x.disabled = true; }); const w = q.also.find(x => x[0].join('') === got); if (w) { q.full = got + q.full.slice(-1); q.py = w[1]; } end(box, q, !!w || got === q.parts.join('')); }
     else (b.parentNode === slot ? op : slot).append(b);
   };
 }
@@ -295,7 +295,7 @@ const P = {
       lang: 'zh', ui: S.lang, sets, start: from || (last ? last.id : S.place ? S.place.toLowerCase() + '-01' : 'a0'),
       words: id => { const ls = of(id), w = pool(ls.flatMap(l => l.w)); return (w.length >= 6 || ls.length > 1 ? w : pool([...ls[0].w, ...L.slice(Math.max(0, L.indexOf(ls[0]) - 2), L.indexOf(ls[0]) + 1).flatMap(l => l.w)])).map(as); },
       pool: id => pool(L.filter(l => l.lv === of(id)[0].lv).flatMap(l => l.w)).map(as),
-      lines: async id => { const ls = of(id); await load(ls[0].lv); return ls.flatMap(l => l.o).map(o => ({ p: o[0].filter(x => !/^[，。？！：；]$/.test(x)), full: o[0].join(''), m: o[1 + i] })); },
+      lines: async id => { const ls = of(id); await load(ls[0].lv); return ls.flatMap(l => l.o).map(o => ({ p: o[0].filter(x => !/^[，。？！：；]$/.test(x)), also: (o[4] || []).map(x => x[0]), full: o[0].join(''), m: o[1 + i] })); },
       verse: async id => { const l = shuffle(of(id))[0]; await load(l.lv); return { a: l.b.z, aRef: l.b.rz + ', 和合本', b: l.b[S.lang], bRef: i ? l.b.re + ', BSB' : l.b.ru + ', переклад Івана Огієнка' }; },
       speak, voice: () => !!voice(), cards: () => '#review', full: '/pilgrim/#' + S.lang, chosen: id => history.replaceState(null, '', '#games-' + id),
     });

@@ -141,7 +141,7 @@ D: 李律师|意思是：灯一闪就关掉电源，等它凉了再打开。|Т�
 D: 小雨|法律和科技的文字，真像两门外语！|Юридичні й технічні тексти — наче дві іноземні мови!|Legal and technical writing are like two foreign languages!
 D: 李律师|诀窍是一样的：先找“谁、在什么条件下、必须做什么”。|Секрет той самий: спершу знайдіть, хто, за якої умови і що мусить зробити.|The trick is the same: first find who, under what condition, must do what.
 R: Умова й запобіжник: 倘若, 以防|Condition and precaution: 倘若, 以防
-T: 倘若 — книжне «якщо», трохи урочистіше за 若 і 如果. 以防 + небажане = «щоб не сталося»: заперечення після нього не потрібне. Самостійно вживають 以防万一 «про всяк випадок».|倘若 is a literary "if," a little more solemn than 若 and 如果. 以防 + something unwanted = "in case of, to guard against": no negative is needed after it. 以防万一, "just in case," stands on its own.
+T: 倘若 — книжне «якщо», урочистіше за 如果 й близьке до 若. 以防 + небажане = «щоб не сталося»: заперечення після нього не потрібне. Самостійно вживають 以防万一 «про всяк випадок».|倘若 is a literary "if," more solemn than 如果 and close to 若. 以防 + something unwanted = "in case of, to guard against": no negative is needed after it. 以防万一, "just in case," stands on its own.
 E: 倘若出现故障，请与我们联系。|У разі несправності зверніться до нас.|In the event of a fault, please contact us.
 E: 请把密码记下来，以防忘记。|Запишіть пароль, щоб не забути.|Write down the password in case you forget it.
 R: Лише тоді можна: 须…方可…|Only then may one: 须…方可…
@@ -168,7 +168,7 @@ F: 出门带把伞吧，___下雨。|以防|倘若,方可|Візьми пара�
 F: 未经许可使用别人的照片是___行为。|侵权|辐射,充电|Використовувати чужі фото без дозволу — порушення прав.|Using other people's photos without permission is an infringement.
 F: ___产品出现故障，请马上联系我们。|倘若|以防,方可|Якщо виріб несправний, одразу зв'яжіться з нами.|If the product develops a fault, please contact us at once.
 F: 须经本人同意___使用。|方可|以防,倘若|Використовувати можна лише за згодою особи.|It may be used only with the person's consent.
-O: 说明书 上 写 着 药 的 副作用 。|В інструкції вказано побічну дію ліків.|The leaflet states the side effects of the medicine.
+O: 说明书 上 写 着 药 的 副作用 。|В інструкції вказано побічну дію ліків.|The leaflet states the side effects of the medicine.|药 的 说明书 上 写 着 副作用
 O: 法庭 听取 了 证人 的 陈述 。|Суд вислухав свідчення.|The court heard the statement of the witness.
 
 # c2-23|即兴演讲与辩论|Імпровізована промова й дебати|Impromptu speaking and debate
@@ -177,7 +177,7 @@ W: 辩论|дебатувати; дебати|to debate; debate
 W: 反驳|заперечити, спростувати|to retort, to refute
 W: 驳回|відхилити (скаргу)|to reject, to overrule
 W: 滔滔不绝|говорити без угаву|talking non-stop
-W: 头头是道|складно й логічно|clear and logical
+W: 头头是道|чітко й логічно|clear and logical
 W: 理直气壮|упевнений у своїй правоті|bold and confident with justice on one's side
 W: 自相矛盾|суперечити самому собі|to contradict oneself
 W: 尚且|навіть|even
@@ -307,7 +307,7 @@ T: Другові: 我特想你！ У листі: 我一直很想念你. У ви
 E: 我特想你，快回来吧！|Страх як скучила, вертайся швидше!|I miss you so much, come back soon!
 E: 离别数月，十分想念，盼早日重逢。|Минуло кілька місяців, дуже сумую й чекаю на скору зустріч.|Some months have passed; I miss you greatly and hope we meet again soon.
 R: Ритм промови: 排比 і 设问|The rhythm of a speech: 排比 and 设问
-T: 排比 — три схожі частини, остання найдовша або найважливіша. 设问 — мовець сам питає й сам відповідає, і слухач устигає подумати. Одного такого прийому на промову досить: від п'яти поспіль люди втомлюються.|排比 is three parallel parts, the last the longest or weightiest. 设问 is a question the speaker answers himself, which gives the listener time to think. One such device per speech is enough: five in a row are tiring.
+T: 排比 — три або більше схожих частин, остання найдовша або найважливіша. 设问 — мовець сам питає й сам відповідає, і слухач устигає подумати. Одного такого прийому на промову досить: від п'яти поспіль люди втомлюються.|排比 is three or more parallel parts, the last the longest or weightiest. 设问 is a question the speaker answers himself, which gives the listener time to think. One such device per speech is enough: five in a row are tiring.
 E: 语言是路，语言是桥，语言是我们共同的家。|Мова — це дорога, мова — це міст, мова — це наш спільний дім.|Language is a road, language is a bridge, language is the home we share.
 E: 什么是好文章？读完以后还想再读一遍的，就是好文章。|Що таке добрий текст? Той, який, дочитавши, хочеш перечитати.|What is good writing? What you want to read again once you have finished it.
 R: Довге речення, яке не губить слухача|A long sentence that doesn't lose the listener

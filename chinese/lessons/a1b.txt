@@ -142,7 +142,7 @@ F: 你喜欢___喜欢看电影？|不|吗,很|Ти любиш дивитися �
 F: 我___朋友一起玩。|和|是,也|Я проводжу час із друзями.|I hang out with my friends.
 F: 这首歌很___。|好听|好吃,便宜|Ця пісня гарно звучить.|This song sounds nice.
 O: 我 很 喜欢 唱 歌 。|Я дуже люблю співати.|I like singing very much.
-O: 你 有 没有 时间 ？|У тебе є час?|Do you have time?
+O: 你 有 没有 时间 ？|У тебе є час?|Do you have time?|你 有 时间 没有
 
 # a1-14|你怎么去？|Чим ти їдеш?|How are you getting there?
 G: Транспорт, мета поїздки й напрямок.|Transport, the purpose of a trip and direction.
@@ -201,7 +201,7 @@ W: 非常|надзвичайно|extremely, very
 W: 有点儿|трохи (занадто)|a bit (too)
 W: 怎么样|як? який?|how? what is it like?
 X: 下雪|xià xuě|іде сніг|to snow
-X: 敖德萨|Àodésà|Одеса|Odesa
+X: 敖德萨|Áodésà|Одеса|Odesa
 X: 哈尔滨|Hā'ěrbīn|Харбін|Harbin
 D: 李明|安娜，敖德萨今天天气怎么样？|Анно, яка сьогодні погода в Одесі?|Anna, what's the weather like in Odesa today?
 D: 安娜|今天下雨，有点儿冷。北京呢？|Іде дощ, трохи холодно. А в Пекіні?|It's raining and a bit cold. What about Beijing?
@@ -372,7 +372,7 @@ B: John 9:25|从前我是眼瞎的，如今能看见了|я був сліпим, 
 F: 昨天我买___一本书。|了|的,呢|Учора я купив книжку.|I bought a book yesterday.
 F: 我昨天___上班。|没|不要,很|Учора я не був на роботі.|I didn't go to work yesterday.
 F: 你看___我的手机了吗？|见|听,找|Ти не бачив мого телефону?|Have you seen my phone?
-O: 我们 去 了 公园 。|Ми ходили в парк.|We went to the park.
+O: 我们 去 了 公园 。|Ми ходили в парк.|We went to the park.|我们 去 公园 了
 O: 她 没有 吃 早饭 。|Вона не снідала.|She didn't eat breakfast.
 
 # a1-19|喂，你在做什么呢？|Алло, що ти робиш?|Hello, what are you doing?
@@ -419,7 +419,7 @@ F: 他们___上课呢。|正在|有的,哪儿|У них саме урок.|They 
 F: 我妈妈___医院工作。|在|是,到|Моя мама працює в лікарні.|My mum works at a hospital.
 F: 我___妈妈打电话。|给|和,在|Я дзвоню мамі.|I am calling my mum.
 O: 你 在 做 什么 呢 ？|Що ти робиш?|What are you doing?
-O: 我 住 在 敖德萨 。|Я живу в Одесі.|I live in Odesa.
+O: 我 住 在 敖德萨 。|Я живу в Одесі.|I live in Odesa.|我 在 敖德萨 住
 
 # a1-20|请进！|Заходьте!|Come in!
 G: Іди в гості: пропозиції, подарунки й повторення рівня A1.|Visit friends: suggestions, gifts and a review of A1.
@@ -457,11 +457,11 @@ E: 一只猫和两只狗|один кіт і два собаки|one cat and two 
 E: 三本书、一件衣服、五块钱|три книжки, одна річ (одяг), п'ять юанів|three books, one piece of clothing, five yuan
 C: 猫|犭 (тварина) + 苗 (miáo, звук)|犭 (animal) + 苗 (miáo, the sound)|犭 ліворуч мають назви тварин: 猫, 狗. А 苗 (miáo) нагадує нявкання.|Animal names have 犭 on the left: 猫, 狗. And 苗 (miáo) sounds like a meow.
 C: 吧|口 (рот) + 巴 (bā, звук)|口 (mouth) + 巴 (bā, the sound)|Той самий принцип, що й у 吗: рот і звук.|The same recipe as 吗: a mouth and a sound.
-K: Що нести в гості|What to bring|У гості беруть фрукти, чай або солодощі. Господар може кілька разів відмовитися з ввічливості, це звичайний ритуал. Подарунок часто не розгортають одразу. Не даруй годинник: «подарувати годинник» (送钟, sòng zhōng) звучить так само, як «бути біля вмирущого» (送终). А ще не дари чотири однакові речі: 四 нагадує про смерть.|Take fruit, tea or sweets when you visit. Your host may politely refuse several times; it is an ordinary ritual. Gifts are often not opened right away. Do not give a clock: "to give a clock" (送钟, sòng zhōng) sounds the same as "to attend a dying person" (送终). And avoid giving four of anything, since 四 recalls death.
+K: Що нести в гості|What to bring|У гості беруть фрукти, чай або солодощі. Господар може кілька разів відмовитися з ввічливості, це звичайний ритуал. Подарунок часто не розгортають одразу. Не даруй годинник: «подарувати годинник» (送钟, sòng zhōng) звучить так само, як «бути біля вмирущого» (送终). А ще не даруй чотири однакові речі: 四 нагадує про смерть.|Take fruit, tea or sweets when you visit. Your host may politely refuse several times; it is an ordinary ritual. Gifts are often not opened right away. Do not give a clock: "to give a clock" (送钟, sòng zhōng) sounds the same as "to attend a dying person" (送终). And avoid giving four of anything, since 四 recalls death.
 S: 有朋自远方来，不亦乐乎|Друг прийшов здалеку — хіба це не радість?|A friend comes from far away: is that not a joy?|Другий рядок «Бесід і суджень» Конфуція. Ним і досі вітають гостей.|The second line of the Analects of Confucius. People still welcome guests with it.
 B: Revelation of John 3:20|看哪，我站在门外叩门|Ось Я стою під дверима та стукаю|Behold, I stand at the door and knock
 F: 我们走___！|吧|吗,呢|Ходімо!|Let's go!
 F: 我有一___小猫。|只|本,件|У мене є котик.|I have a kitten.
 F: 老师___我一本书。|给|买,在|Учитель дає мені книжку.|The teacher gives me a book.
-O: 我们 星期天 再见 吧 ！|Побачимося в неділю!|Let's meet again on Sunday!
+O: 我们 星期天 再见 吧 ！|Побачимося в неділю!|Let's meet again on Sunday!|星期天 我们 再见 吧
 O: 我 想 问 你 一 个 问题 。|Хочу поставити тобі запитання.|I'd like to ask you a question.

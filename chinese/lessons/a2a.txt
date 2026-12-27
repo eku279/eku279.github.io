@@ -33,7 +33,7 @@ X: 照片|zhàopiàn|фото|photo
 D: 小雨|安娜，照片上的女孩儿是你妹妹吗？|Анно, дівчинка на фото — це твоя сестричка?|Anna, is the girl in the photo your little sister?
 D: 安娜|是，她今年九岁，个子比我矮一点儿。|Так, їй дев'ять, вона трохи нижча за мене.|Yes. She's nine, and a bit shorter than me.
 D: 小雨|她的眼睛真大，跟你一样！|Які в неї великі очі, точно як у тебе!|Her eyes are so big, just like yours!
-D: 安娜|她的头发比我长，也比我聪明。|Волосся в неї довше, ніж у мене, і вона розумніша за мене.|Her hair is longer than mine, and she's cleverer than me.
+D: 安娜|她的头发比我长，她也比我聪明。|Волосся в неї довше, ніж у мене, і вона розумніша за мене.|Her hair is longer than mine, and she's cleverer than me.
 D: 小雨|我姐姐比我高三厘米，也比我瘦。|Моя сестра на три сантиметри вища за мене і худіша.|My older sister is three centimetres taller than me, and thinner.
 D: 安娜|你们家谁最高？|А хто у вас у родині найвищий?|Who is the tallest in your family?
 D: 小雨|我弟弟最高，他一米九！|Найвищий мій молодший брат, у нього метр дев'яносто!|My younger brother. He's one metre ninety!
@@ -132,8 +132,8 @@ S: 读万卷书，行万里路|Прочитай десять тисяч суво
 B: John 1:18|从来没有人看见神|Ніхто Бога ніколи не бачив|No one has ever seen God
 F: 你坐___船吗？|过|的,在|Ти колись плавав на кораблі?|Have you ever been on a boat?
 F: 她___去过北京。|没|不,没有了|Вона не була в Пекіні.|She has never been to Beijing.
-F: 我去过三___动物园。|次|个,本|Я був у зоопарку тричі.|I have been to the zoo three times.
-O: 我 没 吃过 这个 菜 。|Я ніколи не їв цієї страви.|I have never eaten this dish.
+F: 我去过三___动物园。|次|件,本|Я був у зоопарку тричі.|I have been to the zoo three times.
+O: 我 没 吃过 这个 菜 。|Я ніколи не їв цієї страви.|I have never eaten this dish.|这个 菜 我 没 吃过
 O: 这 是 我 第一次 坐 飞机 。|Я вперше лечу літаком.|This is my first time on a plane.
 
 # a2-03|快要下雪了|Скоро піде сніг|It's about to snow
@@ -341,8 +341,8 @@ B: Psalms 23:4|也不怕遭害，因为你与我同在|то не буду боя
 F: 虽然很贵，___我很喜欢。|但是|所以,因为|Хоч і дорого, але мені дуже подобається.|It's expensive, but I like it a lot.
 F: 我___历史感兴趣。|对|跟,在|Я цікавлюся історією.|I'm interested in history.
 F: 每个人___有名字。|都|就,很|У кожного є ім'я.|Everyone has a name.
-O: 汉语 虽然 难 ， 但是 很 有意思 。|Китайська хоч і важка, але цікава.|Chinese is difficult, but interesting.
-O: 我 每天 练习 写 汉字 。|Я щодня вправляюся писати ієрогліфи.|I practise writing characters every day.
+O: 汉语 虽然 难 ， 但是 很 有意思 。|Китайська хоч і важка, але цікава.|Chinese is difficult, but interesting.|虽然 汉语 难 但是 很 有意思
+O: 我 每天 练习 写 汉字 。|Я щодня вправляюся писати ієрогліфи.|I practise writing characters every day.|每天 我 练习 写 汉字
 
 # a2-06|请帮我一下|Допоможи мені, будь ласка|Please help me
 G: Проси про допомогу й переїзди на нову квартиру.|Ask for help and move into a new flat.
@@ -554,8 +554,8 @@ B: John 19:30|成了|Звершилось|It is finished
 F: 作业我写___了。|完|懂,遍|Я зробив домашнє завдання.|I've finished my homework.
 F: 老师说得太快，我___听懂。|没|别,不是|Учитель говорив надто швидко, я не зрозумів.|The teacher spoke too fast and I didn't understand.
 F: 这个字你写___了，再写一遍。|错|开始,懂|Цей ієрогліф ти написав неправильно, напиши ще раз.|You wrote this character wrong. Write it again.
-O: 你 听懂 老师 的 话 了 吗 ？|Ти зрозумів слова вчителя?|Did you understand what the teacher said?
-O: 我 还 没 写完 作业 。|Я ще не зробив домашнє завдання.|I haven't finished my homework yet.
+O: 你 听懂 老师 的 话 了 吗 ？|Ти зрозумів слова вчителя?|Did you understand what the teacher said?|老师 的 话 你 听懂 了 吗
+O: 我 还 没 写完 作业 。|Я ще не зробив домашнє завдання.|I haven't finished my homework yet.|作业 我 还 没 写完
 X: 话|huà|слова, мова|words, speech
 
 # a2-09|请进来坐吧|Заходьте, сідайте|Come in and sit down
@@ -597,7 +597,7 @@ D: 小雨|安娜，我到了，在你家 楼 下。|Анно, я прийшла,
 D: 安娜|你上来吧！门开着。|Підіймайся! Двері відчинені.|Come up! The door's open.
 D: 小雨|外面下雨，我带了伞。可以进去吗？|Надворі дощ, я з парасолькою. Можна зайти?|It's raining outside and I've got my umbrella. Can I come in?
 D: 安娜|快进来，请坐！伞放在门口吧。|Заходь швидше, сідай! Парасольку постав біля дверей.|Come in, come in, sit down! Leave the umbrella by the door.
-D: 小雨|你的邻居出去了吗？|А твої сусіди пішли?|Has your neighbour gone out?
+D: 小雨|你的邻居出去了吗？|А твоя сусідка пішла?|Has your neighbour gone out?
 D: 安娜|出去了，晚上才回来。洗手间在后面。|Так, повернеться аж увечері. Туалет далі, позаду.|Yes, she won't be back until evening. The washroom is at the back.
 D: 小雨|你看，外面飞过来一只小鸟！|Дивись, пташка прилетіла!|Look, a little bird has flown over!
 D: 安娜|别动，我去拿手机！|Не рухайся, я по телефон!|Don't move, I'll get my phone!
@@ -620,7 +620,7 @@ P: дієслово + 上 / 下 / 进 / 出 / 回 / 过 / 起 + 来 / 去~verb +
 E: 他从房间里走出来了。|Він вийшов із кімнати.|He walked out of the room.
 E: 大家都站起来了。|Усі встали.|Everyone stood up.
 X: 从|cóng|з, від|from
-C: 出|паросток із землі|a shoot out of the ground|Схоже на дві гори одна на одній, але давній знак показував ногу, що виходить із ями.|It looks like two mountains, but the old sign showed a foot leaving a pit.
+C: 出|нога, що виходить із ями|a foot leaving a pit|Схоже на дві гори одна на одній, але гори тут ні до чого: давній знак показував ногу над ямою.|It looks like two mountains, but it has nothing to do with them: the old sign showed a foot above a pit.
 C: 飞|крило|a wing|Традиційна форма 飛 показує птаха з розправленими крилами.|The traditional form 飛 shows a bird with spread wings.
 K: Гість біля дверей|A guest at the door|Гостя зустрічають і проводжають. Господар часто йде з гостем до ліфта або й до вулиці, а гість каже 别送了, «не проводжайте». Прощаючись, господар каже 慢走 (màn zǒu), дослівно «іди повільно», тобто «щасливої дороги». Те саме скажуть і в крамниці чи ресторані.|Guests are met and seen off. The host often walks them to the lift or even to the street, and the guest says 别送了, "don't see me off." At parting the host says 慢走 (màn zǒu), literally "walk slowly," which means "take care." You will hear it in shops and restaurants too.
 S: 出门看天色，进门看脸色|Виходиш — глянь на небо, заходиш — глянь на обличчя.|Going out, look at the sky; coming in, look at people's faces.|Зважай на настрій людей і на обставини.|Pay attention to people's moods and to circumstances.
@@ -695,7 +695,7 @@ X: 戴|dài|носити (годинник, окуляри, шапку)|to wear 
 C: 笑|⺮ (бамбук) + 夭 (yāo, звук)|⺮ (bamboo) + 夭 (yāo, the sound)|Підказка для пам'яті: бамбук згинається від вітру, як людина від сміху.|A memory hint: bamboo bends in the wind like a person bending with laughter.
 C: 红|纟 (шовк) + 工 (gōng, звук)|纟 (silk) + 工 (gōng, the sound)|纟 — шовкова нитка. Її мають назви кольорів: тканини фарбували.|纟 is a silk thread. Colour words have it because cloth was dyed.
 K: Шовк і довга сукня|Silk and the long dress|Шовк у Китаї виробляють щонайменше п'ять тисяч років, і довго його секрет берегли. Дорогою, яку пізніше назвали Шовковим шляхом, тканини йшли аж до Середземного моря. Сукня 旗袍 (qípáo) набула сучасного вигляду в Шанхаї 1920-х років. А тепер серед молоді популярний 汉服 (hànfú), одяг за зразками давніх епох.|Silk has been made in China for at least five thousand years, and for a long time the method was kept secret. Along what was later called the Silk Road, cloth travelled as far as the Mediterranean. The 旗袍 (qípáo) dress took its modern shape in Shanghai in the 1920s. Today many young people enjoy 汉服 (hànfú), clothes modelled on those of ancient dynasties.
-S: 情人眼里出西施|В очах закоханого кожна — Сі Ші.|In a lover's eyes every beloved is Xi Shi.|Краса — в очах того, хто дивиться. Сі Ші — легендарна красуня.|Beauty is in the eye of the beholder. Xi Shi was a legendary beauty.
+S: 情人眼里出西施|В очах закоханого кожна — Сі Ши.|In a lover's eyes every beloved is Xi Shi.|Краса — в очах того, хто дивиться. Сі Ши — легендарна красуня.|Beauty is in the eye of the beholder. Xi Shi was a legendary beauty.
 B: Romans 13:14|总要披戴主耶稣基督|зодягніться Господом Ісусом Христом|clothe yourselves with the Lord Jesus Christ
 F: 她穿___红色的裙子。|着|得,在|На ній червона спідниця.|She is wearing a red skirt.
 F: 我买了一___新鞋。|双|条,本|Я купив нову пару взуття.|I bought a new pair of shoes.

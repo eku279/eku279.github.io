@@ -3,7 +3,7 @@
 A free Mandarin course (simplified characters) in Ukrainian and English.
 Page: https://eku279.github.io/chinese/
 
-**Status: draft.** The lessons were written by AI (Claude). All levels, A0 to C2, were also reviewed by a second AI (Gemini), and the points that held up were corrected. No native speaker of Chinese has checked them yet. Corrections are welcome: open an issue or write to [@edi2730](https://www.instagram.com/edi2730/) on Instagram.
+**Status: draft.** The lessons were written by AI (Claude). All levels, A0 to C2, were also reviewed by a second AI (Gemini), and the points that held up were corrected. On December 27, 2026 two AI models in Google Antigravity (Gemini and Claude Opus) read A1, A2 and most of C2 again; Claude checked every point and corrected the real mistakes. No native speaker of Chinese has checked them yet. Corrections are welcome: open an issue or write to [@edi2730](https://www.instagram.com/edi2730/) on Instagram.
 
 ## What is ready
 
@@ -44,7 +44,7 @@ D: speaker|Chinese|uk|en   R: grammar heading (uk|en)  T: explanation (uk|en)
 P: pattern (uk~en)         E: example|uk|en            Y: sounds, e.g. mā 妈|má 麻
 C: character|parts uk|parts en|note uk|note en         K: culture title uk|en|text uk|en
 S: saying|literal uk|literal en|meaning uk|meaning en  B: verse reference|zh|uk|en
-F: question with ___|answer|wrong,wrong|uk|en          O: words in order, with spaces|uk|en
+F: question with ___|answer|wrong,wrong|uk|en          O: words in order, with spaces|uk|en|other right orders, split by /
 ```
 
 Then run:
