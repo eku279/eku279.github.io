@@ -9,6 +9,7 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 | `chapters` | Біблія, розділ за розділом: a short devotional on each chapter, added one book at a time. The texts are in `chapters/data`, one file per book; `index.json` is the menu. How they are written: `chapters/GUIDE.md`; `tools/chapters.py` builds them |
 | `sections` | Біблія, уривок за уривком: the same, but one devotional for each headed passage (where the NASB 1995 begins a new heading; only the verse numbers are taken from it). A passage that is one whole chapter links to `chapters`. Rules: `sections/GUIDE.md`; `tools/sections.py` builds them |
 | `pytannia` | Розмова на кухні, honest questions that keep people from believing, linked to the lessons. Ukrainian, English and a Chinese set for students (`#zh`) |
+| `apologetics` | Готові відповісти / Ready to answer: 21 conversations that train believers to answer questions about the faith, with practice replies, videos and a printable group sheet each (draft). The texts are in `apologetics/*.txt`, the look in `template.html`; `tools/apologetics.py` builds `index.html` (it needs `data/items.json` of the Reformed Library), so never edit `index.html` by hand. Keep the statements about other faiths true to their own official sources. Quotes single verses from NASB 1995 and Огієнко: keep the notice |
 | `growing` | Рости у Христі, 12 short lessons |
 | `rodyna` | Нова віра, та сама родина / New faith, same family: calm replies for a new believer's relatives (draft) |
 | `nedilia` | Моя перша неділя / My first Sunday: what happens in an evangelical church, and signs of a healthy or harmful one (draft) |
@@ -76,7 +77,7 @@ After every change GitHub also runs the tests of `dokazy` and `dopomoha` (`.gith
 ## Bible texts and pictures
 
 - `today`, `chapters` and `sections` go through whole books of the Bible, so their English verses are from the Berean Standard Bible (public domain; the text is in `interpreter/bible`). The NASB may not be used there: its publisher allows up to 1,000 verses, but not a whole book.
-- `growing`, `rodyna`, `nedilia`, `udvoh`, `istoria`, `workbook`, `line`, `pytannia`, `doctrines`, `tulip` and `books` quote single passages from the NASB 1995. Keep the notice with the link to www.Lockman.org on those pages.
+- `growing`, `rodyna`, `nedilia`, `udvoh`, `istoria`, `workbook`, `line`, `pytannia`, `doctrines`, `tulip`, `apologetics` and `books` quote single passages from the NASB 1995. Keep the notice with the link to www.Lockman.org on those pages.
 - `counsel` quotes the Berean Standard Bible in English and Biblica's Open New Ukrainian Translation in Ukrainian (CC BY-SA 4.0: keep the notice in its footer). That translation counts most psalms one lower.
 - `games/bible` quotes single verses: NASB 1995 in English (keep the notice on its start page), Огієнко in Ukrainian. It never pictures God, Jesus or an angel: the Shepherd in John 10 is only heard, and only in words from that chapter.
 - `games/nehemiah`, `games/joseph` and `games/tyndale` quote single verses: NASB 1995 in English (the notice is on each “About this game” page: keep it), Огієнко in Ukrainian. They never picture God. Each “About” page also says what the game adds to the Bible or to history.
