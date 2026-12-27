@@ -77,7 +77,7 @@ F: ___下大雨，因此比赛取消了。|由于|尽管,即使|Через зл�
 F: 他太累了，___站着也能睡觉。|甚至|千万,因此|Він такий утомлений, що засне навіть стоячи.|He's so tired that he could even sleep standing up.
 F: 我___也不吃这种东西了！|再|又,还|Я більше ніколи цього не їстиму!|I'll never eat this kind of thing again!
 F: 学校里___抽烟。|禁止|停止,保护|У школі заборонено курити.|Smoking is forbidden at school.
-O: 保护 环境 是 我们 的 责任 。|Берегти довкілля — наш обов'язок.|Protecting the environment is our responsibility.
+O: 保护 环境 是 我们 的 责任 。|Берегти довкілля — наш обов'язок.|Protecting the environment is our responsibility.|我们 的 责任 是 保护 环境
 O: 我 再也 不 迟到 了 。|Я більше ніколи не спізнюватимуся.|I'll never be late again.
 X: 再也|zài yě|більше (не)|(not) any more
 
@@ -163,7 +163,7 @@ F: ___夏天相比，我更喜欢秋天。|跟|比,对|Порівняно з л�
 F: 他三十岁___。|左右|大约,以内|Йому років тридцять.|He is thirty or so.
 F: 百分之五十就是___分之一。|二|五,十|П'ятдесят відсотків — це одна друга.|Fifty per cent is one half.
 O: 坐 公交车 不如 坐 地铁 快 。|Автобусом повільніше, ніж на метро.|The bus is not as fast as the metro.
-O: 跟 北京 相比 ， 这儿 冬天 很 暖和 。|Порівняно з Пекіном, тут узимку тепло.|Compared with Beijing, winter here is warm.
+O: 跟 北京 相比 ， 这儿 冬天 很 暖和 。|Порівняно з Пекіном, тут узимку тепло.|Compared with Beijing, winter here is warm.|跟 北京 相比 冬天 这儿 很 暖和 / 这儿 冬天 跟 北京 相比 很 暖和
 
 # b1-11|这件事让我很高兴|Почуття та їхні причини|Feelings and their causes
 G: Скажи, що тебе радує, дратує, дивує. 使 / 让 / 叫, ……死了, 有什么……的.|Say what pleases, annoys or surprises you. 使 / 让 / 叫, ……死了, 有什么……的.
@@ -242,7 +242,7 @@ F: 我一天没吃饭，饿___了！|死|完,懂|Я цілий день не ї�
 F: 这有___好笑的？|什么|怎么,哪儿|Та що ж тут смішного?|What's so funny about that?
 F: 对不起，我向你___。|道歉|原谅,抱歉|Вибач, я перепрошую.|I'm sorry. I apologize to you.
 O: 这 件 事 让 我 很 失望 。|Це мене дуже розчарувало.|This disappointed me a lot.
-O: 我 受不了 他 的 脾气 。|Я не витримую його вдачі.|I can't stand his temper.
+O: 我 受不了 他 的 脾气 。|Я не витримую його вдачі.|I can't stand his temper.|他 的 脾气 我 受不了
 X: 向|xiàng|до, у бік|towards, to
 
 # b1-12|难道你忘了吗？|Хіба ти забув?|Did you really forget?
@@ -321,4 +321,4 @@ F: ___不喜欢放假啊？|谁|什么,难道|Хто ж не любить кан
 F: 时间太晚了，___来不及了。|恐怕|难道,故意|Уже пізно, боюся, не встигнемо.|It's too late. I'm afraid we won't make it.
 F: 我___迟到了，还好赶上了车。|差点儿|老是,偶尔|Я мало не запізнився, але, на щастя, встиг на автобус.|I was nearly late, but luckily I caught the bus.
 O: 他 不 是 故意 的 。|Він не навмисно.|He didn't do it on purpose.
-O: 难道 你 忘了 我们 的 约会 吗 ？|Хіба ти забув про нашу зустріч?|Have you forgotten our date?
+O: 难道 你 忘了 我们 的 约会 吗 ？|Хіба ти забув про нашу зустріч?|Have you forgotten our date?|你 难道 忘了 我们 的 约会 吗

@@ -153,7 +153,7 @@ F: 我们应该___学习。|互相|共,俩|Нам слід учитися одн
 F: 大家有说有___，非常高兴。|笑|话,哭|Усі балакали й сміялися, було дуже весело.|Everyone was talking and laughing, very happy.
 F: ___不睡觉，我也要写完。|就是|还是,只有|Навіть якщо не спатиму, допишу.|Even if I don't sleep, I'll finish writing it.
 F: 这件事我得跟父母___一下。|商量|打扰,安排|Про це мені треба порадитися з батьками.|I have to talk this over with my parents.
-O: 我 支持 你 的 决定 。|Я підтримую твоє рішення.|I support your decision.
+O: 我 支持 你 的 决定 。|Я підтримую твоє рішення.|I support your decision.|你 的 决定 我 支持
 O: 我们 俩 有 共同 的 爱好 。|У нас двох спільне захоплення.|The two of us have a hobby in common.
 X: 决定|juédìng|рішення; вирішити|decision; to decide
 
@@ -238,7 +238,7 @@ F: 班里有三十___个人。|来|近,至少|У групі близько тр�
 F: 比赛___在明天下午两点开始。|将|被,把|Матч почнеться завтра о другій дня.|The match will begin at two tomorrow afternoon.
 F: 参加的人数___了五百。|超过|分为,出现|Учасників було понад п'ятсот.|More than five hundred people took part.
 O: 这 篇 文章 的 内容 很 丰富 。|Стаття дуже змістовна.|The article is full of content.
-O: 北京 是 中国 的 首都 。|Пекін — столиця Китаю.|Beijing is the capital of China.
+O: 北京 是 中国 的 首都 。|Пекін — столиця Китаю.|Beijing is the capital of China.|中国 的 首都 是 北京
 
 # b1-20|手机改变生活|Телефон змінює життя|How phones change our lives
 G: Говори про техніку й звички. 连……都……，更……, 无论……都……, 用来 / 用于.|Talk about technology and habits. 连……都……，更……, 无论……都……, 用来 / 用于.

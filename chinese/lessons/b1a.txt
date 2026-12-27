@@ -77,7 +77,7 @@ F: 他___会说汉语，还会说英语。|不仅|虽然,因为|Він гово�
 F: 这件事___谁负责？|由|按照,离|Хто за це відповідає?|Who is in charge of this?
 F: 我们___经理的要求准备资料。|按照|由,被|Ми готуємо матеріали так, як просить керівник.|We are preparing the materials as the manager asked.
 F: 大学___以后，你想做什么工作？|毕业|招聘,出差|Ким ти хочеш працювати після університету?|What work do you want to do after you graduate?
-O: 这 个 工作 很 适合 你 。|Ця робота тобі дуже підходить.|This job suits you well.
+O: 这 个 工作 很 适合 你 。|Ця робота тобі дуже підходить.|This job suits you well.|你 很 适合 这 个 工作
 O: 他 不仅 有 经验 ， 还 很 努力 。|Він не лише має досвід, а ще й старанний.|He not only has experience but also works hard.
 
 # b1-02|第一次面试|Перша співбесіда|My first job interview
@@ -137,7 +137,7 @@ D: 经理|你觉得自己有什么优点？|Які, на вашу думку, у
 D: 小雨|首先，我做事认真；其次，我的英语很流利。|По-перше, я сумлінна. По-друге, вільно говорю англійською.|First, I am careful in my work. Second, my English is fluent.
 D: 经理|那你的缺点呢？|А вади?|And your weak points?
 D: 小雨|我对自己太严格，有时会很累。|Я надто вимоглива до себе й іноді втомлююся.|I am too strict with myself, and sometimes it wears me out.
-D: 经理|作为翻译，你怎么看准时？|Як перекладачка, що ви думаєте про пунктуальність?|As a translator, what do you think about being on time?
+D: 经理|作为翻译，你怎么看准时这个问题？|Як перекладачка, що ви думаєте про пунктуальність?|As a translator, what do you think about being on time?
 D: 小雨|对于翻译来说，准时非常重要。|Для перекладача пунктуальність дуже важлива.|For a translator, being on time is very important.
 D: 经理|你给我的印象很好。我们考虑一下，下星期通知你。|Ви справили гарне враження. Ми обміркуємо й наступного тижня вас повідомимо.|You've made a good impression. We'll think it over and let you know next week.
 R: По-перше, по-друге: 首先……，其次……|First, second: 首先……，其次……
@@ -147,7 +147,7 @@ E: 找工作首先要看条件，其次看工资。|Шукаючи роботу,
 R: Щодо когось або чогось: 对于|Regarding: 对于
 T: 对于 вводить тему, про яку йдеться далі. Його завжди можна замінити на 对, але 对 не завжди можна замінити на 对于: 他对我很好.|对于 introduces the topic of what follows. You can always replace it with 对, but not the other way round: 他对我很好.
 E: 对于这个问题，大家有不同的回答。|На це запитання в усіх різні відповіді.|Everyone has a different answer to this question.
-E: 对于年轻人，第一个工作很重要。|Для молоді перша робота дуже важлива.|For young people, the first job is very important.
+E: 对于年轻人来说，第一个工作很重要。|Для молоді перша робота дуже важлива.|For young people, the first job is very important.
 R: Як хто: 作为|As: 作为
 T: 作为 називає роль, від якої людина говорить чи діє. Воно стоїть на початку речення.|作为 names the role in which someone speaks or acts. It stands at the start of the sentence.
 P: 作为 + роль，+ підмет + …~作为 + role，+ subject + …
@@ -165,7 +165,7 @@ F: 首先要认真，___要准时。|其次|其中,首先|По-перше, тр�
 F: ___这个问题，我没有办法。|对于|由,作为|Щодо цієї проблеми я безсилий.|There is nothing I can do about this problem.
 F: 请把这张表格___好。|填写|打印机,印象|Заповніть, будь ласка, цей бланк.|Please fill in this form.
 O: 他 给 我 的 印象 很 好 。|Він справив на мене гарне враження.|He made a good impression on me.
-O: 对于 我 来说 ， 这 次 面试 很 重要 。|Для мене ця співбесіда дуже важлива.|This interview is very important to me.
+O: 对于 我 来说 ， 这 次 面试 很 重要 。|Для мене ця співбесіда дуже важлива.|This interview is very important to me.|这 次 面试 对于 我 来说 很 重要
 
 # b1-03|租房子|Винаймаємо житло|Renting a flat
 G: Опиши квартиру й домовся про ціну. 既……又……, 要是……就……, 够……的.|Describe a flat and agree on the price. 既……又……, 要是……就……, 够……的.
@@ -243,8 +243,8 @@ F: 这个房子既便宜___干净。|又|还是,而且不|Ця квартира 
 F: ___明天不下雨，我们就去看房子。|要是|虽然,不仅|Якщо завтра не буде дощу, підемо дивитися квартиру.|If it doesn't rain tomorrow, we'll go and see the flat.
 F: 这个厨房___大的！|够|更,太|Яка простора кухня!|What a big kitchen!
 F: 我忘了带___，进不了家。|钥匙|房租,镜子|Я забув ключі й не можу потрапити додому.|I forgot my keys and can't get in.
-O: 要是 房租 不 贵 ， 我 就 租 。|Якщо плата невисока, я винайму.|If the rent isn't high, I'll take it.
-O: 这 个 地方 既 安静 又 方便 。|Тут і тихо, і зручно.|This place is both quiet and convenient.
+O: 要是 房租 不 贵 ， 我 就 租 。|Якщо плата невисока, я винайму.|If the rent isn't high, I'll take it.|房租 要是 不 贵 我 就 租
+O: 这 个 地方 既 安静 又 方便 。|Тут і тихо, і зручно.|This place is both quiet and convenient.|这 个 地方 既 方便 又 安静
 
 # b1-04|网上购物|Покупки в мережі|Shopping online
 G: Купуй, порівнюй, повертай. 只好, 却, 并不 / 并没.|Buy, compare, return. 只好, 却, 并不 / 并没.
@@ -312,7 +312,7 @@ R: Зовсім не: 并不 / 并没|Not at all: 并不 / 并没
 T: 并 перед 不 або 没 підсилює заперечення: «насправді не так, як ти думаєш». Без заперечення 并 означає «і» та з'єднує дієслова: 看懂并记住.|并 before 不 or 没 strengthens a negative: "it is not as you may think." With no negative, 并 means "and" and links verbs: 看懂并记住.
 E: 贵的东西并不一定好。|Дорога річ не обов'язково добра.|Expensive things are not necessarily good.
 E: 我并没说不买。|Я й не казав, що не куплю.|I never said I wouldn't buy it.
-C: 购|贝 (мушля) + 勾 (gōu, звук)|贝 (shell) + 勾 (gōu, the sound)|貝 — мушля, давні гроші. Її мають слова про торгівлю: 费, 货, 贵.|貝 is a shell, the money of old. Words about trade have it: 费, 货, 贵.
+C: 购|贝 (мушля) + 勾 (gōu, звук)|贝 (shell) + 勾 (gōu, the sound)|贝 — мушля, давні гроші. Її мають слова про торгівлю: 费, 货, 贵.|贝 is a shell, the money of old. Words about trade have it: 费, 货, 贵.
 C: 袋|代 (dài, звук) + 衣 (одяг)|代 (dài, the sound) + 衣 (clothes)|Мішок шили з тканини, тому внизу 衣.|A bag was sewn from cloth, so 衣 is at the bottom.
 K: 11.11: день самотніх і знижок|11.11: singles and sales|11 листопада в датах чотири одиниці, тому студенти назвали його 光棍节 (Guānggùn Jié), День самотніх. 2009 року торговий майданчик Taobao зробив цього дня великий розпродаж, і тепер 双十一 (Shuāng Shíyī) — найбільше свято покупок у світі. Посилку кур'єр часто лишає в шафі з комірками: 快递柜 (kuàidìguì) відчиняють кодом із телефона.|11 November has four ones in its date, so students called it 光棍节 (Guānggùn Jié), Singles' Day. In 2009 the shopping site Taobao held a big sale on that day, and now 双十一 (Shuāng Shíyī) is the largest shopping festival in the world. Couriers often leave parcels in a locker: you open the 快递柜 (kuàidìguì) with a code from your phone.
 S: 货比三家不吃亏|Порівняй товар у трьох крамницях — не прогадаєш.|Compare goods in three shops and you will not lose out.|Не купуй одразу, спершу порівняй.|Do not buy at once; compare first.
@@ -322,4 +322,4 @@ F: 这个牌子很有名，质量___不好。|却|只好,才|Марка відо
 F: 我___没忘，只是没时间。|并|却是,只好|Я зовсім не забув, просто не мав часу.|I didn't forget at all. I just had no time.
 F: 今天这些衣服都___，便宜极了。|打折|后悔,支付|Сьогодні на весь одяг знижка, дуже дешево.|All the clothes are on sale today, really cheap.
 O: 他 想 买 ， 却 没有 钱 。|Він хоче купити, а грошей немає.|He wants to buy it, but he has no money.
-O: 我 只好 取消 这 次 购物 。|Довелося скасувати цю покупку.|I had to cancel this purchase.
+O: 我 只好 取消 这 次 面试 。|Довелося скасувати цю співбесіду.|I had to cancel this interview.

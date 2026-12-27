@@ -97,7 +97,7 @@ F: ___这次考试来看，他进步很大。|从|由,对|Судячи з цьо
 F: 这门课由理论和实践两部分___。|组成|分析,掌握|Цей курс складається з теорії й практики.|This course is made up of theory and practice.
 F: 他会说英语、汉语___法语。|以及|不过,因为|Він говорить англійською, китайською, а також французькою.|He speaks English, Chinese and also French.
 F: 这次考试我终于___了！|及格|录取,提问|Цей іспит я нарешті склав!|I've finally passed this exam!
-O: 我 想 从 另 一个 角度 分析 这 个 问题 。|Я хочу проаналізувати це питання з іншого боку.|I want to analyse this question from another angle.
+O: 我 想 从 另 一个 角度 分析 这 个 问题 。|Я хочу проаналізувати це питання з іншого боку.|I want to analyse this question from another angle.|这 个 问题 我 想 从 另 一个 角度 分析
 O: 他 善于 用 简单 的 话 说明 道理 。|Він уміє пояснити суть простими словами.|He is good at explaining things in simple words.
 X: 法语|Fǎyǔ|французька мова|French
 X: 道理|dàolǐ|сенс, істина|reason, sense
@@ -199,7 +199,7 @@ F: ___签了合同，就不能随便改。|一旦|虽然,不仅|Щойно пі�
 F: 多带一点儿钱吧，___不够呢？|万一|一旦,虽然|Візьми більше грошей, а раптом не вистачить?|Take more money. What if it isn't enough?
 F: ___我有时间，我一定去看你。|假如|不仅,虽然|Якби я мав час, я б неодмінно тебе провідав.|If I had time, I would certainly visit you.
 F: 他在这家公司___了三个月。|实习|成立,就业|Він три місяці стажувався в цій фірмі.|He was an intern at this company for three months.
-O: 每 个 人 都 有 自己 的 长处 和 短处 。|У кожного є свої сильні й слабкі сторони.|Everyone has strong points and weak points.
+O: 每 个 人 都 有 自己 的 长处 和 短处 。|У кожного є свої сильні й слабкі сторони.|Everyone has strong points and weak points.|每 个 人 都 有 自己 的 短处 和 长处
 O: 他 终于 实现 了 自己 的 愿望 。|Він нарешті здійснив своє бажання.|He finally made his wish come true.
 
 # b2-03|办公室里|Робочі стосунки|Office life
@@ -403,6 +403,6 @@ F: 唱歌、跳舞、画画，___，只要是艺术，她都喜欢。|总之|因
 F: 学校改进了设备，___提高了教学质量。|从而|总之,然而|Школа оновила обладнання й так поліпшила навчання.|The school improved its equipment and so raised the quality of teaching.
 F: 对不起，我可以___你一下吗？|打断|否认,批准|Перепрошую, можна вас перебити?|Sorry, may I interrupt you?
 O: 双方 终于 达成 了 协议 。|Сторони нарешті дійшли згоди.|The two sides finally reached an agreement.
-O: 我 不 赞成 这 个 方案 。|Я не підтримую цього плану.|I don't approve of this plan.
+O: 我 不 赞成 这 个 方案 。|Я не підтримую цього плану.|I don't approve of this plan.|这 个 方案 我 不 赞成
 X: 双方|shuāngfāng|обидві сторони|both sides
 X: 改进|gǎijìn|удосконалити|to improve

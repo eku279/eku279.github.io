@@ -170,7 +170,7 @@ F: 我把这首歌听了十___。|遍|顿,趟|Я прослухав цю піс�
 F: 我想___参加汉语班。|报名|点名,入学|Я хочу записатися на курс китайської.|I want to sign up for a Chinese class.
 F: 对不起，我把你的生日___了。|忘|挂,敲|Вибач, я забув про твій день народження.|I'm sorry, I forgot your birthday.
 O: 请 把 你 的 名字 写 清楚 。|Напиши, будь ласка, розбірливо своє ім'я.|Please write your name clearly.
-O: 他 把 作文 又 写了 一 遍 。|Він переписав твір ще раз.|He wrote the essay out once more.
+O: 他 把 作文 又 写了 一 遍 。|Він переписав твір ще раз.|He wrote the essay out once more.|他 又 把 作文 写了 一 遍
 X: 首|shǒu|лічильне слово для пісень|measure word for songs
 
 # b1-15|中国的节日|Китайські свята|Chinese festivals
@@ -252,7 +252,7 @@ F: 他病了，但是___去上班。|仍然|于是,从来|Він захворі�
 F: 他们为了孩子___努力。|而|却,并|Вони стараються заради дітей.|They work hard for their children.
 F: 晚会下个星期___。|举行|表示,祝贺|Вечір відбудеться наступного тижня.|The party will be held next week.
 O: 他 仍然 住 在 老家 。|Він досі живе в рідних місцях.|He still lives in his home town.
-O: 我们 一起 庆祝 春节 。|Ми разом святкуємо Новий рік.|We celebrate Spring Festival together.
+O: 我们 一起 庆祝 春节 。|Ми разом святкуємо Новий рік.|We celebrate Spring Festival together.|春节 我们 一起 庆祝
 
 # b1-16|送礼的学问|Мистецтво дарувати|The art of giving gifts
 G: Вибери подарунок і подаруй його. 选……当 / 做……, 与, 等, ……之一.|Choose a gift and give it. 选……当 / 做……, 与, 等, ……之一.
