@@ -28,7 +28,7 @@ if (spot) {
 .tune [aria-checked=true] i{background:radial-gradient(circle at calc(100% - 10px) 50%,transparent 7px,currentColor 7.6px)}
 .tune em{font-style:normal;min-width:1.7em}.tune em:lang(uk){min-width:5.6em}
 .tune div{flex:0 0 100%}.tune div:empty{display:none}
-.tune iframe{display:block;width:100%;max-width:360px;height:112px;border:0;border-radius:14px;background:#1e2130}.tune>span{flex:1 1 190px;max-width:52ch}
+.tune iframe{display:block;width:100%;max-width:360px;height:120px;border:0;border-radius:14px;background:#1e2130}.tune>span{flex:1 1 190px;max-width:52ch}
 @media print{.tune{display:none}}`;
   document.head.append(css);
   const el = (tag, o) => Object.assign(document.createElement(tag), o);
@@ -44,8 +44,8 @@ if (spot) {
   btn.onclick = () => {
     if (player) { player.remove(); player = null; }   // taking the player away stops the sound
     else {
-      player = el('iframe', { referrerPolicy: 'no-referrer', allow: 'autoplay; encrypted-media', src: `https://suno.com/embed/${song}?autoplay=true` });
-      pane.append(player);   // after the switch, so that the next Tab goes into it; 112px is the least height that shows all of it
+      player = el('iframe', { scrolling: 'no', referrerPolicy: 'no-referrer', allow: 'autoplay; encrypted-media', src: `https://suno.com/embed/${song}?autoplay=true` });
+      pane.append(player);   // after the switch, so that the next Tab goes into it; 120px is just enough to show all of it
     }
     draw();
   };
