@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <title>Style menu</title>
 <meta name="description" content="126 looks for Bible videos, slides and covers: what each one suits, and a sample picture for many of them. Search, filter and keep a list of your own.">
-<meta name="robots" content="noindex">
 <link rel="canonical" href="https://eku279.github.io/styles/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://eku279.github.io/styles/"><meta property="og:title" content="Style menu"><meta property="og:description" content="126 looks for Bible videos, slides and covers, and what each one suits."><meta property="og:image" content="https://eku279.github.io/styles/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -136,6 +135,7 @@ $('d').onclose=()=>{if(kind==='saved')draw()};
 fetch('styles.json').then(r=>r.json()).then(x=>{styles=x;draw()}).catch(()=>{$('msg').textContent='The styles could not be loaded. Please open the page again.'});
 }
 </script>
+<script src="/next.js" data-page="styles" defer></script>
 <script src="/report.js" defer></script>
 </body>
 </html>
