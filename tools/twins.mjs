@@ -21,7 +21,8 @@ const CYR = /[\u0400-\u04ff]/, HOME = 'https://eku279.github.io';
 const INLINE = /^\/?(a|b|i|em|strong|span|q|br|small|u|sup|sub|code|mark|s|kbd|wbr|var|abbr|cite|tspan)$/i;
 const ATTR = /(\s(?:aria-label|title|alt|placeholder|content|aria-description|data-label|label)\s*=\s*)("[^"]*"|'[^']*')/gi;
 // what a reader could see, in the language of the original
-const wanted = (t, from) => (from === 'uk' ? CYR.test(t) : /[A-Za-z]{2}/.test(t.replace(/<\/?\d+>|\{\d+\}|&[a-z]+;/g, '')) || /^[^A-Za-z]*\b[AI]\b/.test(t));
+const DRAW = /^\s*(?:(?:(?:translate|rotate|scale|skew|matrix|rgba?|hsla?|cubic-bezier|url|calc|blur|brightness)(?:[XYZ]|3d)?\([^)]*\)|[a-z-]+="[^"]*"|[a-z-]+:[^;]*;)[\s,;]*)+$/;   // drawing commands and attributes
+const wanted = (t, from) => !DRAW.test(t) && (from === 'uk' ? CYR.test(t) : /[A-Za-z]{2}/.test(t.replace(/<\/?\d+>|\{\d+\}|&[a-z]+;/g, '')) || /^[^A-Za-z]*\b[AI]\b/.test(t));
 
 /* One run of text and tags -> pieces. visit(text) gives the translation or null. */
 function markup(src, from, visit, plain) {
@@ -69,7 +70,7 @@ function markup(src, from, visit, plain) {
 // places where a string is a key or a command, never a text
 const words = new Set();   // single small English words: often code, sometimes text. --todo shows them; the ones that are text go into "also" in config.json
 const SILENT = new Set(['getElementById', 'querySelector', 'querySelectorAll', 'closest', 'matches', 'addEventListener', 'removeEventListener', 'getContext', 'getItem', 'setItem', 'removeItem', 'createElement', 'createElementNS', 'setProperty', 'getPropertyValue', 'toggle', 'contains', 'matchMedia', 'getAttribute', 'removeAttribute', 'hasAttribute', 'createOscillator', 'dispatchEvent', 'require', 'RegExp', 'Path2D', 'split', 'localeCompare', 'Error']);
-const CODE = /^(#[0-9a-f]{3,8}|[a-z][\w.#:-]*|[-\w.]+\/[-\w./]*|use strict|(?:[\d.,%-]+\s+)*[\d.-]*\d(?:px|rem|em|vh|vw|deg|ms|s)\b[\s\S]*|[\w-]+\s[\d.]+m?s\b[\s\S]*|[.kwrpmyegbnltvohcdsiazux⏎\n]+|(rgb|hsl)a?\(.*|M[\d .,a-zA-Z-]+[zZ]?|[A-Z]?[a-z]*(Key|Arrow)\w*|Arrow\w+|Escape|Enter|Tab|Space|Backspace|Digit\d|Key[A-Z])$/;
+const CODE = /^(#[0-9a-f]{3,8}|[a-z][\w.#:-]*|[-\w.]+\/[-\w./]*|use strict|(?:[\d.,%-]+\s+)*[\d.-]*\d(?:px|rem|em|vh|vw|deg|ms|s)\b[\s\S]*|[\w-]+\s[\d.]+m?s\b[\s\S]*|[.kwrpmyegbnltvohcdsiazux⏎\n]+|(rgb|hsl)a?\(.*|M\s*-?[\d.][\d .,a-zA-Z-]*|[A-Z]?[a-z]*(Key|Arrow)\w*|Arrow\w+|Escape|Enter|Tab|Space|Backspace|Digit\d|Key[A-Z])$/;
 
 function script(src, from, visit, where, c) {
   const all = c.all, still = new Set(c.data || []), also = new Set(c.also || []);   // c.data: constants that stay as they are
@@ -147,9 +148,22 @@ function page(html, c, from, visit, where) {
   }).join('');
 }
 
+// Fonts without Ukrainian letters -> the nearest one that has them, for pages with "fonts": true in config.json
+const FONTS = {
+  'Kalam': ['Caveat', 'wght@400;700'], 'Courier Prime': ['Cousine', 'ital,wght@0,400;0,700;1,400'], 'Besley': ['Roboto Slab', 'wght@700;800;900'], 'Atkinson Hyperlegible': ['Golos Text', 'wght@400;700'],
+  'Barlow Semi Condensed': ['Fira Sans Condensed', 'wght@600;700'], 'Barlow Condensed': ['Sofia Sans Condensed', 'ital,wght@0,600;0,700;0,800;1,700;1,800'], 'Barlow': ['Fira Sans', 'ital,wght@0,400;0,500;0,600;0,700;1,400'],
+  'Figtree': ['Onest', 'wght@400;500;600;700;800'], 'Gloock': ['Yeseva One', ''], 'Archivo': ['Golos Text', 'wght@400;500;600;700;800;900'], 'Limelight': ['Yeseva One', ''], 'Caprasimo': ['Rubik', 'wght@900'],
+  'Bodoni Moda': ['Playfair Display', 'ital,wght@0,500;0,700;0,900;1,700'], 'Libre Caslon Text': ['Lora', 'ital,wght@0,400;0,700;1,400'], 'Instrument Sans': ['Golos Text', 'wght@400;600;700'], 'Alfa Slab One': ['Roboto Slab', 'wght@900'],
+  'Architects Daughter': ['Neucha', ''], 'Schibsted Grotesk': ['Onest', 'wght@400;500;700'], 'Zilla Slab': ['Roboto Slab', 'wght@500;700'], 'Marcellus': ['Forum', ''], 'Young Serif': ['Yeseva One', ''], 'UnifrakturCook': ['Ruslan Display', ''],
+  'Newsreader': ['Literata', 'ital,opsz,wght@0,7..72,400;0,7..72,500;0,7..72,600;1,7..72,400;1,7..72,500'], 'IM Fell English': ['Old Standard TT', 'ital@0;1'], 'Bowlby One': ['Seymour One', ''], 'Bricolage Grotesque': ['Unbounded', 'wght@500;700;800'],
+};
+const fonts = t => t.replace(/family=([A-Za-z+]+)(:[^&"']*)?/g, (m, n) => { const f = FONTS[n.replaceAll('+', ' ')]; return f ? `family=${f[0].replaceAll(' ', '+')}${f[1] && ':' + f[1]}` : m; })
+  .replace(new RegExp(`(?<=["':,\\s])(${Object.keys(FONTS).sort((a, b) => b.length - a.length).join('|')})(?=["']|\\s*[,;}])`, 'g'), (m, n) => FONTS[n][0]);
+
 function build(c, mode) {
   const from = c.from, to = from === 'uk' ? 'en' : 'uk', file = `${ROOT}/tools/twins/${c.map || c.id}.json`;
-  const map = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {}, skip = new Set(c.skip || []), todo = new Map(), seen = new Set();
+  const read = f => (fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, 'utf8')) : {}), own = read(file);
+  const map = c.base ? { ...read(`${ROOT}/tools/twins/${c.base}.json`), ...own } : own, skip = new Set(c.skip || []), todo = new Map(), seen = new Set();
   const visit = t => {
     seen.add(t);
     if (skip.has(t)) return null;
@@ -161,21 +175,22 @@ function build(c, mode) {
   for (const p of c.pages) {   // [original, twin] from the root
     let [a, b] = p, s = fs.readFileSync(`${ROOT}/${a}`, 'utf8');
     if (a.endsWith('.js')) { for (const [x, y] of c.replace || []) s = s.replaceAll(x, y); files.push([b, script(s, from, visit, a, c)]); continue; }
-    const deep = path.posix.relative(path.posix.dirname(b), path.posix.dirname(a)) + '/', own = new Set(c.pages.filter(x => x[0] !== a).map(x => path.posix.relative(path.posix.dirname(a), x[0])));
+    const deep = path.posix.relative(path.posix.dirname(b), path.posix.dirname(a)) + '/', mine = new Set(c.pages.filter(x => x[0] !== a).map(x => path.posix.relative(path.posix.dirname(a), x[0])));
     let out = page(s, c, from, visit, a);
     // files that belong to the original: one folder up, unless the twin has its own
-    out = out.replace(/(\s(?:src|href|srcset|poster)=)(["']?)([^"'\s>]+)/g, (m, k, q, u) => (/^([a-z]+:|\/|#|\{|\$)/i.test(u) || own.has(u.replace(/[?#].*/, '')) ? m : k + q + deep + u));
+    out = out.replace(/(\s(?:src|href|srcset|poster)=)(["']?)([^"'\s>]+)/g, (m, k, q, u) => ((!q && !/^[\w./-]+\.\w+$/.test(u)) || /^([a-z]+:|\/|#|\{|\$)/i.test(u) || mine.has(u.replace(/[?#].*/, '')) ? m : k + q + deep + u));
     const A = '/' + a.replace(/index\.html$/, ''), B = '/' + b.replace(/index\.html$/, '');
     out = out.replace(/<html([^>]*?)\slang="[^"]*"/, `<html$1 lang="${to}"`).replaceAll(`"${HOME}${A}"`, `"${HOME}${B}"`)
       .replace(/<!--twin-->[\s\S]*?<!--\/twin-->/g, m => m.replace(/data-lang="\w+"/, `data-lang="${to}"`).replace(/data-other="[^"]*"/, `data-other="${A}"`).replace(new RegExp(`(hreflang="${from}" href=")[^"]*`), `$1${HOME}${A}`))
       .replace(/<a class="twin"([^>]*)>[^<]*<\/a>/g, (m, x) => `<a class="twin"${x.replace(/href="[^"]*"/, `href="${A}"`).replace(/lang="\w+"/g, `lang="${from}"`)}>${from === 'uk' ? 'Українська' : 'English'}</a>`);
+    if (c.fonts) out = fonts(out).replace(/“|\\u201c/g, '«').replace(/”|\\u201d/g, '»');   // quotation marks around a piece of code
     for (const [x, y] of c.replace || []) { if (!out.includes(x) && c.pages.length === 1) console.warn(`${c.id}: nothing to replace: ${x.slice(0, 60)}`); out = out.replaceAll(x, y); }
     files.push([b, out]);
   }
   if (mode === 'todo') { for (const [t, n] of todo) console.log(`${n}|${t.replace(/\n/g, '⏎')}`); if (words.size) console.log('# single words left out: ' + [...words].join(' ')); return todo; }
-  if (mode === 'add') return { map, todo, file };
+  if (mode === 'add') return { map: own, all: map, todo, file };
   for (const [b, s] of files) { fs.mkdirSync(path.dirname(`${ROOT}/${b}`), { recursive: true }); fs.writeFileSync(`${ROOT}/${b}`, s); }
-  const old = Object.keys(map).filter(k => !seen.has(k));
+  const old = Object.keys(own).filter(k => !seen.has(k));
   if (todo.size || old.length) console.log(`${c.id}: ${todo.size} without a translation, ${old.length} translations no longer used`);
   return todo;
 }
@@ -183,7 +198,7 @@ function build(c, mode) {
 const [mode, id, input] = process.argv.slice(2);
 if (mode === '--todo') build(CONFIG.find(c => c.id === id), 'todo');
 else if (mode === '--add') {
-  const { map, todo, file } = build(CONFIG.find(c => c.id === id), 'add'), by = new Map([...todo].map(([t, n]) => [String(n), t]));
+  const { map, all, todo, file } = build(CONFIG.find(c => c.id === id), 'add'), by = new Map([...todo].map(([t, n]) => [String(n), t]));
   let bad = 0;
   const tags = t => (t.match(/<\/?\d+>/g) || []).sort().join(), holes = t => new Set((t.match(/\{\d+/g) || []));
   for (const line of fs.readFileSync(input, 'utf8').split('\n')) {
@@ -195,7 +210,7 @@ else if (mode === '--add') {
     map[src] = text;
   }
   // "." for every number not mentioned: those stay as they are
-  const left = [...todo].filter(([t]) => !(t in map));
+  const left = [...todo].filter(([t]) => !(t in map) && !(t in all));
   if (process.argv.includes('--rest-same')) for (const [t] of left) map[t] = '';
   fs.writeFileSync(file, JSON.stringify(map, null, 0).replace(/","/g, '",\n"') + '\n');
   console.log(`${Object.keys(map).length} translations saved, ${process.argv.includes('--rest-same') ? 0 : left.length} left, ${bad} problems`);

@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,indexifembedded">
+<link rel="canonical" href="https://eku279.github.io/silly/do-not-press-the-button/uk/">
+<title>Не натискайте кнопку</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Overpass:wght@400;600;800;900&display=swap">
+<style>
+:root{color-scheme:light dark;--paper:light-dark(#fff,#1b1a20);--ink:light-dark(#1d2329,#f4f1ea);--soft:light-dark(#5b6269,#b5b2ac);--line:light-dark(#d9d9d6,#3a3940);--hit:light-dark(#1d2329,#f4b81f);--hitink:light-dark(#fff,#1d1a10)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.42 Overpass,"Trebuchet MS",sans-serif;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;touch-action:manipulation;-webkit-user-select:none;user-select:none;cursor:pointer}
+:focus-visible{outline:3px solid #2b7de0;outline-offset:3px}
+
+header{display:flex;align-items:center;gap:12px;padding:6px max(14px,calc(50% - 560px));min-height:56px;background:var(--paper)}
+h1{font-size:18px;font-weight:800;line-height:1.1;margin:0}
+header p{margin:3px 0 0;font-size:14px;line-height:1.2;color:var(--soft)}
+header div{flex:1}
+#mute{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:transparent;display:grid;place-items:center}
+#mute svg{width:26px}
+#mute[aria-pressed=true] .on{display:none}#mute[aria-pressed=false] .off{display:none}
+
+#stage{position:relative;overflow:hidden;background-color:var(--wall);transition:background-color .8s;isolation:isolate}
+#stage::before{content:"";position:absolute;inset:0;background:var(--pat);background-size:var(--ps,auto);z-index:-2}
+#floor{position:absolute;inset:auto 0 0;height:21%;background-color:var(--floor);border-top:max(8px,1.6vh) solid var(--skirt);z-index:-1;transition:background-color .8s,border-color .8s}
+#sign{position:absolute;top:14px;left:50%;transform:translateX(-50%);width:min(86%,430px);min-height:78px;border:0;border-radius:9px;background:#fdfdf8;color:#1d2329;box-shadow:inset 0 0 0 3px #fdfdf8,inset 0 0 0 6px #1d2329,0 7px 0 #0003;padding:15px 26px 11px;font-size:clamp(18px,5vw,25px);font-weight:900;line-height:1.08;text-align:center;z-index:3;transform-origin:50% -30px}
+#sign.swing{animation:swing .9s ease-out}
+#sign::before,#sign::after{content:"";position:absolute;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#9aa0a3;box-shadow:inset -1px -1px 0 #0005}
+#sign::before{left:13px}#sign::after{right:13px}
+#sign i{display:block;font:700 clamp(20px,5.4vw,26px)/1 Caveat,cursive;color:#b3261e;margin-top:4px;transform:rotate(-1.5deg)}
+@keyframes swing{0%{rotate:0deg}20%{rotate:1.8deg}50%{rotate:-1.1deg}75%{rotate:.5deg}100%{rotate:0deg}}
+
+.unit{position:absolute;bottom:4%;left:50%;height:min(80%,480px);aspect-ratio:320/420;transform:translateX(-50%);z-index:2;transition:left .6s}
+.unit svg{width:100%;height:100%;overflow:visible;display:block;pointer-events:none}
+.unit .hit{position:absolute;left:8%;right:8%;top:16%;height:40%;border:0;background:transparent;border-radius:46%;padding:0}
+.pair .unit{height:min(66%,62vw,400px)}
+.pair #ua{left:max(26%,calc(50% - 190px))}.pair #ub{left:min(74%,calc(50% + 190px))}
+#ub{display:none}.pair #ub{display:block}
+.cap{transition:transform .13s cubic-bezier(.3,1.7,.5,1)}
+.down .cap{transform:translateY(40px);transition:transform .04s}
+.lean{transition:rotate .4s;transform-origin:50% 90%}
+.eyes{animation:blink 5.2s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+.wob .unit svg{animation:wob .22s linear 3}
+@keyframes wob{25%{translate:-3px 0}75%{translate:3px 0}}
+
+.prop{position:absolute;border:0;padding:0;background:none;z-index:1;animation:up .5s ease-out both}
+.prop svg{width:100%;height:100%;display:block;overflow:visible}
+.prop.l,.prop.r{bottom:7%;height:min(50%,300px);aspect-ratio:200/300}
+.prop.l{left:max(-24px,calc(50% - 440px))}.prop.r{right:max(-24px,calc(50% - 440px))}
+.prop.wl,.prop.wr{top:22px;height:min(38%,190px);aspect-ratio:1;display:none}
+.prop.wl{left:calc(50% - 440px)}.prop.wr{right:calc(50% - 440px)}
+@media(min-width:900px){.prop.wl,.prop.wr{display:block}}
+@media(min-width:640px) and (max-width:899px){.prop.l{left:4%}.prop.r{right:4%}}
+@keyframes up{from{opacity:0;translate:0 14px}}
+
+#panel{background:var(--paper);padding:14px max(18px,calc(50% - 330px)) max(12px,env(safe-area-inset-bottom));height:212px;display:flex;flex-direction:column}
+#who{margin:0 0 3px;font-size:14px;font-weight:800;color:var(--soft)}
+#say{margin:0;font-size:19px;line-height:1.36;font-weight:600;text-wrap:pretty}
+#say.in,#who.in{animation:in .22s ease-out}
+@keyframes in{from{opacity:0;translate:0 5px}}
+#chips{margin-top:auto;min-height:46px;display:flex;gap:10px}
+.go{min-height:46px;border:0;border-radius:23px;padding:8px 22px 5px;background:var(--hit);color:var(--hitink);font-weight:800;font-size:16px}
+@media(min-width:700px){#panel{height:190px;padding-top:18px}#say{font-size:21px}}
+@media(max-height:560px){#panel{height:170px;padding-top:8px}#say{font-size:17px}#sign{min-height:56px;padding-block:11px 10px;font-size:17px}}
+
+@media(max-height:500px) and (min-width:600px){body{grid-template:auto minmax(0,1fr)/minmax(0,1fr) 330px}header{grid-column:1/3;min-height:48px}#panel{height:auto;overflow-y:auto}#sign{left:12px;transform:none;width:36%;padding-inline:22px}.unit{left:66%}.pair #ua{left:54%}.pair #ub{left:84%}.pair .unit{height:min(62%,20vw)}.prop.l{display:none}}
+
+#end{position:fixed;inset:0;background:var(--paper);overflow-y:auto;z-index:9;display:none}
+#end.show{display:block;animation:in .4s ease-out}
+#art{background:var(--ewall);display:grid;place-items:end center}
+#art svg{display:block;width:min(100%,620px);height:auto;max-height:42vh}
+#end article{max-width:660px;margin:0 auto;padding:22px 18px 40px}
+#end h2{font-size:clamp(32px,9vw,46px);font-weight:900;line-height:1.02;margin:2px 0 10px}
+#et{outline:0}
+#end p{margin:0 0 12px;font-size:18px}
+#no{color:var(--soft);font-weight:800;font-size:15px!important;margin:0!important}
+#stat{color:var(--soft);font-size:16px!important}
+#end h3{font-size:18px;margin:30px 0 4px}
+#list{list-style:none;margin:0;padding:0;font-size:16px}
+#list li{border-top:1px solid var(--line);padding:10px 0 8px;color:var(--soft)}
+#list b{display:block;color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>Не натискайте кнопку</h1><p id="count">Натискань у справі: 0</p></div>
+  <button id="mute" aria-pressed="false" aria-label="Вимкнути звук"><svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v6h4l6 5V5L8 10z" fill="currentColor"/><g class="on"><path d="M18 9.5a5 5 0 0 1 0 7M21 6.5a9 9 0 0 1 0 13"/></g><g class="off"><path d="M18 10l6 6M24 10l-6 6"/></g></svg></button>
+</header>
+<main id="stage">
+  <div id="floor"></div>
+  <div id="props"></div>
+  <button id="sign" data-poke="sign">Будь ласка, не натискайте кнопку.</button>
+  <div class="unit" id="ua"><div class="lean" id="la" style="height:100%"></div><button class="hit" id="b1" aria-label="Кнопка"></button></div>
+  <div class="unit" id="ub"><div class="lean" id="lb" style="height:100%"></div><button class="hit" id="b2" aria-label="Нова кнопка"></button></div>
+</main>
+<section id="panel"><p id="who">Адміністрація</p><p id="say" aria-live="polite">Вітаємо. Це кнопка. Більше тут робити нічого, а цього вас просять не робити.</p><div id="chips"></div></section>
+<section id="end" aria-label="Фінал"><div id="art"></div><article><p id="no"></p><h2 id="et" tabindex="-1"></h2><p id="ex"></p><p id="stat"></p><button class="go" id="again">Повернутися туди, попри поради</button><h3>Ваша справа поки що</h3><ul id="list"></ul></article></section>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const N='Адміністрація',B='Кнопка',K='Діловодка відділу скарг',M='Ваша мама, телефоном',C='Голова комісії',F='Ведуча групи',H='Відділ кадрів',R='Нова кнопка';
+
+/* ---------- the story: one entry per press ---------- */
+// w who, t text, s sign [main, handwritten note], f face, a accessories, r room, l lean, x sound
+const STORY=[
+{r:0,w:N,t:'Вітаємо. Це кнопка. Більше тут робити нічого, а цього вас просять не робити.',s:['Будь ласка, не натискайте кнопку.'],f:'none',a:[]},
+{w:N,t:'Ви натиснули кнопку.'},
+{w:N,t:'Табличка висіла просто над нею.',s:['Будь ласка, не натискайте кнопку.','(Оця.)']},
+{w:B,t:'Вітаю. Я кнопка. Я сподівалася, що ми познайомимося якось інакше.',f:'flat'},
+{w:B,t:'Я не серджуся.',f:'side'},
+{w:B,t:'Я розчарована. Я перевірила обидва слова, і «розчарована» гірше.',f:'sad'},
+{w:B,t:'У цій кімнаті було три речі. Рослина, стілець і я. Вибір у вас був.',f:'flat'},
+{w:B,t:'Мені казали, що ви обережна людина. Не скажу хто. Це була рослина.',f:'side',s:['Будь ласка, не натискайте кнопку.','Рослина не проти. Натисніть рослину.']},
+{w:B,t:'Це натискання я записала. Я всі записую. Блокнотик маленький, але й почерк у мене дрібний.',f:'cross',a:['plaster']},
+
+{r:1,w:K,t:'Бланк 12: скарга кнопки. Суть скарги: натиснули. Як часто: див. додаток. У додатку: ви, щойно.',s:['Скарги. Візьміть, будь ласка, номерок.','Ваш — 9.'],f:'sad',a:['plaster','badge'],x:'stamp'},
+{w:K,t:'Дякуємо за ваше натискання. На ньому поставили печатку, з нього зняли копію й поклали до решти в шухляду.',f:'flat',x:'stamp'},
+{w:K,t:'У графі 4 питають, чи натискання було випадкове. Кнопка поставила галочку біля «Ні» і двічі її обвела.',f:'cross'},
+{w:K,t:'Ви маєте право на зустрічну скаргу. Бланк для неї видає кнопка.',f:'proud',s:['Скарги. Не натискайте, будь ласка, на заявницю.']},
+{w:B,t:'Мене попросили оцінити досвід від одного до десяти. Такого низького числа не було, тож я його домалювала.',f:'flat'},
+{w:K,t:'Бланки 12 закінчилися. Тепер ми беремо бланк 13, він для гусей. У графі «розмах крил» ми вписали палець.',f:'side',x:'stamp'},
+{w:K,t:'Вашу справу позначено «Терміново». Це наш передостанній за швидкістю лоток.',s:['Скарги. Ми маємо намір відповісти.'],f:'tired'},
+{w:B,t:'Ви не лишаєте мені вибору. Я телефоную.',f:'cross',s:['Скарги. Ми маємо намір відповісти.','Буду за 5 хв. Телефоную.']},
+
+{r:2,w:B,t:'Уже гудки. Зробіть, будь ласка, винувате обличчя. Вона почує.',s:['Прошу тиші. Кнопка на телефоні.'],f:'side',a:['plaster'],x:'ring'},
+{w:B,t:'Добрий день. Це мама? Ви мене не знаєте. Я кнопка.',f:'sad',x:'ring'},
+{w:B,t:'Так. Так. Ні, пальцем.',f:'tear'},
+{w:M,t:'Я нікого не вчила тицяти в речі. У нас роками був дзвінок, і хоч би раз він тебе зацікавив.',f:'proud',s:['Прошу тиші. Кнопка на телефоні.','Вона хоче вам щось сказати.']},
+{w:M,t:'Я нічийого боку не займаю. Я просто трохи посиджу з боку кнопки, бо там є стілець.',f:'proud'},
+{w:B,t:'Вона розповіла мені про шкільну виставу. І про мотузку, за яку просили не смикати. І про завісу.',f:'wide'},
+{w:M,t:'Ти взагалі їси, сонечко? Кнопка каже, що так тиснуть тільки на голодний шлунок.',f:'side'},
+{w:B,t:'Домовилися говорити щочетверга. Вона мені щось зв’язала. Як воно так швидко сюди потрапило, я не питала.',f:'happy',a:['plaster','hat'],s:['Прошу тиші.','Кнопка в шапочці.']},
+
+{r:3,w:C,t:'Слухання оголошую відкритим. Особу, яка щойно натиснула кнопку, прошу припинити, а також встати.',s:['Іде слухання. Не натискайте на свідка.'],f:'flat',a:['hat','tie'],x:'gavel'},
+{w:C,t:'Ви натиснули під час вступного слова. Вступне слово було саме про це.',f:'cross',x:'gavel'},
+{w:C,t:'Речовий доказ А — кнопка. Речовий доказ Б — палець, імовірно ваш. Речовий доказ В — малюнок обох, автор — рослина.',f:'side'},
+{w:C,t:'Свідчить рослина. Вона мовчить уже одинадцять хвилин. Комісія вважає це дуже переконливим.',f:'proud',s:['Іде слухання. Не ставте рослині навідних запитань.']},
+{w:C,t:'Ми розглянули ваш аргумент: «Вона там була». Рослина теж там була. Рослину ніхто не натиснув.',f:'flat',x:'gavel'},
+{w:B,t:'Прошу зазначити, що я саме казала важли',f:'wide'},
+{w:K,t:'Зазначено. Зазначення зазначено. Просимо всіх хвилинку нічого не зазначати.',f:'tired',x:'stamp'},
+{w:C,t:'Комісія встановила, що кнопку натиснули. Комісія рекомендує її не натискати. Ми свідомі того, що на табличці написано те саме.',f:'proud',s:['Слухання завершено. Див. першу табличку.'],x:'gavel'},
+
+{r:4,w:F,t:'Вітаю на зустрічі «Вівторок». Тут кнопка може просто бути відтиснутою. Хтось це вже зіпсував.',s:['Група «Вівторок». Тільки кнопки.','Печиво в кінці зали.'],f:'sad',a:['hat','badge'],x:'ding'},
+{w:'Кнопка дзвінка',t:'Я кнопка дзвінка. Мене натискають, потім хтось виходить, і тоді вони ще й дивуються.',f:'flat',x:'ding'},
+{w:'Кнопка ліфта',t:'Я вже світилася. Вони бачили, що я свічуся. Подивилися мені просто в лампочку й натиснули ще раз.',f:'sad'},
+{w:'Кнопка на пальті',t:'Я кнопка на пальті. Мене на людях майже не чіпають. Я тримаюся на одній нитці, але кажуть, що це інше.',f:'side'},
+{w:'Кнопка з переходу',t:'Я з пішохідного переходу. Я ні до чого не під’єднана. Я знаю це з весни. Будь ласка, не кажіть пішоходам.',f:'wide',s:['Група «Вівторок». Що сказано тут, лишається тут.','Особливо про перехід.']},
+{w:B,t:'Сьогодні я змогла вимовити: «Коли ви мене натискаєте, я падаю». Усі плескали. Дзвінок дзвонив.',f:'happy',x:'ding'},
+{w:F,t:'Пройдімося колом: хай кожна назве щось приємне, що не схоже на палець.',f:'tired'},
+{w:B,t:'Я вирішила взяти відпустку. Когось пришлють.',f:'flat',s:['Група «Вівторок». Звільнився один стілець.']},
+
+{r:5,w:H,t:'Знайомтеся, це нова кнопка. У неї диплом із натиснутості. Вона дуже хоче, щоб її натиснули, і це всіх занепокоїло.',s:['Будь ласка, натисніть нову кнопку.','(Не жовту. Вона у відпустці.)'],f:'side',a:['hat','case'],x:'ding'},
+{w:B,t:'Я у відпустці. Ви натиснули кнопку у відпустці. Це зовсім окремий бланк.',f:'cross'},
+{w:B,t:'Поруч зі мною є чудова кнопка. Вона блищить. Вона на це вчилася.',f:'sad'},
+{w:B,t:'Можна було вибрати будь-яку з двох, а ви повернулися до мене. Не знаю, яке мені зробити обличчя.',f:'wide'},
+{w:B,t:'Я перечитувала блокнот. На кожній сторінці ви. Це вже майже щоденник.',f:'happy'},
+{w:H,t:'Нова кнопка просить про переведення. Каже, ви так і не дали їй шансу. Іде в ліфти.',f:'side',s:['Будь ласка, натисніть нову кнопку.','(Пізно. Вона почула.)']},
+
+{r:6,w:B,t:'Комісія зібралася знову. Вона вважає, що буде справедливо, якщо я подивлюся на все з вашого боку.',s:['Табличку перефарбовують.'],f:'proud',a:['hat']},
+{w:N,t:'Ми дещо переставляємо. Станьте, будь ласка, приблизно туди, де кнопка. Трохи лівіше. Чудово.',f:'flat',s:['Будь ласка, не натискайте','Обережно, пофарбовано'] },
+{w:B,t:'Зручно? Там протяг. Після першого року вже не помічаєш.',f:'side'},
+{w:B,t:'Мені дали палець. Тільки позичили. Я тренувалася на рослині.',f:'happy',s:['Будь ласка, не натискайте людину.']},
+{w:B,t:'Я прочитала табличку. Кілька разів. Хочу, щоб ви знали: я її справді прочитала.',f:'wide',s:['Будь ласка, не натискайте людину.','(Оця.)']},
+{end:'swap'}
+];
+const REP=[
+{w:R,t:'Дякую! Це моє перше. Ну як? Я досить глибоко пішла?',g:'happy'},
+{w:R,t:'Скільки самовіддачі було в цьому натисканні. Напишу про нього своїй викладачці.',g:'happy'},
+{w:B,t:'Та ні, все гаразд. Продовжуйте. Я однаково збирала речі.',f:'tear',g:'flat'},
+{w:R,t:'Я підготувала невелику презентацію про це натискання. Сорок слайдів. На першому ваше фото.',g:'proud'},
+{w:R,t:'Коротке запитання щодо посади. Коли я йду додому?',g:'side',f:'tired',s:['Будь ласка, натисніть нову кнопку.','(У неї запитання.)']},
+{w:B,t:'Я залишила їй блокнот. І показала, звідки протяг. Вона все записала. Упорається.',f:'proud',g:'wide'},
+{end:'new'}
+];
+
+/* ---------- not pressing ---------- */
+const NEVER=[
+[7,N,'Добре. Дякуємо. Саме про це й просили.'],
+[15,N,'І далі нічого. Вам це надзвичайно добре вдається.'],
+[24,N,'Більшість на цю мить уже натиснула. Про таких людей ми не говоримо.','none',['Дякуємо, що не натискаєте кнопку.']],
+[33,B,'Вітаю. Я кнопка. Хотіла подякувати. Зазвичай до цього місця розмови я не дохожу.','happy'],
+[43,B,'Тихо, правда? У мене ще ніколи не було стільки часу. Я помітила тріщину на стелі.','side'],
+[53,B,'Можете видихнути поруч зі мною, якщо хочете. Це дозволено.','flat'],
+[62,B,'Цікаво, звісно, чи це не через мене.','sad'],
+[71,B,'Я не прошу. Я тільки кажу, що пружина дуже хороша. У березні її перевіряли.','side'],
+[80,B,'І табличка радше для інших.','side',['Будь ласка, не натискайте кнопку.','(Для інших.)']],
+[89,B,'Ні. Ви маєте рацію. Не треба. Я безмежно це поважаю. Подивлюся на стіну.','tear'],
+[98,N,'Прийшли люди з верхніх поверхів, подивитися на вас. Так далеко ще ніхто не заходив, тож процедури немає. Вони принесли торт.','wide',['Прошу тиші. Тут хтось не натискає кнопку.']],
+[109,'never']
+];
+const IDLE=[
+[[B,'Ви перестали. Я помітила. Не робитиму з цього події.'],[N,'Рослина розслабляється. По листі видно.'],[B,'Гарно. Гадаю, табличка мала на увазі саме це.']],
+[[K,'Я відклала ручку. Дивлюся на неї. Довга була кар’єра.'],[K,'Вашу тишу отримано й підшито до листування.'],[K,'Якщо так піде далі, зможемо засунути шухляду.']],
+[[M,'Стало тихо. То ти мовчиш? Тобі личить.'],[B,'Вона поставила чайник. Ми обидві слухаємо. Гарний чайник.'],[M,'Я побуду на лінії. Просто дивлюся на стіну.']],
+[[C,'Прошу не заносити до протоколу нічого. Протокол із цим чудово справляється.'],[C,'Комісія налила собі води. Комісії тут дуже добре.'],[C,'Хтось із членів комісії спитав, чи це все. Ніхто не хоче казати це першим.']],
+[[F,'Ми просто сидимо в тиші. Кнопці дзвінка це важко.'],[F,'Хтось відкрив печиво. Не питатимемо хто.'],['Кнопка з переходу','Чекати — це, власне, і вся робота. У вас талант.']],
+[[H,'На вас дивляться обидві кнопки. Одна дивиться дужче.'],[R,'Я готова, тільки скажіть! Я й раніше була готова.'],[B,'Я не кажу «виберіть». Я кажу, що ми обидві бачимо вашу руку.']],
+[[B,'Не поспішайте. Я була на вашому місці. Ви от-от будете на моєму.'],[N,'Фарба сохне. За багато років це найбільша подія на цій стіні.'],[B,'Я ще можу цього не робити. Хочу, щоб ви знали: я про це думала.']]
+];
+const LATE=[[B,'Майже хвилина. Блокнот я сховала. Олівець поки ні.'],[B,'Мені здається, у нас із вами може все скластися.']];
+const IDLE_T=[11,23,35,47,58],QUIET=68;
+const BROKE=['У нас так добре виходило. Я вже почала людям розповідати.','А. Ось воно.','А я весь вечір розпланувала.','Я тільки-но опустила плечі. Спершу довелося з’ясувати, де вони.'];
+const RAPID=[
+[4,'Їх було кілька. Записано як одне, з приміткою про почерк.','wide'],
+[11,'Так воно швидше не працює. Воно взагалі не працює. Я кнопка в кімнаті.','cross'],
+[18,'Я ще ніколи не була така потрібна. Мені не подобається.','side'],
+[25,'Рядків у блокноті вже не вистачає. Я штрихую.','cross'],
+[32,'Меблі просять дозволу вийти.','wide'],
+[39,'У мені щось зробило «дзинь». У мене немає деталі, яка робить «дзинь».','wide'],
+[46,'По одному, будь ласка. Я кнопка, а не черга.','sad'],
+[53,'У пружині ще трохи лишилося. За нормальної швидкості це були б роки.','tear'],
+[60,'Останнє попередження. Ще кілька таких, і я піду до майстра.','tired'],
+[72,'spring']
+];
+const BACK=['Вас не було. Я нічого не чіпала, про всяк випадок.','Ви повернулися. Я казала рослині, що так і буде. Тепер рослина винна мені листок.','Поки вас не було, мене ніхто не натискав. Кажу просто як інформацію.','Ви дивилися на щось інше. Нічого. Кажуть, це дуже поширене.'];
+const POKE={
+sign:['Це табличка. Не кнопка. Там так і написано, якщо прочитати.','Ви натиснули табличку. Табличка лише переказує.','Табличка просить зазначити, що зробила все, що могла.'],
+plant:['Це рослина. Ніхто не проти. Рослина трохи проти.','Ви натиснули рослину. Вона трохи подалася назад і повернулася.','Рослина вирішила не давати цьому ходу.'],
+other:['Це не кнопка. Молодець. Робіть так частіше.','Ви натиснули меблі. Про меблі таблички немає.','Нічого не сталося, і сталося воно дуже ввічливо.','Це не кнопка. Ви, здається, перевіряєте.']
+};
+
+/* ---------- side doors: choices ---------- */
+const SEQ={
+phone:{from:20,to:24,chip:'Узяти слухавку',out:'Вона поклала слухавку. Сказала, що чула, як ви натискаєте.',lines:[
+[M,'А, ось і ти. Ми так гарно поговорили з твоєю кнопкою. Така вихована. Не перебиває.','Це не моя кнопка'],
+[M,'Ну, хтось же мусить її взяти. Вона геть худенька. Вона там хоч світло бачить?','Це ж кнопка'],
+[M,'На твоєму гарному пальті теж була, і де вона?','Мені було сім'],
+[M,'У неділю, о першій. Кнопку візьми з собою. У машині не натискай.','Гаразд']],end:'lunch'},
+sorry:{from:28,to:32,chip:'Підписати вибачення',out:'Пропозицію відкликано. Ви натиснули кнопку на лінії для підпису.',lines:[
+[C,'Текст такий: «Я, палець, прошу вибачення». Його склала кнопка. Перевірте, будь ласка, чи правильно написано слово «палець».','Наче правильно'],
+[C,'Пункт другий. Надалі ви проходитимете повз кнопки з поважною швидкістю, дивлячись на щось інше.','Згода'],
+[B,'Пункт третій про мої почуття. Там одинадцять сторінок, тож коротко. Ай.','Підписати']],end:'deal'},
+seat:{from:35,to:40,chip:'Сісти в коло',out:'Вас просять знову встати. Не можна натискати когось, сидячи в колі.',lines:[
+[F,'Людей ми зазвичай не беремо. Але у вас, схоже, труднощі з однією кнопкою.','Я їх натискаю'],
+[F,'Дякуємо, що сказали нам про це. А на що ви сподівалися?','Не знаю'],
+['Кнопка з переходу','Коли ви натискали мене, на переході. Вам здавалося, що це допомагає?','Так'],
+[F,'Кнопці з переходу потрібна хвилинка. Це хороша хвилинка. Передайте їй, будь ласка, печиво.','Передати бляшанку']],end:'group'}
+};
+const BUSY=['Не тоді, коли хтось говорить.','Ви натиснули, поки до вас зверталися. Усі бачили.'];
+
+const ENDS=[
+['never','Зразкова поведінка','#2c7382','Вас попросили не натискати кнопку, і ви не натиснули кнопку. Надруковано невелику грамоту. Кнопка просить зазначити, що їй підходили обидва варіанти, і пішла трохи постояти в коридорі.','Робіть, що написано на табличці. Довше, ніж зручно.'],
+['lunch','Недільний обід','#6fb3d6','Кнопка взяла добавку. Мама показала їй фотографії. Їй віддали вашу колишню кімнату, а мама питає, коли ви заберете свої коробки.','Хтось хоче вам щось сказати. Візьміть слухавку.'],
+['deal','Узгоджена заява','#7a4a30','Ви підписали вибачення. Кнопка взяла його в рамку й повісила там, де була табличка. Відвідувачів просять рамки не торкатися. Хтось бачив, як ви дивилися на рамку.','На слуханні попросіть вибачення письмово.'],
+['group','Повноправне членство','#8f7fbd','Тепер ви ходите щовівторка. Ви відповідаєте за печиво, а це посада, якій довіряють. Ви вже дев’ять днів нічого не натискали, крім ліфта, а він однаково світився.','Знайдіть коло зі стільців і сядьте.'],
+['new','Заміна','#8fd0dc','Нова кнопка добре освоюється. Стара тепер живе біля моря, коло вікна, і нічого не робить. Вона надіслала вам листівку. Там написано «Шкода, що вас тут немає», а «шкода» закреслено іншою ручкою.','Дайте новій справжній шанс.'],
+['swap','Обмін ролями','#e6d9c2','Кнопка стала перед вами й прочитала табличку. Прочитала як слід, до самого кінця. А тоді натиснула вас. Каже, що нарешті все зрозуміла і що зробить це ще раз.','Натискайте до самого кінця, але в пристойному темпі.'],
+['spring','Зношена пружина','#a8475c','Кнопка пішла до майстра з маленькою викруткою. Він подивився на пружину, а тоді на вашу руку. Буде готово за шість тижнів. Кнопка попросила, щоб за вісім.','Натискайте так, ніби це пришвидшить справу.'],
+['quiet','Тихе порозуміння','#28425e','Ви натиснули, а тоді зупинилися, і саме це запам’ятовують. Ви посиділи вдвох. Кнопка викреслила з блокнота один рядок. Лише один, зате довгий.','Почніть натискати. А тоді передумайте, приблизно на хвилину.']
+];
+
+/* ---------- drawing ---------- */
+const PAL={y:['#ffd552','#f2b21b','#c98508','#ffe58c','#c98508'],b:['#7fc4f5','#3a93db','#1d66a8','#b5defa','#1d66a8']};
+const eye=(x,y,h=9)=>`<ellipse cx="${x}" cy="${y}" rx="7" ry="${h}" fill="#33230a"/><circle cx="${x+2}" cy="${y-3}" r="2.2" fill="#fff"/>`;
+const big=(x,dx,dy,r=13)=>`<ellipse cx="${x}" cy="146" rx="${r}" ry="${r+2}" fill="#fff"/><circle cx="${x+dx}" cy="${146+dy}" r="6" fill="#33230a"/>`;
+const ln=(d,w=5)=>`<path d="${d}" fill="none" stroke="#33230a" stroke-width="${w}" stroke-linecap="round"/>`;
+const FACE={
+none:()=>'',
+flat:()=>`<g class="eyes">${eye(128,146)}${eye(192,146)}</g>${ln('M148 172H172')}`,
+side:()=>`<g class="eyes">${big(128,6,1)}${big(192,6,1)}</g>${ln('M146 175Q160 171 174 175')}`,
+sad:()=>`<g class="eyes">${eye(128,148)}${eye(192,148)}</g>${ln('M112 134L136 127M208 134L184 127',4)}${ln('M144 178Q160 164 176 178')}`,
+tear:()=>`<g class="eyes">${eye(128,148)}${eye(192,148)}</g><path d="M206 154q9 13 0 18q-9-5 0-18z" fill="#bfe6fb"/>${ln('M112 135L136 126M208 135L184 126',4)}${ln('M144 179Q152 168 160 175T176 176')}`,
+cross:()=>`<g class="eyes">${eye(128,149)}${eye(192,149)}</g>${ln('M112 129L139 137M208 129L181 137')}${ln('M147 176H173')}`,
+proud:()=>`${ln('M116 148Q128 156 140 148M180 148Q192 156 204 148')}${ln('M148 173Q160 178 172 171')}`,
+happy:()=>`<g class="eyes">${eye(128,146)}${eye(192,146)}</g>${ln('M142 168Q160 184 178 168')}<ellipse cx="106" cy="163" rx="10" ry="5" fill="#ea7d4b" opacity=".55"/><ellipse cx="214" cy="163" rx="10" ry="5" fill="#ea7d4b" opacity=".55"/>`,
+tired:c=>`${eye(128,149)}${eye(192,149)}<path d="M116 136h24v12h-24zM180 136h24v12h-24z" fill="${c}"/>${ln('M117 148H139M181 148H203',4)}${ln('M150 176H170')}`,
+wide:()=>`<g class="eyes">${big(128,0,0,15)}${big(192,0,0,15)}</g><ellipse cx="160" cy="177" rx="6" ry="7" fill="#33230a"/>`,
+sleep:()=>`${ln('M116 150Q128 157 140 150M180 150Q192 157 204 150')}<ellipse cx="160" cy="174" rx="5" ry="4" fill="#33230a"/>`
+};
+const ACC={
+plaster:`<g transform="rotate(-24 226 118)"><rect x="203" y="109" width="46" height="18" rx="9" fill="#f3cfae"/><rect x="217" y="109" width="18" height="18" fill="#e2b48c"/></g>`,
+badge:`<g transform="rotate(5 84 176)"><rect x="70" y="150" width="34" height="25" rx="3" fill="#fff"/><rect x="70" y="150" width="34" height="8" rx="3" fill="#d2443b"/><path d="M75 167h24" stroke="#33230a" stroke-width="3"/></g>`,
+hat:`<path d="M84 80C84 10 236 10 236 80Z" fill="#d2443b"/><path d="M99 46Q160 26 221 46L230 62Q160 42 90 62Z" fill="#fff"/><path d="M110 52l8 6 8-9 9 7 9-9 8 7 9-8 9 8 8-7 9 9 9-7 8 9" fill="none" stroke="#d2443b" stroke-width="3"/><path d="M200 34C222 44 234 58 236 80H214C214 62 210 46 200 34Z" fill="#0002"/><path d="M74 78Q160 108 246 78Q250 92 243 100Q160 128 77 100Q70 92 74 78Z" fill="#f4e6d0"/><path d="M96 90v14M118 96v15M140 99v16M162 100v16M184 99v15M206 95v14M226 89v13" stroke="#d8c3a2" stroke-width="3"/><circle cx="160" cy="18" r="19" fill="#f4e6d0"/><path d="M168 2a19 19 0 0 1-2 34a24 24 0 0 0 2-34z" fill="#d8c3a2"/>`,
+sun:`<ellipse cx="160" cy="82" rx="130" ry="30" fill="#e8c98d"/><path d="M98 78C98 22 222 22 222 78Q160 98 98 78Z" fill="#f3dba9"/><path d="M98 78Q160 98 222 78L220 64Q160 84 100 64Z" fill="#d2443b"/>`
+};
+const TIE=`<g><path d="M148 206h24l-5 13h-14z" fill="#1f4f86"/><path d="M153 219h14l10 46-17 18-17-18z" fill="#2a65a8"/><path d="M147 247l27-12 2 9-27 13z" fill="#e8c35a"/></g>`;
+const CASE=`<g><path d="M262 316v-14q0-7 7-7h26q7 0 7 7v14" fill="none" stroke="#4e2c17" stroke-width="7"/><rect x="236" y="314" width="92" height="66" rx="8" fill="#9a5a33"/><path d="M236 340h92v12h-92z" fill="#7c4425"/><path d="M254 314h9v66h-9zM301 314h9v66h-9z" fill="#5f3219"/></g>`;
+const slab=(a,b)=>`<path d="M52 170H268L292 222H28Z" fill="${a}"/><path d="M28 222H292V240H28Z" fill="${b}"/>`;
+const PED={
+plinth:`<ellipse cx="160" cy="380" rx="140" ry="13" fill="#0003"/><path d="M76 240H244V366H76Z" fill="#e4e1da"/><path d="M196 240H244V366H196Z" fill="#c3bfb6"/><path d="M76 240H244V250H76Z" fill="#0002"/><path d="M58 364H262V382H58Z" fill="#d3cfc6"/>${slab('#f6f4ee','#dcd8cf')}<rect x="112" y="282" width="96" height="34" rx="4" fill="#cf9f3d"/><text x="160" y="306" text-anchor="middle" font-family="Overpass,sans-serif" font-weight="800" font-size="19" fill="#3a270a">Кнопка</text>`,
+desk:`<ellipse cx="160" cy="380" rx="150" ry="12" fill="#0003"/><path d="M40 240H112V382H40ZM208 240H280V382H208Z" fill="#a4763f"/><path d="M112 240H208V268H112Z" fill="#7f5829"/><path d="M48 254h56v34H48zM48 296h56v34H48zM48 338h56v36H48zM216 254h56v34h-56zM216 296h56v34h-56zM216 338h56v36h-56z" fill="#bd8c50"/><path d="M68 270h16M68 312h16M68 356h16M236 270h16M236 312h16M236 356h16" stroke="#4d3212" stroke-width="5" stroke-linecap="round"/>${slab('#d3a366','#a4763f')}<path d="M46 214l20-32 34 3-14 32z" fill="#fff"/><path d="M236 180l30 2 14 34-36 1z" fill="#f4f1ea"/>`,
+table:`<ellipse cx="160" cy="380" rx="140" ry="12" fill="#0003"/><path d="M58 300H76V382H58ZM244 300H262V382H244Z" fill="#c98d52"/><path d="M52 170H268L292 222H28Z" fill="#fff"/><path d="M28 222H292V306Q276 322 259 306Q242 322 226 306Q209 322 193 306Q176 322 160 306Q144 322 127 306Q111 322 94 306Q78 322 61 306Q44 322 28 306Z" fill="#fff"/><g fill="#d2443b" opacity=".85"><path d="M28 236H292V250H28ZM28 270H292V284H28Z" opacity=".6"/><path d="M50 222h14v90h-14zM86 222h14v90h-14zM122 222h14v90h-14zM158 222h14v90h-14zM194 222h14v90h-14zM230 222h14v90h-14zM266 222h14v90h-14z" opacity=".6"/></g><path d="M28 222H292V228H28Z" fill="#0002"/>`,
+stand:`<ellipse cx="160" cy="381" rx="156" ry="12" fill="#0004"/><path d="M36 240H284V382H36Z" fill="#8a5432"/><path d="M52 256H148V366H52ZM172 256H268V366H172Z" fill="#6f4025"/><path d="M60 264H148V366H60ZM180 264H268V366H180Z" fill="#9c6440"/>${slab('#b67a50','#6f4025')}`,
+chair:`<ellipse cx="160" cy="380" rx="130" ry="12" fill="#0003"/><path d="M66 240L228 380M254 240L92 380" stroke="#5a6068" stroke-width="12" stroke-linecap="round"/><path d="M66 240L228 380M254 240L92 380" stroke="#8c939b" stroke-width="5" stroke-linecap="round"/>${slab('#4f8f86','#37716a')}`,
+box:`<ellipse cx="160" cy="381" rx="150" ry="12" fill="#0003"/><path d="M44 240H276V382H44Z" fill="#c99a62"/><path d="M214 240H276V382H214Z" fill="#b08250"/><path d="M144 222H176V290H144Z" fill="#e9dcb8"/>${slab('#dcb27c','#bd8d56')}<path d="M144 200H178V240H142Z" fill="#e9dcb8"/><text x="92" y="346" font-family="Caveat,cursive" font-size="34" font-weight="700" fill="#4d3212">Різне</text>`,
+none:''
+};
+let uid=0;
+function but(o){const id='k'+(++uid),p=PAL[o.c||'y'],a=o.a||[];return `<defs><clipPath id="${id}"><path d="M-40 -120H360V168H264A104 36 0 0 1 56 168H-40Z"/></clipPath><linearGradient id="${id}g"><stop stop-color="${p[0]}"/><stop offset=".35" stop-color="${p[1]}"/><stop offset="1" stop-color="${p[2]}"/></linearGradient><linearGradient id="${id}h"><stop stop-color="#f6dfa0"/><stop offset=".5" stop-color="#cf9f3d"/><stop offset="1" stop-color="#8b6217"/></linearGradient></defs>
+${PED[o.p||'none']}<ellipse cx="160" cy="184" rx="126" ry="46" fill="#0003"/><path d="M38 168V178A122 44 0 0 0 282 178V168Z" fill="#8b6217"/><ellipse cx="160" cy="168" rx="122" ry="44" fill="url(#${id}h)"/><ellipse cx="160" cy="168" rx="106" ry="37" fill="#3a270a"/>
+<g clip-path="url(#${id})"><g class="cap"><path d="M60 84V164A100 34 0 0 0 260 164V84Z" fill="url(#${id}g)"/><ellipse cx="160" cy="84" rx="100" ry="34" fill="${p[1]}"/><ellipse cx="156" cy="80" rx="88" ry="27" fill="${p[0]}"/><ellipse cx="128" cy="72" rx="38" ry="10" fill="${p[3]}"/>${FACE[o.f||'none'](p[1])}${a.map(k=>ACC[k]||'').join('')}</g></g>${a.includes('tie')?TIE:''}${a.includes('case')?CASE:''}`}
+const svg=(v,s)=>`<svg viewBox="${v}" aria-hidden="true">${s}</svg>`;
+
+const POT=`<path d="M52 214h96l-13 82H65z" fill="#d0643f"/><path d="M118 214h30l-13 82h-26z" fill="#a94a2a"/><rect x="44" y="200" width="112" height="22" rx="5" fill="#e07a52"/>`;
+const LEAF=`<g fill="#3e8f4d"><path d="M100 206C90 150 50 130 22 128C26 168 58 196 100 206Z"/><path d="M100 206C112 140 152 116 184 118C178 164 142 196 100 206Z" fill="#2f7540"/><path d="M100 206C70 150 72 88 98 52C128 90 130 150 100 206Z" fill="#54a862"/><path d="M100 206C74 172 34 176 14 192C40 214 76 216 100 206Z" fill="#2f7540"/><path d="M100 206C126 170 166 176 188 194C160 214 124 216 100 206Z"/></g><path d="M100 204V70M100 204C80 164 56 146 34 136M100 204C124 160 148 140 174 128" stroke="#245c32" stroke-width="3" fill="none"/>`;
+const PLANT=LEAF+POT;
+const P={
+plant:PLANT,
+chair:`<path d="M46 60h14v236H46zM140 176h12v120h-12zM60 196h12v84H60z" fill="#7b4a26"/><path d="M46 60h14l6 116H46z" fill="#935c33"/><path d="M40 164h118l10 22H40z" fill="#e58a5b"/><path d="M40 186h128v9H40z" fill="#b8633a"/><path d="M52 66h16l5 84H52z" fill="#e58a5b"/>`,
+cabinet:`<path d="M30 40h140v256H30z" fill="#5c7f8a"/><path d="M140 40h30v256h-30z" fill="#456772"/><g fill="#7299a4"><path d="M40 52h96v52H40zM40 114h96v52H40zM40 238h96v50H40z"/></g><path d="M34 172h112v58H34z" fill="#88b0bb"/><path d="M44 172l6-22h30l5 10h48v12z" fill="#f0d9a0"/><path d="M58 172l3-14h64l4 14z" fill="#fff"/><g fill="#2b444c"><path d="M74 76h28v7H74zM74 138h28v7H74zM74 200h28v7H74zM74 262h28v7H74z"/></g>`,
+papers:`<path d="M20 176h160v12H20zM32 188h12v108H32zM156 188h12v108h-12z" fill="#7b4a26"/><g><path d="M46 162h92v14H46z" fill="#fff"/><path d="M52 148h90v14H52z" fill="#f0e9da"/><path d="M42 134h94v14H42z" fill="#fff"/><path d="M50 120h92v14H50z" fill="#f6d9d2"/><path d="M46 106h90v14H46z" fill="#fff"/><path d="M54 92h88v14H54z" fill="#f0e9da"/><path d="M44 78h92v14H44z" fill="#fff"/><path d="M56 64h84v14H56z" fill="#f6d9d2"/></g><path d="M152 176v-10h22v10zM157 166c-6-20 18-20 12 0z" fill="#2b2b33"/>`,
+kettle:`<path d="M10 176h180v16H10z" fill="#e9dcc6"/><path d="M18 192h164v104H18z" fill="#4f9c8f"/><path d="M28 204h66v84H28zM104 204h68v84h-68z" fill="#62b3a5"/><circle cx="86" cy="246" r="5" fill="#f4e6d0"/><circle cx="112" cy="246" r="5" fill="#f4e6d0"/><path d="M56 104q44-46 88 0" fill="none" stroke="#33333b" stroke-width="9"/><path d="M52 176c-6-40 6-64 48-64s54 24 48 64z" fill="#d2443b"/><path d="M122 116c22 10 30 28 26 60h-22c6-22 6-42-4-60z" fill="#a9302a"/><path d="M52 150L24 124l10-7 26 14z" fill="#d2443b"/><circle cx="100" cy="106" r="8" fill="#33333b"/><path d="M22 108c-10-12 8-16-2-30M34 104c-8-10 6-14 0-26" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".8"/>`,
+phone:`<path d="M30 186h140v12H30z" fill="#c98d52"/><path d="M44 198h12v98H44zM144 198h12v98h-12z" fill="#a56d38"/><path d="M56 186l14-52h60l14 52z" fill="#f4e6d0"/><path d="M130 134l14 52h-24l-6-52z" fill="#d8c3a2"/><circle cx="100" cy="160" r="17" fill="#fff"/><circle cx="100" cy="160" r="6" fill="#d2443b"/><g fill="#33333b"><circle cx="100" cy="148" r="2.5"/><circle cx="111" cy="154" r="2.5"/><circle cx="111" cy="166" r="2.5"/><circle cx="100" cy="172" r="2.5"/><circle cx="89" cy="166" r="2.5"/><circle cx="89" cy="154" r="2.5"/></g><path d="M52 122q0-22 22-20l52 0q22-2 22 20l-24 6q-2-12-24-12t-24 12z" fill="#d2443b"/><path d="M58 182c-20 6-10 18-24 20s2 16-10 20 6 16-6 20" stroke="#33333b" stroke-width="4" fill="none"/>`,
+witness:`<g transform="translate(20 -4) scale(.8)">${LEAF}${POT}</g><path d="M24 214h152v82H24z" fill="#8a5432"/><path d="M40 230h54v54H40zM106 230h54v54h-54z" fill="#9c6440"/><path d="M14 202h172v14H14z" fill="#b67a50"/>`,
+jug:`<path d="M10 190h180v14H10z" fill="#b67a50"/><path d="M20 204h160v92H20z" fill="#6f4025"/><path d="M34 216h132v68H34z" fill="#85502f"/><path d="M40 118h48l6 72H34z" fill="#d6eef6" opacity=".85"/><path d="M38 144h52l4 46H34z" fill="#8ecbe4"/><path d="M88 128q26 0 20 24t-18 22" fill="none" stroke="#d6eef6" stroke-width="7"/><path d="M112 178h52v12h-52z" fill="#4e2c17"/><g transform="rotate(-24 140 160)"><rect x="118" y="140" width="44" height="26" rx="5" fill="#a5683d"/><path d="M118 146h44M118 160h44" stroke="#e8c35a" stroke-width="4"/><path d="M162 149h44v8h-44z" fill="#c98d52"/></g>`,
+bell:`<path d="M46 90h14v110H46z" fill="#5a6068"/><path d="M44 92h18v44H44z" fill="#4f8f86"/><path d="M36 200h112l8 18H36z" fill="#4f8f86"/><path d="M46 218L142 296M142 218L46 296" stroke="#5a6068" stroke-width="9" stroke-linecap="round"/><rect x="72" y="120" width="52" height="80" rx="9" fill="#fff"/><path d="M108 120h7a9 9 0 0 1 9 9v62a9 9 0 0 1-9 9h-7z" fill="#d9d4c8"/><circle cx="98" cy="172" r="14" fill="#cf9f3d"/><circle cx="96" cy="170" r="8" fill="#f6dfa0"/><circle cx="88" cy="142" r="4" fill="#33230a"/><circle cx="108" cy="142" r="4" fill="#33230a"/><path d="M92 153q6-4 12 0" stroke="#33230a" stroke-width="3" fill="none"/>`,
+cross:`<path d="M140 90h14v110h-14z" fill="#5a6068"/><path d="M138 92h18v44h-18z" fill="#4f8f86"/><path d="M52 200h112v18H44z" fill="#4f8f86"/><path d="M58 218L154 296M154 218L58 296" stroke="#5a6068" stroke-width="9" stroke-linecap="round"/><rect x="74" y="96" width="56" height="104" rx="7" fill="#f2b21b"/><path d="M116 96h7a7 7 0 0 1 7 7v90a7 7 0 0 1-7 7h-7z" fill="#c98508"/><circle cx="100" cy="172" r="16" fill="#33333b"/><circle cx="100" cy="171" r="11" fill="#c9ced2"/><circle cx="90" cy="122" r="6" fill="#fff"/><circle cx="112" cy="122" r="6" fill="#fff"/><circle cx="90" cy="124" r="3" fill="#33230a"/><circle cx="112" cy="124" r="3" fill="#33230a"/><path d="M93 142h15" stroke="#33230a" stroke-width="3.5" stroke-linecap="round"/>`,
+ladder:`<path d="M58 40L24 296M100 40l36 256M100 40l52 250" stroke="#c98d52" stroke-width="10" stroke-linecap="round"/><path d="M50 98h58M44 146h72M38 194h85M32 242h97" stroke="#a56d38" stroke-width="9"/><path d="M46 34h66v14H46z" fill="#c98d52"/><path d="M62 6h34v28H62z" fill="#2c7382"/><path d="M58 4h42v8H58z" fill="#d6eef6"/>`,
+sheet:`<path d="M38 296C44 200 40 120 70 84C92 56 124 62 138 92C160 140 158 220 168 296Z" fill="#fff"/><path d="M112 70C140 130 128 220 140 296H168C158 220 160 140 138 92C132 78 122 72 112 70Z" fill="#cfcac0"/><path d="M72 120C64 190 72 240 62 296M100 110C96 180 106 240 100 296" stroke="#cfcac0" stroke-width="5" fill="none"/><path d="M22 128C40 128 54 134 62 146C58 162 50 170 44 172C30 160 22 146 22 128Z" fill="#3e8f4d"/>`,
+none:'',
+// wall pieces 200x200
+clock:`<circle cx="100" cy="100" r="66" fill="#33333b"/><circle cx="100" cy="100" r="57" fill="#fff"/><path d="M100 52v9M100 139v9M52 100h9M139 100h9" stroke="#33333b" stroke-width="5"/><path d="M100 100V66M100 100l26 14" stroke="#33333b" stroke-width="6" stroke-linecap="round"/>`,
+vent:`<rect x="34" y="60" width="132" height="84" rx="6" fill="#dcd8cf"/><path d="M48 78h104M48 94h104M48 110h104M48 126h104" stroke="#8f8b82" stroke-width="7"/>`,
+tray:`<rect x="24" y="36" width="152" height="118" fill="#c99a62"/><rect x="32" y="44" width="136" height="102" fill="#e0b985"/><path d="M42 54h46v38H42z" fill="#fff"/><path d="M98 52h40v52H98z" fill="#f6d9d2"/><path d="M52 100h40v36H52z" fill="#d6eef6"/><path d="M112 112h44v26h-44z" fill="#fff"/><path d="M50 64h30M50 74h22M106 64h24M106 74h24M106 84h14M60 112h24M60 122h16M120 122h28" stroke="#8f8b82" stroke-width="3"/>`,
+window:`<path d="M30 20h140v150H30z" fill="#fff"/><path d="M40 30h56v62H40zM104 30h56v62h-56zM40 100h56v60H40zM104 100h56v60h-56z" fill="#fbe7a8"/><path d="M20 168h160v12H20z" fill="#f4e6d0"/><path d="M18 14h40q0 80-32 110zM182 14h-40q0 80 32 110z" fill="#d2443b"/><path d="M10 8h180v9H10z" fill="#a56d38"/>`,
+plates:`<path d="M14 130h172v10H14z" fill="#c98d52"/><circle cx="50" cy="104" r="26" fill="#fff"/><circle cx="50" cy="104" r="16" fill="#8ecbe4"/><circle cx="106" cy="104" r="26" fill="#fff"/><circle cx="106" cy="104" r="16" fill="#f2b21b"/><path d="M140 92h34v38h-34z" fill="#d2443b"/><path d="M174 100q14 2 0 20" stroke="#d2443b" stroke-width="6" fill="none"/>`,
+portrait:`<rect x="38" y="22" width="124" height="150" fill="#cf9f3d"/><rect x="50" y="34" width="100" height="126" fill="#33473f"/><path d="M60 160c0-34 80-34 80 0z" fill="#22222b"/><g transform="translate(60 52) scale(.25)"><path d="M60 84V164A100 34 0 0 0 260 164V84Z" fill="#b9b3a4"/><ellipse cx="160" cy="84" rx="100" ry="34" fill="#d8d3c6"/>${ln('M112 146h30M178 146h30',9)}${ln('M144 178q16-8 32 0',9)}</g>`,
+scales:`<path d="M96 40h8v118h-8zM70 158h60v10H70zM40 54h120v7H40z" fill="#e8c35a"/><path d="M44 58L24 108h40zM156 58l-20 50h40z" fill="none" stroke="#e8c35a" stroke-width="3"/><path d="M20 108h48q-6 20-24 20t-24-20zM132 108h48q-6 20-24 20t-24-20z" fill="#cf9f3d"/><ellipse cx="44" cy="104" rx="13" ry="6" fill="#f2b21b"/>`,
+poster:`<rect x="40" y="20" width="120" height="156" fill="#fff"/><path d="M40 20h120v84H40z" fill="#f2b21b"/><path d="M58 104q42-62 84 0z" fill="#d2443b"/><text x="100" y="132" text-anchor="middle" font-family="Overpass,sans-serif" font-weight="900" font-size="17" fill="#1d2329">Нічого страшного</text><text x="100" y="154" text-anchor="middle" font-family="Overpass,sans-serif" font-weight="900" font-size="17" fill="#1d2329">підніматися</text>`,
+tin:`<path d="M20 126h160v12H20z" fill="#a56d38"/><ellipse cx="100" cy="70" rx="48" ry="13" fill="#a9302a"/><path d="M52 70v56h96V70z" fill="#d2443b"/><ellipse cx="100" cy="70" rx="42" ry="9" fill="#5b1b17"/><circle cx="82" cy="64" r="13" fill="#d9a55c"/><circle cx="106" cy="60" r="14" fill="#e6b974"/><circle cx="124" cy="66" r="11" fill="#c98d52"/><text x="100" y="108" text-anchor="middle" font-family="Overpass,sans-serif" font-weight="800" font-size="17" fill="#fff">Печиво</text>`,
+bunting:`<path d="M0 40Q100 90 200 40" stroke="#fff" stroke-width="4" fill="none"/><path d="M14 47l28 12-20 24zM56 62l30 6-17 26zM102 66l31-3-14 28zM146 60l28-11-6 30z" fill="#f2b21b"/><path d="M56 62l30 6-17 26zM146 60l28-11-6 30z" fill="#d2443b"/>`
+};
+const ROOMS=[
+{n:'Кімната',c:['#2c7382','#c08a55','#e9dcc6'],pat:'linear-gradient(#0000 62%,#0002 62%,#0002 63%,#0001 63%)',p:'plinth',q:['plant','chair','clock','vent']},
+{n:'Скарги',c:['#b34f66','#5a3140','#e3c9b4'],pat:'repeating-linear-gradient(90deg,#fff0 0 58px,#ffffff14 58px 62px)',p:'desk',q:['cabinet','papers','clock','tray']},
+{n:'Чиясь кухня',c:['#6fb3d6','#e9dcc6','#fff'],pat:'radial-gradient(circle at 12px 12px,#fff9 0 4px,#fff0 4.6px),radial-gradient(circle at 36px 36px,#fff9 0 4px,#fff0 4.6px)',ps:'48px 48px',p:'table',q:['kettle','phone','plates','window']},
+{n:'Зала слухань 2',c:['#7a4a30','#7d2430','#5b321d'],pat:'repeating-linear-gradient(90deg,#0000 0 86px,#0003 86px 90px,#ffffff12 90px 93px)',p:'stand',q:['witness','jug','portrait','scales']},
+{n:'Група «Вівторок»',c:['#8f7fbd','#c79a62','#f4e6d0'],pat:'linear-gradient(#ffffff1c 34%,#0000 34%)',p:'chair',q:['bell','cross','poster','tin']},
+{n:'Передача справ',c:['#e8836f','#8a4b46','#fbe3d2'],pat:'linear-gradient(#0000 62%,#ffffff22 62%)',p:'box',q:['none','none','bunting','bunting']},
+{n:'Знову кімната',c:['#d9c9ae','#a98e6c','#fff'],pat:'linear-gradient(94deg,#fff6 0 38%,#0000 38%)',p:'plinth',q:['ladder','sheet','none','none']}
+];
+
+/* ---------- ending pictures ---------- */
+const put=(x,y,s,o,rot=0)=>`<g transform="translate(${x} ${y}) scale(${s}) rotate(${rot} 160 160)">${but(o)}</g>`;
+const at=(k,x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${P[k]}</g>`;
+const person=(x,y,s,j='#d2443b')=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M20 150c0-60 80-60 80 0v40H20z" fill="${j}"/><path d="M20 190h80v14H20z" fill="#28425e"/><rect x="50" y="84" width="20" height="24" fill="#d79a6f"/><circle cx="60" cy="62" r="33" fill="#e9b088"/><path d="M26 60c-4-50 72-50 68 0c-10-20-22-24-34-22s-24 4-34 22z" fill="#4e2c17"/><circle cx="48" cy="64" r="4" fill="#33230a"/><circle cx="72" cy="64" r="4" fill="#33230a"/>${ln('M52 80h16',4)}<path d="M22 140q-10 30 6 52M98 140q10 30-6 52" stroke="${j}" stroke-width="13" fill="none" stroke-linecap="round"/></g>`;
+const fl=(c)=>`<path d="M-600 210H1000V260H-600Z" fill="${c}"/>`;
+const ART={
+never:()=>fl('#c08a55')+at('plant',24,64,.56)+put(118,26,.52,{f:'proud',p:'plinth'})+`<g transform="rotate(4 330 100)"><rect x="284" y="36" width="104" height="82" fill="#fff"/><rect x="290" y="42" width="92" height="70" fill="none" stroke="#cf9f3d" stroke-width="3"/><path d="M304 58h64M312 70h48M312 80h48" stroke="#1d2329" stroke-width="4"/><path d="M352 104l-7 20 10-5 8 8 2-22z" fill="#a9302a"/><circle cx="358" cy="100" r="11" fill="#d2443b"/></g>`,
+lunch:()=>`<g transform="translate(20 10) scale(.6)">${P.window}</g>`+fl('#e9dcc6')+person(272,34,.86)+`<path d="M40 128H380L404 158H16Z" fill="#fff"/><path d="M16 158H404V214Q384 226 365 214Q346 226 326 214Q307 226 287 214Q268 226 249 214Q229 226 210 214Q190 226 171 214Q152 226 132 214Q113 226 94 214Q74 226 55 214Q35 226 16 214Z" fill="#f3d9d3"/><path d="M16 176H404V188H16Z" fill="#d2443b" opacity=".6"/><ellipse cx="96" cy="143" rx="36" ry="9" fill="#8ecbe4"/><path d="M66 140q30-36 60 0z" fill="#d9a55c"/><path d="M80 130l5 7M94 124l3 11M108 128l1 9" stroke="#a56d38" stroke-width="3"/><ellipse cx="318" cy="146" rx="28" ry="7" fill="#8ecbe4"/><ellipse cx="318" cy="144" rx="14" ry="4" fill="#d9a55c"/>`+put(124,52,.5,{f:'happy',a:['hat']}),
+deal:()=>fl('#7d2430')+at('witness',14,66,.52)+put(110,34,.5,{f:'proud',a:['tie'],p:'stand'})+`<rect x="272" y="28" width="120" height="100" fill="#cf9f3d"/><rect x="282" y="38" width="100" height="80" fill="#fff"/><text x="332" y="66" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="21" fill="#1d2329">Я, палець,</text><text x="332" y="86" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="21" fill="#1d2329">прошу вибачення.</text><path d="M300 104q10-12 16 0t16-2 24 0" stroke="#28425e" stroke-width="3" fill="none"/>`,
+group:()=>fl('#c79a62')+at('bell',-4,56,.58)+at('cross',300,56,.58)+put(80,34,.48,{f:'happy',a:['badge'],p:'chair'})+person(210,42,.78,'#2c7382')+`<g transform="translate(206 126) scale(.52)"><ellipse cx="100" cy="70" rx="48" ry="13" fill="#a9302a"/><path d="M52 70v56h96V70z" fill="#d2443b"/><circle cx="82" cy="62" r="13" fill="#d9a55c"/><circle cx="106" cy="58" r="14" fill="#e6b974"/><circle cx="124" cy="64" r="11" fill="#c98d52"/></g>`,
+new:()=>`<circle cx="322" cy="54" r="28" fill="#fff3bf"/><path d="M-600 120H1000V260H-600Z" fill="#2f8fb0"/><path d="M40 140h50M120 152h70M250 138h64M330 156h50" stroke="#8fd0dc" stroke-width="5" stroke-linecap="round"/><path d="M270 120l24-46v46zM298 120V84l20 36z" fill="#fff"/><path d="M256 122h74l-10 14h-54z" fill="#d2443b"/><path d="M-600 178Q-200 160 210 176T1000 172V260H-600Z" fill="#f0d9a0"/>`+put(106,48,.58,{f:'happy',a:['sun']})+`<g transform="translate(130 -20) scale(.62)">${CASE}</g>`+`<g transform="rotate(-6 84 196)"><rect x="40" y="172" width="86" height="54" fill="#fff"/><path d="M82 178v42M92 192h26M92 202h26M92 212h16" stroke="#8f8b82" stroke-width="2"/><rect x="104" y="177" width="15" height="11" fill="#d2443b"/><path d="M47 188h26M47 198h22" stroke="#28425e" stroke-width="3"/></g>`,
+swap:()=>fl('#a98e6c')+`<rect x="206" y="14" width="172" height="42" rx="5" fill="#fff" stroke="#1d2329" stroke-width="3"/><text x="292" y="32" text-anchor="middle" font-family="Overpass,sans-serif" font-weight="900" font-size="14" fill="#1d2329">Будь ласка, не</text><text x="292" y="48" text-anchor="middle" font-family="Overpass,sans-serif" font-weight="900" font-size="14" fill="#1d2329">натискайте людину.</text>`+`<path d="M242 170H342V236H242Z" fill="#e4e1da"/><path d="M314 170H342V236H314Z" fill="#c3bfb6"/><path d="M232 160H352V174H232Z" fill="#f6f4ee"/>`+person(242,58,.52)+put(18,62,.56,{f:'wide',a:['hat']})+`<path d="M168 134H226" stroke="#e9b088" stroke-width="16" stroke-linecap="round"/><path d="M219 130h9" stroke="#fbe3d2" stroke-width="7" stroke-linecap="round"/><path d="M160 122h16v24h-16z" fill="#1f4f86"/>`,
+spring:()=>fl('#5a3140')+`<path d="M20 172H400V188H20Z" fill="#c98d52"/><path d="M40 188h16v60H40zM364 188h16v60h-16z" fill="#a56d38"/>`+put(66,62,.56,{f:'sleep',a:['plaster']},-9)+`<path d="M270 172c-14-4-14-12 0-14s14-10 0-12-14-10 0-12 14-10 0-12-14-10 0-12 14-10 0-12-6-10 6-16" stroke="#c9ced2" stroke-width="6" fill="none" transform="translate(6 0)"/><g transform="rotate(-14 340 150)"><path d="M300 160h40v6h-40z" fill="#c9ced2"/><rect x="338" y="154" width="46" height="17" rx="7" fill="#f2b21b"/></g>`,
+quiet:()=>`<rect x="270" y="20" width="110" height="112" fill="#dfe6ee"/><rect x="278" y="28" width="94" height="96" fill="#142640"/><circle cx="340" cy="58" r="16" fill="#fdf3cf"/><circle cx="300" cy="48" r="2.5" fill="#fff"/><circle cx="312" cy="92" r="2.5" fill="#fff"/><circle cx="354" cy="102" r="2" fill="#fff"/><path d="M322 28h6v96h-6zM278 74h94v5h-94z" fill="#dfe6ee"/>`+fl('#172a40')+at('plant',20,66,.55)+put(118,28,.52,{f:'sleep',a:['hat'],p:'plinth'})+`<g transform="rotate(5 326 190)"><rect x="286" y="166" width="78" height="54" fill="#fff"/><path d="M286 166h9v54h-9z" fill="#d2443b"/><path d="M302 178h54M302 190h54M302 202h40" stroke="#8f8b82" stroke-width="3"/><path d="M299 191q30-6 60-2" stroke="#d2443b" stroke-width="4" fill="none"/></g>`
+};
+
+/* ---------- sound ---------- */
+let ac=null,muted=false;
+const wake=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume()}catch(e){}};
+for(const e of['pointerup','touchend','click','keydown'])addEventListener(e,wake,{passive:true});
+function tone(f,at,d,type='sine',g=.14,to){if(!ac||muted)return;const t=ac.currentTime+at,o=ac.createOscillator(),v=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.0008,t+d);o.connect(v).connect(ac.destination);o.start(t);o.stop(t+d+.02)}
+const SND={
+down(){tone(190,0,.09,'triangle',.28,70)},up(){tone(420,0,.05,'triangle',.1,620)},
+stamp(){tone(120,.12,.14,'square',.09,50)},gavel(){tone(260,.12,.08,'triangle',.3,110);tone(260,.32,.08,'triangle',.3,110)},
+ring(){for(let i=0;i<6;i++)tone(i%2?880:740,.15+i*.055,.07,'sine',.07)},ding(){tone(1040,.1,.7,'sine',.09);tone(830,.32,.8,'sine',.09)},
+twang(){tone(520,0,.35,'sawtooth',.05,140)},end(){[392,494,587,784].forEach((f,i)=>tone(f,.15+i*.16,.6,'triangle',.11))},poke(){tone(300,0,.05,'sine',.08,240)}
+};
+
+/* ---------- state ---------- */
+const KEY='do-not-press-v1';let sv={visits:0,last:0,total:0,ends:[],muted:false};
+try{Object.assign(sv,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+if(!Array.isArray(sv.ends))sv.ends=[];
+const save=()=>{try{sv.last=Date.now();localStorage.setItem(KEY,JSON.stringify(sv))}catch(e){}};
+const fresh=()=>({step:0,presses:0,rep:0,wait:0,idle:0,rapid:0,rm:0,seq:null,sl:0,busy:0,over:null,broke:0,back:0,poke:0,near:0});
+let S=fresh(),lastP=-1e9,room=-1,sayAt=0;
+
+function view(){const v={};for(let i=0;i<=S.step;i++){const e=STORY[i];for(const k of['r','s','f','a'])if(e[k]!==undefined)v[k]=e[k]}return v}
+let shown={},gface='happy';
+function drawButton(f,a,g){const r=ROOMS[room],k=f+a+room;if(shown.k!==k){shown.k=k;$('la').innerHTML=svg('0 -40 320 420',but({f,a,p:r.p}))}
+ if(room===5&&shown.g!==g){shown.g=g;$('lb').innerHTML=svg('0 -40 320 420',but({c:'b',f:g,p:'plinth'}))}}
+function setSign(s){const k=s.join('|');if(shown.s===k)return;const first=!shown.s;shown.s=k;const e=$('sign');e.textContent=s[0];if(s[1]){const i=document.createElement('i');i.textContent=s[1];e.append(i)}if(!first){e.classList.remove('swing');void e.offsetWidth;e.classList.add('swing')}}
+function setRoom(r){if(r===room)return;room=r;shown.k=shown.g=null;const R=ROOMS[r],st=$('stage'),q=R.q;
+ st.style.setProperty('--wall',R.c[0]);st.style.setProperty('--floor',R.c[1]);st.style.setProperty('--skirt',R.c[2]);st.style.setProperty('--pat',R.pat);st.style.setProperty('--ps',R.ps||'auto');
+ st.classList.toggle('pair',r===5);
+ $('props').innerHTML=['l','r','wl','wr'].map((c,i)=>q[i]==='none'?'':`<button class="prop ${c}" tabindex="-1" aria-label="Частина кімнати" data-poke="${/plant|witness|sheet/.test(q[i])?'plant':'other'}">${svg(i<2?'0 0 200 300':'0 0 200 200',P[q[i]])}</button>`).join('')}
+function say(w,t){sayAt=performance.now();for(const[i,x]of[['who',w],['say',t]]){const e=$(i);e.textContent=x;e.classList.remove('in');void e.offsetWidth;e.classList.add('in')}}
+function count(){$('count').textContent=(room>0?ROOMS[room].n+'. ':'')+'Натискань у справі: '+S.presses}
+function chips(){const c=$('chips');let l=null,fn;
+ if(S.seq){l=SEQ[S.seq].lines[S.sl][2];fn=seqNext}
+ else for(const k in SEQ)if(!S.over&&S.step>=SEQ[k].from&&S.step<=SEQ[k].to&&!S['no'+k]){l=SEQ[k].chip;fn=()=>{S.seq=k;S.sl=0;S.busy=0;S.wait=0;const x=SEQ[k].lines[0];say(x[0],x[1]);chips()}}
+ if((c.firstChild?.textContent||null)===l)  {if(c.firstChild)c.firstChild.onclick=fn;return}
+ c.textContent='';if(l){const b=document.createElement('button');b.className='go';b.id='choice';b.textContent=l;b.onclick=fn;c.append(b)}}
+function seqNext(){SND.poke();S.wait=0;const q=SEQ[S.seq];if(++S.sl>=q.lines.length)return finish(q.end);const x=q.lines[S.sl];say(x[0],x[1]);chips()}
+function render(o={}){const v=view();setRoom(v.r);drawButton(o.f||v.f,v.a,o.g||gface);setSign(o.s||v.s);count();chips()}
+
+function press(which,el){
+ const now=performance.now(),gap=now-lastP;lastP=now;
+ const u=el.parentNode;u.classList.add('down');clearTimeout(u.t);u.t=setTimeout(()=>{u.classList.remove('down')},130);
+ SND.down();if(S.over)return;
+ const waited=S.wait,near=S.near;S.presses++;sv.total++;S.wait=0;S.idle=0;save();
+ if(S.seq){if(++S.busy>2){const k=S.seq;S.seq=null;S['no'+k]=1;say(N,SEQ[k].out)}else say(SEQ[S.seq].lines[0][0],BUSY[S.busy-1]);count();chips();return}
+ if(gap<360){S.rapid++;SND.twang();const m=RAPID[S.rm];
+  if(S.rapid>=m[0]){if(m.length===2)return finish(m[1]);S.rm++;say(B,m[1]);render({f:m[2]});const st=$('stage');st.classList.remove('wob');void st.offsetWidth;st.classList.add('wob')}else count();return}
+ if(S.presses===1&&waited>24){say(N,Math.round(waited)+'  с. Це був рекорд. Уже йшлося про торт.');S.step=1;render({f:near>3?'tear':'none',s:['Будь ласка, не натискайте кнопку.','(Ми були так близько.)']});return}
+ if(waited>34){say(B,BROKE[S.broke++%BROKE.length]);render({f:'sad'});return}
+ if(which===2){const e=REP[S.rep++];if(e.end)return finish(e.end);gface=e.g;say(e.w,e.t);SND.ding();render(e);return}
+ S.step++;const e=STORY[S.step];if(e.end){S.step--;return finish(e.end)}
+ say(e.w,e.t);if(e.x)SND[e.x]();render();
+}
+function lift(){SND.up()}
+function finish(id){
+ S.over=id;S.seq=null;chips();count();const i=ENDS.findIndex(e=>e[0]===id),e=ENDS[i],isNew=!sv.ends.includes(id);if(isNew)sv.ends.push(id);save();
+ $('art').style.setProperty('--ewall',e[2]);$('art').innerHTML=svg('0 0 420 236',ART[id]());
+ $('no').textContent=`Фінал ${i+1} з ${ENDS.length}${isNew?', новий у вашій справі':', його ви вже бачили'}`;
+ $('et').textContent=e[1];$('ex').textContent=e[3];
+ const n=S.presses;$('stat').textContent=n?`Натискань зроблено: ${n}. Натискань замовлено: 0.`:'Натискань зроблено: 0. Натискань замовлено: 0. Ці числа ще ніколи не збігалися.';
+ $('again').textContent=n?'Повернутися туди, попри поради':'Повернутися туди й ризикнути всім';
+ $('list').innerHTML=ENDS.map(x=>sv.ends.includes(x[0])?`<li><b>${x[1]}</b>Є.</li>`:`<li><b>Ще немає у справі</b>Підказка: ${x[4]}</li>`).join('');
+ setTimeout(()=>{if(S.over!==id)return;$('end').classList.add('show');$('end').scrollTop=0;$('et').focus({preventScroll:true});SND.end()},n?350:900)}
+function restart(){$('end').classList.remove('show');S=fresh();gface='happy';lastP=-1e9;room=-1;shown={};intro(true)}
+function intro(again){render();const n=sv.ends.length;let t=null;
+ if(again){t=n===ENDS.length?'Тепер ви бачили все, що я вмію. Я й далі прошу мене не натискати, але тепер це здебільшого для порядку.'
+  :sv.ends[n-1]==='never'&&n===1?'Це ви не натиснули. Про вас питали. Будь ласка, не зіпсуйте.'
+  :['Ми прибрали й усе поставили на місце. Кнопка все пам’ятає.','Вітаємо. Це кнопка. Ви знайомі.','Кнопці сказали, що ви змінилися. Будь ласка, не виставте нас на посміх.','Чистий аркуш. Табличка та сама. Табличка, на нашу думку, була добра.'][(n+sv.total)%4]}
+ else if(sv.visits>0&&sv.last){const m=(Date.now()-sv.last)/6e4,d=Math.floor(m/1440);
+  t=n===ENDS.length&&m<1440?'Ви бачили всі фінали й однаково повернулися. Кнопка намагається нічого собі не вигадувати.'
+  :m<10?'Уже повернулися? Кнопка ще не встигла всім про вас розповісти.':m<1440?'Знову ви. Кнопка щойно набула форми.':d<7?`Минуло стільки: ${d===1?'цілий день':d+'  дн.'}. Блокнот кнопка тримала розгорнутим.`:`Вас не було ${d} дн. Кнопка виросла як кнопка. Будь ласка, не псуйте цього.`}
+ if(t){say(N,t);if(!again)setSign(['Будь ласка, не натискайте кнопку.','(Знову ви.)'])}}
+
+/* ---------- time ---------- */
+let prev=performance.now(),hid=0;
+const beat=setInterval(()=>{const n=performance.now(),dt=Math.min(1,(n-prev)/1000);prev=n;if(document.hidden||S.over)return;
+ S.wait+=dt;if(n-lastP>700)S.rapid=Math.max(0,S.rapid-dt*3);
+ if(S.seq)return;
+ if(!S.presses){const x=NEVER[S.near];if(x&&S.wait>=x[0]){if(x.length===2)return finish(x[1]);S.near++;say(x[1],x[2]);S.nf=x[3]||S.nf;S.ns=x[4]||S.ns;render({f:S.nf,s:S.ns})}return}
+ if(S.wait>=QUIET)return finish('quiet');
+ if(S.idle<5&&S.wait>=IDLE_T[S.idle]){const x=S.idle<3?IDLE[room][S.idle]:LATE[S.idle-3];S.idle++;say(x[0],x[1]);render({f:['flat','side','proud','happy','happy'][S.idle-1]})}
+},250);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){hid=Date.now();save()}else{prev=performance.now();if(hid&&Date.now()-hid>12000&&!S.over&&!S.seq){say(B,BACK[S.back++%BACK.length]);S.wait=S.presses?0:S.wait;S.idle=0}}});
+
+/* ---------- input ---------- */
+for(const[i,w]of[['b1',1],['b2',2]]){const b=$(i);
+ b.addEventListener('pointerdown',e=>{if(e.button)return;b.pt=1;press(w,b)});
+ b.addEventListener('pointerup',lift);
+ b.addEventListener('click',e=>{if(e.detail===0&&!b.pt)press(w,b);b.pt=0});
+ b.addEventListener('contextmenu',e=>e.preventDefault())}
+$('stage').addEventListener('click',e=>{const t=e.target.closest('[data-poke]');if(!t||S.over||S.seq)return;const l=POKE[t.dataset.poke];SND.poke();say(N,l[S.poke++%l.length])});
+$('again').onclick=restart;
+const setMute=m=>{muted=m;$('mute').setAttribute('aria-pressed',m);$('mute').setAttribute('aria-label',m?'Увімкнути звук':'Вимкнути звук')};
+$('mute').onclick=()=>{setMute(!muted);sv.muted=muted;save()};
+setMute(!!sv.muted);
+
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({S,gface}));
+const start=d=>{if(d?.S&&!d.S.over){S=Object.assign(fresh(),d.S);gface=d.gface||'happy';render();if(S.seq){const x=SEQ[S.seq].lines[S.sl];say(x[0],x[1])}else say(STORY[S.step].w,STORY[S.step].t)}else intro(false);sv.visits++;save()};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>

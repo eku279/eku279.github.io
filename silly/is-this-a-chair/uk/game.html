@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,indexifembedded">
+<link rel="canonical" href="https://eku279.github.io/silly/is-this-a-chair/uk/">
+<title>Це стілець?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800;900&family=Cousine:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffd23f,#1f1240);--ink:light-dark(#23124d,#fff3cf);--panel:light-dark(#fff,#33215f);--btn:light-dark(#4a26a5,#ffd23f);--onbtn:light-dark(#fff,#23124d);--soft:light-dark(#ffe58f,#2a1a52);--red:light-dark(#c22a18,#ff9580);--mark:light-dark(#fff,#6a45c4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.45 Golos Text,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+svg{display:block;width:100%;height:auto}
+.sil path{stroke:#7d73a0}.sil .f{fill:#7d73a0}
+h1,h2,h3,p{margin:0}
+h1,h2,.ask{font-stretch:88%;font-weight:850;line-height:1.05;letter-spacing:-.01em;text-wrap:balance}
+button{font:700 17px/1.2 Golos Text,Arial,sans-serif;color:inherit;min-height:48px;padding:10px 20px;border-radius:12px;border:3px solid var(--ink);background:transparent;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:active{transform:translateY(2px)}
+button:focus-visible,input:focus-visible{outline:4px solid var(--red);outline-offset:2px}
+.main{background:var(--btn);color:var(--onbtn);border-color:var(--btn)}
+.quiet{border-color:transparent;text-decoration:underline;text-underline-offset:4px;font-weight:600;font-size:16px;padding-inline:8px}
+#app{min-height:100%;max-width:1240px;margin:auto;padding:0 max(16px,env(safe-area-inset-left)) 24px;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:12px;min-height:56px}
+header b{font-stretch:88%;font-weight:850;font-size:19px;margin-right:auto;white-space:nowrap}
+#mute{padding:5px 9px}#mute svg{width:28px}
+header button{min-height:44px;padding:6px 12px;font-size:15px;border-width:2px}
+.count{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+main{flex:1;display:flex;flex-direction:column}
+/* the plate the specimen stands on: always a lit white lab wall, so drawings keep their colours */
+.plate{position:relative;background:#fffdf7;color:#23124d;border:3px solid var(--ink);border-radius:16px;overflow:hidden;background-image:linear-gradient(#efe9f8 2px,transparent 2px),linear-gradient(90deg,#efe9f8 2px,transparent 2px);background-size:40px 40px;background-position:-2px -2px}
+.plate>svg{overflow:visible;max-height:100%;margin:auto;position:relative}
+.tag{position:absolute;left:10px;top:10px;z-index:2;background:#ffd23f;border:2.5px solid #23124d;border-radius:7px;padding:3px 9px;font-size:15px;font-weight:700;line-height:1.25;max-width:80%}
+.ruling{position:absolute;right:14px;bottom:20px;z-index:2;font-weight:900;font-size:clamp(21px,2.6vw,34px);white-space:nowrap;line-height:1;color:#c22a18;border:4px solid #c22a18;border-radius:9px;padding:7px 11px;background:#fffdf7e8;transform:rotate(-9deg);animation:stamp .22s ease-out}
+@keyframes stamp{from{transform:rotate(-20deg) scale(1.9);opacity:0}}
+/* start */
+.start{display:grid;gap:20px;align-content:center;padding-bottom:16px}
+.start h1{font-size:clamp(44px,13vw,92px);line-height:.94}
+.start p{max-width:34em}
+.start .hero{max-height:44vh;overflow:hidden;display:flex;justify-content:center}
+.start .hero svg{height:44vh;max-height:470px;width:auto;max-width:100%}
+.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.sizes{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-weight:700}
+.sizes button{min-width:52px;padding:8px 12px}.sizes [aria-pressed=true]{background:var(--ink);color:var(--bg)}
+/* game */
+.game{display:grid;gap:12px;grid-template-columns:minmax(0,1fr);align-content:start;grid-template-areas:"plate" "talk" "def"}
+.game .plate{grid-area:plate;height:clamp(210px,33vh,300px)}.game .plate>svg{height:100%}
+.talk{grid-area:talk}.def{grid-area:def}
+.ask{font-size:32px;margin-bottom:10px}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.yn button{min-height:68px;font-size:28px;font-weight:850;font-stretch:88%}
+.sub{display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:4px}
+.dr{display:grid;grid-template-columns:74px minmax(0,1fr);gap:12px;align-items:start}
+.dr figure{margin:0}.dr figure>svg{background:#ffeeb8;border:3px solid var(--ink);border-radius:14px;padding:5px 3px 0}.dr figcaption{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:700;line-height:1.1;margin-top:6px}
+.dr figcaption svg{width:26px;flex:none}
+.say{background:var(--panel);border:3px solid var(--ink);border-radius:4px 16px 16px 16px;padding:11px 14px}
+.say i{display:block;font-size:15px;margin-bottom:5px;opacity:.85}
+.say .cb{margin-top:8px;padding-top:8px;border-top:2px dashed currentColor;font-size:16px}
+.say span.w{opacity:0;transition:opacity .12s}.say span.on{opacity:1}
+.nextb{width:100%;margin-top:12px;min-height:56px;font-size:19px}
+.def{background:var(--soft);border-radius:14px;padding:12px 14px}
+.def h3{font-size:16px;font-weight:800;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.def h3 span{font-weight:600;font-size:14px;white-space:nowrap}
+.def .txt{font:400 17px/1.4 "Cousine","Courier New",monospace;margin-top:6px}
+.def ins{text-decoration:none;background:var(--mark);font-weight:700;padding:1px 2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.def del{color:var(--red);text-decoration-thickness:2px}
+.def small{display:block;font-size:14px;line-height:1.35;margin-top:8px}
+/* group */
+.group .ask{font-size:clamp(34px,5vw,64px)}
+.group .plate{height:clamp(230px,38vh,420px)}
+.votes{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.vote{border:3px solid var(--ink);border-radius:14px;overflow:hidden;display:grid;background:var(--panel)}
+.vote .add{border:0;border-radius:0;min-height:96px;display:grid;justify-items:center;align-content:center;gap:2px;font-size:clamp(22px,2.4vw,34px);font-weight:850}
+.vote .add b{font-size:clamp(44px,5vw,76px);line-height:1;font-variant-numeric:tabular-nums}
+.vote .less{border:0;border-top:2px solid var(--ink);border-radius:0;font-size:15px;min-height:44px;font-weight:600}
+.vote.y .add{background:var(--btn);color:var(--onbtn)}
+.frames{font-size:clamp(19px,1.9vw,28px);line-height:1.35;margin:12px 0;display:grid;gap:4px}
+.frames u{text-decoration-thickness:3px;text-underline-offset:4px;font-weight:800}
+.words{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;padding:0;list-style:none}
+.words li{background:var(--panel);border:2px solid var(--ink);border-radius:8px;padding:4px 11px;font-size:clamp(17px,1.6vw,24px);font-weight:700}
+.group .say{font-size:clamp(20px,2.1vw,31px);line-height:1.35;padding:14px 18px}
+.group .say i{font-size:clamp(16px,1.5vw,21px);font-style:normal;font-weight:800}
+.talkq{font-size:clamp(20px,2vw,29px);line-height:1.25;font-weight:800;margin-top:14px}
+.group .def .txt{font-size:clamp(18px,1.7vw,25px)}.group .def h3{font-size:clamp(17px,1.4vw,21px)}
+/* licence */
+.end{display:grid;gap:18px;padding-block:4px 16px}
+.end h1{font-size:clamp(34px,8vw,64px)}
+.lic{background:#fffdf7;color:#23124d;border:4px solid #23124d;border-radius:20px;overflow:hidden;position:relative;max-width:860px;width:100%}
+.lic .top{background:#4a26a5;color:#fff;padding:12px 18px;display:flex;justify-content:space-between;gap:12px;align-items:baseline;flex-wrap:wrap}
+.lic h2{font-size:clamp(28px,6vw,46px)}
+.lic .in{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px 18px;padding:16px 18px 18px}
+.photo{border:3px solid #23124d;border-radius:8px;background:#ffd23f;padding:6px;align-self:start}
+.photo+div{align-self:start}
+.lic small{display:block;font-size:13px;line-height:1.3;margin-top:4px;font-weight:600}
+.lic label{font-size:14px;font-weight:700}
+.lic input{font:700 20px Golos Text,Arial;width:100%;border:0;border-bottom:3px solid #23124d;background:#fff3c4;color:#23124d;padding:8px;border-radius:6px 6px 0 0;margin:2px 0 8px;min-height:46px}
+.lic dl{grid-column:1/-1;margin:0;display:grid;gap:9px}
+.lic dt{font-size:14px;font-weight:600}.lic dd{margin:0;font-weight:700;font-size:17px;line-height:1.35}
+.grade{font-size:21px;font-weight:850;line-height:1.15}
+.sealed{position:absolute;right:14px;bottom:14px;color:#c22a18;border:5px double #c22a18;border-radius:50%;width:104px;height:104px;display:grid;place-content:center;text-align:center;font-weight:900;font-size:15px;line-height:1.1;transform:rotate(-14deg);background:#fffdf7d9;pointer-events:none}
+.final{font:400 clamp(18px,2.2vw,25px)/1.42 "Cousine","Courier New",monospace;max-width:44em}
+.task{background:var(--soft);border-radius:14px;padding:16px 18px;font-size:clamp(20px,2vw,28px);line-height:1.4;max-width:860px}
+/* cabinet */
+.cab{display:grid;grid-template-columns:repeat(auto-fill,minmax(142px,1fr));gap:12px;padding-block:14px}
+.cab div{background:#fffdf7;color:#23124d;border:3px solid var(--ink);border-radius:12px;padding:8px;font-size:14px;font-weight:700;line-height:1.25}
+.cab .no{background:var(--soft);color:var(--ink);border-style:dashed;display:grid;place-content:center;min-height:130px;text-align:center}
+.cab span{display:block;font-weight:600;font-size:13px;margin-top:2px}
+@media(min-width:860px){
+ .start{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:36px;align-items:center}
+ .start .hero{order:2;max-height:none}.start .hero svg{height:min(70vh,600px);max-height:none}
+ .game{grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:16px 26px;grid-template-areas:"plate talk" "def talk";grid-template-rows:auto 1fr}
+ .game{align-content:center;flex:1}.game .plate{height:min(52vh,520px)}.ask{font-size:54px;margin-bottom:16px}.yn button{min-height:112px;font-size:46px}.sub{margin:8px 0 10px}
+ .dr{grid-template-columns:168px minmax(0,1fr);gap:16px}.say{font-size:22px;padding:18px 20px}.say i{font-size:17px}.say .cb{font-size:19px}.nextb{min-height:72px;font-size:24px;margin-top:18px}.def{padding:16px 20px}.def .txt{font-size:20px}.dr figcaption{font-size:14px}
+ .group .plate{height:min(56vh,600px)}.group .dr{grid-template-columns:140px minmax(0,1fr)}.group .ask{font-size:58px}
+ .lic .in{grid-template-columns:180px minmax(0,1fr)}
+}
+@media(max-width:400px){.lic .in{grid-template-columns:92px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+<header><b id="ttl"></b><span class="count" id="cnt"></span><button id="home" hidden>Вийти</button><button id="mute" aria-label="Звук"></button></header>
+<main id="view"></main>
+</div>
+<script>
+{
+/* ---------- Drawings. Every specimen is drawn on a 320 x 250 plate, floor at y=222. ---------- */
+const K='#2a1a55',WOOD='#e09a48',WOODL='#f4bf72',WOODD='#b06a2c',RED='#e4572e',BLUE='#4a86dd',GREY='#c2bdd0',GREEN='#58a55c',CREAM='#ffeec4',VIO='#8463d6',PINK='#f59db9',DARK='#4b3a78';
+const T=(d,w,c)=>`<path d="${d}" fill="none" stroke="${K}" stroke-width="${w+6}"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
+const P=(d,f='none',x='')=>`<path class="f" d="${d}" fill="${f}" ${x}/>`;
+const R=(x,y,w,h,f,r=3,o='')=>`<rect class="f" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}" ${o}/>`;
+const E=(x,y,a,b,f,o='')=>`<ellipse class="f" cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${o}/>`;
+const N=(d,f=K,o=.16)=>`<path d="${d}" fill="${f}" stroke="none" opacity="${o}"/>`;
+const I=(d,w=3,c=K)=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}"/>`;
+const SH=(x,a,y=224)=>`<ellipse cx="${x+8}" cy="${y}" rx="${a}" ry="9" fill="${K}" stroke="none" opacity=".16"/>`;
+const TX=(x,y,s,t,o='')=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" fill="${K}" stroke="none" font-family="Golos Text,Arial,sans-serif" font-weight="800" ${o}>${t}</text>`;
+const G=(t,s)=>`<g transform="${t}">${s}</g>`;
+const chair=(c=WOOD,l=WOODL,o={})=>
+  T('M114 38L114 204',10,c)+T('M200 38L200 204',10,c)+
+  T('M114 50L200 50',14,l)+T('M114 80L200 80',8,c)+T('M114 106L200 106',8,c)+
+  T('M100 196L214 196',5,c)+
+  P('M108 136L206 136L230 162L84 162Z',l)+N('M190 136L206 136L230 162L206 162Z')+
+  (o.broken?'':T('M94 172L94 220',11,c))+T('M220 172L220 220',11,c)+
+  R(82,161,150,14,c);
+const cat=P('M132 160C122 128 134 104 158 104C184 104 194 130 184 160Z','#ef9440')+T('M182 152C210 150 212 122 200 114',7,'#ef9440')+
+  P('M132 76L134 54L148 64L168 64L182 54L184 76C188 100 174 110 158 110C142 110 128 100 132 76Z','#ef9440')+
+  I('M144 82l8 3M172 82l-8 3',4)+P('M155 90l6 0l-3 4z',PINK,'stroke-width="2"')+I('M158 95C154 101 150 100 148 98M158 95C162 101 166 100 168 98M126 88L112 84M126 94L112 96M190 88L204 84M190 94L204 96',2)+
+  I('M150 64l2 10M158 64l0 11M166 64l-2 10',3,'#b9601c')+E(146,158,10,6,'#ffd9ad')+E(170,158,10,6,'#ffd9ad');
+const ART={
+chair:()=>SH(157,92)+chair(),
+armchair:()=>SH(160,106)+T('M92 200L92 218',9,WOODD)+T('M228 200L228 218',9,WOODD)+R(90,38,140,124,'#c9452a',28)+N('M196 38C224 38 230 54 230 70L230 130L206 130L206 60C206 48 202 42 196 38Z')+R(98,164,124,38,'#c9452a',6)+R(102,132,116,36,'#f2795a',12)+R(62,102,44,102,RED,20)+R(214,102,44,102,RED,20)+N('M240 104C254 106 258 116 258 124L258 190C256 202 250 204 240 204Z')+E(134,82,4,4,K)+E(186,82,4,4,K)+E(160,64,4,4,K)+E(160,102,4,4,K),
+office:()=>SH(160,76)+T('M160 158L160 196',11,GREY)+T('M160 196L106 208',8,DARK)+T('M160 196L214 208',8,DARK)+T('M160 196L160 214',8,DARK)+E(104,214,9,9,K)+E(216,214,9,9,K)+E(160,220,9,8,K)+T('M160 112L160 146',12,GREY)+R(114,28,92,92,BLUE,20)+N('M184 28C200 28 206 38 206 48L206 100C206 114 198 120 188 120Z')+I('M130 52L190 52M130 72L190 72M130 92L190 92',3)+T('M104 146L88 146L88 108',8,DARK)+T('M216 146L232 146L232 108',8,DARK)+R(74,98,32,13,DARK,6)+R(214,98,32,13,DARK,6)+R(98,136,124,27,BLUE,13)+N('M196 136L210 136C224 138 224 160 210 163L190 163Z'),
+bench:()=>SH(160,138)+T('M66 62L66 218',9,DARK)+T('M254 62L254 218',9,DARK)+[64,88,112].map(y=>R(30,y,260,16,WOOD,4)).join('')+T('M50 166L46 220',9,DARK)+T('M270 166L274 220',9,DARK)+R(24,140,272,14,WOODL,4)+R(18,156,284,16,WOODL,4)+N('M236 156L302 156L302 172L236 172Z'),
+stool:()=>SH(160,72)+T('M142 104L134 206',9,WOODD)+T('M178 104L186 206',9,WOODD)+T('M116 178L204 178',7,WOOD)+T('M122 104L102 220',11,WOOD)+T('M198 104L218 220',11,WOOD)+P('M96 82L96 96C96 118 224 118 224 96L224 82Z',WOODD)+E(160,82,64,18,WOODL),
+sofa:()=>SH(160,142)+T('M56 200L56 218',9,WOODD)+T('M264 200L264 218',9,WOODD)+R(44,62,232,100,'#6a49bb',22)+I('M160 64L160 130')+R(54,164,212,38,'#6a49bb',6)+R(62,132,98,36,'#a88cec',11)+R(160,132,98,36,'#a88cec',11)+R(20,100,46,104,VIO,20)+R(254,100,46,104,VIO,20)+N('M282 102C296 106 300 114 300 124L300 190C298 202 292 204 282 204Z')+P('M76 128L86 88L122 98L112 134Z','#ffd23f'),
+beanbag:()=>SH(160,112)+P('M66 204C44 172 82 152 98 108C110 72 158 56 188 80C218 104 210 140 242 160C278 184 268 218 236 222L92 222C78 220 72 214 66 204Z',GREEN)+N('M188 80C218 104 210 140 242 160C278 184 268 218 236 222L196 222C226 190 196 150 188 80Z')+I('M150 68C130 110 126 160 134 220M150 68C176 100 176 150 196 188')+P('M138 66L150 48L166 62Z','#8fd08c')+I('M96 150C116 162 140 160 158 148',3),
+swing:()=>SH(160,50)+T('M52 220L78 42',10,WOOD)+T('M104 220L78 42',10,WOOD)+T('M216 220L242 42',10,WOOD)+T('M268 220L242 42',10,WOOD)+T('M66 40L254 40',12,WOODL)+I('M132 46L132 170M188 46L188 170',5)+R(116,166,88,15,RED,5),
+throne:()=>SH(160,112)+R(62,206,196,16,DARK,4)+P('M98 204L98 58L112 20L136 46L160 8L184 46L208 20L222 58L222 204Z','#ffc52e')+R(116,62,88,92,RED,12)+N('M196 34L208 20L222 58L222 204L204 204Z')+E(160,40,9,9,BLUE)+E(112,48,6,6,PINK)+E(208,48,6,6,PINK)+I('M132 78L188 138M188 78L132 138',2.5)+R(106,146,108,28,'#f2795a',10)+R(100,172,120,34,'#e8a81a',4)+R(76,122,32,84,'#ffd968',8)+R(212,122,32,84,'#ffd968',8)+E(92,122,18,12,'#ffc52e')+E(228,122,18,12,'#ffc52e'),
+stump:()=>SH(160,120)+P('M92 104C92 150 92 176 84 192C72 210 54 214 42 222L116 220L160 226L206 220L280 222C262 214 246 206 236 190C228 170 228 150 228 104Z',WOODD)+N('M196 116L228 104C228 150 228 170 236 190C246 206 262 214 280 222L206 220Z')+I('M112 134L110 186M138 142L138 202M168 142L170 196M198 138L202 184')+E(160,104,68,22,WOODL)+E(160,104,48,14,'none')+E(160,104,28,8,'none')+E(160,104,8,2,K)+T('M250 206L254 180',3,GREEN)+P('M254 182C244 176 244 166 250 160C258 166 260 174 254 182Z',GREEN),
+hammock:()=>SH(160,70)+T('M44 48L44 220',15,WOODD)+T('M276 48L276 220',15,WOODD)+I('M50 86L84 116M270 86L236 116M50 86L78 130M270 86L242 130',4)+P('M76 112C104 200 216 200 244 112C252 130 246 146 238 158C210 208 110 208 82 158C74 146 68 130 76 112Z',PINK)+I('M84 134C112 200 208 200 236 134M108 170L104 184M134 184L132 196M160 188L160 200M186 184L188 196M212 170L216 184',3),
+suitcase:()=>SH(160,92)+T('M132 82L132 54L188 54L188 82',9,DARK)+R(78,80,164,134,'#2f9c95',16)+N('M212 80L226 80C238 82 242 90 242 98L242 198C240 210 232 214 224 214L212 214Z')+R(102,80,16,134,WOODD,0)+R(202,80,16,134,WOODD,0)+R(98,130,24,20,'#ffc52e',3)+R(198,130,24,20,'#ffc52e',3)+E(160,120,18,18,CREAM)+I('M150 124l7 6l13 -16',4)+P('M136 160l44 -6l3 22l-44 6z',PINK)+E(98,218,8,7,K)+E(222,218,8,7,K),
+toilet:()=>SH(166,82)+R(200,44,54,88,'#fff',6)+R(193,34,68,14,'#fff',5)+T('M210 64L222 64',4,GREY)+N('M238 48L254 48L254 132L238 132Z')+P('M190 50C176 50 178 112 186 122L200 122L202 56Z','#e9e5f3')+P('M86 126C86 160 106 178 126 188L120 218L194 218L190 190C206 180 214 160 214 126Z','#fff')+N('M190 126L214 126C214 160 206 180 190 190L194 218L172 218C172 180 188 160 190 126Z')+R(78,116,140,14,CREAM,7)+T('M36 76L36 96',4,GREY)+R(18,92,38,34,'#fff',5)+E(18,109,5,17,GREY)+P('M50 112L56 112L56 156L36 156L36 126Z','#fff'),
+horse:()=>SH(166,104)+P('M88 110C58 108 48 146 58 188C72 176 80 152 94 136Z',K)+T('M124 146L130 184L126 214',13,'#8f4f22')+T('M196 146L192 184L196 214',13,'#8f4f22')+P('M82 122C80 96 108 88 138 94C168 100 186 92 200 74L220 38C224 28 232 24 240 20L246 32C262 38 278 58 284 68C288 80 276 88 266 82L246 80C244 104 240 124 228 142C212 162 112 166 94 152C84 144 82 134 82 122Z','#c4773a')+N('M94 152C84 144 82 134 82 128C120 150 200 146 238 116C236 126 234 134 228 142C212 162 112 166 94 152Z')+T('M102 146L94 182L98 214',14,'#c4773a')+T('M218 142L224 182L218 214',14,'#c4773a')+[[88,212],[116,212],[186,212],[208,212]].map(a=>R(a[0],a[1],21,11,K,3)).join('')+P('M238 20C208 26 194 58 184 88C200 90 214 78 220 62C226 50 230 42 240 34C250 36 254 42 254 46C258 34 248 22 238 20Z',K)+E(254,54,3.5,4,K)+E(275,72,2.5,2.5,K)+I('M264 80C268 80 272 78 274 76',2.5),
+floor:()=>N('M-300 0L620 0L620 92L-300 92Z','#ffd23f',.35)+R(-300,82,920,18,'#fff',0)+P('M-300 100L620 100L620 256L-300 256Z',WOOD)+I('M-300 122L620 122M-300 152L620 152M-300 194L620 194M-40 122L-70 152M-120 152L-160 194M-20 194L-50 250M370 122L396 152M350 152L380 194M420 194L460 250',3)+I('M60 100L48 122M190 100L196 122M110 122L98 152M260 122L276 152M40 152L14 194M180 152L186 194M120 194L100 250M280 194L304 250',3)+I('M210 134L240 134M60 172L100 172M200 216L250 216M20 222L56 222',2,WOODD)+T('M160 14L160 60',9,RED)+P('M138 52L160 84L182 52Z',RED),
+tiny:()=>SH(120,30)+G('translate(74 154) scale(.31)',chair(RED,'#ff8d6b'))+SH(214,40)+E(214,186,38,38,'#e8a81a')+E(210,186,38,38,'#ffd23f')+E(210,186,29,29,'none')+TX(210,202,44,'1')+G('translate(0 -6)',P('M40 118L228 58L236 82L48 142Z','#ffc52e')+I('M44 130L232 70',2.5)+P('M40 118L48 142L14 142Z',CREAM)+P('M24 136L14 142L26 142Z',K)+P('M228 58L236 82L254 76L246 52Z',PINK)),
+giant:()=>N('M-300 226L620 226L620 256L-300 256Z',GREEN,.8)+P('M22 60C22 46 42 42 50 50C58 38 80 44 78 58C88 60 86 72 78 72L28 72C18 72 16 62 22 60Z','#fff')+chair('#c94f2c','#f2795a')+P('M224 92C224 80 242 76 250 84C260 72 282 80 278 92C288 94 286 106 278 106L230 106C220 106 218 94 224 92Z','#fff')+[[24,CREAM],[122,PINK],[156,CREAM],[262,'#cfe3ff']].map(([x,c])=>R(x,208,24,20,c,0)+P(`M${x-5} 210L${x+12} 195L${x+29} 210Z`,RED)+R(x+9,216,7,12,K,0,'stroke="none"')).join('')+T('M60 228L60 214',3,WOODD)+E(60,206,9,11,GREEN)+T('M300 228L300 214',3,WOODD)+E(300,206,9,11,GREEN),
+drawing:()=>G('rotate(-4 160 125)',N('M72 22L262 22L262 236L72 236Z',K,.18)+R(62,14,192,212,'#fff',2)+I('M118 60C116 100 118 140 114 194M178 56C182 100 180 130 184 180M116 62C140 58 160 60 180 56M116 84C140 82 160 84 180 80M115 126C140 122 160 124 182 122M115 126C108 136 100 142 92 148M182 122C190 132 198 138 206 144M92 148C130 152 170 146 206 146M94 150C92 170 94 190 92 208M204 146C206 170 204 186 208 206',6,BLUE)+`<circle cx="222" cy="42" r="13" fill="#ffd23f" stroke="#e8a81a" stroke-width="4"/>`+I('M74 214C110 208 160 216 244 210',6,GREEN)+`<path d="M134 4l50 4l-2 20l-50 -4z" fill="#ffd23f" opacity=".85" stroke="none"/>`),
+barrow:()=>SH(160,118)+T('M84 194L196 150L298 120',8,WOOD)+T('M190 152L204 218',9,DARK)+P('M50 78L246 78L208 154L104 154Z',GREEN)+N('M206 78L246 78L208 154L180 154Z')+I('M44 78L252 78',9)+E(84,194,27,27,K)+E(84,194,14,14,GREY)+E(84,194,3,3,K)+R(276,112,32,14,RED,6,'transform="rotate(-16 292 119)"'),
+bucket:()=>SH(160,84)+P('M108 84L212 84L232 208L88 208Z',BLUE)+N('M186 84L212 84L232 208L196 208Z')+E(160,84,52,13,'#8db6f0')+E(160,84,42,8,'none','stroke-width="2.5"')+R(80,202,160,16,'#8db6f0',6)+I('M86 196C96 150 224 150 234 196',5)+R(142,154,36,14,WOODL,6),
+rock:()=>SH(160,118)+P('M50 214C40 176 66 150 82 116C100 82 150 66 190 82C226 96 236 130 258 156C280 184 276 208 262 220L62 222Z','#a9a3ba')+N('M190 82C226 96 236 130 258 156C280 184 276 208 262 220L176 221C214 176 216 130 190 82Z')+I('M104 128L128 144L122 172M200 116L186 140M226 176L206 190')+P('M84 114C100 82 150 66 188 82C180 98 166 90 154 100C140 92 124 104 114 102C104 114 94 108 84 114Z',GREEN),
+stairs:()=>SH(164,136)+P('M28 220L28 186L80 186L80 150L132 150L132 114L184 114L184 78L236 78L236 42L292 42L292 220Z',CREAM)+N('M80 186L96 186L96 220L80 220ZM132 150L148 150L148 220L132 220ZM184 114L200 114L200 220L184 220ZM236 78L252 78L252 220L236 220Z')+[[24,178],[76,142],[128,106],[180,70],[232,34]].map(a=>R(a[0],a[1],64,13,WOOD,3)).join('')+T('M54 178L54 120',5,DARK)+T('M262 36L262 4',5,DARK)+T('M46 122L266 4',7,RED),
+bicycle:()=>SH(160,130)+`<circle cx="78" cy="170" r="50" fill="none" stroke-width="8"/><circle cx="242" cy="170" r="50" fill="none" stroke-width="8"/>`+I('M78 122L78 218M30 170L126 170M44 136L112 204M112 136L44 204M242 122L242 218M194 170L290 170M208 136L276 204M276 136L208 204',1.5,'#8d86a3')+T('M78 170L148 170L212 100L118 100L78 170',6,RED)+T('M148 170L112 78',6,RED)+T('M242 170L208 78L214 66L238 66',6,RED)+E(148,170,13,13,GREY)+I('M148 170L160 192M152 194L170 192',5)+P('M82 66C98 60 130 62 142 72C130 82 116 80 108 82C96 86 84 82 82 66Z',DARK),
+bed:()=>SH(160,142)+R(26,50,20,168,WOODD,6)+R(276,112,20,106,WOODD,6)+R(40,158,242,34,WOOD,2)+R(44,124,236,38,'#fff',10)+R(52,96,70,36,'#cfe3ff',15)+P('M128 118C180 110 240 112 280 118L280 176C230 184 180 178 128 178Z',VIO)+P('M128 118C146 114 160 114 170 114L170 178L128 178Z','#c9b6f7')+I('M196 114L196 180M224 113L224 180M252 114L252 179',2.5),
+table:()=>SH(160,136)+T('M82 128L82 198',9,WOODD)+T('M238 128L238 198',9,WOODD)+P('M72 92L248 92L290 128L30 128Z',WOODL)+N('M214 92L248 92L290 128L240 128Z')+R(28,127,264,16,WOOD)+T('M42 144L42 218',12,WOOD)+T('M278 144L278 218',12,WOOD)+T('M178 84C196 80 196 104 178 102',5,'#fff')+P('M140 72L180 72L176 110C166 114 154 114 144 110Z','#fff')+E(160,72,20,6,WOODD)+I('M152 58C146 50 158 44 152 34M168 58C162 50 174 44 168 34',2.5,'#8d86a3'),
+box:()=>SH(160,112)+P('M56 92L100 68L268 68L232 92Z',WOODL)+P('M232 92L268 68L268 192L232 218Z',WOODD)+R(56,92,176,126,WOOD,0)+P('M130 92L162 68L190 68L160 92Z',CREAM)+R(130,92,30,26,CREAM,0)+TX(144,158,32,'СТІЛЕЦЬ')+TX(144,184,19,'(чесно)')+I('M74 206l0 -10m-6 4l6 -6l6 6',3),
+broken:()=>SH(150,92)+G('rotate(-9 220 220)',chair(WOOD,WOODL,{broken:1})+P('M88 175L102 175L99 184L95 180L91 187Z',WOODL))+G('translate(20 208) rotate(4)',T('M0 6L46 6',11,WOOD)+P('M50 0l8 4l-5 4l7 5l-10 1z',WOODL)),
+upside:()=>SH(160,82)+G('translate(4 13) rotate(180 160 125)',chair(BLUE,'#8db6f0')),
+cat:()=>SH(157,92)+chair(VIO,'#b9a2f2')+cat,
+ladder:()=>SH(160,96)+T('M190 34L250 218',8,GREY)+T('M170 34L214 200',7,GREY)+T('M130 34L72 218',9,RED)+T('M182 34L176 218',9,RED)+[[118,72,183],[106,110,182],[94,148,181],[82,186,180]].map(a=>T(`M${a[0]} ${a[1]}L${a[2]} ${a[1]}`,9,'#ffc52e')).join('')+R(120,24,80,15,DARK,4),
+cake:()=>SH(160,118)+E(160,222,126,14,'#fff')+chair('#f0bd7c',PINK)+P('M84 161L230 161L230 172C224 188 214 184 212 176C206 192 196 190 192 176C184 196 172 190 170 176C162 188 152 188 148 176C140 194 128 192 126 176C118 188 108 186 104 176C98 188 86 186 84 172Z',PINK)+[[136,146],[158,150],[182,146]].map(a=>E(a[0],a[1],8,8,RED)+I(`M${a[0]} ${a[1]-8}l5 -9`,2.5)).join('')+[132,157,182].map((x,i)=>R(x-4,20,8,22,['#cfe3ff',CREAM,'#cfe3ff'][i],2)+P(`M${x} 2C${x+8} 10 ${x+4} 18 ${x} 18C${x-4} 18 ${x-8} 10 ${x} 2Z`,'#ffc52e')).join(''),
+shadow:()=>N('M-300 0L620 0L620 172L-300 172Z','#ffd23f',.4)+I('M-300 172L620 172',3)+`<g class="sil" opacity=".9">${G('translate(30 22) skewX(-8) scale(.92)',chair())}</g>`,
+books:()=>SH(160,96)+[[74,190,172,30,RED],[92,162,150,28,BLUE],[70,132,166,30,GREEN],[96,106,132,26,'#ffc52e'],[84,78,152,28,VIO]].map(([x,y,w,h,c])=>R(x,y,w,h,c,4)+R(x+w-22,y+5,24,h-10,'#fff',1)+I(`M${x+w-20} ${y+h/2}L${x+w} ${y+h/2}`,1.5,'#8d86a3')+I(`M${x+14} ${y+2}L${x+14} ${y+h-2}M${x+24} ${y+2}L${x+24} ${y+h-2}`,2.5)).join('')+T('M104 70L170 70',3,CREAM)+E(118,64,13,9,'#cfe3ff')+E(150,64,13,9,'#cfe3ff'),
+folded:()=>SH(168,66)+G('rotate(7 160 222)',T('M112 218L112 40Q112 28 124 28L200 28Q212 28 212 40L212 218',8,GREY)+T('M128 214L128 110M196 214L196 110',7,'#9d96b4')+R(118,42,88,40,'#2f9c95',7)+R(120,104,84,74,'#2f9c95',7)+N('M184 104L198 104C204 106 204 108 204 112L204 170C204 176 200 178 196 178L184 178Z')+T('M128 200L196 200',5,GREY)),
+skilift:()=>P('M-300 230L-230 150L-170 190L-90 110L-8 200L60 128L104 176L170 84L236 170L270 134L340 210L420 120L500 190L620 230Z','#cfe3ff')+P('M170 84L148 114L164 108L176 120L194 114Z','#fff')+P('M60 128L46 148L60 144L74 146Z','#fff')+R(-300,216,920,50,'#fff',0)+[-60,28,284,372].map(x=>P(`M${x} 176L${x-16} 214L${x+16} 214Z`,GREEN)).join('')+I('M-300 57L620 -15',5)+R(150,16,20,14,DARK,3)+T('M160 28L160 58L112 58L112 138',7,GREY)+T('M160 58L214 58L214 138',7,GREY)+R(100,92,126,30,RED,8)+R(94,132,138,18,'#f2795a',7)+T('M104 138L104 172L222 172L222 138',5,'#ffc52e'),
+mushroom:()=>SH(160,78)+P('M132 122C140 160 128 190 118 218C142 226 180 226 204 218C192 190 182 160 190 122Z',CREAM)+N('M176 122L190 122C182 160 192 190 204 218C196 222 186 223 178 223C184 190 170 160 176 122Z')+P('M56 122C56 66 104 38 160 38C218 38 266 66 266 122C240 140 84 140 56 122Z',RED)+N('M206 46C246 58 266 86 266 122C256 130 236 133 214 135C230 100 226 66 206 46Z')+E(110,86,14,12,'#fff')+E(160,64,17,12,'#fff')+E(206,96,16,14,'#fff')+E(150,108,11,8,'#fff')+I('M36 222L40 206M46 222L52 208M270 222L266 208M280 222L286 206',3,GREEN),
+flatpack:()=>SH(160,130)+R(34,186,200,14,WOODL,2)+R(50,170,184,14,WOOD,2)+R(28,202,216,16,WOOD,2)+G('rotate(-14 90 150)',R(26,132,140,12,WOODL,2))+[252,268,284].map(x=>T(`M${x} 160L${x} 216`,8,WOOD)).join('')+G('rotate(6 210 90)',R(158,28,104,118,'#fff',2)+`<g stroke-width="7">${G('translate(170 44) scale(.32)',chair('#fff','#fff'))}</g>`+TX(242,84,42,'?')+I('M172 126L248 126M172 134L220 134',2.5))+[[36,96],[58,82],[82,100],[104,80]].map(a=>P(`M${a[0]} ${a[1]}l12 0l0 5l-4 0l0 17l-2 5l-2 -5l0 -17l-4 0z`,GREY,'stroke-width="2.5"')).join('')+I('M36 60L36 40L92 40',6),
+absent:()=>[[82,186],[150,186],[66,216],[166,216]].map(a=>`<ellipse cx="${a[0]}" cy="${a[1]}" rx="10" ry="4" fill="${K}" opacity=".35" stroke="none"/>`).join('')+`<path d="M82 186L150 186L166 216L66 216Z" fill="none" stroke-dasharray="7 8" stroke-width="3" opacity=".6"/>`+SH(232,56)+T('M202 80L190 218',6,WOODD)+T('M262 80L274 218',6,WOODD)+R(182,62,100,112,'#ffd23f',5)+TX(232,90,18,'СТІЛЕЦЬ')+TX(232,112,15,'removed')+TX(232,131,15,'for')+TX(232,152,15,'cleaning'),
+cactus:()=>SH(160,62)+T('M112 118L112 92',20,GREEN)+T('M112 118L156 134',20,GREEN)+T('M210 96L210 70',20,GREEN)+T('M210 100L164 114',20,GREEN)+T('M160 172L160 52',40,GREEN)+N('M166 34C182 38 180 52 180 60L180 172L168 172Z')+I('M150 48L150 168M168 48L168 168',2,'#2f6b3a')+I('M134 70l-8 -4M134 96l-8 4M186 60l8 -4M186 132l8 4M186 154l9 0M134 158l-9 3M98 100l-8 -2M226 84l8 -2M158 30l-3 -9M172 34l5 -8M112 78l0 -8M210 56l0 -8M142 60l-5 -3M176 90l5 -3',3)+P('M150 30C140 18 154 10 160 20C166 10 180 18 170 30Z',PINK)+P('M116 170L204 170L194 220L126 220Z','#d0683a')+R(108,162,104,17,'#e98a58',4),
+word:()=>SH(160,96)+T('M92 60L64 220',7,WOODD)+T('M228 60L256 220',7,WOODD)+R(36,52,248,112,'#fff',4)+N('M262 52L284 52L284 164L262 164Z')+TX(156,130,62,'СТІЛЕЦЬ')+T('M52 170L268 170',9,WOOD),
+cushion:()=>SH(160,108)+P('M58 96C100 108 220 108 262 96C252 130 252 176 262 210C220 198 100 198 58 210C68 176 68 130 58 96Z',PINK)+N('M222 104C240 102 252 100 262 96C252 130 252 176 262 210C250 206 236 203 222 202C214 170 214 134 222 104Z')+E(160,152,8,7,VIO)+I('M160 142L156 126M170 152L188 150M150 152L132 154M160 162L164 178',3)+[[58,96],[262,96],[58,210],[262,210]].map(a=>E(a[0],a[1],8,8,'#ffc52e')).join(''),
+two:()=>SH(94,58)+SH(232,58)+G('translate(-18 62) scale(.72)',chair(BLUE,'#8db6f0'))+G('translate(118 62) scale(.72)',chair(RED,'#ff8d6b')),
+above:()=>I('M0 60L320 60M0 190L320 190M80 0L80 250M240 0L240 250',2,'#d9d3e8')+N('M112 76L246 76L246 214L112 214Z',K,.14)+R(96,60,136,140,WOODL,8)+N('M210 60L232 60L232 200L210 200Z')+R(90,44,148,24,WOOD,6)+I('M112 94L112 184M136 94L136 184M160 94L160 184M184 94L184 184',2,WOODD),
+far:()=>N('M-300 0L620 0L620 170L-300 170Z','#cfe3ff',1)+E(262,46,20,20,'#ffd23f')+P('M-300 140C-200 110 -80 170 -8 150C40 118 90 124 130 142C180 112 260 118 328 146C400 170 500 110 620 140L620 256L-300 256Z','#8fd08c')+P('M-300 200C-160 210 -80 186 -8 176C80 146 240 146 328 178C400 200 500 200 620 196L620 256L-300 256Z',GREEN)+P('M120 256C150 220 146 196 158 160L166 160C172 196 184 220 210 256Z',CREAM)+G('translate(146 131) scale(.105)',chair())+I('M186 74L170 116M168 104l2 13l11 -7',3,RED)+TX(204,68,15,'here')
+};
+const draw=k=>`<svg viewBox="0 0 320 250" role="img" aria-label="${k==='again'?'Кухонний стілець із самого початку':'Малюнок експоната'}"><g stroke="${K}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round">${(ART[k]||ART.chair)()}</g></svg>`;
+
+/* Dr. Ingrid Splat. f = tiredness 0..1, mood = flat | talk | pained */
+const splat=(f=0,mood='flat')=>{const sk='#f3c6a0',hr='#9a90b8',lid=48+f*7+(mood==='pained'?5:0);
+ const strands=['M36 26C24 20 20 26 14 20','M84 26C96 18 100 24 108 16','M46 12C40 2 32 4 28 -2','M74 12C82 0 88 6 94 -2','M32 40C20 38 18 46 10 44','M88 40C100 38 104 46 112 42'].slice(0,1+Math.round(f*5));
+ return `<svg viewBox="0 -6 120 140" aria-hidden="true"><g stroke="${K}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+ <defs><clipPath id="gl"><circle cx="48" cy="56" r="9.5"/><circle cx="72" cy="56" r="9.5"/></clipPath></defs>
+ ${strands.map(d=>I(d,2.6)).join('')}
+ ${E(60,8,15,12,hr)}${I('M42 0L80 14',5,'#ffc52e')}${I('M42 0L45 1',5)}
+ ${P('M28 62C22 30 38 14 60 14C82 14 98 30 92 62Z',hr)}
+ ${P('M6 140C8 104 32 96 60 96C88 96 112 104 114 140Z','#fff')}${P('M46 96L60 118L74 96L70 84L50 84Z',sk)}${P('M44 95L34 112L50 134L60 118Z','#fff')}${P('M76 95L86 112L70 134L60 118Z','#fff')}${R(80,122,16,14,'#ffd23f',2)}
+ ${P('M34 50C34 32 44 28 60 28C76 28 86 32 86 50C86 74 74 88 60 88C46 88 34 74 34 50Z',sk)}
+ ${P('M34 48C38 30 58 36 66 26C70 34 84 34 86 50C90 26 78 18 60 18C42 18 30 26 34 48Z',hr)}
+ <circle cx="48" cy="56" r="9.5" fill="#fff"/><circle cx="72" cy="56" r="9.5" fill="#fff"/>
+ <circle cx="${mood==='talk'?50:48}" cy="58" r="2.8" fill="${K}" stroke="none"/><circle cx="${mood==='talk'?74:72}" cy="58" r="2.8" fill="${K}" stroke="none"/>
+ <g clip-path="url(#gl)" stroke="none"><rect x="34" y="44" width="52" height="${lid-44}" fill="${sk}"/><rect x="34" y="${lid}" width="52" height="2.4" fill="${K}"/></g>
+ <circle cx="48" cy="56" r="9.5" fill="none"/><circle cx="72" cy="56" r="9.5" fill="none"/>${I('M57.5 55L62.5 55')}
+ ${I('M42 69C45 72 51 72 54 69M66 69C69 72 75 72 78 69',2,'#b98a86')}
+ ${I(mood==='pained'?'M40 42L54 38M80 42L66 38':'M40 41L55 42M80 41L65 42',3)}
+ ${I('M60 62L58 70L62 70',2)}
+ ${mood==='talk'?E(60,79,6,3.6,'#8c2f3b'):mood==='pained'?I('M52 81C56 76 64 82 68 78'):I('M53 80L67 80')}
+ </g></svg>`};
+const mug=l=>`<svg viewBox="0 0 34 30" aria-hidden="true"><defs><clipPath id="mg"><path d="M4 4h20v18a4 4 0 0 1-4 4h-12a4 4 0 0 1-4-4z"/></clipPath></defs><path d="M24 9c9 0 9 11 0 11" fill="none" stroke="currentColor" stroke-width="2.6"/><g clip-path="url(#mg)"><rect x="4" y="4" width="20" height="22" fill="#fff"/><rect x="4" y="${4+22*(1-l)}" width="20" height="22" fill="#8a4b23"/></g><path d="M4 4h20v18a4 4 0 0 1-4 4h-12a4 4 0 0 1-4-4z" fill="none" stroke="currentColor" stroke-width="2.6"/></svg>`;
+/* ---------- Specimens. t=tier, n=name, w=useful words, q=group question,
+   y/x = her answer to YES/NO, yd/xd = what she adds to the definition, gy/gx = simple answers for Group mode ---------- */
+const SPEC={
+chair:{t:0,n:'кухонний стілець',w:['сидіння','спинка','чотири ніжки'],q:'Який стілець у вашому домі найкращий? Чому?',
+ y:`Так. На перший усі кажуть «так». Я сказала йому «так» тридцять один рік тому й відтоді нормально не сплю. Чотири ніжки, сидіння, спинка. Насолоджуйтеся цим відчуттям. Другого не буде.`,yd:'з чотирма ніжками та спинкою',
+ x:`Ви подивилися на дерев’яне сидіння з чотирма ніжками та спинкою й сказали «ні». Це перше запитання. Я поставила його сюди з доброти.`,xd:'з чотирма ніжками та спинкою, хай там хто що каже',
+ gy:`Ви дуже швидко сказали «так». Ви дивилися на ніжки? Ви їх рахували? Повільніше, будь ласка.`,gx:`Ні? У нього є сидіння, спинка й чотири ніжки. Це був легкий малюнок. Я вже втомилася.`},
+armchair:{t:1,n:'крісло',w:['м’який','підлокітники','зручний'],q:'Ви засинаєте в кріслі? А хто засинає у вашій родині?',
+ y:`Отже, підлокітники ви приймаєте. Із підлокітників усе й починається. Спершу підлокітники, потім підставка для ніг, потім воно розкладається, і в ньому живе чоловік.`,yd:'і може мати підлокітники, але не лікті',
+ x:`Це стілець, тільки м’який. Його єдина провина в тому, що в ньому приємно. Не знаю, як вам це полегшити.`,xd:'без підлокітників, ліктів і власної думки',
+ gy:`Тобто в стільця можуть бути руки. А долоні? А пальці? Де ми спинимося?`,gx:`Але ж це стілець для тих, хто втомився! У нього є сидіння, спинка й ніжки. Подивіться ще раз, повільно.`},
+office:{t:1,n:'офісний стілець',w:['коліщатка','офіс','крутитися'],q:'Хотіли б ви мати коліщатка на кухонних стільцях? Чому?',
+ y:`У нього п’ять ніг, і він від’їжджає саме тоді, коли потрібен. А ми щойно написали в офіційному визначенні «чотири ніжки». Ручкою.`,yd:'або з п’ятьма, якщо вони на коліщатках',
+ x:`Я на такому сиджу. Я сиджу на ньому всю цю розмову. Що я, на вашу думку, роблю?`,xd:'який лишається там, де його поставили',
+ gy:`У нього п’ять ніжок і коліщатка. То стілець може їздити? А водійські права йому потрібні?`,gx:`Я зараз на такому сиджу. Якщо це не стілець, то що я роблю? Літаю?`},
+bench:{t:1,n:'лавка в парку',w:['широкий','парк','разом'],q:'Ви сидите на лавці. Поруч сідає незнайома людина. Що ви скажете?',
+ y:`Лавка — це стілець, який не вмів відмовляти людям. Якщо це рахується, то на одному стільці можуть сидіти троє незнайомців, і мені доведеться писати сторінку про манери.`,yd:'для однієї людини або для трьох, які не дивляться одна на одну',
+ x:`Є ніжки, сидіння й спинка. Ваша єдина претензія в тому, що вона широка. Мене саму назвали широкою в науковій рецензії, а я досі докторка.`,xd:'не ширший за одного дорослого із сумкою',
+ gy:`Тут можуть сидіти троє. Це один стілець чи три? Подумайте. Я зачекаю.`,gx:`Є ніжки, сидіння й спинка. Ви кажете «ні», бо вона широка? Це негарно.`},
+stool:{t:2,n:'табурет',w:['без спинки','високо','круглий'],q:'Чи зручніше на табуреті, ніж на підлозі? Поясніть.',
+ y:`У нього немає спинки. Ви були тут, коли ми писали «спинка». Я бачила, як ви читали. Через табурети ми втратили дев’ятьох добрих науковців, а ви знову це зробили одним дотиком.`,yd:'а спинка необов’язкова, як і щастя',
+ x:`Комітет із табуретів буде в захваті. Вони в тій кімнаті дев’ятнадцять років. Я просуну вашу відповідь під двері разом з обідом.`,xd:'і спинка обов’язкова, табурети попереджено',
+ gy:`А де спинка? Якщо розслабитися на цьому стільці, впадеш. Падати — це частина сидіння?`,gx:`На ньому можна сидіти. У нього є ніжки. Мій друг десять років сидів на табуреті. Що я йому скажу?`},
+sofa:{t:2,n:'диван',w:['довгий','вітальня','прилягти'],q:'Що ви зазвичай робите на дивані?',
+ y:`Тоді двоє стільців, які люблять одне одного, стають одним. У нас у бухгалтерії є подружжя, їм буде дуже цікаво.`,yd:'або кілька стільців, які зблизилися',
+ x:`На ньому сидять усі у вашому домі. Ще ніхто не сів на нього помилково. Але ні, маєте рацію, назвімо його дуже довгою подушкою.`,xd:'якщо тільки в ньому не губиться телефон',
+ gy:`На ньому сплять, їдять і гублять телефони. Це стілець чи маленька країна?`,gx:`Щовечора тут сидить уся ваша родина. Якщо це не стілець, скажіть їм сьогодні ж.`},
+beanbag:{t:2,n:'крісло-мішок',w:['м’який','круглий','встати'],q:'Чи легко встати з крісла-мішка? Покажіть.',
+ y:`У нього немає ні ніжок, ні спинки, ні плану. На ньому не сидять, воно вас приймає. Якось я загубила в такому аспіранта. На Новий рік він пише.`,yd:'будь-якої форми, зокрема без форми',
+ x:`Його продають у магазині стільців. Коштує, як стілець. Люди після сорока в нього сідають і не повертаються. Я з вами згодна, і мене це дратує.`,xd:'з якого дорослий може встати без жодного звуку',
+ gy:`Немає ні ніжок, ні спинки. Це мішок. То моя торба з продуктами теж стілець?`,gx:`Діти люблять на ньому сидіти. Ви скажете дітям? Я дітям не скажу.`},
+swing:{t:2,n:'гойдалка',w:['рухатися','дитячий майданчик','високо'],q:'Коли ви востаннє гойдалися? Сподобалося?',
+ y:`Вона рухається. У нас було одне правило, якого ніхто ніколи не оскаржував: коли піднімаєш очі, маєш бути там, де й був. Я його викреслю.`,yd:'який у цю мить може бути в повітрі',
+ x:`Пласке сидіння на одну людину, яке дуже дбайливо тримають. Єдина вада — радість. Гаразд. Запишу, що проблема була в радості.`,xd:'який не приносить радості',
+ gy:`Цей стілець уміє літати. Це безпечно? На кухні ви в шоломі?`,gx:`Є сидіння для однієї людини. Вас бентежить, що це весело. Стільці бувають веселі. Іноді.`},
+throne:{t:2,n:'трон',w:['золото','король чи королева','важливий'],q:'Ви на один день король чи королева. Яке ваше перше правило?',
+ y:`Отже, золото й перевага у висоті для вас нічого не міняють. Добре. Остання людина, яка на ньому сиділа, змусила нас називати його «Ваша Сидячосте». Я рада, що він знову в списку.`,yd:'на якому ніхто нікому не стає начальником',
+ x:`Це стілець у капелюсі. Вас збив із пантелику капелюх. Подумайте про це дорогою додому.`,xd:'і капелюха на ньому не має бути',
+ gy:`Хто тут сидить, той король. Це правда для всіх стільців? А хто король у цій кімнаті?`,gx:`Це стілець із короною. Якщо я надіну корону, хіба я не людина?`},
+suitcase:{t:3,n:'валіза',w:['подорожувати','аеропорт','чекати'],q:'Чи доводилося вам сидіти на власній валізі? Де це було?',
+ y:`Ви бували в аеропорту, де немає вільних місць. Чую це з вашої відповіді. Добре. У стільці можуть бути шкарпетки.`,yd:'і може містити шкарпетки',
+ x:`Біля виходу 14, о першій ночі, із затримкою на чотири години, ви на неї сядете. Я знатиму. Я нічого не скажу, але знатиму.`,xd:'крім як в аеропортах, де жодні правила не діють',
+ gy:`Цей стілець повний шкарпеток. А у ваших інших стільцях є шкарпетки? Ви перевіряли?`,gx:`Потяг спізнюється. Ви стомилися. Місць немає. А тепер знову подивіться на валізу.`},
+stump:{t:2,n:'пеньок',w:['ліс','старий','плаский'],q:'Ви в лісі. Сядете на нього чи стоятимете? Чому?',
+ y:`Вісімдесят років він був деревом. Ніхто не питав, ким він хоче стати. Прийшли ви, трохи стомлені, і тепер він меблі.`,yd:'зокрема колишні дерева',
+ x:`Кожен мандрівник у світі сідав на такий і казав «ух». Це звук, який людина видає на стільці. У нас є записи.`,xd:'який хтось зробив, і навмисно',
+ gy:`Цього стільця ніхто не робив. Це мертве дерево. То всі дерева — стільці, тільки зависокі?`,gx:`Ви йдете три години. Бачите його. Сідаєте й кажете «ух». Це звук стільця!`},
+hammock:{t:2,n:'гамак',w:['лежати','літо','між двома деревами'],q:'Який ваш ідеальний лінивий день?',
+ y:`Ви схвалили сітку. Заради цього я вчилася в університеті. Була церемонія, і мама прийшла в капелюсі.`,yd:'або сітка з амбіціями',
+ x:`Надто розслаблений, так? Тепер ми викидаємо речі, бо вони щасливі. Чесно кажучи, я роками так і роблю.`,xd:'який ставиться до себе серйозно',
+ gy:`Це сітка між двома деревами. Риби ненавидять сітки. Чому ви цю любите?`,gx:`У ньому можна сидіти з холодним напоєм. Чого ще ви хочете від стільця?`},
+toilet:{t:2,ng:1,n:'унітаз',w:[],q:'',
+ y:`Правильно за кожним показником, і я ніколи не зможу розповісти про це за вечерею. Сидіння, спинка, одна людина, регулярне використання. Це найуспішніший стілець у будівлі.`,yd:'із сантехнікою чи без',
+ x:`У нього є деталь, яка офіційно зветься «сидіння». Єдиний експонат, у якого вона так і зветься. Але я розумію. Ніхто не хоче бачити його на фото.`,xd:'і не має бути під’єднаний до водопроводу',gy:'',gx:''},
+horse:{t:3,n:'кінь',w:['тварина','їхати верхи','чотири ніжки'],q:'Чи кінь кращий за стілець? Назвіть одну причину.',
+ y:`Чотири ноги, спина, і на ньому можна сидіти. За нашим же визначенням, це стілець. Підіть, будь ласка, і скажіть коневі. Я зачекаю тут, за цією стіною.`,yd:'якому іноді потрібна морква',
+ x:`Чотири ноги. Спина. Люди на ньому сидять. Ви прочитали визначення, подивилися на коня й довірилися серцю. Ось чому наука така повільна.`,xd:'і який жодної миті не є конем',
+ gy:`У нього чотири ноги й спина. Гаразд. Але хто скаже коневі? Я боюся коня.`,gx:`Чотири ноги. Спина. На ньому можна сидіти. Прочитайте наше визначення! Кінь перемагає.`},
+floor:{t:3,n:'підлога',w:['плаский','під ногами','падати'],q:'Ви любите сидіти на підлозі? Коли?',
+ y:`Тоді ви зараз стоїте на стільці. Ми всі стоїмо. Усі в цій будівлі стоять на стільці, а охорона праці на четвертому.`,yd:'або будь-що, на що можна впасти',
+ x:`На ній сиділи всі. Це перше, на чому будь-хто з нас сидів. Їй ніколи не дякували, а сьогодні був її шанс.`,xd:'який починається вище підлоги',
+ gy:`Тобто вся ця кімната — один великий стілець, і ми всі на ньому стоїмо. Зніміть, будь ласка, взуття.`,gx:`Немовлята сидять на підлозі. Коти сидять на підлозі. Вона ніколи не перекидається. Це найбезпечніший стілець у світі!`},
+tiny:{t:3,n:'дуже маленький стілець',w:['маленький','монета','миша'],q:'Хто живе в домі з цим стільцем? Опишіть.',
+ y:`А для кого він? Подумайте добре, бо тепер мені треба їх знайти й спитати, чи їм зручно.`,yd:'будь-якого розміру, навіть якщо доводиться шукати',
+ x:`Він ідеальний у кожній деталі, а ви кажете йому, що він закороткий. Він таке вже чув. Від лабораторії він сподівався на краще.`,xd:'вищий за монету',
+ gy:`Сядьте на нього, будь ласка. Ні? Не можете? Тоді чому це стілець? Для кого він? Для миші? Приведіть мені мишу.`,gx:`Є ніжки, сидіння й спинка. Він просто малий. Діти теж малі, а вони все одно люди.`},
+giant:{t:3,n:'дуже великий стілець',w:['величезний','будинки','велетень'],q:'Що видно з верхівки цього стільця?',
+ y:`Хтось прийде додому й захоче на нього сісти. Мені хотілося б, щоб нас із вами вже тут не було.`,yd:'хоча може знадобитися дозвіл на будівництво',
+ x:`Він глянув на село й сів на нього, а ви кажете йому, що він не стілець. Ви дуже сміливі. Я постою трохи за вами.`,xd:'який проходить у двері',
+ gy:`Щоб на нього сісти, потрібна драбина. А як потім додому? Під ним будинки. Ви їх питали?`,gx:`Він такий самий, як кухонний. Тільки великий. Якщо я з’їм багато торта, я стану іншою людиною?`},
+drawing:{t:3,n:'малюнок стільця',w:['папір','малюнок','справжній'],q:'Що ви малюєте найкраще? Намалюйте за десять секунд.',
+ y:`Це папір. Сядьте, будь ласка. Я підклала подушку, бо попередні четверо теж були дуже впевнені.`,yd:'справжній або намальований олівцем',
+ x:`Цікаво. Бо вони всі були малюнками. Кожен, від самого початку. Ви цілий день кажете «так» малюнкам стільців. Дам вам хвилинку.`,xd:'який не можна просто скласти й покласти в кишеню',
+ gy:`Це папір. Якщо сісти на нього, сидітимеш на підлозі. А намальований бутерброд можна з’їсти?`,gx:`Ха. Але в цій грі ВСЕ намальоване. Перший стілець теж був малюнком! І що тепер?`},
+barrow:{t:3,n:'садова тачка',w:['сад','колесо','штовхати'],q:'Друг каже: «Сідай, я тебе покатаю». Що ви відповісте?',
+ y:`Одне колесо, дві ніжки й ґрунт у минулому. Це таксі для картоплі. Ви підвищили його над кількома моїми колегами.`,yd:'придатний для людей або картоплі',
+ x:`Скажіть це кожному дядькові на кожному святі в саду. Він сів, і його покатали. Він був щасливіший, ніж я будь-коли на роботі.`,xd:'у якому ніхто не возив землі',
+ gy:`Вона для картоплі. Ви картопля? Дайте відповідь, будь ласка.`,gx:`У ній можна сидіти, а друг може вас катати. Мій стілець такого не робить. Я трохи заздрю.`},
+bucket:{t:3,n:'перевернуте відро',w:['догори дном','вода','крутитися'],q:'Що ще можна робити з відром? Назвіть три речі.',
+ y:`Тобто якщо я його переверну, воно перестане бути стільцем і стане відром. Ви винайшли стілець із вимикачем. Мені треба прилягти.`,yd:'доки його ніхто не перевернув',
+ x:`Рибалки сидять на ньому під дощем, відколи існує дощ. Воно їх ще ніколи не підвело. Відро не може підвести. У тому й річ.`,xd:'у якому ніколи не було риби',
+ gy:`А тепер я його переверну. Це досі стілець? Ні, тепер це мокрий стілець із водою.`,gx:`Рибалка сидить на ньому цілий день. Він щасливий. Може, підете й скажете йому встати?`},
+rock:{t:3,n:'камінь',w:['твердий','гора','важкий'],q:'Що ви берете із собою в гори?',
+ y:`Тоді планета з’явилася вже з чотирма мільярдами стільців, і вся меблева промисловість була непорозумінням.`,yd:'зокрема більшість гір',
+ x:`Він двісті мільйонів років чекає тут, щоб хтось сів. Ви підходите й кажете «ні». Це камінь. Він упорається. Я можу й не впоратися.`,xd:'м’якший за гору',
+ gy:`То гора — це стілець для велетнів? А камінчик — стілець для мурахи? Де цьому кінець?`,gx:`Люди сиділи на каменях ще до стільців. Ваша прапрапрабабуся сиділа на камені. Перепросіть у неї.`},
+stairs:{t:3,n:'сходи',w:['угору й униз','сходинка','підніматися'],q:'Ліфт чи сходи? Чому?',
+ y:`Це п’ять стільців один над одним, і кожен дивиться згори на наступний. Таке в нас уже є. Зветься «університет».`,yd:'розставлені за важливістю',
+ x:`Згадайте останню вечірку. Де ви сиділи з тарілкою, біля чиїхось пальт? Отож. Сходи вас пам’ятають.`,xd:'який не веде до ванної',
+ gy:`Яка сходинка — стілець? Перша? Усі? То в моєму домі повно стільців? Я живу на дев’ятому поверсі!`,gx:`На вечірці найкращі розмови бувають на сходах. Люди сидять там годинами. Поясніть це.`},
+bicycle:{t:3,n:'велосипед',w:['їхати верхи','швидко','сідло'],q:'Куди ви востаннє їздили велосипедом?',
+ y:`Стілець, який працює, лише якщо не спинятися. Наш сімейний психолог казав щось схоже. Записуйте.`,yd:'який падає, якщо спинитися',
+ x:`Там є сідло. Осьде, зверху. За гарніше беруть доплату. Може, ви не помітили, бо воно маленьке й нікому не подобається.`,xd:'який можна лишити біля крамниці без замка',
+ gy:`Якщо це стілець, то на роботу можна їздити стільцем. А на обід потрібен шолом?`,gx:`Але ж там є сідло! Ви сидите на ньому годину! Що ви робите на велосипеді? Стоїте й сподіваєтеся?`},
+bed:{t:2,n:'ліжко',w:['спати','подушка','ковдра'],q:'Що ви робите в ліжку, крім сну?',
+ y:`Стілець одразу для всього тіла. Це наш найамбітніший стілець, і ви проводите в ньому третину життя, розповідаючи собі неправду про кар’єру.`,yd:'для частини тіла або для всього',
+ x:`Ви сиділи на ньому сьогодні вранці. Дев’ять хвилин на краєчку, з однією шкарпеткою в руці, дивлячись у стіну. Ми всі так робили. Для цього й потрібен стілець.`,xd:'на якому від вас чекають, що ви не заснете',
+ gy:`Ви спите на цьому стільці? Цілу ніч? Не дивно, що болить спина.`,gx:`Щоранку ви сидите на ньому й шукаєте шкарпетки. Це сидіння. Шкарпетки все бачили.`},
+table:{t:2,n:'стіл',w:['їсти','вечеря','класти'],q:'Гість сидить на вашому столі. Що ви скажете?',
+ y:`Доктор Галлоран зі «Столів» — мій давній суперник. Він двадцять років чекає на цей дзвінок. Я дам подзвонити вам.`,yd:'або його ворог, стіл',
+ x:`Чотири ніжки, плаский, міцний, і найкращий учитель завжди на ньому сидів. Ви стали на бік меблевої верхівки. Вам надішлють маленьку лампу.`,xd:'і точно не стіл, тож злізьте, будь ласка',
+ gy:`А де ж тоді вечеря? На колінах? На коні?`,gx:`Він плаский, міцний, і в нього чотири ніжки. На ньому стоїть кава. Гляньте! Кава знає.`},
+box:{t:3,n:'закрита коробка',w:['закритий','усередині','відкрити'],q:'Що насправді в коробці? Вгадайте.',
+ y:`Ви не заглядали всередину. Ви прочитали слово на коробці й повірили. У мене вдома є коробка з написом «Гірлянда, працює». Дорослішайте.`,yd:'або те, на чому так написано',
+ x:`На коробці написано «СТІЛЕЦЬ». І навіть «чесно». Не знаю, що з вами сталося, але сподіваюся, що ви знайдете, кому довіряти.`,xd:'якого ви бачили на власні очі',
+ gy:`Усередину не видно! Може, там стілець. А може, кіт. Ви чули «няв»? Я чула.`,gx:`На коробці написано «СТІЛЕЦЬ». І «чесно». Чому ви не вірите коробці? У коробок теж є почуття.`},
+broken:{t:2,n:'стілець на трьох ніжках',w:['зламаний','лагодити','ніжка'],q:'Чи вмієте ви лагодити речі вдома? Що ви полагодили?',
+ y:`Ви вірний друг. Мені це подобається. Він упустить вас на підлогу, а ви скажете, що в нього був важкий тиждень.`,yd:'навіть у поганий день',
+ x:`В обід він втратив ніжку, а до другої ви вже забрали в нього ім’я. Нагадайте мені ніколи не хворіти при вас.`,xd:'цілком справний, на відміну від цього відділу',
+ gy:`Сядьте на нього, будь ласка. Я подивлюся. І викличу лікаря. Вам, а не стільцеві.`,gx:`З ним стався нещасний випадок! Уранці він був стільцем. Ви міняєте ім’я, коли ламаєте ногу?`},
+upside:{t:3,n:'стілець догори ногами',w:['догори дном','крутитися','не так'],q:'Чи знаєте ви, де стільці щовечора стоять догори ногами?',
+ y:`Ну то сядьте. Нумо. Там чотири ніжки, і всі дивляться на вас.`,yd:'повернутий у будь-який бік, зокрема вниз',
+ x:`Якби я поставила вас на голову, ви перестали б бути людиною? Не відповідайте. Я бачила інші ваші відповіді.`,xd:'який стоїть як слід, здебільшого',
+ gy:`Не сідайте на нього, будь ласка. Ніжки на вас дивляться. Вони сердиті.`,gx:`Це той самий стілець. Просто догори ногами. Коли я займаюся йогою, я досі докторка?`},
+cat:{t:2,n:'стілець, на якому кіт',w:['кіт','зайнятий','рухатися'],q:'На вашому стільці кіт. Що ви зробите?',
+ y:`Це був стілець. Тепер він котів. Можете попросити, але я прошу з вівторка й уже ношу власну подушку на підлогу.`,yd:'доки не прийде кіт',
+ x:`Правильно. На ньому кіт. За законом, за фізикою й у мене вдома це кототримач. Але бал я зніму, бо погоджуватися мені не сподобалося.`,xd:'без кота, тепер і найближчим часом',
+ gy:`Чи можна на нього сісти? Ні. Там кіт. Кіт посунеться? Ні. Отже, це стілець кота, а ви живете на підлозі.`,gx:`Я бачу сидіння, спинку й чотири ніжки. А ще бачу кота. Чому перемагає кіт? Гаразд, я знаю чому.`},
+ladder:{t:3,n:'драбина',w:['підніматися','високо','сходинка'],q:'Ви боїтеся висоти? Що ви робите на висоті?',
+ y:`Стілець для тих, хто не вирішив, як високо сидіти. Добре. На ній написано «Не сидіти». Я прикрию це рукою.`,yd:'на висоті за вашим вибором',
+ x:`На ній обідають маляри. Чоловік на ім’я Дезмонд обідає на нашій від березня. Я не можу йому сказати. Скажіть ви.`,xd:'заввишки щонайбільше один поверх',
+ gy:`П’ять щаблів. Тобто п’ять стільців? За верхній доплачують? Звідти кращий краєвид?`,gx:`Маляри сидять на ній і їдять бутерброди. Маляри помиляються? У них фарба. Обережно.`},
+cake:{t:3,n:'торт у формі стільця',w:['їсти','солодкий','день народження'],q:'Який торт на день народження був найсмачніший у вашому житті?',
+ y:`Тоді хтось на нього сяде, хтось його з’їсть, і, знаючи моє щастя, це буде та сама людина, саме в такому порядку.`,yd:'який треба з’їсти за три дні',
+ x:`Це торт. Молодці. Він тиждень стоїть тут як пастка, і мені доводилося об’їдати його довкола ніжок. Ви не уявляєте, чого мені це коштувало.`,xd:'у якому не більше ніж двоє яєць',
+ gy:`Сядьте на нього! А тепер гляньте на свої штани. Це був торт. З днем народження, штани.`,gx:`Ви певні? Звідки ви знаєте, що інші стільці не торти? Ви їх куштували? Я куштувала. Багато.`},
+shadow:{t:3,n:'тінь стільця',w:['темний','сонце','позаду'],q:'Ви бачите тінь, але стільця немає. Що тут сталося?',
+ y:`Це відсутність світла. Ви хочете, щоб люди сиділи на світлі, якого немає. Покладу поруч із нашим бюджетом: там теж темна пляма на місці, де щось було.`,yd:'або темне місце там, де він був',
+ x:`А де ж тоді стілець? Тінь є, стільця немає, а вас це зовсім не хвилює. Я хотіла б вийти з кімнати. Ідіть швидко.`,xd:'при доброму світлі',
+ gy:`На тіні не посидиш. Спробуйте. Я пробувала дев’ять разів, у добрих штанах.`,gx:`Але де справжній стілець? Для тіні потрібен стілець! Озирніться. Повільно.`},
+books:{t:3,n:'стос книжок',w:['читати','важкий','бібліотека'],q:'Яку книжку добре читати, а на якій добре лише сидіти?',
+ y:`Це мої книжки. «Що таке стілець?», томи з першого до п’ятого. Ніхто їх не читав, але приємно, що ви знайшли в них опору.`,yd:'або п’ять книжок одного автора',
+ x:`Їх написала я. Минулої весни на них сів відвідувач і сказав, що кориснішого я ще нічого не робила. Ви щойно в мене це забрали.`,xd:'якого ніхто й не мав читати',
+ gy:`Це МОЇ книжки. Я їх написала. Ви їх не читали, але хочете на них сидіти. Дякую.`,gx:`То для чого вони? Для читання? Ніхто їх не читає. Я їх написала, я знаю.`},
+folded:{t:2,n:'складений стілець',w:['складати','плаский','відкрити'],q:'Чи вмієте ви швидко такий розкласти? Розкажіть, як він вас підвів.',
+ y:`Зараз це пласка річ, що спирається на стіну. Отже, ви вирішили, що стілець — це стілець, навіть коли він ним не працює. Нічого добрішого тут іще не казали.`,yd:'зокрема коли відпочиває',
+ x:`Він спить. Оце й усе. Стілець спить, а ви сказали йому, що він не стілець. Сподіваюся, ви ніколи не зробите такого з водієм автобуса.`,xd:'який розкладений, не спить і готовий',
+ gy:`Зараз на ньому не посидиш. Спершу треба розкласти. Він прищемить вам палець. Він завжди прищемлює.`,gx:`Він просто спить! Коли ви спите, ви досі людина? Добре. То будьте чемні.`},
+skilift:{t:3,n:'крісельний підйомник',w:['сніг','гора','триматися'],q:'Сніг чи пляж? Назвіть дві причини.',
+ y:`Він б’є вас під коліна й везе на гору з незнайомою людиною. Це єдиний стілець, який сам по вас приїжджає.`,yd:'який може кудись вас завезти',
+ x:`Він зветься крісельний підйомник. Це крісло. Воно піднімає. Ніхто ще нічого не називав так ясно, а вас однаково не переконали.`,xd:'який чекає, доки ви сядете першими',
+ gy:`Ви сідаєте в одному місті, а встаєте на горі. Ваші кухонні стільці так уміють? Тримайтеся, будь ласка.`,gx:`Його назва — «крісельний підйомник». Крісло. Підйомник. Це крісло, і воно піднімає! Я зачекаю, доки ви подумаєте.`},
+mushroom:{t:3,n:'великий гриб',w:['ліс','рости','маленькі тварини'],q:'Яку їжу ви ненавидите? Чи можна зробити з неї стілець?',
+ y:`За версією дитячих книжок, так. За версією лісу, це мокра парасоля з характером. Мені треба побачити ваші джерела, і підозрюю, що там сторінки, які розкладаються.`,yd:'для осіб до дванадцяти сантиметрів',
+ x:`Надворі жаба з папкою документів і маленькою валізкою. Скажу їй, що ні. Знову.`,xd:'який не виріс тут за ніч',
+ gy:`Лише для жаби. Ви жаба? Якщо так, вітаємо. Сідайте, будь ласка.`,gx:`А де ж тоді сидітиме жаба? Про жабу ви не подумали. Ніхто не думає про жабу.`},
+flatpack:{t:3,n:'стілець, який треба скласти самому',w:['будувати','інструкція','шуруп'],q:'Що у вас вийшло не так, коли ви щось складали?',
+ y:`Це кілька дощок і погроза. Але ви в нього вірите. Чоловік, який його купив, теж вірив. То було в жовтні, і він досі на другій сторінці.`,yd:'після чотирьох — дев’яти годин і однієї сварки',
+ x:`Усі деталі стільця тут. Бракує лише старання. Мені таке писали в шкільному щоденнику, а мене однаково взяли.`,xd:'без зайвих шурупів',
+ gy:`Це п’ять дощечок і кілька шурупів. За цим правилом яйця й борошно — це торт. Смачного борошна.`,gx:`Усі деталі тут! Потрібні лише одна людина, одна субота й багато сліз.`},
+absent:{t:3,n:'стілець, якого тут немає',w:['порожній','зник','чистити'],q:'Що ви цього року загубили? Знайшли?',
+ y:`Там нічого немає. Ви подивилися на порожній шматок підлоги й назвали його стільцем. Я тридцять один рік намагаюся дійти до цього рівня.`,yd:'присутній чи ні',
+ x:`Він просто в хімчистці. Ви йдете на пів дня, і хтось каже, що вас ніколи не існувало. Саме тому я не беру відпусток.`,xd:'який зараз є в кімнаті',
+ gy:`Стільця немає! Є лише табличка! Сядьте, і дуже швидко чогось навчитеся.`,gx:`У четвер він повернеться. Коли ви у відпустці, друзі кажуть, що вас не існує?`},
+cactus:{t:3,n:'кактус',w:['гострий','пустеля','боліти'],q:'Де було найгірше місце, на якому ви сиділи?',
+ y:`Посидіти на ньому можна один раз. Дуже недовго, а потім ви інакше ставитиметеся до стояння.`,yd:'яким можна скористатися один раз',
+ x:`Нарешті ми могли б у чомусь погодитися. От тільки на ньому щодня сидить пташка, цілком щаслива. Тож для декого він стілець, і мені потрібен іще один бланк.`,xd:'який не дає здачі',
+ gy:`Гаразд. Ви перші. Ми всі подивимося. У мене є коробочка для голок.`,gx:`На ньому щодня сидить пташка. З пташкою все гаразд. Може, річ у вас, а не в кактусі.`},
+word:{t:3,n:'слово «стілець»',w:['слово','читати','писати по літерах'],q:'Як буде «стілець» іншими мовами? Де звучить найкраще?',
+ y:`Ви прочитали й погодилися. Це не доказ, це вміння читати. Завтра я покажу вам картку «Вівторок», і ви не прийдете на роботу.`,yd:'або сім літер у правильному порядку',
+ x:`Там написано «стілець». Великими літерами. Це єдиний експонат, який прямо сказав вам відповідь, а ви з ним сперечаєтеся.`,xd:'який складається не лише з літер',
+ gy:`Це сім літер. На якій ви сидітимете? Найкраща Ь. На І буде боляче.`,gx:`Прочитайте. Що там? Там СТІЛЕЦЬ. Ви сказали «ні» слову «стілець». Ого.`},
+cushion:{t:2,n:'подушечка',w:['м’який','під','диван'],q:'Скільки подушок потрібно ліжку? Чесно.',
+ y:`Це м’яка частина стільця, яка пішла й відкрила власну справу. Бажаю їй успіху. На конференціях бачити її не хочу.`,yd:'або лише його приємна частина',
+ x:`Уся робота на ній. Ім’я дістається стільцеві, а сідають на подушечку. Я була заступницею директора, тож точно знаю, як це.`,xd:'а подушечці платять окремо',
+ gy:`Покладіть її на підлогу й сядьте. Тепер ви сидите на підлозі, але заможніше.`,gx:`Ви сидите на ній щодня, а вона мовчить. І це ваша подяка?`},
+two:{t:3,n:'два стільці',w:['два','пара','рахувати'],q:'Ви любите сидіти на самоті чи з іншими?',
+ y:`Я спитала, чи це стілець. Тут два стільці. У запитанні було два слова, і ви не помітили, що стілець один. У нас тут лише точність, і вона вже закінчується.`,yd:'або два, якщо ніхто не рахує',
+ x:`Два стільці поруч, а ви сказали «ні». Формально ви маєте рацію, бо це не «стілець». Терпіти не можу, коли приходять ті, хто формально має рацію.`,xd:'і лише один',
+ gy:`Я сказала «стілець». Один! А тут два. На домашнє завдання вивчіть числа один і два.`,gx:`Тут ДВА стільці. Стільки стільця в нас за цілий день не було, а ви кажете «ні»!`},
+above:{t:3,n:'стілець, вид згори',w:['згори','пташка','квадрат'],q:'Роззирніться. Що мало б дивний вигляд згори?',
+ y:`Звідки ви знали? Це коричневий квадрат. Це могла бути вафля. Ви були на стелі? До нас надходили повідомлення.`,yd:'яким його бачить голуб',
+ x:`Це кухонний стілець. Той самий, перший. Я просто вилізла на драбину. Ви познайомилися кілька хвилин тому й уже забули його обличчя.`,xd:'вид спереду, будь ласка',
+ gy:`Це коричневий квадрат. Звідки ви знали? Ви пташка? Чесно. Ми любимо пташок.`,gx:`Це таки СТІЛЕЦЬ! Це перший стілець. Я просто вилізла на драбину й глянула вниз. Сюрприз.`},
+far:{t:3,n:'стілець, дуже далеко',w:['далеко','пагорб','іти'],q:'Що видно з вашого вікна вдома?',
+ y:`Ви ніяк не можете цього звідси знати. Може, це корова. Там була стрілка, і ви зробили, як каже стрілка. Нам доведеться поговорити про стрілки.`,yd:'до якого можна дійти пішки',
+ x:`Це стілець. Я віднесла його туди сьогодні вранці. Дві години. Звідти чудовий краєвид, а ви звідси все зіпсували.`,xd:'досить близько, щоб із ним посперечатися',
+ gy:`Звідки ви знаєте? Він такий малий. Може, це корова. Може, це корова на стільці.`,gx:`Я віднесла його туди вранці. Дві години, угору. А ви кажете «ні». Бідні мої ноги.`}
+};
+/* The last picture is always the first chair again. Index: first answer + last answer. */
+const AGAIN={
+ yy:`На початку ви сказали «так» і зараз кажете «так». Я цим захоплена. Але прочитайте визначення. Цей предмет йому не відповідає. Коли ви прийшли, він був стільцем, і ми зробили це з ним разом.`,
+ yx:`Годину тому, а може, чотири хвилини, ви назвали це стільцем. У ньому нічого не змінилося. Змінилися ви. Ви тут уже так довго, що стали одними з нас. Я замовлю вам халат.`,
+ xy:`На початку ви сказали йому «ні». Йому самому. Я його зберегла. Тепер ви кажете «так», після всього, що сталося з визначенням, саме тоді, коли вперше мали б рацію з «ні».`,
+ xx:`«Ні» на початку і «ні» наприкінці. Усі з вас сміялися, а «всі» — це я. Тепер визначення вас наздогнало. Це не стілець. Мені треба сісти, і я не знаю на що.`};
+const GAGAIN={
+ yy:`На початку ви сказали «так», і тепер «так». Але прочитайте наше визначення! Тепер цей стілець не стілець. Ми його зламали. Ми зламали слово.`,
+ yx:`На початку ви сказали «так». Тепер «ні». Стілець той самий. Змінилися ВИ. Ласкаво просимо в науку.`,
+ xy:`На початку ви сказали «ні». Тепер «так». Це той самий стілець! Що з вами сталося в цій кімнаті?`,
+ xx:`«Ні» на початку і «ні» наприкінці. Ви не передумали. Я вас трохи боюся.`};
+const AD=['і не цей, який раніше ним був'];
+
+const STAGE=['Вона знімає окуляри. Знову їх надягає. Ви досі тут.','Вона щось записує й двічі підкреслює.','Вона дивиться на годинник. Годинник відводить погляд.','Довгий видих.','Вона дуже лагідно кладе олівець.','Вона відкриває шухляду, заглядає й закриває.','Вона наливає каву в уже повну чашку.','Вона перечитує вашу відповідь, раптом та покращала.','Десь сама собою зачиняється шафа для паперів.','Вона встає, згадує, що йти нікуди, і сідає.','Вона тре одне око. Потім друге, щоб було чесно.','Вона ставить печатку на бланк. Бланк не той.','Вона перевертає малюнок, щоб глянути, що ззаду.','Її асистент тихо виходить.','Вона повільно киває, як кивають біля урвища.','Вона обміряє вас сантиметром і нічого не каже.','Вона шепоче число. Це недобре число.','Вона з’їдає один крекер.','Вона дивиться у вікно. Вікна немає.','Вона застругує олівець, доки той не зникає.'];
+const IDLE=['Не поспішайте. Предмет нікуди не дінеться. Ми перевіряли.','Коли я вперше поставила це запитання, волосся в мене було каштанове.','Або «так», або «ні». «Може» я прибрала навесні, через таких, як ви.','Можете подивитися з іншого боку. Його немає.','Я вас не кваплю. Я просто голосно дихаю.','Обід у мене був опівдні. Кажу просто так.','Голуб відповів на це за дві секунди. Помилився, але швидко.','Довіртеся першому відчуттю. А потім обговоримо, де воно схибило.'];
+const DENY=['У проханні відмовлено. Це експонат.','У проханні відмовлено. Ви були б дев’яті, а ми пам’ятаємо, що сталося з восьмими.','У проханні відмовлено. Просимо не сідати на докази.','Прохання передано до столу сидіння. У стола немає стільця.','У проханні відмовлено, записано й показано колегам.','Можете уявити, що сидите на ньому, до десяти секунд.','У проханні відмовлено. Попередніх ми щойно зняли.','Прохання схвалено на наступний березень. Коліна приносьте свої.','У проханні відмовлено. Предмет просив його не вплутувати.','Відмовлено. Якщо сісти можна, це відповідь. Якщо не можна, це теж відповідь.'];
+const CALLY=['Для протоколу: ви казали, що й це стілець: {n}. Я взяла це в рамку.','Ви сказали «так» і на це: {n}. Згадую, бо не можу перестати про це думати.','І це каже людина, для якої стілець — це {n}. Я не засуджую. Засуджує папка.','Пам’ятаєте, що ви схвалили? Це {n}. Телефон досі не змовкає.'];
+const CALLX=['Раніше ви відмовили: {n} — не стілець. Обидві відповіді тепер в одній папці. Папці важко.','Ви вже сказали «ні», і це {n}. Мене спитали чому, і мені нічого було відповісти.','Спершу «ні» отримує {n}, а тепер оце. Я накреслила графік ваших думок. Схоже на розбиту тарілку.','Дозвольте нагадати, кому ви відмовили: {n}. Уже найнято адвоката.'];
+const NEXT=['Далі, якщо вже треба','Несіть наступний','Далі','Покажіть ще','До роботи. Вона не готова','Тихо йти далі','Наступний предмет, прошу','Ну, давайте'];
+const WHY=['Надто розпливчасто','Від цього були клопоти','Попросили вийти','Ніхто не міг це написати','Виявилося, що це про суп','Налякало відвідувача','З’їв ксерокс','Автор відкликав, у сльозах','Термін минув у четвер','Повернуто до «Столів»','В обід суперечило саме собі'];
+/* ---------- State. Plain JSON, so a new version of the page can put a running game back. ---------- */
+let S={at:'home',size:8,mute:false};
+const $=s=>document.querySelector(s),view=$('#view');
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const mix=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const cap=t=>t[0].toUpperCase()+t.slice(1);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let bag={};                                   // a pool never repeats a line until it is empty
+const draw1=(id,arr)=>{if(!bag[id]||!bag[id].length)bag[id]=mix(arr);return bag[id].pop()};
+let seen={};try{seen=JSON.parse(localStorage.getItem('chair-seen')||'{}')||{}}catch(e){}
+const saveSeen=()=>{try{localStorage.setItem('chair-seen',JSON.stringify(seen))}catch(e){}};
+
+/* ---------- Sound: made here, silent until the first tap ---------- */
+let ac=null;
+const wake=()=>{if(S.mute)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}};
+const tone=(f,t,d,v=.12,type='square',to)=>{if(!ac||S.mute)return;try{const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(to,n+d);g.gain.setValueAtTime(v,n);g.gain.exponentialRampToValueAtTime(.0006,n+d);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+d+.02)}catch(e){}};
+const hiss=(t,d,v,f0,f1)=>{if(!ac||S.mute)return;try{const n=ac.currentTime+t,b=ac.createBuffer(1,ac.sampleRate*d,ac.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=Math.random()*2-1;const s=ac.createBufferSource(),q=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;q.type='bandpass';q.Q.value=1.2;q.frequency.setValueAtTime(f0,n);q.frequency.exponentialRampToValueAtTime(f1,n+d);g.gain.setValueAtTime(.0006,n);g.gain.exponentialRampToValueAtTime(v,n+d*.25);g.gain.exponentialRampToValueAtTime(.0006,n+d);s.connect(q).connect(g).connect(ac.destination);s.start(n)}catch(e){}};
+const SFX={stamp(){tone(130,0,.13,.3,'sine',45);hiss(0,.07,.25,900,300)},sigh(){hiss(.2,1.1,.11,1100,260)},keys(){for(let i=0;i<9;i++)hiss(.35+i*.075+Math.random()*.03,.03,.14,2600,1900);tone(1250,1.15,.35,.05,'sine')},slide(){hiss(0,.22,.1,420,900);tone(90,.2,.1,.2,'sine',55)},tap(){tone(520,0,.05,.07,'triangle')},no(){tone(196,0,.14,.07);tone(147,.15,.24,.07)},done(){[262,330,392,330,392,523].forEach((f,i)=>tone(f,i*.13,.22,.08,'triangle'));tone(110,.95,.5,.1,'sawtooth',62)}};
+
+const mic=()=>{const m=$('#mute');m.innerHTML=`<svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h5l6-5v16l-6-5H3z" fill="currentColor"/>${S.mute?'<path d="M19 9l6 6M25 9l-6 6"/>':'<path d="M18 9c2 2 2 4 0 6M22 6c4 4 4 8 0 12"/>'}</svg>`;m.setAttribute('aria-label',S.mute?'Звук вимкнено. Увімкнути':'Звук увімкнено. Вимкнути')};
+/* typographic quotes for every line she speaks */
+const curl=s=>s.replace(/(^|[\s(])"/g,'$1«').replace(/"/g,'»').replace(/'/g,'’');
+for(const k in SPEC)for(const f in SPEC[k])if(typeof SPEC[k][f]==='string')SPEC[k][f]=curl(SPEC[k][f]);
+for(const o of [AGAIN,GAGAIN,STAGE,IDLE,DENY,CALLY,CALLX])for(const k in o)o[k]=curl(o[k]);
+/* ---------- A round ---------- */
+const start=mode=>{
+ const n=mode==='solo'?12:S.size,keys=Object.keys(SPEC).filter(k=>mode==='solo'||!SPEC[k].ng);
+ const tier=t=>{const a=mix(keys.filter(k=>SPEC[k].t===t));return a.sort((p,q)=>(seen[p]?1:0)-(seen[q]?1:0))};
+ const mid=Math.round((n-3)*.42);
+ const t2=tier(2).slice(0,mid),t3=tier(3).slice(0,n-3-mid);
+ S={at:'ask',mode,size:S.size,mute:S.mute,n,i:0,deck:['chair',mix(tier(1))[0],...t2,...t3,'again'],ans:[],head:'Стілець — це предмет',oldHead:'',core:'ok',cl:[],cut:'',t0:Date.now(),last:Date.now(),ed:1,life:0,v:[0,0],line:null,named:''};
+ bag={};SFX.slide();render()};
+const HEADS=['Стілець — це предмет','Стілець — це зазвичай предмет','Стілець — це стан','Стілець — це здебільшого настрій'];
+/* rewrite the definition: last edition's cuts disappear, one new clause arrives, an old one may be struck out */
+const amend=text=>{
+ const step=S.i+1,f=step/S.n;S.cl=S.cl.filter(c=>c.s!=='del').map(c=>({t:c.t,s:'ok'}));S.oldHead='';S.cut='';if(S.core==='del')S.core='gone';
+ const h=HEADS[f>=1?3:f>.62?2:f>.3?1:0];if(h!==S.head){S.oldHead=S.head;S.head=h}
+ if(S.core==='ok'&&f>=.5){S.core='del';S.cut='«на якому можна сидіти». '+draw1('why',WHY)+'.'}
+ else if(S.cl.length>=(S.mode==='solo'?7:4)){const c=S.cl[Math.floor(Math.random()*3)];c.s='del';S.cut='«'+c.t+'». '+draw1('why',WHY)+'.'}
+ S.cl.push({t:text,s:'new'});S.ed++;const now=Date.now();S.life=Math.max(1,Math.round((now-S.last)/1000));S.last=now};
+const defHTML=(marks=true)=>{let h=marks&&S.oldHead?`<del>${S.oldHead}</del> <ins>${S.head}</ins>`:S.head,first=true;
+ if(S.core==='ok'){h+=', на якому можна сидіти'}else if(S.core==='del'&&marks)h+='<del>, на якому можна сидіти</del>';
+ for(const c of S.cl){if(c.s==='del'){if(marks)h+=`, <del>${c.t}</del>`}else h+=', '+(marks&&c.s==='new'?`<ins>${c.t}</ins>`:c.t)}return h+'.'};
+const answer=yes=>{if(S.at!=='ask')return;
+ const k=S.deck[S.i],sp=SPEC[k],g=S.mode==='group';let r,d;
+ if(k==='again'){const id=(S.ans[0].yes?'y':'x')+(yes?'y':'x');r=(g?GAGAIN:AGAIN)[id];d=AD[0]}
+ else{r=g?(yes?sp.gy:sp.gx):(yes?sp.y:sp.x);d=yes?sp.yd:sp.xd;seen[k]=yes?1:2;saveSeen()}
+ let cb='';if(!g&&k!=='again'&&[3,5,7,8,10].includes(S.i)){const p=pick(S.ans.slice(1).length?S.ans.slice(1):S.ans);if(p.k!=='chair')cb=draw1(p.yes?'cy':'cx',p.yes?CALLY:CALLX).replace('{n}',SPEC[p.k].n)}
+ S.line={r,cb,stage:draw1('stage',STAGE),next:S.i===S.n-1?(g?'Глянути визначення':'Отримати посвідчення'):g?'Наступний малюнок':draw1('next',NEXT),yes};
+ S.ans.push({k,yes});amend(d);S.at='reply';SFX.stamp();SFX.sigh();SFX.keys();render(true)};
+const next=()=>{if(S.at!=='reply')return;if(S.i===S.n-1){S.at='end';S.no=Math.floor(1000+Math.random()*8999);SFX.done()}else{S.i++;S.at='ask';S.v=[0,0];S.line=null;S.last=S.last;SFX.slide()}render(true)};
+
+/* ---------- Screens ---------- */
+let idle=null,typing=null,clock=null;
+const nm=()=>S.deck[S.i]==='again'?'кухонний стілець, знову':SPEC[S.deck[S.i]].n;
+const plate=()=>`<div class="plate"><div class="tag">${S.at==='reply'?cap(nm()):'Предмет '+(S.i+1)}</div>${draw(S.deck[S.i])}${S.at==='reply'?`<div class="ruling">${S.line.yes?'СТІЛЕЦЬ':'НЕ СТІЛЕЦЬ'}</div>`:''}</div>`;
+const defBox=()=>`<section class="def" aria-label="Офіційне визначення"><h3>Офіційне визначення стільця <span>Редакція ${S.ed}</span></h3><p class="txt">${defHTML(S.at==='reply')}</p>${S.at==='reply'?`<small>${S.cut?'Вилучено: '+S.cut+' ':''}Редакція ${S.ed-1} була офіційною ${S.life} с.</small>`:''}</section>`;
+const words=t=>t.split(' ').map(w=>`<span class="w${calm?' on':''}">${esc(w)}</span>`).join(' ');
+const doctor=(mood,say)=>{const f=(S.i+(S.at==='reply'?1:0))/S.n,left=Math.max(0,S.n-S.i-(S.at==='reply'?1:0));return `<div class="dr"><figure>${splat(f,mood)}<figcaption>${mug(left/S.n)}<span>${left?left+(left===1?' ковток':left<5?' ковтки':' ковтків')+' кави':'Кави немає'}</span></figcaption></figure><div class="say" aria-live="polite">${say}</div></div>`};
+const V={
+home(){return `<div class="start"><div class="hero"><svg viewBox="0 0 400 400" aria-hidden="true"><path d="M150 0L250 0L392 356L8 356Z" fill="#fff6cf" opacity=".9"/><path d="M168 0h64l14 26h-92z" fill="${K}"/><ellipse cx="200" cy="358" rx="196" ry="34" fill="${K}" opacity=".18"/><g stroke="${K}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(192 160)">${splat(.7).replace('<svg viewBox="0 -6 120 140"','<svg x="0" y="0" width="156" height="182" viewBox="0 -6 120 140"')}</g>${P('M52 330L348 330L348 372C348 392 52 392 52 372Z','#4a26a5')}<path d="M52 330C52 356 348 356 348 330" fill="#8463d6"/>${G('translate(-34 112)',chair())}</g>${TX(200,369,21,'ПРЕДМЕТ 1','style="fill:#fff"')}</svg></div>
+<div style="display:grid;gap:16px"><h1>Це стілець?</h1><p>Інститутові сидіння потрібна ваша думка про дванадцять предметів. Відповідайте «так» або «ні». Докторка Інгрід Сплат вивчає стільці тридцять один рік і розчарується за будь-якої відповіді.</p>
+<div class="acts"><button class="main" id="go" style="font-size:21px;min-height:60px">Почати дослідження</button></div>
+<p><b>Груповий режим</b>: великі малюнки й прості речення. Люди голосують, а потім сперечаються зі словом «бо».</p>
+<div class="acts"><button id="grp">Почати груповий режим</button><div class="sizes" role="group" aria-label="Малюнків у груповому режимі">${[6,8,12].map(n=>`<button data-n="${n}" aria-pressed="${S.size===n}">${n}</button>`).join('')}<span>малюнків</span></div></div>
+${Object.keys(seen).length?`<div><button class="quiet" id="cabb">Відкрити шафу: побачено ${Object.keys(seen).length} з ${Object.keys(SPEC).length} предметів</button></div>`:''}</div></div>`},
+ask(){return S.mode==='group'?`<div class="game group">${plate()}<section class="talk"><h2 class="ask">Це стілець?</h2><div class="votes">${['ТАК','НІ'].map((t,i)=>`<div class="vote ${i?'':'y'}"><button class="add" data-v="${i}"><b>${S.v[i]}</b>${t}</button><button class="less" data-l="${i}" aria-label="Забрати один голос «${t}»">Забрати один</button></div>`).join('')}</div>
+<div class="frames"><div>Я думаю, що це <b>стілець</b>, <u>бо</u> …</div><div>Я не думаю, що це стілець, <u>бо</u> …</div><div>Не можу погодитися, <u>бо</u> …</div></div>${(SPEC[S.deck[S.i]]||{w:['той самий','змінюватися','тепер']}).w.length?`<ul class="words" aria-label="Корисні слова">${(SPEC[S.deck[S.i]]||{w:['той самий','змінюватися','тепер']}).w.map(w=>`<li>${w}</li>`).join('')}</ul>`:''}
+<div class="acts"><button class="main" id="askdr">Спитати докторку Сплат</button><button id="tim">Говорити 1 хвилину</button></div><p id="hint" aria-live="polite" style="margin-top:8px"></p></section>${defBox()}</div>`
+:`<div class="game">${plate()}<section class="talk"><h2 class="ask">Це стілець?</h2><div class="yn"><button class="main" id="y">Так</button><button id="x" style="background:var(--panel)">Ні</button></div><div class="sub"><button class="quiet" id="sit">Попросити посидіти</button></div>${doctor('flat',`<span id="mut">${S.i===0?'Доброго ранку. Подивіться, будь ласка, на предмет і скажіть, що це. Я буду тут. Я завжди тут.':S.deck[S.i]==='again'?'Останній предмет. Подивіться на нього уважно. Ви вже знайомі.':curl(draw1('wait',WAIT))}</span>`)}</section>${defBox()}</div>`},
+reply(){const L=S.line,g=S.mode==='group',tie=g&&S.tie;
+ const lead=g?`<i>${S.v[0]+S.v[1]===0?'Ніхто не проголосував. Докторка Сплат проголосувала за вас: '+(L.yes?'ТАК':'НІ')+'.':tie?`${S.v[0]} і ${S.v[1]}! Докторка Сплат кинула монету: ${L.yes?'ТАК':'НІ'}.`:`Група каже: ${L.yes?'ТАК':'НІ'}. Докторка Сплат не згодна.`}</i>`:`<i>${L.stage}</i>`;
+ const q=S.deck[S.i]==='again'?'Чи змінилося сьогодні ваше уявлення про стілець? Як?':(SPEC[S.deck[S.i]]||{}).q;
+ return `<div class="game ${g?'group':''}">${plate()}<section class="talk">${doctor(S.i%3===1?'pained':'talk',lead+`<div id="line">${words(L.r)}</div>${L.cb?`<div class="cb">${esc(L.cb)}</div>`:''}`)}${g?`<p class="talkq">Поговоріть про це: ${q}</p>`:''}<button class="main nextb" id="nx">${L.next}</button></section>${defBox()}</div>`},
+end(){const yes=S.ans.filter(a=>a.yes),no=S.ans.filter(a=>!a.yes),odd=a=>a.filter(z=>SPEC[z.k]&&SPEC[z.k].t>1).map(z=>SPEC[z.k].n);
+ const f=yes.length/S.ans.length,oy=odd(yes),ox=odd(no),mins=Math.max(1,Math.round((S.last-S.t0)/6e4));
+ const [gr,gd]=f>=.95?['Клас A: Стілець — це все','Не лишати на самоті в лісі.']:f>=.7?['Клас Б: Сяде на це','Щедра довірлива натура, часто вогка.']:f>=.45?['Клас В: Рівновага, як у табурета','Чіткого методу не виявлено.']:f>=.15?['Клас Г: Підозріле ставлення до сидінь','На вечірках може стояти в кутку.']:['Клас Ґ: Стільців не існує','Запропоновано стіну, щоб спиратися.'];
+ const def=defHTML(false),wc=def.split(/\s+/).length;
+ const lic=`<div class="lic"><div class="top"><h2>${S.mode==='group'?'Групове посвідчення про стілець':'Посвідчення про стілець'}</h2><span>№ ${S.no}</span></div><div class="in"><div><div class="photo">${draw('chair')}</div><small>Фото власника. Власника не було. Показано стілець.</small></div><div><label for="who">${S.mode==='group'?'Назва групи':'Ім’я власника'}</label><input id="who" maxlength="28" autocomplete="off" placeholder="Напишіть тут" value="${esc(S.who||'')}"><p class="grade">${gr}</p><small style="font-size:15px">${gd}</small></div>
+ <dl><div><dt>Можна сидіти</dt><dd>${oy.length?cap(oy.slice(0,3).join(', '))+(oy.length>3?` і ще ${oy.length-3}, про що ми шкодуємо`:'')+'.':'Нічого. Власникові можна спиратися.'}</dd></div>
+ <div><dt>Не можна сидіти</dt><dd>${ox.length?cap(ox.slice(0,2).join(' або '))+', навіть якщо чемно попросять.':'Обмежень не виявлено. Це нас турбує.'}</dd></div>
+ <div style="padding-right:112px"><dt>Збіг із докторкою Сплат</dt><dd>0 разів із ${S.n}. Це середній показник.</dd></div>
+ <div style="padding-right:112px"><dt>Дійсне</dt><dd>Доки власник не встане.</dd></div></dl></div><div class="sealed">${pick(['СИДІТИ ДОЗВОЛЕНО','САДИТИ ОБЕРЕЖНО','ЯКОСЬ СКЛАДЕНО'])}</div></div>`;
+ return `<div class="end"><h1>${S.mode==='group'?'Що таке стілець?':'Тепер можете сісти'}</h1><p style="max-width:40em">${S.mode==='group'?'Це наше офіційне визначення. Ми склали його разом, і воно жахливе.':`За ${mins} хв ви допомогли написати нові редакції визначення стільця, усього ${S.n}. Це остання. За нею вчитимуть у школах.`}</p><p class="final">${def}</p><p><b>Слів: ${wc}.</b> ${S.mode==='group'?'Прочитайте вголос, на одному подиху.':'Жодного стільця воно більше не описує.'}</p>
+ ${S.mode==='group'?`<div class="task"><b>А тепер складіть краще.</b> Працюйте в парі. Закінчіть речення.<br>Стілець — це те, що …<br>У нього є …<br>Кінь — не стілець, бо …</div>`:''}
+ ${lic}<div class="acts"><button class="main" id="again">${S.mode==='group'?'Ще раз, з новими малюнками':'Пройти дослідження ще раз'}</button><button id="cabb">Відкрити шафу</button><button id="hm">На початок</button></div></div>`},
+cab(){const ks=Object.keys(SPEC),n=ks.filter(k=>seen[k]).length;return `<div><h1 style="font-size:clamp(32px,7vw,52px)">Шафа предметів</h1><p style="margin-top:8px">Рішень ухвалено: ${n} з ${ks.length}. Вони остаточні, і ніхто їх не поважає.</p><div class="cab">${ks.map(k=>seen[k]?`<div>${draw(k)}${cap(SPEC[k].n)}<span>${seen[k]===1?'Рішення: стілець':'Рішення: не стілець'}</span></div>`:'<div class="no">Ще не бачили</div>').join('')}</div><button class="main" id="hm">На початок</button></div>`}
+};
+const WAIT=['Подивіться на це, будь ласка. Потім на себе. Потім відповідайте.','Щодо цього в мене добре передчуття. Я часто помиляюся.','Пам’ятайте про визначення. Доки ви кліпали, воно могло змінитися.','Це привезли вночі фургоном.','Просимо не розмовляти з предметом.','Колеги зробили на вас маленьку ставку. Не скажу яку.','Я вже знаю, що ви скажете. Я вже написала відповідь. Обидві відповіді.','На минулому сеансі через цей предмет хтось плакав. Це була я.','Вдихніть. Я теж вдихну. Це моє єдине хобі.','Ми знайшли це в коридорі. Може, це предмет. Може, це працівник.','Відповідайте, будь ласка, чітко, щоб я могла засмутитися точно.','Мені хотілося б цього року колись піти додому.','Це просте. Через нього я втратила лише двох асистентів.','Ваша попередня відповідь досі в мене на столі. Я не можу на неї дивитися.'];
+
+const render=(top)=>{clearTimeout(idle);clearInterval(typing);clearInterval(clock);
+ view.innerHTML=V[S.at]();
+ const play=S.at==='ask'||S.at==='reply';
+ $('#ttl').textContent=S.at==='home'?'Інститут сидіння':'Це стілець?';$('#cnt').textContent=play?`${S.i+1} з ${S.n}`:'';
+ $('#home').hidden=!play;mic();
+ if(top)scrollTo(0,0);
+ const on=(q,f)=>{const e=$(q);if(e)e.onclick=()=>{wake();f(e)}};
+ on('#go',()=>start('solo'));on('#grp',()=>start('group'));on('#again',()=>start(S.mode));on('#cabb',()=>{S.at='cab';SFX.slide();render(true)});on('#hm',goHome);
+ view.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{wake();S.size=+b.dataset.n;SFX.tap();render()});
+ on('#y',()=>answer(true));on('#x',()=>answer(false));
+ on('#sit',()=>{SFX.no();$('#mut').textContent=draw1('deny',DENY)});
+ view.querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>{wake();const i=+b.dataset.v;S.v[i]++;b.firstChild.textContent=S.v[i];SFX.tap()});
+ view.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{wake();const i=+b.dataset.l;S.v[i]=Math.max(0,S.v[i]-1);$(`[data-v="${i}"] b`).textContent=S.v[i];SFX.tap()});
+ on('#askdr',()=>{const [a,b]=S.v;S.tie=a===b;answer(a===b?Math.random()<.5:a>b)});
+ on('#tim',e=>{clearInterval(clock);let n=60;e.textContent='60 секунд';$('#hint').textContent='Скажіть свою причину сусідові. Зі словом «бо».';clock=setInterval(()=>{n--;e.textContent=n>0?n+(n===1?' секунда':' секунд'):'Досить говорити, прошу';if(n<=0){clearInterval(clock);SFX.no();$('#hint').textContent='Час вийшов. Хтось передумав?'}},1000)});
+ const nx=$('#nx');if(nx){nx.disabled=true;setTimeout(()=>{nx.disabled=false},450)}on('#nx',next);
+ const who=$('#who');if(who)who.oninput=()=>{S.who=who.value};
+ if(S.at==='reply'&&!calm){const w=[...view.querySelectorAll('#line .w')];let i=0;const all=()=>{clearInterval(typing);w.forEach(z=>z.classList.add('on'))};typing=setInterval(()=>{if(i>=w.length)return clearInterval(typing);w[i++].classList.add('on')},34);$('.say').onclick=all}
+ if(S.at==='ask'&&S.mode==='solo'){const tick=()=>{const m=$('#mut');if(m)m.textContent=draw1('idle',IDLE);idle=setTimeout(tick,13000)};idle=setTimeout(tick,12000)}
+};
+const goHome=()=>{S={at:'home',size:S.size,mute:S.mute};render(true)};
+$('#home').onclick=()=>{wake();SFX.tap();goHome()};
+$('#mute').onclick=()=>{S.mute=!S.mute;if(!S.mute){wake();SFX.tap()}mic()};
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;const k=e.key.toLowerCase();
+ if(S.at==='ask'&&S.mode==='solo'){if(k==='y'){wake();answer(true)}else if(k==='n'){wake();answer(false)}}
+ else if(S.at==='reply'&&(k==='enter'||k==='arrowright')&&e.target.tagName!=='BUTTON'){wake();next()}});
+const hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>S);
+const boot=d=>{if(d&&d.at&&V[d.at])S=d;try{render()}catch(e){goHome()}};
+if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
+}
+</script>
+</body>
+</html>

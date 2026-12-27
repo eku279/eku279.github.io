@@ -593,7 +593,7 @@ const LEVELS=[
   planks:[[8,7,4],[20,7,3],[24,5,3],[36,7,3],[43,6,4],[63,7,3],[67,5,3],[79,7,4]],m:[21,30,46,63,81,98],w:[[40,6],[70,5]],f:[36,65,86],j:[60],k:[52]},
  {name:'Пагорби-скатертини',time:130,sky:1,ground:[[10,2],[4,0],[4,3],[4,5],[5,3],[4,0],[7,2],[4,0],[3,3],[3,0],[3,4],[3,0],[9,2],[7,4],[5,6],[4,0],[8,2],[4,0],[10,3],[4,0],[18,2]],
   planks:[[11,7,2],[28,6,3],[36,7,2],[58,7,3],[83,7,2],[90,6,4],[99,7,2]],m:[8,24,43,60,66,81,94,109],w:[[29,3],[46,4],[76,4],[100,4]],f:[36,61,84,95],j:[57],k:[55]},
- {name:'Midnight roofs',time:140,sky:2,ground:[[9,3],[4,0],[5,4],[4,0],[5,6],[4,0],[8,2],[5,0],[4,3],[4,0],[4,5],[5,0],[8,3],[5,5],[5,0],[4,2],[5,0],[7,4],[4,0],[6,6],[5,0],[20,2]],
+ {name:'Опівнічні дахи',time:140,sky:2,ground:[[9,3],[4,0],[5,4],[4,0],[5,6],[4,0],[8,2],[5,0],[4,3],[4,0],[4,5],[5,0],[8,3],[5,5],[5,0],[4,2],[5,0],[7,4],[4,0],[6,6],[5,0],[20,2]],
   planks:[[29,7,2],[37,6,2],[53,5,3],[74,7,2],[82,6,2],[101,6,3]],m:[7,16,25,34,46,66,72,91,103,118],w:[[11,3],[20,3],[41,4],[58,4],[76,4],[96,4],[107,5]],f:[35,65,93,116],j:[37,81],k:[62]}];
 GAMES.ket=o=>{
  const T=16,TOP=16,S={score:0,lives:3,lv:0,got:0},G=o.moon?.13:.27,RUN=o.turbo?2.15:1.65;let L,p,cam,ents,parts,sug,timeLeft,wait=0;
@@ -750,7 +750,7 @@ GAMES.sea=o=>{
    if(b.hp<=0){sfx('boom');pop(b.x,b.y,40,'p');pop(b.x,b.y,20,'w');bul=[];S.score+=500+b.lvl*150|0;boss=null;drop(b.x,b.y,o.rush?(rushN%2?'pearl':'heart'):'heart');S.bombs=Math.min(5,S.bombs+1);if(o.rush){quiet=110;say(rushN+' переможено')}else if(S.stage===2)return finish(true,S.score+S.lives*300+S.bombs*100);else{S.stage++;wave=-70;q=plan();say('Море '+(S.stage+1))}}}
   for(const s of mine){s.y-=4.6;s.x+=s.vx;if(s.y<TOP)s.dead=1;for(const e of foes)if(!s.dead&&!e.dead&&Math.abs(e.x-s.x)<(e.k==='e'?12:9)&&Math.abs(e.y-s.y)<8){s.dead=1;e.hp--;e.f=4;if(e.hp<=0)kill(e)}if(boss&&!s.dead&&Math.abs(boss.x-s.x)<18&&Math.abs(boss.y-s.y)<10){s.dead=1;boss.hp--;S.score+=1;if(tick%3===0)parts.push({x:s.x,y:s.y,vx:rnd(-.6,.6),vy:.5,r:1.6,l:10,c:'w'})}}
   for(const b of bul){b.x+=b.vx;b.y+=b.vy;if(b.x<-6||b.x>W+6||b.y<TOP-6||b.y>H+6)b.dead=1;else if(Math.hypot(b.x-p.x,b.y-p.y)<4.6&&!p.safe){ouch();break}}
-  for(const i of items){i.t++;i.y+=.6;i.x+=Math.sin(i.t*.06)*.5;if(Math.hypot(i.x-p.x,i.y-p.y)<14){i.dead=1;S.score+=50;sfx('flag');if(i.k==='heart'){S.lives=Math.min(6,S.lives+1);say('Ще одне серце')}else if(S.gun<3){S.gun++;say('More bubbles')}else{S.bombs=Math.min(5,S.bombs+1);say('Ще одна хвиля')}}if(i.y>H+10)i.dead=1}
+  for(const i of items){i.t++;i.y+=.6;i.x+=Math.sin(i.t*.06)*.5;if(Math.hypot(i.x-p.x,i.y-p.y)<14){i.dead=1;S.score+=50;sfx('flag');if(i.k==='heart'){S.lives=Math.min(6,S.lives+1);say('Ще одне серце')}else if(S.gun<3){S.gun++;say('Більше бульбашок')}else{S.bombs=Math.min(5,S.bombs+1);say('Ще одна хвиля')}}if(i.y>H+10)i.dead=1}
   for(const a of parts){a.x+=a.vx;a.y+=a.vy;a.l--}const live=a=>a.filter(x=>!x.dead&&!x.gone);foes=live(foes);mine=live(mine);bul=live(bul);items=live(items);parts=parts.filter(a=>a.l>0)},
  draw(){const st=o.rush?(rushN+2)%3:o.dodge?2:S.stage%3,C=[['#1c86b8','#176f9f','#125a86','#0d466c'],['#2a6f8f','#1f587a','#174464','#10324f'],['#1c2f66','#172654','#121d43','#0d1532']][st],t=S.t;
   C.forEach((c,i)=>rect(c,0,16+i*48,W,48));for(let i=0;i<4;i++){g.globalAlpha=.07;for(let y=0;y<150;y+=2)rect('w',20+i*60+y*.35+Math.sin(t*.008+i)*8,16+y,14+y*.05,2);g.globalAlpha=1}

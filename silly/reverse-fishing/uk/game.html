@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,indexifembedded">
+<link rel="canonical" href="https://eku279.github.io/silly/reverse-fishing/uk/">
+<title>Риболовля навпаки</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;700&family=Roboto+Slab:wght@700;800;900&display=swap">
+<style>
+:root{color-scheme:light;--ink:#07272f;--sea:#0d5561;--deep:#073440;--red:#d93a1c;--sky:#f9b99b;--pale:#e3f0ef}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.45 "Golos Text",Verdana,sans-serif;overflow:hidden;-webkit-text-size-adjust:100%}
+h1,h2,.big{font-family:Roboto Slab,Rockwell,Georgia,serif;font-weight:900;line-height:1.05;margin:0;letter-spacing:-.01em}
+p{margin:0}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block}
+button{font:700 17px/1.2 "Golos Text",Verdana,sans-serif;min-height:48px;padding:10px 18px;border-radius:10px;border:2px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+button.go{background:var(--red);border-color:var(--red);color:#fff}
+button:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px var(--ink)}
+button:active{transform:translateY(1px)}
+#hud{position:fixed;top:0;left:0;right:0;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:12px 16px}
+#hud>div{display:flex;gap:8px}
+#hud button{min-height:44px;padding:6px 14px;font-size:15px}
+#count{font-weight:700}
+#title{position:fixed;top:70px;left:16px;right:16px;text-align:center}
+#title h1{font-size:clamp(40px,7vw,72px)}
+#cap{position:fixed;top:66px;left:16px;right:16px;text-align:center;pointer-events:none}
+#cap .big{font-size:clamp(24px,3.6vw,40px)}
+#cap p{font-size:clamp(16px,1.6vw,19px);margin-top:4px;text-wrap:balance}
+#panel{position:fixed;left:12px;right:12px;bottom:12px;background:#fff;border-radius:16px;padding:14px 16px 16px;display:grid;gap:12px}
+#say{min-height:2.9em}
+#say b{display:block}
+.row{display:flex;gap:8px}.row .go{flex:1}
+.row button{min-height:60px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.three button{padding:8px 4px;font-size:16px}
+#act{touch-action:none}
+#act.still{background:var(--ink);border-color:var(--ink)}
+.meter{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-size:15px}
+.meter i{height:16px;border-radius:8px;background:var(--pale);display:block;overflow:hidden;box-shadow:inset 0 0 0 2px var(--ink)}
+.meter b{display:block;height:100%;width:0;background:var(--red)}
+[hidden]{display:none!important}
+#veil{position:fixed;inset:0;background:rgba(4,32,40,.72);overflow:auto;display:grid;padding:16px;place-items:center}
+.card{background:#fff;border-radius:18px;width:100%;max-width:560px;padding:16px;display:grid;gap:12px}
+.card h2{font-size:clamp(25px,4.6vw,34px)}
+.card svg{display:block;width:100%;height:auto;border-radius:8px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.nums div{background:var(--pale);border-radius:10px;padding:8px 10px;font-size:14px;line-height:1.25}
+.nums .big{display:block;font-size:24px}
+.quote{font-size:18px}
+.leaf{background:#ffe9df;border-radius:10px;padding:16px;display:grid;gap:10px}
+.leaf h3{margin:0;font:900 22px/1.1 Roboto Slab,Georgia,serif}
+.leaf ul{margin:0;padding-left:20px}
+#book{max-width:760px}
+#list{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+#list article{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;align-items:center;background:var(--pale);border-radius:10px;padding:8px;font-size:15px;line-height:1.3}
+#list b{display:block}
+.found{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:15px}
+.found s{text-decoration:none;opacity:.7}
+@media(min-width:760px){#title{top:44px}#panel{left:4vw;right:auto;width:440px;bottom:4vh}.card{padding:24px}}
+@media(max-height:620px){#title{top:58px}#cap{top:58px}#say{min-height:1.5em}}
+</style>
+</head>
+<body>
+<svg id="scene" aria-hidden="true" preserveAspectRatio="none"></svg>
+<div id="hud"><span id="count"></span><div><button id="bookBtn">Книга рекордів</button><button id="mute" aria-pressed="false">Звук увімкнено</button></div></div>
+<header id="title"><h1>Риболовля навпаки</h1></header>
+<div id="cap" hidden aria-live="polite"><div class="big" id="capName"></div><p id="capLine"></p></div>
+<section id="panel">
+  <p id="say">Ви йдете на прогулянку пірсом. Риби сьогодні вийшли. Вони взяли термоси.</p>
+  <div class="meter" id="meter" hidden><span id="mL"></span><i><b id="bar"></b></i><span id="mR"></span></div>
+  <div class="row"><button class="go" id="act">Почати прогулянку</button><button id="alt" hidden></button></div>
+</section>
+<div id="veil" hidden></div>
+<script>function plural_(n,f){f=f.split('|');n=Math.abs(+n);return n%1?f[3]||f[1]:n%10===1&&n%100!==11?f[0]:n%10>1&&n%10<5&&(n%100<11||n%100>14)?f[1]:f[2]}
+
+{
+const $=i=>document.getElementById(i), rnd=(a,b)=>a+Math.random()*(b-a), lerp=(a,b,t)=>a+(b-a)*t, clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches, INK='#07272f', RED='#d93a1c';
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const used={};
+const pick=(key,arr)=>{let u=used[key]||[];if(u.length>=arr.length)u=[];const free=arr.map((_,i)=>i).filter(i=>!u.includes(i)),i=free[Math.random()*free.length|0];used[key]=[...u,i];return arr[i]};
+
+/* ---------- the bait ---------- */
+const st=`stroke="${INK}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"`;
+const BAITS=[
+{n:'Бутерброд',k:.3,p:1,inc:'разом із бутербродом',w:['Його розрізано навскоси.','Хтось не забув про гірчицю.','Він нічий. Ви перевірили.'],s:`<path d="M-32 16L0-24 32 16Z" fill="#f4d08d" ${st}/><path d="M-32 16h64v7h-64z" fill="#8fbf4d" ${st}/><path d="M-32 23h64v7h-64z" fill="#f4d08d" ${st}/>`},
+{n:'Зарядка для телефона',k:.1,p:1.15,inc:'разом із зарядкою',w:['Саме та, що треба.','Кабель дістає до ліжка.','У вас одинадцять відсотків.'],s:`<rect x="-14" y="-24" width="28" height="30" rx="5" fill="#fff" ${st}/><path d="M-6-24v-8M6-24v-8" ${st}/><path d="M0 6c0 22-26 4-26 18s40 10 50 0" fill="none" ${st}/><rect x="20" y="16" width="12" height="9" fill="${RED}" ${st}/>`},
+{n:'Зручне крісло',k:0,p:1.3,inc:'крісло зважено окремо',w:['Поруч маленький столик, для чашки.','Ви на ногах від сніданку.','Ніхто не кинув на нього пальто.'],s:`<path d="M-24 6v-26q0-10 10-10h28q10 0 10 10v26z" fill="#e88a6c" ${st}/><path d="M-34 0q0-8 9-8t9 8v8h32v-8q0-8 9-8t9 8v24h-68z" fill="#d93a1c" ${st}/><path d="M-26 24v8M26 24v8" ${st}/>`},
+{n:'Місце для паркування',k:0,p:1.4,inc:'паркування оплачено',w:['Просто біля входу.','Ви без машини. Однаково хочеться.','Після шостої безкоштовно. Уже після шостої.'],s:`<path d="M-38 28L-22-6h44l16 34z" fill="#4a5a61" ${st}/><path d="M-27 28L-14-6M27 28L14-6" stroke="#fff" stroke-width="4"/><rect x="-11" y="-34" width="22" height="22" rx="4" fill="#2d63b8" ${st}/><path d="M-3-17v-12h5a3.500 3.500 0 0 1 0 7h-5" fill="none" stroke="#fff" stroke-width="3"/>`},
+{n:'Теплий рушник',k:.4,p:1,inc:'разом із рушником',w:['Щойно з батареї.','Ви ще не мокрі. Він думає наперед.','Він із тих, великих.'],s:`<rect x="-32" y="4" width="64" height="20" rx="9" fill="#fff" ${st}/><rect x="-30" y="-14" width="60" height="19" rx="9" fill="#f6a98c" ${st}/><path d="M-12-22q-5-6 0-11M2-22q-5-6 0-11M16-22q-5-6 0-11" fill="none" ${st}/>`},
+{n:'Ручка, яка пише',k:0,p:.8,inc:'разом із ручкою',w:['Пише з першого разу.','Має ковпачок, і він підходить.','Можна буде десь розписатися.'],s:`<g transform="rotate(38)"><rect x="-6" y="-32" width="12" height="46" rx="4" fill="#2d63b8" ${st}/><path d="M-6 14h12L0 28z" fill="#f4d08d" ${st}/><path d="M6-28h5v18" fill="none" ${st}/></g><path d="M-30 30q10-12 16 0t16 0" fill="none" stroke="#2d63b8" stroke-width="3"/>`},
+{n:'Скасована нарада',k:0,p:1.45,inc:'настрій помітно кращий',w:['Нового часу ніхто не запропонував.','Мало бути дев’яносто хвилин.','Усі мали по черзі розповідати про себе.'],s:`<rect x="-30" y="-24" width="60" height="52" rx="6" fill="#fff" ${st}/><path d="M-30-10h60" ${st}/><rect x="-30" y="-24" width="60" height="14" rx="6" fill="#2d63b8" ${st}/><path d="M-14-2L14 22M14-2L-14 22" stroke="${RED}" stroke-width="6" stroke-linecap="round"/>`},
+{n:'Ваша друга шкарпетка',k:.1,p:1,inc:'разом з обома шкарпетками',w:['Ви вже перестали шукати.','Весь цей час вона була чиста.','Далеко вона й не ходила.'],s:`<path d="M-14-32h26v32q0 6 8 10l10 6q8 8-2 14h-22q-12 0-16-10z" fill="#ffd9c7" ${st}/><path d="M-14-32h26v9h-26z" fill="${RED}" ${st}/><path d="M-14-10h26M-14 0h27" stroke="${RED}" stroke-width="4"/>`},
+{n:'Чай потрібної температури',k:.3,p:1.1,inc:'разом із чаєм',w:['Пити можна зараз. Не за хвилину. Зараз.','За все життя таке триває хвилини чотири.','Є блюдце. Усе серйозно.'],s:`<path d="M-24-12h44v18q0 18-22 18t-22-18z" fill="#fff" ${st}/><path d="M20-6q14-2 13 8t-15 9" fill="none" ${st}/><ellipse cx="-2" cy="-12" rx="22" ry="5" fill="#b5652f" ${st}/><path d="M-34 28h64" ${st}/><path d="M-8-22q-5-6 0-11M6-22q-5-6 0-11" fill="none" ${st}/>`},
+{n:'Повний сигнал',k:0,p:1.05,inc:'усі повідомлення надіслано',w:['Він є лише в цій точці.','Щойно надіслалося фото з вівторка.','Ви трохи витягуєте руку з телефоном, самі того не вирішивши.'],s:[0,1,2,3,4].map(i=>`<rect x="${-34+i*14}" y="${20-i*11}" width="10" height="${10+i*11}" rx="2" fill="${i>3?RED:'#2d63b8'}" ${st}/>`).join('')},
+{n:'Місце біля вікна',k:0,p:1.2,inc:'обличчям уперед',w:['За напрямком руху.','Поруч нікого, і ніхто не йде.','У комплекті поличка для ліктя.'],s:`<rect x="-34" y="-32" width="40" height="42" rx="8" fill="#bfe0e8" ${st}/><path d="M-34 2l14-12 10 8 8-5 8 9v8h-40z" fill="#5d9a57"/><path d="M10-20q18-4 18 10v16h-26v-6h12z" fill="#2d63b8" ${st}/><path d="M2 6h28v22H2z" fill="#2d63b8" ${st}/>`},
+{n:'Банка, уже відкрита',k:.5,p:.9,inc:'разом з огірочками',w:['Найважче хтось уже зробив.','Зможете казати, що її послабили ви.','Огірочки. Ті, маленькі.'],s:`<path d="M-20-10h40v36q0 6-6 6h-28q-6 0-6-6z" fill="#cfe6c4" ${st}/><path d="M-8 24V4M2 26V2M12 24V6" stroke="#5d9a57" stroke-width="7" stroke-linecap="round"/><g transform="rotate(-18)"><rect x="-22" y="-28" width="44" height="10" rx="3" fill="${RED}" ${st}/></g>`},
+{n:'Останнє печиво',k:.1,p:1.15,inc:'разом із печивом',w:['Усі вже сказали: ні-ні, беріть ви.','Воно шоколадне.','Якщо лишити, воно тільки розм’якне.'],s:`<ellipse cx="0" cy="20" rx="36" ry="9" fill="#fff" ${st}/><ellipse cx="0" cy="-2" rx="24" ry="20" fill="#d99a52" ${st}/><path d="M-22-8q22-22 44 0q-8 10-22 6t-22-6" fill="#5b3420"/><g fill="${INK}"><circle cx="-8" cy="8" r="2"/><circle cx="4" cy="11" r="2"/><circle cx="13" cy="5" r="2"/></g>`},
+{n:'Парасоля, яку ви не загубили',k:.6,p:.95,inc:'разом із парасолею',w:['Та сама, з автобуса.','Вона вам пробачила.','Відкривається з першого разу. І закривається теж.'],s:`<path d="M-36 0q4-30 36-30t36 30q-9-7-18 0q-9-7-18 0q-9-7-18 0q-9-7-18 0z" fill="#2d63b8" ${st}/><path d="M0-6v32q0 8 8 8t7-8" fill="none" ${st}/>`}
+];
+
+/* ---------- the anglers ---------- */
+const eye=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#fff" ${st}/><circle cx="${x-r*.3}" cy="${y}" r="${r*.45}" fill="${INK}"/>`;
+const sard=(x,y,t)=>`<g transform="translate(${x} ${y})"><path d="M-46 0Q-10-20 34-3L54-14Q48 0 54 14L34 3Q-10 20-46 0z" fill="#d3e2e8" ${st}/><path d="M-40-3Q-10-17 32-3Q0 0-40-3" fill="#6f93a8"/>${eye(-30,-2,5)}<path d="M-14-9l5 16-4 4-5-4z" fill="${t}"/></g>`;
+const FISH=[
+{id:'plaice',n:'Маргарита Камбала',short:'Маргарита',lim:150,pull:.15,style:'Терпляча. Рибалить тут сорок років.',
+ art:`<ellipse rx="72" ry="50" fill="#e0a455" ${st}/><path d="M66-10L96-30Q88 0 96 30L66 10z" fill="#c9813a" ${st}/><ellipse cx="4" rx="54" ry="34" fill="#efbd76"/><g fill="${RED}"><circle cx="8" cy="-18" r="5"/><circle cx="34" cy="2" r="5"/><circle cx="6" cy="16" r="5"/><circle cx="28" cy="-24" r="3.500"/><circle cx="30" cy="22" r="4"/></g>${eye(-38,-20,10)}${eye(-18,-28,10)}<path d="M-28-24q2-4 4 0" fill="none" ${st}/><path d="M-66 4q10 6 20 1" fill="none" ${st}/><path d="M-52-34q30-32 62-12q-30 4-62 12" fill="#fff" ${st}/>`,
+ land:['Ну от. Не треба здіймати галас.','Ходіть сюди, любі. Маю для вас діжку. Вона суха.'],
+ say:['Дрібнувато. Зате гарні барви.','Бачила я й кращі коліна, але не цього року.','Гарний, чистий екземпляр. Погляньте на лікті.','Хтось дуже багато сидів. Це видно по кільцях.','Моя мама впіймала таке саме. Теж відпустила.'],
+ big:'Не тягніться, любі. Я бачу, що ви тягнетеся. Однаково записала.',small:'Скрутилися калачиком. Розумію. Норми однаково немає.',
+ free:['Обережно, сходинка. Постарайтеся сюди більше не потрапляти.','Ну, рушайте. Попийте води.'],lost:['Що ж. Мабуть, поспішали.','Зірвалося. Худі завжди так.'],no:['Сьогодні не голодні. Почекаю. У мене термос.','Хоч подивилися. На один ранок досить.']},
+{id:'pike',n:'Антон Щука',short:'Антон',lim:160,pull:.23,style:'Любить змагатися. Має все спорядження, яке існує.',
+ art:`<path d="M-104 2Q-70-20-30-24Q30-32 70-8L98-28Q90 0 98 28L70 10Q20 30-30 22Q-60 18-104 12Q-84 8-60 8z" fill="#b4bd4c" ${st}/><path d="M-100 11Q-60 18-30 22Q20 30 68 10Q10 10-60 9z" fill="#eef0c0"/><path d="M-28-24Q10-30 34-22L32 22Q0 28-28 22z" fill="#d9c7a0" ${st}/><path d="M-20-8h16v12h-16zM8-8h16v12H8zM-20 8h16v9h-16zM8 8h16v9H8z" fill="#c2ab7c" ${st}/>${eye(-54,-9,8)}<path d="M-78-14Q-60-36-32-26l-2 8q-20-4-44 4z" fill="${RED}" ${st}/><path d="M-92 5l4 4 4-4 4 4 4-4 4 4 4-4" fill="none" stroke="#fff" stroke-width="2.500"/>`,
+ land:['Є! Хтось, запишіть час.','Як за підручником. Хтось бачив? Ніхто не бачив.'],
+ say:['Два метри. Легко два метри. Рулетка бреше.','Більше, ніж у Маргарити. Запишіть, що більше, ніж у Маргарити.','Не рухайтеся. Мій бік має бути кращий, та й ваш, мабуть, теж.','Карбонова волосінь, м’яка кліпса, одинадцять режимів. Шансів у вас не було.','Пристойний екземпляр. Минулого тижня був такий, що на нього треба двох мене.'],
+ big:'Оце довжина. Замовлю рамку. Стіну я вже вибрав.',small:'Ні. Ні-ні. Розкрутіться. Таке людям не покажеш.',
+ free:['Пливіть. Ростіть. Повертайтеся навесні.','Я всіх відпускаю. Головне — спорт. І ще фотографії.'],lost:['Воно було величезне. Доведеться повірити мені на слово.','Волосінь підвела. Напишу виробникові.'],no:['Не та наживка. Маю ще сорок одну.','Це освітлення. Це не я. Це освітлення.']},
+{id:'puffer',n:'Пім Фугу',short:'Пім',lim:145,pull:.12,style:'Перший сезон. Надувається, щойно щось стається.',
+ art:`<path d="M52-12L88-32Q80 0 88 30L52 12z" fill="#e0a92c" ${st}/>${[...Array(14)].map((_,i)=>{const a=i*.4488;return`<path d="M${Math.cos(a)*54} ${Math.sin(a)*50}L${Math.cos(a+.1)*66} ${Math.sin(a+.1)*62}L${Math.cos(a+.2)*54} ${Math.sin(a+.2)*50}" fill="#f7cf4e" ${st}/>`}).join('')}<ellipse rx="56" ry="52" fill="#f7cf4e" ${st}/><path d="M-53 14Q0 40 53 14Q40 51 0 51T-53 14" fill="#fff"/><g fill="#d08f1f"><circle cx="16" cy="-20" r="5"/><circle cx="32" cy="-4" r="4"/><circle cx="6" cy="-4" r="4"/></g>${eye(-34,-8,13)}${eye(-6,-14,11)}<ellipse cx="-40" cy="17" rx="7" ry="6" fill="${INK}"/><path d="M-44-34L-28-66h46l18 28q-40-12-80-4z" fill="#ee8fa0" ${st}/>`,
+ land:['Клюнуло. Клюнуло. Що робити.','Вітаю. Вибачте. Вітаю. Це в мене вперше.'],
+ say:['А черевиків має бути два? Добре. Це добре.','Зараз подзвоню сестрі. Нікуди не йдіть. Тобто йдіть, але потім.','Воно тепле. Ніхто не казав мені, що вони теплі.','Я читав, що треба підтримувати голову. Я підтримую голову.','Воно на мене глянуло. Глянуло ж? Ми глянули одне на одного.'],
+ big:'Воно подовшало. Я відвернувся, а воно подовшало. Улітку це нормально?',small:'Воно згорнулося в кульку! Я теж так роблю! У нас стільки спільного!',
+ free:['Бувайте. Бувайте. Я махаю. Оце я махаю.','Ідіть. Ви живете там, нагорі. То ваша частина.'],lost:['Нічого. Я тут більше заради свіжої води.','Воно помахало. Здається, помахало. А може, просто втримувало рівновагу.'],no:['Нічого страшного! Зовсім нічого страшного!','Воно дуже ввічливо сказало «ні». Я зрозумів з ходи.']},
+{id:'sturgeon',n:'Доктор Ільза Осетер',short:'Доктор Осетер',lim:155,pull:.17,style:'Дозвіл на дослідження. Планшетка. Багаторічна робота.',
+ art:`<path d="M-108 14Q-84 0-56-16Q-10-36 46-14L70-10L102-40Q96-8 90 0L98 22L68 8Q20 28-40 24Q-70 22-108 14z" fill="#9698c4" ${st}/><path d="M-100 14Q-40 22 66 7Q20 26-40 23Q-70 21-100 14" fill="#e6e6f4"/><path d="M-40-22l8-10 8 6 8-9 8 7 8-8 8 8 8-6 8 10 8-3 6 8" fill="#7577a8" ${st}/><path d="M-88 15v14M-80 17v14M-72 18v13" ${st}/>${eye(-56,-3,7)}<path d="M-64-5a9 9 0 1 0 18 0a9 9 0 1 0-18 0M-46-6l16-4" fill="none" ${st}/><path d="M-28-24L-4-30L18 24L-30 24z" fill="#fff" ${st}/><path d="M-16-26l2 48" ${st}/>`,
+ land:['Об’єкт утримано. Пульс підвищений. Здебільшого мій.','Дякую за участь. Вас не питали. Дякую.'],
+ say:['Дорослий екземпляр. Лагідна вдача. Повні кишені чеків.','Гадаю, кілька разів за ніч мігрує до холодильника.','Пальто в доброму стані. Пальто знімається. Захопливо.','Знаєте, ми досі не розуміємо, навіщо ви робите майже все, що робите.','Об’єкт каже, що «просто дивився». Вони всі так кажуть.'],
+ big:'Об’єкт витягнувся. Поправку на марнославство внесу в додатку.',small:'Захисна поза. Класика. Поставлю пунктир і знак питання.',
+ free:['Відпущено на місці вилову, обличчям у правильний бік.','Поверніться, будь ласка, до звичної поведінки. Якщо це вона й була, продовжуйте.'],lost:['Точку даних втрачено. Намалюю її з пам’яті.','Втеча. Це теж результат.'],no:['Об’єкт відмовився. Занотовано. Підкреслено.','Незвична стриманість. Дослід доведеться повторити.']},
+{id:'sardines',n:'Сардини',short:'Сардини',lim:158,pull:.19,style:'Комітет із чотирьох осіб. Кожне рішення заносять до протоколу.',
+ art:sard(8,-39,'#2d63b8')+sard(-10,-13,RED)+sard(10,13,'#2d63b8')+sard(-8,39,'#d08f1f'),
+ land:['Перше питання: ми когось упіймали. Підтримано.','Комітет вітає вас у діжці.'],
+ say:['Стан: прийнятний. Троє «за», одна дивилася на човен.','Гарна форма. Ухвалили сказати це один раз і йти далі.','Голова питає, чи воно щось робить. На вигляд нічого.','На нашу думку, ви просторі. Від нас це висока похвала.','Різне? Є капелюх. Капелюх узято до уваги.'],
+ big:'Пропозицію повірити в цей вимір ухвалено, з невеликою перевагою.',small:'Воно саме себе запакувало. Ми всі зворушені. Норми однаково немає.',
+ free:['Винесено одноголосно. Винесено й буквально.','Засідання закрито. Просимо повернутися на верхній рівень.'],lost:['Комітет шкодує. Комітет створить менший комітет.','Пішло під час голосування.'],no:['З пірса відповіді немає. Так і запишемо в протокол.','Робимо перерву. За десять хвилин спробуємо точнісінько те саме.']}
+];
+
+/* ---------- endings ---------- */
+const ENDS={
+ leaflet:{t:'Менше за норму',x:'Вас повернули на пірс, і не раз, через розмір. Ніхто не сказав лихого слова. Вам дали листівку.'},
+ clean:{t:'Не клює',x:'Ви пройшли весь пірс і нічого з цього не захотіли. Наприкінці є поручень і табличка, що це кінець. Унизу п’ять риб мовчки збирають речі. Одна каже, що вас, мабуть, там і не було.'},
+ away:{t:'Екземпляр, який зірвався',x:'Вас так і не витягли. До вечора у вас буде два метри десять. До п’ятниці ви протягнете Антона аж до маяка. Нічого з цим не вдієте.'},
+ set:{t:'Повна колекція',x:'Вас упіймали всі п’ять рибалок. Вони порівняли фотографії й побачили, що це та сама людина. Коротка мовчанка, а потім грамота.'},
+ record:{t:'Екземпляр сезону',x:'Ви найдовша людина, яку витягли з цього пірса, відколи ведуть записи, а ведуть їх з обіду. Табличка вже виготовляється. Її прикріплять знизу, де ви її не побачите.'},
+ regular:{t:'Місцева знаменитість',x:'Одна й та сама риба впіймала вас двічі. Тепер ви вважаєтеся місцевими. Вам дали ім’я, і його вживають, коли ви проходите над головою. Воно означає «знову оце».'},
+ fair:{t:'Пристойна риболовля',x:'Вас упіймали, похвалили в межах розумного й повернули. Риба вдома сказала, що добре вже просто вибратися з дому. Ви комусь іншому сказали те саме про той самий день.'}
+};
+const endFor=()=>{
+ const L=S.catches,f={};L.forEach(c=>f[c.f]=(f[c.f]||0)+1);
+ if(!L.length)return S.escapes?'away':'clean';
+ if(L.filter(c=>c.under).length>1)return'leaflet';
+ if(Object.keys(f).length===5)return'set';
+ if(L.filter(c=>c.pose==='stretch').length>1&&Math.max(...L.map(c=>c.len))>=180)return'record';
+ if(Math.max(...Object.values(f))>1)return'regular';
+ return'fair'};
+
+/* ---------- storage ---------- */
+let saved={book:[],ends:[]};
+try{const j=JSON.parse(localStorage.getItem('reverse-fishing')||'null');if(j&&Array.isArray(j.book)&&Array.isArray(j.ends))saved={book:j.book.filter(c=>c&&FISH[c.f]&&BAITS[c.b]&&isFinite(c.len)&&isFinite(c.kg)),ends:j.ends.filter(e=>ENDS[e])}}catch(e){}
+const store=()=>{saved.book=saved.book.slice(-60);try{localStorage.setItem('reverse-fishing',JSON.stringify(saved))}catch(e){}};
+
+/* ---------- sound ---------- */
+let ac=null,muted=false;
+const snd=(type,f0,f1,d,v=.08,when=0)=>{if(muted||!ac)return;try{const t=ac.currentTime+when,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t+d);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.02)}catch(e){}};
+const wake=()=>{try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume()}catch(e){}};
+const SFX={plop:()=>snd('sine',520,130,.18,.14),click:()=>snd('square',1500,900,.02,.025),tug:()=>snd('triangle',190,120,.09,.12),step:()=>snd('triangle',120,70,.06,.06),shut:()=>{snd('square',2200,700,.03,.05);snd('square',1300,500,.05,.05,.09)},bell:()=>{snd('sine',880,870,.7,.09);snd('sine',1320,1310,.5,.04)},end:()=>[392,494,587,784].forEach((f,i)=>snd('sine',f,f,.6,.07,i*.16))};
+
+/* ---------- people ---------- */
+const leg=(id,c)=>`<g ${id?`id="${id}"`:''}><path d="M-6-44h12l-1 38h-10z" fill="${c}" ${st}/><path d="M-7-7h12q8 1 9 7h-21z" fill="#5b3420" ${st}/></g>`;
+const person=(ids)=>`${leg(ids&&'lb','#1d4a57')}${leg(ids&&'lf','#2a6272')}<path d="M-15-82q15-8 27 0l5 46h-36z" fill="${RED}" ${st}/><path d="M2-84L4-38" stroke="${INK}" stroke-width="2"/><g ${ids?'id="arm"':''}><path d="M-3-78q8 0 8 8v22h-10v-22" fill="#b92d13" ${st}/><circle cx="0" cy="-45" r="5" fill="#f3c6a5" ${st}/></g><circle cx="1" cy="-96" r="13" fill="#f3c6a5" ${st}/><path d="M13-97l5 4-5 2" fill="#f3c6a5" ${st}/><circle cx="7" cy="-98" r="1.900" fill="${INK}"/><path d="M5-89h6" ${st}/><path d="M-13-99q0-17 14-17t13 16z" fill="#2d63b8" ${st}/><circle cx="1" cy="-119" r="5" fill="#fff" ${st}/><path d="M-13-85h25v7h-25z" fill="#ffe08a" ${st}/>`;
+const ball=`<g><circle r="27" cy="-27" fill="${RED}" ${st}/><path d="M4-14q24-14 25 4t-26 10z" fill="#2a6272" ${st}/><path d="M24 0h14q-1-10-12-9z" fill="#5b3420" ${st}/><circle cx="17" cy="-46" r="13" fill="#f3c6a5" ${st}/><path d="M18-47q3 3 6 0M22-40h5" fill="none" ${st}/><path d="M4-50q2-16 15-14t12 13z" fill="#2d63b8" ${st}/><path d="M-6-34q14 14 32 12" fill="none" stroke="#b92d13" stroke-width="11" stroke-linecap="round"/></g>`;
+const lying=(pose)=>pose==='curl'?`<g transform="translate(0 6)">${ball}</g>`:`<g transform="translate(${pose==='stretch'?72:62} 6) scale(${pose==='stretch'?1.16:1} 1) rotate(-90)">${person()}</g>`;
+const FIN=(x,y,c,r=0)=>`<path transform="translate(${x} ${y}) rotate(${r})" d="M-11 16q-7-26 8-32q17 5 14 32z" fill="${c}" ${st}/>`;
+const ROD=`<path d="M-24 22L-92-62" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><path d="M-24 22L-92-62" stroke="#f4d08d" stroke-width="3.500" stroke-linecap="round"/>`;
+const FC={plaice:'#c9813a',pike:'#8f9a34',puffer:'#e0a92c',sturgeon:'#7577a8',sardines:'#6f93a8'};
+const photo=(f,b,pose)=>{const F=FISH[f],c=FC[F.id];return`<svg viewBox="0 0 400 236" role="img" aria-label="Фотографія: ${F.n} тримає вас на плавцях"><rect width="400" height="236" fill="#f9b99b"/><circle cx="332" cy="52" r="26" fill="#ffe9c9"/><path d="M0 104q70-40 150-12t250-20v60H0z" fill="#d98a78"/><rect y="122" width="400" height="114" fill="#0d5561"/><path d="M0 122q20-8 40 0t40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0 40 0v10H0z" fill="#3f8d95"/><g transform="translate(206 104) scale(${F.id==='puffer'?1.4:1.55})">${F.art}</g><g transform="translate(200 172) scale(1.45)">${lying(pose)}</g>${pose==='curl'?FIN(160,184,c,18)+FIN(240,184,c,-18):FIN(140,194,c,8)+FIN(262,194,c,-8)}<g transform="translate(52 190) scale(.72)">${BAITS[b].s}</g></svg>`};
+const board=(pose)=>`<svg viewBox="0 0 400 130" role="img" aria-label="Ви на мірній дошці"><rect width="400" height="130" fill="#0d5561"/><rect x="24" y="82" width="352" height="34" rx="5" fill="#f4d08d" ${st}/>${[...Array(23)].map((_,i)=>`<path d="M${36+i*15} 82v${i%5?9:17}" stroke="${INK}" stroke-width="2"/>`).join('')}<rect x="24" y="52" width="10" height="64" fill="#c9813a" ${st}/><g transform="translate(${pose==='curl'?78:pose==='flat'?132:148} ${pose==='curl'?76:68}) scale(${pose==='curl'?'1.15':'1.55 1.2'})">${lying(pose)}</g></svg>`;
+
+/* ---------- scene ---------- */
+const svg=$('scene');let W=400,H=720,oy=0,fs=1;
+const DECK=268,SEA=346;
+svg.innerHTML=`<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f59f83"/><stop offset="1" stop-color="#ffdcb8"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1c7480"/><stop offset=".45" stop-color="#0d5561"/><stop offset="1" stop-color="#062d38"/></linearGradient>
+<pattern id="pl" width="44" height="22" patternUnits="userSpaceOnUse"><rect width="44" height="22" fill="#c77c52"/><path d="M0 0v22" stroke="#7d432a" stroke-width="3"/><rect width="44" height="5" fill="#e6a274"/></pattern></defs>
+<g id="world"><rect x="0" y="-400" width="3000" height="760" fill="url(#g1)"/><circle id="sun" cy="196" r="46" fill="#fff0d2"/>
+<g id="far"></g><rect y="${SEA-46}" width="3000" height="60" fill="#5aa3a6"/><rect y="${SEA-46}" width="3000" height="5" fill="#a9d3cd"/><g id="mid"></g><g id="pback"></g>
+<rect y="${SEA}" width="3000" height="1100" fill="url(#g2)"/><path id="ray" fill="#3f8d95" opacity=".28"/><g id="floor"></g><g id="psub" opacity=".6"></g>
+<g id="bub" fill="none" stroke="#bfe6e4" stroke-width="2"></g><g id="fish"></g>
+<g id="rail"></g><g id="pier"></g><path id="wave" fill="#3f8d95"/>
+<path id="ln2" fill="none" stroke="#fff" stroke-width="2.5"/>
+<g id="tub"><path d="M-58-22h116l-10 34q-48 10-96 0z" fill="#fff" ${st}/><path d="M-58-22h116l-3 9h-110z" fill="${RED}" ${st}/></g>
+<g id="bait"></g><g id="me"><g id="stand">${person(1)}</g><g id="lasso"><ellipse cy="-54" rx="23" ry="6" fill="none" stroke="#fff" stroke-width="5"/><ellipse cy="-54" rx="23" ry="6" fill="none" stroke="${INK}" stroke-width="1.500"/><rect x="-8" y="-62" width="16" height="14" rx="6" fill="#ee8fa0" ${st}/></g></g>
+<path id="tubf" d="M-57-13h114l-8 25q-49 10-98 0z" fill="#fff" ${st}/></g>`;
+const T=(id,t)=>$(id).setAttribute('transform',t);
+const layout=()=>{const w=innerWidth||390,h=innerHeight||700,ar=w/h;W=Math.max(370,720*ar);H=W/ar;oy=(H-720)*.3;fs=W>700?1.5:.86;
+ svg.setAttribute('viewBox',`0 0 ${W} ${H}`);T('world',`translate(0 ${oy})`);$('sun').setAttribute('cx',W*.8);
+ let s='';for(let x=-200;x<W+900;x+=620)s+=`<path d="M${x} ${SEA-44}q60-60 150-52t130 20q70-30 130-10t90 42z" fill="#dc8c79"/><path d="M${x+178} ${SEA-92}v-46h16v46z" fill="#fff"/><path d="M${x+178} ${SEA-124}h16v12h-16z" fill="${RED}"/><path d="M${x+175} ${SEA-138}l11-13 11 13z" fill="#5a3340"/>`;$('far').innerHTML=s;
+ s='';for(let x=-200;x<W+900;x+=430)s+=`<path d="M${x} ${SEA-30}h54l-8 13h-38z" fill="#fff"/><path d="M${x+26} ${SEA-33}v-46q26 22 26 44z" fill="#ffe08a"/>`;$('mid').innerHTML=s;
+ s='';let u='',r='',p='';for(let x=-352;x<W+400;x+=176){s+=`<path d="M${x} ${DECK+14}h17v${SEA-DECK}h-17z" fill="#8a4c31"/><path d="M${x+17} ${DECK+30}l159 40v9l-159-40z" fill="#8a4c31"/>`;u+=`<path d="M${x} ${SEA}h17v620h-17z" fill="#093e4a"/><path d="M${x-2} ${SEA+16}q10 7 21 0v26q-12 8-21 0z" fill="#3f8d95"/>`}
+ for(let x=-352;x<W+400;x+=88)r+=`<path d="M${x} ${DECK-58}h8v58h-8z" fill="#fff"/>`;
+ r+=`<path d="M-400 ${DECK-62}h${W+1000}v8H-400zM-400 ${DECK-34}h${W+1000}v4H-400z" fill="#fff"/>`;
+ $('pback').innerHTML=s;$('psub').innerHTML=u;$('rail').innerHTML=r;
+ $('pier').innerHTML=`<rect x="-440" y="${DECK}" width="${W+1000}" height="22" fill="url(#pl)"/><rect x="-440" y="${DECK+22}" width="${W+1000}" height="7" fill="#7d432a"/>`;
+ let w1=`M-80 ${SEA+7}`;for(let x=-80;x<W+160;x+=40)w1+='q10-9 20 0t20 0';$('wave').setAttribute('d',w1+`v5H-80z`);
+ $('ray').setAttribute('d',[.12,.38,.72].map(k=>`M${W*k} ${SEA}h70l-120 520h-150z`).join(''));
+ const fy=Math.max(660,H-oy-46);s=`<path d="M0 ${fy}q${W*.25}-30 ${W*.5}-6t${W*.5}-8v400H0z" fill="#0a4350"/>`;
+ for(let i=0;i<W/58;i++){const x=(i*58+17*(i%3)),h2=40+(i*37%60);s+=`<path d="M${x} ${fy+10}q-14-${h2*.5} 0-${h2}q12 ${h2*.5} 6 ${h2}z" fill="${i%2?'#0f6a5e':'#127a80'}"/>`}
+ $('floor').innerHTML=s};
+addEventListener('resize',layout);layout();
+const bubs=[...Array(9)].map(()=>({x:Math.random(),y:Math.random(),r:rnd(2,6)}));
+$('bub').innerHTML=bubs.map(b=>`<circle r="${b.r}"/>`).join('');const bubE=[...$('bub').children];
+
+/* ---------- state ---------- */
+const S={mode:'title',cam:0,t:0,step:0,i:0,order:[],hold:false,tempt:0,pass:0,catches:[],escapes:0,said:0,fishY:1,px:0,py:0,rot:0,bx:0,by:0};
+const N=7,ui=(o)=>{if('say'in o){$('say').textContent='';if(o.who){const b=document.createElement('b');b.textContent=o.who;$('say').append(b)}$('say').append(o.say)}
+ if('act'in o){$('act').hidden=!o.act;$('act').textContent=o.act||'';$('act').classList.toggle('still',!!o.still)}
+ if('alt'in o){$('alt').hidden=!o.alt;$('alt').textContent=o.alt||''}
+ if('m'in o){$('meter').hidden=!o.m;if(o.m){$('mL').textContent=o.m[0];$('mR').textContent=o.m[1]||''}}
+ if('cap'in o){$('cap').hidden=!o.cap;if(o.cap){$('capName').textContent=o.cap[0];$('capLine').textContent=o.cap[1]}}};
+const cur=()=>({F:FISH[S.order[S.i].f],B:BAITS[S.order[S.i].b],...S.order[S.i]});
+const begin=()=>{const f=shuffle([0,1,2,3,4]),b=shuffle(BAITS.map((_,i)=>i));f.push(...shuffle(f).slice(0,2));if(f[5]===f[4])[f[5],f[6]]=[f[6],f[5]];
+ Object.assign(S,{order:f.map((x,i)=>({f:x,b:b[i]})),i:0,catches:[],escapes:0,resisted:0,taught:0,taughtW:0});$('title').hidden=true;$('veil').hidden=true;approach()};
+const setMode=m=>{S.mode=m;S.t=0;S.hold=false};
+const approach=()=>{if(S.i>=N)return finish();const c=cur();setMode('approach');$('fish').innerHTML=ROD+c.F.art+FIN(-34,26,FC[c.F.id],-60);
+ $('bait').innerHTML=c.B.s;$('count').textContent=`Волосінь ${S.i+1} з ${N}`;
+ ui({who:c.F.n,say:c.F.style,act:'',alt:'',m:null,cap:null});SFX.plop()};
+const tempting=()=>{const c=cur();setMode('tempt');S.pass=0;S.tempt=.08+Math.min(.25,S.resisted*.04);S.tw=rnd(1,1.7);S.ph='';S.whis=0;
+ ui({say:S.taught?'Проходьте повз. Якщо волосінь смикнеться, завмріть.':'Щоб пройти повз, тримайте червону кнопку. Коли риба смикне волосінь, відпустіть і завмріть.',act:'Тримайте, щоб іти',alt:'Піддатися',m:['Цікавість'],cap:[c.B.n,c.B.w[0]]});S.taught=1};
+const giveIn=()=>{const c=cur();setMode('grab');ui({who:c.F.short,say:pick('land'+c.F.id,c.F.land),act:'',alt:'',m:null,cap:[c.B.n,'За ваше пальто чіпляється м’яка кліпса. Зроблено доволі якісно.']});SFX.bell()};
+const reel=()=>{const c=cur();setMode('reel');S.v=.42;S.tl=10;S.ck=0;ui({say:S.taughtW?'Борсайтеся або обм’якніть. Поважають і те, і те.':'Швидко тисніть, щоб виборсатися назад на пірс. Або обм’якніть, і вас витягнуть. Соромитися нема чого.',act:'Борсатися',alt:'Обм’якнути',m:['Риба','Пірс'],cap:['Вас підтягують','Легенько. На вас чекає суха діжка.']});S.taughtW=1};
+const escaped=()=>{const c=cur();S.escapes++;setMode('free');S.y0=S.py;SFX.end();ui({who:c.F.short,say:pick('lost'+c.F.id,c.F.lost),act:'',alt:'',m:null,cap:['Ви втекли','Кліпса відпустила. Її так зроблено.']})};
+const landed=()=>{const c=cur();setMode('landed');SFX.plop();ui({say:'Вас витягли.',act:'',alt:'',m:null,cap:null})};
+const show=h=>{$('veil').innerHTML=h;$('veil').hidden=false;$('veil').scrollTop=0;const b=$('veil').querySelector('button');if(b)b.focus({preventScroll:true})};
+const measure=()=>{const c=cur();setMode('measure');
+ show(`<div class="card"><h2>${c.F.n} хоче вас поміряти</h2><div id="bd">${board('flat')}</div><p class="quote">Норма тут ${c.F.lim} см. Як ляжете?</p><div class="three"><button data-p="flat">Рівно</button><button data-p="stretch">Витягтися</button><button data-p="curl">Калачиком</button></div></div>`);
+ $('veil').querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{$('veil').querySelectorAll('button').forEach(x=>x.disabled=true);$('bd').innerHTML=board(b.dataset.p);SFX.click();setTimeout(()=>snap(b.dataset.p),850/speed)})};
+const snap=pose=>{const c=cur();SFX.shut();S.fed=S.catches.reduce((a,x)=>a+BAITS[x.b].k,0)+c.B.k;
+ const len=Math.round(pose==='flat'?rnd(168,174):pose==='stretch'?rnd(180,189):rnd(84,118)),kg=+(70+S.fed+rnd(-.2,.2)).toFixed(1),under=len<c.F.lim;
+ const line=pose==='flat'?pick('say'+c.F.id,c.F.say):pose==='stretch'?c.F.big:c.F.small,e={f:c.f,b:c.b,pose,len,kg,under,line};
+ S.catches.push(e);saved.book.push(e);store();setMode('photo');
+ show(`<div class="card">${photo(c.f,c.b,pose)}<div class="nums"><div><span class="big">${len} см</span>${under?'Менше за норму':pose==='stretch'?'Заявлено':'Відповідає нормі'}</div><div><span class="big">${kg.toFixed(1)} кг</span>${c.B.inc}</div><div><span class="big">№ ${saved.book.length}</span>У книзі рекордів</div></div><p class="quote"><b>${c.F.short}:</b> ${line}</p><button class="go" id="back">Назад на пірс</button></div>`);
+ $('back').onclick=()=>{$('veil').hidden=true;setMode('return');SFX.plop();ui({who:c.F.short,say:pick('free'+c.F.id,c.F.free),act:'',alt:'',m:null,cap:null})}};
+const next=()=>{S.i++;approach()};
+const endPic=k=>{const L=S.catches,last=L[L.length-1];if(last)return photo(last.f,last.b,last.pose);
+ return`<svg viewBox="0 0 400 200" role="img" aria-label="Кінець пірса"><rect width="400" height="200" fill="#f9b99b"/><circle cx="300" cy="70" r="30" fill="#fff0d2"/><rect y="112" width="400" height="88" fill="#0d5561"/><path d="M0 116h236v14H0z" fill="#c77c52" ${st}/><path d="M40 130h12v70H40zM190 130h12v70h-12z" fill="#8a4c31"/><path d="M226 70h7v46h-7z" fill="#fff" ${st}/><g transform="translate(150 116) scale(.72)">${person()}</g><g transform="translate(320 160) scale(.42)">${FISH[k==='away'?1:0].art}</g><rect x="176" y="56" width="50" height="26" rx="3" fill="#fff" ${st}/><text x="201" y="74" text-anchor="middle" font-size="14" font-family="Verdana" fill="${INK}">Кінець</text><path d="M200 82v34" ${st}/></svg>`};
+const LEAF=`<div class="leaf"><h3>Отже, ви менші за норму</h3><p>Короткий порадник для повернених осіб</p><ul><li>Це не вирок. Це рулетка.</li><li>Більшість людей досягає повної довжини, коли встає.</li><li>Вас можуть упіймати знову. Будь ласка, вдайте здивування, для них це багато важить.</li><li>Не чекайте біля поручня. Ми про вас не забудемо. Ми просто будемо зайняті.</li><li>Бережіть листівку від води. Нам не вдалося.</li></ul></div>`;
+const finish=()=>{const k=endFor(),E=ENDS[k],n=S.catches.length,first=!saved.ends.includes(k);if(first)saved.ends.push(k);store();setMode('end');S.end=k;SFX.end();$('count').textContent='';
+ const best=n?Math.max(...S.catches.map(c=>c.len))+' см':'Немає';ui({say:'Кінець пірса.',act:'',alt:'',m:null,cap:null});
+ show(`<div class="card"><h2>${E.t}</h2>${k==='leaflet'?LEAF:endPic(k)}<p>${E.x}</p><div class="nums"><div><span class="big">${n}</span>Витягли разів</div><div><span class="big">${S.escapes}</span>Зірвалися разів</div><div><span class="big">${best}</span>Найбільша довжина</div></div><p>${first?'Новий фінал. ':''}Фіналів знайдено: ${saved.ends.length} з 7.</p><div class="row"><button class="go" id="again">Пройтися ще раз</button><button id="eb">Книга рекордів</button></div></div>`);
+ $('again').onclick=begin;$('eb').onclick=()=>openBook()};
+let under=null;
+const openBook=()=>{if($('book'))return;under=$('veil').hidden?null:[...$('veil').childNodes];S.pause=true;S.hold=false;
+ const L=[...saved.book].reverse();
+ const d=document.createElement('div');d.innerHTML=`<div class="card" id="book"><h2>Книга рекордів Підпірсового товариства рибалок</h2>${L.length?`<p>${saved.book.length} ${plural_(saved.book.length,'улов|улови|уловів')}. Усіх відпущено.</p><div id="list">${L.map(c=>`<article>${photo(c.f,c.b,c.pose)}<div><b>${FISH[c.f].n}</b>${c.len} см, ${(+c.kg).toFixed(1)} кг<br>Наживка: ${BAITS[c.b].n.toLowerCase()}${c.under?'<br>Менше за норму':''}</div></article>`).join('')}</div>`:'<p>Уловів ще немає. Першу сторінку охайно розлінували олівцем, і всі тепер на неї дивляться.</p>'}<b>Знайдені фінали</b><p class="found">${Object.keys(ENDS).map(k=>saved.ends.includes(k)?`<span>${ENDS[k].t}</span>`:'<s>Ще не знайдено</s>').join('')}</p><button class="go" id="close">Закрити книгу</button></div>`;
+ $('veil').replaceChildren(d.firstChild);$('veil').hidden=false;$('veil').scrollTop=0;$('close').focus({preventScroll:true});
+ $('close').onclick=()=>{S.pause=false;if(under){$('veil').replaceChildren(...under)}else{$('veil').replaceChildren();$('veil').hidden=true}}};
+
+/* ---------- controls ---------- */
+const act=$('act');
+const press=()=>{if(S.pause)return;wake();if(S.mode==='tempt')S.hold=true;else if(S.mode==='reel'){S.v+=.05;S.kick=1;SFX.tug()}};
+act.addEventListener('pointerdown',e=>{if(e.button)return;press();try{act.setPointerCapture(e.pointerId)}catch(_){}});
+for(const x of['pointerup','pointercancel','lostpointercapture'])act.addEventListener(x,()=>S.hold=false);
+addEventListener('blur',()=>S.hold=false);act.addEventListener('contextmenu',e=>e.preventDefault());
+act.addEventListener('click',()=>{if(S.mode==='title'&&!S.pause){wake();begin()}});
+$('alt').onclick=()=>{if(S.pause)return;wake();if(S.mode==='tempt')giveIn();else if(S.mode==='reel')landed()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&$('close'))return $('close').click();if((e.key===' '||e.key==='Enter')&&(S.mode==='tempt'||S.mode==='reel')&&!S.pause){const a=document.activeElement;if(a&&a.tagName==='BUTTON'&&a!==act)return;e.preventDefault();if(!e.repeat)press()}});
+addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')S.hold=false});
+$('bookBtn').onclick=openBook;
+$('mute').onclick=()=>{wake();muted=!muted;$('mute').textContent=muted?'Вимкнути звук':'Звук увімкнено';$('mute').setAttribute('aria-pressed',muted)};
+
+/* ---------- loop ---------- */
+let speed=1,last=0,clock=0;
+const ease=t=>t<.5?2*t*t:1-((2-2*t)**2)/2;
+const tick=dt=>{
+ S.t+=dt;const c=S.order.length&&S.i<N?cur():null,PX=W>700?W*.42:W*.3;let walk=0,want=0,jig=0;
+ S.px=PX;S.py=DECK;S.rot=0;S.lasso=0;S.showB=1;S.tub=0;
+ const far=W*(W>700?.6:.72);
+ if(S.mode==='title'){walk=.55;S.showB=0;S.fishK=1}
+ else if(S.mode==='approach'){walk=1;const k=ease(clamp(S.t/1.5));S.fishK=k;S.bx=far+40;S.by=lerp(SEA+70,DECK-70,ease(clamp((S.t-.7)/1)));if(S.t>2)tempting()}
+ else if(S.mode==='tempt'){
+  S.tw-=dt;if(S.tw<0){if(S.ph===''){S.ph='warn';S.tw=.42;SFX.click()}else if(S.ph==='warn'){S.ph='on';S.tw=.8;SFX.plop()}else{S.ph='';S.tw=rnd(.9,1.7)}
+   ui(S.ph?{act:'Завмріть',still:1}:{act:'Тримайте, щоб іти'})}
+  const p=c.B.p;jig=S.ph==='on'?1:S.ph==='warn'?.4:0;
+  if(S.hold){if(S.ph==='on')S.tempt+=.95*dt;else{S.pass+=dt/(2.3+p);S.tempt+=.04*p*dt}walk=1}
+  else if(S.ph!=='on')S.tempt+=.12*p*dt;
+  const w=S.pass>.66?2:S.pass>.33||S.t>5?1:0;if(w>S.whis){S.whis=w;$('capLine').textContent=c.B.w[w]}
+  S.bx=lerp(far+40,PX-90,S.pass);S.by=DECK-70;S.rot=(S.bx>PX?1:-1)*S.tempt*13;
+  $('bar').style.width=clamp(S.tempt)*100+'%';
+  if(S.tempt>=1)giveIn();else if(S.pass>=1){S.resisted++;setMode('refused');ui({who:c.F.short,say:pick('no'+c.F.id,c.F.no),act:'',alt:'',m:null,cap:['Ви пройшли повз','Ви думаєте про це до кінця дошки.']})}}
+ else if(S.mode==='refused'){walk=1;S.bx=PX-90-S.t*60;S.by=lerp(DECK-70,SEA+90,ease(clamp(S.t/1.1)));S.fishK=1-ease(clamp((S.t-1.3)/.8));if(S.t>2.2)next()}
+ else if(S.mode==='grab'){const k=ease(clamp(S.t/.8));if(!S.gx||S.t<=dt*1.5)S.gx=S.bx;S.bx=lerp(S.gx,PX+28,k);S.by=lerp(DECK-70,DECK-62,k);S.rot=8*(1-k);S.lasso=S.t>.8?1:0;if(S.t>2.2)reel()}
+ else if(S.mode==='reel'){S.tl-=dt;const surge={plaice:1,pike:1+.7*Math.sin(S.t*3),puffer:S.t%2.4<.6?0:1.4,sturgeon:S.t<4?.7:1.35,sardines:1+.5*Math.sign(Math.sin(S.t*5))}[c.F.id];
+  S.v-=c.F.pull*surge*dt;S.ck-=dt;if(S.ck<0){S.ck=.16;SFX.click()}S.kick=(S.kick||0)*Math.pow(.02,dt);
+  $('bar').style.width=clamp(S.v)*100+'%';S.lasso=1;S.tub=clamp(S.t/.8);const g=clamp(S.t/.8);
+  S.py=lerp(DECK,lerp(SEA-6,DECK+6,clamp(S.v)),g);S.rot=calm?0:Math.sin(S.t*9)*(3+S.kick*10);S.bx=PX+34;S.by=S.py-54;
+  if(S.v>=1)escaped();else if(S.v<=0||S.tl<=0)landed()}
+ else if(S.mode==='free'){const k=ease(clamp(S.t/.7));S.py=lerp(S.y0,DECK,k);S.showB=0;S.tub=1-k;S.bx=PX+34;S.fishK=1-ease(clamp((S.t-1.6)/.8));walk=S.t>1?1:0;if(S.t>2.6)next()}
+ else if(S.mode==='landed'){const k=ease(clamp(S.t/.6));if(S.t<=dt*1.5)S.y0=S.lastY;S.py=lerp(S.y0,SEA-2,k);S.tub=1;S.lasso=1;S.bx=PX+34;S.by=S.py-54;if(S.t>1)measure()}
+ else if(S.mode==='measure'||S.mode==='photo'){S.py=SEA-2;S.tub=1;S.lasso=1;S.bx=PX+34;S.by=S.py-54}
+ else if(S.mode==='return'){const k=ease(clamp(S.t/1.6));S.py=lerp(SEA-2,DECK,k);S.px=PX;S.tub=1-clamp((S.t-1.2)/.6);S.lasso=S.t<1.7?1:0;S.bx=PX+34;S.by=S.py-54;S.showB=0;S.fishK=1-ease(clamp((S.t-1.9)/.7));walk=S.t>1.9?1:0;if(S.t>2.7)next()}
+ else if(S.mode==='end'){S.showB=0;S.fishK=0}
+ S.lastY=S.py;S.walk=walk;S.jig=jig;
+ if(walk){S.cam+=dt*105*walk;S.step+=dt*8*walk;const h=Math.floor(S.step/Math.PI);if(h!==S.foot){S.foot=h;if(S.mode!=='title')SFX.step()}}
+};
+const draw=()=>{const m=(k,n)=>-(S.cam*k%n),b=calm?0:1;
+ T('far',`translate(${m(.06,620)})`);T('mid',`translate(${m(.18,430)+Math.sin(clock*.4)*4*b})`);for(const i of['pback','psub'])T(i,`translate(${m(1,176)})`);T('rail',`translate(${m(1,88)})`);T('pier',`translate(${m(1,44)})`);
+ T('wave',`translate(${(Math.sin(clock*.7)*14-20)*b} ${Math.sin(clock*1.3)*1.5*b})`);
+ const sw=S.walk?Math.sin(S.step)*24:0;T('lf',`rotate(${sw} 0 -44)`);T('lb',`rotate(${-sw} 0 -44)`);T('arm',`rotate(${S.lasso&&S.mode==='reel'?-70+Math.sin(S.t*14)*30*b:-sw*.8} 0 -76)`);
+ T('me',`translate(${S.px} ${S.py+(S.walk?-Math.abs(Math.cos(S.step))*2.5:0)}) rotate(${S.rot})`);$('lasso').style.display=S.lasso?'':'none';
+ const tub=S.tub>0;for(const i of['tub','tubf']){$(i).style.display=tub?'':'none';T(i,`translate(${S.px} ${SEA+14+(1-S.tub)*70})`)}
+ const k=S.fishK??1,pf=S.mode==='measure'||S.mode==='photo'||S.mode==='landed'?1.08:1,fx=W*(W>700?.7:.7)+(1-k)*W*.45,fy=SEA+(W>700?150:82)+Math.sin(clock*1.6)*5*b,f=fs*pf*(S.mode==='title'&&W>700?1.35:1);
+ T('fish',`translate(${fx} ${fy}) scale(${f}) rotate(${S.jig?Math.sin(clock*30)*2*b:0})`);
+ const rx=fx-92*f,ry=fy-62*f,jx=S.jig?Math.sin(clock*38)*7*S.jig:0,ln=$('ln2'),B=$('bait');
+ const line=S.mode!=='title'&&S.mode!=='end'&&S.mode!=='free'&&!(S.mode==='return'&&!S.lasso);ln.style.display=line?'':'none';
+ if(line){const ty=S.lasso?S.by:S.by-34,tx=S.lasso?S.px+8:S.bx+jx,ap=Math.min(ty-46,SEA+10);
+  ln.setAttribute('d',S.lasso?`M${rx} ${ry}Q${rx-10} ${ty-30} ${tx} ${ty}`:`M${rx} ${ry}C${rx-20} ${ap} ${tx+60} ${ap} ${tx} ${ty}`);ln.setAttribute('stroke',S.jig?'#ffe08a':'#fff');ln.setAttribute('stroke-width',S.jig?4:2.5)}
+ const vis=S.showB&&S.mode!=='title';B.style.display=vis?'':'none';if(vis)T('bait',`translate(${S.bx+jx} ${S.by+Math.sin(clock*2)*3*b+(S.lasso?14:0)}) scale(${S.lasso?.7:W>700?1.15:1})`);
+ bubs.forEach((q,i)=>{bubE[i].setAttribute('cx',q.x*W+Math.sin(clock+i)*6*b);bubE[i].setAttribute('cy',SEA+20+q.y*360)});
+};
+const frame=n=>{const dt=Math.min(.05,(n-last)/1000||0);last=n;clock+=dt;if(!calm)bubs.forEach(q=>{q.y-=dt*.07;if(q.y<0){q.y=1;q.x=Math.random()}});
+ if(!S.pause)for(let i=0;i<speed;i++)tick(dt);draw();requestAnimationFrame(frame)};
+$('fish').innerHTML=ROD+FISH[1].art+FIN(-34,26,FC.pike,-60);
+window.reverseFishing={S,FISH,BAITS,ENDS,saved,set speed(v){speed=v},photo,board,person};
+requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,indexifembedded">
+<link rel="canonical" href="https://eku279.github.io/silly/staring-contest-with-a-fish/uk/">
+<title>Гляделки з рибою</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@900&family=Libre+Franklin:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light;--water:#0a4a55;--deep:#062f38;--pink:#ffb59a;--ink:#0b2b32;--lemon:#ffe14d;--plum:#6b2747}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--pink);color:var(--ink);font:17px/1.5 "Libre Franklin",system-ui,sans-serif;overflow:hidden}
+#app{height:100%;display:grid;grid-template-rows:minmax(0,40%) minmax(0,1fr)}
+#stage{position:relative;overflow:hidden;background:var(--deep)}
+#view{position:absolute;inset:0;width:100%;height:100%;display:block}
+#panel{overflow-y:auto;overscroll-behavior:contain;padding:20px max(18px,4vw) 32px;outline:0}
+#panel>*{max-width:620px;margin-inline:auto}
+h1,h2{font-family:"Roboto Slab",Rockwell,serif;font-weight:400;line-height:1.05;margin:0 auto 12px;text-wrap:balance;outline:0}
+h1{font-size:clamp(32px,6.4vw,46px)}h2{font-size:clamp(25px,4.6vw,36px)}
+p{margin:0 auto 12px}
+.kick{font-weight:800;margin-bottom:6px}
+button{font:600 17px/1.3 "Libre Franklin",system-ui,sans-serif;color:var(--ink);cursor:pointer;border:0;border-radius:10px;touch-action:manipulation}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#stage button:focus-visible{outline-color:#fff}
+.btns{display:grid;gap:10px;margin-top:16px}
+.b{min-height:52px;padding:12px 16px;text-align:left;background:#fff}
+.b small{display:block;font-weight:400;font-size:15px;line-height:1.4;margin-top:2px}
+.b.go{background:var(--water);color:#fff;text-align:center;font-size:18px}
+.b:disabled{background:#ffd2c0;color:#5d4a45;cursor:default}
+.b:active:not(:disabled){transform:translateY(2px)}
+.row{display:flex;flex-wrap:wrap;gap:6px 20px;font-weight:600;border-block:2px solid var(--ink);padding:8px 0;margin-bottom:14px}
+.paper{background:#fff;padding:18px 18px 8px;box-shadow:0 5px 0 #0b2b3233;margin-bottom:16px}
+.paper .mast{font:400 17px/1 "Roboto Slab",Rockwell,serif;border-bottom:3px double var(--ink);padding-bottom:9px;margin-bottom:12px;text-align:center}
+.score{display:grid;gap:7px;margin:0 auto 14px}
+.score div{display:grid;grid-template-columns:84px 1fr 48px;gap:10px;align-items:center;font-weight:600;font-size:15px}
+.score i{height:14px;background:#0b2b3224;display:block}.score i b{display:block;height:100%;background:var(--plum)}
+.score span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+details{margin-top:18px}summary{font-weight:800;min-height:44px;display:flex;align-items:center;cursor:pointer}
+ul{list-style:none;padding:0;margin:0 auto}li{padding:9px 0;border-top:1px solid #0b2b3244;font-size:16px}li b{display:block}
+.no{color:#5b2c22}
+/* match */
+body.match #app{grid-template-rows:minmax(0,1fr);grid-template-columns:1fr}
+body.match #panel{display:none}
+body.match,body.match *,.hold{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.match #stage,.hold{touch-action:none}
+#hud{position:absolute;inset:0;display:none;color:#fff;flex-direction:column;padding:14px 16px 20px;pointer-events:none}
+body.match #hud{display:flex}
+#clock{font:400 44px/1 "Roboto Slab",Rockwell,serif;font-variant-numeric:tabular-nums}
+#where{font-weight:600;font-size:15px;padding-right:60px;margin-bottom:4px;text-shadow:0 1px 3px #000a}
+#clock{text-shadow:0 2px 4px #0008}
+#wet{width:min(230px,60%);margin-top:8px;font-size:14px;font-weight:600;text-shadow:0 1px 3px #000a}
+#wet i{display:block;height:12px;background:#021a20b0;border-radius:6px;overflow:hidden;margin-top:3px}
+#wet b{display:block;height:100%;width:100%;background:#8fe9f2;border-radius:6px}
+#hint{align-self:center;margin-top:16px;background:var(--lemon);color:var(--ink);font-weight:600;padding:10px 14px;border-radius:8px;max-width:440px;text-align:center;line-height:1.35}
+#cap{align-self:center;margin-top:auto;background:#04252df0;padding:11px 15px;border-radius:8px;max-width:520px;text-align:center;line-height:1.4;min-height:48px}
+#cap b{display:block;font-size:14px;color:var(--pink)}
+#hint:empty,#cap:empty{visibility:hidden}
+#ctl{display:flex;gap:10px;margin:14px auto 0;width:min(520px,100%);pointer-events:auto}
+.hold{background:var(--lemon);color:var(--ink);min-height:84px;font-size:19px;text-align:center;flex:1;box-shadow:0 5px 0 #a98f0b;width:100%}
+.hold.on{transform:translateY(4px);box-shadow:0 1px 0 #a98f0b}
+#away{width:92px;background:#04252d;color:#fff;font-size:16px;border:2px solid #ffffff70}
+#mute{position:absolute;right:10px;top:10px;z-index:5;width:48px;height:48px;background:#04252dd0;display:grid;place-items:center;border-radius:50%}
+#mute svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#card{position:absolute;inset:0;display:none;place-items:center;padding:20px;z-index:4}
+#card.on{display:grid}
+#card>div{background:var(--pink);color:var(--ink);padding:22px 20px;max-width:440px;width:100%;border-radius:12px;box-shadow:0 8px 0 #02181d80;max-height:94%;overflow:auto}
+#card h2{font-size:28px}
+@media(min-width:800px){
+ #app{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+ #panel{padding:44px 36px;display:flex;flex-direction:column}#panel>*{width:100%;flex:none}#panel>:first-child{margin-top:auto}#panel>:last-child{margin-bottom:auto}
+ #clock{font-size:64px}
+}
+@media(max-height:560px){#hint{margin-top:4px}.hold{min-height:60px}#clock{font-size:32px}}
+</style>
+</head>
+<body>
+<div id="app">
+ <div id="stage">
+  <canvas id="view" role="img" aria-label="Бернард, риба"></canvas>
+  <div id="hud">
+   <div id="where"></div><div id="clock">0.0</div>
+   <div id="wet">Волога<i><b></b></i></div>
+   <div id="hint" role="status"></div>
+   <div id="cap"></div>
+   <div id="ctl"><button class="hold" id="hold" type="button">Тримайте, щоб очі були розплющені</button><button id="away" type="button">Відвести погляд</button></div>
+  </div>
+  <div id="card"><div></div></div>
+  <button id="mute" type="button" aria-label="Вимкнути звук" aria-pressed="false"></button>
+ </div>
+ <main id="panel" tabindex="-1"></main>
+</div>
+<script>
+{
+const $=q=>document.querySelector(q), R=Math.random, pick=a=>a[Math.floor(R()*a.length)], clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
+const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ---------- words ---------- */
+const VENUE=['Задня кімната, «Звірі й сад», Пелворт','Спорткомплекс Пелворта, зала Б','Регіональна конференц-зала','Великий міський акваріум'];
+const ROUND=['Перший матч','Реванш','Третя зустріч','Фінал'];
+
+const COACH={
+ chair:{name:'Складаний стілець',cost:0,T:0,w:0,bio:'Іде разом із залою. Ніколи не втрачав терпіння.',
+  drift:['Риба трохи рухається. Стілець ні, і це заспокоює.','Стілець таке вже бачив. Або не бачив нічого.','Порад із кутка немає.'],
+  low:['Ваш куток рипить.','Стілець із вами. Він за вами, і він із вами.'],
+  talk:['У вашому кутку нікого. Є стілець.','На стільці висить рушник. Він тут уже був.','Хтось прийшов позичити стілець. Попросили зачекати.','Стілець стоїть не в той бік.']},
+ tibor:{name:'Дядько Тібор',cost:30,T:5,w:.3,bio:'Сорок років рибалить. Добре знає риб, хоч зазвичай з іншого боку.',
+  drift:['Пішов ліворуч. У мої часи всі ходили ліворуч.','Бачиш? Він віддав тобі два сантиметри. Ніхто не віддає два сантиметри задарма.','Він дрейфує. Це найстаріший трюк в озері.','Він удає рибу, яка не старається.','Трохи вниз. Тепер трохи вгору. Він щось пише.'],
+  low:['Думай про дощ! Не надто сильний дощ!','Очі в тебе, як сухарі. Я це з любов’ю.','Я бачив сухіші очі. На картоплі.'],
+  talk:['Дивись на око. Друге око з другого боку, забудь про нього.','Не дивись на замок. Замок для того й стоїть, щоб на нього дивилися.','Я взяв бутерброди. Не думай про бутерброди.','Добре тримаєшся. Він тримається, як і тримався.','Мав я двоюрідного брата, який умів дивитися. Тепер ми його не бачимо, він усе дивиться.']},
+ mirna:{name:'Мірна Плок',cost:70,T:10,w:.6,bio:'Колись довела півфінал регіону із золотою рибкою до додаткового часу. Про це не говорить.',
+  drift:['Є. Чотири градуси дрейфу. Він змінив увесь матч.','Він відступає, щоб було звідки повертатися.','Це лісабонське зависання. Я про нього тільки читала.','Він хоче, щоб ви думали, що це течія. Це й була течія. Ось який він майстер.','Він відійшов від фільтра. Запам’ятайте це. Навіщо, я ще не знаю.'],
+  low:['Очі сухі, бо ви виграєте суперечку, яку вони ведуть.','Біль — це лише світло, яке засиділося в гостях.','Опустіть повіки трохи. Опустити — це не кліпнути. Це кома.'],
+  talk:['Дихайте носом. У нього навіть такої можливості немає.','Дивіться на нього так, ніби він винен вам дрібну суму.','Не захоплюйтеся ним. Захоплюватися можна в четвер.','Він показав вам усе, що має. Це одна річ, і він досі її показує.','Перша хвилина належить очам. Друга — родині.']},
+ quill:{name:'Доктор Ансель Квілл',cost:120,T:16,w:.9,bio:'Доктор наук із дивлення. Автор одинадцяти статей про Бернарда й одного вибачення.',
+  drift:['Бічне зміщення на дев’ять міліметрів. Праця мого життя застаріла.','Він повернувся до термометра. У літературі про це ні слова.','Статистично це було рішення.','У мене є графік. Він плаский, але дуже впевнено плаский.','Зверніть увагу на грудний плавець. А тепер не звертайте. Він вас помітив.'],
+  low:['Ваша слізна плівка тепер здебільшого спогад. Це науковий термін.','Рогівка — горда частина тіла. Не дозволяйте їй із вами розмовляти.','Ви ввійшли у фазу, яку ми звемо хрусткою.'],
+  talk:['Доказів того, що на нього щось тисне, ми не знайшли.','У дослідах дев’ять риб із десяти зробили те саме. Десятою був листок.','Пульс у нього рівний. В обігрівача теж. Можливо, ми міряли обігрівач.','Тепер ви у верхній половині всіх, хто це робив. Їх двоє.','Мушу просити вас не вигравати. Скінчиться грант.']}
+};
+const REF=['Суддя: «Правильно. Повіки не торкнулися».','Суддя: «Я бачив просвіт. Граємо».','Суддя: «Це було опускання. Я виміряв карткою».'];
+const CROWD=['Хтось у залі кліпає, і його тихо просять вийти.','Чоловік у другому ряду помилково дивився на обігрівач.','Коментатор уже дев’ятнадцять разів сказав «досі». Щоразу правильно.','Гуде фільтр. У цьому будинку лише він кудись рухається.','Бернард відкриває рота, а тоді закриває. Аналітики це записують.','Оголошують сік у перерві, а тоді скасовують із поваги.'];
+
+const DRILL=[
+ ['Жим повіками','Ви лежите на лаві й піднімаєте верхніми повіками дуже маленьку штангу. Тримайте повіки в позначеній смузі.','Тепер ваші повіки міцніші за ваші переконання.'],
+ ['Дивитися, як сохне фарба','Колір «Спокійна вівсянка». Тренер каже, що фарба не ворог, але й не друг.','Фарба висохла першою. Вам кажуть, що це зараховується.'],
+ ['Вентилятор','Вам в обличчя дме настільний вентилятор. Він на двійці. Після трійки чубчик іще ні в кого не вцілів.','Ви помирилися з вентилятором. Він відвернувся першим, хоча він узагалі обертається.'],
+ ['Спаринг із фотографією','Ви дивитеся на фотографію Бернарда в рамці. Дуже схожа, і працездатність така сама.','Ви протрималися цілу хвилину. Фотографія просить реваншу.'],
+ ['Цибулина','На табурет кладуть цибулину. Ніхто нічого не каже. Ви обоє знаєте, навіщо вона тут.','Ви не заплакали. Цибулину відправили додому з маленьким конвертом.'],
+ ['Крос','На світанку ви пробігаєте шість кілометрів із розплющеними очима. Усі так бігають, але сьогодні ви це навмисно.','Ви двічі пробігли повз зоомагазин. Він був у вітрині. Він уже не спав, або так здавалося.'],
+ ['Висота','Ви дивитеся з верхівки драбини. Повітря не рідше, зате видно, що на холодильнику.','Ви спускаєтеся іншою людиною, з мискою, яка була там від весни.'],
+ ['Спаринг із ложкою','Ложка не дає нічого, крім вас догори ногами.','Ви перемогли себе за очками.'],
+ ['Повний відпочинок','Вам кажуть цілий день нічого не робити. Ви ще ніколи не почувалися так схоже на Бернарда.','Ви чогось навчилися. Чого саме, ви не скажете, і він теж.']];
+
+const TAPES=[
+ {t:'Касета 1: ранні роки',d:'Одинадцять годин запису з домашнього акваріума. Бернард малий. Він дивиться ліворуч. На шостій годині досі дивиться ліворуч.',o:[['Він приховує слабкість справа.','Ви пишете: «ПРАВИЙ БІК??» — і підкреслюєте. З правого боку рослина.'],['Йому просто більше подобається ліворуч.','Надто просто. Ви ставите поруч маленький знак питання, а потім більший.'],['Касету поставили на паузу.','Касета не на паузі. Щоб усе було чесно, ви пускаєте її з початку.']]},
+ {t:'Касета 2: великий план',d:'Повільне наближення до лівого ока. Ви дивитеся дев’ять разів. На дев’ятий помічаєте, що повіки немає. Повіки ніколи й не було.',o:[['Завести на це папку.','Ви кладете фотографію в папку й пишете «АНАТОМІЯ». Папка тонка, але в кімнаті поважчало.','file'],['Промовчати. Прозвучить як виправдання.','Ви замикаєте це в шафі. Це шляхетна шафа.','respect'],['Придивитися. Може, вони дуже швидкі.','Ви дивитеся на чверті швидкості. Якщо повіки є, вони надзвичайно швидкі.']]},
+ {t:'Касета 3: нічна зйомка',d:'Знято о другій ночі, лампу вимкнено. Сім годин він висить на тому самому місці з широко розплющеними очима. І так щоночі.',o:[['Він тренується вночі.','Авжеж. Доки ви спали, він не кліпав. Вас нудить.'],['Він ніколи не відпочиває.','Ви пишете на картці «ніколи не відпочиває» і чіпляєте її над ліжком, де вона не дає відпочивати вам.'],['З ним усе гаразд?','Слушне запитання. Ви дзвоните в магазин. Кажуть, усе добре, просто вночі він такий.','respect']]},
+ {t:'Касета 4: Бернард проти чаплі',d:'Чапля стояла біля вікна сорок хвилин. Потім чапля пішла. Невідомо, чи чапля знала про змагання.',o:[['Він зламав чаплю.','Ви дивитеся, як чапля йде. Ви знаєте цю ходу. Ви так ходили.'],['У чаплі були справи.','Потім усі так кажуть.'],['Вивчити помилки чаплі.','Головна її помилка — ноги. Через них у неї був вибір.']]},
+ {t:'Касета 5: ваш перший матч',d:'Дивитися важко. Ви нервуєте. Він точно такий, як на решті чотирьох касет.',o:[['Тоді це була інша людина.','Светр той самий, але так.'],['Хочу перепросити в родини.','Вони цього не бачили. Ви випадково надсилаєте їм касету.'],['Того дня він був кращий.','Ви кажете це вголос порожній кімнаті. Уперше не болить.','respect']]}];
+
+const DROPS=[['Звичайні краплі',25,'З аптеки. Без смаку, хоча вам казали не перевіряти.'],['Витримані краплі',60,'Віджаті з однієї-єдиної хмари на північному схилі пагорба.'],['Марочні краплі, дощовий рік',110,'Закладені, ще коли риби вас не цікавили. З маленьким сертифікатом і корком.']];
+
+const PRESS=[
+ [['Ви робите це вперше, а він ніколи не програвав. Як почуваєтеся?',[['Упевнено. Очі в мене все життя.','ЛЮДИНА ПОСИЛАЄТЬСЯ НА «ОЧІ ВСЕ ЖИТТЯ»','steel'],['Для мене це честь. Він серйозна риба.','«СЕРЙОЗНА РИБА», — КАЖЕ ЛЮДИНА','respect'],['Акваріум завжди так близько?','ЛЮДИНУ СТРИВОЖИЛА ВІДСТАНЬ ДО АКВАРІУМА','odd']]]],
+ [['Минулого разу ви кліпнули. Поясните, що сталося?',[['Мої очі заплющились, а потім розплющились.','ЛЮДИНА, ЯКА КЛІПНУЛА, ПІДТВЕРДИЛА, ЩО КЛІПНУЛА','steel'],['Він дивився краще. Претензій не маю.','ЛЮДИНА ПРОГРАЛА ГІДНО, РИБІ БАЙДУЖЕ','respect'],['Це був довгий погляд на мої власні повіки.','ЛЮДИНА «ФОРМАЛЬНО ВСЕ ЩЕ ДИВИЛАСЯ»','odd']]],
+  ['Ваш суперник відмовився відповідати на запитання. Він у вас у голові?',[['Там немає місця. Там самі краплі.','ГОЛОВА ПОВНА КРАПЕЛЬ, ПІДТВЕРДЖУЄ КОМАНДА','steel'],['За нього говорить його робота.','«ЗА НЬОГО ГОВОРИТЬ РОБОТА»: ДАНИНА ПОВАГИ','respect'],['Із вівторка він у дзеркалі в моїй ванній.','РИБА, ЙМОВІРНО, У ДЗЕРКАЛІ','odd']]],
+  ['Критики кажуть, що в цьому змаганні немає сенсу.',[['У Північному полюсі теж, доки на ньому не стоїш.','ЛЮДИНА ПОРІВНЯЛА РИБУ З ПІВНІЧНИМ ПОЛЮСОМ','steel'],['Може, й так. Але він прийшов, і я прийду.','ОЧІКУЄТЬСЯ, ЩО ПРИЙДУТЬ ОБОЄ','respect'],['Які критики? Покажіть. Я на них подивлюся.','НА ТРЬОХ КРИТИКІВ ПОДИВИЛИСЯ','odd']]]],
+ [['Ви програли двічі. Що змушує вас продовжувати?',[['Третій раз.','«ТРЕТІЙ РАЗ», — КАЖЕ ЛЮДИНА ДОРОГОЮ НА ТРЕТІЙ РАЗ','steel'],['Мені здається, він може мене чогось навчити й нікуди не поспішає.','ЛЮДИНА ХВАЛИТЬ РИБУ ЗА ТЕРПЛЯЧІСТЬ','respect'],['Я йду по своє пальто, воно лишилося в тій залі.','ГОЛОВНИЙ МОТИВ — ПАЛЬТО','odd']]],
+  ['Ви щось зміните у своєму підході?',[['Менше кліпатиму. В ідеалі зовсім ні.','НОВА ТАКТИКА: «ЗОВСІМ НІ»','steel'],['Цього разу я спершу йому подякую.','РИБІ ПОДЯКУЮТЬ','respect'],['Я буду в іншому светрі.','ЗМІНА СВЕТРА ПРИГОЛОМШИЛА КОМАНДУ','odd']]],
+  ['Бачили, як ваша родина пішла зі спорткомплексу раніше.',[['Вони хотіли випередити затори.','ЗАТОРИ ВИПЕРЕДИЛИ, РИБУ НІ','steel'],['Вони лишили листівку для Бернарда. Гарну листівку.','РОДИНА НАДІСЛАЛА ЛИСТІВКУ СУПЕРНИКОВІ','respect'],['То була не моя родина. Мої досі там.','РОДИНА, МОЖЛИВО, ДОСІ В ЗАЛІ Б','odd']]]],
+ [['Це останній матч. Хай як він скінчиться, що ви запам’ятаєте?',[['Ліве око.','«ЛІВЕ ОКО»: КАР’ЄРА У ДВОХ СЛОВАХ','steel'],['Тишу. Він дає дуже багато тиші.','ЛЮДИНА ДЯКУЄ РИБІ ЗА ТИШУ','respect'],['Який автобус мене сюди привіз. Чотирнадцятий.','ЧОТИРНАДЦЯТИЙ','odd']]],
+  ['Якби він вас розумів, що б ви йому сказали?',[['Кліпни.','РИБІ ПЕРЕДАЛИ ОДНЕ СЛОВО: «КЛІПНИ»','steel'],['Дякую, що запросили.','«ДЯКУЮ, ЩО ЗАПРОСИЛИ»: ЯК ЦЕ БУЛО','respect'],['Там холодно? Мені завжди було цікаво.','ПИТАННЯ ПРО ТЕМПЕРАТУРУ ВОДИ БЕЗ ВІДПОВІДІ','odd']]],
+  ['Букмекери більше не приймають ставок. Вас це турбує?',[['Мені досить, щоб у мене вірила одна людина. Вона в списку гостей.','У СПИСКУ ГОСТЕЙ ОДНЕ ІМ’Я','steel'],['Вони його знають. Я теж його знаю.','«Я ТЕЖ ЙОГО ЗНАЮ»: СУПЕРНИЦТВО СТАЄ НІЖНИМ','respect'],['Моя десятка була на обігрівач.','НА ОБІГРІВАЧ СТАВИЛИ ОДИН ДО СТА','odd']]]]];
+
+const HEAD=['Місцева людина кліпнула','Людина знову кліпнула, але пізніше','Поразку назвали «красивою»'];
+const LEAD=['Змагання людини з рибою вчора ввечері скінчилося, як завжди. Риба на ім’я Бернард не зазнавала поразок, відколи вилупилася.','Усі, кого питали, назвали реванш зайвим. Ті, хто прийшов, побачили дещо інше: те саме, але довше.','Працівники зали вимкнули пилосос, щоб подивитися. Під кінець двоє незнайомців трималися за руки, і ніхто не міг сказати, хто почав.'];
+const TAIL=['На прохання про коментар Бернард трохи посунувся до термометра.','Речник риби сказав, що речника в риби немає.','«Це видно було по плечах, — сказав сторож. — Ось як програють по-справжньому».'];
+const CAUSE={
+ dry:['Кінець настав, коли очі людини, на той час зовсім сухі, заплющилися з тихим клацанням.','Судді підтвердили, що вологи для змагання не лишилося.','Очі віддали все, що мали, а в останні секунди це було ніщо.'],
+ lids:['Повіки опустилися відпочити й зустрілися посередині. Суддя підняв картку.','Це було тактичне опускання, яке трохи затягнулося, як і багато кар’єр.','Опускання стало кліпанням. Межа між ними тонка, і зроблена вона з вій.'],
+ sneeze:['Усе вирішив чих. Коли він прийшов, очі були розплющені лише наполовину.','Медики описали чих як «досить добрий». Витримати його було неможливо.','Чих надійшов зліва. Перед першим рядом вибачилися поіменно.'],
+ fly:['Наприкінці матчу на носі в людини сиділа муха. Давати свідчення муха відмовилася.','Під кінець муха була на місці й, можливо, має право на частку титулу.','Людина відмовилася зганяти муху, і її згубили добрі манери.'],
+ away:['Людина відвела погляд, на стіну. Про стіну сказала, що це приємна зміна.','Людина відвернулася з власної волі. Кажуть, стіні це лестить.','Людина відвела погляд дуже спокійно, як той, хто вчасно йде з вечірки.']};
+const RATE=['Гідність: слабка. Ви спитали, чи можна одразу ще раз.','Гідність: посередня, місцями добра. Ви потисли руку акваріуму.','Гідність: чимала. Ви вклонилися, і уклін був потрібної довжини.','Гідність: виняткова.'];
+const CAMP=['Ви йдете додому й дивитеся на себе в чайнику. Потім розгрібаєте гараж. Так починаються повернення, а ще так розгрібають гаражі.','З вами почали вітатися в магазинах. Не дуже багато хто, і здебільшого в зоомагазині.','Ще один матч. На стіні аптеки хтось намалював ваш портрет. Очі заплющені, але малювали з фотографії.'];
+
+const END={
+ asleep:{t:'Він спав',hint:'У фіналі перестаньте дивитися.',s:'asleep',p:['Ви відводите погляд. Це легше, ніж здавалося. Біля акваріума на стіні висить маленька картка. Вона висіла біля акваріума в кожній залі, і за чотири матчі ви жодного разу її не прочитали.','«Просимо тиші. Бернард спить із 6-ї вечора. Риби сплять із розплющеними очима».','Кожен матч починався о пів на восьму. У вашому кутку двічі читають картку, знімають кепку й складають нотатки в дедалі менший квадрат. «Що ж, — кажуть вам. — Він робив це дуже добре».','Виходячи, ви приглушуєте велику лампу. Уранці він прокинеться чемпіоном, і ніхто не зможе йому пояснити чому.']},
+ long:{t:'Довга поразка',hint:'Протримайтеся у фіналі майже до самого кінця.',s:'statue',p:['Ви тримаєтеся довше, ніж будь-хто проти риби, яка його не помітила. Коли ваші очі нарешті заплющуються, вони роблять це поволі й разом, як крамниця з доброю репутацією.','Ніхто не кричить «ура». Люди встають. Дитина питає, хто виграв, і весь ряд лагідно каже: «Риба».','Бернард відпливає на два сантиметри ліворуч. Ті, хто знає його, кажуть, що це був уклін. Ті, хто знає риб, мовчать, і їм за це дякують.','Місто ставить вам пам’ятник із розплющеними очима. За рік на ньому в’є гніздо пташка, і ви вперше непереможні.']},
+ kitchen:{t:'Місце біля вікна',hint:'Кажіть про нього пресі добре, а потім програйте фінал.',s:'kitchen',p:['Ви програєте. Доки не ввімкнули світло, ви переходите на його бік скла, який не відрізняється від вашого, і кажете, що він це заслужив.','Директорка акваріума читала ваші інтерв’ю. Вона каже, що у вихідні в Бернарда нікого немає. Каже голосом людини, яка тримає бланк.','Тепер він живе у вас на кухні, біля вікна, з видом на смітник. Ви разом снідаєте. Щоранку ви відриваєтеся від грінки, а він уже дивиться.','Ваш рахунок: 0 перемог, 411 поразок. Ви перестали вважати це рахунком і почали вважати сніданком.']},
+ plain:{t:'Ви кліпнули',hint:'Програйте фінал звичайним способом.',s:'shop',p:['Ви кліпаєте. Це триває третину секунди. Ви робили це разів чотириста мільйонів, і лише цього разу з глядачами.','А потім виявляється, що вам не прикро. Кімната знову стає чіткою. Тут гарна стеля. Ви й не знали.','Ви відкриваєте крамничку й продаєте краплі для очей людям із планами. Коли питають, чи це можливо, ви кажете «ні», а потім показуєте витримані краплі.','Над касою висить портрет Бернарда. Він дивиться на кожного покупця, і жоден іще не виграв.']},
+ sneeze:{t:'Пелвортська поправка',hint:'У фіналі нехай вас застане чих.',s:'book',p:['Чих приходить без попередження, крім попередження. В офіційному звіті його названо «повним».','Федерація засідає три дні. Зрештою пишуть нове правило: хто чхнув, той програв, але перш ніж оголосити результат, зала має сказати «будьте здорові».','Правило носить ваше ім’я. Воно на сторінці 40, між «Окулярами» і «Супом».','Бернард ніколи не чхав. Поправка це зазначає й бажає йому всього доброго.']},
+ fly:{t:'Третя учасниця',hint:'У фіналі нехай муха лишиться до кінця.',s:'fly',p:['Ви кліпаєте. Бернард ні. Але судді не дивляться ні на вас, ні на нього. Вони дивляться на муху.','Вона сиділа на кінчику вашого носа, не рухаючись і ні з чого не зводячи очей, яких у неї кілька тисяч. Її не реєстрували. Вона просто залетіла по фрукти.','Після перерахунку мусі віддають друге місце. Ви треті у змаганні для двох.','За третє місце є медаль. Вона маленька, і муха на неї дивиться.']},
+ inquiry:{t:'Справа про повіки',hint:'Вивчіть касети, заведіть папку й подайте її перед фіналом.',s:'inquiry',p:['Ви кладете папку на стіл. Стає тихо. Чоловік із бейджем відкриває її, довго дивиться на фотографію й просить води. У Бернарда в іншому кінці кімнати вода вже є.','Слідство триває одинадцять тижнів. Висновок: повік у риби немає й ніколи не було, а в анкеті вона цього не вказала. В анкеті про це не питають.','Вам присуджують моральну нічию. На офіційному сайті моральну нічию записано як поразку, бо в клітинку влазить одна літера.','Тепер в анкеті питають. Кожен учасник має поставити галочку: «Так, у мене є повіки». Ви поставили її першими, і рука у вас не тремтіла.']},
+ retire:{t:'Вихідні',hint:'Оголосіть перед фіналом, що завершуєте кар’єру.',s:'bench',p:['Ви кажете це в дев’ять мікрофонів, а потім іще раз у той, що працював. Ви не братимете участі у фіналі. У протоколі буде записано, що Бернард на вас чекав, хоча він був би там і так.','Це зараховують як поразку. Уперше ви змогли її запланувати.','Щосуботи ви приходите до акваріума на відкриття й кілька хвилин стоїте біля скла, руки в кишенях. Іноді ви кліпаєте. Цілком відкрито.','Дівчина на касі питає, чи ви колись були кимось відомим. Ви кажете, що ні, але колись на вас дуже довго дивилися.']}
+};
+
+/* ---------- state ---------- */
+const KEY='staring-fish-1';
+let mem={found:[],run:null,best:0};
+try{mem=Object.assign(mem,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+if(!Array.isArray(mem.found))mem.found=[];
+mem.found=mem.found.filter(k=>END[k]);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(mem))}catch(e){}};
+const fresh=()=>({round:0,purse:0,train:0,drops:0,coach:'chair',tapes:0,respect:0,file:false,days:3,drill:0,log:[]});
+let S=fresh(), finalCopy=null, scene='tank', speed=1;
+const checkpoint=()=>{mem.run=JSON.parse(JSON.stringify(S));save()};
+
+/* ---------- sound ---------- */
+let ac=null,out=null,mute=false,buzz=null;
+function wake(){
+ if(ac){if(ac.state==='suspended')ac.resume().catch(()=>{});return}
+ try{
+  ac=new (window.AudioContext||window.webkitAudioContext)();out=ac.createGain();out.gain.value=mute?0:1;out.connect(ac.destination);
+  const n=ac.createBuffer(1,ac.sampleRate*3,ac.sampleRate),d=n.getChannelData(0);let l=0;for(let i=0;i<d.length;i++){l+=(R()*2-1-l)*.02;d[i]=l*4*Math.min(1,i/4e3,(d.length-i)/4e3)}
+  const s=ac.createBufferSource();s.buffer=n;s.loop=true;const g=ac.createGain();g.gain.value=.05;s.connect(g).connect(out);s.start();
+ }catch(e){ac=null}
+}
+function tone(f,dur,vol=.08,type='sine',to=f,at=0){
+ if(!ac||mute)return;try{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=type;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(Math.max(20,to),t+dur);
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(out);o.start(t);o.stop(t+dur+.05)}catch(e){}
+}
+const sfx={tap:()=>tone(330,.09,.05,'triangle',260),bell:()=>{tone(880,1.4,.1);tone(1320,.9,.04)},blub:()=>{tone(180,.16,.12,'sine',420);tone(240,.14,.09,'sine',560,.13)},
+ sneeze:()=>{tone(700,.35,.09,'sawtooth',90)},lose:()=>{tone(196,.7,.09,'triangle',185);tone(147,1.4,.09,'triangle',139,.5)},good:()=>{tone(392,.3,.06,'triangle');tone(523,.5,.06,'triangle',523,.16)}};
+function fly(on){
+ if(!on){if(buzz){try{buzz.o.stop()}catch(e){}buzz=null}return}
+ if(!ac||buzz||mute)return;try{const o=ac.createOscillator(),g=ac.createGain();o.type='sawtooth';o.frequency.value=165;g.gain.value=.018;o.connect(g).connect(out);o.start();buzz={o,g}}catch(e){}
+}
+const muteBtn=$('#mute');
+function drawMute(){muteBtn.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/>'+(mute?'<path d="M17 9l5 6M22 9l-5 6"/>':'<path d="M17 8.5a5 5 0 010 7M19.5 6a9 9 0 010 12"/>')+'</svg>';muteBtn.setAttribute('aria-pressed',mute);muteBtn.setAttribute('aria-label',mute?'Увімкнути звук':'Вимкнути звук')}
+muteBtn.addEventListener('click',e=>{mute=!mute;if(!mute)wake();if(out)out.gain.value=mute?0:1;if(mute)fly(false);drawMute();e.currentTarget.blur()});
+drawMute();
+
+/* ---------- drawing ---------- */
+const cv=$('#view'),cx=cv.getContext('2d'),off=document.createElement('canvas'),ox=off.getContext('2d');
+let W=300,H=300,DPR=1,now=0;
+const sizer=new ResizeObserver(()=>{const r=$('#stage').getBoundingClientRect();if(!r.width||!r.height)return;W=r.width;H=r.height;DPR=Math.min(2,devicePixelRatio||1);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR)});
+sizer.observe($('#stage'));
+let g=cx;
+const lin=(x0,y0,x1,y1,...c)=>{const q=g.createLinearGradient(x0,y0,x1,y1);c.forEach((k,i)=>q.addColorStop(i/(c.length-1),k));return q};
+const rect=(x,y,w,h,f)=>{g.fillStyle=f;g.fillRect(x,y,w,h)};
+const rr=(x,y,w,h,r,f)=>{g.beginPath();r=Math.min(r,w/2,h/2);g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);g.arcTo(x+w,y+h,x,y+h,r);g.arcTo(x,y+h,x,y,r);g.arcTo(x,y,x+w,y,r);g.closePath();if(f){g.fillStyle=f;g.fill()}};
+const ell=(x,y,a,b,f,rot=0)=>{g.beginPath();g.ellipse(x,y,a,b,rot,0,7);g.fillStyle=f;g.fill()};
+const path=(d,f,s,w=1)=>{const p=new Path2D(d);if(f){g.fillStyle=f;g.fill(p)}if(s){g.strokeStyle=s;g.lineWidth=w;g.lineCap='round';g.lineJoin='round';g.stroke(p)}};
+const txt=(s,x,y,z,f='#0b2b32',al='center',face='"Roboto Slab",Rockwell,serif')=>{g.font=z+'px '+face;g.textAlign=al;g.textBaseline='middle';g.fillStyle=f;g.fillText(s,x,y)};
+const at=(x,y,k,fn,rot=0)=>{g.save();g.translate(x,y);g.rotate(rot);g.scale(k,k);fn();g.restore()};
+
+/* Bernard: about 104 wide, 66 high, facing left, eye at -26,-7 */
+const BODY='M-52 3C-50-14-34-31-8-33C16-34 36-20 44-3C36 14 16 29-10 29C-34 29-49 20-52 3Z';
+function bernard(t,sleep){
+ const sw=calm?0:Math.sin(t*1.1)*.09, f2=calm?0:Math.sin(t*1.7)*.16;
+ at(42,-2,1,()=>{path('M-5-5C8-12 20-26 30-24C28-12 26-6 27 0C28 8 31 15 32 24C20 25 7 12-5 7Z','#7a2d52');path('M2-2C12-8 18-14 25-17M3 1C12 1 18 1 23 1M2 4C11 9 18 14 26 18','','#5a1d3b',1.4)},sw);
+ path('M-20-30C-12-45 8-50 26-38C24-31 24-26 27-20C12-27-6-30-20-30Z','#7a2d52');path('M-8-32C-4-38 0-42 5-43M4-31C8-36 12-39 17-40','','#5a1d3b',1.3);
+ path('M-6 27C-2 37 8 41 18 38C15 32 14 28 14 23Z','#7a2d52');
+ const p=new Path2D(BODY);g.save();g.clip(p);
+ rect(-60,-40,120,80,lin(0,-34,0,30,'#a83f62','#ff8f74','#ffc9a6'));
+ g.globalAlpha=.28;for(let r=0;r<5;r++)for(let i=0;i<7;i++){g.beginPath();g.arc(-6+i*8+(r%2)*4,-20+r*9,4.6,-.9,1.2);g.strokeStyle='#7a2d52';g.lineWidth=1.1;g.stroke()}
+ g.globalAlpha=1;path('M10-36C6-20 8 8 16 32L24 32C18 8 17-16 20-36Z','#7a2d5270');path('M28-30C25-16 26 4 31 22L36 18C32 2 32-14 34-26Z','#7a2d5270');
+ path('M-54 14C-30 34 10 34 44 6L44 40L-54 40Z','#ffffff2e');
+ path('M-46-12C-36-27-16-31 4-30C-14-27-30-22-42-8Z','#ffffff40');g.restore();
+ path('M-10-16C-4-8-4 8-10 17','','#a83f62',1.8);
+ path('M-53 6C-58 7-59 12-55 14C-49 16-41 15-38 11','#e8705f','#8a3350',1.6);path('M-53 9.4C-48 8-42 8.6-36.5 12.5','','#5a1d3b',2);
+ at(2,8,1,()=>path('M0-4C9-6 18-2 21 7C13 11 4 10-1 5Z','#c2506a','#7a2d52',1.2),f2+.2);
+ ell(-26,-7,14.5,14.5,'#7a2d52');ell(-26,-7,12.8,12.8,'#fffdf4');ell(-26.6,-6.6,8.8,8.8,'#ffd23a');ell(-26.8,-6.4,5.6,5.6,'#0a1417');ell(-29.4,-10,2.1,2.1,'#fff');ell(-23.6,-3.6,1,1,'#ffffffb0');
+}
+const PEB=Array.from({length:70},(_,i)=>[((i*61.8)%100)/100,((i*37.7)%100)/100,2+((i*13)%7)/2,i%4]);
+function plant(x,y,h,n,t,c){for(let i=0;i<n;i++){const b=x+(i-n/2)*h*.09,l=h*(.6+((i*7)%5)/10),s=calm?0:Math.sin(t*.7+i)*h*.05,dx=(i-n/2)*h*.07+s;g.beginPath();g.moveTo(b-h*.03,y);g.quadraticCurveTo(b+dx*.2-h*.05,y-l*.6,b+dx,y-l);g.quadraticCurveTo(b+dx*.4+h*.06,y-l*.5,b+h*.03,y);g.fillStyle=c[i%c.length];g.fill()}}
+function tank(t,o={}){
+ const r=o.round||0,night=r===3||o.night,k=o.k||Math.min(W/136,H/112),gy=H*(o.floor||.8);
+ rect(0,0,W,H,night?lin(0,0,0,H,'#0b4a5c','#07323f','#04222b'):lin(0,0,0,H,'#2f9a9c','#12707a','#0a4a55'));
+ const wall=['#46b0a6','#3f9fb3','#5a9fa0','#11566a'][r];g.globalAlpha=.35;
+ if(r===0){for(let i=0;i<4;i++){rr(W*(.05+i*.25),H*.06,W*.18,H*.24,4,wall);rr(W*(.05+i*.25),H*.33,W*.18,H*.16,4,wall)}}
+ if(r===1){for(let i=0;i<9;i++)rect(W*i/9,H*.1,W/20,H*.4,wall)}
+ if(r===2){for(let i=0;i<3;i++)rr(W*(.06+i*.32),H*.05,W*.25,H*.42,3,wall)}
+ if(r===3){for(let i=0;i<5;i++){ell(W*(.1+i*.2),H*.34,W*.075,H*.2,wall)}}
+ g.globalAlpha=1;
+ if(!night){g.globalAlpha=.13;for(let i=0;i<4;i++){const a=W*(.1+i*.27)+(calm?0:Math.sin(t*.3+i)*8);g.beginPath();g.moveTo(a,0);g.lineTo(a+W*.1,0);g.lineTo(a+W*.02,H);g.lineTo(a-W*.2,H);g.fillStyle='#e9fff0';g.fill()}g.globalAlpha=1}
+ plant(W*.93,gy+8,H*.55,7,t,night?['#0f5a52','#0b463f']:['#1f8f6b','#166f58','#2faa78']);plant(W*.04,gy+8,H*.36,5,t+2,night?['#0e4f4c']:['#19806a','#125f55']);
+ /* castle */
+ at(W*.2,gy+6,k*.8,()=>{const a=night?'#3d5563':'#b9c4b8',b=night?'#2c424f':'#8fa39b';rect(-13,-30,26,32,a);rect(3,-30,10,32,b);for(let i=0;i<3;i++)rect(-15+i*11,-37,8,8,i===2?b:a);path('M-6 2V-9C-6-17 6-17 6-9V2Z','#0a3a44');rect(-3,-24,4,6,'#0a3a44')});
+ const gr=lin(0,gy,0,H,night?'#4a5a58':'#e8cf9b',night?'#23383d':'#b78f64');g.beginPath();g.moveTo(0,gy+6);g.quadraticCurveTo(W*.3,gy-10,W*.55,gy+4);g.quadraticCurveTo(W*.8,gy+16,W,gy);g.lineTo(W,H);g.lineTo(0,H);g.fillStyle=gr;g.fill();
+ for(const[a,b,s,c]of PEB)ell(a*W,gy+14+b*(H-gy-10),s*1.5,s,(night?['#5d6d69','#374d52','#6d7a70','#2d4147']:['#f6e4bd','#c79a6b','#d9b07c','#fff1d2'])[c]);
+ const fx=W*(o.x||.445)+(o.dx||0)*k,fy=H*(o.y||.47)+(o.dy||0)*k+(calm?0:Math.sin(t*.8)*1.6*k);
+ g.globalAlpha=.25;ell(fx,gy+(H-gy)*.35,44*k,5*k,'#04222b');g.globalAlpha=1;
+ if(!o.nofish)at(fx,fy,k,()=>bernard(t),(o.tilt||0));
+ if(night){rect(0,0,W,H,'#03202b55')}
+ return{fx,fy,k,gy};
+}
+function room(a,b,c,fl=.72){rect(0,0,W,H*fl,a);rect(0,H*fl,W,H,b);rect(0,H*fl-4,W,7,c)}
+const box=fn=>at(W/2,H/2,Math.min(W/165,H/108),fn);
+function bowl(x,y,k,t){at(x,y,k,()=>{ell(0,25,27,4,'#0b2b3240');g.save();const p=new Path2D('M-20-24C-36-14-36 22-16 26L16 26C36 22 36-14 20-24Z');g.fillStyle='#d6f3f0';g.fill(p);g.clip(p);rect(-40,-14,80,44,lin(0,-14,0,26,'#57b9b9','#1c7f89'));rect(-40,19,80,10,'#e8cf9b');at(3,3,.47,()=>bernard(t));g.restore();g.strokeStyle='#ffffffb0';g.lineWidth=1.5;g.stroke(p);ell(0,-24,20,3.4,'#ffffff70');path('M-26-4C-27 4-25 12-21 17','','#ffffffa0',2)})}
+function mic(x,y,r,c='#1b2f36'){at(x,y,1,()=>{path('M0 0L0 24','','#53666b',2.2);rr(-4,-12,8,15,4,c);rect(-4,-3,8,2.2,'#ffe14d')},r)}
+function bottle(x,y,k,c){at(x,y,k,()=>{ell(0,1,10,2,'#0b2b3230');path('M-9 0V-19C-9-24-4-25-4-28H4C4-25 9-24 9-19V0Z','#e4fbfb');path('M-9 0V-14H9V0Z',c);rect(-9,-15,18,10,'#fff');path('M0-13C3-10 3-6 0-6C-3-6-3-10 0-13Z','#1c7f89');rr(-4,-33,8,6,1.5,'#6b2747');path('M-3-33C-3-42 3-42 3-33Z','#d25a5a')})}
+function eyeBig(open,t){ell(0,0,46,31,'#e8a184');g.save();const p=new Path2D('M-40 0C-24-27 24-27 40 0C24 24-24 24-40 0Z');g.fillStyle='#fffaf0';g.fill(p);g.clip(p);ell(0,0,16,16,'#2b8c93');ell(0,0,8,8,'#0a1417');ell(-5,-6,3.4,3.4,'#fff');
+ const y=-30+(1-open)*46;path(`M-50-50H50V${y-6}C20 ${y+8}-20 ${y+8}-50 ${y-6}Z`,'#d98a6d','#6b2747',2);g.restore();path('M-40 0C-24-27 24-27 40 0','','#6b2747',2.5);return y}
+function person(x,y,k,who){at(x,y,k,()=>{
+ const c={tibor:['#c9764f','#e9b08c','#e9e4da'],mirna:['#6b2747','#d9a07c','#2a1c22'],quill:['#f7f7f2','#a8714f','#3a3a3a']}[who];
+ path('M-28 44C-28 20-14 14 0 14C14 14 28 20 28 44Z',c[0]);path('M4 14C18 15 28 22 28 44H12Z','#00000022');rect(-6,4,12,14,c[1]);
+ if(who==='mirna'){ell(0,-14,19,20,c[2]);ell(0,-33,9,8,c[2])}
+ ell(0,-9,15,18,c[1]);
+ if(who==='tibor'){path('M-22-17C-18-34 18-34 22-17C8-21-8-21-22-17Z','#4f7a4b');path('M-25-16C-8-22 8-22 25-16C10-13-10-13-25-16Z','#3b5f3a');path('M-11 1C-5-4 5-4 11 1C8 7-8 7-11 1Z',c[2]);path('M14-25l5-6 3 7z','#d25a5a')}
+ if(who==='mirna'){path('M-15-14C-10-27 10-27 15-14C6-20-6-20-15-14Z',c[2]);path('M-4 2L5 1','','#6b2747',2);path('M-10 17L0 27L10 17','','#ffe14d',2.2);ell(0,29,4,4,'#ffe14d')}
+ if(who==='quill'){path('M-15-12C-19-34 17-36 15-12C10-22-8-24-15-12Z','#d8d8d0');path('M-4 2C-1 4 3 4 5 1','','#5a2a22',1.6);path('M-10 15L0 34L10 15','#1c7f89');}
+ ell(-6,-10,2,2.2,'#0a1417');ell(6,-10,2,2.2,'#0a1417');
+ if(who==='quill'){g.strokeStyle='#0a1417';g.lineWidth=1.6;for(const s of[-6.5,6.5]){g.beginPath();g.arc(s,-10,5.6,0,7);g.stroke()}path('M-1-10H1','','#0a1417',1.6)}
+ else path(who==='mirna'?'M-10-15L-3-13M10-15L3-13':'M-9-15H-3M3-15H9','','#4a2b22',1.6)})}
+function chair(x,y,k){at(x,y,k,()=>{path('M-14 40L14-2M14 40L-14-2','','#53666b',3);rr(-17,-34,34,18,3,'#d25a5a');path('M-14-16V0M14-16V0','','#53666b',3);rr(-18,-2,36,6,2,'#b54646');path('M4-36C10-36 14-34 14-26V-10H6V-26Z','#fff')})}
+function flyArt(k,t,land){at(0,0,k,()=>{const f=land||calm?0:Math.sin(t*60)*.3;at(0,-2,1,()=>ell(9,-7,10,4,'#dff3f3b0',-.5),f);at(0,-2,1,()=>ell(-9,-7,10,4,'#dff3f3b0',.5),-f);path('M-5 4L-12 10M0 6L-2 13M5 4L12 10','','#111c20',1.2);ell(0,1,6,8,'#22343b');ell(0,-8,5,4.4,'#22343b');ell(-3.4,-9,2.8,3,'#a4344b');ell(3.4,-9,2.8,3,'#a4344b')})}
+
+let pressBowl=0,trainOpen=.6,trainBand=.6,drillOn=false;
+const SC={
+ tank:t=>tank(t,{round:S.round}),
+ paper:t=>tank(t,{round:Math.min(2,S.round),dx:4}),
+ camp:t=>{room('#e07a5f','#5b2440','#3f152b');box(()=>{rr(-72,-44,38,46,2,'#fff');at(-53,-25,.32,()=>bernard(t));txt('0',-61,-8,9);txt('ПОРАЗОК',-45,-7,5);rr(18,-48,38,26,2,'#ffe3b8');txt('ВІН НЕ',37,-39,5);txt('КЛІПАЄ',37,-31,3.8);
+  path('M-30 34H40M-22 34V46M32 34V46','','#2b1020',5);rr(-32,26,74,8,3,'#0a4a55');path('M-20 26V-6M30 26V-6','','#c9d4d2',3.5);path('M-34-6H44','','#eef3f1',3);for(const s of[-32,-26,36,42])rr(s-2,-18,5,24,2,'#1b2f36');at(5,14,.36,()=>{eyeBig(.9,t)});at(64,44,1,()=>{bottle(0,0,.7,'#8fe9f2')})})},
+ train:t=>{room('#e07a5f','#5b2440','#3f152b');box(()=>{const y=v=>-30+(1-v)*46;at(-8,0,1.25,()=>{eyeBig(trainOpen,t)});
+  const Y=v=>(y(v)+4)*1.25;rr(58,Y(1)-6,12,Y(0)-Y(1)+12,6,'#3f152b');rr(55,Y(clamp(trainBand+.13)),18,Y(clamp(trainBand-.13))-Y(clamp(trainBand+.13)),4,'#ffe14d');ell(64,Y(trainOpen),7,7,Math.abs(trainOpen-trainBand)<.15?'#8fe9f2':'#fff')})},
+ shop:t=>{room('#ffd9a8','#0a4a55','#062f38',.8);box(()=>{rr(-70,-36,140,5,1,'#7a3a2a');rr(-70,12,140,6,1,'#7a3a2a');rr(-70,18,140,3,1,'#4f2218');[[-46,'#8fe9f2',1.05],[0,'#57b9b9',1.12],[46,'#ffb59a',1.2]].forEach(([x,c,k])=>bottle(x,12,k,c));for(let i=0;i<7;i++)rr(-62+i*19,-50+(i%3)*2,12,14-(i%3)*2,2,['#d25a5a','#fff','#1c7f89'][i%3]);txt('КРАПЛІ',0,33,12,'#6b2747')})},
+ coach:t=>{room('#3b8d92','#6b2747','#431329',.86);box(()=>{person(-48,8,.95,'tibor');person(2,4,1,'mirna');person(50,8,.95,'quill');rr(-86,44,172,300,2,'#431329');rr(-86,44,172,5,1,'#8d3b5e')})},
+ tape:t=>{room('#33203a','#1c1022','#120817',.8);box(()=>{rr(-54,-44,108,76,7,'#8c5a3c');rr(-54,24,108,8,3,'#5f3823');g.save();rr(-47,-38,80,58,9,'#0a4a55');g.clip();rect(-47,-38,80,58,lin(0,-38,0,20,'#7fd0c8','#2b7f86'));at(-6,-8,.62,()=>bernard(t*.4));g.globalAlpha=.16;for(let i=0;i<15;i++)rect(-47,-38+i*4,80,1.6,'#02181d');g.globalAlpha=1;txt('ПУСК',-41,-31,6,'#fff','left');g.restore();ell(43,-26,5,5,'#ffe3b8');ell(43,-12,5,5,'#ffe3b8');for(let i=0;i<4;i++)rect(38,2+i*4,10,1.6,'#5f3823');path('M-34 32L-40 50M34 32L40 50','','#5f3823',5)})},
+ press:t=>{room('#1c7f89','#0a4a55','#062f38',.78);box(()=>{for(let i=0;i<5;i++)for(let j=0;j<3;j++){rr(-76+i*32,-50+j*17,24,11,2,'#ffffff1f');txt(j%2^i%2?'КРАПЛІ':'ПЕЛВОРТ',-64+i*32,-44+j*17,j%2^i%2?5:3,'#ffffff90')}
+  bowl(36,-6,1.08,t);rr(-80,20,160,34,3,'#fff');rect(-80,20,160,5,'#d8e4e2');rr(-62,30,36,12,2,'#ffb59a');txt('ВИ',-44,36.4,8);rr(16,30,42,12,2,'#ffb59a');txt('БЕРНАРД',37,36.4,7);
+  [-64,-54,-46,-38,-28].forEach((x,i)=>mic(x,4+(i%2)*3,(i-2)*-.17,i%2?'#6b2747':'#1b2f36'));at(-46,-1,.66,()=>{path('M-26 32C-26 10-12 6 0 6C12 6 26 10 26 32Z','#e07a5f');rect(-5,-2,10,12,'#e9b08c');ell(0,-14,14,17,'#e9b08c');path('M-15-14C-18-36 18-38 15-14C8-24-8-22-15-14Z','#4a2b22');ell(-5,-14,2.6,3,'#fff');ell(6,-14,2.6,3,'#fff');ell(-4.4,-14,1.4,1.6,'#0a1417');ell(6.6,-14,1.4,1.6,'#0a1417');path('M-3-3H4','','#6b2747',1.5)});mic(20,2,-.12)})},
+ asleep:t=>{const q=Math.min(W/165,H/108);tank(t,{round:3,k:q*.8,x:.74,y:.5});rect(0,0,W*.47,H,'#c8604c');rect(W*.47-6,0,10,H,'#3f152b');at(W*.235,H*.5,Math.min(W*.47/64,H/92),()=>{rr(-27,-25,58,62,2,'#00000030');rr(-29,-28,58,62,2,'#fffaf0');g.strokeStyle='#0b2b32';g.lineWidth=1;g.strokeRect(-26,-25,52,56);const f='600 ';txt('ТИХО!',0,-17,5.1);const F='"Libre Franklin",sans-serif';['Бернард спить','з 6-ї вечора.','Риби сплять','і не кліпають.'].forEach((s,i)=>txt(s,0,-5+i*8.6,5,'#0b2b32','center',F));ell(0,-34,1.8,1.8,'#ffe14d')})},
+ statue:t=>{rect(0,0,W,H,lin(0,0,0,H,'#ff9a7a','#ffd9a8'));box(()=>{ell(54,-24,14,14,'#fff3c9');path('M-90 34C-60 14-30 26 0 20C40 12 60 24 90 16V70H-90Z','#3f8f76');path('M-90 44H90V280H-90Z','#2c6f60');rr(-24,20,48,30,2,'#d7dcd6');rr(8,20,16,30,2,'#aab4b0');rr(-29,16,58,7,2,'#eef1ec');rr(-16,28,30,12,1,'#ffe14d');txt('БАЧИЛИ',-1,34.4,6);path('M-20 16C-20-4-10-8 0-8C10-8 20-4 20 16Z','#b9c2be');path('M4-8C14-6 20 0 20 16H10Z','#93a09c');ell(0,-24,15,18,'#c9d1cd');path('M4-41C18-38 18-10 4-6C12-14 12-32 4-41Z','#a3afab');ell(-5,-25,4,4.6,'#fff');ell(6,-25,4,4.6,'#fff');ell(-5,-25,1.6,1.8,'#53666b');ell(6,-25,1.6,1.8,'#53666b');path('M-4-13H5','','#7d8a86',1.6);path('M-16-40C-10-48 10-48 16-40C10-35-10-35-16-40Z','#7a4a2e');path('M-14-42L-20-46M12-43L20-47M0-46L4-51','','#7a4a2e',1.8);ell(2,-46,7,4.6,'#6b2747');ell(-5,-50,3.4,3.2,'#6b2747');path('M-8-50l-5 1 5 1.6z','#ffe14d')})},
+ kitchen:t=>{room('#ffe3b8','#b5533c','#7a2f22',.76);box(()=>{rr(-72,-46,62,56,2,'#fff');rect(-68,-42,54,48,lin(0,-42,0,6,'#8fd6e6','#fdf1c4'));path('M-68 6C-50-12-30-4-14-10V6Z','#4f9a72');rect(-42,-42,3,48,'#fff');rect(-68,-20,54,3,'#fff');bowl(30,1,1.15,t);rr(-86,30,172,9,2,'#0a4a55');rr(-86,39,172,4,1,'#062f38');rect(-120,43,240,300,'#b5533c');ell(-34,29,20,4,'#fff');path('M-48 26C-50 16-22 16-22 26Z','#d9964f','#8a5226',1.6);rr(-68,13,13,17,2,'#ffe14d');path('M-68 17C-75 17-75 26-68 26','','#ffe14d',2.6)})},
+ book:t=>{room('#6b2747','#3f152b','#2a0c1c',.82);box(()=>{path('M0-34C-18-44-48-42-66-36V32C-48 26-18 24 0 36C18 24 48 26 66 32V-36C48-42 18-44 0-34Z','#fffaf0');path('M0-34C-10-39-24-42-36-42V25C-20 25-8 30 0 36Z','#00000012');path('M0-34V36','','#0b2b3260',1.4);for(let i=0;i<8;i++)path(`M-56 ${-24+i*6}H-12`,'','#0b2b3240',1.5);txt('Стор. 40',26,-28,5.5);txt('Чхання',36,-14,10);txt('Будьте здорові',36,2,7,'#a83f62');for(let i=0;i<3;i++)path(`M14 ${12+i*5}H58`,'','#0b2b3240',1.5);path('M52-42V-20l-4-4-4 4V-41Z','#ffe14d')})},
+ fly:t=>{room('#3b8d92','#6b2747','#431329',.84);box(()=>{rr(-22,2,44,50,2,'#ffe14d');rr(-66,-12+24,44,40,2,'#fff');rr(22,20,44,34,2,'#ffb59a');txt('1',0,24,20);txt('2',-44,34,17);txt('3',44,38,15);bowl(0,-20,.8,t);at(-44,0,1.6,()=>flyArt(.9,t,1));at(44,12,1,()=>{ell(0,2,5,5,'#c98a4a','');path('M-4-3L-7-12M4-3L7-12','','#d25a5a',3)})})},
+ inquiry:t=>{room('#8a4b33','#4f2218','#33120b',.8);box(()=>{for(let i=0;i<5;i++)rr(-78+i*33,-52,26,54,2,'#743b27');rr(-80,14,160,40,3,'#5b2a1c');rect(-80,14,160,6,'#a8654a');bowl(46,-12,1,t);at(-30,8,1,()=>{rr(-28,-30,54,38,2,'#e8b85c');rr(-28,-34,22,8,2,'#e8b85c');rr(-20,-23,38,24,1,'#fff');ell(-1,-11,9,9,'#fff');at(-1,-11,.8,()=>{ell(0,0,11,11,'#7a2d52');ell(0,0,9.6,9.6,'#fffdf4');ell(0,0,6.6,6.6,'#ffd23a');ell(0,0,4,4,'#0a1417')});txt('АНАТОМІЯ',0,4.6,5.4)},-.07);txt('МОРАЛЬНА НІЧИЯ',0,38,11,'#ffe14d')})},
+ bench:t=>{tank(t,{round:0,k:Math.min(W/165,H/108)*.95,x:.62,y:.4,floor:.62});rect(0,H*.8,W,H,'#6b2747');rect(0,H*.79,W,6,'#3f152b');at(W*.3,H*.62,Math.min(W/165,H/108)*1.1,()=>{path('M-20 46C-22 12-12 4 0 4C12 4 22 12 20 46Z','#0b2b32');ell(0,-10,12,15,'#4a2b22');rr(-19,40,38,300,0,'#0b2b32');path('M-14 24C-18 32-14 40-8 42','','#1f444c',4)})}
+};
+
+const VEIN=Array.from({length:30},(_,i)=>{const s=i%4,p=((i*.618)%1);return{s,p,b:R()*2-1,c:R()*2-1,l:.6+R()*.5,k:.6+R()}});
+function lids(c){
+ const a=H*.56*c, sag=H*.13*(1-c*.65);
+ const skin='#7c3350';
+ g.beginPath();g.moveTo(-5,-5);g.lineTo(W+5,-5);g.lineTo(W+5,a+sag*.55-H*.02);g.quadraticCurveTo(W/2,a-sag*1.15-H*.02,-5,a+sag*.55-H*.02);g.closePath();g.fillStyle=lin(0,0,0,Math.max(40,a+sag),'#54203a',skin);g.fill();g.strokeStyle='#2a0c1c';g.lineWidth=Math.max(4,H*.011);g.stroke();
+ const b=H-H*.46*c;g.beginPath();g.moveTo(-5,H+5);g.lineTo(W+5,H+5);g.lineTo(W+5,b-sag*.3+H*.02);g.quadraticCurveTo(W/2,b+sag*.7+H*.02,-5,b-sag*.3+H*.02);g.closePath();g.fillStyle=lin(0,b-20,0,H,skin,'#54203a');g.fill();g.stroke();
+}
+function matchView(t){
+ const M=match,dry=clamp(1-M.m/100),bl=Math.pow(dry,1.7)*(1-M.c*.2);
+ const s=DPR/(1+bl*17);off.width=Math.max(24,Math.round(W*s));off.height=Math.max(24,Math.round(H*s));
+ g=ox;ox.setTransform(off.width/W,0,0,off.height/H,0,0);
+ const pan=M.pan||0;ox.save();ox.translate(-pan*W*1.1,0);
+ const P=tank(t,{round:M.r,dx:M.fx,dy:M.fy,k:Math.min(W/112,H/125),x:.53,y:.45});
+ const e=M.ev;
+ if(e&&e.k==='bubble'){const q=clamp(e.t/2.2),z=q*q,X=P.fx-50*P.k+(W/2-P.fx+50*P.k)*z,Y=P.fy+8*P.k+(H*.45-P.fy-8*P.k)*z,rad=(4+Math.min(W*.42,H*.3)*z);if(e.t<6){ell(X,Y,rad,rad,'#bff2f03d');g.lineWidth=Math.max(1.5,rad*.03);g.strokeStyle='#e8ffffb8';g.stroke();g.beginPath();g.arc(X,Y,rad*.78,3.5,4.5);g.lineWidth=rad*.07;g.strokeStyle='#ffffffa0';g.lineCap='round';g.stroke()}}
+ if(e&&e.k==='snail'){const X=W*1.2-e.t/14*W*1.4;at(X,H*.42,Math.min(W/112,H/125)*1.25,()=>{ell(3,9,25,8,'#d9b38c');ell(-20,4,6,9,'#d9b38c',-.4);path('M-22-3L-27-14M-17-4L-17-15','','#d9b38c',2.4);ell(-27,-15,2,2,'#0a1417');ell(-17,-16,2,2,'#0a1417');ell(7,-3,17,16,'#a05a3c');g.beginPath();for(let a=0;a<13;a+=.3){const q=15-a*1.1;g.lineTo(7+Math.cos(a)*q,-3+Math.sin(a)*q)}g.strokeStyle='#5f2f20';g.lineWidth=2;g.stroke()})}
+ if(pan>0){rect(W,0,W*1.6,H,'#c8604c');rect(W,0,W*.05,H,'#3f152b');rect(W,H*.8,W*1.6,H*.2,'#6b2747');at(W*1.62,H*.42,Math.min(W/80,H/120),()=>{rr(-27,-19,54,40,2,'#00000030');rr(-28,-21,54,40,2,'#fffaf0');if(M.r<3){txt('ВИХІД',-1,-5,7);txt('НЕ СТАВИТИ',-1,6,5.4)}else{txt('ТИХО!',-1,-10,5);for(let i=0;i<3;i++)rect(-19+i*2,-2+i*6,36-i*4,1.6,'#0b2b3290')}})}
+ ox.restore();
+ g=cx;cx.setTransform(DPR,0,0,DPR,0,0);cx.imageSmoothingEnabled=true;cx.imageSmoothingQuality='high';
+ cx.globalAlpha=1;cx.drawImage(off,0,0,W,H);
+ if(bl>.01){const d=.9/s*DPR;[[1,0],[-1,0],[0,1],[0,-1],[.7,.7],[-.7,.7],[.7,-.7],[-.7,-.7]].forEach(([a,b],i)=>{cx.globalAlpha=1/(i+2);cx.drawImage(off,a*d,b*d,W,H)});cx.globalAlpha=1}
+ if(dry>.05){const q=cx.createRadialGradient(W/2,H/2,Math.min(W,H)*(.62-.42*dry),W/2,H/2,Math.hypot(W,H)*.55);q.addColorStop(0,'#f2c9a000');q.addColorStop(1,`rgba(232,150,110,${dry*.72})`);cx.fillStyle=q;cx.fillRect(0,0,W,H);
+  cx.lineCap='round';for(const v of VEIN){const L=Math.min(W,H)*.52*dry*v.l;let x,y,dx,dy;if(v.s===0)[x,y,dx,dy]=[v.p*W,0,0,1];else if(v.s===1)[x,y,dx,dy]=[v.p*W,H,0,-1];else if(v.s===2)[x,y,dx,dy]=[0,v.p*H,1,0];else[x,y,dx,dy]=[W,v.p*H,-1,0];
+   cx.strokeStyle=`rgba(190,44,66,${dry*.6})`;cx.lineWidth=v.k*2.4;cx.beginPath();cx.moveTo(x,y);const mx=x+dx*L*.5+dy*L*.25*v.b,my=y+dy*L*.5+dx*L*.25*v.b,ex=x+dx*L+dy*L*.2*v.c,ey=y+dy*L+dx*L*.2*v.c;cx.quadraticCurveTo(mx,my,ex,ey);cx.moveTo(mx*.7+ex*.3,my*.7+ey*.3);cx.lineTo(mx+dx*L*.2-dy*L*.22*v.c,my+dy*L*.2-dx*L*.22*v.c);cx.stroke()}}
+ if(e&&e.k==='fly'){const q=clamp(e.t/2.4),u=1-q,a=e.t*3.4,k=Math.min(W,H)/62;let X=W/2+Math.cos(a)*W*.42*u,Y=H*.6+Math.sin(a*1.6)*H*.22*u;if(e.gone){const z=clamp((e.t-e.gone)/.8);X+=z*W*.7;Y-=z*H*.6}at(X,Y,1,()=>flyArt(k*(1.15+u*-.5),t,e.sat&&!e.gone))}
+ if(e&&e.k==='sneeze'&&!e.done&&!M.over){const q=clamp(e.t/e.len),r=Math.min(W,H)*.16;cx.beginPath();cx.arc(W/2,H*.45,r,-1.57,-1.57+6.28*q);cx.strokeStyle='#ffe14d';cx.lineWidth=7;cx.lineCap='butt';cx.stroke()}
+ lids(M.c);
+}
+
+/* ---------- match ---------- */
+let match=null,held=false;
+const hud={clock:$('#clock'),wet:$('#wet b'),hint:$('#hint'),cap:$('#cap'),where:$('#where'),hold:$('#hold')};
+const put=(el,s)=>{if(el.textContent!==s)el.textContent=s};
+const POWER=()=>{const c=COACH[S.coach];return{T:[55,72,90,110][S.round]+S.train*4+S.tapes*2+S.drops*5+c.T,D:28+S.drops*2,fall:1.25+S.train*.05+c.w*.15,warn:c.w}};
+function startMatch(){
+ fly(false);const p=POWER(),r=S.round,order=[['bubble','fly','sneeze'],['fly','bubble','sneeze','snail'],['snail','sneeze','bubble','fly'],['bubble','fly','snail','sneeze']][r],q=[];
+ let t=9,i=0;while(t<p.T+20){q.push([t+R()*2,order[i%order.length]]);i++;t+=r===0?13:14.5}
+ match={r,...p,m:100,c:1,t:0,started:false,opened:false,ev:null,q,cause:null,over:false,paused:false,fx:0,fy:0,tx:0,ty:0,driftAt:7,talkAt:2.5,capUntil:0,seen:{},ok:0,dips:0,dipping:false,ot:0,bern:0,grace:0,used:{}};
+ held=false;document.body.classList.add('match');put(hud.where,`${ROUND[r]}. ${VENUE[r]}`);put(hud.clock,'0.0');put(hud.hint,'');hud.cap.textContent='';hud.hold.classList.remove('on');
+ $('#away').hidden=false;$('#ctl').style.display='';hud.hold.disabled=false;
+ $('#card').className='on';$('#card div').innerHTML=r===0?`<h2>Правила</h2><p>Тримайте кнопку, і ваші очі лишаться розплющеними. Вони сохнутимуть.</p><p>Відпустіть на мить, і повіки почнуть опускатися, а очі зволожуватися. Натисніть знову, доки повіки не зустрілися.</p><p>Якщо повіки зустрілися, ви кліпнули. Отже, ви програли.</p><div class="btns"><button class="b go" id="ready">Зрозуміло</button></div>`
+  :`<h2>${ROUND[r]}</h2><p>${['','Зала Б. Бадмінтон перенесли на інший день. У вашому кутку: '+cn()+'.','Конференц-зала. Графин із водою накрили, щоб ніхто не мав переваги. У вашому кутку: '+cn()+'.','Пів на восьму вечора. Лампи приглушили. Він уже на місці. Можливо, він на місці ще з минулого разу.'][r]}</p><p>Тримайте, щоб не кліпнути. Ненадовго відпускайте, щоб зволожити очі.</p><div class="btns"><button class="b go" id="ready">Сісти на місце</button></div>`;
+ $('#ready').onclick=()=>{$('#card').className='';sfx.bell();match.ready=true;say('Суддя','Очі приготувати. Бернарде, вам як завжди.',99);hud.hold.focus({preventScroll:true})};$('#ready').focus({preventScroll:true});
+}
+const cn=()=>COACH[S.coach].name.replace(/^A /,'a ');
+function say(who,s,d=5.6){const M=match;hud.cap.textContent='';if(who){const b=document.createElement('b');b.textContent=who;hud.cap.append(b)}hud.cap.append(s);M.capUntil=M.t+d}
+function once(a,k){const M=match,u=M.used[k]||(M.used[k]=[]);let c=a.filter(x=>!u.includes(x));if(!c.length){u.length=0;c=a}const x=pick(c);u.push(x);return x}
+function lose(cause){const M=match;if(M.over)return;M.over=true;M.cause=cause;M.ot=0;fly(false);put(hud.hint,'');cause==='sneeze'?sfx.sneeze():0;sfx.lose();held=false;hud.hold.classList.remove('on');$('#ctl').style.display='none';hud.cap.textContent=''}
+function stepMatch(dt){
+ const M=match;M.bern+=M.started?dt:0;
+ if(M.over){M.ot+=dt;
+  if(M.cause==='away'){M.pan=clamp(M.ot/1.6);M.pan=M.pan*M.pan*(3-2*M.pan);M.c=Math.max(0,M.c-dt*3);M.m=Math.min(100,M.m+dt*40)}
+  else{M.c=M.ot<1.5?Math.min(1,M.c+dt*5):Math.max(.02,M.c-dt*1.1);if(M.ot>1.4)M.m=Math.min(92,M.m+dt*160)}
+  if(M.ot>(M.cause==='away'?3.6:2.9)&&!M.shown){M.shown=true;resultCard()}
+  return}
+ if(!M.ready)return;
+ if(!M.started){if(held){M.started=true;hud.cap.textContent='';M.capUntil=0}return}
+ if(M.paused){if(held){M.paused=false;M.grace=.6;put(hud.hint,'')}return}
+ if(!M.opened){M.c=Math.max(0,M.c-dt*1.6);if(M.c<=0)M.opened=true;return}
+ M.t+=dt;M.grace-=dt;
+ const L=COACH[S.coach],nm=L.name;
+ if(held||M.grace>0){M.c=Math.max(0,M.c-dt/.33)}else M.c+=dt/M.fall;
+ if(M.c>.3&&!M.dipping){M.dipping=true;M.dips++}
+ if(M.c<.05&&M.dipping){M.dipping=false;if(M.t>M.capUntil&&(M.dips===1||R()<.12))say('',once(REF,'ref'),4)}
+ const e=M.ev;let mult=1,regen=1;
+ if(e){e.t+=dt;
+  if(e.k==='fly'){if(e.t>2.4&&!e.sat){e.sat=true;fly(false);put(hud.hint,'У вас на носі муха. Трохи опустіть повіки, щоб її зігнати.')}
+   if(e.sat&&!e.gone){mult=2.1;if(M.c>.5){e.gone=e.t;M.ok++;fly(true);put(hud.hint,'Муха полетіла. На наступний матч повернеться.');sfx.good()}else if(e.t>11){e.gone=e.t;fly(true);put(hud.hint,'Муха полетіла сама. Ніхто не дав їй відчути себе зайвою.')}}
+   if(e.gone&&e.t>e.gone+2.4)endEv()}
+  if(e.k==='sneeze'){if(e.t>=e.len&&!e.done){e.done=true;if(M.c>.2){M.c=.8;return lose('sneeze')}M.ok++;sfx.good();put(hud.hint,'Минулося. Ви не чхнули. Ніхто ніколи не дізнається, чого це коштувало.')}if(e.t>e.len+3)endEv()}
+  if(e.k==='bubble'){if(e.t>1.8&&e.t<6){regen=2;if(!e.say){e.say=1;put(hud.hint,'Бульбашка заважає, і суддя вас не бачить. Дайте повікам відпочити.')}if(M.c>.3&&!e.ok){e.ok=1;M.ok++}}if(e.t>=6&&!e.pop){e.pop=1;sfx.blub();put(hud.hint,'Бульбашка лопнула. Усі поводяться, як раніше.')}if(e.t>8)endEv()}
+  if(e.k==='snail'){mult=.55;if(e.t>14){M.ok++;endEv()}}
+ }else if(M.q.length&&M.t>=M.q[0][0]){const k=M.q.shift()[1];M.ev={k,t:0,len:4+M.warn};
+  put(hud.hint,{fly:'До зали залетіла муха.',sneeze:'Іде чих. Тримайтеся, доки мине.',bubble:'Бернард випустив бульбашку.',snail:'По склу повзе равлик. Нервам можна відпочити, очам ні.'}[k]);if(k==='fly')fly(true);if(k==='bubble')sfx.blub()}
+ M.m-=100/M.D*mult*dt*(M.c>.3?.2:1);if(M.c>.3)M.m+=46*(M.c-.05)*regen*dt;
+ M.m=Math.min(M.m,100*(1-Math.pow(M.t/M.T,2)));
+ if(M.c>=1)return lose('lids');
+ if(M.m<=0)return lose(e&&e.k==='fly'&&e.sat&&!e.gone?'fly':'dry');
+ /* the opponent */
+ if(M.t>M.driftAt){M.tx=(R()*2-1)*9;M.ty=(R()*2-1)*6;M.driftAt=M.t+10+R()*5;M.driftSay=M.t+1.3}
+ M.fx+=(M.tx-M.fx)*dt*.55;M.fy+=(M.ty-M.fy)*dt*.55;
+ if(M.driftSay&&M.t>M.driftSay){M.driftSay=0;say(nm,once(L.drift,'drift'));M.talkAt=M.t+6.6}
+ else if(M.t>M.talkAt&&M.t>=M.capUntil){M.talkAt=M.t+7.4;if(M.m<38)say(nm,once(L.low,'low'));else if(R()<.3)say('',once(CROWD,'crowd'));else say(nm,once(L.talk,'talk'))}
+ if(M.capUntil&&M.t>M.capUntil){hud.cap.textContent='';M.capUntil=0}
+}
+function endEv(){match.ev=null;fly(false);put(hud.hint,'')}
+function pause(){const M=match;held=false;hud.hold.classList.remove('on');if(M&&M.started&&!M.over&&!M.paused&&M.opened){M.paused=true;M.c=Math.min(M.c,.2);fly(false);put(hud.hint,'Гру зупинено. Тримайте, щоб продовжити. Бернардові не сказали.')}}
+function resultCard(){
+ const M=match,s=M.t.toFixed(1);S.purse+=40+Math.round(M.t*.7);const f=clamp(M.t/M.T);
+ S.log[M.r]={t:M.t,cause:M.cause,f,d:Math.round([8,31,55,79][M.r]+f*12+Math.min(6,M.ok*2))};
+ if(M.t>(mem.best||0)){mem.best=M.t;save()}
+ $('#card').className='on';$('#card div').innerHTML=`<h2>${M.cause==='away'?'Ви відвели погляд':M.cause==='sneeze'?'Ви чхнули':'Ви кліпнули'}</h2><p>Ви: <b>${s} с</b><br>Бернард: <b id="bern"></b>, і далі дивиться</p><p>${M.r===3?'Здається, він не помітив, що вже все.':M.cause==='away'?'Що він зробив далі, ви не бачили. Далі він не зробив нічого.':pick(['Він не поворухнувся. Він трохи поворухнувся. Він не поворухнувся.','Здається, він не знає результату, а це ознака чемпіона.','Ваші очі знову розплющуються. Він точно там, де був.'])}</p><div class="btns"><button class="b go" id="cont">${M.r===3?'Вийти з арени':'Прочитати про це в газеті'}</button></div>`;
+ $('#cont').onclick=()=>{sfx.tap();const c=M.cause;leaveMatch();if(M.r<3)return paper();ending(c==='away'?'asleep':c==='sneeze'?'sneeze':c==='fly'?'fly':f>=.75?'long':S.respect>=3?'kitchen':'plain')};$('#cont').focus({preventScroll:true});
+}
+function leaveMatch(){match=null;fly(false);$('#card').className='';document.body.classList.remove('match')}
+
+/* ---------- screens ---------- */
+const panel=$('#panel');
+function show(html,sc,acts={}){scene=sc;drill=null;panel.innerHTML=html;panel.scrollTop=0;panel.querySelectorAll('[data-a]').forEach(b=>b.addEventListener('click',()=>{wake();sfx.tap();acts[b.dataset.a](b)}));const h=panel.querySelector('h1,h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
+const btn=(a,t,sub='',c='',dis=false)=>`<button type="button" class="b ${c}" data-a="${a}"${dis?' disabled':''}>${t}${sub?`<small>${sub}</small>`:''}</button>`;
+const endList=()=>`<ul>${Object.keys(END).map(k=>mem.found.includes(k)?`<li><b>${END[k].t}</b>Знайдено</li>`:`<li class="no"><b>Так ви ще не програвали</b>${END[k].hint}</li>`).join('')}</ul>`;
+
+function title(){
+ S.round=0;const run=mem.run;
+ show(`<h1>Гляделки з рибою</h1><p>Одна людина. Одна риба. Чотири матчі. Повіки є лише в когось одного, і це не фаворит.</p>
+ <div class="btns">${run?btn('cont','Повертатися далі',`Підготовка: ${ROUND[run.round]||ROUND[1]}`,'go'):''}${btn('new',run?'Почати нову кар’єру':'Почати','',run?'':'go')}</div>
+ <details><summary>Способів програти знайдено: ${mem.found.length} з ${Object.keys(END).length}</summary>${endList()}</details>`,'tank',
+ {new:()=>{S=fresh();mem.run=null;save();intro()},cont:()=>{S=Object.assign(fresh(),run);S.round===3&&S.pressed?press():camp()}});
+}
+function intro(){show(`<h2>Суперник</h2><div class="row"><span>Бернард</span><span>340 грамів</span><span>Виграв усе, не програв нічого</span></div><p>Він живе в задній кімнаті зоомагазину в Пелворті. Його ще ніхто не переміг у гляделки. Навесні спробував один листоноша. Тепер він працює деінде.</p><p>Ви зайшли по абажур. Він подивився на вас. Ви подивилися на нього. Потім ви кліпнули, а він ні, і продавець це бачив.</p><p>Ви попросили про справжній матч. Запала тиша. Риба нічого не сказала.</p><div class="btns">${btn('go','До преси','','go')}</div>`,'tank',{go:press})}
+
+function press(){
+ const r=S.round;if(r===3){S.pressed=true;finalCopy=JSON.parse(JSON.stringify(S));checkpoint()}
+ const pool=PRESS[r].slice(),qs=[];const n=r===0?1:2;while(qs.length<n)qs.push(pool.splice(Math.floor(R()*pool.length),1)[0]);let i=0;
+ const ask=()=>{const q=qs[i];show(`<p class="kick">Пресконференція, запитання ${i+1} з ${n}</p><h2>${q[0]}</h2><div class="btns">${q[1].map((a,j)=>btn(j,'«'+a[0]+'»')).join('')}</div>`,'press',Object.fromEntries(q[1].map((a,j)=>[j,()=>answer(a)])))};
+ const react={steel:['Ручки заворушилися. Бернарда питають про те саме, і він мовчить довше.','Хтось ззаду каже «о-о», а тоді перепрошує.','Вашу відповідь перекладають рибі: повертають до неї аркуш.'],respect:['Бернард трохи підпливає до вашого мікрофона. У залі дуже тихо.','Репортерка опускає блокнот. Колись у неї була рибка.','По першому ряду передають серветку.'],odd:['Пауза. Потім іще одна пауза, за першу.','Прессекретар дивиться на стелю. Там пляма у формі лампи.','«Наступне запитання», — каже хтось. Можливо, це були ви.']};
+ const answer=a=>{if(a[2]==='respect')S.respect++;show(`<p class="kick">Завтрашній заголовок</p><div class="paper"><div class="mast">Пелвортський вісник</div><h2>${a[1]}</h2></div><p>${pick(react[a[2]])}</p><div class="btns">${btn('n',i+1<n?'Наступне запитання':r===3?'Зробити останню заяву':'Іти на арену','','go')}</div>`,'press',{n:()=>{i++;i<n?ask():r===3?last():startMatch()}})};
+ const last=()=>show(`<p class="kick">Остання заява</p><h2>Зала чекає. Бернард теж у залі.</h2><div class="btns">${btn('go','«Побачимося з ним о пів на восьму».','Зіграти фінал.')}${S.file?btn('file','Покласти на стіл папку з анатомією.','Папка тонка. У ній одна фотографія ока.'):''}${btn('ret','«Я завершую кар’єру. Сьогодні. До матчу».','Це теж зараховують як поразку.')}</div>`,'press',{go:startMatch,file:()=>ending('inquiry'),ret:()=>ending('retire')});
+ ask();
+}
+const bars=()=>`<div class="score" role="group" aria-label="Гідність за матчами">${S.log.map((l,i)=>`<div><span>Матч ${i+1}</span><i><b style="width:${l.d}%"></b></i><span>${l.d}%</span></div>`).join('')}</div>`;
+function paper(){
+ const r=S.round,l=S.log[r];
+ show(`<div class="paper"><div class="mast">Пелвортський вісник</div><h2>${HEAD[r]}</h2><p>${LEAD[r]}</p><p>${CAUSE[l.cause][r]} Час: ${l.t.toFixed(1)} с.</p><p>${TAIL[r]}</p></div><p class="kick">${RATE[r]}</p>${bars()}<div class="btns">${btn('go','Піти додому й подумати','','go')}</div>`,'paper',{go:()=>{S.round++;S.days=3;S.pressed=false;checkpoint();camp()}});
+}
+function camp(){
+ checkpoint();const r=S.round,d=S.days;
+ show(`<h2>Тренувальний табір</h2><p>${CAMP[r-1]}</p><div class="row"><span>${d===0?'Днів не лишилося':d===1?'Лишився 1 день':d+' дн. лишилося'}</span><span>Гаманець: ${S.purse}</span><span>Куток: ${COACH[S.coach].name}</span></div>
+ <div class="btns">${btn('train','Тренувати повіки','Забирає день. Міцніші повіки опускаються повільніше.','',!d)}${btn('tape','Вивчати його матчі',S.tapes>=TAPES.length?'Ви бачили все, що він будь-коли робив. Це була одна річ.':'Забирає день. Ви вчитеся триматися трохи довше.','',!d||S.tapes>=TAPES.length)}${btn('drops','Купити краплі',S.drops?'У вашій сумці: '+DROPS[S.drops-1][0].toLowerCase()+'.':'Крапель у сумці немає, лише чек.')}${btn('coach','Найняти тренера','Хтось має пояснювати, що робить риба.')}${btn('go','До преси','А далі матч.','go')}</div>`,'camp',{train:training,tape,drops:shop,coach:hire,go:press});
+}
+function shop(){
+ show(`<h2>Краплі для очей</h2><p>Аптекарка бачить вас і трохи приглушує світло. У гаманці: ${S.purse}.</p><div class="btns">${DROPS.map((x,i)=>btn(i,`${x[0]}, ${x[1]}`,S.drops>i?'У вас уже є ці або кращі.':x[2],'',S.drops>i||S.purse<x[1])).join('')}${btn('b','Назад до табору','','go')}</div>`,'shop',{b:camp,...Object.fromEntries(DROPS.map((x,i)=>[i,()=>{S.purse-=x[1];S.drops=i+1;sfx.good();camp()}]))});
+}
+function hire(){
+ const ks=['tibor','mirna','quill'];
+ show(`<h2>Тренери</h2><p>На ваше оголошення відгукнулося троє. Стільцеві сказали, і він добре це сприйняв. У гаманці: ${S.purse}.</p><div class="btns">${ks.map(k=>btn(k,`${COACH[k].name}, ${COACH[k].cost}`,S.coach===k?'Уже у вашому кутку.':COACH[k].bio,'',S.coach===k||S.purse<COACH[k].cost)).join('')}${btn('b','Назад до табору','','go')}</div>`,'coach',{b:camp,...Object.fromEntries(ks.map(k=>[k,()=>{S.purse-=COACH[k].cost;S.coach=k;sfx.good();camp()}]))});
+}
+function tape(){
+ const x=TAPES[S.tapes];
+ show(`<h2>${x.t}</h2><p>${x.d}</p><p class="kick">Що ви бачите?</p><div class="btns">${x.o.map((o,i)=>btn(i,o[0])).join('')}</div>`,'tape',Object.fromEntries(x.o.map((o,i)=>[i,()=>{S.tapes++;S.days--;if(o[2]==='file')S.file=true;if(o[2]==='respect')S.respect++;checkpoint();show(`<h2>Ваші нотатки</h2><p>${o[1]}</p><p>Ви перемотуєте касету. Картинка від цього не міняється.</p><div class="btns">${btn('b','Назад до табору','','go')}</div>`,'tape',{b:camp})}])));
+}
+let drill=null;
+function training(){
+ const x=DRILL[S.drill%DRILL.length];
+ show(`<h2>${x[0]}</h2><p>${x[1]}</p><p id="dl">Тримайте, щоб підняти повіку, відпустіть, щоб опустити. Біла крапка має бути в жовтій смузі.</p><div class="btns"><button type="button" class="hold">Тримайте, щоб підняти</button></div>`,'train');
+ trainOpen=.35;trainBand=.6;drill={t:0,good:0,v:0,on:false,x};held=false;
+}
+function stepDrill(dt){
+ const d=drill;if(!d.on){if(held)d.on=true;else return}
+ d.t+=dt;d.v+=((held?1.5:-1.35)-d.v*1.9)*dt;trainOpen+=d.v*dt;if(trainOpen<0||trainOpen>1){trainOpen=clamp(trainOpen);d.v=0}
+ trainBand=.55+Math.sin(d.t*.75)*.24;if(Math.abs(trainOpen-trainBand)<.15)d.good+=dt;
+ const el=$('#dl');if(el)put(el,`У смузі: ${d.good.toFixed(1)} с. Лишилося: ${Math.max(0,12-d.t).toFixed(0)} с.`);
+ if(d.t>=12){const good=d.good>=6;drill=null;held=false;S.train+=good?1.5:1;S.drill++;S.days--;checkpoint();sfx.good();
+  show(`<h2>${good?'Добре тренування':'Тренування'}</h2><p>${d.x[2]}</p><p>Повіка була в смузі ${d.good.toFixed(1)} с. ${good?'Тренер записує це й малює поруч маленьке око.':'Тренер каже, що в повіки є характер, а це не те саме, що контроль.'}</p><div class="btns">${btn('b','Назад до табору','','go')}</div>`,'camp',{b:camp})}
+}
+function ending(k){
+ leaveMatch();const e=END[k],isNew=!mem.found.includes(k);if(isNew)mem.found.push(k);mem.run=null;save();sfx.good();
+ const l=S.log[3];
+ show(`<p class="kick">Фінал ${mem.found.length} з ${Object.keys(END).length} знайдено</p><h2>${e.t}</h2>${(k==='asleep'&&S.coach==='chair'?[e.p[0],e.p[1],'Кожен матч починався о пів на восьму. Ви обертаєтеся до свого кутка. Стілець увесь цей час стояв обличчям до картки.',e.p[3]]:e.p).map(p=>`<p>${p}</p>`).join('')}
+ <p class="kick">${k==='asleep'?'Гідність: повна. Не було нікого, хто не спав і міг би її забрати.':RATE[3]}</p>${S.log.length?bars():''}
+ <div class="btns">${btn('f','Назад у день перед фіналом','Програйте інакше.','go')}${btn('t','На початок')}</div><details><summary>Інші способи програти</summary>${endList()}</details>`,e.s,
+ {f:()=>{S=JSON.parse(JSON.stringify(finalCopy));press()},t:title});
+}
+
+/* ---------- input ---------- */
+const inMatch=()=>match&&match.ready&&!match.over;
+function down(){wake();held=true;(match?hud.hold:panel.querySelector('.hold'))?.classList.add('on')}
+function up(){held=false;document.querySelectorAll('.hold.on').forEach(b=>b.classList.remove('on'))}
+let pid=null;
+document.addEventListener('pointerdown',e=>{
+ if(e.button)return;const h=e.target.closest('.hold')||(inMatch()&&e.target.closest('#stage')&&!e.target.closest('button'));
+ if(!h)return;e.preventDefault();pid=e.pointerId;down()});
+document.addEventListener('pointerup',e=>{if(e.pointerId===pid){pid=null;up()}});
+document.addEventListener('pointercancel',e=>{if(e.pointerId===pid){pid=null;inMatch()?pause():up()}});
+/* iOS: stop selection, loupe, double-tap zoom and callouts while holding */
+document.addEventListener('touchstart',e=>{if(e.target.closest('.hold')||(inMatch()&&e.target.closest('#stage')&&!e.target.closest('button')))e.preventDefault()},{passive:false});
+document.addEventListener('touchmove',e=>{if(match||held)if(!e.target.closest('#card'))e.preventDefault()},{passive:false});
+for(const k of['contextmenu','selectstart','dragstart','gesturestart'])document.addEventListener(k,e=>{if(match||(e.target.closest&&e.target.closest('.hold,#stage')))e.preventDefault()});
+const isKey=e=>e.code==='Space'||e.code==='Enter';
+document.addEventListener('keydown',e=>{if(!isKey(e)||!(inMatch()||drill))return;if(e.target.closest('#away,#mute'))return;e.preventDefault();if(!e.repeat)down()});
+document.addEventListener('keyup',e=>{if(isKey(e)&&held){e.preventDefault();up()}});
+$('#away').addEventListener('click',()=>{const M=match;if(M&&M.started&&!M.over){sfx.tap();M.paused=false;lose('away')}});
+$('#away').addEventListener('pointerdown',e=>{e.preventDefault();const M=match;if(M&&M.started&&!M.over){M.paused=false;lose('away')}});
+addEventListener('blur',()=>match?pause():up());
+document.addEventListener('visibilitychange',()=>{if(document.hidden){match?pause():up();if(ac)ac.suspend().catch(()=>{})}else if(ac)ac.resume().catch(()=>{})});
+
+/* ---------- loop ---------- */
+let prev=0;
+function frame(ts){
+ const real=Math.min(.05,(ts-prev)/1000||0);prev=ts;now+=real;
+ for(let i=0;i<speed;i++){if(match)stepMatch(real);else if(drill)stepDrill(real)}
+ g=cx;cx.setTransform(DPR,0,0,DPR,0,0);cx.globalAlpha=1;
+ if(match){matchView(now);put(hud.clock,match.t.toFixed(1));hud.wet.style.width=clamp(match.m/100)*100+'%';const b=$('#bern');if(b)put(b,match.bern.toFixed(1)+' с')}
+ else SC[scene](now);
+ requestAnimationFrame(frame);
+}
+title();requestAnimationFrame(frame);
+/* used only for automated testing */
+window.fishTest={get S(){return S},get match(){return match},get drill(){return drill},get held(){return held},set speed(v){speed=v},band:()=>[trainOpen,trainBand],scenes:()=>Object.keys(SC),scene:s=>{scene=s},found:()=>mem.found};
+}
+</script>
+</body>
+</html>

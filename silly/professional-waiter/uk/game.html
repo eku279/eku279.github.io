@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,indexifembedded">
+<link rel="canonical" href="https://eku279.github.io/silly/professional-waiter/uk/">
+<title>Професійний чекальник</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Sofia+Sans+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&display=swap">
+<style>
+:root{color-scheme:light;--pink:#eab9ae;--ox:#6d2435;--deep:#43121f;--ink:#2b0f19;--paper:#fffaf6;--yel:#ffd23f;--mut:#76505b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--deep);color:var(--ink);font:500 17px/1.4 Fira Sans,"Helvetica Neue",Arial,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.cond{font-family:"Sofia Sans Condensed","Arial Narrow",Arial,sans-serif;font-weight:700;line-height:1.05;margin:0}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+#app{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;position:relative}
+header{display:flex;align-items:center;gap:14px;padding:8px max(14px,2vw);color:var(--paper)}
+#rankbox{flex:1.3}#rankbox .cond{overflow:visible}#patbox{flex:1}
+header .cond{font-size:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lab{font-size:13px;line-height:1.3;color:#f0c9c0;display:flex;justify-content:space-between;gap:6px;white-space:nowrap}
+.bar{height:7px;border-radius:4px;background:#ffffff26;overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;background:var(--yel);width:0;transition:width .4s}
+#pat i{background:var(--pink)}
+#mute{width:44px;height:44px;border-radius:50%;background:#ffffff1c;display:grid;place-items:center;flex:none}
+#scene{position:relative;overflow:hidden;background:var(--pink);min-height:0}
+#scene>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.p{transition:transform .95s cubic-bezier(.4,.1,.4,1)}
+.bob{animation:bob 3.4s ease-in-out infinite;transform-origin:0 0}
+.walk .bob{animation:walk .32s ease-in-out infinite}
+@keyframes bob{50%{transform:scaleY(1.012)}}
+@keyframes walk{50%{transform:translateY(-4px) rotate(-1.5deg)}}
+.head{transition:transform .35s;transform-origin:0 -114px}
+#shut{transition:transform 1.3s ease-in}
+#bub{position:absolute;max-width:min(230px,58%);background:var(--paper);padding:7px 11px;border-radius:12px;font-size:15px;line-height:1.28;opacity:0;transition:opacity .2s;pointer-events:none;box-shadow:0 2px 0 #2b0f1933;z-index:3}
+#bub.on{opacity:1}
+#bub::after{content:"";position:absolute;left:var(--tail,30px);bottom:-9px;border:5px solid transparent;border-top:6px solid var(--paper);border-bottom:0;margin-bottom:3px}
+#tick{position:absolute;left:50%;top:50%;width:170px;background:var(--yel);border-radius:4px;padding:14px 14px 12px;text-align:center;transform:translate(-50%,-50%) rotate(-3deg) scale(.7);opacity:0;pointer-events:none;transition:.2s;z-index:5;box-shadow:0 8px 0 #2b0f1930}
+#tick.on{opacity:1;transform:translate(-50%,-50%) rotate(-3deg) scale(1)}
+#tick b{display:block;font:700 76px/1 "Sofia Sans Condensed","Arial Narrow",sans-serif}
+#tick span{font-size:14px;line-height:1.25;display:block}
+#tick::before,#tick::after{content:"";position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:var(--pink);margin-top:-8px}
+#tick::before{left:-8px}#tick::after{right:-8px}
+#promo{position:absolute;left:50%;top:14px;transform:translate(-50%,-220%);background:var(--ox);color:var(--paper);padding:9px 18px;border-radius:6px;text-align:center;transition:transform .45s;z-index:6;width:max-content;max-width:88%}
+#promo.on{transform:translate(-50%,0)}
+#promo .cond{font-size:24px;color:var(--yel)}
+#promo span{font-size:15px}
+#slip{background:var(--paper);padding:0 max(16px,calc(50vw - 380px)) 10px;height:142px;position:relative;overflow:hidden}
+#time{height:6px;margin:0 calc(-1*max(16px,calc(50vw - 380px))) 10px;background:#2b0f1914}
+#time i{display:block;height:100%;background:var(--yel);width:0}
+#main{font-size:18px;line-height:1.32;margin:0;font-weight:600}
+#sub{font-size:15px;line-height:1.3;color:var(--mut);margin:4px 0 0}
+#main.res{font-weight:500}
+#main .pts{display:inline-block;background:var(--yel);border-radius:4px;padding:0 6px;font-weight:600;font-size:15px;margin-right:6px}
+#main .pts.bad{background:var(--ox);color:var(--paper)}
+#ctl{padding:10px max(10px,calc(50vw - 386px)) 14px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;min-height:102px}
+#ctl button{background:var(--pink);border-radius:10px;height:78px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:14px;line-height:1.1;font-weight:600;box-shadow:0 5px 0 #b57d74;position:relative;overflow:hidden;padding:0 2px}
+#ctl button:active,#ctl button.dn{transform:translateY(4px);box-shadow:0 1px 0 #b57d74}
+#ctl button.hint{background:var(--yel);box-shadow:0 5px 0 #bf9410}
+#ctl svg{width:30px;height:30px;position:relative}
+#ctl span{position:relative}
+#sg{position:absolute;left:0;bottom:0;height:100%;width:0;background:#fff6;pointer-events:none}
+#sg.good{background:var(--yel)}
+#ctl.two{grid-template-columns:1fr 1fr}
+#ctl.two button{font-size:17px;padding:0 10px}
+.ov{position:absolute;inset:0;z-index:10;overflow-y:auto;display:none;-webkit-overflow-scrolling:touch}
+.ov.on{display:block}
+#app.pre #slip,#app.pre #ctl{display:none}
+#start.on{position:relative;inset:auto;grid-row:3/5;overflow:visible}
+#start .card{background:var(--deep);color:var(--paper);padding:20px max(20px,calc(50vw - 380px)) 24px}
+#start h1{font-size:clamp(42px,8vw,56px)}
+#start p{margin:8px 0 16px;max-width:56ch;color:#f6d9d2}
+.go{background:var(--yel);color:var(--ink);border-radius:8px;height:56px;padding:0 20px;font-size:19px;font-weight:600;box-shadow:0 5px 0 #bf9410}
+.go:active{transform:translateY(4px);box-shadow:0 1px 0 #bf9410}
+.go.alt{background:var(--pink);box-shadow:0 5px 0 #b57d74}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+#end,#recs{background:var(--pink)}
+.sheet{max-width:1000px;margin:0 auto;padding:0 18px 34px}
+#art{display:block;width:100%;height:clamp(180px,30vh,270px)}
+.sheet h2{font-size:clamp(34px,7vw,50px);margin:16px 0 8px}
+.sheet h3{font-size:25px;margin:0 0 8px}
+.sheet p{margin:0 0 14px;max-width:62ch}
+.kick{font-size:15px;color:var(--ox);font-weight:600;margin:16px 0 -12px!important}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:12px;background:var(--ox);color:var(--paper);padding:14px 16px;border-radius:8px;margin:24px 0 20px}
+.nums b{display:block;font:700 30px/1 "Sofia Sans Condensed","Arial Narrow",sans-serif;color:var(--yel)}
+.nums span{font-size:14px;line-height:1.2;display:block;margin-top:3px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px;margin-top:26px}
+.cols ol,.cols ul{list-style:none;margin:0;padding:0;background:var(--paper);border-radius:8px;overflow:hidden}
+.cols li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:8px;padding:9px 12px;font-size:16px;line-height:1.25;border-top:1px solid #2b0f1918;align-items:baseline}
+.cols li:first-child{border:0}
+.cols li small{display:block;font-size:14px;color:var(--mut);font-weight:400}
+.cols li.me{background:var(--yel)}.cols li.me small{color:#5c3f10}
+.cols li em{font-style:normal;font-weight:600}
+.cols ul li{grid-template-columns:28px minmax(0,1fr)}
+.cols ul li.no em{font-weight:500;color:var(--mut)}
+.note{font-size:14px;color:#5c2a35;margin:8px 0 0!important}
+@media(max-height:640px){#slip{height:118px}#ctl{min-height:84px;padding-block:8px 10px}#ctl button{height:62px}#main{font-size:16px}#sub{font-size:14px}}
+@media(max-width:380px){#ctl button{font-size:13px}#ctl{gap:6px}}
+@media(prefers-reduced-motion:reduce){.bob,.walk .bob{animation:none}.p,#shut{transition-duration:.01s}}
+</style>
+</head>
+<body>
+<div id="app" class="pre">
+<header>
+  <div id="rankbox"><div class="cond" id="rank">Стояч-аматор</div><div class="lab"><span id="wp">Очок чекання: 0</span></div><div class="bar" id="prog"><i></i></div></div>
+  <div id="patbox"><div class="lab" style="margin-top:23px"><span>Терпіння</span><span id="patn">70</span></div><div class="bar" id="pat"><i></i></div></div>
+  <button id="mute" aria-label="Увімкнути або вимкнути звук"></button>
+</header>
+<div id="scene"><svg id="svg" aria-label="Приймальня, у ній черга"></svg><div id="bub"></div><div id="tick"><span id="tk1"></span><b id="tkn"></b><span id="tk2"></span></div><div id="promo"><div class="cond"></div><span></span></div></div>
+<div id="slip" aria-live="polite"><div id="time"><i></i></div><p id="main"></p><p id="sub"></p></div>
+<div id="ctl"></div>
+<div class="ov on" id="start"><div class="card"><h1>Професійний чекальник</h1><p>Чекання — ваша професія. Сьогодні перед вами п’ятеро людей, одне віконце й бланк, який ви вже двічі заповнювали. Човгайте, зітхайте й вистоюйте собі шлях на вершину справи, у якої вершини немає.</p><div class="row"><button class="go" id="play">Узяти талон</button><button class="go alt" id="rec">Зала стояння</button></div></div></div>
+<div class="ov" id="end"></div>
+<div class="ov" id="recs"></div>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i),R=Math.random,pick=a=>a[R()*a.length|0],cl=(v,a,b)=>Math.max(a,Math.min(b,v));
+const store={get(){try{return JSON.parse(localStorage.getItem('profwaiter1'))||{}}catch(e){return{}}},set(o){try{localStorage.setItem('profwaiter1',JSON.stringify(o))}catch(e){}}};
+let save=Object.assign({best:0,ends:[],runs:0},store.get());
+
+/* ---------- words ---------- */
+const RANKS=[[0,'Стояч-аматор',''],[60,'Принагідний тупцювальник','Тепер вам можна спиратися, але ні на що.'],[150,'Зареєстрований вештач','Ваше вештання взято на облік.'],[260,'Дипломований черговик','По диплом стоїть черга.'],[380,'Старший стояльник','Вам дозволено вживати слово «черга» як дієслово.'],[480,'Присяжний чекальник','Тепер ви маєте право на довше чекання.'],[600,'Майстер стояння','Вашим колінам надіслано листа.'],[700,'Гросмейстер чекання','Далі нічого немає. Залишайтеся на лінії.']];
+// a: right action. w: optional replies to particular wrong actions
+const EV={
+sigh:[
+ ['Чоловік біля віконця відкрив свою теку. У ній друга тека.','Розважливе зітхання. Троє кивають, не обертаючись.'],
+ ['Службовиця просить його вписати ім’я. Він питає котре.','Ви зітхаєте носом, як навчали.'],
+ ['За віконцем запрацював принтер. Він друкує сторінку про принтер.','Ви зітхаєте йому в такт. Звучить майже як задумано.'],
+ ['«Щойно ж було тут», — каже чоловік біля віконця, відкриваючи першу з дев’яти кишень.','Ви зітхаєте раз на кишеню. Бездоганний темп.'],
+ ['Службовиця пішла в когось спитати. Хтось пішов на обід.','Зітхання з чітким початком, серединою й кінцем.'],
+ ['Людина біля віконця розповідає про своє коліно. Далі буде друге коліно.','Ви зітхаєте за обидва коліна.'],
+ ['Ручка на ланцюжку не дістає до бланка. Бланк несуть до ручки.','Тихе зітхання, присвячене ланцюжку.'],
+ ['Йому потрібна печатка в трьох примірниках. На печатці написано «копія».','Ви зітхаєте двічі, а тоді ще раз для справи.'],
+ ['Службовиця читає бланк уголос. Усіма голосами.','Ви зітхаєте на виносках, де зітханню й місце.'],
+ ['Потрібен підпис людини, яка «саме паркується».','Довге, автомобільне зітхання.']],
+cut:[
+ ['Жінка йде просто до віконця. Їй «тільки спитати».','Ви зітхаєте. Вона знімає запитання й бере листівку.'],
+ ['Чоловік обходить усіх, піднявши палець. «На секундочку», — каже він.','Ви зітхаєте рівно секунду. Він поважає точність і йде.'],
+ ['Хтось попереду каже, що стояв тут «раніше, духом».','Ви зітхаєте. Дух рушає далі.'],
+ ['До віконця прямує чоловік із драбиною. Людину з драбиною ніхто ніколи не зупиняє.','Ви зітхаєте на драбину. Досі ніхто не пробував.'],
+ ['«Мені лише печатку», — каже жінка з валізою, на якій написано «ПЕЧАТКИ (ПОРОЖНЬО)».','Ваше зітхання доходить до неї раніше, ніж вона до віконця.']],
+ticket:[
+ ['Хтось питає, який зараз номер. Усі дивляться на різні стіни.','Ви перевіряєте талон. Номер {n}. Ви так і підозрювали.'],
+ ['Табло видає звук, але нічого нового не показує.','Ви перевіряєте талон: а раптом змінилося з вашого боку.'],
+ ['Чоловік каже, що сьогодні приймають лише парні номери. Каже він це нікому.','Ви звіряєтеся з талоном. І вирішуєте нічого про це не казати.'],
+ ['Ваша рука в кишені. Кишеня легша, ніж була.','Талон на місці. Ви обоє вдаєте, що ніхто й не сумнівався.'],
+ ['За спиною кажуть, що їхній талон «старший за ваш».','Ви перевіряєте. На вашому стоїть четвер. Ви з гідністю його складаєте.'],
+ ['Викликають номер, якого ніхто не розчув. Можливо, це був кашель.','Ви перевіряєте талон. Кашлю на ньому немає.'],
+ ['У двох людей однакові талони. Поводяться вони дуже чемно.','Ви перевіряєте свій. Він унікальний, як і всі.'],
+ ['Лежить листівка: «Чи ваш талон іще ваш?»','Ви перевіряєте. Ваш. Листівку залишаєте почитати в поїзді.']],
+clock:[
+ ['У вас відчуття, що минуло чимало часу.','Ви дивитеся на годинник. Минуло дві хвилини.'],
+ ['Годинник один раз голосно цокає, а тоді замислюється.','Ви дивитеся саме тієї миті. Годинник, здається, зворушений.'],
+ ['Хтось каже: «Після одинадцятої йде швидше». У нього спальний мішок.','Ви дивитеся на годинник. Він такого не обіцяв.'],
+ ['Чоловік питає, чи є у вас час. Вигляд у нього такий, ніби хоче позичити.','Ви дивитеся на годинник і кажете. Він каже, що сподівався на інший.'],
+ ['Уся черга водночас дивиться вгору.','Ви теж дивитеся, на пів секунди пізніше. Зріла, неквапна робота.'],
+ ['Висить табличка: «Годинник лише для орієнтування».','Ви дивитеся на годинник, щоб зорієнтуватися. Він каже стояти, де стоїте.'],
+ ['Світло перейшло підлогою й тепер лежить на другому вашому черевику.','Ви звіряєте з годинником. Черевик трохи поспішає.'],
+ ['Вам призначено «між дев’ятою і п’ятою».','Ви дивитеся на годинник. Поки що слова дотримують.']],
+let:[
+ ['Літній чоловік з одним конвертом каже, що він дуже швидко.','Ви його пропускаєте. У конверті інші конверти.'],
+ ['Жінка каже, що через чотири хвилини в неї скінчиться стоянка. Каже це з десятої.','Ви її пропускаєте. Зала думає про вас краще, недовго.'],
+ ['Чоловік із тортом питає, чи не можна йому часом перед вами.','Ви його пропускаєте. На торті написано: «ПЕРЕПРОШУЄМО ЗА ЗАТРИМКУ».'],
+ ['За вами хтось із зовсім маленьким запитанням і дуже великою пошарпаною справою.','Ви пропускаєте. Потім ви про це думатимете, і довго.'],
+ ['Пані каже, що їй тільки щось забрати. Що саме, не каже.','Ви махаєте їй, щоб проходила. Так правильно ще ніхто не махав.'],
+ ['У студента в цій будівлі іспит. Іспит зі стояння в черзі.','Ви його пропускаєте. За те, що погодився, у нього мінус чотири бали.'],
+ ['Чоловік просить пропустити, бо з ним вазон, а той хвилюється.','Ви звільняєте місце. Рослина ніби заспокоюється.']],
+still:[
+ ['На вас дивиться інспекторка Комісії з чекання. Професійно нічого не робіть.','Ви нічого не робили. Вона довго писала. Схоже на похвалу.'],
+ ['На ваш рукав сіла муха. Схоже, вона теж чекає. Не рухайтеся.','Ви обоє витримали. Муху прийняли першою.'],
+ ['Кажуть: «Ніхто нічого не чіпайте», — і йдуть. Нічого не чіпайте.','За весь цей час ви нічого не торкнулися. Видатна стриманість.'],
+ ['Хтось робить фото для буклета. Стійте точно так, як стоїте.','Ви на сторінці 9 буклета «Чекання: чого очікувати». Дуже природний вигляд.'],
+ ['Датчик руху вас уже давно не помічає. Хай так і буде.','Світло про вас і далі не знає. Оце майстерність.']],
+skip:[['З {m} табло перескакує просто на {q}. Ваш номер {n}.','Ви перевіряєте талон. {n}. Справжнє число. Відоме вже багато століть.']]};
+const SERVEACT={shuffle:'Ви човгаєте вперед і торкаєтеся стійки. Вона холодніша, ніж вам уявлялося.',sigh:'Ви зітхаєте на скло й протираєте його рукавом.',ticket:'Ви піднімаєте талон. {n}. Вона киває. Це найкращий день у вашому житті.',clock:'Ви дивитеся на годинник. Уперше вигляд у нього гордий.',let:'За звичкою ви пропонуєте своє місце чоловікові позаду. Він каже, що йому незручно.'};
+const LUNCH=[
+ ['clock','На віконниці написано: «БУДУ О 13:00». Якого дня, не написано.','Ви дивитеся на годинник. Потім на віконницю. Потім на годинник. Добра форма.'],
+ ['sigh','За віконницею хтось дуже старанно чистить яйце.','Ви зітхаєте в бік віконниці. Чищення стихає, потім триває далі.'],
+ ['still','Ви перші в черзі до зачиненого віконця. Не святкуйте.','Ви не святкували. Спостерігачі назвали це зрілим виступом.'],
+ ['ticket','Прибиральниця миє підлогу довкола вас і питає, чи ви лишаєтеся.','Ви показуєте талон. Цей номер вона вже бачила. Вона миє далі.'],
+ ['sigh','За віконницею сміх. Потім чайник. Потім знову сміх.','Зітхання рідкісної глибини. Чайник шанобливо вимикається.'],
+ ['clock','Обід триває вже довгенько.','12:04. Обід тільки починається.'],
+ ['still','Віконниця деренчить. Не реагуйте. Може, це перевірка.','Це була перевірка. А ще це був візок.']];
+const CH=[
+ {q:'Звільняється стілець. Усі це бачать.',o:[['Сісти',-12,16,'Ви сіли. Було чудово. Комісію з чекання повідомлено.'],['Стояти далі',22,-2,'Ви стоїте. Стілець зайняло пальто.']]},
+ {q:'Приносять анкету. Чи задоволені ви чеканням поки що?',o:[['Дуже',12,2,'Дякуємо. Задоволених приймають останніми, бо їм і чекати добре.'],['Спитайте згодом',16,2,'Спитають. Хтось записав, де ви стоїте.']]},
+ {q:'Службовиця гукає через усю залу: ваш бланк рожевий чи синій?',o:[['Рожевий',12,-3,'Тепер треба синій. Рожевий був до вівторка.'],['Синій',12,-3,'Правильно. Синіх більше не приймають.']]},
+ {q:'Чоловік попереду просить потримати його місце. Здається, буквально.',o:[['Потримати',18,-3,'Ви тримаєте два місця. Важче, ніж здається.'],['Відмовити',10,3,'Він киває й просить вішалку. Вішалка одразу погоджується.']]},
+ {q:'«Ви в черзі?» — питає жінка, дивлячись, як ви стоїте в черзі.',o:[['Так',12,-2,'«Ні, я про ТУ чергу», — каже вона і йде її шукати.'],['Ще ні',14,2,'Вона дякує за чесність і стає деінде.']]},
+ {q:'Повз проїжджає візок, на ньому одне печиво.',o:[['Узяти',8,8,'Це печиво для вітрини. Ви кладете його назад, із надкушеного боку.'],['Не брати',18,-2,'Ви даєте печиву проїхати. Воно кружляє тут із весни.']]}];
+const W2={q:'По той бік зали відчинено віконце 2. Черги там немає зовсім.',o:[['Піти до віконця 2','window2'],['Лишитися тут',30,-2,'Ви лишаєтеся. Аматори пішли б. Ви бачили очі того службовця. Вони не кліпають.']]};
+const GAP=['Черга посунулася. Перед вами проміжок, десь на один черевик.','Когось прийняли. Таке буває. Тепер є проміжок.','Попереду звільнилося місце. Люди позаду про це знають.','Пальто перед вами посунулося вперед. Людина в ньому теж.','Є проміжок. Довго він проміжком не буде.','Рух попереду. З’являється чистий, придатний проміжок.'];
+const GAPOK=['Ви човгаєте вперед. Дрібні кроки, пласка стопа, жодної видимої надії.','Човгання як за підручником. Підлога майже не помітила.','Ви просуваєтеся на одне місце з таким виглядом, ніби це нічого не означає.','Ви займаєте проміжок. Десь піднімають табличку з оцінкою.','Вперед. Недалеко, але в правильному напрямку.','Ви підсовуєтеся. Черевики дякують за нову плитку.','Ви стаєте на місце, ще тепле від попередника.'];
+const GAPNO=['Чоловік сприймає проміжок як запрошення і стає в нього. У нього термос.','Доки ви помітили, у проміжку вже хтось був. Вона каже, що стояла тут завжди.','Проміжок зайняла родина з однієї особи з багажем на чотирьох.','Ви задовго дивилися на проміжок. Тепер це пан.'];
+const NOIDEA={shuffle:['Ви човгаєте. Нікуди. Тепер ви ближче до чужого коміра.','Ви човгаєте на місці. У деяких установах це вважають вправою.','Ви виграєте чотири сантиметри й віддаєте їх назад із ввічливості.','Ви підсовуєтеся. Пальто попереду каже: «Мгм».'],
+ sigh:['Не та мить для зітхання. Воно влучає в дитячу кульку.','Ви зітхаєте. Гарно, але ніхто не просив.','Зітхання йде не туди й повертається.'],
+ ticket:['Замість цього ви перевіряєте талон. {n}. Справа була не в талоні.','На талоні {n}. Інших порад він не дає.','Ви дивитеся на талон, щоб уникнути ситуації. Ситуація триває.'],
+ clock:['Ви дивитеся на годинник. Він перший відводить погляд.','Ви перевіряєте час. Справа була не в часі.','Годинник до цього не причетний, і так і каже.'],
+ let:['Ви пропонуєте своє місце. Його займають, доки ви не договорили.','«Прошу, після вас», — кажете ви не на те запитання. Попереду стає чоловік.','Ви когось пропускаєте. Не допомогло, але зроблено дуже гарно.']};
+const FREE={shuffle:['Ви злегка човгаєте. Настрій кращає, відстань ні.','Ви виконуєте профілактичне човгання.','Ви перекочуєтеся з п’яти на носок. Тільки для досвідчених.','Ви човгаєте вперед, і вас лагідно повертає чийсь рюкзак.','Ви ставите вперед другу ногу. Швидше не стає.','Ви робите пів кроку й називаєте це поступом.'],
+ sigh:['Маленьке особисте зітхання. Не для преси.','Ви зітхаєте. Хтось незнайомий зітхає у відповідь. Розмови між вами не буде ніколи.','Зітхання в мінорі.','Ви зітхаєте. Листівки ворушаться.','Профілактичне зітхання. Клапани чисті.','Ви зітхаєте на плакат про зітхання.'],
+ ticket:['На талоні {n}. Минулого разу було те саме, тільки фарби було більше.','{n}. Ви читаєте з другого боку. Усе ще {n}, більш-менш.','Ви дивитеся на зворот. На звороті: «Див. лицьовий бік».','{n}. Ви знаєте його краще за власний номер телефону.','Ви перевіряєте талон. Тепер на ньому згин, там, де була надія.','Ви проводите по номеру пальцем. Частина номера йде з вами.'],
+ clock:['Ви дивитеся на годинник. Хвилинна стрілка трохи відступає, від сором’язливості.','Ви перевіряєте час. Приблизно той самий.','За годинником стежили. Він відповідно сповільнився.','Ви дивитеся на секундну стрілку, доки вона не питає, чи може вам допомогти.','Ви дивитеся на годинник так твердо, що він втрачає хвилину.','Годинник починає вас упізнавати.'],
+ let:['Ви пропонуєте місце чоловікові позаду. Він погоджується, доки ви не договорили.','Ви пропускаєте когось зовсім без причини. Їй це підозріло, але вона йде.','«Прошу, після вас». Тепер у вас є друг, і він перед вами.','Ви поступаєтеся місцем. Хтось позаду починає плескати, а тоді вагається.','Ви когось пропускаєте. Вас питають, чи давно ви тут працюєте.']};
+const IGNORE=['Ви нічого не робили. Не те нічого.','Мить минула. Вона стала в кінець черги.','Ви пропустили. Ви думали про полиці.','Від вас нічого. Інспекторка робить дуже маленьку позначку.','Нагода трохи почекала, а тоді її прийняли.'];
+const MOVED=['Ви поворухнулися. Вона щось записує й підкреслює.','Ви не втрималися. Професіонали бачили.','Це був рух. Очки знято, чемно.'];
+const CHAT=['Я стояв за ним. Потім я став ним.','Це черга до черги?','За старого килима було швидше.','Я брав бутерброд. Це було в понеділок.','Мого кузена якось прийняли.','Здається, я не вимкнув духовку. У березні.','Вам треба бланк 12. Дванадцятий забрали.','Я просто зайшов погрітися.','Мгм.','Рухається?','До вас рухалося.','Я був біля того віконця. Я про це не говорю.','Ви компостуєте талони? Ні? Гаразд.','Я їм сказав: дев’ята. Вони мені розповіли казку.','Мій номер — літера.','Я починав молодим.','Він «майже закінчив», ще коли стільці були сині.','Раніше були треті двері.','Я тримаю для когось місце. Забув, для кого.','Ручка в мене є. Я її не позичаю.','Кажуть, номер 9 досі там.','Це ваш лікоть чи мій?','Я прочитав усю дошку оголошень. Двічі. Вона змінюється.','Я сюди заради атмосфери.','До гудіння звикаєш. Потім за ним сумуєш.','Проситимуть доказ доказу.','Мені казали прийти пізніше. Це пізніше.','Гарна черга.','Бачив я й кращі. У столиці.','Не дивіться рослині в очі.','Я не в черзі. Я біля.','Як почуєте дзвінок, це не нам.','Коли я зайшов, у мене було волосся.','Це не пляма. Це мапа.','Про мій прийом ходять чутки.','Цить. Вона взяла печатку.','Хибна тривога. Вона її переставила.','Хтось із нас має щось сказати.','Я не буду. Але хтось має.'];
+const OFF=['Хвилинку.','А друга половина цього є?','А копія копії?','Мені треба спитати.','Тут написано, що вас двоє.','Наступний. Ні, не ви.','Це фотографія бланка.','А вчора прийти не пробували?','Це я можу тільки в середу.','Де підпис? Ні. Де ще?','Чудово. Це не той.'];
+const LUNCHCHAT=['Передай сіль.','Він іще там?','Не дивися. Він побачить, що дивишся.','Біля віконниці якийсь чоловік.','Ні, інший.','Хто лишив бланк у холодильнику?'];
+const TK=['Дійсний, доки не дивитеся','Не є обіцянкою','Зберігайте або ні','Одне чекання, дорослий','Берегти від води. Берегти спокій. Відступити.','Цим боком догори','Час не повертається','Пропустити колись'];
+const INTRO=['Ви берете талон {n}. На табло {d}. Зі статистичного погляду чудово.','Стежте за повідомленням, а тоді натискайте те, що пасує до моменту.'];
+const HINT={shuffle:'Професіонал посунувся б уперед.',sigh:'Професіонал зітхнув би. Тримайте кнопку, щоб вийшло гарніше.',ticket:'Професіонал перевірив би талон.',clock:'Професіонал глянув би на годинник.',let:'Професіонал сказав би: «Після вас».',still:'Професіонал не натиснув би нічого.'};
+const ENDS=[
+ ['served','Інше віконце 4','Викликають ваш номер. Ви підходите. Службовиця читає бланк від початку до кінця, потім від кінця до початку, і дуже мило до вас ставиться. Це віконце 4. Вам треба віконце 4. Воно точнісінько таке, але в іншій будівлі.','Для тих, кого нарешті прийняли.'],
+ ['walkout','Формально ви пішли','Ви розвернулися й пішли з високо піднятою головою. До виходу черга. Впорядкована, добре освітлена, одинадцять людей. Хтось питає, чи взяли ви талон.','Для тих, у кого скінчилося терпіння.'],
+ ['staff','Працівник установи','Ви пропустили стільки людей, що вам почали дякувати на посаді. У якусь мить вам на шию почепили бейдж. Тепер ви тут працюєте. Перше завдання: сказати черзі, що вже недовго.','Для тих, хто не може перестати казати «після вас».'],
+ ['furniture','Інвентарний номер 4117','Ви стояли так нерухомо й так довго, що до вас чесно дійшла людина з наліпками. Ви в описі: «Вішалка для пальт, жовта, одна». Щоберезня вас рахуватимуть.','Для тих, хто нічого не робить, і ретельно.'],
+ ['tomorrow','Приходьте завтра','О п’ятій світло гасне в тому порядку, у якому його встановлювали. Ваш талон дійсний сьогодні. Завтра потрібен буде талон на завтра, а їх видають тільки сьогодні, до п’ятої.','Для тих, хто згубив лік часу.'],
+ ['blank','Клаптик паперу','Ви перевіряли талон, доки номер не стерся. Службовиця дивиться його на світло й погоджується, що це клаптик паперу. Можна подати заяву на заміну. Черга ця сама, з кінця.','Для тих, хто мусить бути певний свого номера.'],
+ ['first','Перше місце в черзі','Ви так часто дивилися на годинник, що він не витримав і пішов назад. 08:59. Установу ще не відчинили. Перед вами немає нікого й ніколи не було. Ви ще ніколи не були так близько.','Для тих, хто не зводить очей із годинника.'],
+ ['longsigh','Довге зітхання','Ви видихали довше, ніж витримує будівля. Бланки повилітали з лотків. На іншому поверсі відчинилися двері. Установу закрито на шість тижнів, доки не з’ясують, куди поділося повітря. Талон, будь ласка, збережіть.','Для тих, у кого виняткові легені.'],
+ ['window2','Віконце 2','До віконця 2 не було черги, бо віконце 2 намальоване на стіні. Дуже гарна робота. Ви простояли біля нього сорок хвилин, і намальований службовець обслужив вас найкраще за весь день.','Для тих, кого вабить коротша черга.'],
+ ['grand','Гросмейстер чекання','Інспекторка закриває планшетку. Відбувається коротка церемонія, із затримкою. Ви отримуєте найвище звання у стоянні та диплом, який видають у віконці 4. Візьміть, будь ласка, талон.','Для найкращих із найкращих. Дійдіть до найвищого звання й погодьтеся.']];
+const BOARD=[['Забуте кимось пальто',9412,'Тридцять один рік. Жодної скарги.'],['Чоловік, який зайшов у 1987-му',7205,'Триває. Пережив два килими.'],['Двоє чоловіків, кожен каже, що він перший',5150,'Спільний результат. Не розмовляють.'],['Рослина біля батареї',3388,'Формально спирається.'],['Жінка, якій тільки щось віддати',1940,'Що саме, не каже.'],['Чиясь парасоля',1102,'За сухої погоди дискваліфікована.'],['Голуб',655,'У приміщенні.'],['Відлуння в коридорі Б',420,'Повторює найкращі результати.'],['Стілець',145,'Розслідують, чи не сидів.'],['Чоловік, який спитав, чи це пекарня',30,'Пішов. Пошкодував.']];
+
+/* ---------- drawing ---------- */
+const COATS=['#3f6f8a','#8a4b7d','#4c4a78','#b3543c','#5a6b4e','#7a5640','#2f5560','#a33d5a','#55506a'],SKIN=['#f3c9a5','#e0a67c','#b97a50','#8a5636','#f7d7bd'],HAIR=['#2a1a16','#6b3f24','#c9a15c','#9a9a9a','#e8e2da','#7c2f1e'];
+const PROPS={none:'',folders:'<g transform="translate(-40 -84)"><rect width="30" height="8" fill="#ffd9a0"/><rect x="-2" y="8" width="32" height="8" fill="#b7d3dc"/><rect x="1" y="16" width="29" height="8" fill="#f1efe9"/><rect x="-1" y="-8" width="28" height="8" fill="#d98b8b"/></g>',
+ brief:'<path d="M-26 -58v-8h10v8" fill="none" stroke="#3c2417" stroke-width="3"/><rect x="-38" y="-58" width="34" height="24" rx="3" fill="#7a4a2b"/><rect x="-38" y="-48" width="34" height="3" fill="#0003"/><rect x="-24" y="-50" width="6" height="7" fill="#e6c25a"/>',
+ plant:'<path d="M-24 -72q-16-10-14-32q14 8 14 32q0-26 10-36q8 20-10 36" fill="#4f8a55"/><path d="M-34 -74h20l-3 18h-14z" fill="#c06a45"/>',
+ umb:'<path d="M-22 -72V-6q0 6-6 6" fill="none" stroke="#2b0f19" stroke-width="3"/><path d="M-28 -60h12l-4 46h-4z" fill="#a33d5a"/>',
+ scroll:'<path d="M-32 -74h16V-8q-2 8-14 7-14-1-22 1 4-8 20-9z" fill="#fffaf2"/><path d="M-29-66h9M-29-58h10M-29-50h7M-29-42h10M-29-34h8M-29-26h10M-29-18h6" stroke="#b9a59d" stroke-width="1.6"/>',
+ lamp:'<path d="M-24 -40V-84" stroke="#e6c25a" stroke-width="4"/><path d="M-38 -84h28l-6-22h-16z" fill="#f6e7c8"/><rect x="-33" y="-42" width="18" height="5" fill="#b38f2f"/>',
+ env:'<rect x="-40" y="-76" width="26" height="17" fill="#fffaf2"/><path d="M-40-76l13 10 13-10" fill="none" stroke="#c9b3a8" stroke-width="1.6"/>',
+ cake:'<rect x="-46" y="-72" width="34" height="4" fill="#d8d8e0"/><rect x="-43" y="-88" width="28" height="16" fill="#fff4ef"/><rect x="-43" y="-90" width="28" height="6" rx="3" fill="#e58aa0"/><circle cx="-29" cy="-93" r="3" fill="#a3203f"/>',
+ ladder:'<path d="M-40 -150L-20 -4M-28 -152L-8 -6M-38-130l12-1M-35-106l12-1M-32-82l12-1M-28-58l12-1M-25-34l12-1" stroke="#c98d3d" stroke-width="4" fill="none"/>',
+ ticket:'<g transform="translate(-39 -74) rotate(-8)"><rect width="20" height="13" rx="1" fill="#fffaf2"/><path d="M4 5h12M4 9h8" stroke="#a33d5a" stroke-width="1.6"/></g>',
+ clip:'<rect x="-42" y="-88" width="24" height="32" rx="2" fill="#7a4a2b"/><rect x="-39" y="-84" width="18" height="26" fill="#fffaf2"/><rect x="-34" y="-91" width="9" height="6" fill="#999"/>'};
+const HAIRS=[(h)=>`<path d="M-11-142Q-8-151 3-149 16-146 15-130 14-122 10-119 11-131 4-137-3-141-11-142Z" fill="${h}"/>`,
+ h=>`<path d="M-12-141Q-8-152 4-150 18-147 17-126L18-104Q10-101 7-106L8-130Q2-138-12-141Z" fill="${h}"/>`,
+ h=>`<circle cx="14" cy="-146" r="8" fill="${h}"/><path d="M-12-140Q-8-150 3-149 15-146 14-128 11-126 9-128 6-138-12-140Z" fill="${h}"/>`,
+ h=>`<path d="M6-141Q15-139 14-126 12-121 9-120 10-132 6-141Z" fill="${h}"/>`,
+ h=>`<path d="M-17-138H8Q14-130 16-122 19-134 14-142 8-155-6-150-12-147-13-141H-17Z" fill="#4c4a78"/><path d="M-13-141h26" stroke="#2f2d52" stroke-width="3"/><path d="M8-134q7 5 4 14l-4-2z" fill="${h}"/>`,
+ h=>`<path d="M-16-138H16" stroke="#3a2a2a" stroke-width="4" stroke-linecap="round"/><path d="M-10-139Q-10-154 1-153 12-153 12-139Z" fill="#5b4343"/><path d="M8-134q6 4 4 12l-4-2z" fill="${h}"/>`];
+function look(o){return Object.assign({coat:pick(COATS),skin:pick(SKIN),hair:pick(HAIR),hs:R()*HAIRS.length|0,prop:pick(['folders','brief','plant','umb','scroll','none','lamp','env','folders','brief']),gl:R()<.3,tr:pick(['#3a2a35','#4a4650','#5a4030']),h:.92+R()*.16},o)}
+const YOU=()=>look({coat:'#ffd23f',skin:'#f3c9a5',hair:'#4a2618',hs:0,prop:'ticket',gl:false,tr:'#43121f',h:1,you:1});
+function body(l){return `<g transform="scale(${l.h})"><path d="M-10-48h10l-1 46h-9zM3-48h11l-1 46H4z" fill="${l.tr}"/><path d="M-20 0h19v-7q-13-1-19 7zM-6 0h20v-7q-14-1-20 7z" fill="#241016"/>
+<path d="M-17-104Q0-117 17-104L22-41Q0-34-21-41Z" fill="${l.coat}"/><path d="M5-112Q14-109 17-104L22-41Q14-37 7-37Z" fill="#2b0f19" opacity=".2"/><path d="M-16-101L-20-44" stroke="#fff" opacity=".35" stroke-width="2.5" stroke-linecap="round"/>
+<path d="M-8-106L-10-40" stroke="#2b0f19" opacity=".25" stroke-width="1.5"/><circle cx="-12.5" cy="-84" r="1.6" fill="#2b0f19" opacity=".5"/><circle cx="-13.5" cy="-68" r="1.6" fill="#2b0f19" opacity=".5"/>
+<g class="head"><path d="M-5-120h10v13h-10z" fill="${l.skin}"/><path d="M-5-114q6 4 10 0v7h-10z" fill="#2b0f19" opacity=".18"/><path d="M-13-134Q-14-148 1-148 15-147 14-130 13-113 0-113-11-113-12-122L-18-126Q-19-129-14-131Z" fill="${l.skin}"/><path d="M8-146Q15-142 14-130 13-113 0-113 9-118 9-132Z" fill="#2b0f19" opacity=".13"/>
+<circle cx="-7" cy="-132" r="1.7" fill="#241016"/><path d="M-11-137l6-.5" stroke="#241016" stroke-width="1.7" stroke-linecap="round"/><path d="M-11-119.500h6" stroke="#7a3a35" stroke-width="1.7" stroke-linecap="round"/><ellipse cx="5" cy="-130" rx="2.800" ry="4.500" fill="${l.skin}" stroke="#2b0f19" stroke-opacity=".3"/>
+${HAIRS[l.hs](l.hair)}${l.gl?'<circle cx="-8" cy="-132" r="4.600" fill="#fff5" stroke="#241016" stroke-width="1.5"/><path d="M-3-132h7" stroke="#241016" stroke-width="1.5"/>':''}</g>
+${l.you?'<path d="M-11-111Q0-103 11-111L13-103Q0-95-12-103Z" fill="#a3203f"/><path d="M6-103l8 24-7 1-6-22z" fill="#8a1a35"/>':''}${l.lan?'<path d="M-9-106L-9-78 6-108" fill="none" stroke="#a3203f" stroke-width="2.500"/><rect x="-15" y="-79" width="13" height="16" rx="2" fill="#fffaf2"/><path d="M-12-74h7M-12-70h5" stroke="#a3203f" stroke-width="1.500"/>':''}
+${PROPS[l.prop]||''}<path d="M6-98Q14-80 4-68L-20-64" fill="none" stroke="${l.coat}" stroke-width="10.500" stroke-linecap="round" stroke-linejoin="round"/><path d="M6-98Q14-80 4-68L-20-64" fill="none" stroke="#2b0f19" opacity=".16" stroke-width="10.500" stroke-linecap="round"/><path d="M5-98Q12-80 3-70L-18-66" fill="none" stroke="${l.coat}" stroke-width="7" stroke-linecap="round"/><circle cx="-23" cy="-64" r="5" fill="${l.skin}"/>${l.stk?'<rect x="-12" y="-92" width="22" height="13" fill="#fffaf2"/><text x="-1" y="-82" font-size="9" font-weight="700" text-anchor="middle" fill="#a3203f" font-family="Arial">4117</text>':''}</g>`}
+const SEG={a:'M6 2H26L22 7H10Z',b:'M28 4V26L23 23V9Z',c:'M28 30V52L23 47V33Z',d:'M6 54H26L22 49H10Z',e:'M4 30V52L9 47V33Z',f:'M4 4V26L9 23V9Z',g:'M7 28L10 25H22L25 28 22 31H10Z'};
+const CHR={0:'abcdef',1:'bc',2:'abged',3:'abgcd',4:'fgbc',5:'afgcd',6:'afgedc',7:'abc',8:'abcdefg',9:'abcdfg',A:'abcefg',C:'adef',E:'adefg',F:'aefg',H:'bcefg',L:'def',P:'abefg',U:'bcdef',n:'ceg','-':'g',' ':''};
+let W=480,H=480,K=1,fy=400,by=440;
+const seg=(s)=>[...String(s).padStart(4,' ').slice(-4)].map((c,i)=>`<g transform="translate(${i*35} 0)">${Object.entries(SEG).map(([k,d])=>`<path d="${d}" fill="${(CHR[c]||'').includes(k)?'#ff5a4a':'#4d1a1c'}"/>`).join('')}</g>`).join('');
+function official(){return `<g id="offi"><path d="M22 118Q24 84 58 82 94 84 96 118Z" fill="#4c4a78"/><path d="M58 82l-9 6 9 14 9-14z" fill="#fffaf2"/><rect x="51" y="66" width="14" height="20" fill="#e0a67c"/><ellipse cx="58" cy="50" rx="19" ry="23" fill="#f0bd93"/><path d="M66 29q14 8 10 30-5 14-14 14 9-20 4-44z" fill="#2b0f19" opacity=".13"/><path d="M38 46Q36 22 58 22 81 22 78 46 72 34 58 34 44 34 38 46Z" fill="#8b8790"/><circle cx="58" cy="18" r="10" fill="#8b8790"/><g fill="#fff9" stroke="#241016" stroke-width="2"><circle cx="50" cy="51" r="7"/><circle cx="68" cy="51" r="7"/></g><g id="eyes" fill="#241016"><circle cx="51" cy="52" r="2.200"/><circle cx="69" cy="52" r="2.200"/></g><path d="M52 65h13" stroke="#7a3a35" stroke-width="2" stroke-linecap="round"/></g>`}
+function bg(){let s='',x;const dado=fy-92;
+ s+=`<defs><linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d99f95"/><stop offset=".45" stop-color="#eebfb3"/><stop offset="1" stop-color="#e8b3a9"/></linearGradient><linearGradient id="fl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a98593"/><stop offset="1" stop-color="#cbb0b9"/></linearGradient><linearGradient id="gl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#cfe3e4"/><stop offset="1" stop-color="#9fbfc6"/></linearGradient><clipPath id="wc"><rect x="16" y="${fy-226}" width="100" height="${142}"/></clipPath></defs>`;
+ s+=`<rect width="${W}" height="${H}" fill="url(#wl)"/>`;
+ for(x=60;x<W;x+=260)s+=`<path d="M${x-10} 0h170l60 ${dado}h-290z" fill="#fff" opacity=".10"/><rect x="${x}" y="0" width="150" height="9" fill="#fffdf0"/><rect x="${x-5}" y="0" width="160" height="4" fill="#b37a72"/>`;
+ s+=`<rect y="${dado}" width="${W}" height="${fy-dado}" fill="#7b2d3b"/><rect y="${dado-5}" width="${W}" height="8" fill="#9a4452"/><rect y="${dado+3}" width="${W}" height="4" fill="#5a1b29"/><rect y="${fy-9}" width="${W}" height="9" fill="#5a1b29"/>`;
+ for(x=170;x<W;x+=84)s+=`<rect x="${x}" y="${dado+16}" width="66" height="58" fill="none" stroke="#672130" stroke-width="3"/>`;
+ s+=`<rect y="${fy}" width="${W}" height="${H-fy}" fill="url(#fl)"/>`;
+ for(let r=0;r<2;r++)for(x=-1;x<W/64+2;x++)if((x+r)%2==0){const y0=fy+r*26,y1=y0+26+r*30,sk=v=>(v-W/2)*(1+r*.16)+W/2,sk2=v=>(v-W/2)*(1+(r+1)*.16)+W/2;s+=`<path d="M${sk(x*64)} ${y0}L${sk(x*64+64)} ${y0}L${sk2(x*64+64)} ${y1}L${sk2(x*64)} ${y1}Z" fill="#8d6877" opacity=".38"/>`}
+ s+=`<rect x="122" y="${by+8}" width="${W}" height="5" fill="#ffd23f" opacity=".85"/>`;
+ // clock
+ s+=`<g transform="translate(362 ${fy-262})"><circle cx="4" cy="6" r="41" fill="#2b0f19" opacity=".2"/><circle r="41" fill="#5a1b29"/><circle r="35" fill="#fffaf2"/>${[...Array(12)].map((_,i)=>`<path d="M0-31V${i%3?-27:-23}" stroke="#2b0f19" stroke-width="${i%3?1.6:3.200}" transform="rotate(${i*30})"/>`).join('')}<path id="hh" d="M0 4V-17" stroke="#2b0f19" stroke-width="4.500" stroke-linecap="round"/><path id="mh" d="M0 5V-27" stroke="#2b0f19" stroke-width="3" stroke-linecap="round"/><path id="sh" d="M0 7V-29" stroke="#d8342a" stroke-width="1.300"/><circle r="3" fill="#d8342a"/></g>`;
+ // display
+ s+=`<g transform="translate(150 ${fy-300})"><path d="M30-60V0M126-60V0" stroke="#5a1b29" stroke-width="4"/><rect x="4" y="5" width="156" height="78" rx="6" fill="#2b0f19" opacity=".2"/><rect width="156" height="78" rx="6" fill="#241016"/><rect x="3" y="3" width="150" height="3" rx="1.500" fill="#fff" opacity=".2"/><g id="disp" transform="translate(10 11)"></g></g>`;
+ // wide-room furniture
+ const sign=(x,y,w,h,t,f='#fffaf2',c='#2b0f19',fs=13)=>`<g transform="translate(${x} ${y})"><rect x="2" y="3" width="${w}" height="${h}" fill="#2b0f19" opacity=".18"/><rect width="${w}" height="${h}" fill="${f}"/>${t.map((l,i)=>`<text x="${w/2}" y="${h/2+fs*.35+(i-(t.length-1)/2)*fs*1.2}" text-anchor="middle" font-size="${fs}" font-weight="600" fill="${c}" font-family="Fira Sans,Arial">${l}</text>`).join('')}</g>`;
+ if(W<520)s+=sign(W-54,fy-196,46,44,['Не спи-','ратися'],'#fffaf2','#7b2d3b',11);
+ if(W>=560){s+=`<g transform="translate(470 ${fy-300})"><rect x="3" y="5" width="170" height="130" fill="#2b0f19" opacity=".18"/><rect width="170" height="130" fill="#5a1b29"/><rect x="6" y="6" width="158" height="118" fill="#c98f6a"/></g>`+sign(484,fy-286,62,44,['Увага:','див. увагу'],'#fffaf2','#2b0f19',11)+sign(556,fy-280,66,58,['Загублено:','один бланк','(чистий)'],'#ffd23f','#2b0f19',12)+sign(488,fy-232,56,44,['Гудіння —','це нормально'],'#f3d6d0','#2b0f19',11)+sign(556,fy-212,66,30,['Не спиратися'],'#fffaf2','#7b2d3b',12)}
+ if(W>=790)s+=`<g transform="translate(690 ${fy-232})"><rect x="-6" y="-34" width="112" height="24" fill="#5a1b29"/><text x="50" y="-17" text-anchor="middle" font-size="16" font-weight="700" fill="#fffaf2" font-family="Sofia Sans Condensed,Arial">Віконце 2</text><rect width="100" height="124" fill="#8fb0b8"/><rect x="5" y="5" width="90" height="114" fill="#b8d0d3"/><path d="M22 119q0-34 28-34t28 34z" fill="#a33d5a"/><ellipse cx="50" cy="60" rx="17" ry="21" fill="#f0bd93"/><path d="M33 56q0-22 17-22t17 22q-8-10-17-10t-17 10z" fill="#c9a15c"/><circle cx="44" cy="59" r="2.500"/><circle cx="57" cy="59" r="2.500"/><path d="M42 69q8 8 16 0" stroke="#7a3a35" stroke-width="2.500" fill="none"/><path d="M-4 124h108v7h-108z" fill="#8a6a55"/></g>`;
+ if(W>=790)s+=`<g transform="translate(${W>=960?800:740} ${by-6})"><ellipse cx="4" cy="1" rx="38" ry="6" fill="#2b0f19" opacity=".25"/><path d="M-24 0V-48M24 0V-48M24-48V-104" stroke="#4a2a20" stroke-width="6" stroke-linecap="round"/><rect x="-28" y="-54" width="58" height="9" rx="3" fill="#7a4a2b"/><path d="M12-106q14-8 24 0l5 66q-16 8-34 2z" fill="#5a6b4e"/><path d="M28-108q6 0 8 4l5 64q-7 4-12 3z" fill="#2b0f19" opacity=".2"/><path d="M14-100q-14 22-8 46" stroke="#5a6b4e" stroke-width="10" fill="none" stroke-linecap="round"/></g>`;
+ if(W>=960)s+=`<g transform="translate(860 ${fy-200})"><rect x="-8" y="-8" width="104" height="208" fill="#5a1b29"/><rect width="88" height="200" fill="#b86a5e"/><rect x="12" y="14" width="64" height="70" fill="#d99f95"/><rect x="12" y="100" width="64" height="82" fill="#a85c51"/><circle cx="78" cy="100" r="5" fill="#ffd23f"/><rect x="14" y="-36" width="60" height="22" fill="#fffaf2"/><text x="44" y="-20" text-anchor="middle" font-size="15" font-weight="700" fill="#7b2d3b" font-family="Fira Sans,Arial">Вихід*</text></g>`;
+ if(W>=1080)s+=`<g transform="translate(1010 ${fy+10})"><path d="M20-60q-34-30-30-84 30 26 30 84 0-70 24-96 18 50-24 96 14-40 48-44-10 40-48 44z" fill="#4f8a55"/><path d="M20-60q4-60 24-96 18 50-24 96z" fill="#3f7347"/><path d="M-2-60h44l-6 56H4z" fill="#c06a45"/><path d="M26-60h16l-6 56H24z" fill="#2b0f19" opacity=".16"/></g>`;
+ // window 4
+ s+=`<g id="win"><rect x="0" y="${fy-280}" width="132" height="${280}" fill="#9a4452"/><rect x="122" y="${fy-280}" width="10" height="280" fill="#5a1b29"/><rect x="8" y="${fy-268}" width="108" height="30" fill="#fffaf2"/><text x="62" y="${fy-246}" text-anchor="middle" font-size="23" font-weight="700" fill="#7b2d3b" font-family="Sofia Sans Condensed,Arial Narrow,Arial">Віконце 4</text><g clip-path="url(#wc)"><rect x="16" y="${fy-226}" width="100" height="142" fill="#f6ead0"/><rect x="16" y="${fy-226}" width="100" height="30" fill="#d9c49d"/><path d="M22 ${fy-200}h30v-20h-30zM60 ${fy-200}h22v-14h-22z" fill="#a9855a"/><g transform="translate(8 ${fy-200})">${official()}</g><path d="M16 ${fy-120}L70 ${fy-226}H92L30 ${fy-84}H16z" fill="#fff" opacity=".22"/><g id="shut" style="transform:translateY(-146px)"><rect x="16" y="${fy-226}" width="100" height="142" fill="#c9b3ab"/>${[...Array(12)].map((_,i)=>`<rect x="16" y="${fy-226+i*12}" width="100" height="3" fill="#a38a82"/>`).join('')}<rect x="28" y="${fy-182}" width="76" height="46" fill="#ffd23f"/><text x="66" y="${fy-163}" text-anchor="middle" font-size="14" font-weight="600" fill="#2b0f19" font-family="Fira Sans,Arial">Буду о</text><text x="66" y="${fy-145}" text-anchor="middle" font-size="17" font-weight="700" fill="#2b0f19" font-family="Fira Sans,Arial">13:00</text></g></g><rect x="-4" y="${fy-84}" width="146" height="13" fill="#e3c2a4"/><rect x="-4" y="${fy-73}" width="146" height="4" fill="#2b0f19" opacity=".3"/><rect x="0" y="${fy-69}" width="132" height="${69}" fill="#7b2d3b"/><path d="M96 ${fy-84}q8-26 18-18" stroke="#888" stroke-width="2" fill="none"/><path d="M84 ${fy-90}h22v6h-22z" fill="#fffaf2"/></g>`;
+ s+='<g id="ppl"></g><g id="fx"></g>';
+ return s}
+
+/* ---------- people on stage ---------- */
+let uid=0;
+function mk(l,x,z){const g=document.createElementNS('http://www.w3.org/2000/svg','g');g.setAttribute('class','p');g.innerHTML=`<ellipse cx="2" cy="1" rx="27" ry="5" fill="#2b0f19" opacity=".25"/><g class="bob" style="animation-delay:${-(R()*3).toFixed(1)}s">${body(l)}</g>`;const o={id:++uid,l,g,x:null};$('ppl').append(g);put(o,x,1);return o}
+function put(o,x,now){if(o.x===x)return;const mv=o.x!==null&&!now;o.x=x;if(now)o.g.style.transition='none';o.g.style.transform=`translate(${x.toFixed(1)}px,${by}px)`;if(now){o.g.getBoundingClientRect();o.g.style.transition=''}if(mv){o.g.classList.add('walk');clearTimeout(o.w);o.w=setTimeout(()=>o.g.classList.remove('walk'),950)}}
+function leave(o,x=-70){put(o,x);setTimeout(()=>o.g.remove(),1100)}
+let S=null,you=null;
+function slots(){const n=Math.max(1,S.A.length+(S.gap?1:0)),x0=172,lim=Math.min(W-62,x0+n*58),sp=Math.min(58,(lim-x0)/n);return i=>i<=n?x0+i*sp:x0+n*sp+(i-n)*58}
+function arrange(now){const f=slots();S.A.forEach((o,i)=>put(o,f(i),now));const p=S.A.length+(S.gap?1:0);put(you,f(p),now);S.B.forEach((o,j)=>put(o,f(p+1+j),now));
+ [...S.B].reverse().concat(you,[...S.A].reverse()).forEach(o=>{});const mark=$('fx');mark.innerHTML=S.gap?`<g transform="translate(${f(p-1)} ${by})"><ellipse rx="24" ry="6" fill="#ffd23f"/><path d="M14 -16h-22m8-8l-9 8 9 8" stroke="#ffd23f" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`:''}
+function disp(s){S.d=s;$('disp').innerHTML=seg(s)}
+function clockDraw(){const m=S.m;$('hh').setAttribute('transform',`rotate(${m/2})`);$('mh').setAttribute('transform',`rotate(${m*6})`)}
+function layout(){const r=$('scene').getBoundingClientRect(),a=r.width/Math.max(120,r.height);H=400;W=H*a;if(W<480){W=480;H=W/a}K=r.width/W;fy=H-80;by=fy+42;$('svg').setAttribute('viewBox',`0 0 ${W} ${H}`);$('svg').innerHTML=bg();
+ if(S){const ls=[S.A,S.B].map(q=>q.map(o=>mk(o.l,0)));S.A=ls[0];S.B=ls[1];you=mk(you?you.l:YOU(),0);arrange(1);disp(S.d);clockDraw();shutter(S.shut)}}
+function shutter(on){S.shut=on;$('shut').style.transform=on?'translateY(0px)':'translateY(-146px)'}
+let bubT=0,bubO=null;
+function say(o,t,d=3.2){const b=$('bub');b.textContent=t;b.style.left='0';b.style.top='0';const sw=$('scene').clientWidth,x=(o==='off'?64:o.x-6)*K,y=(o==='off'?fy-196:by-158*(o.l.h||1))*K,w=b.offsetWidth,h=b.offsetHeight,l=cl(x-w*.3,8,sw-w-8);b.style.left=l+'px';b.style.top=Math.max(4,y-h-8)+'px';b.style.setProperty('--tail',cl(x-l-5,10,w-22)+'px');b.classList.add('on');bubT=d}
+function headTurn(d,ms=900){const h=you.g.querySelector('.head');h.style.transform=`rotate(${d}deg)`;setTimeout(()=>{h.style.transform=''},ms)}
+
+/* ---------- sound ---------- */
+let AC=null,mute=false,noiseBuf,live=null;
+function audio(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)();noiseBuf=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const d=noiseBuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=R()*2-1}catch(e){AC=null}}
+function tone(f,t,d,v=.12,type='sine',f2){if(!AC||mute)return;const o=AC.createOscillator(),g=AC.createGain(),n=AC.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,n);if(f2)o.frequency.exponentialRampToValueAtTime(f2,n+d);g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v,n+.012);g.gain.exponentialRampToValueAtTime(.0008,n+d);o.connect(g).connect(AC.destination);o.start(n);o.stop(n+d+.02)}
+function hiss(t,d,f,v=.1,q=1,f2){if(!AC||mute)return;const s=AC.createBufferSource(),b=AC.createBiquadFilter(),g=AC.createGain(),n=AC.currentTime+t;s.buffer=noiseBuf;s.loop=true;b.type='bandpass';b.frequency.setValueAtTime(f,n);if(f2)b.frequency.exponentialRampToValueAtTime(f2,n+d);b.Q.value=q;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v,n+d*.25);g.gain.linearRampToValueAtTime(0,n+d);s.connect(b).connect(g).connect(AC.destination);s.start(n,R());s.stop(n+d+.05)}
+const FX={ding(){tone(784,0,.5);tone(622,.22,.8)},shuffle(){hiss(0,.13,900,.16);hiss(.2,.13,700,.14)},ticket(){hiss(0,.1,4200,.12,.7);hiss(.09,.12,5200,.1,.7)},clock(){tone(1900,0,.04,.09,'square');tone(1500,.32,.04,.09,'square')},let(){tone(440,0,.16,.07,'triangle');tone(554,.12,.22,.07,'triangle')},ok(){tone(660,0,.1,.06,'triangle');tone(880,.08,.16,.06,'triangle')},bad(){tone(200,0,.28,.09,'triangle',130)},promo(){tone(110,0,.12,.25,'sine',60);[523,659,784].forEach((f,i)=>tone(f,.15+i*.11,.3,.07,'triangle'))},shut(){for(let i=0;i<9;i++)hiss(i*.13,.09,500,.12,2);tone(90,1.25,.25,.25,'sine',50)},end(){[392,392,370,330].forEach((f,i)=>tone(f,i*.24,.4,.07,'triangle'))}};
+function sighOn(){if(!AC||mute)return;const s=AC.createBufferSource(),b=AC.createBiquadFilter(),g=AC.createGain(),n=AC.currentTime;s.buffer=noiseBuf;s.loop=true;b.type='bandpass';b.Q.value=.9;b.frequency.setValueAtTime(1300,n);b.frequency.exponentialRampToValueAtTime(280,n+5);g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(.13,n+.3);s.connect(b).connect(g).connect(AC.destination);s.start();live={s,g}}
+function sighOff(){if(!live)return;const n=AC.currentTime;live.g.gain.cancelScheduledValues(n);live.g.gain.setTargetAtTime(0,n,.12);live.s.stop(n+.6);live=null}
+
+/* ---------- interface ---------- */
+const IC={shuffle:'<path d="M4 23h11c2 0 3-1 3-3l-6-2-4-6-4 2zM17 29h10c2 0 2-1 2-3l-6-2-4-5-3 2z" fill="currentColor"/><path d="M27 8H15m4-4l-5 4 5 4" fill="none" stroke="currentColor" stroke-width="2.600"/>',sigh:'<path d="M3 11h15a4 4 0 1 0-4-4M3 17h22a4 4 0 1 1-4 4M3 23h9a3 3 0 1 1-3 3" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/>',ticket:'<path d="M3 8h26v5a3 3 0 0 0 0 6v5H3v-5a3 3 0 0 0 0-6z" fill="none" stroke="currentColor" stroke-width="2.600"/><path d="M11 13h10M11 19h6" stroke="currentColor" stroke-width="2.600"/>',clock:'<circle cx="16" cy="16" r="12" fill="none" stroke="currentColor" stroke-width="2.600"/><path d="M16 9v7l5 3" fill="none" stroke="currentColor" stroke-width="2.600"/>',let:'<path d="M5 27V15a3 3 0 0 1 6 0M11 17V6a2.500 2.500 0 0 1 5 0v9M16 15V8a2.500 2.500 0 0 1 5 0v9l3-3a2.500 2.500 0 0 1 4 3l-7 10" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/>'};
+const ACT=[['shuffle','Човгнути'],['sigh','Зітхнути'],['ticket','Талон'],['clock','Годинник'],['let','Після вас']];
+function controls(){const c=$('ctl');c.className='';c.innerHTML=ACT.map(([k,l])=>`<button id="b-${k}" data-a="${k}">${k=='sigh'?'<i id="sg"></i>':''}<svg viewBox="0 0 32 32" aria-hidden="true">${IC[k]}</svg><span>${l}</span></button>`).join('');
+ c.querySelectorAll('button').forEach(b=>{const a=b.dataset.a;if(a=='sigh'){b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId)}catch(_){}sighStart()});for(const n of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(n,sighEnd);b.addEventListener('contextmenu',e=>e.preventDefault());b.addEventListener('click',e=>{if(e.detail===0&&S&&!S.over)act('sigh',.4)})}else b.addEventListener('click',()=>act(a))})}
+function choices(q){const c=$('ctl');c.className='two';c.innerHTML=q.o.map((o,i)=>`<button id="c${i}">${o[0]}</button>`).join('');q.o.forEach((o,i)=>$('c'+i).onclick=()=>choose(i))}
+const F=t=>t.replace(/\{n\}/g,S.n).replace(/\{m\}/g,S.n-1).replace(/\{q\}/g,S.n+1).replace(/\{d\}/g,S.d);
+function text(m,s='',pts){const e=$('main');e.className=pts!==undefined?'res':'';e.textContent=F(m);if(pts){const b=document.createElement('span');b.className='pts'+(pts<0?' bad':'');b.textContent=(pts>0?'+':'\u2212')+Math.abs(pts);e.prepend(b)}$('sub').textContent=F(s)}
+function hud(){const i=rankI(),r=RANKS[i],n=RANKS[i+1];$('rank').textContent=r[1];$('wp').textContent='Очок чекання: '+S.wp;$('prog').firstChild.style.width=(n?cl((S.wp-r[0])/(n[0]-r[0]),0,1)*100:100)+'%';$('patn').textContent=Math.round(S.pat);$('pat').firstChild.style.width=S.pat+'%'}
+const rankI=()=>{let i=0;RANKS.forEach((r,j)=>{if(S.wp>=r[0])i=j});return Math.max(i,S.rk)};
+function score(w,p){S.wp=Math.max(0,S.wp+w);S.pat=cl(S.pat+p,0,100);const i=rankI();if(i>S.rk){S.rk=i;const e=$('promo');e.children[0].textContent='Нове звання: '+RANKS[i][1];e.children[1].textContent=RANKS[i][2];e.classList.add('on');S.promo=3;FX.promo()}hud()}
+
+/* ---------- game ---------- */
+function fresh(){const n=40+(R()*50|0);return{n,d:n-4,m:9*60+2,A:[],B:[],gap:0,wp:0,rk:0,pat:70,streak:0,t:0,phase:'am',ev:null,wait:0,adv:0,beats:0,idle:0,c:{shuffle:0,sigh:0,ticket:0,clock:0,let:0},chat:2.5,used:{},shut:false,chn:0,skipped:0,over:0,promo:0,tick:0,cool:0,seen:{},lun:0,taught:0,best:0,cross:16}}
+function stage(){$('ppl').innerHTML='';$('fx').innerHTML='';const pr=['folders','plant','scroll','brief','lamp'];S.A=pr.map(p=>mk(look({prop:p}),0));you=mk(YOU(),0);S.B=Array.from({length:3},()=>mk(look(),0));arrange(1);disp(S.d);clockDraw();shutter(false)}
+function begin(){audio();if(AC&&AC.state=='suspended')AC.resume();$('app').classList.remove('pre');S=null;controls();for(const i of['start','end','recs'])$(i).classList.remove('on');$('bub').classList.remove('on');S=fresh();layout();stage();S.live=1;hud();text(INTRO[0],INTRO[1]);S.wait=4;FX.ding();save.runs++;store.set(save)}
+function draw(k,pool){const u=S.used[k]||(S.used[k]=[]);let a=pool.map((_,i)=>i).filter(i=>!u.includes(i));if(!a.length){u.length=0;a=pool.map((_,i)=>i)}const i=pick(a);u.push(i);return pool[i]}
+function newcomer(o){const v=mk(look(o),W+60);return v}
+function setEv(e){S.ev=e;const first=e.a&&!S.seen[e.a]&&save.runs<4;if(e.a)S.seen[e.a]=1;e.T=e.left=e.time||(first?11:cl(8-S.beats*.06,6.2,8));if(e.a=='still')e.T=e.left=4.6;
+ text(e.q,first?HINT[e.a]:e.a=='still'?'Руки прибрати.':'');if(first&&e.a!='still')$('b-'+e.a)?.classList.add('hint');if(e.o)choices(e)}
+function clearEv(){const e=S.ev;S.ev=null;$('time').firstChild.style.width='0';document.querySelectorAll('.hint').forEach(b=>b.classList.remove('hint'));if(e&&e.o)controls();S.wait=2.9;S.beats++;S.m+=S.phase=='am'?8+(R()*3|0):S.phase=='pm'?13+(R()*4|0):0;if(S.phase=='am')S.m=Math.min(S.m,11*60+57);clockDraw()}
+function advance(){const o=S.A.shift();if(o)leave(o);S.adv=0;S.gap=1;if(S.phase=='am'){let d=S.d+1;if(d==S.n&&!S.skipped){d++;S.skipped=1}disp(d)}else disp(pick(['HELP','-7','0','EEL','HALF','1','PULL','12','LEAF'].filter(x=>x!=S.d)));FX.ding();arrange();setEv({a:'shuffle',q:pick(GAP),r:pick(GAPOK),gap:1,time:S.seen.shuffle?6.5:11})}
+function beat(){
+ if(S.phase=='lunch'){if(S.lun==2)return S.lun++,setEv({...W2,id:'w2',time:12});if(S.lun>=5)return reopen();S.lun++;const[a,q,r]=draw('lunch',LUNCH);return setEv({a,q,r})}
+ if(S.m>=17*60)return finish('tomorrow',1.6),text('Світло гасне, ряд за рядом.','П’ята година.');
+ if(!S.A.length&&!S.gap){front();return}
+ if(S.phase=='am'&&S.beats>=24)return lunch();
+ if(S.skipped==1){S.skipped=2;const e=EV.skip[0];S.adv++;return setEv({a:'ticket',q:e[0],r:e[1]})}
+ if(S.A.length&&(S.adv>=2||S.beats==0))return advance();
+ S.adv++;
+ let k;const teach=['sigh','ticket','clock','let','still'];
+ if(S.taught<5&&S.phase=='am')k=teach[S.taught++];else k=pick(['sigh','cut','ticket','clock','let','still','choice','cut','sigh','clock','choice']);
+ if(k==S.last)k=pick(['sigh','clock','ticket','choice']);S.last=k;
+ if(k=='choice'){const c=draw('ch',CH);return setEv({q:c.q,o:c.o,time:11})}
+ const[q,r]=draw(k,EV[k]),e={a:k=='cut'?'sigh':k,q,r};
+ if(k=='cut'){const v=newcomer({prop:q.includes('драбин')?'ladder':q.includes('валіз')?'brief':'env'});S.A.unshift(v);e.cut=v;arrange()}
+ if(k=='let'){const v=newcomer({prop:q.includes('торт')?'cake':q.includes('вазон')?'plant':q.includes('справ')?'folders':'env',hair:q.includes('Літній')?'#e8e2da':pick(HAIR)});S.B.unshift(v);while(S.B.length>4)leave(S.B.pop(),W+80);e.v=v;arrange()}
+ if(q.includes('Інспекторка')){const v=newcomer({prop:'clip',hs:2,gl:true,coat:'#2f5560'});v.g.classList.add('p');put(v,Math.min(W-26,you.x+96));e.ass=v}
+ setEv(e)}
+function good(e,x=0){S.streak++;S.best=Math.max(S.best,S.streak);S.idle=0;const w=14+Math.min(S.streak,6)*2+x;score(w,e.a=='sigh'?6:3);FX.ok();return w}
+function bad(w,p){S.streak=0;score(w,p);FX.bad()}
+function giveWay(){const o=S.B.shift()||newcomer({});S.A.push(o);while(S.B.length<3)S.B.push(newcomer({}));arrange();if(S.shut&&S.A.length>4)S.A.length}
+function act(a,dur=0){
+ if(!S||S.over||S.cool>0||!S.live)return;if(S.phase=='serve'){FX[a]?.();S.cool=.5;S.c[a]++;$('sub').textContent=F(SERVEACT[a]);return}
+ if(S.ev&&S.ev.o&&a!='sigh')return;
+ S.cool=.35;S.c[a]++;S.idle=0;
+ if(a=='sigh'){puff(dur);headTurn(-6)}else FX[a]();
+ if(a=='ticket')showTicket();if(a=='clock'){headTurn(14);S.m=Math.max(9*60,S.m-1);clockDraw()}if(a=='let')headTurn(-10);
+ if(a=='ticket'&&S.c.ticket>=13)return finish('blank',1.7);if(a=='clock'&&S.c.clock>=13)return finish('first',1);
+ const e=S.ev;
+ if(e&&e.o)return;
+ if(e){
+  if(e.a=='still'){clearEv();bad(-8,-4);text(pick(MOVED),'',-8);if(a=='let'){giveWay();letCheck()}return done(e)}
+  if(e.a==a){let x=0,extra='';if(a=='sigh'){const q=sq(dur);x=q[1];extra=q[0]}if(a=='let')x=10;
+   if(e.gap){S.gap=0;arrange()}if(e.cut){S.A.splice(S.A.indexOf(e.cut),1);leave(e.cut,W+90);arrange()}
+   if(a=='let'){S.B.splice(S.B.indexOf(e.v),1);S.A.push(e.v);while(S.B.length<3)S.B.push(newcomer({}));arrange()}
+   clearEv();const w=good(e,x);text(e.r,extra||(S.streak>=4&&S.streak%3==1?`Професійних відповідей поспіль: ${S.streak}.`:''),w);done(e);if(a=='let')letCheck();front();return}
+  // wrong
+  clearEv();bad(-5,-7);if(a=='let')giveWayGap(e);text(pick(NOIDEA[a]),e.gap?'Проміжок тим часом зайняли.':e.cut?'Запитання однаково ставлять.':'',-5);if(e.gap&&a!='let')cutIn();done(e);if(a=='let')letCheck();return}
+ // no event running
+ const nx={shuffle:1,sigh:1,ticket:1,clock:1,let:8}[a];score(nx,a=='sigh'?2:a=='let'?1:-1);
+ let sub='';if(a=='ticket'&&S.c.ticket>=9)sub='Фарба починає сходити.';if(a=='clock'&&S.c.clock>=9)sub='Годинник знає, що ви дивитеся.';
+ if(a=='let'){giveWay()}text(a=='sigh'&&dur>1?sq(dur)[0]:draw('f'+a,FREE[a]),sub);if(S.wait<1.8)S.wait=1.8;if(a=='let')letCheck()}
+function giveWayGap(e){if(e.gap){S.gap=0;S.A.push(S.B.shift());while(S.B.length<3)S.B.push(newcomer({}));arrange()}else if(e.v){S.B.splice(S.B.indexOf(e.v),1);S.A.push(e.v);arrange()}else giveWay()}
+function cutIn(){S.gap=0;S.A.push(newcomer({prop:pick(['brief','umb','lamp'])}));arrange()}
+function letCheck(){if(S.c.let>=8)finish('staff',1.4)}
+function done(e){if(e.ass)setTimeout(()=>leave(e.ass,W+90),900)}
+function choose(i){const e=S.ev;if(!e||!e.o)return;S.idle=0;const o=e.o[i];clearEv();FX.ok();if(o[1]==='window2'){text('Ви йдете через залу. Ніхто вас не зупиняє. Це мало б насторожити.');put(you,Math.min(W-40,740));return finish('window2',1.8)}if(o[1]==='grand')return finish('grand',.6);if(o[1]==='go')return serve();score(o[1],o[2]);if(o[1]>0)S.streak++;text(o[3],'',o[1])}
+function front(){if(S.A.length||S.gap||S.phase=='serve')return;if(S.phase=='am'){S.phase='toLunch';S.wait=3}else if(S.phase=='pm'){S.phase='toServe';S.wait=2.8}}
+function lunch(){S.phase='lunch';S.lun=0;S.m=12*60;clockDraw();shutter(true);disp('LUnC');FX.shut();text(S.A.length?'Полудень. Віконниця опускається перед чоловіком, який був на середині слова.':'Ви перші. Службовиця дивиться на вас, потім на годинник і опускає віконницю.','Обід.');S.wait=4;$('offi').style.opacity=1}
+function reopen(){S.phase='pm';S.m=13*60+1;S.adv=1;clockDraw();shutter(false);FX.shut();for(let i=0;i<Math.max(1,3-S.A.length);i++){const v=newcomer({prop:['env','scroll','cake'][i]});S.A.push(v)}arrange();disp('PULL');text('Віконниця піднімається. Перед вами стають люди. Вони були тут до обіду, і в них є записка.','У записці написано: «До обіду».');S.wait=4.6;S.beats++}
+function serve(){S.phase='serve';S.st=0;S.sl=0;disp(S.n);FX.ding();text('На табло {n}. Ви {n}. І те, і те водночас правда.')}
+const SERVE=[['off','Наступний.'],['you','Добрий день.'],['off','Бланк.'],['off','Мгм.'],['off','Угу.'],['off','Ой леле.'],['off','Це віконце 4.'],['off','А вам треба віконце 4.']];
+function finish(id,d=.6){if(S.over)return;S.over=1;S.ending=id;S.endIn=d;if(S.ev){S.ev=null;$('time').firstChild.style.width='0'}}
+const sq=d=>d<.5?['Коротке зітхання. Стисло.',0]:d<1.1?['Солідне робоче зітхання.',4]:d<1.9?['Ідеальне зітхання. Дорослий чоловік заплющив очі.',12]:d<3.2?['Довге. Люди озирнулися.',5]:['Це було не так зітхання, як атмосферне явище.',0];
+function showTicket(){const w=S.c.ticket;$('tkn').textContent=S.n;$('tkn').style.opacity=cl(1-Math.max(0,w-4)*.105,.04,1);$('tk1').textContent=w>8?'Ваш номер (приблизно)':'Ваш номер';$('tk2').textContent=TK[(w-1)%TK.length];$('tick').classList.add('on');S.tick=1.5}
+let sgh=null;
+function sighStart(){if(!S||S.over||sgh||!S.live)return;sgh={d:0};$('b-sigh')?.classList.add('dn');sighOn();puffLive=document.createElementNS('http://www.w3.org/2000/svg','g');puffLive.innerHTML='<path d="M0 0q-6-16-22-13-6-15-22-8-16-4-16 11-15 4-7 16 6 12 20 6 10 9 22 1 20 4 25-13z" fill="#fffaf2" opacity=".85"/>';$('svg').append(puffLive)}
+let puffLive=null;
+function sighEnd(){if(!sgh)return;const d=sgh.d;sgh=null;$('b-sigh')?.classList.remove('dn');const g=$('sg');if(g){g.style.width='0'}sighOff();if(puffLive){const p=puffLive;p.style.transition='opacity .7s';p.style.opacity=0;setTimeout(()=>p.remove(),720);puffLive=null}act('sigh',Math.max(.1,d))}
+function puff(d){if(d<=.4&&!live)hiss(0,.5,900,.12,1,350)}
+function pigeon(){const g=document.createElementNS('http://www.w3.org/2000/svg','g');const dir=R()<.5;g.innerHTML=`<g transform="scale(${dir?-1:1} 1)"><path d="M-14-16q-2-10 7-10 7 1 7 9l16 4 8 6-10 1q-6 7-16 6-12-3-12-16z" fill="#8f8b9c"/><path d="M-2-14l16 3 8 5-12 0q-10 0-12-8z" fill="#6d687c"/><path d="M-14-20l-6 2 6 2z" fill="#e6a04a"/><circle cx="-9" cy="-21" r="1.500"/><path d="M-1-2v6M5-2v6" stroke="#d8705a" stroke-width="2"/><rect x="-25" y="-20" width="9" height="6" fill="#ffd23f"/></g>`;g.style.transform=`translate(${dir?-30:W+30}px,${H-8}px)`;g.style.transition='transform 9s linear';$('svg').append(g);g.getBoundingClientRect();g.style.transform=`translate(${dir?W+40:-40}px,${H-8}px)`;setTimeout(()=>g.remove(),9200)}
+function step(dt){if(!S||!S.live)return;S.t+=S.over?0:dt;S.cool-=dt;
+ if(bubT>0&&(bubT-=dt)<=0)$('bub').classList.remove('on');if(S.tick>0&&(S.tick-=dt)<=0)$('tick').classList.remove('on');if(S.promo>0&&(S.promo-=dt)<=0)$('promo').classList.remove('on');
+ $('sh')?.setAttribute('transform',`rotate(${Math.floor(S.t)*6})`);
+ if(sgh&&!S.over){sgh.d+=dt;const d=sgh.d,g=$('sg');if(g){g.style.width=cl(d/3.2,0,1)*100+'%';g.className=d>1.1&&d<1.9?'good':''}if(puffLive)puffLive.setAttribute('transform',`translate(${you.x-20} ${by-122}) scale(${(.25+Math.min(d,7)*.32).toFixed(2)})`);if(d>2.2)$('sub').textContent=d>4.6?'Будь ласка, досить. Бланки злітають.':d>3.4?'Листівки вилітають зі стійки.':'Люди озираються.';if(d>6){sighEnd();S.over=0;return finish('longsigh',1.2)}}
+ if(S.over){if(S.endIn!==null&&(S.endIn-=dt)<=0){S.endIn=null;showEnd()}return}
+ if(S.pat<=0)return text('Годі. Ви розвертаєтеся.','Уся черга нахиляється вперед на одне місце.'),put(you,W+70),finish('walkout',2);
+ if(S.phase=='serve'){S.st-=dt;if(S.st<=0){if(S.sl>=SERVE.length)return finish('served',.4);const[a,t]=SERVE[S.sl++];say(a=='off'?'off':you,t,2);S.st=t=='Mm.'?2.4:t=='You want Window 4.'?3:1.9;if(S.sl==4)text('Службовиця читає ваш бланк. Увесь. Разом із краями.')}return}
+ S.chat-=dt;if(S.chat<=0){S.chat=3.6+R()*1.8;if(S.phase=='lunch'?R()<.45:R()<.24)say('off',S.phase=='lunch'?draw('lc',LUNCHCHAT):draw('of',OFF));else{const f=S.A.concat(S.B).filter(o=>o.x>10&&o.x<W-20);if(f.length)say(pick(f),draw('chat',CHAT))}}
+ S.cross-=dt;if(S.cross<=0){S.cross=34+R()*20;pigeon();if(!S.ev)$('sub').textContent='Повз проходить голуб із талоном. Номер у нього кращий за ваш.'}
+ if(S.ev){if(sgh&&S.ev.a=='sigh')return;S.ev.left-=dt;$('time').firstChild.style.width=cl(S.ev.left/S.ev.T,0,1)*100+'%';if(S.ev.left<=0)timeout();return}
+ if(sgh)return;
+ S.wait-=dt;if(S.wait<=0){if(S.phase=='toLunch')return lunch();if(S.phase=='toServe'&&S.A.length)S.phase='pm';if(S.phase=='toServe'){if(S.rk>=7){S.phase='grand';return setEv({q:'За крок від віконця вас зупиняє інспекторка. «Ми хотіли б запропонувати вам звання», — каже вона.',o:[['Прийняти звання','grand'],['Підійти до віконця','go']],time:14})}return serve()}beat()}}
+function timeout(){const e=S.ev;if(e.a=='still'){clearEv();const id=S.idle;const w=good(e,4);S.idle=id;text(e.r,'',w);done(e);return}
+ if(e.o){clearEv();if(S.phase=='grand')return serve();S.idle++;text('Ви не вирішили. Це записали як рішення.','',0);return idleCheck()}
+ S.idle++;clearEv();bad(0,-4);if(e.gap){cutIn();text(pick(GAPNO))}else text(pick(IGNORE),e.cut?'Запитання біля віконця стало розмовою.':'');if(S.phase=='toLunch'||S.phase=='toServe')S.phase=S.phase=='toLunch'?'am':'pm';idleCheck()}
+function idleCheck(){if(S.idle>=6)finish('furniture',1.6);else if(S.idle==4)$('sub').textContent='До зали зайшла людина з аркушем наліпок.'}
+
+/* ---------- endings ---------- */
+function art(id){const b=(l,x,s=1,f=1)=>`<g transform="translate(${x} 212) scale(${s*f} ${s})">${body(look(l))}</g>`,y=o=>({...YOU(),...o}),sh=x=>`<ellipse cx="${x}" cy="213" rx="30" ry="5" fill="#2b0f19" opacity=".25"/>`;
+ const win=(x,n)=>`<g transform="translate(${x} 40)"><rect width="104" height="150" fill="#9a4452"/><rect x="8" y="8" width="88" height="24" fill="#fffaf2"/><text x="52" y="26" text-anchor="middle" font-size="18" font-weight="700" fill="#7b2d3b" font-family="Sofia Sans Condensed,Arial">Віконце ${n}</text><rect x="10" y="40" width="84" height="74" fill="#f6ead0"/><svg x="10" y="40" width="84" height="74" viewBox="-6 4 129 114">${official()}</svg><rect x="-6" y="114" width="116" height="10" fill="#e3c2a4"/></g>`;
+ const I={served:()=>win(110,4)+sh(268)+b(y(),268)+win(420,4)+'<path d="M330 90h60m-14-12l14 12-14 12" stroke="#7b2d3b" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="14 12"/>',
+ walkout:()=>`<rect x="96" y="42" width="92" height="170" fill="#5a1b29"/><rect x="104" y="50" width="76" height="162" fill="#fff3c9"/>`+[0,1,2,3,4,5].map(i=>sh(206+i*46)+b({},206+i*46)).join('')+sh(500)+b(y(),500),
+ staff:()=>win(120,4)+sh(300)+b(y({lan:1,prop:'clip'}),300,1.1,-1)+[0,1,2].map(i=>sh(400+i*54)+b({},400+i*54)).join(''),
+ furniture:()=>`<path d="M196 212V84M170 212l26-22 26 22M178 92l18 12 18-12" stroke="#7a4a2b" stroke-width="7" fill="none" stroke-linecap="round"/><rect x="380" y="150" width="70" height="10" fill="#7a4a2b"/><path d="M386 160v52M444 160v52M444 150V96h-6v54" stroke="#7a4a2b" stroke-width="7"/>`+sh(300)+b(y({stk:1,prop:'none'}),300,1.1),
+ tomorrow:()=>`<rect width="640" height="240" fill="#43121f" opacity=".55"/><circle cx="430" cy="82" r="44" fill="#5a1b29"/><circle cx="430" cy="82" r="37" fill="#fffaf2"/><path d="M430 82L444 103M430 82V54" stroke="#2b0f19" stroke-width="5" stroke-linecap="round"/>`+sh(280)+b(y(),280,1.1),
+ blank:()=>sh(220)+b(y({prop:'none'}),220,1.1)+`<g transform="translate(310 62) rotate(-6)"><rect x="4" y="7" width="150" height="100" fill="#2b0f19" opacity=".2"/><rect width="150" height="100" fill="#ffd23f"/><text x="75" y="76" text-anchor="middle" font-size="72" font-weight="700" fill="#2b0f19" opacity=".08" font-family="Sofia Sans Condensed,Arial">${S.n}</text></g>`,
+ first:()=>`<rect x="100" y="36" width="130" height="176" fill="#5a1b29"/><rect x="108" y="44" width="55" height="168" fill="#b86a5e"/><rect x="167" y="44" width="55" height="168" fill="#b86a5e"/><rect x="128" y="96" width="74" height="28" fill="#fffaf2"/><text x="165" y="116" text-anchor="middle" font-size="17" font-weight="700" fill="#7b2d3b" font-family="Fira Sans,Arial">Зачинено</text><circle cx="430" cy="82" r="44" fill="#5a1b29"/><circle cx="430" cy="82" r="37" fill="#fffaf2"/><path d="M430 82L411 81M430 82L427 54" stroke="#2b0f19" stroke-width="5" stroke-linecap="round"/>`+sh(280)+b(y(),280),
+ longsigh:()=>`<path d="M420 100q-14-50-70-40-22-46-78-22-60-10-60 40-52 14-26 58 22 40 74 20 34 28 78 4 66 14 82-60z" fill="#fffaf2" opacity=".9"/>`+[[60,60,20],[110,150,-14],[190,40,30],[90,100,-30],[250,180,12]].map(([x,yy,r])=>`<rect x="${x}" y="${yy}" width="32" height="42" fill="#fff" stroke="#c9b3a8" transform="rotate(${r} ${x} ${yy})"/>`).join('')+sh(470)+b(y(),470,1.1),
+ window2:()=>`<g transform="translate(190 34)"><rect width="110" height="136" fill="#8fb0b8"/><rect x="6" y="6" width="98" height="124" fill="#b8d0d3"/><path d="M26 130q0-36 30-36t30 36z" fill="#a33d5a"/><ellipse cx="56" cy="66" rx="19" ry="23" fill="#f0bd93"/><path d="M37 62q0-24 19-24t19 24q-9-11-19-11t-19 11z" fill="#c9a15c"/><circle cx="49" cy="65" r="2.800"/><circle cx="64" cy="65" r="2.800"/><path d="M47 76q9 9 18 0" stroke="#7a3a35" stroke-width="2.500" fill="none"/><path d="M20 136v22M70 136v14M92 136v30" stroke="#8fb0b8" stroke-width="5" stroke-linecap="round"/></g>`+sh(370)+b(y(),370,1.1),
+ grand:()=>`<path d="M230 212h180v-26H230z" fill="#7b2d3b"/><path d="M170 212h60v-14h-60zM410 212h60v-10h-60z" fill="#9a4452"/><circle cx="320" cy="80" r="74" fill="#ffd23f" opacity=".45"/><g transform="translate(320 186)">${body(y())}<path d="M-9-106L-4-74 7-108" fill="none" stroke="#a3203f" stroke-width="4"/><circle cx="-4" cy="-68" r="10" fill="#ffd23f" stroke="#bf9410" stroke-width="2.500"/></g>`+b({prop:'clip',hs:2,gl:true,coat:'#2f5560'},480)+b({prop:'plant'},170,1,-1)};
+ return `<svg id="art" viewBox="80 10 480 218" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><rect x="-900" y="212" width="2600" height="60" fill="#b08d9a"/>${I[id]()}</svg>`}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function lists(me){const rows=BOARD.map(b=>[...b]);if(me!==null)rows.push(['Ви',me,S&&S.ending?RANKS[S.rk][1]+'. Жива людина, для цього списку незвично.':'Особистий рекорд. Жива людина, для цього списку незвично.',1]);rows.sort((a,b)=>b[1]-a[1]);
+ return `<div class="cols"><section><h3>Зала стояння</h3><ol>${rows.map((r,i)=>`<li class="${r[3]?'me':''}"><span>${i+1}</span><span><em>${esc(r[0])}</em><small>${esc(r[2])}</small></span><b>${r[1]}</b></li>`).join('')}</ol><p class="note">Решту записів вигадано. Кілька з них не люди.</p></section><section><h3>Результатів у справі: ${save.ends.length} з ${ENDS.length}</h3><ul>${ENDS.map((e,i)=>{const h=save.ends.includes(e[0]);return `<li class="${h?'':'no'}"><span>${h?'<svg viewBox="0 0 20 20" width="18" height="18"><path d="M3 11l5 5 9-12" fill="none" stroke="#a3203f" stroke-width="3"/></svg>':''}</span><span><em>${h?esc(e[1]):'Очікується'}</em><small>${esc(e[3])}</small></span></li>`}).join('')}</ul></section></div>`}
+function showEnd(){const e=ENDS.find(x=>x[0]==S.ending);if(!save.ends.includes(e[0]))save.ends.push(e[0]);const best=S.wp>save.best;save.best=Math.max(save.best,S.wp);store.set(save);FX.end();$('bub').classList.remove('on');$('tick').classList.remove('on');$('promo').classList.remove('on');
+ const mm=Math.floor(S.t/60),ss=Math.round(S.t%60);
+ $('end').innerHTML=`${art(e[0])}<div class="sheet"><p class="kick">Результат ${ENDS.indexOf(e)+1} з ${ENDS.length}</p><h2>${esc(e[1])}</h2><p>${esc(e[2])}</p><div class="row"><button class="go" id="again">Чекати ще раз</button></div><div class="nums"><div><b>${S.wp}</b><span>очок чекання${best&&save.runs>1?', особистий рекорд':''}</span></div><div><b>${mm}:${String(ss).padStart(2,'0')}</b><span>чекання, навмисно</span></div><div><b>${S.c.sigh}</b><span>видано зітхань</span></div><div><b>${S.c.let}</b><span>віддано місць</span></div><div><b>${S.c.clock}</b><span>поглядів на годинник</span></div><div><b>${S.best}</b><span>влучних рішень поспіль</span></div></div><p><strong>${RANKS[S.rk][1]}.</strong> ${S.rk?RANKS[S.rk][2]:'Хтось бачив, що ви стоїте. Це вже початок.'}</p>${lists(S.wp)}</div>`;
+ $('end').classList.add('on');$('end').scrollTop=0;$('again').onclick=begin}
+$('rec').onclick=()=>{$('recs').innerHTML=`<div class="sheet"><h2>Відділ рекордів</h2><p>Відчинено цілодобово. Нікого немає.</p><div class="row"><button class="go" id="back">Повернутися в чергу</button></div>${lists(save.best||null)}</div>`;$('recs').classList.add('on');$('recs').scrollTop=0;$('back').onclick=()=>$('recs').classList.remove('on')};
+$('play').onclick=begin;
+function muteIc(){$('mute').innerHTML=`<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fffaf6" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.500v5h4l5 4v-13l-5 4z"/>${mute?'<path d="M17 9.500l4 5m0-5l-4 5"/>':'<path d="M17 9q2 3 0 6M19.500 6.500q4 5.500 0 11"/>'}</svg>`;$('mute').setAttribute('aria-pressed',mute)}
+$('mute').onclick=()=>{mute=!mute;if(mute)sighOff();muteIc()};muteIc();
+const KEY={1:'shuffle',2:'sigh',3:'ticket',4:'clock',5:'let'};
+addEventListener('keydown',e=>{if(e.repeat||!S||!S.live||S.over)return;if(S.ev&&S.ev.o){if(e.key=='1'||e.key=='2')choose(+e.key-1);return}const a=KEY[e.key];if(a=='sigh')sighStart();else if(a)act(a)});
+addEventListener('keyup',e=>{if(e.key=='2')sighEnd()});
+addEventListener('blur',()=>sgh&&sighEnd());
+// first view: the room, already waiting
+S=fresh();layout();stage();controls();hud();text('');
+let rz,lw=0,lh=0;const ro=new ResizeObserver(()=>{const e=$('scene'),w=e.clientWidth,h=e.clientHeight;if(w==lw&&h==lh||!w||!h)return;lw=w;lh=h;clearTimeout(rz);rz=setTimeout(layout,60)});ro.observe($('scene'));
+let idleSay=0,lt=performance.now();
+(function loop(n){const dt=Math.min(.1,Math.max(0,(n-lt)/1000));lt=n;if(!window.__hold){if(S.live)step(dt);else{idleSay-=dt;if(bubT>0&&(bubT-=dt)<=0)$('bub').classList.remove('on');if(idleSay<=0){idleSay=5;say(pick(S.A),pick(CHAT),3.6)}}}requestAnimationFrame(loop)})(lt);
+window.__pw={get S(){return S},step,act,choose,begin,sighStart,sighEnd,finish,showEnd,ENDS};
+}
+</script>
+</body>
+</html>

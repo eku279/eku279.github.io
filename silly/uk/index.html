@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<title>Кумедні ігри</title>
+<!--twin--><link rel="alternate" hreflang="en" href="https://eku279.github.io/silly/"><link rel="alternate" hreflang="uk" href="https://eku279.github.io/silly/uk/"><script src="/twin.js" data-lang="uk" data-other="/silly/"></script><!--/twin-->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Тридцять дуже серйозних ігор ні про що. Безкоштовно, у браузері.">
+<link rel="canonical" href="https://eku279.github.io/silly/uk/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://eku279.github.io/silly/uk/"><meta property="og:title" content="Кумедні ігри"><meta property="og:description" content="Тридцять дуже серйозних ігор ні про що. Безкоштовно, у браузері."><meta property="og:image" content="https://eku279.github.io/silly/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232340c8'/%3E%3Cellipse cx='16' cy='21' rx='11' ry='5' fill='%23b8860b'/%3E%3Cpath d='M6 13h20v6a10 5 0 0 1-20 0z' fill='%23ffc93c'/%3E%3Cellipse cx='16' cy='13' rx='10' ry='5' fill='%23ffe07a'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;800&display=swap">
+<style>
+:root{color-scheme:light;--blue:#2340c8;--deep:#182c94;--sun:#ffc93c;--ink:#14121f}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;background:var(--blue)}
+body{margin:0;color:#fff;font:500 17px/1.4 "Unbounded",system-ui,sans-serif}
+.in{max-width:1240px;margin:auto;padding:clamp(28px,6vw,64px) max(16px,3.4vw) 40px}
+h1{margin:0;font-weight:800;font-size:clamp(50px,13.5vw,124px);line-height:.9;letter-spacing:-.035em}
+.twin{display:inline-flex;align-items:center;min-height:44px;margin:-14px 0 6px;color:#fff;font-size:17px;text-underline-offset:3px}
+header p{margin:16px 0 0;font-size:clamp(18px,2.2vw,23px);max-width:34ch;text-wrap:pretty}
+.do{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0 30px}
+button{font-family:inherit;font-weight:700;font-size:18px;line-height:1.1;min-height:52px;padding:0 22px;border:0;border-radius:14px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#any{background:var(--sun);color:var(--ink);box-shadow:0 5px 0 #b57f00}
+#any:active{transform:translateY(4px);box-shadow:0 1px 0 #b57f00}
+#grp{background:var(--deep);color:#fff}
+#grp[aria-pressed=true]{background:#fff;color:var(--deep)}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,max(150px,17%)),1fr));gap:26px 16px}
+li a{display:block;color:inherit;text-decoration:none;-webkit-tap-highlight-color:transparent}
+img{display:block;width:100%;height:auto;aspect-ratio:1;border-radius:18px;background:var(--deep);transition:transform .18s}
+b{display:block;margin:11px 0 3px;font-weight:700;font-size:19px;line-height:1.12;text-wrap:balance}
+li span{display:block;font-size:16px;line-height:1.3;color:#dfe5ff;text-wrap:pretty}
+[data-group] b::after{content:"Груповий режим";display:table;margin-top:6px;padding:4px 8px;border-radius:7px;background:var(--sun);color:var(--ink);font-size:14px;line-height:1}
+.only li:not([data-group]){display:none}
+@media(hover:hover){a:hover img{transform:rotate(-2deg) scale(1.02)}a:hover b{text-decoration:underline;text-underline-offset:3px}}
+@media(min-width:900px){ul{gap:36px 24px}}
+@media(prefers-reduced-motion:reduce){img{transition:none}a:hover img{transform:none}}
+footer{margin-top:48px;font-size:16px;color:#dfe5ff}
+footer a{color:#fff;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<div class="in">
+<header>
+<a class="twin" href="/silly/" lang="en" hreflang="en">English</a>
+<h1>Кумедні ігри</h1>
+<p>Тридцять дуже серйозних ігор ні про що. Кожна забере кілька хвилин, яких ви вже не повернете.</p>
+<div class="do"><button id="any" type="button">Здивуйте мене</button><button id="grp" type="button" aria-pressed="false">Грати гуртом</button></div>
+</header>
+<main><ul id="all">
+<li><a href="../do-not-press-the-button/uk/"><img src="../pics/do-not-press-the-button.webp" alt="" width="420" height="420"><b>Не натискайте кнопку</b><span>Вас попросили по-доброму.</span></a></li>
+<li><a href="../parallel-parking-a-whale/uk/"><img src="../pics/parallel-parking-a-whale.webp" alt="" width="420" height="420"><b>Паралельне паркування кита</b><span>Місце замале. Дзеркала, будь ласка.</span></a></li>
+<li><a href="../goose-lawyer/uk/"><img src="../pics/goose-lawyer.webp" alt="" width="420" height="420"><b>Гуска-адвокатка</b><span>Увесь ваш захист — одне «ґа».</span></a></li>
+<li><a href="../traffic-jam-of-ducks/uk/"><img src="../pics/traffic-jam-of-ducks.webp" alt="" width="420" height="420"><b>Качиний затор</b><span>За кермом самі качки. Ніхто не поспішає.</span></a></li>
+<li data-group><a href="../is-it-soup/uk/"><img src="../pics/is-it-soup.webp" alt="" width="420" height="420"><b>Чи це суп?</b><span>Вирішить суддя в перуці. А потім передумає.</span></a></li>
+<li><a href="../escape-the-unlocked-room/uk/"><img src="../pics/escape-the-unlocked-room.webp" alt="" width="420" height="420"><b>Втеча з незамкненої кімнати</b><span>Двері відчинені. Будь ласка, не дивіться на них.</span></a></li>
+<li><a href="../pigeon-job-interview/uk/"><img src="../pics/pigeon-job-interview.webp" alt="" width="420" height="420" loading=lazy><b>Голуб на співбесіді</b><span>Можна клювати, дивитися або ходити колом.</span></a></li>
+<li><a href="../snail-racing-manager/uk/"><img src="../pics/snail-racing-manager.webp" alt="" width="420" height="420" loading=lazy><b>Менеджер равликових перегонів</b><span>Один метр. Чотири хвилини. Сама швидкість.</span></a></li>
+<li data-group><a href="../is-this-a-chair/uk/"><img src="../pics/is-this-a-chair.webp" alt="" width="420" height="420" loading=lazy><b>Це стілець?</b><span>Спочатку легко. А потім кінь.</span></a></li>
+<li><a href="../pillow-inspector/uk/"><img src="../pics/pillow-inspector.webp" alt="" width="420" height="420" loading=lazy><b>Інспектор подушок</b><span>Суворо перевірте кожну подушку. Не засніть.</span></a></li>
+<li><a href="../staring-contest-with-a-fish/uk/"><img src="../pics/staring-contest-with-a-fish.webp" alt="" width="420" height="420" loading=lazy><b>Гляделки з рибою</b><span>У нього немає повік. У вас є надія.</span></a></li>
+<li><a href="../potato-manager/uk/"><img src="../pics/potato-manager.webp" alt="" width="420" height="420" loading=lazy><b>Картопляний директор</b><span>Керуйте компанією, єдиний актив якої — картоплина.</span></a></li>
+<li><a href="../reverse-fishing/uk/"><img src="../pics/reverse-fishing.webp" alt="" width="420" height="420" loading=lazy><b>Риболовля навпаки</b><span>Риби ловлять вас, міряють і відпускають.</span></a></li>
+<li><a href="../sock-detective/uk/"><img src="../pics/sock-detective.webp" alt="" width="420" height="420" loading=lazy><b>Справа зниклого носка</b><span>Зник один носок. Сушарка вимагає адвоката.</span></a></li>
+<li><a href="../bread-or-not-bread/uk/"><img src="../pics/bread-or-not-bread.webp" alt="" width="420" height="420" loading=lazy><b>Хліб чи не хліб</b><span>Це хліб. А ви точно певні?</span></a></li>
+<li><a href="../cat-employee-of-the-month/uk/"><img src="../pics/cat-employee-of-the-month.webp" alt="" width="420" height="420" loading=lazy><b>Кіт — працівник місяця</b><span>Скиньте це зі столу. Отримайте підвищення.</span></a></li>
+<li><a href="../loading-simulator/uk/"><img src="../pics/loading-simulator.webp" alt="" width="420" height="420" loading=lazy><b>Симулятор завантаження</b><span>Індикатор хвилюється. Будьте з ним лагідні.</span></a></li>
+<li><a href="../haunted-toaster/uk/"><img src="../pics/haunted-toaster.webp" alt="" width="420" height="420" loading=lazy><b>Тостер із привидом</b><span>Він хоче поговорити лише про режим 3.</span></a></li>
+<li><a href="../cloud-complaints-office/uk/"><img src="../pics/cloud-complaints-office.webp" alt="" width="420" height="420" loading=lazy><b>Відділ скарг на хмари</b><span>Це мав бути кролик. Пожмакайте ще.</span></a></li>
+<li><a href="../rock-dating-show/uk/"><img src="../pics/rock-dating-show.webp" alt="" width="420" height="420" loading=lazy><b>Побачення для каменів</b><span>Троє каменів, одна Сильвія й дуже довгі паузи.</span></a></li>
+<li data-group><a href="../apology-simulator/uk/"><img src="../pics/apology-simulator.webp" alt="" width="420" height="420" loading=lazy><b>Симулятор вибачень</b><span>Ви врізалися в ліхтар. Йому прикро.</span></a></li>
+<li><a href="../extreme-paint-drying/uk/"><img src="../pics/extreme-paint-drying.webp" alt="" width="420" height="420" loading=lazy><b>Екстремальне висихання фарби</b><span>Пряма трансляція. Глядачі ледь не бадьоряться.</span></a></li>
+<li><a href="../sandwich-architect/uk/"><img src="../pics/sandwich-architect.webp" alt="" width="420" height="420" loading=lazy><b>Архітектор бутербродів</b><span>На кожну скибку потрібен дозвіл на будівництво.</span></a></li>
+<li><a href="../the-grand-button-sorting-games/uk/"><img src="../pics/the-grand-button-sorting-games.webp" alt="" width="420" height="420" loading=lazy><b>Великі ігри із сортування ґудзиків</b><span>Усі ґудзики однакові. Судді не згодні.</span></a></li>
+<li><a href="../elevator-small-talk/uk/"><img src="../pics/elevator-small-talk.webp" alt="" width="420" height="420" loading=lazy><b>Розмова в ліфті</b><span>Сорок поверхів із Гленом. Лише про погоду.</span></a></li>
+<li><a href="../invisible-art-auction/uk/"><img src="../pics/invisible-art-auction.webp" alt="" width="420" height="420" loading=lazy><b>Аукціон невидимого мистецтва</b><span>Торгуйтеся за картини, яких ніхто ніколи не бачив.</span></a></li>
+<li><a href="../museum-of-one-spoon/uk/"><img src="../pics/museum-of-one-spoon.webp" alt="" width="420" height="420" loading=lazy><b>Музей однієї ложки</b><span>Чотирнадцять зал. Так, та сама ложка.</span></a></li>
+<li><a href="../professional-waiter/uk/"><img src="../pics/professional-waiter.webp" alt="" width="420" height="420" loading=lazy><b>Професійний чекальник</b><span>Стійте в черзі. Зростайте в званнях.</span></a></li>
+<li><a href="../terms-and-conditions-the-game/uk/"><img src="../pics/terms-and-conditions-the-game.webp" alt="" width="420" height="420" loading=lazy><b>Умови користування: Гра</b><span>Прочитайте все. Буде печиво. І тест.</span></a></li>
+<li><a href="../the-meeting/uk/"><img src="../pics/the-meeting.webp" alt="" width="420" height="420" loading=lazy><b>Нарада</b><span>Ви перемагаєте, якщо нічого не вирішено.</span></a></li>
+</ul></main>
+<footer>Є ще <a href="/games/">ігри, у яких є сенс</a>. Створено за допомогою ШІ. Знайшли помилку? Напишіть <a href="https://www.instagram.com/edi2730/">@edi2730</a>.</footer>
+</div>
+<script src="../list.js"></script>
+<script>
+const all=document.getElementById('all'),grp=document.getElementById('grp');
+grp.onclick=()=>{const on=all.classList.toggle('only');grp.setAttribute('aria-pressed',on);grp.textContent=on?'Показати всі ігри':'Грати гуртом'};
+document.getElementById('any').onclick=()=>{const g=all.classList.contains('only')?[...all.querySelectorAll('[data-group] a')].map(a=>a.getAttribute('href').replace(/\/$/,'')):0;
+location.href=(g?g[Math.floor(Math.random()*g.length)]:'../'+another()+'/uk')+'/'};
+</script>
+</body>
+</html>

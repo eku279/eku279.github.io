@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,indexifembedded">
+<link rel="canonical" href="https://eku279.github.io/silly/the-meeting/uk/">
+<title>Нарада</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800;900&family=Cousine:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:light;--wall:#12575c;--deep:#0a3439;--pit:#072a2e;--wood:#cf8a4e;--ink:#0b2225;--paper:#fff;--red:#ff5a3a;--gold:#f6bd3b;--pale:#d5ecea;
+--D:#ff7a3d;--F:#2f8fe0;--O:#3fae62;--A:#a45bd6;--V:#d9356b;--C:#e0a100;--T:#7c8d8f;--G:#0b2225}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--pit);color:#fff;font:16px/1.4 Golos Text,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+h1,h2,p{margin:0}
+#app{height:100%;display:grid;grid-template-rows:auto minmax(190px,1fr) auto auto;grid-template-columns:minmax(0,1fr);user-select:none;-webkit-user-select:none}
+
+#hud{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:7px 12px 7px;background:var(--pit)}
+#time{font:700 25px/1 "Cousine",Courier,monospace;letter-spacing:-.5px}
+#left{font-size:13px;color:var(--pale)}
+#dl{display:flex;justify-content:space-between;gap:8px;font-size:13px;line-height:1.2;color:var(--pale);white-space:nowrap}
+#dl b{color:#fff}
+#tiles{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;margin-top:3px}
+#tiles i{position:relative;overflow:hidden;height:23px;border-radius:3px;background:#134247;font:800 15px/24px Golos Text,Arial,sans-serif;text-align:center;color:#3f7378}
+#tiles i::before{content:"";position:absolute;inset:0;background:var(--red);transform-origin:left;transform:scaleX(var(--f,0));transition:transform .25s}
+#tiles i:first-child::before{background:var(--gold)}
+#tiles span{position:relative}
+#tiles .on{color:#fff}#tiles .on:first-child{color:var(--ink)}
+.l{display:none}#dl{font-stretch:88%}
+@media(min-width:600px){.l{display:inline}.s{display:none}}
+.ctl{display:flex;gap:6px}
+.ctl button{width:44px;height:44px;border-radius:8px;background:#134247;display:grid;place-items:center}
+.ctl svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+#room{position:relative;overflow:hidden;background:linear-gradient(#0f4b50,var(--wall) 60%)}
+#scene{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:block}
+.c{cursor:pointer;outline:none}
+.c:focus-visible .halo{opacity:.5}
+.halo{opacity:0;transition:opacity .2s}
+.c.focus .halo{opacity:.34}
+.bob{animation:bob 4s ease-in-out infinite}
+.lift{transition:transform .5s}
+@keyframes bob{50%{transform:translateY(-2.5px)}}
+.m-talk,.m-scare,.m-happy,.e-scare{display:none}
+.talk .m-idle,.scare .m-idle,.scare .m-talk,.happy .m-idle,.happy .m-talk{display:none}
+.talk .m-talk{display:block;animation:talk .28s steps(2) infinite;transform-box:fill-box;transform-origin:center}
+.scare .m-talk,.happy .m-talk{display:none}
+.scare .m-scare,.scare .e-scare,.happy .m-happy{display:block}
+.scare .e-idle{display:none}
+@keyframes talk{50%{transform:scaleY(.4)}}
+.e-idle{animation:blink 5.3s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,96%,100%{transform:scaleY(1)}98%{transform:scaleY(.1)}}
+.badge{display:none}
+.wait .badge{display:block}
+.away{opacity:0;pointer-events:none}
+.c{transition:opacity .8s}
+#cal,#graham,#pigeon,#biscuits,#balloon,#bigcal{opacity:0;transition:opacity .4s,transform .4s}
+#cal.up,#graham.up,#pigeon.up,#biscuits.up,#balloon.up,#bigcal.up{opacity:1}
+#dim{opacity:0;transition:opacity 1.2s;pointer-events:none}
+.dim #dim{opacity:.42}.night #dim{opacity:.5}.night #sky{fill:#0b1c3a}.night #stars{opacity:1}
+#stars{opacity:0}
+
+#say{position:absolute;left:50%;top:9px;width:min(520px,calc(100% - 18px));transform:translateX(-50%);background:#fff;color:var(--ink);border-radius:12px;padding:8px 12px 9px;box-shadow:0 4px 0 #0003}
+#say::after{content:"";position:absolute;top:100%;left:var(--tx,50%);margin-left:-9px;border:9px solid transparent;border-top:13px solid #fff;border-bottom:0}
+#say.quiet{background:var(--deep);color:var(--pale);box-shadow:none}#say.quiet::after{display:none}
+#say.sil{background:var(--gold);color:var(--ink)}
+#who{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:14px;line-height:1.2}
+#who b{font-weight:700}
+.tag{flex:none;color:#fff;background:var(--k);border-radius:4px;padding:2px 8px;font-weight:700;font-size:14px}
+#line{font-size:17px;line-height:1.25;font-weight:600;margin:4px 0 7px;min-height:42px;display:flex;align-items:center}
+#bar{position:relative;height:9px;border-radius:5px;background:#dfe7e7;overflow:hidden}
+#bar u{position:absolute;left:0;top:0;bottom:0;width:35%;background:repeating-linear-gradient(120deg,#0b2225 0 3px,#9fb3b4 3px 7px)}
+#bar i{position:absolute;inset:0;background:var(--k,#0b2225);transform-origin:left;opacity:.86}
+#low{position:absolute;left:0;right:0;bottom:7px;display:grid;gap:5px;justify-items:center;pointer-events:none;padding:0 9px}
+#you,#ev{border-radius:10px;padding:6px 11px;font-size:15px;line-height:1.25;max-width:520px;transition:opacity .25s,transform .25s}
+#you{background:var(--ink);color:#fff}
+#you b{color:var(--gold)}#you.bad b{color:#ff9c86}
+#ev{background:var(--gold);color:var(--ink);display:flex;gap:9px;align-items:center;font-weight:500}
+#ev{grid-row:3;grid-column:1;z-index:2;margin:6px 9px;max-width:none;pointer-events:none;box-shadow:0 0 0 7px #fff}#ev.gone{box-shadow:none}#mins{grid-row:3;grid-column:1}
+.menu #ev,.over #ev{display:none}.over #mins{grid-row:4}.over #end{grid-row:3}
+#ev svg{flex:none;width:30px;height:30px}
+#you.gone,#ev.gone{opacity:0;transform:translateY(8px)}
+
+#mins{background:#fff;color:#16282a;font:15px/1.32 "Cousine",Courier,monospace;height:86px;overflow-y:auto;padding:7px 14px;overscroll-behavior:contain}
+#mins p{padding-left:3.6em;text-indent:-3.6em;margin-bottom:3px}
+#mins b{display:inline-block;width:3.6em;text-indent:0}
+#mins .cur::after{content:"";display:inline-block;width:.5em;height:1em;background:#16282a;vertical-align:-2px;margin-left:1px}
+#mh{display:none}
+
+#moves{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:7px 9px calc(8px + env(safe-area-inset-bottom,0px));background:var(--pit)}
+#moves button{position:relative;min-height:46px;text-align:left;padding:4px 8px 4px 10px;border-radius:7px;background:#e9f4f3;color:var(--ink);line-height:1.15;transition:background .3s,transform .08s;box-shadow:inset 0 -3px 0 #0002}
+#moves button:active{transform:translateY(2px)}
+#moves strong{display:block;font-size:15px;font-weight:700;font-stretch:88%;white-space:nowrap}
+#moves small{display:flex;gap:9px;font-size:13px;font-stretch:90%;color:#2c4a4d;white-space:nowrap}
+#moves small span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--k);margin-right:4px}
+#moves .pips{position:absolute;right:8px;bottom:9px;display:flex;gap:2px}
+.pips i{width:8px;height:11px;border-radius:2px;background:#b9cccc}
+.pips i.f{background:#12575c}
+#moves .p1{background:#c3d6d5}#moves .p0{background:#8fa9a9;color:#0b2225;box-shadow:none}
+#moves .p0 small{color:#12292b}
+#moves .hint{outline:3px solid var(--gold);outline-offset:-1px}
+
+#hud{grid-area:1/1}#room{grid-area:2/1}#moves{grid-area:4/1}
+.menu #room{grid-area:1/1}.menu #start{grid-area:2/1}
+@media(max-height:640px) and (max-width:899px){#mins{height:62px}#ev{font-size:14px;padding:2px 10px}}
+.sheet{padding:16px 16px 22px;background:var(--pit)}
+.sheet h1{font-size:clamp(38px,11vw,52px);line-height:1;font-weight:800;font-stretch:82%;letter-spacing:-.5px}
+.sheet h2{font-size:clamp(29px,8vw,42px);line-height:1.03;font-weight:800;font-stretch:84%}
+.sheet .lead{font-size:17px;line-height:1.38;margin:7px 0 11px;max-width:62ch}
+.how{list-style:none;margin:16px 0 4px;padding:0;display:grid;gap:7px;font-size:15.5px;line-height:1.33;color:var(--pale);max-width:66ch}
+.how b{color:#fff}
+.go{background:var(--red);color:#26080200;color:#1d0703;font-weight:800;font-size:18px;padding:12px 22px;min-height:50px;border-radius:9px;box-shadow:inset 0 -4px 0 #0003}
+.alt{background:#134247;color:#fff;padding:12px 18px;min-height:50px;border-radius:9px;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.verdict{display:inline-block;background:var(--v,var(--gold));color:var(--ink);font-weight:700;border-radius:4px;padding:2px 9px;margin-bottom:8px;font-size:15px}
+#stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 16px;margin:0 0 14px;max-width:560px}
+#stats div{font-size:14px;line-height:1.2;color:var(--pale)}
+#stats b{display:block;color:#fff;font-size:25px;line-height:1.1;font-weight:800}
+#found{margin-top:16px;font-size:14px;color:var(--pale);display:flex;flex-wrap:wrap;gap:6px}#found b{width:100%;color:#fff}#found span{background:#134247;border-radius:4px;padding:3px 9px}#found .no{background:none;box-shadow:inset 0 0 0 1px #3b686c}
+.menu #app,.over #app{height:auto;min-height:100%;grid-template-rows:auto 46vh auto auto}
+.menu #app{grid-template-rows:minmax(236px,1fr) auto;min-height:100%}
+.menu #hud,.menu #mins{display:none}
+.over #mins{height:auto;padding:16px 16px 26px}
+.over #mh,.menu #mh{display:block;font-weight:700;padding:0;text-indent:0;margin-bottom:8px}
+#pause{position:absolute;inset:0;background:#072a2ee0;display:grid;place-content:center;justify-items:center;gap:12px;text-align:center;padding:16px;z-index:3}
+#pause p:first-child{font-size:26px;font-weight:800}
+@media(min-width:900px){
+#app,.over #app{height:100%;grid-template-columns:minmax(0,1fr) 350px;grid-template-rows:auto minmax(0,1fr) auto}
+#hud{padding:12px 20px;gap:4px 22px}#time{font-size:36px}#left,#dl{font-size:15px}#tiles i{height:32px;font-size:20px;line-height:33px}
+#mins,.over #mins{grid-column:2;grid-row:1/4;height:auto;order:0;padding:24px 22px;font-size:16px}
+#mh{display:block;font-weight:700;padding:0!important;text-indent:0!important;margin-bottom:12px!important}
+#moves,.over #end{grid-area:3/1}.menu #start{grid-area:1/2}
+#moves{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:12px 16px 16px}
+#moves button{min-height:62px}#moves strong{white-space:normal;font-size:16px}#moves small{gap:8px}#moves{align-items:stretch}#moves button{padding-bottom:28px}#moves strong{padding-right:32px}#moves .pips{top:10px;bottom:auto}#moves small{position:absolute;left:10px;bottom:7px}
+#say{top:18px}#line{font-size:20px}#you,#ev{font-size:17px}#ev{grid-row:2;align-self:end;justify-self:center;width:520px;margin:0 0 54px;box-shadow:none}
+.menu #app{grid-template-columns:minmax(0,1fr) 470px;grid-template-rows:minmax(0,1fr)}
+.menu #start{align-content:center;display:grid;justify-items:start;padding:30px}
+.sheet{padding:22px 26px 26px}
+#stats{grid-template-columns:repeat(4,auto);max-width:none}
+}
+@media(min-width:900px) and (max-height:640px){.menu #app{height:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body class="menu">
+<main id="app">
+<div id="hud">
+  <div><div id="time">10:00</div><div id="left">лишилося 60 хв</div></div>
+  <div><div id="dl"><span><span class="s">Загроза</span><span class="l">Загроза рішення</span></span><b id="word">Далека</b></div><div id="tiles" role="meter" aria-label="Загроза рішення" aria-valuemin="0" aria-valuemax="100"></div></div>
+  <div class="ctl"><button id="bmute" aria-label="Вимкнути звук"></button><button id="bpause" aria-label="Пауза"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button></div>
+</div>
+<div id="room">
+  <svg id="scene" viewBox="0 0 780 330" preserveAspectRatio="xMidYMax meet" aria-label="Зала нарад. За довгим столом сидять семеро колег."></svg>
+  <div id="say" class="quiet" aria-live="polite" hidden><div id="who"><b id="wn"></b><span class="tag" id="tg"></span></div><div id="line"></div><div id="bar"><i id="fill"></i><u></u></div></div>
+  <div id="low"><div id="you" class="gone"></div></div>
+  <div id="pause" hidden><p>Нараду призупинено</p><p>Ніхто не помітив.</p><button class="go" id="bresume">Продовжити нараду</button></div>
+</div>
+<div id="mins" tabindex="0" aria-label="Протокол наради"><p id="mh">Протокол наради про погодження дати наступної наради</p></div>
+<div id="ev" class="gone"></div>
+<div id="moves" hidden></div>
+<section class="sheet" id="start">
+  <h1>Нарада</h1>
+  <p class="lead">Ви на нараді про те, коли провести наступну нараду. Вона триває годину. Ви перемагаєте, якщо нічого не вирішено.</p>
+  <div class="row"><button class="go" id="bstart">Сісти на своє місце</button><span id="seen" style="font-size:14px;color:var(--pale)"></span></div>
+  <ul class="how">
+    <li><b>Колеги казатимуть корисні речі.</b> Кожна репліка має тип: дата, факт, поміч. Відповідайте ходом, у якому вказано той самий тип.</li>
+    <li><b>Чекайте на паузу.</b> Найкраще діє хід у смугастому кінці таймера. Після нього репліку сприймуть серйозно.</li>
+    <li><b>Ходи зношуються.</b> Три смужки — свіжий. Жодної — люди починають помічати.</li>
+    <li><b>Відступів не чіпайте.</b> Вони роблять вашу роботу за вас.</li>
+    <li><b>Не допускайте цілковитої тиші.</b> Бувало, що наради на цьому закінчувалися.</li>
+  </ul>
+</section>
+<section class="sheet" id="end" hidden></section>
+</main>
+<script>
+/* ---------- the words ---------- */
+const KINDS={D:'Дата',F:'Факт',O:'Поміч',A:'Згода',V:'Голоси',C:'Календар',T:'Відступ'};
+const WEIGHT={D:6,F:5,O:5,A:7,V:7,C:9,T:0};
+
+const PEOPLE=[
+{id:"howard",n:'Говард Пелл',m:'Пан Пелл',r:'Голова',habit:'оголошує голосування, і що ближче обід, то швидше'},
+{id:"dot",n:'Дот Вінслоу',m:'Пані Вінслоу',r:'Протокол',habit:'записує все, що звучить як згода'},
+{id:"trevor",n:'Тревор Оукс',m:'Пан Оукс',r:'Господарська частина',habit:'цікавиться тільки приміщенням'},
+{id:"nia",n:'Нія Крофт',m:'Пані Крофт',r:'Новенька',habit:'ніколи не ловиться на той самий хід двічі поспіль'},
+{id:"beatrix",n:'Беатрікс Лунд',m:'Пані Лунд',r:'Стратегія',habit:'говорить довго, часом у правильному напрямку'},
+{id:"marjorie",n:'Марджорі Флінт',m:'Пані Флінт',r:'Операційний відділ',habit:'щоразу приносить більший календар'},
+{id:"colin",n:'Колін Пібоді',m:'Пан Пібоді',r:'Фінанси',habit:'підтримує все, що лишилося без відповіді'}];
+
+/* kind, words, and the word that "Question a word" will question */
+const REMARKS={
+howard:[["V",'Може, просто піднімемо руки?',"руки"],["V",'Хто за ранок?',"за"],["V",'Проголосуймо, та й по всьому.',"по всьому"],["V",'Пропоную проголосувати, чи голосувати.',"голосувати"],["A",'Здається, тут у нас консенсус.',"консенсус"],["A",'Добре. Як на мене, вирішено.',"вирішено"],["D",'А чим поганий наступний тиждень?',"тиждень"],["V",'Хто за вівторок? А потім обід.',"обід"],["A",'Якщо ніхто не проти, вважатиму, що це «так».',"так"],["V",'Швиденько: так чи ні, кожен, будь ласка.',"швиденько"]],
+dot:[["A",'Тож записую: «Вівторок». Так?',"записую"],["A",'У мене це записано як погоджене. Підкреслити?',"підкреслити"],["A",'Отже, це пункт перший.',"пункт"],["F",'Для протоколу: проти вівторка ніхто не висловився.',"ніхто"],["A",'Напишу: «Усі присутні задоволені».',"задоволені"],["F",'Попередня нарада теж була у вівторок.',"попередня"],["A",'Можна перенести це в колонку «Рішення»?',"колонка"],["F",'Ми вже двічі це погодили. У мене є сторінка.',"двічі"]],
+trevor:[["T",'Цей стіл колись стояв в іншій кімнаті.'],["T",'Якщо всі перестануть дихати, чути труби.'],["T",'Ота плитка на стелі не наша.'],["T",'До мене прийде чоловік щодо дверей. На дверях він знається.'],["T",'Ці стільці піднімаються так високо, що ви не повірите.'],["F",'Ця зала щовівторка вільна. Ключ у мене.',"вільна"],["O",'Я можу забронювати залу просто зараз.',"забронювати"],["F",'В іншій залі вісім місць. Нас восьмеро.',"вісім"],["T",'Хтось чіпав жалюзі.'],["O",'Я повішу на двері табличку. Це хвилина.',"табличка"]],
+nia:[["O",'Можу зараз надіслати запрошення, якщо це допоможе!',"зараз"],["O",'Зробити коротке опитування?',"коротке"],["O",'Я залюбки візьму це на себе.',"на себе"],["D",'Вівторок о десятій усім підходить?',"десята"],["O",'Я вже написала чернетку листа.',"лист"],["O",'Можу всіх опитати й сьогодні ж доповісти.',"сьогодні"],["F",'Я перевірила. Усі восьмеро вільні о десятій.',"вільна"],["D",'Може, о цій самій годині наступного тижня?',"те саме"],["O",'Я зроблю. Це один клік.',"клік"]],
+beatrix:[["T",'Дата — це свого роду обіцянка, яку ми даємо клітинці.'],["T",'Перш ніж питати «коли», спитаймо «куди».'],["T",'Уявімо нараду як річку.'],["T",'Чого хоче календар?'],["D",'У дуже реальному сенсі зараз вівторок.',"реальний"],["D",'Може, відповідь просто дев’яте число.',"просто"],["T",'У мене є схема. Там здебільшого стрілки.'],["A",'Відчуваю, що ми на одній хвилі.',"на одній хвилі"],["T",'Ми питаємо, який день. А треба питати, що таке день.'],["D",'Подорож завершено. Пункт призначення — десята година.',"призначення"]],
+colin:[["A",'Я з цим згоден.',"це"],["A",'Я згоден із Говардом. І з Марджорі.',"і"],["A",'Так. Те саме. Вівторок.',"те саме"],["F",'Вівторок нічого не коштує.',"нічого"],["D",'Підійде будь-який вівторок. Ціна в них однакова.',"ціна"],["A",'Я саме хотів сказати точно те саме.',"точно"],["F",'Кожна година обговорення коштує годину.',"година"],["V",'Підтримую. Хай що то було.',"підтримую"]],
+marjorie:[["C",'Я принесла календар.',"принесла"],["C",'Я принесла настільний календар. На ньому імена всіх.',"усі"],["C",'Я принесла настінний календар. Вівторок виділено.',"виділено"],["C",'Це календар на рік. Він розкладається.',"календар"],["C",'Я надрукувала його в правильному розмірі.',"правильний"],["C",'Є рівно одна вільна клітинка. Ось ця.',"клітинка"],["C",'Я позначила нас кольорами. Ось тут ми перетинаємося.',"перетинаємося"],["D",'Вівторок. Десята. Ця зала. Сорок хвилин.',"сорок"]]};
+
+const TOPIC={ /* how the minutes describe a remark */
+D:['{N} пропонує дату.','{N} називає день тижня.','{N} пропонує вибрати якийсь день з-поміж днів.','{N} каже «вівторок» або щось таке.','{N} згадує конкретну годину.'],
+F:['{N} наводить факт.','{N} ділиться інформацією, яка відповідає дійсності.','{N} каже те, що можна перевірити.','{N} без попередження подає доречний факт.','{N} щось заздалегідь з’ясовує.'],
+O:['{N} пропонує це зробити.','{N} зголошується.','{N} описує завдання, а тоді пропонує його виконати.','{N} висловлює готовність діяти.','{N} пропонує допомогу.'],
+A:['{N} вбачає згоду.','{N} вважає питання вирішеним.','{N} пробує підбити підсумок.','{N} повідомляє про консенсус у залі.','{N} вживає слово «погоджено».'],
+V:['{N} оголошує голосування.','{N} просить піднести руки.','{N} рухається до голосування.','{N} просить показати руки.','{N} пропонує людям мати думку.'],
+C:['{N} дістає календар.','{N} звертає увагу наради на календар.','{N} розгортає календар.','{N} показує на вільну клітинку.','{N} представляє тиждень, повністю й у кольорі.'],
+T:['{N} порушує окреме питання.','{N} говорить про щось інше.','{N} розширює дискусію.','{N} говорить, і доволі довго.']};
+
+const MOVES=[
+{id:"data",t:'Попросити ще даних',k:"FV",say:['А цифри щодо цього в нас є?','Спершу б глянути на торішні вівторки.','Це середнє чи медіана?','А можна з розбивкою за областями?','Який обсяг вибірки?','З графіком було б якось спокійніше.'],
+min:['Запитано додаткові цифри, зокрема цифри про цифри.','Погоджено, що рухатися далі без графіка неправильно.','Потрібні дані. Які саме, визначать дані.','Обговорено медіану. Вона була посередині.','Шукали точку відліку. Ніхто не знав, де її бачили востаннє.']},
+{id:"sub",t:'Створити підкомітет',k:"OV",say:['Це, мабуть, для вужчого кола.','Передаймо це в підкомітет.','Може, двоє з нас візьмуть це із собою й не поспішатимуть?','Гадаю, це заслуговує на окрему нараду.','Треба створити робочу групу. Приблизно.','Може, комісію. З повноваженнями.'],
+min:['Питання передано в підкомітет {S}, членам якого про це не сказали.','Створено підкомітет {S}. Спершу він погодить, коли зібратися.','Підкомітет {S} отримав повноваження, голову і не отримав ключа від зали.','Підкомітет {S} звітуватиме перед підкомітетом {S1}, якщо такий буде.','Підкомітет {S} створено й тепло забуто.']},
+{id:"circle",t:'Повернімося до цього',k:"DA",say:['До цього ми ще повернемося.','Можемо поставити тут шпильку?','Пропоную це припаркувати, але на гарному місці.','Чудова думка. Потім.','Зайдімо до цього ще раз, з іншого боку.','Повернімося до цього, коли потеплішає.'],
+min:['Нарада зробить коло й повернеться до цього. Розмір кола не уточнено.','Тут поставлено шпильку. Це {P} шпилька.','Питання припарковано. Стоянка вже переповнюється.','Погоджено до цього повернутися, хоча не погоджено, з якого боку.','Питання перенесено до списку питань, які перенесено.']},
+{id:"screen",t:'Показати не той екран',k:"FC",say:['Зараз поділюся екраном. Ні. Це список покупок.','Усім видно? Це мало бути не це.','Хвилинку. Це рецепт супу.','Ось воно. Ні, це інструкція до мого котла.','Вибачте, це інший робочий стіл. Це теж інший робочий стіл.','Ще хвилинку. Це фотографія сараю.'],
+min:['Показано екран. На ньому суп. Далі обговорювали суп.','Нараді показали інструкцію до котла. Нарада вважає її зрозумілою й добре впорядкованою.','Показано слайд, який не був слайдом.','Нарада переглянула фотографію сараю. Сарай сприйняли добре.','Помічено сорок одну відкриту вкладку. Голова спитав про одну з них.']},
+{id:"define",t:'Причепитися до слова',k:"DC",say:['А що ми, власне, розуміємо під словом «{W}»?','Можна зупинити вас на слові «{W}»?','Слово «{W}» для різних людей означає різне.','Чи «{W}» — це те слово, яке нам треба?','Чи не забагато навантаження на слово «{W}»?','Кого ми виключаємо, коли кажемо «{W}»?'],
+min:['Поставлено під сумнів значення слова «{W}». З’ясувалося, що словник має свою позицію.','Нарада вже не може впевнено сказати, що означає «{W}».','Слово «{W}» вилучено з ужитку до уточнення.','Заслухано три визначення слова «{W}». Усі доброзичливі.','Зауважено, що «{W}», якщо повторити багато разів, перестає бути словом. Перевірено.']},
+{id:"thank",t:'Довго дякувати',k:"OA",say:['Перш ніж іти далі, чи можемо ми оцінити, скільки тут праці?','Хочу просто подякувати. І всій вашій команді. І їхнім.','На це потрібна сміливість. Можемо трохи з цим побути?','Хай кожен скаже, що саме його тут зворушило.','Дякую. Ні, справді. Дякую. Я серйозно. Дякую.','Можемо приділити цьому хвилину? Довгу?'],
+min:['Висловлено подяку. За подяку подякували. Так тривало далі.','Вдячність висловлювали так довго, що забули, за що.','Подяки пішли колом за годинниковою стрілкою, а тоді проти.','{N} отримує подяки, доки не замовкає.','Внесок ушанували, замість ним скористатися.']},
+{id:"mute",t:'«Вас перервало»',k:"DF",say:['Вибачте, після «вітаю» вас перервало.','Здається, у вас вимкнено мікрофон. Тобто тут, у кімнаті.','Можете повторити, але від самого початку?','Ви зникли. Ми вас бачимо. Ви зникли.','Це в мене щось зі слухом чи з вайфаєм?','До мене дійшли тільки голосні.'],
+min:['Репліку не розчули, хоча {N} сидить за метр.','{N} на прохання повторює, а тоді повторює повторення.','Повідомлено про проблему зі звуком. Обладнанням ніхто не користувався.','Отримано лише голосні. Їх занесено до протоколу.','Нарада якийсь час з’ясовувала, хто кого чує. Усі чули всіх.']},
+{id:"minutes",t:'Зачитати протокол',k:"AV",say:['Можна почути протокол до цього місця?','А можна спершу, щоб Дот зачитала останній пункт? І попередні?','Треба перевірити формулювання. Усі.','Ця кома там, де ми її залишили?','Може, спершу затвердимо попередній протокол?','Здається, мене записали як «присутність». Це варто обговорити.'],
+min:['Протокол зачитали. Це занесли до протоколу.','Кому оскаржено. Вона лишається, під наглядом.','Попередній протокол виправлено: тепер у ньому сказано, що його виправлено.','Нарада вислухала розповідь про себе.','Слово «присутні» обговорили ті, хто був.']},
+{id:"heat",t:'Згадати про протяг',k:"OC",say:['Тут душно чи тільки з цього боку?','Може хтось глянути на термостат?','Тут протяг. Доволі рішучий протяг.','Не можу думати про дати за дев’ятнадцяти градусів.','А те вікно й має бути вікном?','Ще хтось відчуває, як від цього плану віє холодом?'],
+min:['Температуру підняли. Потім температуру знизили.','Двоє встали подивитися на термостат. Він декоративний.','Повідомлено про протяг. Пан Оукс із ним знайомий.','Вікно відчинили, зачинили й зупинилися на компромісі.','Усі присутні описали, наскільки їм тепло. Відповіді не збіглися.']},
+{id:"graham",t:'Почекати на Ґрема',k:"",say:['Може, почекаємо на Ґрема?','Не хотілося б робити це без Ґрема.','А хтось питав Ґрема?','У Ґрема буде про це думка.'],
+min:['Вирішено, що Ґрем має бути тут. Ґремові надіслали повідомлення.','Нарада чекає на Ґрема. Кажуть, Ґрем паркується.','Знову висловлено жаль, що Ґрема немає. Кажуть, Ґрем у ліфті.','Ґрем.']}];
+const GRAHAM=['Діє на все','Ґрем паркується','Ґрем у ліфті','Ґрем за дверима'];
+
+const WRONG=['Це не стосувалося суті, і суть вижила.','Нарада ввічливо вислухала й рушила далі.','{N} відповідає на заперечення, і це не допомагає.','Виявилося, що заперечення про щось інше.','{N} каже: «Так, саме тому», — і продовжує.'];
+const WORN=['Зауважено, що це вже казали.','Кілька людей проказували ці слова разом, самими губами.','Зала цього чекала й була готова.','Репліку впізнали й не надали їй ваги.'];
+const NIAOLD='Минулого разу пані Крофт це записала й підготувалася.';
+const LANDED=['Ніхто цьому не завадив.','Дехто кивав.','Нарада не побачила тут труднощів, і це труднощі.','Цьому дозволили лишитися.','Запала тиша, і люди, схоже, думали.','Відбувся поступ. Голова перепросив за незручності.','Це визнали розумним.'];
+const SECOND='Пан Пібоді підтримав.';
+const TIMED=['Дуже вчасно.','Ідеально в мить.','Просто в паузу.','Чудове запізнення.'];
+const TRUN=['Це нікому не знадобилося й тривало якийсь час.','{N} отримує подяку від голови. Голова не пам’ятає, про що йшлося раніше.','{N} веде нараду за собою. Повністю нарада так і не повернулася.','Минуло чотири хвилини. Ніхто за ними не сумував.'];
+const TCUT=['{N} змушено замовкає, і нарада згадує, навіщо зібралася.','{N} зупиняється. У тиші, що настала, хтось глянув у порядок денний.','Відступ обірвали. Усі небезпечно зосередилися.'];
+const FILL=['Ви заговорили в тиші. Люди випросталися.','Ніхто нічого не казав, але відповідь пролунала.','У репліки не було причини. Нарада сприйняла її як причину.'];
+
+/* 32 events: words, icon, effects. d danger, hold seconds, fresh / worn move, clock minutes, prop */
+const EVENTS=[
+['Приносять печиво. Репліки стихають, доки не з’ясовано, яке смачне.',"biscuit",{d:-7,hold:4,prop:"biscuits"}],
+['На підвіконня сідає голуб. Схоже, певний день на думці в нього є.',"pigeon",{d:4,prop:"pigeon"}],
+['Проєктор вмикається сам. Він хотів би оновитися.',"lamp",{fresh:"screen",hold:2}],
+['У когось дзвонить телефон. Усі перевіряють, чи не їхній. Говардів.',"phone",{d:-4,hold:3}],
+['За склом чекає наступна група. У них чіткий порядок денний.',"door",{d:7}],
+['З рослини падає листок. Його занесено до протоколу.',"plant",{d:-3}],
+['Світло гасне, бо ніхто не рухався. Тревор йому махає.',"lamp",{d:-5,hold:3,dim:1}],
+['Знайшовся фліпчарт. На ньому від попередньої команди лишилося «ВИРІШИТИ».',"paper",{d:8}],
+['Скінчилася кава. Бойовий дух стає формальним.',"cup",{d:5}],
+['Кава повертається. Це інша кава. Щодо неї є думки.',"cup",{d:-6}],
+['Посеред речення повільно опускається чийсь стілець. Ніхто про це не згадує.',"chair",{d:-4,hold:2}],
+['З’ясовано, що настінний годинник відстає на три хвилини. Час підправлено.',"clock",{clock:3}],
+['З’ясовано, що настінний годинник поспішає на дві хвилини. Нарада їх повертає собі.',"clock",{clock:-2}],
+['Знайдено порядок денний. У ньому один пункт.',"paper",{d:9}],
+['Знайдено другий порядок денний. Він суперечить першому.',"paper",{d:-8}],
+['Хтось забронював цю залу, щоб обговорити, хто бронює цю залу.',"door",{d:-5}],
+['Усі маркери висохли. Нічого не можна записати великими літерами.',"paper",{d:-6}],
+['Один маркер пише.',"paper",{d:6}],
+['Хтось відчиняє двері, каже «вибачте» і отримує подяку за внесок.',"door",{d:-3,hold:2}],
+['Тревор міряє стіл. Він такий самий, як був.',"chair",{d:-3,fresh:"heat"}],
+['Пропливає стара повітряна кулька. Що тоді святкували, невідомо.',"balloon",{d:-5,prop:"balloon"}],
+['Навчальну евакуацію перенесено на дату, яку ще погодять.',"phone",{d:-4,fresh:"sub"}],
+['Приходить лист із запитанням, як минає нарада.',"phone",{d:5}],
+['Словник хтось узяв почитати. Слова ненадовго беззахисні.',"paper",{fresh:"define"}],
+['Колін знаходить у сумці діаграму у вигляді пирога. Це справжній пиріг.',"biscuit",{d:-6,hold:2}],
+['Починає гудіти вентиляція. Це майже мелодія.',"lamp",{fresh:"heat",d:-2}],
+['Хтось каже «ще повернемося» раніше за вас.',"phone",{worn:"circle",d:3}],
+['Господарська частина повідомляє: щоб дякувати, тепер потрібен бланк.',"paper",{worn:"thank"}],
+['Вайфай без попередження поліпшується. Чути всіх.',"phone",{worn:"mute",d:4}],
+['Усім надіслали таблицю. Вона відповідає на всі поставлені запитання.',"paper",{worn:"data",d:5}],
+['З’ясовано, що таблиця з іншої компанії.',"paper",{fresh:"data",d:-6}],
+['Хтось зітхає. Хто, невідомо. Розглядають можливість розслідування.',"cup",{d:-4}]];
+
+const ENDINGS={
+decision:{t:'Це вівторок',v:'Рішення ухвалено',c:"#ff8a70",x:['Наступна нарада у вівторок о десятій. Вона в календарі. У неї є колір.','Недовго лунали оплески, а потім — звук людей, які зрозуміли, що вони вільні. У вас було одне завдання: щоб завдань не було.'],m:'УХВАЛИЛИ: провести наступну нараду у вівторок о 10:00. Інших питань не було. Питань більше немає взагалі.'},
+booked:{t:'Ви прийняли запрошення',v:'Пані Флінт усе забронювала',c:"#ff8a70",x:['Поки ви займалися іншими, третій календар Марджорі лишився без відповіді. Вісьмом людям надійшло запрошення. Восьмеро погодилися, і ви теж. Ви такого не пригадуєте.','Повторюється щотижня. Дати завершення немає.'],m:'Пані Флінт повідомила нараду, що питання вирішено. Нарада спитала коли. Пані Флінт сказала: «У процесі».'},
+graham:{t:'Прийшов Ґрем',v:'Вирішив Ґрем',c:"#ff8a70",x:['Ви покликали Ґрема на один раз більше, ніж треба, і він прийшов. Поклав пальто, сказав «вівторок» і взяв пальто.','Питання забрало чотири секунди. У будівлі Ґрем пробув дев’яносто. Кілька людей питали, чи він не прийшов би й на їхні наради.'],m:'Ґрем приєднався до наради. Ґрем залишив нараду. Між цими подіями питання закрили.'},
+accident:{t:'Нарада закінчилася',v:'Випадково',c:"#f6bd3b",x:['Тиша тривала трохи задовго. Говард сказав: «Що ж». Дот закрила ноутбук. Чийсь стілець відсунувся, а тоді всі вже стояли, і вороття не було.','Дати наступної наради не призначено. За це ніхто не відповідає. Семеро людей стоять у коридорі, при денному світлі, і попереду в них решта дня. Їм страшно. Хтось тримає рослину.'],m:'Нарада закінчилася о {t}. У порядку денному цього не було. Протокол триватиме, доки його хтось не зупинить.'},
+subs:{t:'Усі в підкомітетах',v:'Нічого не вирішено, паралельно',c:"#8fe0b0",x:['На сьомому підкомітеті в наради скінчилися люди. Вони взяли свої чашки й розійшлися по кімнатах, щоб у кожній погодити, коли зібратися.','Лишилися Колін і Дот. Вони — підкомітет чотири. Колін згоден із Дот. Дот це записує.'],m:'Оскільки підкомітетів стало більше, ніж учасників, нараду розпущено на частини. Кожна частина просить залу.'},
+win:{t:'Нічого не вирішено',v:'Успішна нарада',c:"#8fe0b0",x:['Година минула. Восьмеро людей приділили їй усю увагу, і питання точнісінько в тому стані, у якому його знайшли.','Погоджено, що для вибору дати потрібна ще одна нарада. Коли саме, ніхто не зміг сказати.'],m:'Нараду закрито об 11:00, питання не ушкоджено. Подякували столу.'},
+perfect:{t:'Вас призначено головою',v:'Зразкова нарада',c:"#8fe0b0",x:['Рішення ні разу навіть не наблизилося. Керівництво питало, як це вдалося. Йому відповіли, що цифри надійдуть.','Тепер ви постійний голова Сталої групи з подальших кроків. Є бейдж. На ньому написано: «Тимчасово».'],m:'Нарада висловила захоплення тим, хто її скеровував. Чи хтось скеровував, з’ясувати не вдалося.'},
+overrun:{t:'Нарада досі триває',v:'Не вклалися в час',c:"#8fe0b0",x:['Одинадцята настала саме тоді, коли рішення ставало ймовірним, тож ніхто не наважився зупинитися. Наступну групу впустили й посадили. Її поглинуто.','Уже темно. У залі двадцять троє людей, і хтось щойно спитав: «А як щодо вівторка?»'],m:'Нараду продовжено. О 14:00 нараду продовжено. О 19:30 нарада спитала, що саме вона продовжує.'}};
+</script>
+<script>
+{
+const $=i=>document.getElementById(i),R=Math.random,pick=a=>a[Math.floor(R()*a.length)],clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const bags={};
+/* draws from a list without repeats until it is empty */
+function deal(key,list){let b=bags[key];if(!b||!b.length){b=bags[key]=[...list];for(let i=b.length;i>1;){const j=Math.floor(R()*i--);[b[i],b[j]]=[b[j],b[i]]}}return b.pop()}
+
+/* ---------- drawing ---------- */
+const X=[58,168,279,390,501,612,722];
+const LOOK={
+howard:{skin:"#f0c3a0",sh:"#d99f7c",coat:"#31435f",s:1.1,back:"",
+ hair:'<path d="M-26 -98C-31 -112-22 -126-12 -122C-16 -114-22 -110-22 -96ZM26 -98C31 -112 22 -126 12 -122C16 -114 22 -110 22 -96Z" fill="#eef1f2"/>',
+ x:'<path d="M-14 -56L0 -40L14 -56L9 -62H-9Z" fill="#fff"/><path d="M0 -52L-13 -59V-45ZM0 -52L13 -59V-45Z" fill="#d9356b"/><path d="M-13 -78Q0 -86 13 -78Q6 -73 0 -76Q-6 -73 -13 -78" fill="#eef1f2"/>',brow:"#dfe4e6"},
+dot:{skin:"#8a5a3c",sh:"#6f452c",coat:"#f0b43a",s:.96,back:'<circle cx="0" cy="-131" r="15" fill="#241914"/><path d="M-27 -86C-32 -122-14 -127 0 -127S32 -122 27 -86Z" fill="#241914"/>',
+ hair:'<path d="M-25 -97C-24 -122 24 -122 25 -97C14 -110 -14 -110 -25 -97Z" fill="#241914"/><path d="M12 -132L30 -146" stroke="#ff7a3d" stroke-width="4" stroke-linecap="round"/>',
+ x:'<path d="M-10 -58Q0 -44 10 -58" fill="none" stroke="#fff" stroke-width="5"/><g fill="none" stroke="#fff" stroke-width="2"><circle cx="-10" cy="-93" r="8"/><circle cx="10" cy="-93" r="8"/><path d="M-2 -93H2"/></g>',brow:"#241914"},
+trevor:{skin:"#dda57d",sh:"#bf8460",coat:"#3c6ea3",s:1.04,back:"",
+ hair:'<path d="M-27 -101C-28 -127 28 -127 27 -101Z" fill="#e4572e"/><path d="M-30 -103H12Q14 -97 8 -97H-34Q-36 -102 -30 -103" fill="#b8401c"/><path d="M-25 -88C-26 -58-12 -55 0 -55S26 -58 25 -88C20 -76 12 -79 0 -79S-20 -76 -25 -88Z" fill="#6b4226"/>',
+ x:'<path d="M-30 -48L-20 8H-8L-14 -54ZM30 -48L20 8H8L14 -54Z" fill="#ffd23f"/>',brow:"#6b4226"},
+nia:{skin:"#6d432b",sh:"#54311d",coat:"#3fae62",s:.93,back:'<g fill="#17110f"><circle cx="-24" cy="-106" r="17"/><circle cx="24" cy="-106" r="17"/><circle cx="-12" cy="-122" r="17"/><circle cx="12" cy="-122" r="17"/><circle cx="-29" cy="-88" r="13"/><circle cx="29" cy="-88" r="13"/></g>',
+ hair:'<path d="M-24 -101C-20 -120 20 -120 24 -101C12 -109 -12 -109 -24 -101Z" fill="#17110f"/><path d="M-25 -103Q0 -121 25 -103" fill="none" stroke="#ff7a3d" stroke-width="6"/>',
+ x:'<g class="hand"><path d="M36 -20L50 -78" stroke="#3fae62" stroke-width="17" stroke-linecap="round"/><circle cx="52" cy="-90" r="10" fill="#6d432b"/></g><path d="M-9 -56L0 -44L9 -56Z" fill="#fff"/>',brow:"#17110f"},
+beatrix:{skin:"#f6d2b8",sh:"#dfad8d",coat:"#7b3fa0",s:1.02,back:'<path d="M-30 -70C-42 -122-16 -138 4 -136C36 -134 36 -96 30 -70Z" fill="#b23a2a"/>',
+ hair:'<path d="M-26 -94C-26 -130 10 -160 24 -136C32 -122 14 -122 20 -110C24 -102 27 -98 25 -92C14 -100 -8 -98 -26 -94Z" fill="#c9472f"/>',
+ x:'<path d="M-13 -66H13V-54H-13Z" fill="#5f2d80"/><circle cx="-27" cy="-76" r="7" fill="#f6bd3b"/><circle cx="27" cy="-76" r="7" fill="#f6bd3b"/>',brow:"#8a2a1c"},
+marjorie:{skin:"#e9b996",sh:"#cf9670",coat:"#d42f2f",s:1.05,back:'<path d="M-32 -66C-34 -124 -16 -126 0 -126S34 -124 32 -66Z" fill="#7d8a90"/>',
+ hair:'<path d="M-29 -80C-32 -126 32 -126 29 -80C27 -96 24 -104 18 -107H-18C-24 -104 -27 -96 -29 -80Z" fill="#a9b5ba"/>',
+ x:'<path d="M-12 -57L0 -34L12 -57Z" fill="#fff"/><g fill="#fff2" stroke="#1b1b1b" stroke-width="2.6"><path d="M-19 -99H-3V-88Q-11 -83 -19 -88ZM19 -99H3V-88Q11 -83 19 -88Z"/></g>',brow:"#6a767b"},
+colin:{skin:"#f2caa9",sh:"#dba680",coat:"#c9b48a",s:.98,back:"",
+ hair:'<path d="M-26 -90C-30 -104 -25 -112 -21 -111C-23 -103 -22 -96 -22 -90ZM26 -90C30 -104 25 -112 21 -111C23 -103 22 -96 22 -90Z" fill="#8a6238"/><path d="M-8 -121Q2 -131 10 -120" fill="none" stroke="#8a6238" stroke-width="3" stroke-linecap="round"/>',
+ x:'<path d="M-11 -58L0 -20L11 -58Z" fill="#dff0f0"/><path d="M-4 -52H4L6 -26L0 -19L-6 -26Z" fill="#2f8fe0"/><path d="M-12 -79Q0 -85 12 -79Q8 -73 0 -76Q-8 -73 -12 -79" fill="#8a6238"/>',brow:"#8a6238"}};
+function face(l){return `
+<g class="e-idle"><circle cx="-9.500" cy="-93" r="3.400" fill="#1b1512"/><circle cx="9.500" cy="-93" r="3.400" fill="#1b1512"/></g>
+<g class="e-scare"><circle cx="-10" cy="-94" r="8" fill="#fff" stroke="#1b1512"/><circle cx="10" cy="-94" r="8" fill="#fff" stroke="#1b1512"/><circle cx="-10" cy="-93" r="2" fill="#1b1512"/><circle cx="10" cy="-93" r="2" fill="#1b1512"/></g>
+<path d="M-15 -103L-5 -104M5 -104L15 -103" stroke="${l.brow}" stroke-width="3.200" stroke-linecap="round"/>
+<path d="M0 -92Q5 -84 0 -83" fill="none" stroke="${l.sh}" stroke-width="2.600" stroke-linecap="round"/>`}
+const MOUTH='<g fill="none" stroke="#4a1d14" stroke-width="2.800" stroke-linecap="round"><path class="m-idle" d="M-6 -71H6"/><path class="m-happy" d="M-10 -73Q0 -62 10 -73" fill="#fff"/></g><ellipse class="m-talk" cx="0" cy="-70" rx="7" ry="5.500" fill="#4a1d14"/><ellipse class="m-scare" cx="0" cy="-69" rx="6" ry="8" fill="#4a1d14"/>';
+function body(l){return `<g class="bob" style="animation-delay:-${(R()*4).toFixed(2)}s"><g transform="scale(${l.s})">${l.back}
+<path d="M-46 80V24C-48 -38 -34 -54 0 -56C34 -54 48 -38 46 24V80Z" fill="${l.coat}"/><path d="M14 -55C36 -50 48 -36 46 24V80H22V24C28 -10 26 -36 14 -55Z" fill="#0003"/>
+<path d="M-9 -74H9V-55Q0 -47 -9 -55Z" fill="${l.sh}"/><path d="M-25 -96C-25 -118 25 -118 25 -96C25 -74 12 -62 0 -62S-25 -74 -25 -96Z" fill="${l.skin}"/>
+<path d="M12 -111C22 -108 25 -102 25 -96C25 -74 12 -62 0 -62C16 -72 19 -90 12 -111Z" fill="${l.sh}" opacity=".55"/>${face(l)}${l.hair}${l.x}${MOUTH}</g></g>`}
+function calendar(w,h,big){let s=`<g transform="translate(${-w/2},${-h})"><rect width="${w}" height="${h}" rx="4" fill="#fff"/><path d="M0 4Q0 0 4 0H${w-4}Q${w} 0 ${w} 4V${h*.2}H0Z" fill="#ff5a3a"/>`;
+ const cw=w/7,ch=h*.8/5;for(let i=0;i<35;i++){const c=i%7,r=Math.floor(i/7),on=i==15;s+=`<rect x="${c*cw+cw*.14}" y="${h*.2+r*ch+ch*.16}" width="${cw*.72}" height="${ch*.68}" fill="${on?"#f6bd3b":c>4?"#c9d6d8":"#e6eeee"}"/>`}
+ return s+`<circle cx="${cw*1.5}" cy="${h*.2+2.5*ch}" r="${cw*.62}" fill="none" stroke="#d42f2f" stroke-width="${big?5:2.4}"/></g>`}
+const GR={skin:"#e2ab85",sh:"#c4875f",coat:"#1d2a33",s:1.25,back:"",hair:'<path d="M-26 -94C-30 -126 26 -132 27 -96C18 -108 -10 -108 -26 -94Z" fill="#33251c"/>',x:'<path d="M-24 -52L-6 24H-34ZM24 -52L6 24H34Z" fill="#8c6a45"/><path d="M-9 -57L0 -40L9 -57Z" fill="#fff"/>',brow:"#33251c"};
+$("scene").innerHTML=`
+<g><rect x="-900" y="120" width="2600" height="230" fill="#0d464b"/><rect x="-900" y="114" width="2600" height="8" fill="#0a3a3f"/>
+<g transform="translate(40,-190)"><rect x="-8" y="-8" width="236" height="226" fill="#0a3a3f"/><rect id="sky" width="220" height="210" fill="#a9dce6"/><g id="stars" fill="#fff"><circle cx="40" cy="40" r="2.500"/><circle cx="90" cy="70" r="2"/><circle cx="150" cy="30" r="2.500"/><circle cx="190" cy="90" r="2"/><circle cx="60" cy="110" r="2"/></g><g fill="#6fb4c2"><path d="M0 210V130H40V100H78V150H110V84H150V140H186V116H220V210Z"/></g><path d="M0 0H70L0 120Z" fill="#fff5"/><path d="M110 0V210M0 104H220" stroke="#e8f2f2" stroke-width="7"/><rect width="220" height="210" fill="none" stroke="#e8f2f2" stroke-width="9"/><rect x="-12" y="208" width="244" height="13" fill="#e8f2f2"/>
+<g id="pigeon" transform="translate(166,206)"><path d="M-30 -8C-20 -34 6 -36 14 -46C20 -58 36 -54 34 -42C32 -24 20 -6 -2 -4Z" fill="#8492a6"/><path d="M34 -46L44 -42L34 -40Z" fill="#ff7a3d"/><circle cx="26" cy="-46" r="2.400"/><path d="M2 -4V2M10 -5V2" stroke="#ff7a3d" stroke-width="3"/><path d="M-24 -12C-10 -28 6 -26 12 -18C4 -10 -10 -8 -24 -12Z" fill="#5d6a7e"/></g></g>
+<g transform="translate(330,-170)"><rect width="270" height="168" rx="4" fill="#dfeaea"/><rect x="7" y="7" width="256" height="154" fill="#fff"/><text x="24" y="46" font-family="Golos Text,Arial" font-weight="700" font-size="22" fill="#12575c">Наступна нарада:</text><text id="wb" x="24" y="104" font-family="Golos Text,Arial" font-weight="800" font-size="42" fill="#d42f2f"></text><path d="M24 118H240" stroke="#9fb3b4" stroke-width="3"/><path d="M150 140Q190 126 236 142" stroke="#dbe6e6" stroke-width="10" fill="none"/><rect x="60" y="163" width="150" height="9" fill="#b7c8c9"/></g>
+<g transform="translate(690,-110)"><circle r="40" fill="#e8f2f2"/><circle r="33" fill="#fff"/><path id="hm" d="M0 0V-25" stroke="#0b2225" stroke-width="4" stroke-linecap="round"/><path id="hh" d="M0 0V-16" stroke="#0b2225" stroke-width="6" stroke-linecap="round" transform="rotate(300)"/></g>
+<g transform="translate(-70,120)"><path d="M0 0C-50 -60 -40 -110 -10 -130C-10 -80 0 -60 4 0ZM4 0C10 -70 40 -100 66 -100C60 -60 30 -30 8 0ZM0 0C-30 -30 -70 -34 -84 -20C-60 0 -30 6 0 4Z" fill="#2f8a57"/><path d="M4 0C10 -70 40 -100 66 -100C40 -60 20 -30 8 0Z" fill="#236b43"/><path d="M-34 0H38L30 80H-26Z" fill="#cf8a4e"/></g>
+<g transform="translate(850,120)"><rect x="-10" y="-260" width="170" height="380" fill="#0a3a3f"/><rect y="-250" width="150" height="370" fill="#cf8a4e"/><rect x="24" y="-220" width="102" height="140" fill="#a9dce6"/><circle cx="130" cy="-50" r="8" fill="#f6bd3b"/></g>
+<g id="balloon" transform="translate(300,-10)"><path d="M0 44Q8 70 -4 96" stroke="#fff8" stroke-width="2" fill="none"/><path d="M0 44C-34 20 -30 -28 0 -28S34 20 0 44Z" fill="#ff5a3a"/><path d="M8 -22C30 -14 24 26 2 42C16 20 18 0 8 -22Z" fill="#0002"/><path d="M-5 50L0 42L5 50Z" fill="#d42f2f"/></g>
+<g id="bigcal" transform="translate(465,118)">${calendar(300,300,1)}</g></g>
+<g id="graham" transform="translate(445,176)">${body(GR)}</g>
+<g id="ppl">${PEOPLE.map((p,i)=>`<g class="c" id="c-${p.id}" data-i="${p.id}" tabindex="0" role="button" aria-label="${p.n}, ${p.r}" transform="translate(${X[i]},${i%2?232:226})"><g class="lift"><ellipse class="halo" cx="0" cy="-70" rx="66" ry="92" fill="#fff"/>${body(LOOK[p.id])}<rect x="-52" y="-150" width="104" height="170" fill="transparent"/><g class="badge" transform="translate(0,-168)"><path d="M-9 14L0 28L9 14Z" fill="#fff"/><circle r="21" fill="#fff"/><circle class="bk" r="15" fill="#000"/><circle class="br" r="18" fill="none" stroke="#0b2225" stroke-width="5" pathLength="100" stroke-dasharray="100 100" transform="rotate(-90)"/><path d="M0 -7V2M0 7V7.500" stroke="#fff" stroke-width="4.500" stroke-linecap="round"/></g></g></g>`).join("")}
+<g id="cal" transform="translate(612,240)" style="pointer-events:none"></g></g>
+<g style="pointer-events:none"><path d="M-900 236H1700V262H-900Z" fill="#e3a567"/><path d="M-900 262H1700V600H-900Z" fill="#cf8a4e"/><path d="M-900 262H1700V270H-900Z" fill="#a9683a"/><path d="M-300 296Q200 284 700 300T1500 292M-300 318Q300 308 900 320" stroke="#b87843" stroke-width="3" fill="none"/>
+<g transform="translate(168,250)"><path d="M-30 -24H30L34 2H-34Z" fill="#c9d6d8"/><path d="M-26 -20H26L29 -2H-29Z" fill="#8fa3a6"/><rect x="-38" y="1" width="76" height="5" rx="2" fill="#e8f2f2"/></g>
+${[[92,"#fff"],[330,"#ff5a3a"],[560,"#fff"],[752,"#f6bd3b"]].map(([x,c])=>`<g transform="translate(${x},252)"><ellipse cx="4" cy="3" rx="18" ry="4" fill="#0002"/><path d="M-11 -20H11L9 2H-9Z" fill="${c}"/><path d="M11 -16Q21 -14 11 -4" fill="none" stroke="${c}" stroke-width="4"/><ellipse cy="-20" rx="11" ry="3" fill="#4a2a17"/></g>`).join("")}
+<g fill="#fff"><path d="M232 244H282L290 256H228Z"/><path d="M420 246H466L470 257H414Z"/><path d="M660 244H706L716 256H662Z"/></g><path d="M240 249H276M428 251H458M672 249H700" stroke="#9fb3b4" stroke-width="2"/>
+<g id="biscuits" transform="translate(390,252)"><ellipse cy="2" rx="46" ry="9" fill="#e8f2f2"/><g fill="#a9683a"><circle cx="-20" cy="-5" r="10"/><circle cx="2" cy="-8" r="10"/><circle cx="22" cy="-5" r="10"/></g><g fill="#4a2a17"><circle cx="-22" cy="-7" r="2"/><circle cx="-16" cy="-3" r="2"/><circle cx="0" cy="-11" r="2"/><circle cx="5" cy="-6" r="2"/><circle cx="20" cy="-7" r="2"/><circle cx="25" cy="-2" r="2"/></g></g></g>
+<rect id="dim" x="-900" y="-900" width="2600" height="1600" fill="#04181c"/>`;
+const ICON={biscuit:'<circle cx="15" cy="15" r="12" fill="#a9683a"/><g fill="#4a2a17"><circle cx="11" cy="11" r="2"/><circle cx="19" cy="13" r="2"/><circle cx="13" cy="19" r="2"/><circle cx="20" cy="20" r="1.500"/></g>',
+pigeon:'<path d="M2 24C6 12 16 12 19 7C22 2 28 5 26 10C25 18 20 25 12 26Z" fill="#5d6a7e"/><path d="M26 7L30 9L26 11Z" fill="#d42f2f"/>',
+lamp:'<path d="M8 4H22L27 16H3Z" fill="#0b2225"/><path d="M15 16V26M9 26H21" stroke="#0b2225" stroke-width="3"/>',
+phone:'<rect x="8" y="2" width="14" height="26" rx="3" fill="#0b2225"/><rect x="10" y="5" width="10" height="18" fill="#a9dce6"/>',
+door:'<rect x="6" y="2" width="18" height="27" fill="#a9683a"/><circle cx="20" cy="16" r="2" fill="#0b2225"/>',
+plant:'<path d="M15 18C4 14 5 5 8 2C13 6 15 10 15 18C16 9 22 5 27 6C25 13 21 17 15 18Z" fill="#236b43"/><path d="M8 18H22L20 28H10Z" fill="#8c4a22"/>',
+paper:'<path d="M6 2H19L25 8V28H6Z" fill="#fff"/><path d="M10 12H21M10 17H21M10 22H17" stroke="#0b2225" stroke-width="2"/>',
+cup:'<path d="M5 8H21L19 26H7Z" fill="#fff"/><path d="M21 11Q28 13 20 20" fill="none" stroke="#fff" stroke-width="3"/><ellipse cx="13" cy="8" rx="8" ry="2.500" fill="#4a2a17"/>',
+chair:'<path d="M9 2H21V14H9Z" fill="#12575c"/><path d="M6 15H24V19H6Z" fill="#0b2225"/><path d="M15 19V25M8 28L15 24L22 28" stroke="#0b2225" stroke-width="2.500" fill="none"/>',
+clock:'<circle cx="15" cy="15" r="13" fill="#fff"/><path d="M15 7V15L20 18" stroke="#0b2225" stroke-width="2.500" fill="none"/>',
+balloon:'<path d="M15 21C5 14 7 2 15 2S25 14 15 21Z" fill="#d42f2f"/><path d="M15 21Q18 25 14 29" stroke="#0b2225" stroke-width="1.500" fill="none"/>'};
+
+/* ---------- sound ---------- */
+let ac=null,muted=false;
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+muted=store.get("meeting-mute")==="1";
+function wake(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume()}catch(e){ac=null}}
+function tone(f,t,v,type,to,at){if(!ac||muted)return;try{const n=ac.currentTime+(at||0),o=ac.createOscillator(),g=ac.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(to,n+t);g.gain.setValueAtTime(.0001,n);g.gain.linearRampToValueAtTime(v,n+.006);g.gain.exponentialRampToValueAtTime(.0001,n+t);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+t+.02)}catch(e){}}
+const SFX={key(){tone(1500+R()*700,.018,.018,"square")},speak(i){for(let j=0;j<4;j++)tone(150+i*32+R()*40,.075,.05,"triangle",130+i*30,j*.09)},good(){tone(420,.09,.09,"triangle",300);tone(300,.16,.08,"triangle",210,.09)},timed(){tone(520,.08,.09,"triangle");tone(390,.08,.09,"triangle",0,.08);tone(260,.22,.09,"triangle",0,.16)},bad(){tone(190,.22,.11,"sawtooth",150)},land(){tone(660,.1,.08,"sine");tone(880,.24,.08,"sine",0,.1)},event(){tone(980,.05,.06,"sine");tone(740,.12,.06,"sine",0,.07)},end(w){(w?[262,330,392,523]:[392,370,349,262]).forEach((f,i)=>tone(f,.34,.09,"triangle",0,i*.17))}};
+function muteIcon(){$("bmute").innerHTML=`<svg viewBox="0 0 24 24"><path d="M4 9.500H8L13 5V19L8 14.500H4Z"/>${muted?'<path d="M17 9.500L21.500 14.500M21.500 9.500L17 14.500"/>':'<path d="M16.500 9Q18.500 12 16.500 15M19 6.500Q22.500 12 19 17.500"/>'}</svg>`;$("bmute").setAttribute("aria-label",muted?'Увімкнути звук':'Вимкнути звук')}
+
+/* ---------- state ---------- */
+const HOUR=158,SPM=HOUR/60; /* seconds of play in the hour, seconds per meeting minute */
+let S=null,running=false,paused=false,last=0;
+const P=id=>PEOPLE.find(p=>p.id===id),M=id=>MOVES.find(m=>m.id===id);
+let found=[];try{found=JSON.parse(store.get("meeting-endings")||"[]").filter(k=>ENDINGS[k])}catch(e){found=[]}
+function fresh(){return{t:0,danger:28,peak:28,rem:[],focus:null,pips:Object.fromEntries(MOVES.map(m=>[m.id,3])),re:Object.fromEntries(MOVES.map(m=>[m.id,0])),next:1,marj:15,ev:13,hold:0,sil:0,subs:0,pin:0,graham:0,booked:0,calN:0,niaLast:null,said:0,done:0,landed:0,timed:0,over:null,evs:[...EVENTS].sort(()=>R()-.5),evn:0,youT:0,evT:0,uid:0}}
+const clockAt=t=>{const m=Math.min(60,Math.floor(t/SPM));return m>=60?"11:00":"10:"+String(m).padStart(2,"0")};
+
+/* ---------- minutes, typed live ---------- */
+let q=[],cur=null,tick=0;
+function minute(txt){q.push([clockAt(S?S.t:0),txt])}
+function type(dt){if(!cur){if(!q.length)return;const[t,x]=q.shift(),p=document.createElement("p"),b=document.createElement("b"),s=document.createElement("span");b.textContent=t;p.append(b,s);$("mins").append(p);p.className="cur";cur={p,s,x,i:0}}
+ cur.i+=dt*(58+q.length*90);const n=Math.min(cur.x.length,Math.floor(cur.i));if(n!==cur.s.textContent.length){cur.s.textContent=cur.x.slice(0,n);if((tick++)%4===0)SFX.key();if(innerWidth>=900||!document.body.classList.contains("over"))$("mins").scrollTop=1e6}
+ if(n>=cur.x.length){cur.p.className="";cur=null}}
+function flush(){while(q.length||cur)type(99)}
+
+/* ---------- play ---------- */
+const fillIn=(s,r)=>s.replace(/\{N\}/g,r?P(r.who).m:'Доповідач').replace(/\{W\}/g,r&&r.w?r.w:'Вівторок').replace(/\{S1\}/g,S.subs+1).replace(/\{S\}/g,S.subs).replace(/\{P\}/g,ord(S.pin)).replace(/\{t\}/g,clockAt(S.t)).replace(/^./,c=>c.toUpperCase());
+const ord=n=>["перша","перша","друга","третя","четверта","п’ята","шоста","сьома","восьма","дев’ята","десята"][n]||"чергова";
+function move(d){S.danger=clamp(S.danger+d,0,100);S.peak=Math.max(S.peak,S.danger)}
+function spawn(who){const prog=S.t/HOUR,busy=S.rem.map(r=>r.who);
+ if(!who){const pool=PEOPLE.filter(p=>p.id!=="marjorie"&&!busy.includes(p.id)&&p.id!==S.prev).map(p=>p.id);who=S.said<1?"nia":pick(pool)}
+ if(busy.includes(who))return;
+ let r;if(who==="marjorie"){r=S.calN<REMARKS.marjorie.length?REMARKS.marjorie[S.calN]:deal("marjorie",REMARKS.marjorie);S.calN++}else r=deal(who,REMARKS[who]);
+ if(S.said<2)for(let i=0;i<9&&r[0]==="T";i++)r=deal(who,REMARKS[who]);
+ let ttl=r[0]==="T"?6:9.2-2.6*prog;if(who==="marjorie")ttl-=.9;if(who==="howard"&&prog>.7)ttl-=1.1;if(S.said<2)ttl=14;
+ const o={id:++S.uid,who,k:r[0],x:r[1],w:r[2]||'Вівторок',ttl,left:ttl,tut:S.said<2};S.prev=who;S.rem.push(o);S.said++;move(WEIGHT[o.k]);
+ if(!S.focus)S.focus=o.id;SFX.speak(PEOPLE.findIndex(p=>p.id===who));
+ if(who==="marjorie"){const n=Math.min(S.calN,6),w=[0,46,66,88,112,138,165][n];$("cal").innerHTML=calendar(w,w*.8,n>3);$("cal").classList.add("up")}
+ paint();check()}
+function drop(r){S.rem=S.rem.filter(o=>o!==r);if(r.who==="marjorie")$("cal").classList.remove("up");if(S.focus===r.id){const n=[...S.rem].sort((a,b)=>a.left-b.left)[0];S.focus=n?n.id:null}}
+function land(r){drop(r);const topic=fillIn(deal("t"+r.k,TOPIC[r.k]),r);
+ if(r.k==="T"){move(-6);S.tang=(S.tang||0)+1;minute(topic+" "+fillIn(deal("trun",TRUN),r));SFX.good();return paint(),check()}
+ S.landed++;move(WEIGHT[r.k]+1);let x=topic+" "+deal("land",LANDED);
+ if(r.who==="marjorie"){S.booked++;x+=S.booked<3?` Пані Флінт поставила маленьку галочку. Це вже ${S.booked===1?"перша":"друга"}.`:""}
+ else if(r.who!=="colin"&&!S.rem.some(o=>o.who==="colin")){move(2);x+=" "+SECOND}
+ minute(x);SFX.land();you("",`${P(r.who).n.split(" ")[0]}: сприйнято серйозно.`,1);paint();check()}
+function use(id){if(!S||S.over||paused||!running)return;const m=M(id),r=S.rem.find(o=>o.id===S.focus);
+ const p=S.pips[id];S.pips[id]=Math.max(0,p-1);S.re[id]=0;
+ const line0=id==="graham"?m.say[Math.min(S.graham,3)]:deal("s"+id,m.say),line=fillIn(line0,r);
+ if(id==="graham"){S.graham++;if(S.graham>=4){you(line,'Двері відчиняються.',1);return finish("graham")}}
+ if(!r){move(6);S.sil=0;minute(deal("fill",FILL));you(line,'Тишу порушено.',0);SFX.bad();paint();return check()}
+ drop(r);const topic=fillIn(deal("t"+r.k,TOPIC[r.k]),r),timed=r.left/r.ttl<=.35,wt=WEIGHT[r.k];
+ if(r.k==="T"){move(7);minute(fillIn(deal("tcut",TCUT),r));you(line,'Ви перебили відступ.',1);SFX.bad();paint();return check()}
+ const same=r.who==="nia"&&S.niaLast===id;if(r.who==="nia")S.niaLast=id;
+ const fits=id==="graham"||m.k.includes(r.k);
+ if(id==="sub")S.subs++;if(id==="circle")S.pin++;
+ if(!fits||same){move(wt*.6);minute(topic+" "+(same?NIAOLD:fillIn(deal("wrong",WRONG),r)));you(line,same?'Нія була до цього готова.':'Не зупинило.',1);SFX.bad()}
+ else if(p===0){move(3);minute(topic+" "+deal("worn",WORN));you(line,'Зношено.',1);SFX.bad()}
+ else{const d=(id==="graham"?wt+1:p===3?wt+2:p===2?wt+.5:wt*.5)+(timed?3:0);move(-d);S.done++;if(timed)S.timed++;
+  minute(topic+" "+fillIn(id==="graham"?m.min[Math.min(S.graham-1,3)]:deal("m"+id,m.min),r));you(line,timed?deal("timed",TIMED):p===1?'Ледве встигли.':'Минулося.',0);timed?SFX.timed():SFX.good()}
+ S.next=Math.min(S.next,2.4);
+ if(S.subs>=7)return finish("subs");
+ paint();check()}
+function you(line,out,bad){const e=$("you");e.textContent=line?`«${line}» `:"";const b=document.createElement("b");b.textContent=out;e.append(b);e.className=bad?"bad":"";S.youT=2.6}
+function event(){const e=S.evs[S.evn++];if(!e)return;const[x,ic,f]=e;
+ if(f.d)move(f.d);if(f.hold)S.hold=Math.max(S.hold,f.hold);if(f.fresh)S.pips[f.fresh]=3;if(f.worn){S.pips[f.worn]=0;S.re[f.worn]=0}
+ if(f.clock)S.t=clamp(S.t+f.clock*SPM,0,HOUR);
+ if(f.prop){$(f.prop).classList.add("up");S.prop=f.prop}if(f.dim)$("room").classList.add("dim");
+ $("ev").innerHTML=`<svg viewBox="0 0 30 30">${ICON[ic]}</svg><span></span>`;$("ev").lastChild.textContent=x+(f.fresh?` «${M(f.fresh).t.replace(/[«»]/g,"")}» — знову свіжий хід.`:f.worn?` «${M(f.worn).t.replace(/[«»]/g,"")}» — хід зношено.`:"");
+ $("ev").className="";S.evT=4.6;minute(x);SFX.event();paint();check()}
+function check(){if(S.over)return;if(S.booked>=3)return finish("booked");if(S.danger>=100)return finish("decision")}
+function step(dt){if(!S||S.over)return;
+ const h=S.hold>0;S.hold=Math.max(0,S.hold-dt);S.t+=dt;if(S.said>2)move(.12*dt);
+ if(!h)for(const r of[...S.rem]){r.left-=dt;if(r.left<=0){land(r);if(S.over)return}}
+ for(const m of MOVES)if(m.id!=="graham"&&S.pips[m.id]<3){S.re[m.id]+=dt;if(S.re[m.id]>=19){S.re[m.id]=0;S.pips[m.id]++;paint()}}
+ S.next-=h?0:dt;S.marj-=h?0:dt;S.ev-=dt;
+ const prog=S.t/HOUR,max=S.said<3?1:prog>.55?3:2;
+ if(S.marj<=0){if(S.rem.length<3){S.marj=17-5*prog;spawn("marjorie");if(S.over)return}else S.marj=1}
+ if(S.next<=0&&S.rem.length<max){S.next=(5.4-1.7*prog)*(.8+R()*.4);spawn();if(S.over)return}
+ if(S.ev<=0){S.ev=11.500+R()*3;event();if(S.over)return}
+ if(S.danger<=7){S.sil+=dt;if(S.sil>=8)return finish("accident")}else S.sil=Math.max(0,S.sil-dt*2);
+ if(S.youT>0&&(S.youT-=dt)<=0)$("you").classList.add("gone");
+ if(S.evT>0&&(S.evT-=dt)<=0){$("ev").classList.add("gone");if(S.prop)$(S.prop).classList.remove("up");S.prop=null;$("room").classList.remove("dim")}
+ if(S.t>=HOUR)return finish(S.danger>=65?"overrun":S.peak<56?"perfect":"win")}
+
+/* ---------- display ---------- */
+$("tiles").innerHTML=[...'ВІВТОРОК'].map(c=>`<i><span>${c}</span></i>`).join("");
+$("moves").innerHTML=MOVES.map((m,i)=>`<button id="mv-${m.id}" data-m="${m.id}"><strong>${m.t}</strong><small>${m.k?[...m.k].map(k=>`<span style="--k:var(--${k})">${KINDS[k]}</span>`).join(""):`<em style="font-style:normal" id="gs"></em>`}</small><div class="pips"><i></i><i></i><i></i></div></button>`).join("");
+const tiles=[...$("tiles").children];
+function paint(){if(!S)return;
+ for(const m of MOVES){const b=$("mv-"+m.id),p=m.id==="graham"?3-Math.min(3,S.graham):S.pips[m.id];b.className="p"+p;[...b.lastChild.children].forEach((e,i)=>e.className=i>=3-p?"f":"");
+  b.setAttribute("aria-label",`${m.t}. ${m.k?'Діє на: '+[...m.k].map(k=>KINDS[k]).join(' і '):GRAHAM[Math.min(3,S.graham)]}. Свіжість ${p} з 3.`)}
+ $("gs").textContent=GRAHAM[Math.min(3,S.graham)];
+ const f=S.rem.find(o=>o.id===S.focus);
+ for(const p of PEOPLE){const g=$("c-"+p.id),r=S.rem.find(o=>o.who===p.id);g.classList.toggle("talk",!!r&&!S.over);g.classList.toggle("focus",!!r&&r===f);g.classList.toggle("wait",!!r&&r!==f&&!S.over);if(r)g.querySelector(".bk").setAttribute("fill",getComputedStyle(document.documentElement).getPropertyValue("--"+r.k).trim())}
+ if(f&&f.tut&&f.k!=="T")for(const m of MOVES)if(m.k.includes(f.k))$("mv-"+m.id).classList.add("hint");
+ const say=$("say");say.hidden=!!S.over;
+ if(f){say.className="";say.style.setProperty("--k",`var(--${f.k})`);$("wn").textContent=`${P(f.who).n}, ${P(f.who).r}`;$("tg").textContent=KINDS[f.k];$("tg").hidden=false;$("line").textContent=f.x;$("bar").hidden=false;$("bar").lastChild.hidden=f.k==="T";
+  const a=$("c-"+f.who).getBoundingClientRect(),b=say.getBoundingClientRect();if(b.width)say.style.setProperty("--tx",clamp(a.left+a.width/2-b.left,20,b.width-20)+"px")}
+ live()}
+let lw="";
+function live(){const f=S.rem.find(o=>o.id===S.focus),d=S.danger;
+ $("time").textContent=clockAt(S.t);$("left").textContent=Math.max(0,60-Math.floor(S.t/SPM))+' хв лишилося';
+ tiles.forEach((e,i)=>{const v=clamp(d/100*8-i,0,1);e.style.setProperty("--f",v);e.classList.toggle("on",v>=.5)});
+ $("word").textContent=d<=7?'Тиша':d<30?'Далека':d<50?'Можлива':d<70?'Імовірна':d<86?'Дуже ймовірна':'Неминуча';$("tiles").setAttribute("aria-valuenow",Math.round(d));
+ $("wb").textContent='ВІВТОРОК'.slice(0,Math.round(d/100*8));
+ $("hm").setAttribute("transform",`rotate(${S.t/HOUR*360})`);$("hh").setAttribute("transform",`rotate(${300+S.t/HOUR*30})`);
+ const sil=d<=7&&!S.over;
+ if(f){$("fill").style.transform=`scaleX(${clamp(f.left/f.ttl,0,1)})`}
+ else if(!S.over){const s=$("say"),c=sil?"sil":"quiet";s.className=c==="sil"?"quiet sil":"quiet";$("tg").hidden=true;$("bar").hidden=true;$("wn").textContent=sil?'Цілковита тиша':'Пауза';$("line").textContent=sil?`Нарада може випадково закінчитися. До цього ${Math.max(1,Math.ceil(8-S.sil))} с. Скажіть що завгодно.`:'Усі рівняють папери.'}
+ if(sil&&f)$("wn").textContent=`Майже тиша. До випадкового кінця наради ${Math.max(1,Math.ceil(8-S.sil))} с.`;
+ else if(f)$("wn").textContent=`${P(f.who).n}, ${P(f.who).r}`;
+ for(const r of S.rem)if(r!==f)$("c-"+r.who).querySelector(".br").setAttribute("stroke-dasharray",`${clamp(r.left/r.ttl*100,0,100)} 100`);
+ for(const p of PEOPLE)$("c-"+p.id).classList.toggle("scare",S.over?["accident"].includes(S.over):sil&&S.sil>2)}
+
+/* ---------- beginning and end ---------- */
+function clearScene(){for(const i of["cal","graham","pigeon","biscuits","balloon","bigcal"])$(i).classList.remove("up");$("room").className="";for(const p of PEOPLE){const g=$("c-"+p.id);g.setAttribute("class","c");g.firstChild.style.transform=""}$("you").className=$("ev").className="gone"}
+function begin(){wake();clearScene();for(const k in bags)delete bags[k];S=fresh();q=[];cur=null;[...$("mins").children].forEach(e=>e.id!=="mh"&&e.remove());
+ document.body.className="";$("start").hidden=$("end").hidden=true;$("moves").hidden=false;$("say").hidden=false;$("pause").hidden=true;paused=false;running=true;last=0;scrollTo(0,0);
+ minute('Присутні: пан Пелл (голова), пані Вінслоу (протокол), пан Оукс, пані Крофт, пані Лунд, пані Флінт, пан Пібоді та ви. Перепросив: Ґрем.');paint();SFX.event()}
+function finish(k){if(S.over)return;S.over=k;running=false;const E=ENDINGS[k],win=!["decision","booked","graham"].includes(k);
+ minute(E.m.replace("{t}",clockAt(S.t)));clearScene();S.rem=[];S.focus=null;
+ const isNew=!found.includes(k);if(isNew){found.push(k);store.set("meeting-endings",JSON.stringify(found))}
+ for(const p of PEOPLE){const g=$("c-"+p.id);if(k==="accident"){g.classList.add("scare");g.firstChild.style.transform="translateY(-26px)"}else if(k==="subs"&&!["dot","colin"].includes(p.id))g.classList.add("away");else if(["decision","booked","graham"].includes(k))g.classList.add("happy")}
+ if(k==="graham")$("graham").classList.add("up");if(k==="booked"||k==="decision")$("bigcal").classList.add("up");if(k==="overrun")$("room").classList.add("night");
+ paint();$("say").hidden=true;if(["decision","graham","booked"].includes(k))$("wb").textContent='ВІВТОРОК';
+ document.body.className="over";$("moves").hidden=true;const e=$("end");e.hidden=false;
+ e.innerHTML=`<span class="verdict" style="--v:${E.c}">${E.v}</span><h2>${E.t}</h2>${E.x.map(x=>`<p class="lead">${x}</p>`).join("")}
+<div id="stats">${[[S.done,'корисних реплік не пройшло'],[S.landed,'однаково сприйнято серйозно'],[Math.round(S.peak)+"%",'найбільша загроза рішення'],[S.subs,S.subs===1?'підкомітет створено':'підкомітетів створено']].map(([a,b])=>`<div><b>${a}</b>${b}</div>`).join("")}</div>
+<div class="row"><button class="go" id="bagain">Провести ще одну нараду</button><button class="alt" id="bcopy">Скопіювати протокол</button></div>
+<p id="found"><b>Записаних результатів: ${found.length} з ${Object.keys(ENDINGS).length}</b>${Object.keys(ENDINGS).map(i=>found.includes(i)?`<span>${ENDINGS[i].t}</span>`:`<span class="no">Буде уточнено</span>`).join("")}</p>`;
+ $("bagain").onclick=begin;$("bcopy").onclick=async()=>{flush();const t=[...$("mins").children].map(p=>p.id==="mh"?p.textContent+"\n":p.firstChild.textContent+"  "+p.lastChild.textContent).join("\n");try{await navigator.clipboard.writeText(t);$("bcopy").textContent='Протокол скопійовано'}catch(x){$("bcopy").textContent='Не вдалося скопіювати'}};
+ SFX.end(win);scrollTo(0,0);setTimeout(()=>{if(S&&S.over===k)flush()},9000)}
+function pause(on){if(!running||S.over)return;paused=on;$("pause").hidden=!on;if(on)$("bresume").focus({preventScroll:true})}
+
+/* ---------- hands ---------- */
+$("moves").addEventListener("click",e=>{const b=e.target.closest("button");if(b)use(b.dataset.m)});
+const aim=id=>{if(!S||S.over)return;const r=S.rem.find(o=>o.who===id);if(r){S.focus=r.id;paint()}};
+$("ppl").addEventListener("click",e=>{const g=e.target.closest(".c");if(g)aim(g.dataset.i)});
+$("ppl").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const g=e.target.closest(".c");if(g){e.preventDefault();aim(g.dataset.i)}}});
+$("bstart").onclick=begin;$("bpause").onclick=()=>pause(!paused);$("bresume").onclick=()=>{wake();pause(false)};
+$("bmute").onclick=()=>{muted=!muted;store.set("meeting-mute",muted?"1":"0");wake();muteIcon()};
+addEventListener("keydown",e=>{if(e.metaKey||e.ctrlKey||e.altKey||!S||S.over||e.repeat)return;const n="1234567890".indexOf(e.key);if(n>=0)use(MOVES[n].id);else if(e.key==="p"||e.key==="Escape")pause(!paused);else if(e.key==="m")$("bmute").click();else if((e.key==="ArrowRight"||e.key==="ArrowLeft")&&S.rem.length){e.preventDefault();const i=S.rem.findIndex(o=>o.id===S.focus);S.focus=S.rem[(i+(e.key==="ArrowRight"?1:S.rem.length-1))%S.rem.length].id;paint()}});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)pause(true)});
+muteIcon();if(found.length)$("seen").textContent=`Записаних результатів поки що: ${found.length} з 8`;
+function frame(t){const dt=last?Math.min(.1,(t-last)/1000):0;last=t;if(S){if(running&&!paused){step(dt);if(!S.over)live()}if(!paused)type(dt)}requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+window.theMeeting={get S(){return S},step,use,aim,begin,finish};
+}
+</script>
+</body>
+</html>

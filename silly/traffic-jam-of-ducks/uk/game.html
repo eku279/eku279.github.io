@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,indexifembedded">
+<link rel="canonical" href="https://eku279.github.io/silly/traffic-jam-of-ducks/uk/">
+<title>Качиний затор</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cousine:ital,wght@0,400;0,700;1,400&family=Overpass:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light;--ink:#2f2743;--road:#4b4362;--peach:#f6bfa2;--cream:#fff4e0;--duck:#ffc933;--water:#17777c;--stop:#c8323c;--go:#14757a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--peach);color:var(--ink);font:500 16px/1.4 Overpass,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+h1,h2,p{margin:0}
+#app{height:100%;min-height:600px;display:grid;grid-template:"top" auto "stage" minmax(250px,1fr) "radio" auto "pads" auto / minmax(0,1fr)}
+#top{grid-area:top;position:relative;z-index:3;background:var(--duck);padding:8px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center}
+h1{font-size:21px;font-weight:900;line-height:1.1}
+#stats{grid-column:1/-1;display:flex;gap:18px;font-size:15px}
+#stats b{font-weight:900;font-size:18px;font-variant-numeric:tabular-nums}
+#mute{min-height:44px;padding:0 14px;border-radius:22px;background:#2f274318;font-weight:700;font-size:15px}
+#stage{grid-area:stage;position:relative;overflow:hidden;background:var(--peach)}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:manipulation;cursor:pointer}
+#memo{grid-area:stage;z-index:2;align-self:start;justify-self:center;width:min(94%,380px);margin-top:10px;background:#fffdf6;padding:10px 14px 12px;font:400 14px/1.32 "Cousine","Courier New",monospace;box-shadow:0 5px 0 #2f274330;transition:transform .35s,opacity .35s;text-align:left;border-radius:2px}
+#memo.off{transform:translateY(-120%);opacity:0;pointer-events:none}
+#memo b{display:block;font-size:14px;border-bottom:1.5px solid var(--ink);padding-bottom:3px;margin-bottom:5px}
+#radio{grid-area:radio;background:var(--water);color:#fff;padding:9px 16px;min-height:76px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:center}
+#radio svg{width:34px;height:34px}
+#radio p{font-size:15px;line-height:1.3}
+#pads{grid-area:pads;background:var(--ink);padding:10px 16px max(12px,env(safe-area-inset-bottom));display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr);gap:8px;align-items:stretch}
+.pad{min-height:58px;border-radius:12px;background:var(--stop);color:#fff;padding:6px 10px;text-align:left;font-weight:900;font-size:19px;line-height:1.05}
+.pad small{display:block;font-weight:500;font-size:14px;margin-bottom:3px}
+.pad[data-s="1"]{background:var(--go)}
+.pad[data-s="2"]{background:var(--duck);color:var(--ink)}
+.pad:active,#whistle:active{transform:translateY(2px)}
+#p1,#p2{text-align:right}
+#p0{grid-area:1/1}#p1{grid-area:1/3}#p3{grid-area:2/1}#p2{grid-area:2/3}
+#whistle{grid-area:1/2/3/3;border-radius:46px;background:var(--cream);font-weight:900;font-size:16px;padding:6px;display:grid;place-content:center;justify-items:center;gap:4px}
+#whistle svg{width:46px;height:36px}
+#whistle:disabled{opacity:.55}
+.sheet{position:fixed;inset:0;z-index:5;background:#2f2743b8;display:grid;place-items:center;padding:16px;overflow:auto}
+.sheet[hidden]{display:none}
+.card{width:min(100%,520px);background:var(--cream);border-radius:6px;padding:22px 22px 20px}
+#intro .card{background:var(--duck)}
+.card h2{font-size:34px;font-weight:900;line-height:1.02;margin-bottom:10px;text-wrap:balance}
+.card p{margin-bottom:12px}
+#end .card{background:#fffdf6;font-family:"Cousine","Courier New",monospace;font-size:15px;line-height:1.36}
+#end h2{font:900 28px/1.06 Overpass,Arial,sans-serif}
+#ref{border-bottom:2px solid var(--ink);padding-bottom:6px;font-weight:700}
+#rows{display:grid;gap:3px;margin:0 0 12px;padding:10px 0;border-block:1.5px dashed #2f274370}
+#rows div{display:flex;justify-content:space-between;gap:14px}
+#rows b{text-align:right}
+#quote{background:var(--water);color:#fff;font:500 15px/1.32 Overpass,Arial,sans-serif;padding:10px 12px;border-radius:6px}
+#files{list-style:none;margin:0 0 14px;padding:0;font-size:14px}
+#files li{padding:2px 0}#files li.no{opacity:.72}
+.big{width:100%;min-height:52px;border-radius:26px;background:var(--ink);color:#fff;font:900 18px/1 Overpass,Arial,sans-serif}
+@media(min-width:860px){
+#app{grid-template:"stage top" auto "stage memo" minmax(210px,1fr) "stage radio" auto "stage pads" auto / minmax(0,1fr) 380px}
+#top{padding:22px 22px 16px}h1{font-size:36px}#stats{gap:22px;margin-top:8px}
+#memo{grid-area:memo;align-self:center;width:auto;margin:20px;font-size:16px;padding:16px 18px}
+#memo.off{transform:translateY(-14px)}
+#radio{padding:14px 22px;min-height:104px}#radio p{font-size:16px}#pads{padding:16px 22px 20px}
+}
+@media(prefers-reduced-motion:reduce){#memo{transition:none}}
+</style>
+</head>
+<body>
+<div id="app">
+<header id="top"><h1>Качиний затор</h1><button id="mute" aria-pressed="false">Звук вимкнено</button>
+<div id="stats"><span><b id="clock">8:00</b> ранку</span><span><b id="thru">0</b> проїхали</span><span><b id="wait">0</b> чекають</span></div></header>
+<div id="stage"><canvas id="cv" role="img" aria-label="Перехрестя чотирьох доріг, вид збоку згори. Качки сидять у маленьких відкритих автівках. Торкніться дороги, щоб змінити її сигнал."></canvas></div>
+<button id="memo" class="off" aria-live="polite"></button>
+<section id="radio"><svg viewBox="0 0 34 34" aria-hidden="true"><path d="M9 11 25 3" stroke="#ffc933" stroke-width="2.5" stroke-linecap="round"/><rect x="2" y="10" width="30" height="20" rx="4" fill="#fff4e0"/><circle cx="12" cy="20" r="6" fill="#2f2743"/><circle cx="12" cy="20" r="2.4" fill="#ffc933"/><path d="M21 16h7M21 20h7M21 24h4" stroke="#2f2743" stroke-width="2" stroke-linecap="round"/></svg><p id="cap" aria-live="polite"></p></section>
+<nav id="pads" aria-label="Сигнали">
+<button class="pad" id="p0"></button><button class="pad" id="p1"></button><button class="pad" id="p3"></button><button class="pad" id="p2"></button>
+<button id="whistle"><svg viewBox="0 0 46 36" aria-hidden="true"><path d="M4 9h30a4 4 0 0 1 4 4v1L28 18a11 11 0 1 1-20-3L4 14z" fill="#ffc933" stroke="#2f2743" stroke-width="2.5" stroke-linejoin="round"/><circle cx="17" cy="21" r="4.5" fill="#2f2743"/><path d="M40 5l4-3M41 10h5" stroke="#2f2743" stroke-width="2.5" stroke-linecap="round"/></svg>Свисток</button>
+</nav>
+</div>
+<div class="sheet" id="intro"><div class="card"><h2>Перехрестя під вашою орудою.</h2>
+<p>Сьогодні вранці за кермом самі качки. Їм про вас розповіли, і вони чекають знайомства.</p>
+<p>Торкніться дороги або її кнопки, щоб змінити сигнал: <b>Стій</b>, <b>Їдь</b>, <b>Поворот</b>. Торкніться середини, щоб свиснути. Качки відреагують, коли закінчать те, що роблять.</p>
+<p>Ваша зміна триває годину. Насправді менш ніж три хвилини.</p>
+<button class="big" id="begin">Почати зміну</button></div></div>
+<div class="sheet" id="end" hidden><div class="card" role="dialog" aria-labelledby="et"><p id="ref"></p><h2 id="et"></h2><p id="eb"></p><div id="rows"></div><p id="quote"></p><p><b id="fc"></b></p><ul id="files"></ul><button class="big" id="again">Ще одна зміна</button></div></div>
+<script>function plural_(n,f){f=f.split('|');n=Math.abs(+n);return n%1?f[3]||f[1]:n%10===1&&n%100!==11?f[0]:n%10>1&&n%10<5&&(n%100<11||n%100>14)?f[1]:f[2]}
+
+{
+const $=i=>document.getElementById(i),R=Math.random,pick=a=>a[R()*a.length|0],rnd=(a,b)=>a+R()*(b-a);
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const LANES=['Ставковий провулок','Очеретяна вулиця','Млинова вулиця','Пекарський ряд'],SIG=['Стій','Їдь','Поворот'];
+const DIR=[[1,0],[0,1],[-1,0],[0,-1]],LINE=-1.95,LEN=8,OFF=.65,ROUND=160,SPEED=1.9;
+
+/* ---------- words ---------- */
+// where: a = any road, l = at the line only
+const BEH={
+chat:{w:'a',d:[5,8],say:['Це ти, Геннадію?','Я якраз розповідала Марусі.','А як ставок у твоєї сестри?','Не спішіть. То я йому й кажу.','Живемо поруч, а не балакаємо.']},
+polite:{w:'l',d:[5,8],say:['Тільки після вас.','Ні-ні. Після вас.','Я справді наполягаю.','Ой, мені незручно.','Духом ви тут були перші.']},
+follow:{w:'l',d:[.8,1.6],say:['Я з ним.','Він, здається, знає.','Мабуть, нам сюди.','Їду за ним з вівторка.']},
+puddle:{w:'a',d:[5,8],say:['Ти глянь, яка глибока.','Учора її тут не було.','Я на хвилинку. Калюжа.','У ній видно небо.']},
+nap:{w:'a',d:[5,8],say:['\u2026','Даю відпочити оку. Потім другому.','Розбудіть, як буду перша.']},
+preen:{w:'a',d:[4,6],say:['А раптом фотографуватимуть.','Одна пір’їнка. Одна мить.','Я не можу їхати в такому вигляді.']},
+bread:{w:'a',d:[4,7],say:['Скоринку?','Я взяла на всю дорогу.','Він на заквасці. Час є.','Передайте далі, будь ласка.']},
+wave:{w:'l',d:[3,5],say:['О, вітаю! Він помахав.','Чудовий сигнал. Доброго ранку!','Я помахала у відповідь. Обома крилами.']},
+reverse:{w:'a',d:[2.5,4],say:['Там, позаду, було краще.','Дивлюся, де я вже була.','Ще раз гляну на ставок.']},
+map:{w:'a',d:[5,8],say:['Судячи з цього, ми озеро.','Це мапа іншого місця.','Північ там, де мокро.']},
+linefan:{w:'l',d:[6,9],say:['Я не їду. Я прийшла в чергу.','Я щойно стала першою.','Дуже гарна черга.']},
+slow:{w:'a',d:[6,9],say:['Гм-гм-гм. Гм.','Друга передача — на крайній випадок.','Люблю прибувати поступово.']},
+thanks:{w:'l',d:[3,5],say:['Дякую. Усе було дуже зрозуміло.','Хочу подякувати регулювальнику.','Кому написати про такий сервіс?']},
+lost:{w:'a',d:[4,6],say:['Я їхала туди чи звідти?','Моя зупинка. Ні, не моя.','Була якась справа. Минулася.']}
+};
+const AMBLE=['Це було мені?','Я сприйняла це як пораду.','Знак прочитала. Дуже гарний знак.'];
+const WHIS=['Яка гарна нота.','Це чайник?','Він щасливий.','О, цю я знаю.','Здається, сі-бемоль.'];
+const RADIO=[
+s=>`Рух на перехресті стоїть, і, за всіма свідченнями, приємно.`,
+s=>`Перед перехрестям ${plural_(s.w,'чекає|чекають|чекає')} ${s.w} ${plural_(s.w,'качка|качки|качок')}. ${s.w>1?'Ми спитали одну чому.':'Ми спитали чому.'} Відповідь: «Чого чекаємо?»`,
+s=>`Затримка до однієї розмови. Дорога: ${pick(LANES)}.`,
+s=>`Якщо ви зранку їдете на роботу, качки хотіли б знати, що це таке.`,
+s=>`Дорога ${pick(LANES)}: двоє водіїв пропускають одне одного. Почалося це в четвер.`,
+s=>`Початок черги нічого не повідомляє. Кінець черги повідомляє, що атмосфера чудова.`,
+s=>`Перехрестя проїхало ${s.p} ${plural_(s.p,'качка|качки|качок')}. ${s.p>2?'Кілька з них не збиралися':'Одна з них не збиралася'} цього робити.`,
+s=>`Наш вертоліт дорожніх новин — гуска. Вона сіла й не каже чому.`,
+s=>`Дорога ${pick(LANES)}: водій показує лівий поворот. Експерти вважають, що це звичка.`,
+s=>`Середня швидкість на перехресті — «так». Ми перевіряємо цю цифру.`,
+s=>`Водіям радимо мати запас часу й чогось такого, чим можна поділитися.`,
+s=>`У затору тепер є середина. Мешканці середини кажуть, що там тихіше, ніж по краях.`,
+s=>`Надійшла скарга на шум. Скаржаться, що його немає.`,
+s=>`Новини руху. Руху немає.`];
+const MEMOS=[
+['Відділ вулиць','Доброго ранку! Просто перевіряємо, чи на перехресті все гаразд. Відповідати не треба.'],
+['Відділ вулиць','Бачимо, що качки зупинилися. Так і задумано? Нам підходять обидва варіанти.'],
+['Департамент руху транспорту','До нашого відома дійшло, що рух транспорту не належить до переліку того, що відбувається.'],
+['Департамент руху транспорту','На додаток до нашого листа, який з’їла качка, надсилаємо вам той самий лист.'],
+['Об’єднаний комітет з питань перехрестя','Комітет провів засідання. Ухвалено просити вас діяти, а що означає «діяти», визначити на наступному засіданні.'],
+['Канцелярія заступника мера','Повідомляємо, що згідно з пунктом 14(в) правил «Тільки після вас» не є визнаною перевагою в русі, хоч би як щиро це було сказано.'],
+['Канцелярія мера','ЗВАЖАЮЧИ НА ТЕ, що качок багато, а ТАКОЖ НА ТЕ, що година одна, мер цим документом відзначає обидва факти з усією серйозністю.'],
+['Місто, в повному складі','ДО ВІДОМА ВСІХ І КОЖНОГО: ми, що нижче підписалися, а саме Місто, урочисто й невідклично не розуміємо, що відбувається.']];
+
+/* ---------- events ---------- */
+const front=()=>[0,1,2,3].map(d=>cars.filter(c=>c.d===d&&!c.go&&c.s<=LINE+.1).sort((a,b)=>b.s-a.s)[0]).filter(Boolean);
+const some=n=>cars.filter(c=>free(c)).sort(()=>R()-.5).slice(0,n);
+const prop=(k,x,y,t)=>props.push({k,x,y,t,T:t});
+const EV=[
+['Фургон пекарні загубив біля перехрестя один багет. Усі стишили голос.',()=>{prop('loaf',2,2,16);front().forEach(c=>act(c,'bread'))}],
+['На Млиновій вулиці відкрилася калюжа. Влада очікує напливу відвідувачів.',()=>{prop('puddle',3.6,2.2,24);cars.filter(c=>c.d===2||c.d===0).slice(0,4).forEach(c=>free(c)&&act(c,'puddle'))}],
+['Проїжджає весільний кортеж. Тепер за ним їдуть усі, навіть ті, кому на роботу.',()=>{followN=7;add(3)}],
+['Невеликий дощ. Водії опустили дахи.',()=>{rain=16;some(3).forEach(c=>act(c,'slow'))}],
+['Біля перехрестя почалися дорожні роботи. Обидва робітники — качки. Обидва дивляться на конус.',()=>{prop('cone',-2.2,2.3,26);some(2).forEach(c=>act(c,'puddle','Як гадаєш, навіщо він?'))}],
+['На Очеретяній вулиці качка складає іспит з водіння. Екзаменатор попросив її не хвилюватися. Вона спить.',()=>{const c=cars.find(c=>c.d===1&&free(c))||some(1)[0];if(c){c.learner=1;act(c,'nap','Дзеркало. Поворотник. Хр-р-р.')}}],
+['На перехрестя прибула міська інспекторка. Їй дали скоринку.',()=>{prop('inspector',2.2,3.2,30);some(2).forEach(c=>act(c,'preen'))}],
+['Один водій помахав. Влада намагається це локалізувати.',()=>front().forEach(c=>act(c,'wave'))],
+['Почав співати хор перехрестя. У нього немає назви, немає диригента і є одна нота.',()=>some(5).forEach(c=>act(c,'slow','Гмммммм.'))],
+['Дорогу переходить група дитсадка. Весь транспорт чекатиме. Весь транспорт і так чекав.',()=>{walk={t:-1}}],
+['Вітер розвернув два ваші знаки. Качки не помітили, тож і вам не обов’язково.',()=>{const a=R()*4|0,b=(a+1+(R()*3|0))%4;[sig[a],sig[b]]=[sig[b],sig[a]];pads()}],
+['Місто подарувало світлофор. Він справний і дивиться на ставок.',()=>prop('light',2.3,-2.4,60)],
+['Знайшлася коробка загублених капелюхів. Їх повернули не тим качкам.',()=>{const h=cars.map(c=>c.hat).sort(()=>R()-.5);cars.forEach((c,i)=>c.hat=h[i]||pick(HATS))}],
+['Офіційно почалася година пік. Відвідуваність добра.',()=>add(6)],
+['На Ставковому провулку визирнуло сонце. Зв’язок зі Ставковим провулком втрачено.',()=>cars.filter(c=>c.d===0&&free(c)).slice(0,4).forEach(c=>act(c,'nap'))],
+['Над перехрестям пролітає повітряна куля. Це всіх трохи затримає.',()=>{balloon=14;some(6).forEach(c=>act(c,'lost',pick(['Он там, угорі.','Вона кудись летить.','Як думаєш, у неї все гаразд?'])))}],
+['Слухачі телефонують і кажуть, що затор чудовий і вони вже їдуть.',()=>add(5)],
+['Є повідомлення про качку, яка поспішає. Просимо поставитися з розумінням.',()=>{const c=some(1)[0];if(c){c.fast=1;c.say='У мене вода у ванні біжить.';c.st=4}}]
+];
+
+/* ---------- endings ---------- */
+const ENDS={
+nothing:['Подяка за стриманість','Ви не подали жодного сигналу й жодного разу не свиснули. Минула година. Одні качки проїхали, інші ні, у пропорції, яку Місто називає «природною». Ви перші закінчили зміну без жодної скарги, та й без жодного чого завгодно. На місці, де ви стояли, встановлять невелику табличку.','Кілька слухачів кажуть, що кращого регулювання не бачили. Один подумав, що ви пам’ятник, і приніс квіти.','Не давати жодних вказівок.'],
+flow:['Рух був ідеальний','Їхали всі дороги. Качки вчасно прибули на роботу й побачили, що вона зачинена. На всіх чотирьох дорогах лишилися недоговорені розмови. Качка на ім’я Маруся доїхала аж додому, так і не встигши попрощатися. Місто отримало петицію з багатьма підписами: просять, щоб таке більше не повторилося. Місто схильне погодитися.','Сумні сцени сьогодні вранці: усі доїхали, куди їхали. Біля ставка працюють психологи.','Пропустити близько 45 качок і не дати черзі вирости.'],
+standstill:['Затор став пам’яткою культури','Останнє вільне місце зайняла качка зі словами: «Ой, я не заважаю?» Відтоді ніщо не рухалося. Історики просять нічого не чіпати. Буде крамничка сувенірів. Качки в третьому ряду вже мають улюблене місце для обіду.','А на перехресті нічого. Величне, суцільне нічого. Екскурсії щогодини.','Подавати сигнали, але дати зібратися 40 качкам.'],
+whistle:['Вас призначено диригентом','За цю годину качки почали сприймати ваш свисток як музику. Мелодію вони вже знають. О дев’ятій вони підвелися у своїх автівках і влаштували вам овацію, наскільки дозволяють крила. Місто шкодує, що про рух не йшлося. Квитки на другий концерт розпродано.','Наживо з перехрестя. Повільна частина трохи затягнулася, але ж іншої й не було.','Свиснути 18 разів.'],
+loop:['Це були ті самі дев’ять качок','Майже всім ви показували поворот. Вони повертали, об’їжджали квартал і їхали назад, бо вам це, здається, подобалося. Місто перерахувало й вважає, що качок завжди було тільки дев’ять. Вони питають, чи ви будете завтра. Завтра вони вільні.','Рекордна кількість качок проїхала сьогодні перехрестя. Не зважайте. Їх було дев’ять.','Більшість відправити за ріг.'],
+park:['Вітаємо з відкриттям автостоянки','Майже всю годину на всіх дорогах горіло «Стій». Регулювати не було чого, тож перехрестя перевели в статус автостоянки, і вона вже збирає чудові відгуки. «Простора», — пише одна качка. «Виїхати не змогла», — пише інша й ставить п’ять зірок.','Паркуватися в центрі тепер легко. Їздити в центрі тепер означає паркуватися.','Майже всіх тримати на «Стій».'],
+average:['Вашу зміну усереднено','Одні качки їхали, коли ви казали їхати. Інші їхали, коли ви казали стояти. Разом виходить рівно стільки руху, скільки було б і без вас. Місто дякує вам за участь. Підготовлено грамоту учасника, на ній сидить качка.','Перехрестя повернулося до норми. Слухачі питають, коли воно з неї виходило. Таких даних ми не маємо.','Чесно старатися.']
+};
+
+/* ---------- state ---------- */
+const HATS=['','','','cap','bowler','bow','scarf','specs','beanie','flower'];
+const PLUM=[['#ffd23f','#f0ac1d'],['#ffffff','#dcd3dc'],['#b98a63','#8f6543'],['#2f8f6b','#b8a894'],['#ffd23f','#f0ac1d'],['#9aa7b8','#77849a']];
+const PAINT=['#e8604c','#2aa3a3','#f2f0e6','#8a6bbf','#f39a3d','#5aa0d8','#ec8fa8','#7f9f4e'];
+let cars=[],props=[],beyond=[0,0,0,0],sig=[0,0,0,0],T=0,run=false,over=false,passed=0,turns=0,signals=0,whistles=0,wcool=0,spawnT=0,evT=9,radioT=0,memoT=5,memoN=0,memoOff=0,deck=[],rdeck=[],rain=0,balloon=0,walk=null,followN=0,lastGo=1,stopTime=0,aim=0,blow=0,time=0,evSeen=[],log={},lastPass=0,result=null,id=0;
+const shuffle=a=>a.map(v=>[R(),v]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);
+function mk(d,s){return{id:id++,d,s,v:0,pl:PLUM[R()*PLUM.length|0],paint:pick(PAINT),hat:pick(HATS),b:null,cool:rnd(2,7),think:-1,go:0,turn:0,gd:d,off:0,say:'',st:0,ph:R()*7,size:rnd(.92,1.12)}}
+function reset(){cars=[];props=[];beyond=[0,0,0,0];sig=[0,0,0,0];T=passed=turns=signals=whistles=wcool=memoN=rain=balloon=followN=stopTime=blow=lastPass=0;spawnT=1;evT=9;radioT=0;memoT=5;walk=null;over=false;result=null;evSeen=[];log={};deck=shuffle(EV.map((_,i)=>i));rdeck=shuffle(RADIO.map((_,i)=>i));
+for(let d=0;d<4;d++)for(let i=0;i<2;i++)cars.push(mk(d,-2.6-i*2.4-R()*.8));$('memo').className='off';pads();hud()}
+const free=c=>!c.b&&!c.go&&(c.s<LINE+.1||c.s>2.4);
+function act(c,k,txt){const B=BEH[k];c.b={k,t:rnd(...B.d)};c.say=txt||pick(B.say);c.st=3.6;c.cool=rnd(7,13);log[k]=(log[k]||0)+1;if(R()<.35)quack(c)}
+const waiting=()=>cars.filter(c=>c.s<LINE+.1&&!c.go).length+beyond.reduce((a,b)=>a+b);
+function add(n){while(n--)beyond[R()*4|0]++}
+
+/* ---------- simulation ---------- */
+function step(dt){
+  time+=dt;blow=Math.max(0,blow-dt);wcool=Math.max(0,wcool-dt);rain=Math.max(0,rain-dt);balloon=Math.max(0,balloon-dt);
+  for(const p of props)p.t-=dt;props=props.filter(p=>p.t>0);
+  if(run){T+=dt;stopTime+=dt*sig.filter(s=>s===0).length/4;tick(dt)}
+  // new arrivals
+  spawnT-=dt;if(spawnT<=0){spawnT=rnd(1.9,3.5);if(run||cars.length<14)beyond[R()*4|0]++}
+  const lane=[[],[],[],[]];for(const c of cars)lane[c.d].push(c);
+  for(let d=0;d<4;d++){lane[d].sort((a,b)=>b.s-a.s);const last=lane[d][lane[d].length-1];
+    if(beyond[d]>0&&(!last||last.s>-LEN+1.4)){beyond[d]--;const c=mk(d,-LEN);if(followN>0){followN--;c.wed=1;c.hat='flower'}c.v=1;cars.push(c);lane[d].push(c)}}
+  const box=cars.filter(c=>c.go);
+  if(walk){if(walk.t<0){if(!box.length)walk.t=0}else{walk.t+=dt/9;if(walk.t>=1)walk=null}}
+  for(let d=0;d<4;d++)for(let i=0;i<lane[d].length;i++){const c=lane[d][i],a=lane[d][i-1];
+    c.st=Math.max(0,c.st-dt);c.cool-=dt;
+    let want=SPEED*(c.fast?1.35:1),lim=a?a.s-1.38:99,off=0;
+    if(!c.go&&c.s<=LINE+.05)lim=Math.min(lim,LINE);
+    if(c.b){const k=c.b.k;c.b.t-=k==='polite'&&cross()?dt*.45:dt;
+      if(k==='slow')want=.42;else if(k==='reverse'){const e=lane[d][i+1];want=(!e||c.s-e.s>2.1)&&(!e||c.s-e.s>2.9||e.v<.3)&&c.s<LINE+.1&&c.s>-6?-.55:0}else want=0;
+      if(k==='puddle')off=.3;
+      if(k==='polite'&&!cars.some(o=>o!==c&&!o.go&&o.d!==c.d&&o.s>LINE-.1&&o.s<LINE+.1))c.b.t-=dt;
+      if(c.b.t<=0){c.b=null;c.think=.3}
+    }else if(free(c)&&c.cool<0){
+      if(R()<dt*.1){const k=pick(Object.keys(BEH).filter(k=>BEH[k].w==='a'));act(c,k)}
+    }
+    // at the line, consider the signal
+    if(!c.go&&!c.b&&c.s>LINE-.06&&c.s<LINE+.1){
+      if(c.think<0)c.think=c.fast?.1:rnd(.3,1.5);
+      c.think-=dt;
+      if(c.think<=0){let s=sig[d];
+        if(!c.seen&&s>0&&!c.fast){c.seen=1;const r=R();if(r<(cross()?.92:.42))act(c,cross()&&R()<.75?'polite':pick(Object.keys(BEH).filter(k=>BEH[k].w==='l')))}
+        if(!c.b){
+          if((c.wed||c.f)&&lastGo)s=lastGo;
+          if(s===0&&R()<.05){s=1;c.am=1}
+          if(s>0&&!walk&&clear(c,d,s,lane)){c.go=1;c.gd=d;c.turn=s===2?1:0;lastGo=s;if(c.am){c.say=pick(AMBLE);c.st=3}if(R()<.3)quack(c)}
+          else c.think=s?.25:rnd(.8,1.6);
+        }else if(c.b.k==='follow')c.f=1;
+      }
+    }
+    if(want>=0){const g=lim-c.s;want=g<=0?0:Math.min(want,g*3.2)}
+    c.v+=(want-c.v)*Math.min(1,dt*(want<c.v?9:c.v<0?14:3.2));
+    let n=c.s+c.v*dt;if(c.v>0&&n>lim)n=Math.max(c.s,lim),c.v=0;
+    c.s=n;c.off+=(off-c.off)*Math.min(1,dt*2);
+    if(c.turn&&c.s>=-.28){c.d=(c.d+1)%4;c.s=1.3;c.turn=0;c.t2=1;turns++}
+    if(c.go&&c.s>2.35){c.go=0;c.cool=Math.max(c.cool,rnd(1,6))}
+  }
+  const n0=cars.length;cars=cars.filter(c=>c.s<LEN);const out=n0-cars.length;if(out){if(run)passed+=out;lastPass=T}
+}
+const cross=()=>(sig[0]||sig[2])&&(sig[1]||sig[3]);
+function clear(c,d,s,lane){
+  for(const o of cars)if(o.go&&o!==c){if(o.gd%2!==d%2)return false;if(o.gd===d&&o.turn!==(s===2?1:0)&&o.s<.4)return false}
+  const e=s===2?(d+1)%4:d;
+  for(const o of cars)if(o.d===e&&o!==c&&o.s>-1&&o.s<3.1&&(s===2||o.v<.5))return false;
+  return true}
+function tick(dt){
+  hud();
+  radioT-=dt;evT-=dt;
+  if(evT<=0&&T<ROUND-10){evT=rnd(12,16);const i=deck.pop();if(i!=null){evSeen.push(i);say(EV[i][0]);radioT=9;EV[i][1]()}}
+  else if(radioT<=0){radioT=rnd(6.5,8);if(!rdeck.length)rdeck=shuffle(RADIO.map((_,i)=>i));say(RADIO[rdeck.pop()]({w:waiting(),p:passed}))}
+  memoT-=dt;if(memoT<=0&&memoN<MEMOS.length){memoT=18.5;memo(MEMOS[memoN],++memoN);memoOff=8}
+  if(memoOff>0){memoOff-=dt;if(memoOff<=0&&innerWidth<860)$('memo').className='off'}
+  if(T>lastPass+30&&signals&&T<ROUND-5){lastPass=T;cars.forEach(c=>{if(c.b)c.b.t=Math.min(c.b.t,.5)});say('Хтось бачив, як качка рухається. Влада запевняє: підстав для тривоги немає.');radioT=7}
+  if(signals&&T>70&&waiting()>=40&&stopTime/T<.8)finish('standstill');
+  else if(T>=ROUND)finish(judge());
+}
+function judge(){const w=waiting();
+  if(!signals&&!whistles)return'nothing';
+  if(whistles>=18)return'whistle';
+  if(passed>=12&&turns/passed>.6)return'loop';
+  if(passed>=45&&w<=18)return'flow';
+  if(stopTime/T>=.8)return'park';
+  return'average'}
+function hud(){const m=Math.min(60,T/ROUND*60|0);$('clock').textContent=(m>=60?'9:00':'8:'+String(m).padStart(2,'0'));$('thru').textContent=passed;$('wait').textContent=waiting()}
+function say(t){$('cap').textContent=t}
+function memo(m,n){const e=$('memo');e.textContent='';const b=document.createElement('b');b.textContent=m[0]+', лист '+n;e.append(b,m[1]);e.className='';noise()}
+function pads(){for(let d=0;d<4;d++){const b=$('p'+d);b.dataset.s=sig[d];b.innerHTML='<small>'+LANES[d]+'</small>'+SIG[sig[d]];b.setAttribute('aria-label',LANES[d]+', сигнал: '+SIG[sig[d]]+'. Торкніться, щоб змінити.')}}
+function tap(d){if(!run)return;sig[d]=(sig[d]+1)%3;signals++;aim=d;pads();tone([420,520,620][sig[d]],.07,'triangle',.05)}
+function whistle(){if(!run||wcool>0)return;wcool=2.2;blow=.9;whistles++;trill();
+  $('whistle').disabled=true;setTimeout(()=>$('whistle').disabled=false,2200);
+  cars.forEach(c=>{if(c.b&&R()<.62)c.b.t=Math.min(c.b.t,rnd(.1,.8))});
+  shuffle(cars.filter(c=>Math.abs(c.s)<5)).slice(0,whistles%3===0?3:1).forEach(c=>{c.say=pick(WHIS);c.st=2.6})}
+
+/* ---------- ending ---------- */
+let filed={};try{filed=JSON.parse(localStorage.getItem('duckjam')||'{}')||{}}catch(e){}
+function finish(k){if(over)return;over=true;run=false;result=k;const E=ENDS[k];filed[k]=1;try{localStorage.setItem('duckjam',JSON.stringify(filed))}catch(e){}
+  hud();const top=Object.entries(log).sort((a,b)=>b[1]-a[1])[0];
+  const NM={chat:'Розмова',polite:'Чемність',follow:'Їзда за іншими',puddle:'Калюжа',nap:'Відпочинок',preen:'Чищення пір’я',bread:'Хліб',wave:'Махання',reverse:'Роздуми, чи туди',map:'Мапи',linefan:'Любов до черги',slow:'Мугикання',thanks:'Вдячність',lost:'Споглядання'};
+  $('ref').textContent='Звіт про зміну. Місто, в повному складі.';$('et').textContent=E[0];$('eb').textContent=E[1];$('quote').textContent='«Ставок FM»: «'+E[2]+'»';
+  $('rows').innerHTML=[['Качок проїхало',passed],['Качок чекає',waiting()],['Подано сигналів',signals],['Свистків',whistles],['Головна причина затримок',top?NM[top[0]]:'Немає'],['Зіткнення','Немає. Зупинялися задовго до того.']].map(r=>'<div><span>'+r[0]+'</span><b>'+r[1]+'</b></div>').join('');
+  const ks=Object.keys(ENDS);$('fc').textContent='Звітів у справі: '+ks.filter(x=>filed[x]).length+' з '+ks.length;
+  $('files').innerHTML=ks.map(x=>filed[x]?'<li>\u2713 '+ENDS[x][0]+'</li>':'<li class="no">\u25a1 '+ENDS[x][3]+'</li>').join('');
+  tone(330,.25,'triangle',.05);setTimeout(()=>tone(262,.4,'triangle',.05),260);
+  setTimeout(()=>{if(over){$('end').hidden=false;$('end').scrollTop=0;$('again').focus({preventScroll:true})}},window.__fast?0:900)}
+
+/* ---------- sound ---------- */
+let AC=null,snd=false,lastQ=0;
+function sound(on){snd=on;if(on&&!AC){try{AC=new(window.AudioContext||window.webkitAudioContext)()}catch(e){snd=false}}if(AC&&on)AC.resume().catch(()=>{});$('mute').textContent=snd?'Звук увімкнено':'Звук вимкнено';$('mute').setAttribute('aria-pressed',snd)}
+function tone(f,d,type,g,f2,wh){if(!snd||!AC)return;const t=AC.currentTime+(wh||0),o=AC.createOscillator(),v=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.012);v.gain.exponentialRampToValueAtTime(.0004,t+d);o.connect(v).connect(AC.destination);o.start(t);o.stop(t+d+.02)}
+function quack(c){if(!snd||!AC||time-lastQ<.5)return;lastQ=time;const t=AC.currentTime,p=260/c.size+R()*40;for(let i=0;i<(R()<.4?2:1);i++){const o=AC.createOscillator(),f=AC.createBiquadFilter(),v=AC.createGain(),s=t+i*.2;o.type='sawtooth';o.frequency.setValueAtTime(p*1.2,s);o.frequency.exponentialRampToValueAtTime(p*.72,s+.15);f.type='bandpass';f.frequency.value=1100;f.Q.value=3;v.gain.setValueAtTime(0,s);v.gain.linearRampToValueAtTime(.06,s+.015);v.gain.exponentialRampToValueAtTime(.0004,s+.17);o.connect(f).connect(v).connect(AC.destination);o.start(s);o.stop(s+.2)}}
+function trill(){for(let i=0;i<9;i++)tone(i%2?1500:1680,.05,'sine',.035,0,i*.045)}
+function noise(){tone(180,.06,'triangle',.05);tone(140,.08,'triangle',.05,0,.08)}
+
+/* ---------- drawing ---------- */
+const cv=$('cv'),g=cv.getContext('2d');let W=0,H=0,C=30,K=.6,CX=0,CY=0,bg=null,dpr=1;
+const P=(x,y,z=0)=>[CX+(x-y)*C,CY+(x+y)*C*K-z*C];
+function size(){const r=$('stage').getBoundingClientRect();W=Math.max(50,r.width);H=Math.max(50,r.height);dpr=Math.min(2.5,devicePixelRatio||1);cv.width=W*dpr;cv.height=H*dpr;C=Math.max(W/14,Math.min(W/10.6,H/7));K=Math.max(.5,Math.min(.68,H/W*.7));CX=W/2;CY=H*.54;paintBg();draw()}
+function poly(c,pts,f,st,lw){c.beginPath();pts.forEach((p,i)=>i?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();if(f){c.fillStyle=f;c.fill()}if(st){c.strokeStyle=st;c.lineWidth=lw||1;c.stroke()}}
+const quad=(c,x0,y0,x1,y1,f,z=0)=>poly(c,[P(x0,y0,z),P(x1,y0,z),P(x1,y1,z),P(x0,y1,z)],f);
+function mix(h,k){const n=parseInt(h.slice(1),16),t=k<0?[47,30,70]:[255,255,255],a=Math.abs(k);return'rgb('+[n>>16,n>>8&255,n&255].map((v,i)=>Math.round(v+(t[i]-v)*a)).join()+')'}
+function iso(c,x0,y0,x1,y1,z0,z1,col){poly(c,[P(x0,y1,z0),P(x1,y1,z0),P(x1,y1,z1),P(x0,y1,z1)],mix(col,-.1));poly(c,[P(x1,y0,z0),P(x1,y1,z0),P(x1,y1,z1),P(x1,y0,z1)],mix(col,-.28));quad(c,x0,y0,x1,y1,mix(col,.25),z1)}
+function ell(c,x,y,rx,ry,f,rot=0){c.beginPath();c.ellipse(x,y,Math.abs(rx),Math.abs(ry),rot,0,7);c.fillStyle=f;c.fill()}
+const flat=(c,x,y,r,f)=>{const p=P(x,y);ell(c,p[0],p[1],r*C*1.41,r*C*1.41*K,f)};
+function wins(c,x0,y0,x1,y1,zs,n,col){for(const z of zs)for(let i=0;i<n;i++){const a=(i+.25)/n,b=(i+.75)/n,X=t=>x0+(x1-x0)*t,Y=t=>y0+(y1-y0)*t;poly(c,[P(X(a),y1,z),P(X(b),y1,z),P(X(b),y1,z+.42),P(X(a),y1,z+.42)],col);poly(c,[P(x1,Y(a),z),P(x1,Y(b),z),P(x1,Y(b),z+.42),P(x1,Y(a),z+.42)],mix(col.length===7?col:'#fff4e0',-.18))}}
+function tree(c,x,y,s){const p=P(x,y);ell(c,p[0]+C*.25*s,p[1]+C*.05,C*.6*s,C*.28*s,'#2f274330');c.fillStyle='#8a5a4a';c.fillRect(p[0]-C*.06*s,p[1]-C*.7*s,C*.12*s,C*.7*s);ell(c,p[0],p[1]-C*1.05*s,C*.52*s,C*.6*s,'#4f9a72');ell(c,p[0]-C*.13*s,p[1]-C*1.17*s,C*.33*s,C*.38*s,'#74b884')}
+function reeds(c,x,y){const p=P(x,y);c.lineCap='round';for(let i=-2;i<3;i++){c.strokeStyle='#3f8a66';c.lineWidth=C*.05;c.beginPath();c.moveTo(p[0]+i*C*.08,p[1]);c.quadraticCurveTo(p[0]+i*C*.1,p[1]-C*.4,p[0]+i*C*.17,p[1]-C*(.8-Math.abs(i)*.12));c.stroke();if(i%2===0)ell(c,p[0]+i*C*.17,p[1]-C*(.8-Math.abs(i)*.12),C*.055,C*.15,'#8a4f3a')}}
+function paintBg(){bg=document.createElement('canvas');bg.width=cv.width;bg.height=cv.height;const c=bg.getContext('2d');c.scale(dpr,dpr);
+  c.fillStyle='#f6bfa2';c.fillRect(0,0,W,H);const E=22,w=1.32;
+  for(const [x,y] of [[-1,-1],[1,-1],[1,1],[-1,1]])quad(c,x*1.75,y*1.75,x*E,y*E,x+y===0?(x>0?'#a9d3a0':'#f9cfb2'):x>0?'#a9d3a0':'#f9cfb2');
+  quad(c,-E,-w,E,w,'#4b4362');quad(c,-w,-E,w,E,'#4b4362');
+  // corner rounding
+  for(const [x,y] of [[-1,-1],[1,-1],[1,1],[-1,1]])poly(c,[P(x*w,y*w),P(x*(w+.42),y*w),P(x*w,y*(w+.42))],'#4b4362');
+  for(let a=2.6;a<E;a+=1.05){for(const s of [-1,1]){quad(c,s*a-.28,-.04,s*a+.28,.04,'#fff4e0');quad(c,-.04,s*a-.28,.04,s*a+.28,'#fff4e0')}}
+  // crosswalk stripes and stop lines
+  for(let d=0;d<4;d++){const[a,b]=DIR[d],r=[-b,a];for(let i=-3;i<4;i++){const o=i*.36;const pt=(s,q)=>P(a*s+r[0]*q,b*s+r[1]*q);poly(c,[pt(-1.42,o-.1),pt(-1.42,o+.1),pt(-1.82,o+.1),pt(-1.82,o-.1)],'#fff4e0d0')}}
+  // pond, right corner
+  flat(c,4,-4,1.9,'#8fc08c');flat(c,4,-4,1.62,'#3fb0b3');flat(c,3.75,-4.15,1.05,'#6fcaca');
+  flat(c,4.6,4.4,1.5,'#93c48c');
+  // buildings at the back
+  const sh=(x0,y0,x1,y1)=>quad(c,x0+.5,y0+.1,x1+.6,y1+.35,'#2f274326');
+  sh(-7.6,-4.2,-4.6,-2.1);sh(-4.1,-4.1,-2.1,-2.1);sh(-4.2,-7.6,-2.1,-4.6);
+  iso(c,-10.4,-4.4,-7.9,-2.1,0,2,'#8fb9c9');iso(c,-4.4,-10.4,-2.1,-7.9,0,2.1,'#e8604c');
+  iso(c,-7.5,-4.2,-4.6,-2.1,0,2.3,'#fff0cf');wins(c,-7.5,-4.2,-4.6,-2.1,[.5,1.4],3,'#4b8f9a');
+  iso(c,-4.2,-7.5,-2.1,-4.6,0,1.9,'#8fb9c9');wins(c,-4.2,-7.5,-2.1,-4.6,[.5,1.2],3,'#fff4e0');
+  iso(c,-4.1,-4.1,-2.1,-2.1,0,1.55,'#f08a72');wins(c,-4.1,-4.1,-2.1,-2.1,[.3],2,'#4b4362');
+  for(let i=0;i<6;i++){const a=-4.1+i/3,b=a+1/3,k=i%2?'#fff4e0':'#c8323c';poly(c,[P(a,-2.1,1.2),P(b,-2.1,1.2),P(b,-1.75,.92),P(a,-1.75,.92)],k);poly(c,[P(-2.1,a,1.2),P(-2.1,b,1.2),P(-1.75,b,.92),P(-1.75,a,.92)],k)}
+  tree(c,2.5,-6.6,1.1);tree(c,-6.8,2.6,1);reeds(c,2.75,-3.5);reeds(c,5.1,-2.9);reeds(c,3.4,-2.5);
+  // bakery on the left corner
+  sh(-5.4,2.6,-3.2,4.6);iso(c,-5.4,2.7,-3.2,4.7,0,1.25,'#ffd98a');wins(c,-5.4,2.7,-3.2,4.7,[.35],2,'#8a4f3a');
+  quad(c,-5.4,2.7,-3.2,4.7,'#e8604c',1.25);quad(c,-5.15,2.95,-3.45,4.45,'#f08a72',1.25);
+  tree(c,2.6,5.6,1.15);tree(c,6,2.6,1.05);reeds(c,3.4,3.7);
+}
+function carDraw(c){
+  let ang,x,y;const[a,b]=DIR[c.d];
+  if(c.turn&&c.s>-1.3){const t=(c.s+1.3)/1.02*Math.PI/2,r=[-b,a];const cx=a*-1.3+r[0]*1.3,cy=b*-1.3+r[1]*1.3;x=cx-r[0]*.65*Math.cos(t)+a*.65*Math.sin(t);y=cy-r[1]*.65*Math.cos(t)+b*.65*Math.sin(t);ang=Math.atan2(b,a)+t}
+  else{const o=OFF+c.off;x=a*c.s-b*o;y=b*c.s+a*o;ang=Math.atan2(b,a)}
+  c.x=x;c.y=y;return[x,y,ang]}
+function drawCar(c,ang){const x=c.x,y=c.y,u=Math.cos(ang),v=Math.sin(ang),L=.54,B=.31;
+  const at=(f,r,z)=>P(x+u*f-v*r,y+v*f+u*r,z);
+  const bob=calm?0:Math.sin(time*3+c.ph)*.012+(c.v>.2?Math.sin(time*13+c.ph)*.014:0);
+  poly(g,[at(-L-.03,-B+.05,0),at(L+.1,-B+.05,0),at(L+.1,B+.14,0),at(-L-.03,B+.14,0)],'#231c3560');
+  const box=(f0,f1,r,z0,z1,col)=>{const F=[[f1,-r],[f1,r],[f0,r],[f0,-r]];for(let i=0;i<4;i++){const p=F[i],q=F[(i+1)%4],mf=(p[0]+q[0])/2-(f0+f1)/2,mr=(p[1]+q[1])/2,nx=u*mf-v*mr,ny=v*mf+u*mr;if(nx+ny>.001){const n=Math.hypot(nx,ny),lt=(nx-ny)/n;poly(g,[at(p[0],p[1],z0),at(q[0],q[1],z0),at(q[0],q[1],z1),at(p[0],p[1],z1)],mix(col,-.16-.12*lt))}}poly(g,F.map(p=>at(p[0],p[1],z1)),mix(col,.18))};
+  const wh=(f,r)=>{const p=at(f,r,.11);ell(g,p[0],p[1],C*.115,C*.125,'#231c35');ell(g,p[0],p[1],C*.05,C*.055,'#dcd3dc')};
+  const near=(-v+u)>0?1:-1;// side facing camera
+  wh(.32,-near*B);wh(-.32,-near*B);
+  box(-L,L,B,.1+bob,.36+bob,c.paint);
+  wh(.32,near*B);wh(-.32,near*B);
+  const z=.36+bob,back=u+v<0;
+  poly(g,[at(-.34,-.22,z),at(.12,-.22,z),at(.12,.22,z),at(-.34,.22,z)],'#2f2743');
+  const glass=()=>poly(g,[at(.16,-.26,z),at(.16,.26,z),at(.1,.24,z+.26),at(.1,-.24,z+.26)],'#dff4f4a8','#fff4e0',Math.max(1,C*.03));
+  if(back)glass();
+  const p=at(-.1,0,z-.03),face=(u-v)>=0?1:-1;
+  duck(g,p[0],p[1],C*c.size,face,c);
+  if(!back)glass();
+  const li=at(L+.01,near*.19,.27+bob);if(!back)ell(g,li[0],li[1],C*.05,C*.05,'#fff4e0');
+  if(c.learner){const q=at(-L,0,.5);g.fillStyle='#fff';g.fillRect(q[0]-C*.13,q[1]-C*.13,C*.26,C*.26);g.fillStyle='#c8323c';g.fillRect(q[0]-C*.06,q[1]-C*.09,C*.045,C*.18);g.fillRect(q[0]-C*.06,q[1]+C*.045,C*.12,C*.045)}
+}
+function duck(c,x,y,s,f,o){const k=o.b?o.b.k:'',nap=k==='nap',up=balloon>0&&k==='lost',t=calm?0:time;
+  const[h,b]=o.pl;c.save();c.translate(x,y);c.scale(f*s,s);if(!calm&&o.v<.1)c.rotate(Math.sin(t*1.4+o.ph)*.03);
+  const wing=k==='wave'||k==='thanks'?Math.sin(t*9)*.35-.9:k==='chat'?Math.sin(t*4+o.ph)*.2:0;
+  ell(c,-.02,-.16,.27,.25,b===h?h:(h==='#2f8f6b'?b:h));ell(c,-.09,-.1,.2,.16,b);
+  c.fillStyle=h==='#2f8f6b'?b:h;c.beginPath();c.moveTo(-.2,-.2);c.lineTo(-.4,-.36);c.lineTo(-.14,-.36);c.fill();
+  let hx=.07,hy=nap?-.42:-.56,ha=k==='chat'?Math.sin(t*3+o.ph)*.12:k==='bread'?Math.abs(Math.sin(t*3))*.2:up?-.35:k==='puddle'?.3:k==='lost'?Math.sin(t*2)*.25:0;
+  if(k==='chat')c.scale(Math.sin(t*.9+o.ph)>-.3?1:-1,1);
+  c.fillStyle=h==='#2f8f6b'?h:h;c.beginPath();c.moveTo(-.1,-.3);c.lineTo(hx-.14,hy);c.lineTo(hx+.13,hy);c.lineTo(.17,-.24);c.fill();
+  if(h==='#2f8f6b'){c.fillStyle='#fff';c.fillRect(-.09,-.4,.26,.05)}
+  c.save();c.translate(hx,hy);c.rotate(ha);
+  ell(c,0,0,.19,.185,h);ell(c,-.05,-.06,.1,.08,mix(h,.35));
+  const op=(o.st>0&&Math.sin(t*14)>0)?.05:0;
+  c.fillStyle='#ef7d22';c.beginPath();c.moveTo(.13,-.05);c.quadraticCurveTo(.3,-.07,.37,.01);c.lineTo(.14,.05);c.fill();
+  c.fillStyle='#c95d12';c.beginPath();c.moveTo(.14,.04);c.lineTo(.34,.03+op);c.quadraticCurveTo(.25,.09+op,.13,.08);c.fill();
+  if(nap||k==='linefan'){c.strokeStyle='#2f2743';c.lineWidth=.03;c.beginPath();c.arc(.07,-.04,.045,.2,2.9);c.stroke()}else{ell(c,.07,-.04,.042,.05,'#2f2743');ell(c,.083,-.057,.014,.016,'#fff')}
+  const hat=o.hat;
+  if(hat==='cap'){c.fillStyle='#5aa0d8';c.beginPath();c.arc(-.01,-.11,.16,Math.PI,0);c.fill();c.fillRect(.08,-.14,.2,.04)}
+  if(hat==='bowler'){c.fillStyle='#2f2743';c.beginPath();c.arc(0,-.15,.13,Math.PI,0);c.fill();c.fillRect(-.21,-.17,.42,.045)}
+  if(hat==='beanie'){c.fillStyle='#8a6bbf';c.beginPath();c.arc(0,-.09,.18,Math.PI,0);c.fill();ell(c,0,-.28,.05,.05,'#fff4e0')}
+  if(hat==='bow'){c.fillStyle='#e8604c';c.beginPath();c.moveTo(-.04,-.17);c.lineTo(-.2,-.28);c.lineTo(-.2,-.1);c.fill();c.beginPath();c.moveTo(-.04,-.17);c.lineTo(.12,-.28);c.lineTo(.12,-.12);c.fill();ell(c,-.04,-.18,.035,.035,'#c8323c')}
+  if(hat==='flower'){for(let i=0;i<5;i++)ell(c,-.06+Math.cos(i*1.257)*.055,-.2+Math.sin(i*1.257)*.055,.04,.04,'#fff');ell(c,-.06,-.2,.035,.035,'#e8604c')}
+  if(hat==='specs'){c.strokeStyle='#2f2743';c.lineWidth=.022;c.beginPath();c.arc(.08,-.04,.075,0,7);c.moveTo(.005,-.04);c.lineTo(-.15,-.07);c.stroke()}
+  c.restore();
+  if(hat==='scarf'){c.fillStyle='#e8604c';c.fillRect(-.11,-.4,.29,.08);c.fillRect(-.13,-.38,.08,.2)}
+  c.save();c.translate(-.08,-.22);c.rotate(k==='preen'?-1.4+Math.sin(t*7)*.2:wing);ell(c,wing<-.4||k==='preen'?-.02:-.04,wing<-.4||k==='preen'?-.13:.05,wing<-.4||k==='preen'?.08:.16,wing<-.4||k==='preen'?.18:.1,mix(b,-.1));c.restore();
+  if(k==='bread'){c.fillStyle='#c98242';c.beginPath();c.ellipse(.3,-.3,.13,.07,-.3,0,7);c.fill();c.strokeStyle='#f6d9a2';c.lineWidth=.02;c.beginPath();c.moveTo(.26,-.33);c.lineTo(.29,-.27);c.moveTo(.32,-.35);c.lineTo(.35,-.29);c.stroke()}
+  if(k==='map'){c.fillStyle='#fffdf6';c.beginPath();c.moveTo(.02,-.42);c.lineTo(.24,-.36);c.lineTo(.48,-.44);c.lineTo(.48,-.12);c.lineTo(.24,-.05);c.lineTo(.02,-.12);c.fill();c.strokeStyle='#17777c';c.lineWidth=.025;c.beginPath();c.moveTo(.07,-.18);c.quadraticCurveTo(.2,-.36,.42,-.32);c.moveTo(.24,-.36);c.lineTo(.24,-.05);c.stroke()}
+  c.restore();
+  if(nap){c.fillStyle='#fff4e0';c.font='900 '+Math.max(13,s*.3)+'px Overpass,Arial';const q=(t*.5+o.ph)%1;c.globalAlpha=1-q;c.fillText('z',x+f*s*.25,y-s*(.6+q*.5));c.globalAlpha=1}
+}
+function officer(){const p=P(0,0),s=C*1.15;ell(g,p[0]+C*.1,p[1]+C*.03,C*.42,C*.42*K,'#231c3560');iso(g,-.2,-.2,.2,.2,0,.16,'#fff4e0');const q=P(0,0,.16);g.save();g.translate(q[0],q[1]);g.scale(s,s);
+  g.fillStyle='#2f2743';g.fillRect(-.11,-.22,.09,.22);g.fillRect(.02,-.22,.09,.22);g.fillStyle='#355fa8';g.beginPath();g.moveTo(-.16,-.2);g.lineTo(.16,-.2);g.lineTo(.14,-.56);g.lineTo(-.14,-.56);g.fill();g.fillStyle='#ffc933';g.fillRect(-.16,-.3,.32,.045);
+  const target=[[-1,-.55],[1,-.55],[1,.45],[-1,.45]][aim],m=target[0];
+  g.lineCap='round';const arm=(sx,ex,ey)=>{g.strokeStyle='#2d5190';g.lineWidth=.09;g.beginPath();g.moveTo(sx,-.5);g.lineTo(ex,ey);g.stroke();ell(g,ex,ey,.075,.075,'#fff')};
+  const lift=sig[aim]===0;arm(m*.13,m*(lift?.3:.44),lift?-.86:-.5+target[1]*.3);
+  if(blow>0)arm(-m*.13,-m*.12,-.66);else arm(-m*.13,-m*.24,-.26);
+  ell(g,0,-.7,.14,.15,'#e9a97e');g.fillStyle='#2f2743';g.beginPath();g.ellipse(0,-.79,.17,.09,0,Math.PI,0);g.fill();g.fillRect(-.17,-.8,.34,.045);ell(g,0,-.83,.03,.03,'#ffc933');
+  ell(g,-.05,-.7,.018,.022,'#2f2743');ell(g,.05,-.7,.018,.022,'#2f2743');g.restore();
+  if(blow>0){g.strokeStyle='#fff4e0';g.lineWidth=2.5;for(let i=0;i<3;i++){g.globalAlpha=Math.max(0,blow-i*.2);g.beginPath();g.arc(q[0],q[1]-s*.66,s*(.35+i*.2+(.9-blow)*.4),-2.4,-.7);g.stroke()}g.globalAlpha=1}}
+function sign(d){const[a,b]=DIR[d],x=a*-2.05-b*1.62,y=b*-2.05+a*1.62,p=P(x,y),q=P(x,y,1.15),r=C*.36,s=sig[d];
+  ell(g,p[0],p[1],C*.14,C*.08,'#231c3550');g.strokeStyle='#fff4e0';g.lineWidth=C*.07;g.beginPath();g.moveTo(...p);g.lineTo(...q);g.stroke();
+  const col=['#c8323c','#14757a','#ffc933'][s];
+  if(s===0){g.beginPath();for(let i=0;i<8;i++){const t=(i+.5)*Math.PI/4;g.lineTo(q[0]+Math.cos(t)*r,q[1]+Math.sin(t)*r)}g.closePath()}else if(s===1){g.beginPath();g.arc(q[0],q[1],r*.96,0,7)}else{g.beginPath();g.moveTo(q[0],q[1]-r*1.15);g.lineTo(q[0]+r*1.15,q[1]);g.lineTo(q[0],q[1]+r*1.15);g.lineTo(q[0]-r*1.15,q[1]);g.closePath()}
+  g.fillStyle=col;g.fill();g.strokeStyle='#fff4e0';g.lineWidth=Math.max(1.5,C*.05);g.stroke();
+  if(s===2){g.strokeStyle='#2f2743';g.lineWidth=C*.08;g.lineCap='butt';g.beginPath();g.moveTo(q[0]-r*.35,q[1]+r*.5);g.lineTo(q[0]-r*.35,q[1]-r*.1);g.lineTo(q[0]+r*.2,q[1]-r*.1);g.stroke();poly(g,[[q[0]+r*.15,q[1]-r*.45],[q[0]+r*.65,q[1]-r*.1],[q[0]+r*.15,q[1]+r*.25]],'#2f2743')}
+  else{g.fillStyle='#fff';g.font='900 '+C*(s?.32:.24)+'px Overpass,Arial';g.textAlign='center';g.textBaseline='middle';g.fillText(s?'ЇДЬ':'СТІЙ',q[0],q[1]+C*.02);g.textAlign='left';g.textBaseline='alphabetic'}}
+function propDraw(p){const q=P(p.x,p.y),a=Math.min(1,p.t,(p.T-p.t)*2);g.globalAlpha=Math.max(0,a);
+  if(p.k==='loaf'){g.save();g.translate(q[0],q[1]);g.rotate(-.3);ell(g,0,C*.08,C*.62,C*.12,'#2f274330');ell(g,0,0,C*.6,C*.13,'#c98242');g.strokeStyle='#f6d9a2';g.lineWidth=C*.05;for(let i=-2;i<3;i++){g.beginPath();g.moveTo(i*C*.19-C*.03,-C*.08);g.lineTo(i*C*.19+C*.05,C*.05);g.stroke()}g.restore()}
+  if(p.k==='puddle'){flat(g,p.x,p.y,.6,'#3fb0b3');flat(g,p.x-.12,p.y-.05,.34,'#8adada');flat(g,p.x-.75,p.y+.55,.2,'#3fb0b3')}
+  if(p.k==='cone'){flat(g,p.x,p.y,.2,'#2f274340');poly(g,[[q[0]-C*.24,q[1]+C*.04],[q[0]+C*.24,q[1]+C*.04],[q[0]+C*.05,q[1]-C*.62],[q[0]-C*.05,q[1]-C*.62]],'#ef7d22');poly(g,[[q[0]-C*.16,q[1]-C*.22],[q[0]+C*.16,q[1]-C*.22],[q[0]+C*.11,q[1]-C*.38],[q[0]-C*.11,q[1]-C*.38]],'#fff');
+    const d={pl:PLUM[0],b:null,v:0,ph:1,st:0,hat:'cap'};duck(g,q[0]-C*.75,q[1]+C*.12,C*.95,1,d);duck(g,q[0]+C*.75,q[1]+C*.16,C*.95,-1,{...d,pl:PLUM[1],ph:3})}
+  if(p.k==='inspector'){ell(g,q[0],q[1]+C*.03,C*.3,C*.12,'#2f274340');duck(g,q[0],q[1],C*1.25,-1,{pl:PLUM[2],b:null,v:0,ph:0,st:0,hat:'bowler'});g.fillStyle='#fffdf6';g.fillRect(q[0]-C*.5,q[1]-C*.5,C*.26,C*.34);g.fillStyle='#2f2743';for(let i=0;i<3;i++)g.fillRect(q[0]-C*.46,q[1]-C*(.42-i*.09),C*.17,C*.025)}
+  if(p.k==='light'){g.fillStyle='#2f2743';g.fillRect(q[0]-C*.04,q[1]-C*1.3,C*.08,C*1.3);g.fillRect(q[0]-C*.14,q[1]-C*1.95,C*.28,C*.72);for(let i=0;i<3;i++)ell(g,q[0]+C*.15,q[1]-C*(1.82-i*.22),C*.05,C*.08,['#c8323c','#ffc933','#4f9a72'][i])}
+  g.globalAlpha=1}
+function bubble(c,used){const p=P(c.x,c.y,1.28);let x=p[0],y=p[1];if(x<-10||x>W+10||y<-10||y>H+20)return;
+  g.font='700 14px Overpass,Arial';const ws=c.say.split(' ');let L=[''];for(const w of ws){const t=(L[L.length-1]+' '+w).trim();if(g.measureText(t).width>150&&L[L.length-1])L.push(w);else L[L.length-1]=t}
+  const w=Math.max(...L.map(l=>g.measureText(l).width))+18,h=L.length*17+11;let bx=Math.max(6,Math.min(W-w-6,x-w/2)),by=Math.max(6,y-h-7);
+  if(used.some(u=>bx<u[0]+u[2]&&bx+w>u[0]&&by<u[1]+u[3]&&by+h>u[1]))return;used.push([bx,by,w,h]);
+  g.globalAlpha=Math.min(1,c.st*3);g.fillStyle='#fffdf6';g.beginPath();if(g.roundRect)g.roundRect(bx,by,w,h,9);else g.rect(bx,by,w,h);g.fill();
+  const tx=Math.max(bx+12,Math.min(bx+w-12,x));if(by+h<=y)poly(g,[[tx-6,by+h-1],[tx+6,by+h-1],[tx,by+h+7]],'#fffdf6');
+  g.fillStyle='#2f2743';L.forEach((l,i)=>g.fillText(l,bx+9,by+19+i*17));g.globalAlpha=1}
+function draw(){if(!bg)return;g.setTransform(1,0,0,1,0,0);g.drawImage(bg,0,0);g.setTransform(dpr,0,0,dpr,0,0);
+  const it=[{z:0,f:officer}];
+  for(const c of cars){const a=carDraw(c);it.push({z:a[0]+a[1],f:()=>drawCar(c,a[2])})}
+  for(let d=0;d<4;d++){const[a,b]=DIR[d];it.push({z:(a+b)*-2.05+(a-b)*1.62,f:()=>sign(d)})}
+  for(const p of props)it.push({z:p.k==='puddle'?-99:p.x+p.y,f:()=>propDraw(p)});
+  if(walk&&walk.t>=0)for(let i=0;i<7;i++){const t=walk.t*1.35-i*.05,x=-1.62+t*3.24;if(t>-.05&&t<1.05)it.push({z:x*0+.01+i*.001+.9,f:()=>{const q=P(x+.45,-x+.45);if(i===0)duck(g,q[0],q[1],C*1.1,1,{pl:PLUM[1],b:null,v:1,ph:0,st:0,hat:'scarf'});else duck(g,q[0]-C*.12,q[1]-Math.abs(calm?0:Math.sin(time*8+i))*C*.05,C*.5,1,{pl:PLUM[0],b:null,v:1,ph:i,st:0,hat:''})}})}
+  it.sort((a,b)=>a.z-b.z).forEach(o=>o.f());
+  if(balloon>0){const t=1-balloon/14,x=-60+t*(W+120),y=H*.3+Math.sin(t*9)*12;ell(g,x+14,H*.62,C*.3,C*.12,'#2f274326');g.strokeStyle='#fff4e0';g.lineWidth=1.5;g.beginPath();g.moveTo(x,y+C*.5);g.quadraticCurveTo(x+6,y+C,x-3,y+C*1.5);g.stroke();ell(g,x,y,C*.42,C*.52,'#c8323c');ell(g,x-C*.13,y-C*.17,C*.1,C*.15,'#e8848b')}
+  if(rain>0){g.strokeStyle='#d8f0f2';g.lineWidth=1.3;g.globalAlpha=.55*Math.min(1,rain,(16-rain));g.beginPath();for(let i=0;i<60;i++){const x=(i*97.3)%W,y=((i*53.7)+(calm?0:time*260))%H;g.moveTo(x,y);g.lineTo(x-3,y+12)}g.stroke();g.globalAlpha=1}
+  const used=[];g.font='700 14px Overpass,Arial';for(let d=0;d<4;d++)if(beyond[d]>0){const t='+'+beyond[d]+' ще',w=g.measureText(t).width+16,x=d===0||d===3?8:W-w-8,y=d<2?CY-W*.5*K-(W<500?46:20):CY+W*.5*K-(W<500?0:20),Y=Math.max(8,Math.min(H-32,y));g.fillStyle='#2f2743';g.fillRect(x,Y,w,24);g.fillStyle='#fff4e0';g.fillText(t,x+8,Y+17);used.push([x,Y,w,24])}
+  cars.filter(c=>c.st>0&&c.say).sort((a,b)=>a.st-b.st).slice(-9).forEach(c=>used.length<(W<500?3:5)&&bubble(c,used));
+}
+
+/* ---------- input ---------- */
+cv.addEventListener('click',e=>{const r=cv.getBoundingClientRect(),a=(e.clientX-r.left-CX)/C,b=(e.clientY-r.top-CY)/(C*K),x=(a+b)/2,y=(b-a)/2;if(Math.abs(x)<1.1&&Math.abs(y)<1.1)return whistle();tap(Math.abs(x)>Math.abs(y)?(x<0?0:2):(y<0?1:3))});
+for(let d=0;d<4;d++)$('p'+d).onclick=()=>tap(d);
+$('whistle').onclick=whistle;$('mute').onclick=()=>sound(!snd);$('memo').onclick=()=>{if(innerWidth<860){$('memo').className='off'}};
+$('begin').onclick=()=>{$('intro').hidden=true;sound(true);reset();run=true};
+$('again').onclick=()=>{$('end').hidden=true;reset();run=true};
+addEventListener('keydown',e=>{if(!run||e.repeat)return;const i='1234'.indexOf(e.key);if(i>=0&&e.key)tap([0,1,3,2][i]);if(e.key==='w')whistle()});
+let last=0;function frame(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;if(!document.hidden&&!window.__fast){step(dt);draw()}requestAnimationFrame(frame)}
+const ro=new ResizeObserver(size);ro.observe($('stage'));
+reset();say('Доброго ранку. Ви слухаєте «Ставок FM». Рух є.');size();document.fonts&&document.fonts.ready.then(draw);requestAnimationFrame(frame);
+window.__duck={step,draw,tap,whistle,act,get s(){return{T,run,over,result,passed,turns,signals,whistles,waiting:waiting(),sig,cars,evSeen,log,props,walk,beyond,stopTime}},clearW(){wcool=0},ev(i){EV[i][1]()}};
+}
+</script>
+</body>
+</html>

@@ -93,7 +93,7 @@ const $=i=>document.getElementById(i),KEY='style-menu-saved';
 const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1.500A4 4 0 0 1 20 9c0 6-8 11-8 11z"/></svg>';
 // what the reader sees for the English words of styles.json; the page in Ukrainian (tools/twins.mjs) needs its own
 const SHOW={"Video": "Відео", "Slides": "Слайди", "Video and slides": "Відео та слайди", "Reel cover": "Обкладинка рілса", "Carousel cover": "Обкладинка каруселі", "Slide design": "Дизайн слайдів", "Cut-paper & 3D": "Вирізаний папір і 3D", "Light & glass": "Світло й скло", "Print / paper": "Друк / папір", "Painterly": "Живопис", "Graphic / diagram": "Графіка / схема", "Pixel / retro": "Пікселі / ретро", "Collage / documentary": "Колаж / документалістика", "Print / texture": "Друк / фактура", "Film & archive": "Плівка й архів", "Motion graphics": "Рухома графіка", "Motion / transitions": "Рух / переходи", "Papercraft / miniature": "Паперові моделі / мініатюра", "Texture & background": "Фактура й тло", "Textile & thread": "Тканина й нитка"},name=t=>SHOW[t]||t;
-const FILTERS=[['all','Усі'],['video','Відео'],['slides','Слайди'],['cover','Обкладинки'],['saved','My list']];
+const FILTERS=[['all','Усі'],['video','Відео'],['slides','Слайди'],['cover','Обкладинки'],['saved','Мій список']];
 let styles=[],kind='all',words='',saved=new Set();
 try{saved=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){}
 
@@ -107,7 +107,7 @@ function heart(s){
 }
 function paint(){
   for(const v of document.querySelectorAll('.vote')){const on=saved.has(v.dataset.id),b=v.firstChild;b.setAttribute('aria-pressed',String(on));b.lastChild.textContent=on?'У моєму списку':'Зберегти'}
-  for(const b of $('chips').children){b.setAttribute('aria-pressed',String(b.dataset.v===kind));if(b.dataset.v==='saved')b.textContent='My list '+saved.size}
+  for(const b of $('chips').children){b.setAttribute('aria-pressed',String(b.dataset.v===kind));if(b.dataset.v==='saved')b.textContent='Мій список '+saved.size}
 }
 function details(s){
   const box=$('dc'),w=el('div','in'),h=el('h2','',s.name);box.replaceChildren();h.id='dn';

@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,indexifembedded">
+<link rel="canonical" href="https://eku279.github.io/silly/escape-the-unlocked-room/uk/">
+<title>Втеча з незамкненої кімнати</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;700&family=Yeseva+One&display=swap">
+<style>
+:root{color-scheme:dark;--wall:#b9412f;--deep:#2a0f17;--mid:#47202a;--ink:#ffece1;--soft:#e3b9ab;--sky:#a5e0f7;--dark:#1b0a10;--brass:#e0ab4b;--paper:#fff6ea}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--deep);color:var(--ink);font:16px/1.45 "Golos Text",system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+button{font:600 16px/1.2 "Golos Text",system-ui,sans-serif;color:var(--ink);background:var(--mid);border:0;border-radius:10px;min-height:46px;padding:8px 12px;cursor:pointer;touch-action:manipulation}
+button:hover{background:#5a2b37}
+button.go{background:var(--sky);color:var(--dark)}
+button.go:hover{background:#c4ecfb}
+:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+#app{height:100%;height:100dvh;display:flex;flex-direction:column}
+#stage{flex:1 1 0;position:relative;overflow:hidden;background:var(--wall)}
+#stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:block}
+#bar{position:absolute;z-index:2;top:8px;right:10px;display:flex;gap:8px}
+#bar button{min-height:44px;background:var(--deep);font-size:14px}
+#panel{flex:none;min-height:clamp(268px,43dvh,350px);max-height:62dvh;padding:12px 16px max(14px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:10px;overflow-y:auto;background:var(--deep)}
+#panel.big{max-height:66dvh}
+#hud{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+#hud b{color:var(--ink);font-weight:600}
+#say{flex:1 0 auto;margin:0;font-size:17px;line-height:1.42;max-width:62ch}
+#say .rest{opacity:0}
+#title{font-size:clamp(30px,8.4vw,42px)}
+#lede{color:var(--soft);margin:0}
+#acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#acts button:only-child,#acts button.wide{grid-column:1/-1}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0}
+.stats div{background:var(--mid);border-radius:10px;padding:8px 10px}
+.stats dt{font-size:13px;color:var(--soft);line-height:1.2}.stats dd{margin:2px 0 0;font:400 22px/1.1 "Yeseva One",Georgia,serif}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+[hidden]{display:none!important}
+.hot{cursor:pointer;outline:none}
+.hot:focus-visible .hit{stroke:var(--sky);stroke-width:3}
+.hit{fill:transparent}
+.dot{fill:#fff3d6;animation:pulse 2.4s ease-in-out infinite}
+.seen .dot{display:none}
+@keyframes pulse{50%{opacity:.25}}
+#me,#ger,#nar,#rug{transition:transform .75s cubic-bezier(.4,0,.3,1),opacity .4s}
+#me.walk #body{animation:bob .25s ease-in-out 3}
+@keyframes bob{50%{transform:translateY(-4px)}}
+.pop{animation:pop .45s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{from{transform:translateY(-40px);opacity:0}}
+.shake{animation:shake .3s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+#brows g{transition:transform .4s;transform-box:fill-box;transform-origin:center}
+dialog{border:0;padding:0;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);background:var(--paper);color:var(--dark);border-radius:14px;overflow-y:auto}
+dialog::backdrop{background:rgba(20,6,11,.72)}
+.sheet{padding:18px 16px 16px;display:grid;gap:12px}
+.sheet h2{font-size:26px}.sheet p{margin:0}
+.sheet button{background:#f0d9c8;color:var(--dark)}.sheet button:hover{background:#e6c8b3}
+.sheet button.go{background:var(--deep);color:var(--ink)}
+.sheet svg{width:100%;height:auto;display:block}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#code{font:400 34px/1 "Yeseva One",Georgia,serif;letter-spacing:.3em;text-indent:.3em;text-align:center;background:var(--dark);color:var(--sky);border-radius:10px;padding:14px;margin:0}
+.locks{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.locks button{display:grid;grid-template-columns:46px 1fr;align-items:center;gap:8px;text-align:left;font-size:14px;padding:6px 8px;min-height:60px}
+.locks button[aria-pressed=true]{background:#cfe9c9}
+.locks svg{width:46px;height:46px}
+ol.ends{margin:0;padding:0;list-style:none;display:grid;gap:2px}
+.ends li{padding:9px 0;border-top:1px solid #e3c9b7}
+.ends b{display:block;font:400 18px/1.2 "Yeseva One",Georgia,serif}
+.ends span{font-size:14px;color:#6b4a44}
+.ends .yes{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.ends .no b{color:#8c6a62}
+.bar{display:grid;grid-template-columns:92px 1fr auto;gap:8px;align-items:center;font-size:14px}
+.bar i{height:16px;background:#b9412f;border-radius:3px;min-width:2px}
+@media(min-width:900px){#app{flex-direction:row}#panel,#panel.big{width:420px;height:100%;max-height:none;padding:32px 28px;gap:18px;order:2;justify-content:center}#say{flex:none;font-size:20px;min-height:9.5em}#title{font-size:46px}#bar{top:16px;right:16px}#hud{font-size:14px}.big #say{min-height:0}}
+@media(max-width:899px){.ended #bar{top:auto;bottom:8px}.ended #bend{display:none}}
+@media(max-height:620px) and (max-width:899px){#panel{min-height:248px}#say{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app">
+<section id="stage" aria-label="Кімната">
+<svg viewBox="0 0 400 420" preserveAspectRatio="xMidYMid meet" id="room">
+<defs>
+<linearGradient id="gsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fcdf0"/><stop offset="1" stop-color="#e6f8ff"/></linearGradient>
+<linearGradient id="gray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".75"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient>
+<linearGradient id="gbr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd98a"/><stop offset="1" stop-color="#b87c26"/></linearGradient>
+<pattern id="pat" width="40" height="48" patternUnits="userSpaceOnUse"><path d="M20 6c7 7 7 13 0 20c-7-7-7-13 0-20zM20 26v9M12 30q8 0 8 8q0-8 8-8M0 30c4 4 4 8 0 12M40 30c-4 4-4 8 0 12" fill="none" stroke="#a23325" stroke-width="2.4"/></pattern>
+<pattern id="wood" width="120" height="26" patternUnits="userSpaceOnUse"><rect width="120" height="26" fill="#6d3530"/><path d="M0 0H120M40 0V13M0 13H120M95 13V26" stroke="#53252a" stroke-width="2"/></pattern>
+<clipPath id="cdoor"><path d="M268 112H362V300H268z"/></clipPath>
+<clipPath id="cwin"><path d="M22 72H84V148H22z"/></clipPath>
+<g id="lk"><path d="M-6 0v-7a6 6 0 0 1 12 0v7" fill="none" stroke="#d8d2cc" stroke-width="3.4"/><rect x="-10" y="-1" width="20" height="17" rx="3" fill="url(#gbr)"/><path d="M3-1h7v14a3 3 0 0 1-3 3h-4z" fill="#8a5a17" opacity=".45"/><circle cy="6" r="2.4" fill="#2a0f17"/><path d="M-1 6h2v6h-2z" fill="#2a0f17"/></g>
+</defs>
+<!-- shell -->
+<rect x="-900" y="-900" width="2200" height="1200" fill="#b9412f"/><rect x="-900" y="-900" width="2200" height="1120" fill="url(#pat)"/>
+<rect x="-900" y="214" width="2200" height="86" fill="#8c2a2b"/><path d="M-900 214H1300" stroke="#d8644b" stroke-width="5"/>
+<path d="M-900 292H1300" stroke="#fff3e6" stroke-width="16"/><path d="M-900 299H1300" stroke="#d9bfae" stroke-width="3"/>
+<rect x="-900" y="300" width="2200" height="1200" fill="url(#wood)"/><rect x="-900" y="300" width="2200" height="14" fill="#2a0f17" opacity=".25"/>
+<!-- doorway -->
+<g class="hot" data-k="door" tabindex="0" role="button" aria-label="Відчинені двері">
+<rect x="258" y="102" width="114" height="198" fill="#fff3e6"/>
+<g clip-path="url(#cdoor)"><rect x="260" y="100" width="110" height="205" fill="url(#gsky)"/><circle cx="340" cy="142" r="15" fill="#fff2b3"/>
+<path d="M270 160q8-11 17-3q9-6 13 5h-33z" fill="#fff"/>
+<path d="M255 238q35-36 62-14q24-18 56 6v80h-120z" fill="#8fc78a"/><path d="M255 262q45-26 115-6v60h-115z" fill="#5fa95a"/>
+<path d="M303 305q-6-24 10-34q12-8 4-24l5 0q9 17-3 28q-10 10 6 30z" fill="#f3dfb0"/>
+<path d="M280 262v-20" stroke="#6b4630" stroke-width="4"/><circle cx="280" cy="232" r="14" fill="#3f8a48"/><circle cx="275" cy="227" r="7" fill="#64ab5c"/>
+<g fill="#fff"><circle cx="345" cy="280" r="2.5"/><circle cx="352" cy="288" r="2.5"/><circle cx="336" cy="292" r="2.5"/><circle cx="286" cy="286" r="2.5"/></g></g>
+<g id="leaf"><path d="M362 112L398 96V330L362 300z" fill="#2f6f8f"/><path d="M368 126l24-10v70l-24 2zM368 204l24-2v84l-24-14z" fill="#245a76"/><circle cx="391" cy="211" r="4.5" fill="url(#gbr)"/></g>
+<path d="M268 300H362L300 440H120z" fill="url(#gray)"/>
+<rect class="hit" x="258" y="60" width="140" height="244"/><circle class="dot" cx="315" cy="205" r="6"/>
+</g>
+<g id="shut" hidden><rect x="268" y="112" width="94" height="188" fill="#2f6f8f"/><path d="M280 124h70v70h-70zM280 208h70v80h-70z" fill="#245a76"/><circle cx="278" cy="202" r="5" fill="url(#gbr)"/></g>
+<g id="sign"><rect x="262" y="66" width="106" height="28" rx="4" fill="#fff6ea"/><text id="signt" x="315" y="86" text-anchor="middle" font-family="Golos Text,system-ui,sans-serif" font-weight="600" font-size="15" fill="#1b0a10">ВИХІД</text></g>
+<g id="notes" hidden font-family="Golos Text,sans-serif" font-size="8.500" font-weight="600" text-anchor="middle"><g transform="translate(378 148) rotate(9)"><rect x="-17" y="-13" width="34" height="26" fill="#ffe27a"/><text y="3" fill="#1b0a10">прошу</text></g><g transform="translate(380 252) rotate(-6)"><rect x="-17" y="-13" width="34" height="26" fill="#ffe27a"/><text y="3" fill="#1b0a10">прошу?</text></g><g transform="translate(300 106) rotate(-5)"><rect x="-17" y="-13" width="34" height="26" fill="#ffe27a"/><text y="3" fill="#1b0a10">прошу</text></g></g>
+<!-- window -->
+<g class="hot" data-k="window" tabindex="0" role="button" aria-label="Вікно">
+<rect x="15" y="64" width="76" height="92" fill="#fff3e6"/><g clip-path="url(#cwin)"><rect x="20" y="70" width="70" height="80" fill="url(#gsky)"/><path d="M15 130q30-22 75-6v30h-75z" fill="#5fa95a"/></g>
+<path id="sash" d="M53 72V148M22 110H84" stroke="#fff3e6" stroke-width="5"/>
+<path d="M6 58q18 50-2 106h20q14-60 6-106zM100 58q-18 50 2 106h-18q-14-60-6-106z" fill="#e8a13c"/><path d="M18 58q12 50 2 106h4q14-60 6-106zM78 58q-8 46 6 106h5q-14-60-3-106z" fill="#b87422"/><path d="M2 58H104" stroke="#5a2a12" stroke-width="5" stroke-linecap="round"/>
+<rect class="hit" x="4" y="54" width="98" height="114"/><circle class="dot" cx="53" cy="110" r="5"/></g>
+<!-- painting -->
+<g class="hot" data-k="painting" tabindex="0" role="button" aria-label="Картина">
+<rect x="112" y="64" width="60" height="56" fill="#2a0f17" opacity=".3" transform="translate(4 5)"/><rect x="112" y="64" width="60" height="56" fill="url(#gbr)"/><rect x="119" y="71" width="46" height="42" fill="#cfe3e2"/>
+<path d="M119 98h46v15h-46z" fill="#5b8d9d"/><path d="M128 100q12-9 26 0q-4 8-13 8t-13-8zM150 101q6-6 2-14q-2-6-7-3l-3 2 5 1q3 6-1 13z" fill="#fff"/>
+<rect class="hit" x="108" y="58" width="68" height="68"/><circle class="dot" cx="142" cy="80" r="5"/></g>
+<!-- map -->
+<g class="hot" data-k="map" tabindex="0" role="button" aria-label="Мапа"><path d="M112 140l20 4 20-4 20 4v52l-20-4-20 4-20-4z" fill="#f6e2bd"/><path d="M132 144v52M152 140v52" stroke="#d3b27c" stroke-width="1.5"/><path d="M118 184l10-12 14 6 16-18" fill="none" stroke="#b9412f" stroke-width="2.5" stroke-dasharray="4 3"/><path d="M156 154l8 8m0-8l-8 8" stroke="#b9412f" stroke-width="3"/>
+<rect class="hit" x="108" y="134" width="68" height="66"/><circle class="dot" cx="124" cy="157" r="5"/></g>
+<!-- clock -->
+<g class="hot" data-k="clock" tabindex="0" role="button" aria-label="Годинник зі зворотним відліком"><rect x="184" y="56" width="66" height="34" rx="5" fill="#1b0a10"/><rect x="188" y="60" width="58" height="26" rx="3" fill="#33141d"/><text id="ck" x="217" y="80" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-weight="700" font-size="17" fill="#ffb199">60:00</text><rect class="hit" x="180" y="50" width="74" height="46"/></g>
+<!-- bracket + narrator -->
+<path d="M206 118h22v46h-22z" fill="#5a2a12"/><circle cx="217" cy="126" r="3" fill="#e0ab4b"/><circle cx="217" cy="157" r="3" fill="#e0ab4b"/>
+<!-- desk -->
+<g class="hot" data-k="desk" tabindex="0" role="button" aria-label="Стіл, на ньому ключ"><path d="M104 246h76v54h-9v-32h-58v32h-9z" fill="#4a2018"/><rect x="98" y="238" width="88" height="10" rx="2" fill="#8a4a2c"/><rect x="124" y="250" width="36" height="14" fill="#6a3322"/><circle cx="142" cy="257" r="2.5" fill="#e0ab4b"/>
+<g fill="none" stroke="#ffd98a" stroke-width="3.6"><circle cx="130" cy="229" r="6"/><path d="M136 229h20M150 229v6M155 229v5"/></g>
+<rect class="hit" x="96" y="212" width="92" height="90"/><circle class="dot" cx="170" cy="226" r="5"/></g>
+<!-- safe -->
+<g class="hot" data-k="safe" tabindex="0" role="button" aria-label="Сейф"><rect x="20" y="230" width="66" height="66" rx="5" fill="#3b4a55"/><rect x="26" y="236" width="54" height="54" rx="3" fill="#53656f"/><rect x="26" y="236" width="54" height="8" fill="#6d818c"/><circle cx="46" cy="266" r="11" fill="#2b363e"/><path d="M46 258v16M38 266h16" stroke="#c9d6dc" stroke-width="3"/><path d="M62 248h15v20h-15z" fill="#ffe27a"/><path d="M65 253h9M65 257h9M65 261h6" stroke="#1b0a10" stroke-width="1.4"/><path d="M26 296h8v6h-8zM72 296h8v6h-8z" fill="#2b363e"/>
+<rect class="hit" x="16" y="222" width="74" height="82"/><circle class="dot" cx="34" cy="250" r="5"/></g>
+<!-- fern -->
+<g class="hot" data-k="fern" tabindex="0" role="button" aria-label="Папороть"><g fill="none" stroke="#3f8a48" stroke-width="6" stroke-linecap="round"><path d="M214 272q-2-34-20-40M214 272q2-40 22-42M214 272q-8-20-26-18M214 272q8-22 28-16M214 272V222"/></g><g fill="none" stroke="#7cc06f" stroke-width="2.4" stroke-linecap="round"><path d="M213 270q-3-32-18-37M215 270q3-36 20-39M214 270V225"/></g><path d="M198 270h32l-5 30h-22z" fill="#e8a13c"/><path d="M218 270h12l-5 30h-9z" fill="#b87422"/><rect x="195" y="266" width="38" height="8" rx="2" fill="#f3bb62"/>
+<rect class="hit" x="190" y="216" width="50" height="88"/><circle class="dot" cx="214" cy="246" r="5"/></g>
+<!-- chair -->
+<g class="hot" data-k="chair" tabindex="0" role="button" aria-label="Крісло"><ellipse cx="58" cy="402" rx="50" ry="9" fill="#2a0f17" opacity=".4"/><path d="M22 322q0-14 14-14h42q14 0 14 14v44h-70z" fill="#1f6473"/><path d="M12 346q0-10 10-10t10 10v46h-20zM84 346q0-10 10-10t10 10v46h-20z" fill="#2f8597"/><path d="M30 358h56v34h-56z" fill="#276f80"/><rect x="28" y="352" width="60" height="16" rx="7" fill="#49a3b4"/><path d="M18 392h6v10h-6zM92 392h6v10h-6z" fill="#2a0f17"/><path d="M96 362l12 6-4 12-10-5z" fill="#fff6ea"/>
+<rect class="hit" x="8" y="306" width="104" height="100"/><circle class="dot" cx="58" cy="332" r="5"/></g>
+<!-- props added by the narrator -->
+<g id="rug" hidden class="hot" data-k="rug" tabindex="0" role="button" aria-label="Килим"><path d="M242 322H352L372 382H212z" fill="#5b2a86"/><path d="M249 328H346L360 375H226z" fill="none" stroke="#f3bb62" stroke-width="4"/><path d="M296 334l24 17-26 18-26-18z" fill="#f3bb62"/><path d="M296 342l13 9-14 9-14-9z" fill="#b9412f"/><path d="M212 382h160v7h-160z" fill="none"/><path d="M214 383v6M224 383v6M234 383v6M244 383v6M254 383v6M264 383v6M274 383v6M284 383v6M294 383v6M304 383v6M314 383v6M324 383v6M334 383v6M344 383v6M354 383v6M364 383v6" stroke="#f6e2bd" stroke-width="2"/><rect class="hit" x="212" y="318" width="162" height="72"/></g>
+<g id="lock1" hidden><path d="M252-900V194" stroke="#f6e2bd" stroke-width="2"/><use href="#lk" transform="translate(252 206) scale(1.35)"/></g>
+<g id="lock7" hidden><use href="#lk" x="0" y="0" transform="translate(252 240)"/><use href="#lk" transform="translate(214 282)"/><use href="#lk" transform="translate(26 372)"/><use href="#lk" transform="translate(142 124)"/><use href="#lk" transform="translate(53 158)"/><use href="#lk" transform="translate(378 402)"/><path d="M106 62q5-10 0-20" stroke="#f6e2bd" stroke-width="1.6" fill="none"/><ellipse cx="106" cy="25" rx="15" ry="18" fill="#a5e0f7"/><ellipse cx="101" cy="19" rx="4" ry="6" fill="#fff" opacity=".7"/><use href="#lk" transform="translate(106 72)"/></g>
+<g id="ger" hidden class="hot" data-k="ger" tabindex="0" role="button" aria-label="Джеральд, Хранитель Порога"><g id="gerb"><path d="M315 250v52" stroke="#c99a5b" stroke-width="6"/><path d="M288 256q-20 28-14 52h82q6-24-14-52z" fill="#5b2a86"/><path d="M315 256v52h-41q-6-24 14-52z" fill="#7440a5"/><path d="M296 312q19 10 38 0l4 14h-46z" fill="#e8c67d"/><rect x="280" y="196" width="70" height="60" fill="#d2a06a"/><path d="M336 196h14v60h-14z" fill="#a97842"/><path d="M280 196l-12-13h70l12 13z" fill="#e5bb86"/><path d="M311 183v24" stroke="#f6e2bd" stroke-width="7" opacity=".7"/><g stroke="#1b0a10" stroke-width="4" stroke-linecap="round" fill="none"><path id="gbrow" d="M288 210l14 7M342 210l-14 7"/></g><circle cx="297" cy="223" r="4" fill="#1b0a10"/><circle cx="332" cy="223" r="4" fill="#1b0a10"/><path id="gmouth" d="M290 238h50l-5 10-5-10-5 10-5-10-5 10-5-10-5 10-5-10-5 10z" fill="#fff" stroke="#1b0a10" stroke-width="1.5"/><path id="gsmile" d="M298 236q17 14 34 0" stroke="#1b0a10" stroke-width="3.5" fill="none" stroke-linecap="round" hidden/></g><rect class="hit" x="268" y="184" width="90" height="140"/></g>
+<!-- narrator -->
+<g id="nar" class="hot" data-k="nar" tabindex="0" role="button" aria-label="Оповідач, латунний гучномовець на стіні"><ellipse cx="221" cy="146" rx="31" ry="31" fill="#2a0f17" opacity=".3"/><circle cx="217" cy="141" r="31" fill="url(#gbr)"/><circle cx="217" cy="141" r="24" fill="#c98e35"/><path id="mouth" d="M203 151q14 10 28 0" stroke="#2a0f17" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="207" cy="137" r="6" fill="#fff6ea"/><circle cx="227" cy="137" r="6" fill="#fff6ea"/><circle id="e1" cx="207" cy="138" r="2.8" fill="#1b0a10"/><circle id="e2" cx="227" cy="138" r="2.8" fill="#1b0a10"/><g id="brows" stroke="#5a2a12" stroke-width="4" stroke-linecap="round"><g><path d="M200 126h13"/></g><g><path d="M221 126h13"/></g></g><g id="sweat" fill="#a5e0f7" hidden><path d="M243 118q7 9 0 13q-7-4 0-13zM190 122q6 8 0 11q-6-3 0-11z"/></g><rect class="hit" x="184" y="106" width="62" height="68"/></g>
+<!-- player -->
+<g id="me"><ellipse cx="0" cy="0" rx="24" ry="6" fill="#2a0f17" opacity=".45"/><g id="body"><path d="M-9-26v24M9-26v24" stroke="#2a3550" stroke-width="10" stroke-linecap="round"/><path d="M-13-1h9M5-1h9" stroke="#1b0a10" stroke-width="6" stroke-linecap="round"/><path d="M-19-68q0-10 11-10h16q11 0 11 10l5 46h-48z" fill="#f6c945"/><path d="M6-78h2q11 0 11 10l5 46h-14z" fill="#d49a1f"/><path d="M-18-64q-9 14-7 30M18-64q9 14 7 30" stroke="#f6c945" stroke-width="9" stroke-linecap="round" fill="none"/><circle cx="-25" cy="-31" r="5" fill="#e9b08c"/><circle cx="25" cy="-31" r="5" fill="#e9b08c"/><circle cx="0" cy="-92" r="15" fill="#e9b08c"/><path d="M-16-90q-2-20 16-20t16 20q-2 10-6 11h-20q-4-1-6-11z" fill="#4a2018"/><path d="M-10-78q10 7 20 0v6q-10 6-20 0z" fill="#fff6ea"/><g id="roll" hidden><rect x="-34" y="-56" width="68" height="15" rx="7" fill="#5b2a86"/><circle cx="30" cy="-48.500" r="7.500" fill="#f3bb62"/><circle cx="30" cy="-48.500" r="3" fill="#5b2a86"/></g></g></g>
+</svg>
+<div id="bar"><button id="bend">Фінали 0/9</button><button id="bsnd" aria-pressed="false">Звук увімкнено</button></div>
+</section>
+<section id="panel" aria-label="Оповідач">
+<div id="hud" hidden><span>Ключів у вас <b id="hk">0</b></span><span>Замків на дверях <b>0</b></span><span>Самовладання <b id="hc">100%</b></span></div>
+<h1 id="title">Втеча з незамкненої кімнати</h1>
+<p id="lede">Складність: екстремальна. Середній час проходження: чотири секунди. Адміністрація хотіла б обговорити цю цифру.</p>
+<p id="say" aria-hidden="true" hidden></p><div class="sr" id="live" aria-live="polite"></div>
+<div id="extra" hidden></div>
+<div id="acts"><button class="go wide" id="enter">Увійти до кімнати</button></div>
+</section>
+</main>
+<dialog id="dlg" aria-labelledby="dt"><div class="sheet" id="sheet"></div></dialog>
+<script>
+{
+const $=i=>document.getElementById(i),show=(i,on=true)=>{const e=$(i);on?e.removeAttribute('hidden'):e.setAttribute('hidden','')};
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,KEY='unlocked-room-1';
+const fresh=()=>({on:false,mode:'title',t0:0,wound:0,attempts:0,stage:0,keys:0,locks:0,praise:0,pos:0,v:{},f:{}});
+let said=0,S=fresh(),found={},mute=false,typing=0,idle=0;
+try{const d=JSON.parse(localStorage.getItem(KEY)||'{}');found=d.found||{};mute=!!d.mute}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({found,mute}))}catch(e){}};
+
+/* ---------- sound ---------- */
+let ac=null;
+const audio=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume().catch(()=>{})}catch(e){ac=null}};
+const tone=(f,t=0,d=.12,type='sine',v=.07,to)=>{if(mute||!ac)return;try{const o=ac.createOscillator(),g=ac.createGain(),a=ac.currentTime+t;o.type=type;o.frequency.setValueAtTime(f,a);if(to)o.frequency.exponentialRampToValueAtTime(to,a+d);g.gain.setValueAtTime(0.0001,a);g.gain.exponentialRampToValueAtTime(v,a+.012);g.gain.exponentialRampToValueAtTime(0.0001,a+d);o.connect(g).connect(ac.destination);o.start(a);o.stop(a+d+.03)}catch(e){}};
+const sfx={step(){[0,.22,.44].forEach((t,i)=>tone(i%2?95:110,t,.08,'triangle',.12))},key(){tone(1320,0,.09,'triangle');tone(1760,.08,.18,'triangle')},click(){tone(420,0,.04,'square',.04);tone(240,.07,.06,'square',.04)},thud(){tone(120,0,.25,'triangle',.16,55)},boss(){[98,98,98,78].forEach((f,i)=>tone(f,i*.17,i>2?.7:.13,'sawtooth',.05))},sad(){[330,311,294,262].forEach((f,i)=>tone(f,i*.26,i>2?.8:.22,'triangle',.08))},win(){[392,523,659,784].forEach((f,i)=>tone(f,i*.13,i>2?.6:.14,'triangle',.08))},no(){tone(180,0,.18,'square',.035);tone(140,.16,.25,'square',.035)},talk(){tone(170+Math.random()*50,0,.045,'triangle',.03)}};
+
+/* ---------- drawing ---------- */
+const POS=[[142,396,1],[186,384,.96],[208,376,.93],[222,370,.91],[230,366,.89],[238,362,.87],[248,358,.86]];
+const place=(x,y,s)=>{$('me').style.transform=`translate(${x}px,${y}px) scale(${s})`};
+const go=n=>{S.pos=n;S.sit=0;$('me').classList.remove('walk');void $('me').getBoundingClientRect();$('me').classList.add('walk');place(...POS[n]);sfx.step()};
+const SIGN=['ВИХІД','ВИХІД (НІ)','НЕ ВИХІД','КОМІРЧИНА','ПРОСТО СТІНА','ДРАКОНИ','ГАРАЗД, ВИХІД'];
+const COMP=[100,91,74,58,33,12,3];
+const pop=i=>{show(i);const e=$(i);if(i==='ger'){$('gerb').classList.add('pop')}else e.classList.add('pop')};
+function draw(){
+ const s=S.stage;$('signt').textContent=S.f.sign||SIGN[s];$('hk').textContent=S.keys;$('hc').textContent=COMP[s]+'%';
+ show('lock1',s>=1&&!!S.f.lock1);show('rug',!!S.f.rug);show('lock7',!!S.f.lock7);show('notes',s>=4&&!!S.f.guilt);show('ger',!!S.f.ger);show('sweat',s>=3);
+ show('gsmile',!!S.f.friend);show('gmouth',!S.f.friend);show('gbrow',!S.f.friend);
+ const b=$('brows').children,a=s<1?0:Math.min(26,6+s*4);b[0].style.transform=`rotate(${-a}deg)`;b[1].style.transform=`rotate(${a}deg)`;
+ $('mouth').setAttribute('d',s<1?'M203 151q14 10 28 0':s<3?'M204 154h26':s<6?'M203 157q14-10 28 0':'M206 154q11 6 22 0');
+ document.querySelectorAll('.hot').forEach(h=>h.classList.toggle('seen',!!S.v[h.dataset.k]||S.mode==='title'||S.mode==='end'));
+}
+const clock=()=>{let r=3600;if(S.on)r=Math.max(0,3600-Math.floor((Date.now()-S.t0)/1000)-S.wound*1200);$('ck').textContent=String(Math.floor(r/60)).padStart(2,'0')+':'+String(r%60).padStart(2,'0')};
+setInterval(()=>{if(S.on&&S.mode!=='end')clock();if(S.mode==='room'&&!$('dlg').open&&++idle===30){idle=0;say(next('idle',IDLE),roomActs())}},1000);
+
+/* ---------- talking ---------- */
+function say(t,acts){
+ said=Date.now(); clearInterval(typing);const p=$('say');$('live').textContent=t;show('say');
+ if(calm)p.textContent=t;else{const a=document.createElement('span'),b=document.createElement('span');b.className='rest';p.replaceChildren(a,b);let n=0;b.textContent=t;
+  typing=setInterval(()=>{n+=2;a.textContent=t.slice(0,n);b.textContent=t.slice(n);if(n%6===0&&/\w/.test(t[n]||''))sfx.talk();if(n>=t.length)clearInterval(typing)},24)}
+ $('acts').replaceChildren(...acts.map(([l,f,c],i)=>{const b=document.createElement('button');b.textContent=l;if(c||i===0&&acts.length<2)b.classList.add('go');if(acts.length%2&&i===0)b.classList.add('wide');b.onclick=()=>{idle=0;f()};return b}));
+ $('panel').scrollTop=0;draw();
+}
+$('say').onclick=()=>{clearInterval(typing);$('say').textContent=$('live').textContent};
+const next=(k,a)=>{const n=S.v['_'+k]||0;S.v['_'+k]=n+1;return a[n%a.length]};
+const visit=k=>S.v[k]=(S.v[k]||0)+1;
+const keys=n=>{S.keys+=n;sfx.key()};
+const roomActs=()=>[['Підійти до дверей',attempt,1]];
+const room=t=>{S.mode='room';if(S.pos)go(0);say(t,roomActs())};
+const ask=(t,a)=>{S.mode='ask';say(t,a)};
+const stay=['Відступити',()=>room(next('ok',['Звісно. Не поспішайте. Час увесь ваш. Беріть увесь.','Добре. Повільно й ретельно. Саме так і тікають із кімнат.','Розумно. Не варто кидатися ні в що. Ні з чого теж.']))];
+
+const IDLE=['Нікуди спішити. Майже всього тут можна торкнутися. Дверей теж можна, але вони просили не чіпати.','Ви дуже добре стоїте. Кажу це як той, хто бачив, як люди стоять.','Якщо ви застрягли, пам’ятайте, що ви не застрягли. Тільки, прошу, пам’ятайте це не надто виразно.','Надворі чути пташку. Я говоритиму гучніше за неї. Ви вже бачили стіл?','Що ж, підказка: спробуйте сейф. Друга підказка: не повертайте праворуч.'];
+const BACK=['Дякую. Це дуже порядно з вашого боку. Ось ключ.','Ви повернулися. У мене була напоготові ціла промова, а тепер вона не потрібна. Ось два ключі.','Чудово. За цей час я дещо поліпшив біля дверей. Не йдіть дивитися.','Добре. Тримайте ключ. Тримайте кілька. Я купував їх на вагу.','Ви такі добрі до старої стіни. Прошу, насолоджуйтеся столом.','Він зрадіє, що ви повернулися. Я теж, звісно, але він новенький.','Ви не мусите лишатися заради мене. Хоча це, власне, все заради мене.'];
+const back=()=>{const n=S.stage<2?1:S.stage<3?2:3;keys(n);if(S.stage<6)S.stage++;S.mode='room';go(0);say(BACK[Math.min(S.stage-1,6)],roomActs())};
+const BK=['Повернутися',back];
+
+/* ---------- heading for the door ---------- */
+const intro=[
+()=>{ask('А. Ні. Вибачте, це двері. Головоломки по цей бік. Якщо підете далі, просто опинитеся надворі, і я все це ламінував дарма.',[['Іти далі',()=>end('direct'),1],['Повернутися, із ввічливості',back]])},
+()=>{S.f.lock1=1;pop('lock1');sfx.thud();ask('Стійте. Двері тепер замкнені. Оце замок. Він висить на мотузці зі стелі, поруч із дверима, але ми, гадаю, обоє розуміємо, що він означає.',[['Пройти повз замок',()=>past('Ви пройшли повз. Він досі гойдається. Замок старається як може.'),1],['Відімкнути замок',()=>{S.locks++;sfx.click();past('Клац. Відімкнено. Прекрасна робота. Більше нічого не змінилося, тож пропоную нам обом побути в цій миті якнайдовше.')}],BK])},
+()=>{S.f.rug=1;pop('rug');sfx.thud();rug('Обережно. Ви от-от ступите на килим. Він новий. Я вибрав його сам, із двох. Зазвичай на цьому місці щось кажуть.')},
+()=>{S.f.lock7=1;pop('lock7');sfx.click();ask('Ще сім замків. Тепер це найнадійніші двері в будівлі. Прошу лише не придивлятися, до чого ці замки причеплено.',[['Відімкнути всі сім',locks],['Пройти повз них',()=>past('Просто повз сім замків. Ви знаєте, скільки треба часу, щоб повісити замок на повітряну кульку? На кожну кульку є одна спроба.'),1],BK])},
+()=>{S.f.guilt=1;pop('notes');ask('Я не збирався цього показувати. Я підготував коротку презентацію про свої почуття. Там усього три слайди. На одному є діаграма.',[['Переглянути презентацію',slides],['Відмовитися від презентації',()=>past('Ні, нічого. Подивлюся потім, на самоті, як учора ввечері, коли засікав час.'),1],BK])},
+()=>{S.f.ger=1;pop('ger');sfx.boss();boss('Тоді ви не лишаєте мені вибору. Перед вами Джеральд, Хранитель Порога, останній зі свого роду. Не спирайтеся на нього. Клей ще не висох.')},
+()=>door(next('plea',['Гаразд. Більше ніяких хитрощів. Двері були відчинені, коли ви прийшли. Я підпер їх, щоб висохла фарба, а потім гордість не дозволила зізнатися. Можете йти.','Знову тут. Досі відчинено. Я перевіряв уночі.','Двері. Так. Я більше не вдаю, що це комірчина. Це мучило нас обох.','Ви весь час приходите до дверей і не користуєтеся ними. Знайоме відчуття. У мене так із садом.']))
+];
+function attempt(){S.attempts++;visit('door');S.mode='ask';go(Math.max(1,S.stage));intro[S.stage]()}
+function past(t){ask(t,[['Іти далі',()=>{S.stage++;S.attempts++;go(S.stage);intro[S.stage]()},1],BK])}
+const PRAISE=[['Який розкішний ворс',['Дякую. Ворсом я пишаюся найбільше. Я питав про ворс інших, а вони казали: «Який ворс?»','Правда ж? Я пилососю його лише в один бік. Другий бік для свят.']],['Це вовна?',['Здебільшого вовна. На етикетці так і написано: «здебільшого». Мені сподобалася така чесність, і я одразу його купив.','Ви знову спитали про вовну. Мені потрібна хвилинка. Хвилинка в мене є. Дякую.']],['Він об’єднує всю кімнату',['Саме так. До килима кімната трималася тільки на стінах.','Скажіть ще раз. Ні, не треба, бо вивітриться. Просто постійте. Ви це сказали.']]];
+function rug(t){const cs=PRAISE.map(([l,r])=>[l,()=>{S.praise++;sfx.key();if(S.praise===3){S.f.gift=1;rugd('Це третій комплімент. До трьох ще ніхто не доходив. Килим ваш. Якщо підете, а я до цього не підштовхую, заберіть його з собою.')}else rug(next('p'+l,r))}]);
+ ask(t,S.pos?[...cs,['Переступити',()=>past('Ви його переступили. Переступили. Як калюжу.'),1],BK]:[...cs,stay])}
+const rugd=t=>ask(t,S.pos?[['Іти далі',()=>{S.stage++;S.attempts++;go(S.stage);intro[S.stage]()},1],BK]:[stay]);
+let hp=9999;
+function boss(t){const at=S.pos>0;ask(t,[['Атакувати Джеральда',()=>{sfx.thud();const g=$('gerb');g.classList.remove('pop','shake');void g.getBoundingClientRect();g.classList.add('shake');
+  if(hp===9999){hp=9998;boss('Ви завдаєте 1 шкоди. У Джеральда лишилося 9998 здоров’я. Він не атакує. Він береже сили.')}
+  else if(hp===9998){hp=9994;boss('Критичний удар. 4 шкоди. Один кут у Джеральда розм’як. Він дивиться на мене. Я дивлюся на підлогу.')}
+  else{hp=0;S.f.beat=1;bossd('9994 шкоди. Скотч не витримав. Джеральда переможено. Він просить переказати, що не ображається і що гострих кутів між вами немає. На ньому є два.')}}],
+ ['Привітатися з Джеральдом',()=>{S.f.friend=1;sfx.win();bossd('З Джеральдом ще ніхто ніколи не вітався. Його не для цього робили. Він, здається, усміхається. Минуле обличчя намалював я, ручкою, а це вже він сам.')}],
+ [at?'Обійти його':'Дати йому спокій',()=>at?past('Ви обійшли фінального боса. Там був прохід. Там завжди був би прохід. Він коробка.'):room('Джеральд киває. Можливо, то протяг від дверей.'),1],...(at?[BK]:[])])}
+const bossd=t=>S.pos?past(t):ask(t,[stay]);
+function door(t){const a=[['Вийти',()=>end('long'),1]];
+ if(S.f.gift)a.push(['Піти з килимом',()=>end('carpet')]);
+ if(S.f.friend)a.push(['Піти з Джеральдом',()=>end('gerald')]);
+ if(S.f.outside)a.push(['Покликати з собою оповідача',()=>end('both')]);
+ if(S.f.grand)a.push(['Скористатися Великим ключем',()=>end('key')]);
+ a.push(['Повернутися',()=>{keys(3);room(next('b6',['Ви не мусите лишатися заради мене. Хоча це, власне, все заради мене.','Ви знову тут. Поставлю чайник. Чайника в мене немає. Поставлю ключ.','Що ж. Кімната у вашому розпорядженні. Вона завжди була. У тому й біда.']))}]);ask(t,a)}
+
+/* ---------- things in the room ---------- */
+const DO={
+door:attempt,
+desk(){const n=visit('desk'),L=[[1,'Ви знайшли ключ. Чудово. Він до чогось підходить. До чого, краще не казатиму, бо тоді зайде мова про замки і про те, скільки їх.'],[1,'Іще один ключ, просто під першим. Фахівці називають це глибиною.'],[3,'Ще три ключі. Один із них ложка. Прошу ставитися до неї як до ключа.'],[2,'Два ключі й записка: «Молодець». Почерк мій. Мене прикручено до стіни. Не думайте про це.'],[5,'П’ять ключів. Тепер у вас більше ключів, ніж дверей у цьому місті.'],[1,'Ключ від шухляди, у якій ви його знайшли. Шухляда була відчинена.'],[4,'Ще чотири. Я міг би так цілий день. Я хотів би так цілий день.']],l=L[(n-1)%L.length];keys(l[0]);room(l[1])},
+map(){visit('map');sfx.click();S.f.map=1;open(`<h2 id="dt">Мапа кімнати</h2><svg viewBox="0 0 320 210" role="img" aria-label="Мапа кімнати, двері підписано «не зважати»"><rect width="320" height="210" fill="#f6e2bd"/><path d="M20 20H300V76M300 134V190H20V20" fill="none" stroke="#1b0a10" stroke-width="6"/><path d="M106 118Q180 60 288 105" fill="none" stroke="#b9412f" stroke-width="4" stroke-dasharray="8 6"/><path d="M280 94l14 13-18 8" fill="none" stroke="#b9412f" stroke-width="4"/><circle cx="98" cy="122" r="9" fill="#2f6f8f"/><g font-family="Golos Text,sans-serif" font-size="14" font-weight="600" fill="#1b0a10"><text x="66" y="152">Ви тут</text><text x="146" y="62">Не сюди</text><text x="212" y="140">Двері (не зважати)</text><text x="34" y="46">Папороть</text><text x="34" y="180">Важливий куток</text></g></svg><p>Масштаб: один до одного. Решту складено за стіною.</p><button class="go" data-x>Скласти мапу</button>`,()=>room(next('map',['Тепер у вас є мапа. Треба було її обрізати. Тепер я це розумію.','Червона лінія історична. Вона показує, куди йшли попередні відвідувачі. Усі.','Так, знову мапа. Важливий куток важливий тим, що він найдалі від дверей.'])))},
+painting(){visit('painting');if(S.f.riddle)return room(next('pt',['Лебідь дивиться на вас. Відповідь він уже дав, додати йому нічого.','Оригінал. Я знаю, бо бачив, як я його малював. Рук у мене й тоді не було.','Якщо довго дивитися на лебедя, виявиться, що ви тут уже довго.']));
+ ask('На рамі вирізьблено загадку. «Маю дві завіси й одну ручку, і до ранку мене не причинять. Що я?» Думайте, скільки треба. Думайте довше.',[['Двері',()=>ans('Неправильно. Відповідь: лебідь. Цього разу я зарахую «двері», але, прошу, перестаньте на них дивитися.')],['Лебідь',()=>ans('Правильно. Лебідь. Ви не уявляєте, як довго я чекав, щоб хтось це сказав.')],['До ранку',()=>ans('До ранку. До рамки. Це краще за мою відповідь. Доведеться різьбити раму заново.')],['А я мушу?',()=>ans('Ні. Оце й страшно в цій кімнаті. Ви нічого не мусите.')]])},
+safe(){visit('safe');if(S.f.grand)return room(next('sf',['Сейф тепер порожній. Йому легше. Він усім про це розповідає.','Великий ключ у вас уже є. Він від дверей. Усвідомлюю, що підклав собі свиню.']));safe()},
+fern(){visit('fern');sfx.click();room(next('fern',['Це папороть. Вона нічого не знає. На цьому я б і зупинився.','Ви знову перевірили папороть. Вона й далі нічого не знає, але вже почувається винною.','Колись папороть отримала обласну премію. За що, не каже. Згадую про це, бо папороть вам, здається, подобається, а я хотів би, щоб ви лишилися.','Ви обшукали землю і знайшли землю. Додаю до ваших нотаток.','Я починаю підозрювати, що папороть таки щось знає. Раніше, без запитань, нам жилося краще.']))},
+clock(){visit('clock');sfx.click();ask(S.wound?'На годиннику через вас 20 хвилин. Мені звідси видно. Мені звідси видно все, крім годинника, та я однаково знаю.':'На втечу маєте шістдесят хвилин. Відвідувачам у середньому вистачає чотирьох секунд. Зробіть мені особисту ласку, використайте ще трохи.',[['Перевести на 20 хвилин уперед',()=>{S.wound++;sfx.no();clock();if(S.wound>=3)return end('time');room(S.wound===1?'Ви викинули 20 хвилин, на які я мав плани. Лишилося 40. Я збирався показати вам плінтус.':'Ще 20 пропало. Будь ласка, досить. Коли дійде до нуля, двері відчиняться автоматично, а я ще не придумав, як вони це зроблять.')}],stay])},
+window(){visit('window');ask(next('win',['Це вікно. Його зафарбовано зачиненим. Спершу його зафарбували відчиненим, а потім я зафарбував зачиненим. Поруч відчинені двері, а ви дивитеся на вікно. Я дуже зворушений.','Знову вікно. Воно за метр від землі й виходить у той самий сад, що й двері. Воно гірше з усіх боків.']),[['Вилізти через вікно',()=>end('window')],stay])},
+chair(){const n=visit('chair');S.mode='ask';sfx.thud();place(58,398,.9);S.pos=1;S.sit=1;
+ const t=['Ви сіли. Ви справді сіли. Це крісло я купив для того, хто залишиться. На ньому ще етикетка. Прошу, не почувайтеся зобов’язаними сидіти там до весни.','Досі сидите. Чудово. Мені вже нема чого сказати, бо друга сторінка ще нікому не знадобилася.','Дуже приємно, що ви тут. Щиро. Просто в мене о шостій справи. Я не кажу «йдіть». Я лише кажу, що є двері, і вони відчинені.'][Math.min(n-1,2)];
+ say(t,[[n<3?'Сидіти далі':'Однаково сидіти',()=>n<3?DO.chair():end('tenant'),1],['Встати',()=>room(n<3?'Стоїмо. Гаразд. Крісло ще з годину триматиме вашу форму. Я теж.':'О, ви йдете? Ні? Просто стоїте. Добре. Гаразд. Шосту можна посунути.')]])},
+rug(){visit('rug');rug(S.f.gift?'Ваш килим. Наш килим. Ні, ваш. Я тренуюся.':'Ви повернулися до килима. Я сподівався. Я весь час тримав на ньому світло.')},
+ger(){visit('ger');S.f.friend?room(next('gf',['Джеральд радий вас бачити. Він тренувався махати. Рук у нього немає, тож це здебільшого намір.','Джеральд питає, що то світиться надворі. Я сказав, що лампа.'])):S.f.beat?ask('Джеральда переможено. Він тримається. Здебільшого прямо.',[['Привітатися з Джеральдом',()=>{S.f.friend=1;sfx.win();bossd('Ви його перемогли, а потім привіталися. У нього ще ніколи не було суперника. Він у захваті. Погляньте на це намальоване личко.')}],stay]):boss('Джеральд, Хранитель Порога. 9999 здоров’я. Живе тут. Що таке поріг, не знає, а мені не стає духу сказати.')},
+nar(){visit('nar');sfx.talk();ask(next('nar',['Вітаю. Так, я оповідач. Плитку теж затирав я. Зазвичай до мене не звертаються. Звертаються до вулиці: ідуть туди.','Хочете поговорити? Я звільнив пообідній час. Він у мене майже завжди вільний.','Знову я. Це завжди я. Така в нас домовленість.']),[
+ ['Що там, надворі?',()=>{S.f.outside=1;room('Важко сказати. Мене прикручено до стіни. Кажуть, там погода. Мене ніколи не кликали, тож нагоди не було.')}],
+ ['Чому двері відчинені?',()=>room(next('why',['Які двері?','Вони заїдають. Якщо зачиню, заїсть. І тоді люди опиняться тут у пастці, а мені буде страшенно ніяково.']))],
+ ['А розв’язок є?',()=>room('Є офіційний розв’язок. У сейфі лежить Великий ключ. Великий ключ підходить до дверей. Що далі, я не бачив. Так далеко ніхто не заходив, і причину ви бачите.')],stay])}
+};
+function ans(t){S.f.riddle=1;sfx.win();S.keys++;room(t+' Тримайте ключ.')}
+
+/* ---------- dialogs ---------- */
+let onclose=null;
+function open(html,done){onclose=done||null;$('sheet').innerHTML=html;const d=$('dlg');if(!d.open){if(d.showModal)d.showModal();else d.setAttribute('open','')}d.scrollTop=0;d.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>shut())}
+function shut(){const d=$('dlg');if(d.close)d.close();else{d.removeAttribute('open');closed()}}
+function closed(){const f=onclose;onclose=null;idle=0;if(f)f()}
+$('dlg').addEventListener('close',closed);
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))shut()});
+
+function safe(){let c='',tries=0;
+ open(`<h2 id="dt">Сейф</h2><p>До нього приклеєно записку з поясненням коду:</p><p><b>1</b> скільки замків на дверях<br><b>2</b> скільки дверей відчинено<br><b>3</b> скільки людей вас тут тримає<br><b>4</b> скільки тут папоротей</p><p id="code" aria-live="polite">____</p><p id="smsg">Чотири цифри. Сейф слухає.</p><div class="pad" id="pad"></div><button data-x>Не чіпати сейфа</button>`,()=>room(next('sfx',['Ви не чіпаєте сейфа. Йому так краще. Мені навпаки.','Сейф тут, якщо буде треба. Як і все інше.'])));
+ $('pad').innerHTML=['1','2','3','4','5','6','7','8','9','Стерти','0','Підказка'].map(k=>`<button data-n="${k}">${k}</button>`).join('');
+ const upd=()=>$('code').textContent=c.padEnd(4,'_');
+ $('pad').onclick=e=>{const n=e.target.dataset.n;if(!n)return;
+  if(n==='Clear'){c='';upd();return}
+  if(n==='Hint'){$('smsg').textContent='На дверях немає замків, двері одні, і вони відчинені. Мені було дуже неприємно писати цю підказку.';return}
+  if(c.length>3)c='';c+=n;tone(500+n*40,0,.07,'square',.03);upd();if(c.length<4)return;
+  if(c==='0101'||++tries>2){sfx.win();S.f.grand=1;S.keys++;const kind=c!=='0101';onclose=()=>room('У вас Великий ключ. Він відмикає двері. Двері відчинені. Я щойно почув, що кажу. Може, гляньте ще раз на папороть.');
+   open(`<h2 id="dt">Великий ключ</h2><svg viewBox="0 0 320 130" aria-hidden="true"><rect width="320" height="130" rx="10" fill="#5b2a86"/><g fill="none" stroke="#ffd98a" stroke-width="12"><circle cx="86" cy="65" r="28"/><path d="M114 65H246M204 65v28M234 65v22"/></g><circle cx="86" cy="65" r="9" fill="#a5e0f7"/></svg><p>${kind?'Код був не той. Сейф вирішив бути добрим.':'0101. Правильний код. Жодного замка, одні відчинені двері, ніхто вас не тримає, одна папороть.'}</p><p>Усередині, на оксамитовій подушечці, лежить Великий ключ. На бирці написано: «Від дверей. Користуватися лише у випадку дверей».</p><button class="go" data-x>Узяти Великий ключ</button>`,onclose)}
+  else{sfx.no();$('smsg').textContent=tries===1?'Не зовсім. Сейф хотів би, щоб ви глянули на двері, коротко, а тоді більше ніколи.':'Теж не те. Сейф починає відчувати відповідальність.'}}
+}
+const I={chair:'<path d="M14 8v34M14 26h18v16" stroke="#1f6473" stroke-width="5" fill="none"/>',balloon:'<ellipse cx="22" cy="16" rx="11" ry="13" fill="#b9412f"/><path d="M22 29q3 6 0 14" stroke="#1b0a10" fill="none"/>',lock:'<use href="#lk" transform="translate(17 20)"/>',sand:'<path d="M6 30l17-20 17 20z" fill="#f3dfb0" stroke="#b87422" stroke-width="2"/><path d="M6 32h34" stroke="#5fa95a" stroke-width="4"/>',fern:'<path d="M22 32q-2-18-12-20M22 32q2-20 14-20M22 32V8" stroke="#3f8a48" stroke-width="4" fill="none"/><path d="M15 32h14l-2 10h-10z" fill="#e8a13c"/>',feel:'<path d="M23 38Q4 24 12 14q7-6 11 3q4-9 11-3q8 10-11 24z" fill="#b9412f"/>',none:'<circle cx="22" cy="24" r="15" fill="none" stroke="#8c6a62" stroke-width="2" stroke-dasharray="4 4"/>'};
+const SEVEN=[['chair','Ніжка стільця','Стілець вільний. Іти йому нікуди. Нам усім варто над цим подумати.'],['balloon','Повітряна кулька','Кулька дякує вам тим, що нічого не робить.'],['lock','Інший замок','Ви відімкнули замок від замка. Тепер замків два, і вони самотні.'],['sand','Бутерброд','Це був мій недоторканний бутерброд. Тепер його може взяти хто завгодно.'],['fern','Папороть','Папороть нікуди б не втекла. Я запанікував.'],['feel','Мої почуття','Цей мій. Ви були дуже обережні. Не допомогло.'],['none','Зовсім нічого','Відімкнено. Ви відімкнули зовсім нічого. Відчуття точнісінько ті самі.']];
+function locks(){let n=0;open(`<h2 id="dt">Сім замків</h2><p>Кожен надійно до чогось прикріплено.</p><div class="locks">${SEVEN.map((s,i)=>`<button data-i="${i}" aria-pressed="false"><svg viewBox="0 0 46 46" aria-hidden="true">${I[s[0]]}<use href="#lk" transform="translate(34 30) scale(.7)"/></svg><span>${s[1]}</span></button>`).join('')}</div><p id="lmsg" aria-live="polite">Торкніться замка, щоб відімкнути.</p><button id="ldone" data-x>Облишити замки</button>`,()=>past(n>6?'Усі сім відімкнено. Бездоганно. Двері повідомлено. Вони кажуть, що однаково були відчинені.':'Частину ви лишили замкненими. Бутерброд, якщо вам цікаво, у безпеці.'));
+ $('sheet').querySelector('.locks').onclick=e=>{const b=e.target.closest('button');if(!b||b.getAttribute('aria-pressed')==='true')return;b.setAttribute('aria-pressed','true');n++;S.locks++;sfx.click();$('lmsg').textContent=SEVEN[b.dataset.i][2];if(n>6){sfx.win();$('ldone').textContent='Готово. Усі сім.';$('ldone').className='go'}}}
+function slides(){const P=[`<h2 id="dt">Слайд 1: плінтус</h2><svg viewBox="0 0 320 120" aria-hidden="true"><rect width="320" height="120" fill="#b9412f"/><rect y="70" width="320" height="34" fill="#fff"/><rect y="104" width="320" height="16" fill="#6d3530"/><path d="M0 74h320" stroke="#d9bfae" stroke-width="3"/></svg><p>Я фарбував його двічі. Перший білий був забілий. Ніхто ніколи про це не згадував, тож я зробив його першим слайдом.</p>`,
+`<h2 id="dt">Слайд 2: відвідувачі, які залишилися</h2>${[['Понеділок',0,'0'],['Вівторок',0,'0'],['Середа',0,'0'],['Четвер',88,'1, міль'],['П’ятниця',0,'0']].map(r=>`<div class="bar"><span>${r[0]}</span><i style="width:${r[1]}%"></i><span>${r[2]}</span></div>`).join('')}<p>Як бачите, четвер був удалий. У п’ятницю міль полетіла.</p>`,
+`<h2 id="dt">Слайд 3: запитання</h2><p>Цей слайд для ваших запитань про мої почуття. Я відвів на них сорок хвилин.</p>`];
+ let i=0;onclose=null;const last=t=>{onclose=()=>past(t);shut()};
+ const pg=()=>{open(P[i]+(i<2?`<button class="go" id="nx">Наступний слайд</button>`:`<button id="q1">Дуже гарний плінтус</button><button id="q2">Хто запросив міль?</button><button id="q3">Запитань немає</button>`),()=>past('Ви пішли посеред презентації. Решту надішлю поштою. Вашої адреси я не маю. Думатиму у ваш бік.'));sfx.click();
+  if(i<2)$('nx').onclick=()=>{i++;pg()};else{$('q1').onclick=()=>last('Дякую. Тепер я кілька тижнів буду нестерпний. Ми зі стіною дуже зворушені, а один із нас несучий.');$('q2').onclick=()=>last('Ніхто. Вона просто залетіла, бо двері були відчинені. Бачу, до чого йдеться, і відкликаю слайд.');$('q3').onclick=()=>last('Запитань немає. Отже, у нас лишається тридцять дев’ять хвилин. Можемо в них посидіти.')}};pg()}
+
+/* ---------- endings ---------- */
+const E={
+direct:['Прямий підхід','Зробіть перше, що спало на думку.',()=>`Ви вийшли крізь відчинені двері. Витрачено часу: ${secs()}. Це повторює рекорд, який спільно належить усім. Ви вже ніколи не дізнаєтеся, за що папороть отримала премію.`],
+long:['Довга дорога назовні','Пройдіть крізь усе. А тоді все одно вийдіть.',()=>`Ви здолали замок на мотузці, килим, іще сім замків, презентацію та коробку, а тоді вийшли в двері, які були відчинені, коли ви зайшли. Оповідач записав це як перемогу обох сторін.`],
+carpet:['Килим теж іде','Скажіть підлозі щось приємне. Тричі.',()=>'Ви пішли з килимом під пахвою. Оповідач дивився вслід і сказав папороті, що йому в око потрапила порошинка. Порошинки не було. Килим був дуже чистий. Кімнату більше ніщо не об’єднує, і вона потроху розповзається.'],
+gerald:['Джеральд бачить сонце','Ніхто ще не вітався з фінальним босом.',()=>'Джеральд, Хранитель Порога, переступив його. Йому кажуть, що може піти дощ і що він картонний. Він каже, що обговорить це з дощем.'],
+both:['Ми обоє','Спитайте стіну, що вона знає про сад. А тоді спитайте ще раз біля дверей.',()=>'Два гвинти. Стільки років, а там два гвинти. Оповідач тепер на траві й описує її. Каже, що вона здебільшого зелена і що ніщо в ній не потребує ключа.'],
+key:['Нарешті замкнено','Розв’яжіть офіційну головоломку, правильно, біля дверей.',()=>'Ви вставили Великий ключ у відчинені двері, зачинили їх, щоб ключ повернувся, і замкнули. Тепер ви у справжній квест-кімнаті. Оповідач не тямить себе від щастя. Ключ заклинило, назад він не повертається. Оповідач каже, що це найкращий день у його житті.'],
+window:['Вікно, чомусь','Є вихід, гірший за цей.',()=>'Ви вилізли через вікно за два метри від відчинених дверей і подерли рукав. Оповідач каже, що кращої втечі зроду не бачив. Він замовляє для вікна раму. Рама в нього була.'],
+tenant:['Новий мешканець','Сядьте. Сидіть далі.',()=>'Ви залишилися. Тепер ви тут живете. Оповідач мріяв про це роками й з’ясував, що ви мугикаєте. У неділю він покладе біля дверей записку зі стрілкою на двері.'],
+time:['Час вийшов','Повірте годинникові на слово.',()=>'Годинник дійшов до нуля. Пролунав дзвінок. Як і обіцяно, двері автоматично розблокувалися й перейшли з відчиненого стану у відчинений. Утекти вам не вдалося. Можете йти.']
+};
+const secs=()=>{const s=Math.max(1,Math.round((Date.now()-S.t0)/1000));return s<60?s+(s>1?'  с':'  с'):Math.floor(s/60)+' хв '+s%60+' с'};
+const count=()=>Object.keys(E).filter(k=>found[k]).length;
+const badge=()=>$('bend').textContent=`Фінали ${count()}/9`;
+function end(k){
+ const isNew=!found[k];found[k]=1;save();badge();S.mode='end';clearInterval(typing);
+ const [t,,f]=E[k],txt=f();
+ const out=[300,296,.5];
+ if(k==='window')place(53,150,.62);else if(k==='tenant')place(58,398,.9);else if(k==='key'){place(...POS[6]);show('shut');show('leaf',false);S.f.guilt=0;S.f.sign='ТЕПЕР СТІНА'}else if(k==='time'){place(...POS[0]);$('ck').textContent='00:00'}else place(...out);
+ $('ger').style.transform=k==='tenant'?'':'translate(-175px,88px)';$('app').classList.add('ended');
+ if(k==='carpet'){S.f.rug=0;show('roll')}
+ if(k==='gerald')$('ger').style.transform='translate(172px,144px) scale(.5)';
+ if(k==='both')$('nar').style.transform='translate(216px,206px) scale(.5)';
+ k==='tenant'||k==='time'||k==='direct'?sfx.sad():sfx.win();
+ const all=count()===9&&isNew;
+ $('panel').classList.add('big');show('hud',false);show('title');$('title').textContent=t;show('lede');$('lede').textContent=`Фінал ${count()} з 9${isNew?', новий':', ви тут уже були'}`;
+ show('extra');$('extra').innerHTML=`<dl class="stats"><div><dt>Часу всередині</dt><dd>${secs().replace(/ seconds?/,' s')}</dd></div><div><dt>Ключів було</dt><dd>${S.keys}</dd></div><div><dt>Ключів було треба</dt><dd>0</dd></div></dl>`;
+ say(txt+(all?' Ви знайшли всі способи вийти з кімнати, яку ніколи не замикали. Оповідачеві більше нічого приховувати, і він питає, чи не потрібен вам ключ.':''),[['Повернутися туди',start,1],['Знайдені фінали',list]]);
+}
+function list(){open(`<h2 id="dt">Фіналів знайдено: ${count()} з 9</h2><ol class="ends">${Object.keys(E).map(k=>found[k]?`<li class="yes"><b>${E[k][0]}</b><span>Знайдено</span></li>`:`<li class="no"><b>Ще не знайдено</b><span>${E[k][1]}</span></li>`).join('')}</ol><button class="go" data-x>Закрити список</button>${count()?'<button id="wipe">Забути всі фінали</button>':''}`,onclose&&$('dlg').open?onclose:null);
+ if($('wipe'))$('wipe').onclick=()=>{if($('wipe').textContent!=='Tap again to forget'){$('wipe').textContent='Торкніться ще раз, щоб забути';return}found={};save();badge();list()}}
+
+/* ---------- start ---------- */
+const HI=['Вітаю. Ви в пастці, у кімнаті, з якої ще ніхто не втікав повільно. Огляньте все. Ключі, мапу, сейф. Якщо помітите двері, це нормально. Не зациклюйтеся.','Ви повернулися. Я нічого не змінив, крім складності: описав її по-іншому. Огляньте, прошу, кімнату, а не великий світлий прямокутник.','Вітаю, незнайомцю. Кажу «незнайомцю». Ви щойно тут були. Удаймо обоє. Стіл сьогодні дуже гарний.','О, відвідувачі. Двері за світлом декоративні. Світло декоративне. Вулиця декоративна. Почнемо зі столу?'];
+let runs=0;
+function look(){show('title',false);show('lede',false);show('extra',false);show('hud');show('shut',false);show('leaf');$('app').classList.remove('ended');show('roll',false);$('panel').classList.remove('big');$('ger').style.transform='';$('nar').style.transform='';['lock1','rug','lock7','notes'].forEach(i=>$(i).classList.remove('pop'))}
+function start(){audio();S=fresh();hp=9999;S.on=true;S.t0=Date.now();S.mode='room';look();place(...POS[0]);clock();say(HI[runs++%HI.length],roomActs());sfx.thud()}
+$('enter').onclick=start;$('bend').onclick=()=>{const m=S.mode;list();if(m==='room')idle=0};
+const snd=()=>{$('bsnd').textContent=mute?'Звук вимкнено':'Звук увімкнено';$('bsnd').setAttribute('aria-pressed',String(!mute))};
+$('bsnd').onclick=()=>{mute=!mute;audio();save();snd();sfx.key()};
+const tap=g=>{if(S.mode==='title')return $('enter').click();if(S.mode==='end')return;idle=0;const k=g.dataset.k;if(k!=='door'&&S.pos&&k!=='chair'){S.pos=0;go(0)}if(k==='door'&&S.pos&&!S.sit&&S.mode==='ask'){const b=$('acts').querySelector('.go');if(b&&Date.now()-said>900)b.click();return}DO[k]()};
+$('room').addEventListener('click',e=>{const g=e.target.closest('.hot');if(g)tap(g)});
+$('room').addEventListener('keydown',e=>{const g=e.target.closest('.hot');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();tap(g)}});
+const boot=d=>{badge();snd();place(...POS[0]);draw();if(d&&d.S&&d.S.on&&d.S.mode!=='end'){S=d.S;look();S.pos=0;S.mode='room';clock();say('Ви кліпнули, а кімнату довкола вас перебудували. Це та сама кімната. Двері, на жаль, теж ті самі.',roomActs())}};
+const hot=window.claude&&window.claude.hot;
+if(hot&&hot.snapshot)hot.snapshot(()=>({S}));
+if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
+}
+</script>
+</body>
+</html>

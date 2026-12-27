@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,indexifembedded">
+<link rel="canonical" href="https://eku279.github.io/silly/extreme-paint-drying/uk/">
+<title>Екстремальне висихання фарби</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Fira+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<style>
+:root{color-scheme:light;--tape:#1d5bd0;--deep:#123c93;--ink:#10172b;--white:#fff;--pale:#e6eefc;--hot:#ff4a2e;--hotd:#c92a10;--paint:#d8bf98;--paintink:#10172b}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--tape);color:var(--white);font:16px/1.4 Fira Sans,"Helvetica Neue",Arial,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2,h3,.c{font-family:"Sofia Sans Condensed","Arial Narrow",Arial,sans-serif;margin:0;line-height:1.02}
+button{font:600 17px/1.1 "Sofia Sans Condensed","Arial Narrow",Arial,sans-serif;color:var(--ink);background:var(--white);border:0;border-radius:6px;min-height:46px;padding:6px 8px;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+button:focus-visible,canvas:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+button:active{transform:translateY(2px)}
+[hidden]{display:none!important}
+#app{height:100%;display:grid;grid-template:"bug" auto "view" minmax(170px,1fr) "talk" auto "cmd" auto "tick" auto/minmax(0,1fr)}
+#bug{grid-area:bug;display:flex;align-items:stretch;background:var(--white);color:var(--ink);height:52px}
+#bug .sw{width:14px;background:var(--paint);flex:none}
+#bug .nm{flex:1;padding:6px 10px;overflow:hidden}
+#bug .nm b{display:block;font:700 19px/1.05 "Sofia Sans Condensed","Arial Narrow",Arial,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bug .nm span{font-size:13px;color:#46506b;white-space:nowrap}
+#dry{background:var(--ink);color:#fff;padding:7px 10px;font:700 21px/1 "Sofia Sans Condensed","Arial Narrow",Arial,sans-serif;font-variant-numeric:tabular-nums;text-align:right;flex:none;width:98px}
+#dry small,#clk small{display:block;font:500 13px/1.2 Fira Sans,Arial,sans-serif;opacity:.85}
+#clk{background:var(--hotd);color:#fff;padding:7px 8px;font:700 21px/1 "Sofia Sans Condensed","Arial Narrow",Arial,sans-serif;font-variant-numeric:tabular-nums;width:70px;text-align:center;flex:none}
+#bug button{background:var(--white);border-radius:0;width:44px;padding:0;flex:none;display:grid;place-items:center}
+#view{grid-area:view;position:relative;overflow:hidden;background:#0c2a69}
+canvas{display:block;width:100%;height:100%;touch-action:manipulation}
+#rep{position:absolute;left:10px;top:10px;background:var(--hotd);color:#fff;padding:5px 10px 6px;border-radius:4px;font:700 19px/1.1 "Sofia Sans Condensed","Arial Narrow",Arial,sans-serif;pointer-events:none}
+#rep small{display:block;font:500 13px/1.25 Fira Sans,Arial,sans-serif}
+#stat{position:absolute;left:10px;bottom:12px;width:min(330px,calc(100% - 20px));background:#fff;color:var(--ink);border-radius:6px;overflow:hidden;pointer-events:none;animation:up .35s ease-out}
+#stat h3{background:var(--ink);color:#fff;padding:7px 12px 8px;font-size:19px}
+#stat div{display:grid;grid-template-columns:auto 1fr auto;gap:2px 10px;padding:6px 12px;align-items:center;font-size:15px}
+#stat b{font:700 20px/1 "Sofia Sans Condensed","Arial Narrow",Arial,sans-serif}
+#stat i{grid-column:1/4;height:7px;border-radius:4px;background:#d4def2;overflow:hidden}
+#stat i u{display:block;height:100%;background:var(--hot)}
+#stat span{grid-column:1/3}
+#flag{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;text-align:center;padding:16px}
+#flag div{background:var(--hotd);color:#fff;padding:12px 22px 14px;border-radius:6px;font:italic 800 clamp(30px,8vw,54px)/1 "Sofia Sans Condensed","Arial Narrow",Arial,sans-serif;animation:pop .4s cubic-bezier(.2,1.5,.5,1);max-width:100%}
+#flag small{display:block;font:500 16px/1.3 Fira Sans,Arial,sans-serif;margin-top:6px}
+.plus{position:absolute;color:#fff;background:var(--ink);border-radius:20px;padding:4px 12px;font:600 15px/1.2 Fira Sans,Arial,sans-serif;pointer-events:none;animation:rise 1.7s ease-out forwards;white-space:nowrap}
+@keyframes rise{from{transform:translate(-50%,0)}70%{opacity:1}to{transform:translate(-50%,-64px);opacity:0}}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+#talk{grid-area:talk;background:var(--deep);padding:8px 12px;height:128px;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.ln{display:grid;grid-template-columns:50px 1fr;gap:0 10px;align-items:center;animation:up .22s ease-out}
+.ln svg{width:50px;height:50px;border-radius:8px;display:block}
+.ln b{font:600 15px/1.1 "Sofia Sans Condensed","Arial Narrow",Arial,sans-serif;color:#bcd2ff;display:block}
+.ln p{margin:0;font-weight:600;font-size:16.5px;line-height:1.28}
+.ln:not(:last-child){display:none}
+.mouth{transform-origin:32px 45px}
+.ln:last-child .mouth{animation:yap .22s steps(2) 9 alternate}
+@keyframes yap{from{transform:scaleY(.25)}to{transform:scaleY(1.15)}}
+#cmd{grid-area:cmd;background:var(--tape);padding:10px 12px;height:124px}
+#cmds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;height:100%}
+#cmds button{position:relative;overflow:hidden}
+#cmds button::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--hot)}
+#cmds.wait button{opacity:.62}
+#cmds.wait button::after{width:100%;transition:width 1.4s linear}
+#ask{display:grid;grid-template:auto 1fr/1fr 1fr;gap:8px;height:100%}
+#ask p{grid-column:1/3;margin:0;font:700 18px/1.1 "Sofia Sans Condensed","Arial Narrow",Arial,sans-serif;position:relative;padding-bottom:7px}
+#ask p u{position:absolute;left:0;bottom:0;height:4px;background:#fff;width:100%;transform-origin:left;border-radius:2px}
+#ask.three{grid-template-columns:1fr 1fr 1fr}#ask.three p{grid-column:1/4}
+#ask button{background:#fff}
+#tick{grid-area:tick;background:var(--ink);color:#fff;font-size:14px;padding:5px 12px 7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:32px}
+#tick b{color:#ff9a86;font-weight:600}
+#half{display:grid;grid-template-columns:1.5fr 1fr;gap:8px;height:100%}#half button:first-child{background:var(--hot);color:#10172b;font-size:22px}
+#cmds.off button{opacity:.45}
+#bug .nm span{display:block;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:899px){#bug button{position:absolute;z-index:3;top:62px;right:10px;width:44px;height:44px;border-radius:8px}#bug #mute{right:60px}}
+.ln.long p{font-size:15px;line-height:1.25}
+/* title and end */
+.full{position:fixed;inset:0;overflow-y:auto;background:var(--tape);display:grid;z-index:5}
+#title{grid-template:"art" minmax(260px,1fr) "pick" auto/minmax(0,1fr)}
+#poster{container-type:size;grid-area:art;position:relative;background:#0c2a69;overflow:hidden}
+#poster canvas{position:absolute;inset:0}
+#poster div{position:absolute;left:0;top:0;right:0;padding:8cqh 9cqw 0;pointer-events:none;color:var(--paintink)}
+#poster h1{font-style:italic;font-weight:800;font-size:min(16.5cqw,18.5cqh);line-height:.88}
+#poster p{margin:max(10px,3cqh) 0 0;font-weight:600;font-size:16px;max-width:29ch;line-height:1.3}
+#pick{grid-area:pick;padding:14px 16px 18px;width:100%;max-width:760px;margin:auto}
+#sws{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+#sws button{height:52px;border:3px solid #fff;border-radius:8px;padding:0;position:relative}
+#sws button[aria-pressed=true]{outline:3px solid var(--ink);transform:translateY(-4px)}
+#card{background:#fff;color:var(--ink);border-radius:8px;margin:12px 0;padding:12px 14px;min-height:196px}
+#card h2{font-size:27px;font-weight:700}
+#card p{margin:4px 0 8px;font-size:15.5px;line-height:1.38}
+#card dl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0;border-top:2px solid var(--pale);padding-top:8px}
+#card dt{font-size:13px;color:#46506b;line-height:1.2}#card dd{margin:0;font:700 21px/1.1 "Sofia Sans Condensed","Arial Narrow",Arial,sans-serif}
+.go{background:var(--hotd);color:#fff;font-size:23px;font-weight:700;width:100%;min-height:54px}
+.two{display:grid;grid-template-columns:1fr auto;gap:8px}
+#cab{margin-top:12px;font-size:14px}
+#cab summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;font-size:16px}
+#cab summary::before{content:"+";display:inline-grid;place-items:center;width:24px;height:24px;border:2px solid #fff;border-radius:50%;margin-right:9px;line-height:1}
+#cab[open] summary::before{content:"–"}
+#cab ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+#cab li{background:var(--deep);border-radius:6px;padding:9px 12px;line-height:1.35}
+#cab li b{display:block;font:700 18px/1.15 "Sofia Sans Condensed","Arial Narrow",Arial,sans-serif}
+#end{color:#fff;align-content:start}
+#end .top{background:var(--paint);color:var(--paintink);padding:26px 16px 20px;text-align:center}
+#end .top svg{height:min(26vh,220px);display:block;margin:0 auto 10px}
+#end h2{font-style:italic;font-weight:800;font-size:clamp(38px,10vw,74px);line-height:.95;text-wrap:balance}
+#end .in{max-width:680px;margin:0 auto;padding:18px 16px 28px;width:100%}
+#end .in p{font-size:17px;margin:0 0 12px;line-height:1.48}
+#end blockquote{margin:0 0 16px;background:var(--deep);border-radius:8px;padding:12px 14px;font-weight:600}
+#end blockquote span{display:block;font-weight:400;font-size:14px;margin-top:4px;color:#cfdefc}
+#end dl{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;margin:0 0 16px;background:var(--pale);border-radius:8px;overflow:hidden;color:var(--ink)}
+#end dl div{background:#fff;padding:9px 14px}
+#found{padding-top:12px}#end .two button{padding-inline:16px}
+#end dt{font-size:14px;color:#46506b}#end dd{margin:0;font:700 24px/1.1 "Sofia Sans Condensed","Arial Narrow",Arial,sans-serif}
+#paused{place-items:center;text-align:center;background:var(--deep);padding:20px}
+#paused div{max-width:360px}#paused h2{font-size:44px;font-style:italic;font-weight:800}
+@media(min-width:900px){
+ .ln.long p{font-size:17px}
+ #app{grid-template:"bug bug" auto "view talk" minmax(0,1fr) "view cmd" auto "tick tick" auto/minmax(0,1fr) 400px}
+ #talk{height:auto;padding:16px 18px;gap:14px}
+ .ln,.ln:not(:last-child){display:grid;grid-template-columns:58px 1fr}
+ .ln:not(:last-child){opacity:.72}.ln:not(:last-child) p{font-weight:500}
+ .ln svg{width:58px;height:58px}.ln p{font-size:18px}
+ #half{grid-template:1.4fr 1fr/1fr}
+ #cmd{height:224px;padding:16px 18px}#cmds{grid-template-columns:1fr 1fr}button{font-size:20px}
+ #ask,#ask.three{grid-template-columns:1fr 1fr}#ask p,#ask.three p{grid-column:1/3;font-size:22px}#ask.three{grid-template:auto repeat(3,1fr)/1fr}#ask.three p{grid-column:1}
+ #dry{width:150px;font-size:26px}#clk{width:96px;font-size:26px}#bug{height:62px}#bug .nm{padding:9px 14px}#bug .nm b{font-size:23px}#bug button{width:56px}
+ #tick{font-size:15px;height:34px}
+ #title{grid-template:"art pick" 100%/minmax(0,1.35fr) minmax(400px,1fr)}
+ #pick{padding:28px 32px;overflow-y:auto;max-height:100%}
+ #poster p{font-size:21px}
+}
+@media(max-height:620px) and (max-width:899px){#talk{height:122px;padding:4px 12px}#cmd{height:108px;padding:6px 12px}#card{min-height:0;margin:8px 0}#title{grid-template-rows:minmax(200px,1fr) auto}#pick{padding-top:10px}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition:none!important}.plus{animation:none;transform:translateX(-50%)}.mouth{animation:none!important}}
+</style>
+</head>
+<body>
+<main id="app">
+ <header id="bug"><div class="sw"></div><div class="nm"><b id="bn"></b><span id="bv"></span></div>
+  <div id="dry"><span id="dv">0.0000</span><small>% сухо</small></div><div id="clk"><span id="cv">00:00</span><small id="ch">1-й тайм</small></div>
+  <button id="mute" aria-label="Звук"></button><button id="pause" aria-label="Пауза"><svg width="20" height="20"><path d="M4 2h4v16H4zM12 2h4v16h-4z" fill="#10172b"/></svg></button></header>
+ <section id="view"><canvas id="cv1" aria-label="Стіна. Вона мокра. Не торкайтеся."></canvas>
+  <div id="rep" hidden></div><div id="stat" hidden></div><div id="flag" hidden></div></section>
+ <section id="talk" aria-live="polite"></section>
+ <section id="cmd"><div id="cmds"></div><div id="half" hidden><button id="clap">Чемно поплескати</button><button id="skip">Пропустити шоу</button></div><div id="ask" hidden></div></section>
+ <footer id="tick"></footer>
+</main>
+<section id="title" class="full">
+ <div id="poster"><canvas id="cv2" aria-hidden="true"></canvas><div><h1>Екстремальне<br>висихання<br>фарби</h1><p>Пряма трансляція чемпіонату. Ви тренер. Ніщо з того, що ви робите, не допомагає.</p></div></div>
+ <div id="pick"><div id="sws"></div><div id="card" aria-live="polite"></div>
+  <button class="go" id="start">Нанести фарбу</button>
+  <details id="cab"><summary id="cabn"></summary><ul id="cabl"></ul></details></div>
+</section>
+<section id="end" class="full" hidden></section>
+<section id="paused" class="full" hidden><div><h2>Пауза</h2><p>Фарба досі сохне, але ми перестали дивитися, а судді вважають це неввічливим.</p><button class="go" id="resume">Дивитися далі</button></div></section>
+<script>
+{
+const $=i=>document.getElementById(i),R=Math.random,pick=a=>a[R()*a.length|0],clamp=(v,a,b)=>v<a?a:v>b?b:v;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- PAINTS ---------- */
+const PAINTS=[
+{n:'Бежевий Грім',c:'#d8bf98',dark:0,sp:1,drip:.8,bio:'Найтитулованіша фарба в історії, здебільшого тому, що вона на всьому. Чотирнадцять сезонів на вершині. Ніхто не пам’ятає жодного.',rec:'41 стіна',best:'2h 11m',flaw:'Зникає на фото',
+ own:['B:Чотирнадцять сезонів, Дот, і жоден свідок іще не зміг описати, що таке {p}!','D:Так грає {p}. Дивишся просто на стіну й думаєш про обід.','B:У фан-клубі «Бежевого Грому» дев’ять тисяч людей, і жоден нікому про це не казав.']},
+{n:'Неохоча Бірюза',c:'#1f8a8c',dark:1,sp:-2,drip:1,bio:'Талант, що розквітнув пізно й не хотів бути фарбою. Вчилася на барвник. Покинула сезон 2019 року, щоб пожити на човні, човном.',rec:'17 стін',best:'3h 02m',flaw:'Зітхає',
+ own:['D:Видно, як {p} питає себе, чи справді цього хоче.','B:Нагадаю: {p} — це два роки на човні. Не в човні. На ньому.','D:Це зітхання, Барнабі. Щойно зітхнув увесь лівий бік.']},
+{n:'Нерозважлива Маджента',c:'#c92a77',dark:1,sp:3,drip:1.5,bio:'Вибухова, блискуча, обрана об 11-й вечора людиною, яка щойно переставила меблі. Не допускається до двох коридорів.',rec:'6 стін, за 5 шкода',best:'1h 38m',flaw:'Усе, при денному світлі',
+ own:['B:{p} грає кожну стіну так, ніби господар квартири ніколи не дізнається!','D:П’ять із шести попередніх стін перефарбували за тиждень. Це додає сил. Це пожива.','B:Її не обирають, Дот. Прокидаєшся, а вже сталося.']},
+{n:'Комунальний Сірий',c:'#8b929c',dark:0,sp:0,drip:.5,bio:'З дитинства вишколений у під’їздах і на стоянках. Ніколи не спізнюється. Ніколи не поспішає. Має власну систему папок.',rec:'212 стін',best:'Рівно 2 год 30 хв',flaw:'Спершу заповнює бланк',
+ own:['D:Дві тридцять, щоразу. {p} — єдина фарба з пенсією.','B:{p} подає заяву на висихання лівого верхнього кутка. Чекаємо на погодження.','D:Погодили. Гляньте. Як у підручнику. Це буквально є в підручнику.']},
+{n:'Мабуть, Жовтий',c:'#f2c531',dark:0,sp:2,drip:1.2,bio:'У магазині здавався інакшим. При одному світлі кремовий, при іншому попередження. Тренери кажуть, що це «привід для розмови».',rec:'23 стіни',best:'1h 55m',flaw:'Не той, що на кришці',
+ own:['B:Із цього ракурсу це точно жовтий. У пресложі знепритомнів колега.','D:На кришці було «Ранкове масло». Це не «Ранкове масло». Це чийсь дощовик.','B:Судді одинадцять разів прикладали зразок до стіни й попросилися додому!']},
+{n:'Джеральд',c:'#3a55a5',dark:1,sp:-1,drip:1,bio:'Синя. У паперах просто «Джеральд». Ні виробника, ні номера банки, ні відомих родичів. По середах не програє.',rec:'1 стіна, досі стоїть',best:'Відмовився казати',flaw:'Невідома',
+ own:['B:Джеральд. Просто Джеральд. Більше в архіві нічого немає.','D:Якось я шість годин простояла поруч із Джеральдом, і запитань у мене стало більше.','B:Його скандують, Дот! Джеральд! Повільно й по одному!']}
+];
+const VENUES=[['Кімната для гостей, сектор Б',2,'вікна на південь і батарея з власною думкою'],['Сходовий майданчик',0,'тісний стадіон, знаменитий тим, скільки тут місця для ліктів. Нуль'],['Комора Арена',-2,'волого, упереджено й повно швабр'],['Палац «Нижній коридор»',1,'тут гачок для пальт обірвав кар’єру дуже перспективної м’ятної'],['Чаша комірчини',-1,'ні вікон, ні пощади, одна лампочка']];
+const ROUNDS=['Чвертьфінал','Півфінал','Великий фінал','Перегравання другого кола','Стіна за третє місце','Регіональний плейоф'];
+
+/* ---------- COMMENTARY (B = Barnaby Thrupp, D = Dot Quillfeather) ---------- */
+/* each entry is one line or an exchange */
+const EARLY=[
+['B:І валик ВІДІРВАВСЯ від стіни! Ми СОХНЕМО, пані та панове! Ми в ЕФІРІ, і ми МОКРІ!'],
+['B:Який початок! Не сталося анічогісінько, і сталося це водночас усюди!'],
+['D:Дуже глянцевий старт, Барнабі. Так рано глянець тривожить. Це хизування.'],
+['B:Гляньте на цей блиск! У ньому видно власне обличчя!','D:Видно, але фарба воліла б, щоб ні.'],
+['D:Сьогодні класична схема: плазом, по стіні.'],
+['B:Полетіла перша молекула, вгорі ліворуч! Ви бачили, Дот?','D:Не бачила. Я відчула.'],
+['D:Перші десять хвилин — це про повагу. Сохнуть не проти стіни. Сохнуть разом із нею.'],
+['B:Глядачі на ногах! Їх попросили сісти. Сидінь немає.'],
+['D:Оце мокра фарба. Я бачила сухіші озера.'],
+['B:Кажуть, валик уже покинув будівлю. Він не витримав.']
+];
+const MID=[
+['B:ОХ! Ох, куток! КУТОК, Дот! Він був мокрий, а став ледь-ледь менш мокрий!'],
+['D:Бачите, край стає матовим. Це не удача. Це випаровування, а випаровування — це рішення.'],
+['B:У мене мурашки! У стіни мурашки!','D:Це текстура, Барнабі. Так і задумано.'],
+['B:Він устав! Вона встала! Увесь третій ряд УСТАВ! Їм здалося, що вони щось побачили!'],
+['D:У дитячих школах учать сохнути від краю до середини. Ця фарба видерла ту сторінку.'],
+['B:Пляма біля вимикача НЕ ворухнулася вже одинадцять хвилин. Яка дисципліна! Які нерви!'],
+['D:Тепер усе відбувається під поверхнею. Ну. На поверхні. Там усе поверхня.'],
+['B:Чуєте?','D:Ні.','B:Отож. ОТОЖ.'],
+['B:Я коментував траву. Я коментував чайник. Такої напруги я ще не бачив!'],
+['D:Розчинник покидає фарбу, і фарба, здається, знає, що він не повернеться.'],
+['B:Проблиск! Посеред стіни! Скажіть, що мені здалося!','D:Вам здалося. Уже двічі.'],
+['D:Технічно бездоганно. Тримається за стіну всією спиною.'],
+['B:Нам написала глядачка. «Це що, на цілий день?» Пані, нам лишається ТІЛЬКИ СПОДІВАТИСЯ.'],
+['D:Якби тренувала я, а я тренувала, то хотіла б більше лишання на місці.'],
+['B:І фарба лишається! Лишається на місці! Яка відповідь!'],
+['D:Чудова ширина. Використано кожен сантиметр стіни й жодного зайвого.'],
+['B:Угорі посередині сухо! Ні! Так! Ні! Щодо верхньої середини потрібне рішення суддів!'],
+['D:Зверніть увагу: фарба жодного разу не глянула на лаву.'],
+['B:Хтось у першому ряду кліпнув, і йому тепер із цим жити.'],
+['D:Мій давній тренер казав: «Дороті, злізь зі стіни». Я часто про це думаю.'],
+['B:Атмосферу тут не передати!','D:Здебільшого це випари. Відчиніть хтось вікно. НЕ ЦЕ.'],
+['B:Отам є ділянка завбільшки з печиво, яка щойно змінила моє життя.'],
+['D:Для тих, хто щойно приєднався: раніше було мокро. Тепер менш мокро. Ви в курсі всього.'],
+['B:Статистично, Дот, як це порівняно з іншими стінами?','D:Плоскіше за паркан і тихіше за двері.'],
+['B:Четвертий суддя підняв табло! Це плінтус. Він його просто несе.'],
+['D:Цього не навчиш. Я пробувала. То був дуже довгий день, і мене попросили вийти з магазину.'],
+['B:Стає матовим! Обмірковує! Стає ЩЕ МАТОВІШИМ! Мені треба сісти! Я сідаю!'],
+['D:Деякі фарби виходять на пік зарано. А в тридцять бачиш їх на чиємусь ґанку, і вони лущаться.'],
+['B:Лава не поворухнулася. Це лава.'],
+['D:Мене захоплює терплячість. Сорок хвилин, і жодного разу не спитала, скільки лишилося.'],
+['B:Тиша. Справжня тиша. Чути, як шпилька впаде.','D:Прошу, не впускайте шпильок. Прилипне.'],
+['B:І мені кажуть, що внизу праворуч «потроху йде». ПОТРОХУ ЙДЕ! Яка фраза! Який день!'],
+['D:Там, де на годиннику друга, невеликий горбик. У мої часи про таке писали б скаргу.'],
+['B:Він поставив чай! Суддя ПОСТАВИВ чай! Тепер він сприймає це серйозно!'],
+['D:Фарба й стіна місяцями тренувалися окремо. І не скажеш.'],
+['B:Продюсерка каже, що мені треба дихати. А я кажу: не раніше за центральну панель!'],
+['D:Добре зчеплення. Чесне зчеплення. Ваша бабуся таке впізнала б.'],
+['B:Неймовірні сцени! Якщо подумати, цілком імовірні сцени, але ЯКІ сцени!'],
+['D:Бачите слід пензля вгорі? Він давній. На холод досі ниє.'],
+['B:Перепрошую за слово, яке в мене вирвалося. Я сказав «липко». Я від нього не відмовляюся.'],
+['D:Це зріле висихання. Удвічі молодша фарба пішла б зморшками.'],
+['B:Тихесенький тріск у мікрофоні! Це фарба?','D:Це моє коліно.'],
+['B:Уболівальники їхали чотири години, щоб тут постояти, і чотири години це й триватиме!'],
+['D:Зауважте: жодного зайвого руху. Руху взагалі немає.'],
+['B:Запах ми показати не можемо, але запах сьогодні у ЧУДОВІЙ формі!'],
+['D:Лівий бік сохне на камеру. Правий сохне для себе.']
+];
+const LATE=[
+['B:Фінальна пряма, і я вже не відчуваю своїх нотаток!'],
+['D:На цьому етапі вже підкошуються ноги. Перевага в тому, що їх немає.'],
+['B:Майже матово, Дот! Я сказав рідним, що люблю їх! Вони в сусідній кімнаті, просять мене тихіше!'],
+['D:В останніх десяти відсотках фарба дізнається, хто вона насправді. Зазвичай фарба.'],
+['B:Глянець ВІДХОДИТЬ! Помахайте глянцеві! Не надто близько до нього!'],
+['D:Тепер усе в голові, а голови там немає, тому тут така сила.'],
+['B:Дорослі маляри плачуть! Їх відсувають, щоб не підвищували вологості!'],
+['D:Не чіпайте зараз. Це не коментар, це я благаю лаву.'],
+['B:Усі погляди на стіну! Крім Ніла! Ніл дивиться на стелю, і Ніл — ДУРЕНЬ!'],
+['D:Остання мокра пляма завбільшки з марку. Велику марку. Марку гордої країни.'],
+['B:Годинник каже, що час є! Стіна не каже нічого! ЯКА стіна!'],
+['D:Через тридцять років вас спитають, де ви були в цю мить. Ви скажете: «Удома».'],
+['B:Я зірвав голос! Це мій другий голос!'],
+['D:Це чемпіонська матовість. На такому можна вішати картину. Не на ньому. Поруч.']
+];
+const NUDGE=['B:Уся арена дивиться на лаву! Лава дивиться на свої ЧЕРЕВИКИ!','D:Не поспішайте, тренере. Фарба не поспішає.','B:Рішення! Нам потрібне РІШЕННЯ! Я спинив власний годинник!','D:Чути, як вони думають. Схоже на холодильник.','B:Тепер усе залежить від тренера! Ось НАВІЩО потрібен бейдж на шиї!','D:Тренери бувають двох типів, і зараз ми познайомимося з одним.','B:Ця тиша! ТИША! Я псую тишу!','D:Хай що вони оберуть, я скажу, що зробила б навпаки.'];
+const CMDS={
+en:{b:'Підтримати',up:'підбадьорювання',r:[['B:Тренер кричить: «ДАВАЙ!» І фарба… там само, де й була!'],['D:Підбадьорювання з лави. Дослідження показують, що фарба з цього не чує нічого.'],['B:«Ти впораєшся!» — гукає тренер! І таки впоралася! Вона вже була на стіні!'],['D:Плескає й каже «молодець, хлопче». Фарба не хлопець. Це емульсія.'],['B:Яка пристрасть! Тренер налякав батарею!'],['D:Так кажуть коню, і на моєму це теж не спрацювало.'],['B:Тренер сказав шарові фарби «ВІР У СЕБЕ» і ЦЕ СЕРЙОЗНО!'],['D:Гарні слова. Тренер узяв їх із чашки.'],['B:«ОСЬ ТАК! ОСЬ ТАК!» Як так? Ніхто не ЗНАЄ! Але ОСЬ ТАК!']]},
+br:{b:'Подихати поруч',up:'тепле повітря',r:[['B:Тренер ДИХАЄ поруч! Вдих через ніс! А так можна?','D:Можна. Але неприємно.'],['D:Тепле повітря, шістдесят сантиметрів від поверхні. Трохи м’ятне. Фарба не коментує.'],['B:Довгий повільний видих із лави! Першому рядові теж дісталося!'],['D:Є така школа, яка вважає, що дихання допомагає. Маленька школа. Її закрили.'],['B:Він дихнув! Вона дихнула! Хтось дихнув! Повтор покаже хто!'],['D:Чесно кажучи, від цього стає вологіше. Тренерові я не казала б. Гляньте на це обличчя, повне надії.'],['B:Ще один подих! У ньому був ОБІД!'],['D:Правильна відстань, шістдесят сантиметрів. Ближче — і вже треба одружуватися.'],['B:Тренер вдихає! І ми ЧЕКАЄМО! І ВИДИХ! Легені як у підручнику!']]},
+no:{b:'Не торкатися',up:'не торкатися',r:[['B:Тренер НЕ торкнувся! О, яка витримка! О, який чудовий професіонал!'],['D:Прекрасно. Руки по швах. Хоч у рамку бери.'],['B:НЕ ТОРКНУВСЯ! Знову! Ось за що ми платимо!'],['D:Хотіти й не робити. У цьому весь спорт, Барнабі. У цьому весь спорт.'],['B:Обидві руки видно! Жодної на стіні! Це СТАТУЯ, а не тренер!'],['D:Ви не повірите, скільки добрих кар’єр скінчилося саме тут: палець уперед і думка «та вже ж мала висохнути».'],['B:Рука сіпнулася! СІПНУЛАСЯ! І пішла в КИШЕНЮ! О, чудово зіграно!'],['D:Досі не торкається. Якби в мене був капелюх, я б його зняла й теж не торкалася б ним стіни.']]},
+st:{b:'Дивитися пильніше',up:'пильний погляд',r:[['B:Тренер дивиться ПИЛЬНІШЕ! Я й не знав, що можна пильніше!'],['D:Очі звужено. Підборіддя вниз. Так дивляться на штраф за паркування.'],['B:Ніхто з них не кліпає! Одне з них не може!'],['D:Чистий зоровий контакт. Фарба не дає нічого у відповідь. Чудовий характер.'],['B:Тренер не відводить погляду вже ХВИЛИНУ! З’явилася сльоза! Вона СОХНЕ ШВИДШЕ ЗА ФАРБУ!'],['D:Добрий погляд. Видно, що тренер виховував підлітків. Або гусей.']]},
+nd:{b:'Тактичний кивок',up:'кивок',r:[['B:КИВОК! Кивок із лави! Що він означає, Дот?','D:Нічого. Але серйозно.'],['D:Це домовлений кивок. Вони відпрацьовували його весь тиждень, а фарби при цьому не було.'],['B:Підборіддя вниз! Підборіддя ВГОРУ! Повний кивок! Тепер повного кивка вже не побачиш!'],['D:Помічник тренера кивнув у відповідь. Тепер це нарада.'],['B:Такий МАЛЕНЬКИЙ кивок, що його побачила лише фарба! А у фарби немає ОЧЕЙ!'],['D:Він киває так, ніби щось знає. Знаю цей кивок. Я так киваю в автосервісі.']]},
+fo:{b:'Схрестити руки',up:'схрещені руки',r:[['B:Руки СХРЕЩЕНО! Ліва поверх правої! Ліва поверх правої в НАПІВСЕРЙОЗНОМУ МАТЧІ!'],['D:Схрещені руки. Це каже фарбі: «Я не серджуся. Я шафа».'],['B:Лава зачинилася! Задіяно обидва рукави!'],['D:Міцно схрестив. Лікті охайні. Таким ліктям можна довірити ключ.'],['B:Він РОЗТУЛИВ руки! І СХРЕСТИВ ЗНОВУ! Він знайшов КРАЩИЙ СПОСІБ!'],['D:Так схрещує руки тренер, який не вимкнув духовку й вирішив із цим жити.']]}
+};
+const TICKER=['Магнолія — Плінтус, 0:0 (після дев’яти годин)','Лак перенесли. Поле надто гарне','Затирка перемагає за очками','Кухонна Стеля знялася через кухню','Трансфери: Яєчна Шкаралупа переходить до Матових в оренду','Шпалери звинувачують у повторюваній поведінці','Погода в приміщенні: приміщення','Ґрунтовка почувається «недооціненою»','Двоє постраждали, поспішаючи побачити, як просідає полиця','Клей певен, що склад лишиться склеєним','Цемент твердо стоїть на умовах контракту','Панель паркану йде зі спорту після 12 сезонів і однієї кози','О дев’ятій: «Шпаклівка. Ранні роки»','Одвірок заперечує, що спирався','Праймер відправили додому: пік форми зарано','Загублено: одна ліва рукавичка, прилипла'];
+const STATS=[
+()=>['Володіння',['Фарба','100%',100],['Стіна','100%',100]],
+()=>['Подолана відстань',['Фарба','0.0 мм',0],['Муха, розминка','14.2 m',80]],
+()=>['Удари в площину',['Фарба','0',0],['Очікувано','0.0003',1]],
+()=>['Шум глядачів',['Зойки',''+(7+G.t/6|0),70],['Кашель, спірний','3',25]],
+()=>['Вплив тренера',['Дано вказівок',''+G.cmds,clamp(G.cmds*7,2,100)],['Вплив на результат',G.eff.toFixed(4)+'%',1]],
+()=>['Глядачі',['Дивляться','11',55],['Застрягли за драбиною','4',30]],
+()=>['Точність передач',['Фарба','Передач немає',0],['Візок із чаєм','92%',92]],
+()=>['Торкання',['Тренер',''+G.touch,clamp(G.touch*33,1,100)],['Дозволено','0',0]],
+()=>['Втрачено глянцю',['Фарба',(G.d*.9).toFixed(1)+'%',G.d*.9],['Витримка Барнабі','88%',88]],
+()=>['Найбільша швидкість',['Фарба','0 км/год',0],['Глядач, що йде','6 км/год',60]],
+()=>['Особисті зустрічі',['Фарба','Веде на 1 стіну',50],['Гравітація','Не програє',100]],
+()=>['Суддя',['Свистків дано',''+(1+G.touch),20],['Свистків проковтнуто','1',20]]
+];
+
+/* ---------- ENDINGS ---------- */
+const ENDS={
+champ:{h:'Сухо! Чемпіони стіни!',hint:'Висохніть повністю до офіційного тесту.',t:'Офіційна Ватна Паличка відійшла чистою. {p}: офіційно сухо, і арена вибухнула поміркованим гомоном. Планується парад. Він пройде повз стіну, повільно, і нікому не можна спиратися.',q:['B','Я коментував чотирнадцять фіналів і ще ніколи не плакав у мікрофон! Він видає ЗВУК!']},
+tacky:{h:'Липко на фінальний свисток',hint:'Нехай час скінчиться, коли фарба ще трохи липка.',t:'Офіційна Ватна Паличка торкнулася стіни й там лишилася. Вона досі там. {p}: сухо на {f}%, вердикт «липко», що за правилами означає «так близько, а ще прилипло до Кіта».',q:['D','Ще чотири хвилини — і стіна суха. Ще чотири хвилини — і мій автобус пішов. Спорт жорстокий.']},
+dq:{h:'Справа про відбиток пальця',hint:'Торкніться мокрої фарби тричі.',t:'Три торкання. Три відбитки. Тренера вивели, а руку він обережно тримав у повітрі. Комісія засідала шість тижнів, вивчила відбитки й дійшла висновку, що вони «ось тут, гляньте».',q:['B','У нас була стіна! У нас була прекрасна стіна! А тепер у нас ДОКАЗИ!']},
+drip:{h:'Перемогла патьока',hint:'Дайте патьоці дістатися плінтуса.',t:'Вона почалася як помилка вгорі стіни, а фінішувала на плінтусі, раніше за фарбу, з якої взялася. Судді не мали вибору. Патьоці дістаються титул, кубок і маленька пляма на килимі.',q:['D','Скажуть, що вона потекла. Авжеж, потекла. Так і виграють перегони, Барнабі.']},
+zen:{h:'Тренер, який нічого не робив',hint:'Дійдіть до кінця, не давши жодної вказівки.',t:'Жодної вказівки. Ні кивка, ні подиху. Судді перевіряли, чи там узагалі хтось є. {p}: усе висохло точно так, як і мало висохнути, а вас назвали Тренером року за найлегшу руку в історії спорту.',q:['D','Це найкраща тренерська робота, якої я не помітила.']},
+diva:{h:'Контракт із більшою стіною',hint:'Підбадьорюйте фарбу забагато.',t:'Підбадьорювання нарешті подіяло. Тепер {p} вважає, що варто більшого, і посеред матчу переходить на декоративну стіну в холі готелю. Агент, валик, підтвердив угоду, покотившись геть.',q:['B','Її немає! Вона відклеїлася сама і вклонилася! ФАРБА НЕ ВМІЄ КЛАНЯТИСЯ! А вона ВКЛОНИЛАСЯ!']},
+coat:{h:'Призначено другий шар',hint:'Дихайте поруч, доки не стане волого.',t:'Від такої кількості дихання біля вимикача утворився невеликий циклон. Інспектори визнали стіну «вологою й трохи м’ятною» і призначили те, чого в малярстві бояться найбільше. Завтра все починається спочатку.',q:['D','Другий шар. Я бачила, як сильні люди чули ці слова й переїжджали жити до моря.']},
+wrong:{h:'Це була не та стіна',hint:'Іноді приходить чоловік із планом поверху.',t:'Після фінального свистка чоловік повернув свій план правильним боком. Чемпіонська стіна за сусідніми дверима. Увесь цей час вона була гола, перед повною залою, і за технічними підставами виходить у наступне коло.',q:['B','То на що ж ми ДИВИЛИСЯ, Дот?','D']}
+};
+const art={
+champ:'<path d="M92 176h56v14H92zM112 120h16v58h-16z" fill="#10172b"/><rect x="50" y="20" width="140" height="58" rx="14" fill="#fff"/><path d="M50 56h140v8a14 14 0 0 1-14 14H64a14 14 0 0 1-14-14z" fill="#c9d6ee"/><path d="M190 48h18v52H124v24h-8V92h84V56h-10z" fill="#10172b"/><path d="M120 126l6 12 13 2-9 9 2 13-12-6-12 6 2-13-9-9 13-2z" fill="#ff4a2e"/>',
+tacky:'<rect x="96" y="10" width="14" height="150" rx="7" fill="#fff" transform="rotate(38 103 85)"/><ellipse cx="60" cy="140" rx="24" ry="15" transform="rotate(-52 60 140)" fill="#fff"/><path d="M42 150c-10 12-4 34 4 34s4-18 12-18 4 26 12 26 4-30 0-40z" fill="#10172b"/><ellipse cx="150" cy="28" rx="22" ry="13" transform="rotate(-52 150 28)" fill="#fff"/>',
+dq:'<rect x="60" y="8" width="120" height="180" rx="12" fill="#c92a10"/><g fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"><path d="M88 150c-8-40-8-100 32-100s40 50 34 92"/><path d="M106 160c-8-40-10-88 14-88s22 44 16 86"/><path d="M121 96v66"/></g>',
+drip:'<path d="M90 0h60v90c0 20 20 34 20 60a50 50 0 0 1-100 0c0-26 20-40 20-60z" fill="#ff4a2e"/><path d="M88 150a32 32 0 0 0 20 28" stroke="#fff" stroke-width="8" fill="none" stroke-linecap="round"/><circle cx="104" cy="136" r="5" fill="#10172b"/><circle cx="136" cy="136" r="5" fill="#10172b"/><path d="M106 154q14 14 28 0" stroke="#10172b" stroke-width="5" fill="none" stroke-linecap="round"/>',
+zen:'<path d="M74 20h92v12H74zM74 20h12v170H74zM154 20h12v170h-12z" fill="#10172b"/><path d="M80 40h80v44H80z" fill="#ff4a2e"/><path d="M66 104h108v18H66z" fill="#ff4a2e"/><path d="M80 122l80 66M160 122l-80 66" stroke="#10172b" stroke-width="9"/>',
+diva:'<path d="M60 60h120v116a12 12 0 0 1-12 12H72a12 12 0 0 1-12-12z" fill="#fff"/><path d="M150 60h30v116a12 12 0 0 1-12 12h-18z" fill="#c9d6ee"/><ellipse cx="120" cy="60" rx="60" ry="15" fill="#ff4a2e"/><path d="M62 58C70-6 170-6 178 58" stroke="#10172b" stroke-width="6" fill="none"/><path d="M72 100h42v14a18 18 0 0 1-38 2zM126 100h42l-4 16a18 18 0 0 1-38-2zM110 100h20v7h-20z" fill="#10172b"/><path d="M104 152q18 12 34-4" stroke="#10172b" stroke-width="6" fill="none" stroke-linecap="round"/>',
+coat:'<path d="M70 66a30 30 0 0 1 56-20 26 26 0 0 1 46 20 24 24 0 0 1-4 48H76a24 24 0 0 1-6-48z" fill="#fff"/><path d="M84 132l-10 26M116 132l-10 26M148 132l-10 26M100 160l-8 22M132 160l-8 22" stroke="#ff4a2e" stroke-width="9" stroke-linecap="round"/>',
+wrong:'<path d="M40 16h160v168H40z" fill="#fff"/><path d="M40 16h160v168H40zM120 16v66M120 116v68M40 104h50M160 104h40" stroke="#10172b" stroke-width="8" fill="none"/><path d="M60 40l34 34M94 40L60 74" stroke="#ff4a2e" stroke-width="11" stroke-linecap="round"/><circle cx="164" cy="146" r="16" fill="none" stroke="#1d5bd0" stroke-width="9"/>'
+};
+const face={B:'<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#ffb7a8" d="M0 0h64v64H0z"/><path d="M8 64c0-14 12-17 24-17s24 3 24 17z" fill="#10172b"/><path d="M28 48h8l-1 16h-6z" fill="#ff4a2e"/><ellipse cx="32" cy="31" rx="16" ry="18" fill="#f0b48c"/><path d="M15 27C12 6 52 4 49 27c-3-8-8-11-17-11s-14 3-17 11z" fill="#7a3d1c"/><path d="M22 27l8-1M34 26l8 1" stroke="#3a1c0c" stroke-width="2.4"/><circle cx="26" cy="31" r="2" fill="#10172b"/><circle cx="38" cy="31" r="2" fill="#10172b"/><path d="M22 40q10-7 20 0l-3 2H25z" fill="#7a3d1c"/><ellipse class="mouth" cx="32" cy="45" rx="5.5" ry="4" fill="#5d1212"/><path d="M14 30a18 20 0 0 1 36 0" fill="none" stroke="#10172b" stroke-width="3"/><path d="M11 26h7v12h-7zM46 26h7v12h-7z" fill="#10172b"/><path d="M14 38q2 10 11 9" fill="none" stroke="#10172b" stroke-width="2.4"/></svg>',
+D:'<svg viewBox="0 0 64 64" aria-hidden="true"><path fill="#bfe3ff" d="M0 0h64v64H0z"/><ellipse cx="32" cy="13" rx="11" ry="9" fill="#e9e9f0"/><path d="M8 64c0-14 12-17 24-17s24 3 24 17z" fill="#8b1f58"/><path d="M13 32C10 8 54 8 51 32l-3 8H16z" fill="#e9e9f0"/><ellipse cx="32" cy="33" rx="14.5" ry="17" fill="#8d5a3c"/><path d="M17 28c4-10 12-9 15-9s12-1 15 9c-8-4-22-4-30 0z" fill="#e9e9f0"/><g fill="none" stroke="#10172b" stroke-width="2"><circle cx="25.500" cy="32" r="5"/><circle cx="38.500" cy="32" r="5"/><path d="M30.500 32h3"/></g><circle cx="25.500" cy="32" r="1.800" fill="#10172b"/><circle cx="38.500" cy="32" r="1.800" fill="#10172b"/><ellipse class="mouth" cx="32" cy="44" rx="4.500" ry="3" fill="#4d0d0d"/><path d="M15 31a17 20 0 0 1 34 0" fill="none" stroke="#10172b" stroke-width="3"/><path d="M12 28h6v12h-6zM46 28h6v12h-6z" fill="#10172b"/><path d="M49 40q-2 9-11 7" fill="none" stroke="#10172b" stroke-width="2.400"/></svg>'};
+
+/* ---------- STATE ---------- */
+let G=null,sel=0,store={e:{},w:0},paused=false,speed=1;
+try{const s=JSON.parse(localStorage.getItem('epd1'));if(s&&s.e){store=s;sel=clamp(s.p|0,0,5)}}catch(e){}
+const save=()=>{store.p=sel;try{localStorage.setItem('epd1',JSON.stringify(store))}catch(e){}};
+const HALF=62,BREAK=30;
+const shuffle=a=>{a=a.slice();for(let i=a.length;i>1;){const j=R()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+function newMatch(){
+ const p=PAINTS[sel],v=pick(VENUES);
+ G={p,v,round:pick(ROUNDS),t:0,clock:0,half:1,phase:'play',d:0,pend:0,base:(95.5+p.sp+v[1]+R()*7-3.5)/(HALF*2),q:[],cur:0,touch:0,cmds:0,enc:0,brea:0,eff:0,cd:0,
+  prints:[],act:{},exc:.3,used:{},decks:{E:shuffle(EARLY),M:shuffle(MID),L:shuffle(LATE),S:shuffle(STATS),T:shuffle(TICKER),N:shuffle(NUDGE),own:shuffle(p.own),ev:shuffle(EVENTS)},
+  nEv:9+R()*3,nRep:17+R()*4,nStat:6,nTick:0,statT:0,flagT:0,repT:0,wipe:0,choice:null,drip:null,dripAt:HALF+6+R()*16,wrong:false,talkN:0,seed:R()*1e4,end:null,applause:0,log:[]};
+ for(const k in CMDS)G.decks[k]=shuffle(CMDS[k].r);
+ $('talk').innerHTML='';hide('rep');hide('stat');hide('flag');endChoice();
+ document.querySelectorAll('.plus').forEach(e=>e.remove());
+ $('bn').textContent=p.n;$('bv').textContent=G.round+', '+v[0];
+ makeWall();setTheme(p);
+ say(['B:Добрий вечір! Арена сьогодні: '+v[0]+'! У нас '+G.round.toLowerCase()+', на стіні '+p.n+', і вона МОКРА!',"D:"+v[0]+', Барнабі: '+v[2]+'. Тренер може кричати. Тренер може кивати. Торкатися стіни тренерові не можна.']);
+ sfx.whistle();G.exc=.8;
+}
+function setTheme(p){const s=document.documentElement.style;s.setProperty('--paint',p.c);s.setProperty('--paintink',p.dark?'#fff':'#10172b')}
+const hide=i=>$(i).hidden=true;
+const fill=s=>s.replace(/\{p\}/g,G.p.n).replace(/\{f\}/g,Math.min(G.d,99.9).toFixed(1));
+function say(list,o={}){
+ const it=list.map(x=>typeof x==='function'?{f:x,r:o.r}:{w:x[0],t:fill(x.slice(2)),r:o.r});
+ if(o.now){G.q=G.q.filter(x=>!x.r);G.q.unshift(...it);G.cur=Math.min(G.cur,.9)}else G.q.push(...it);
+}
+function speak(it){
+ const el=document.createElement('div');el.className='ln'+(it.t.length>112?' довга':'');
+ el.innerHTML=face[it.w]+'<div><b></b><p></p></div>';
+ el.querySelector('b').textContent=it.w==='B'?'Барнабі Трапп':'Дот Квілфезер';el.querySelector('p').textContent=it.t;
+ const T=$('talk');T.append(el);while(T.children.length>5)T.firstChild.remove();
+ G.cur=clamp(1.15+it.t.length*.036,2.1,5);G.log.push(it.w+':'+it.t);G.talkN++;
+ if(it.w==='B')G.exc=Math.min(1,G.exc+.18);
+}
+function draw1(k,src){const d=G.decks[k];if(!d.length)G.decks[k]=shuffle(src);return G.decks[k].pop()}
+function flag(h,s,t=2.6){$('flag').innerHTML='<div></div>';const d=$('flag').firstChild;d.textContent=h;if(s){const m=document.createElement('small');m.textContent=s;d.append(m)}$('flag').hidden=false;G.flagT=t}
+function boost(a){G.pend+=a}
+function ask(q,opts,time=9){
+ G.choice={q,opts,t:time,T:time};const a=$('ask');a.className=opts.length>2?'three':'';
+ a.innerHTML='<p><span></span><u></u></p>';a.querySelector('span').textContent=q;
+ opts.forEach((o,i)=>{const b=document.createElement('button');b.id='opt'+i;b.textContent=o[0];b.onclick=()=>choose(i);a.append(b)});
+ a.hidden=false;$('cmds').hidden=$('half').hidden=true;
+}
+function endChoice(){if(G)G.choice=null;$('ask').hidden=true;const h=!!G&&G.phase==='half';$('half').hidden=!h;$('cmds').hidden=h}
+function choose(i){const c=G&&G.choice;if(!c||paused)return;endChoice();G.cur=Math.min(G.cur,.4);sfx.tap();c.opts[i][1]()}
+
+/* ---------- EVENTS ---------- */
+const Q=k=>G.act[k]||{t:0};
+const EVENTS=[
+{id:'fly',run(){G.act.fly={t:0,L:26};say(['B:ПОРУШНИЦЯ! На арені МУХА! Муха, і вона дивиться на СТІНУ!','D:Якщо вона сяде, Барнабі, то назавжди. Знала я одну таку муху в Кройдоні. Досі там.',
+ ()=>ask('Над мокрою фарбою кружляє муха.',[['Гнівно глянути на муху',()=>{say(['B:Тренер ГНІВНО ДИВИТЬСЯ! Муха це побачила! Вона вилітає у вікно й НЕ озирається!','D:Видатний погляд. Муха розповість про нього рідним.']);Q('fly').L=Q('fly').t+3;boost(1)}],['Поважати муху',()=>{G.act.fly.land=1;Q('fly').L=Q('fly').t+30;say(['B:Вона СІЛА! Вона сіла на фарбу, і тепер фарба на ній!','D:Тепер це частина покриття. Ми звемо це «особливістю».']);boost(-2)}]])])}},
+{id:'cat',run(){G.act.cat={t:0,L:15};say(['B:КІТ НА ПОЛІ! КІТ НА ПОЛІ! Там кіт, і він ІДЕ ВЗДОВЖ СТІНИ!','D:Не кличте його. Прийде. Не ігноруйте його. Прийде.','B:Хвіст угору! Від хвоста до фарби один ВУС! У нього є вуса! Від цього ЩЕ ГІРШЕ!',
+ ()=>{if(R()<.35){G.prints.push({x:.62,y:.86,k:'tail',a:1});sfx.gasp();say(['D:Контакт. Смуга. У кота смуга, і в нас смуга.','B:Він умивається! Йому БАЙДУЖЕ! Я хочу бути цим котом!']);boost(-1.5)}else say(['D:Контакту немає. Він розглянув стіну й вирішив, що вона його не варта.','B:ПРОНЕСЛО! Кіт іде з незаплямованою репутацією і навіть не знає, що вона в нього була!'])}])}},
+{id:'draught',run(){G.act.draught={t:0,L:9};say(['B:Хтось ВІДЧИНИВ ДВЕРІ! ПРОТЯГ! Прапорці ворушаться!','D:Два градуси бокового вітру. Для фарби це як вистрілити з ліфта.',
+ ()=>ask('Двері відчинено. До стіни дійшов протяг.',[['Не зачиняти',()=>{boost(3.5);say(['B:Їх ЛИШИЛИ ВІДЧИНЕНИМИ! Сміливо! Нерозважливо! Мої папери на КУХНІ!','D:Видно, як реагує верхній край. Став матовий і трохи самовдоволений.'])}],['Зачинити двері',()=>{boost(-1);say(['B:ГРЮК! Двері зачинено! Прапорці завмерли! І всі теж!','D:Безпечно. Обережно. Так фінішують дев’ятими.'])}]])])}},
+{id:'bristle',run(){G.act.bristle={t:0,L:200};say(['D:Стривайте. Стривайте. Наблизьте, будь ласка. У фарбі щетинка.','B:ЩЕТИНКА! З ПЕНЗЛЯ! Вона була там УВЕСЬ ЦЕЙ ЧАС!',
+ ()=>ask('У фарбі застрягла щетинка.',[['Пінцет на поле',()=>{if(R()<.6){delete G.act.bristle;boost(1);say(['B:Пінцет зайшов! Пінцет вийшов! ВОНА в нас! Дайте щетинці стілець!','D:Найчистіше вилучення від часів кришки з варенням у дев’яносто четвертому.'])}else{G.prints.push({x:.36,y:.4,k:'smear',a:1});delete G.act.bristle;boost(-2);say(['B:Щетинка в них! А ще трохи ФАРБИ! І шматочок СТІНИ!','D:Пішли по одну щетинку, повернулися з діркою. Ось вам і хірургія.'])}}],['Зробити капітаном',()=>{boost(1.5);say(['B:Щетинці дали капітанську ПОВ’ЯЗКУ! Вона на неї страшенно завелика!','D:Добре. Вона цілий день у гущі подій. Її звати Коліна.'])}]])])}},
+{id:'bubble',run(){G.act.bubble={t:0,L:14};say(['D:Не кричіть, Барнабі. Унизу ліворуч росте бульбашка.','B:(пошепки) Бульбашка. БУЛЬБАШКА. (пошепки) Вибачте. Бульбашка.','D:Якщо лусне, буде кратер. Якщо не лусне, доведеться жити з бульбашкою.',
+ ()=>{if(R()<.5){Q('bubble').pop=Q('bubble').t;sfx.pop();boost(-1.5);flag('Лусь','Чути було аж біля холодильника',2);say(['B:ВОНА ЛУСНУЛА! ВОНА ЗРОБИЛА «ЛУСЬ»! Я ЧУВ «ЛУСЬ»!','D:Маленький кратер. За рік там повісять календар.'])}else{Q('bubble').L=Q('bubble').t+1.5;boost(1);say(['B:Вона СХОВАЛАСЯ! Бульбашка пішла НАЗАД! Куди вони ДІВАЮТЬСЯ, Дот?','D:Ніхто не знає. Ніхто їх не питав.'])}}])}},
+{id:'wave',run(){G.act.wave={t:0,L:12};sfx.murmur();say(['B:Ось і ХВИЛЯ! Глядачі пускають хвилю! Почалося біля вішака!','D:Вони роблять це тихо, щоб берегти вологість. Краса. Ніби живопліт думає.','B:Хвиля дійшла до кінця ряду! У ряду ДЕВ’ЯТЬ людей! Вона ПОВЕРТАЄТЬСЯ!'])}},
+{id:'reporter',run(){say(['B:Ми біля бокової лінії, і з нами погодився поговорити ВАЛИК!','D:Слова валика читає продюсер: «Я зробив, що міг. Їздив угору. Їздив униз. Тепер усе в руках фарби».','B:Ви віддали сьогодні все, що мали?','D:«Так. Фарбу». Відверто. Від губки такого не почуєш.'])}},
+{id:'cloud',run(){G.act.cloud={t:0,L:16};say(['B:Світло ЗМІНЮЄТЬСЯ! Надворі ХМАРА, і вона закрила вікно!','D:Тінь. Вона геть збиває темп висихання. Усі просто стійте тихо. Тихіше.',
+ ()=>ask('Перед вікном зупинилася хмара.',[['Перечекати',()=>{say(['D:Терпіння. Стара школа. У старої школи теж не було вікон.','B:І хмара РУХАЄТЬСЯ! РУХАЄТЬСЯ! Сонце на стіні! Я б РОЗЦІЛУВАВ це сонце!']);boost(.5)}],['Принести лампу',()=>{G.act.lamp={t:0,L:24};boost(2.5);say(['B:Винесли ЛАМПУ! Лампу! З ТОРОЧКАМИ!','D:Сорок ват. Тепле біле. Хтось напише дуже суворого листа про ці торочки.'])}]])])}},
+{id:'shade',run(){say(['B:Там чоловік із КАТАЛОГОМ КОЛЬОРІВ! Він іде до суддів! Він РОЗЛЮЧЕНИЙ і БЕЖЕВИЙ!','D:Каже, що це зовсім не {p}. Каже, що це на два відтінки лівіше.',
+ ()=>ask('Суддя каже, що у вашої фарби не той відтінок.',[['Вимагати зразок',()=>{G.act.swatch={t:0,L:14};say(['B:Дістали ЗРАЗОК! Прикладають! Мружаться! УСІ мружаться!','D:Збігається. Він перепросив у стіни. Стіна прийняла це дуже гідно.']);boost(1.5)}],['Чемно погодитися',()=>{boost(-1);say(['B:Тренер ПОГОДИВСЯ! Той прийшов по сварку й не отримав НІЧОГО! Це зламана людина!','D:Такого я ще не бачила. Він просто стоїть зі своїм каталогом і каже: «Ну, що ж».'])}]])])}},
+{id:'thermo',run(){G.act.thermo={t:0,L:14};say(['B:Щось діється біля ТЕРМОСТАТА! На термостаті РУКА!','D:Дев’ятнадцять градусів. Він думає про двадцять. Дружина дивиться, як він про це думає.',
+ ()=>ask('Хтось тягнеться до термостата.',[['Поставити двадцять',()=>{boost(3);Q('thermo').up=1;say(['B:ДВАДЦЯТЬ! ВІН ПОСТАВИВ ДВАДЦЯТЬ! Одягніть СВЕТР, пане! Він НЕ одягне светр!','D:Фарба в захваті. Рахунок не буде. Але це вже питання січня.'])}],['Одягнути светр',()=>{say(['B:Він ВІДСТУПИВ! Він одягає светр! На светрі ОЛЕНЬ!','D:Розважливо. Пам’ятників за розважливість не ставлять, зате йому тепло.']);boost(-.5)}]])])}},
+{id:'sign',run(){G.act.sign={t:0,L:16};sfx.thud();say(['B:Упала табличка «ПОФАРБОВАНО»! Лежить ОБЛИЧЧЯМ УНИЗ! НІХТО НЕ ЗНАЄ, ЩО ПОФАРБОВАНО!','D:А звідки тоді знаємо МИ, Барнабі?','B:Я НЕ ЗНАЮ! МОЖЕ, Й НЕ ЗНАЄМО! ЦЕ МОЖЕ БУТИ ЩО ЗАВГОДНО!','D:Ось. Стюард її підняв. Задом наперед. Там «онавобрафоП». Нехай буде.'])}},
+{id:'sneeze',run(){say(['B:Суддя зараз ЧХНЕ! З обличчям щось не те! Наростає! Він стоїть обличчям до СТІНИ!','D:Поверніть його! Хтось, поверніть його! Поверніть цю людину на дев’яносто градусів!',
+ ()=>{sfx.pop();G.exc=1;if(R()<.6){boost(.5);say(['B:ПОВЕРНУЛИ! Він чхнув на БОКОВОГО СУДДЮ! О, який ПОРЯТУНОК!','D:До такого готуються. Сподіваються, що не знадобиться, але готуються.'])}else{boost(-2);G.prints.push({x:.78,y:.34,k:'spray',a:1});say(['B:ПРЯМЕ ВЛУЧАННЯ! Угорі праворуч! Уся чверть знову ГЛЯНЦЕВА!','D:Він сам себе покарав. Жовта картка собі. Оце порядність.'])}}])}},
+{id:'fans',run(){G.act.banner={t:0,L:15};say(['B:Гостьовий сектор розгорнув БАНЕР! «ШПАЛЕРИ НАЗАВЖДИ»!','D:Дешево. Дуже дешево. Шов видно.','B:А тепер відповідають господарі! Вони скандують «СУХО! СУХО! СУХО!» голосом, яким говорять у бібліотеці!'])}},
+{id:'sub',run(){say(['B:Рух на лаві! Розминається ЗАМІНА! Це маленька банка ГЛЯНЦЮ!',
+ ()=>ask('Банка глянцю готова вийти на поле.',[['Випустити глянець',()=>{boost(-2);say(['B:Відкрили кришку! Там ПЛІВКА! Він НЕ ГОТОВИЙ! Кришку НАЗАД!','D:Ця банка стоїть у сараї від часів попередньої кухні. Тут поспішати не можна.'])}],['Глянцю, сядьте',()=>{boost(1);say(['D:І правильно. Глянець не кладуть на стіну. Його кладуть на двері, а потім шкодують.','B:Глянець РОЗБИТИЙ! Він закотився під раковину!'])}]])])}},
+{id:'plan',w:1,run(){G.act.plan={t:0,L:18};G.wrong=R()<.45;say(['B:Збоку стоїть чоловік із ПЛАНОМ ПОВЕРХУ. Він його крутить. Він ЗНОВУ його крутить.','D:Він рахує двері. Не люблю, коли рахують двері.',
+ G.wrong?'B:Він дуже ЗБЛІД, Дот! Він показує на ІНШУ кімнату! Я певен, це НІЧОГО!':'B:Він знайшов! Він УСМІХАЄТЬСЯ! Йому потрібен був туалет!'])}}
+];
+function startDrip(){
+ G.drip={x:.24+R()*.5,l:0,v:(.46+R()*.68)*G.p.drip,mode:'run',L:0};G.exc=1;sfx.gasp();G.act={...G.act};
+ say(['B:ПАТЬОКА! ПАТЬОКА! УГОРІ СТІНИ ПАТЬОКА! ВОНА БІЖИТЬ! ВОНА БІЖИТЬ, ДОТ!','D:Це патьока другого тайму. Вони найгірші. У цієї патьоки є ПЛАН.',
+ ()=>flag('Патьоку перевіряють','Чи є гравітація',3),
+ 'B:Судді йдуть до МОНІТОРА! Там фотографія стіни! Вони порівнюють її зі СТІНОЮ!',
+ ()=>ask('До плінтуса біжить патьока.',[['Оскаржити патьоку',()=>{if(R()<.62){G.drip.mode='held';boost(1);flag('Патьоку скасовано','Визнано «довгою крапкою»',2.8);say(['B:СКАСОВАНО! Це НЕ патьока! Її визнали ДОВГОЮ КРАПКОЮ! Я НІКОЛИ не бачив такого правила!','D:Сторінка чотириста. «Патьока, яка спинилася, — це крапка з амбіціями». І вона спинилася. Дивовижно.'])}else{G.drip.v*=1.5;flag('Патьоку зараховано','І вона втікає',2.8);say(['B:Патьока СТОЇТЬ на своєму! Ну, не стоїть! БІЖИТЬ! Біжить ШВИДШЕ!','D:Ви її образили. Патьоці було просто цікаво. А тепер вона хоче перемогти.'])}}],['Нехай біжить',()=>{G.drip.v*=.85;say(['B:Тренер дозволяє їй БІГТИ! То вперед! ВПЕРЕД, ПРЕКРАСНА ПАТЬОКО!','D:Якщо вона дістанеться плінтуса, це окремий учасник. Такий закон.'])}]])]);
+}
+
+/* ---------- PLAYER ACTIONS ---------- */
+function command(k){
+ if(!G||paused||G.cd>0||G.choice||G.phase!=='play'&&G.phase!=='extra')return;
+ G.cd=1.4;G.cmds++;const c=CMDS[k],e=(1+R()*6)/1e4*(k==='br'?-1:1);G.eff+=e;G.d=Math.max(0,G.d+e);
+ $('cmds').classList.add('wait');sfx.tap();
+ plus((e>0?'+':'–')+Math.abs(e).toFixed(4)+'% — '+c.up);
+ let l=draw1(k,c.r);
+ if(k==='en'){G.enc++;if(G.enc===5)l=['D:Обережно, тренере. Похвали дуже багато. Фарба вже інакше тримається.'];if(G.enc===7)l=['B:Фарба попросила ДЗЕРКАЛО, Дот! ВЛАСНЕ дзеркало!','D:Забагато підбадьорювання. Далі вона захоче агента.'];if(G.enc>=9){say(['B:Щось відбувається! Фарба ВІДКЛЕЮЄТЬСЯ від стіни! У неї ЗІБРАНА ВАЛІЗА!','D:Ви на один раз більше, ніж треба, сказали їй, що вона особлива. Вона повірила.',()=>finish('diva')],{now:1});G.q.length=Math.min(G.q.length,3);G.phase='over';return}}
+ if(k==='br'){G.brea++;if(G.drip&&G.drip.mode==='run')G.drip.v*=.93;if(G.brea===4)l=['D:Щось тут стає задушливо. Це вже чотири глибокі подихи. Мені запітніли окуляри.'];if(G.brea===7){l=['B:Біля вимикача маленька ХМАРКА! Тренер зробив ПОГОДУ!','D:Ще один такий подих, і заговорять про другий шар.']}}
+ say(l,{now:1,r:1});
+}
+function touch(x,y){
+ if(!G||paused||(G.phase!=='play'&&G.phase!=='extra')||G.repT>0||G.tcd>0)return;
+ G.touch++;G.tcd=1.2;G.prints.push({x,y,k:'finger',a:R()*1-.5});G.exc=1;endChoice();hide('stat');G.statT=0;sfx.squelch();sfx.whistle(1);boost(-1.5);
+ if(G.touch===1){flag('Скандал!','Тренер торкнувся фарби',3);G.q=[];G.cur=0;say(['B:НІ! НІ! ТРЕНЕР ТОРКНУВСЯ! ТАМ ПАЛЕЦЬ! НА ФАРБІ ПАЛЕЦЬ!','D:Я на хвилинку зніму навушники.','B:Суддя дістав ЖОВТУ картку! На ній трохи фарби! На ВСЬОМУ трохи фарби!','D:Ще два рази, і все. Гляньте на цей відбиток. Ним можна розкрити злочин.'])}
+ else if(G.touch===2){flag('Знову торкнувся!','Останнє попередження',3);G.q=[];G.cur=0;say(['B:ЗНОВУ! Тренер ЗНОВУ торкнувся! Щоб перевірити, чи ДОСІ МОКРО! ДОСІ БУЛО МОКРО!','D:Усі так роблять. Усі. Але не тут. Не на цьому рівні. Не тим самим пальцем.','B:Ще одне торкання, і тренера НЕМАЄ! Уже міряють ДВЕРІ!'])}
+ else{flag('Дискваліфікація','Третє торкання за матч',4);G.q=[];G.cur=0;G.phase='over';say(['B:ТРИ! ТРИ ТОРКАННЯ! ЧЕРВОНА КАРТКА! І РУКА ЧЕРВОНА! НУ, НЕ ЧЕРВОНА, АЛЕ ВИ МЕНЕ ЗРОЗУМІЛИ!','D:Мені нічого сказати. Мені є що сказати, але це сімейний канал.',()=>finish('dq')])}
+}
+
+/* ---------- HALF-TIME ---------- */
+function halftime(){
+ G.phase='half';G.ht=0;endChoice();hide('rep');G.repT=0;hide('stat');G.q=[];G.cur=0;sfx.whistle(2);flag('Перерва',G.p.n+' '+Math.min(G.d,99.9).toFixed(1)+'% сухо',2.6);$('ch').textContent='Перерва';G.act={bristle:G.act.bristle};if(!G.act.bristle)delete G.act.bristle;
+ const show=pick([['Ансамбль «Телескопічна штанга»','«Угору, вниз і знову вгору»'],['Три валики й ванночка','«Серенада другого шару»'],['Синхронні маляри','«Обережно, лампа»']]);G.show=show[0];
+ say(['B:ПЕРЕРВА! Дихайте всі! Не в той бік! А ось і КОНЦЕРТ!',
+ ()=>{G.stage=.001;sfx.music();flag(show[0],show[1],3)},
+ "D:"+show[0]+', номер '+show[1]+'. Якось я бачила їх на стоянці. Це змінило моє життя. Довелося переставити машину.',
+ 'B:Вони йдуть УГОРУ! Вони йдуть УНИЗ! Яка СИНХРОННІСТЬ! Середній трохи ВІДСТАЄ, і я його ОБОЖНЮЮ!',
+ ()=>ask('Розмова в перерві. Що ви скажете фарбі?',[['Кричати про гордість',()=>{boost(R()<.5?3:-2.5);say(['B:Тренер викричав ОБИДВІ ЛЕГЕНІ! Кинуто чашку! ПЛАСТИКОВУ чашку! Але КИНУТО!','D:Фарба добре це сприйняла. Вона вміє слухати. Ще жодного разу не перебила.'])}],['Прочитати вголос банку',()=>{boost(1.5);say(['B:Тренер читає БАНКУ! «Перед використанням ретельно перемішати». У залі немає жодного сухого ока!','D:Сухої стіни в залі теж немає, і в цьому проблема.'])}],['Посидіти мовчки',()=>{boost(.5);say(['D:Тиша. П’ятнадцять хвилин, лише вони двоє. Щось між ними пройшло. Можливо, випари.','B:Я не міг дивитися! Я подивився все!'])}]],10),
+ ()=>{if(G.phase==='half')second()}]);
+}
+function second(){G.phase='play';endChoice();G.half=2;G.clock=HALF;G.stage=0;G.wipe=1;sfx.whistle();$('ch').textContent='2-й тайм';flag('Другий тайм','Фарба не міняється сторонами',2.2);G.nEv=G.t+10+R()*3;G.nRep=G.t+18;G.nStat=G.t+6;
+ say(['B:Ми ЗНОВУ З ВАМИ! Фарба вийшла на другий тайм ТОЧНО ТАКА, як була!','D:Саме це й хочеться бачити. Послідовність.'])}
+function fulltime(extra){
+ if(!extra&&G.d>95&&G.d<100&&!(G.cmds===0)&&!G.wrong&&G.brea<8){G.phase='extra';G.xt=0;$('ch').textContent='Додатковий час';sfx.whistle();flag('Додатковий час на висихання','Надто липко, щоб сказати',3);G.q=[];say(['B:НЕМОЖЛИВО ВИЗНАЧИТИ! Буде ДОДАТКОВИЙ ЧАС НА ВИСИХАННЯ! Я скасував СТОМАТОЛОГА!','D:Саме тут вирішуються чемпіонати. Або тут, або в коморі, чоловіком на ім’я Рой.','B:Гляньте на останню пляму! Вона зникає! ЗНИКАЄ! Зникає ТАК ПОВІЛЬНО!','D:Нікому не спиратися. Нікому навіть не мати ліктів.']);return}
+ G.phase='over';endChoice();hide('stat');hide('rep');G.repT=0;sfx.whistle(2);flag('Фінальний свисток','Офіційний тест на сухість',3);G.act.bud={t:0,L:60};G.exc=1;G.q=[];G.cur=0;
+ const w=G.wrong?'wrong':G.cmds===0?'zen':G.brea>=8?'coat':G.d>=100?'champ':'tacky';
+ say(['B:КІНЕЦЬ МАТЧУ! І ось суддя з ОФІЦІЙНОЮ ВАТНОЮ ПАЛИЧКОЮ! Це ТА САМА МИТЬ!','D:Рівний зап’ясток. Добрий захід. До палички два сантиметри. Я забула, як ковтати.',
+ w==='wrong'?'B:СТРИВАЙТЕ! Чоловік із планом поверху БІЖИТЬ! Він кричить: «СУСІДНІ ДВЕРІ»! Він кричить: «СУСІДНІ ДВЕРІ»!':w==='zen'?'B:Паличка ЧИСТА! І судді хочуть знати, хто це ТРЕНУВАВ! Вони не знаходять ЖОДНИХ СЛІДІВ тренера!':w==='coat'?'B:Паличка ВОЛОГА! Волога й пахне М’ЯТОЮ! Вони тягнуться до ВЕЛИКОЇ ПЕЧАТКИ!':w==='champ'?'B:КОНТАКТ! Відходить… відходить… ЧИСТА! ВОНА ЧИСТА! СУХО! СТІНА СУХА!':'B:КОНТАКТ! Відходить… НЕ відходить! ПРИЛИПЛА! ПАЛИЧКА ПРИЛИПЛА!',
+ ()=>finish(w)]);
+}
+function finish(id){
+ if(G.end)return;G.end=id;G.phase='done';endChoice();const E=ENDS[id],n=(store.e[id]|0)+1,first=n===1;store.e[id]=n;store.w=(store.w|0)+1;save();
+ id==='dq'||id==='tacky'||id==='coat'?sfx.gasp():sfx.cheer();
+ const x=$('end'),got=Object.keys(ENDS).filter(k=>store.e[k]).length;
+ const q=id==='wrong'?'<blockquote>«То на що ж ми ДИВИЛИСЯ, Дот?»<span>Барнабі Трапп</span></blockquote><blockquote>«На стіну, Барнабі. Ми дивилися на стіну».<span>Дот Квілфезер</span></blockquote>':'<blockquote>«'+E.q[1]+'»<span>'+(E.q[0]==='B'?'Барнабі Трапп':'Дот Квілфезер')+'</span></blockquote>';
+ const st=[['Сухість',Math.min(G.d,100).toFixed(4)+'%'],['Дано вказівок',G.cmds],['Загальний вплив тренера',(G.eff>=0?'+':'–')+Math.abs(G.eff).toFixed(4)+'%'],['Торкання',G.touch],['Найдовша патьока',G.drip?Math.round(G.drip.l*182)+' см':'Немає'],['Голи','0']];
+ x.innerHTML='<div class="top"><svg viewBox="30 0 180 200" aria-hidden="true">'+art[id]+'</svg><h2>'+E.h+'</h2></div><div class="in"><p>'+fill(E.t)+'</p>'+q+'<div class="two"><button class="go" id="again">Матч-реванш</button><button id="home">Змінити фарбу</button></div><p id="found">'+(first?'Новий фінал. ':'')+got+' з 8 фіналів знайдено.</p><dl>'+st.map(s=>'<div><dt>'+s[0]+'</dt><dd>'+s[1]+'</dd></div>').join('')+'</dl></div>';
+ x.hidden=false;x.scrollTop=0;$('again').onclick=()=>{x.hidden=true;newMatch()};$('home').onclick=()=>{x.hidden=true;G=null;home()};
+}
+
+/* ---------- LOOP ---------- */
+function step(dt){
+ if(!G||paused||G.phase==='done')return;
+ G.t+=dt;G.cd-=dt;G.tcd=(G.tcd||0)-dt;if(G.cd<=0)$('cmds').classList.remove('wait');$('cmds').classList.toggle('off',G.phase==='over');
+ G.exc=Math.max(.12,G.exc-dt*.09);if(G.wipe>0)G.wipe=Math.max(0,G.wipe-dt*1.6);
+ for(const k in G.act){const a=G.act[k];if(!a)continue;a.t+=dt;if(a.t>a.L)delete G.act[k]}
+ if(G.flagT>0&&(G.flagT-=dt)<=0)hide('flag');if(G.statT>0&&(G.statT-=dt)<=0)hide('stat');
+ if(G.repT>0&&(G.repT-=dt)<=0){hide('rep');G.wipe=1}
+ if(G.stage)G.stage+=dt;
+ if(G.phase==='play'){
+  G.clock+=dt;let r=G.base*dt,k=clamp(G.pend,-.35*dt,.55*dt);G.pend-=k;G.d+=r+k;
+  if(G.half===1&&G.clock>=HALF&&!G.choice)return halftime();
+  if(G.clock>=HALF*2&&!G.choice)return fulltime();
+  if(!G.drip&&G.half===2&&G.clock>G.dripAt&&!G.choice&&G.q.length<2)startDrip(),G.nEv=G.t+24,G.nRep=Math.max(G.nRep,G.t+16);
+ }else if(G.phase==='extra'){G.xt+=dt;G.d+=.27*dt;if(G.xt>15)return fulltime(true)}
+ const live=G.phase==='play'||G.phase==='extra';
+ if(G.drip&&G.drip.mode==='run'&&live){G.drip.l+=G.drip.v*dt/46*(.6+.8*Math.abs(Math.sin(G.t*1.3)));if(G.drip.l>=1){G.drip.l=1;G.phase='over';endChoice();G.q=[];G.cur=0;flag('Вона дісталася плінтуса','Визнано нового учасника',3.4);sfx.whistle();say(['B:ВОНА ТАМ! ПАТЬОКА НА ПЛІНТУСІ! ВОНА ОБІГНАЛА ВЛАСНУ ФАРБУ!','D:За статтею дев’ять це окремий учасник, і фінішував він першим.',()=>finish('drip')])}}
+ if(G.choice){G.choice.t-=dt;if(G.cur<=-.9&&G.choice.t>1.8){const l=draw1('N',NUDGE);speak({w:l[0],t:l.slice(2)})}const u=$('ask').querySelector('u');if(u)u.style.transform='scaleX('+clamp(G.choice.t/G.choice.T,0,1)+')';if(G.choice.t<=0){const c=G.choice;endChoice();say(['D:Відповіді з лави немає. За них вирішив годинник.']);c.opts[c.opts.length-1][1]()}}
+ G.cur-=dt;
+ let guard=0;while(G&&G.cur<=0&&!G.choice&&G.q.length&&guard++<9){const it=G.q.shift();if(it.f)it.f();else speak(it);if(G.phase==='done')return}
+ if(live&&!G.q.length&&!G.choice&&G.cur<=.05)next();
+ if(live&&G.t>G.nStat&&G.repT<=0&&!G.choice){showStat();G.nStat=G.t+11+R()*4}
+ if(G.t>G.nTick){G.nTick=G.t+6.5;$('tick').innerHTML='<b>Інші матчі:</b> ';$('tick').append(draw1('T',TICKER))}
+}
+function next(){
+ if(G.t>G.nEv&&G.clock<HALF*2-9&&!(G.half===1&&G.clock>HALF-9)&&G.phase==='play'){let e=G.decks.ev.pop();if(e){G.nEv=G.t+17+R()*5;G.evs=(G.evs||[]).concat(e.id);return e.run()}}
+ if(G.t>G.nRep&&G.phase==='play'){G.nRep=G.t+21+R()*6;return replay()}
+ if(G.decks.own.length&&R()<.16)return say([G.decks.own.pop()]);
+ const p=G.clock<22?'E':G.clock>HALF*1.62?'L':'M';say(draw1(p,p==='E'?EARLY:p==='L'?LATE:MID));
+}
+function showStat(){const s=draw1('S',STATS)();$('stat').innerHTML='<h3>'+s[0]+'</h3>'+s.slice(1).map(r=>'<div><span>'+r[0]+'</span><b>'+r[1]+'</b><i><u style="width:'+clamp(r[2],0,100)+'%"></u></i></div>').join('');$('stat').hidden=false;G.statT=4.6}
+function replay(){
+ hide('stat');G.statT=0;G.repT=9;G.repL=9;G.wipe=1;{let f={x:.5,y:.5};for(let i=0;i<400;i++){const x=.2+R()*.6,y=.22+R()*.56;if(Math.abs(field[(y*NH|0)*NW+(x*NW|0)]-G.d*1.06+1)<2.5){f={x,y};break}}G.focus=f}
+ const cam=pick(['Камера «Плінтус»','Камера «Драбина»','Камера 6, тримає Ніл','Камера «Банка»','Камера «Вимикач»']),sp=pick(['400','900','1,200','9,000']);
+ $('rep').innerHTML='Уповільнений повтор<small>'+cam+', 1/'+sp+' швидкість</small>';$('rep').hidden=false;
+ say(pick([
+ ['B:Подивімося ЩЕ РАЗ! Ось! ОСЬ! Ви БАЧИЛИ, як вологе стало ВОЛОГУВАТИМ?','D:Дивіться на край. Зараз. Зараз. Ось. Ні. Це крихта на об’єктиві.'],
+ ['D:У сповільненні видно, що відбувається точно те саме, але довше.','B:ПОЕЗІЯ! Повільна, повільна поезія!'],
+ ['B:Із цього ракурсу видно ТОЧНУ мить, коли нічого не відбувається!','D:І саме це вивчатимуть тренери. Проміжок між нічим і нічим.'],
+ ['D:Якщо я обведу кружечком отут, ви побачите ділянку, яку я обвела кружечком.','B:Ось за що їй платять! ОСЬ за що їй платять!'],
+ ['B:Перемотайте назад! НАЗАД! Якщо назад, вона МОКРІША!','D:Так працює час, Барнабі. Але згодна, захопливо.'],
+ ['B:На звичайній швидкості це пропускаєш! На повільній ТЕЖ пропускаєш, зате ЯК ДЕТАЛЬНО!','D:Чудова молекула, друга зліва. Дуже старається.'],
+ ['D:Гляньте, як тримає форму. Прямокутник. Це в неї від стіни.','B:Видно її маленьке ОБЛИЧЧЯ! У неї немає обличчя! Але його ВИДНО!']]));
+}
+
+/* ---------- WALL + SCENE ---------- */
+const NW=240,NH=160,wall=document.createElement('canvas'),gloss=document.createElement('canvas');wall.width=gloss.width=NW;wall.height=gloss.height=NH;
+let field=new Float32Array(NW*NH),lastD=-9,lastC='';
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function makeWall(){
+ const s=R()*999,h=(x,y)=>{const a=Math.sin(x*127.1+y*311.7+s)*43758.5453;return a-Math.floor(a)},sm=t=>t*t*(3-2*t);
+ const n=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),u=sm(x-i),v=sm(y-j);return (h(i,j)*(1-u)+h(i+1,j)*u)*(1-v)+(h(i,j+1)*(1-u)+h(i+1,j+1)*u)*v};
+ let lo=9,hi=-9;for(let y=0;y<NH;y++)for(let x=0;x<NW;x++){const ed=Math.min(x,NW-x,y,NH-y)/NH;let v=n(x/46,y/38)*.6+n(x/17,y/19)*.24+n(x/6,y/30)*.07+n(x/3,y/5)*.03+Math.min(ed,.4)*.7;field[y*NW+x]=v;lo=Math.min(lo,v);hi=Math.max(hi,v)}
+ const o=[...field].sort((a,b)=>a-b);for(let i=0;i<field.length;i++){let a=0,b=o.length;while(a<b){const m=a+b>>1;o[m]<field[i]?a=m+1:b=m}field[i]=a/o.length*100}
+ lastD=-9;
+}
+function paintWall(d,c){
+ if(Math.abs(d-lastD)<.25&&c===lastC)return;lastD=d;lastC=c;
+ const C=hex(c),a=wall.getContext('2d'),b=gloss.getContext('2d'),A=a.createImageData(NW,NH),B=b.createImageData(NW,NH);
+ for(let i=0;i<NW*NH;i++){const w=clamp((field[i]-d*1.06+5)/7,0,1),x=i%NW,k=.75+.25*(1-w)+((x*7%13)/13-.5)*.018,l=(1-w)*18;for(let j=0;j<3;j++)A.data[i*4+j]=C[j]*k+l;A.data[i*4+3]=255;B.data[i*4]=B.data[i*4+1]=B.data[i*4+2]=255;B.data[i*4+3]=w*255}
+ a.putImageData(A,0,0);b.putImageData(B,0,0);
+}
+const tmp=document.createElement('canvas');
+function rr(c,x,y,w,h,r){c.beginPath();c.roundRect?c.roundRect(x,y,w,h,r):c.rect(x,y,w,h)}
+function drawScene(cv,t,title){
+ const dpr=Math.min(devicePixelRatio||1,2),W=cv.clientWidth,H=cv.clientHeight;if(!W||!H)return;
+ if(cv.width!==(W*dpr|0)||cv.height!==(H*dpr|0)){cv.width=W*dpr;cv.height=H*dpr}
+ const c=cv.getContext('2d');c.setTransform(dpr,0,0,dpr,0,0);
+ const p=title?PAINTS[sel]:G.p,d=title?38+Math.sin(t*.15)*8:Math.min(G.d,100),A=title?{}:G.act,u=Math.min(W,H*1.3)/400;
+ // room
+ let g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0c2a69');g.addColorStop(1,'#2b63c9');c.fillStyle=g;c.fillRect(0,0,W,H);
+ const X=W*.045,Y=H*(title?.05:.07),w=W*.91,h=H*(title?.77:.68),fl=Y+h+H*.05;
+ // floor
+ c.fillStyle='#e9d8bd';c.fillRect(0,fl,W,H-fl);c.fillStyle='#dcc7a5';for(let i=0;i<7;i++){c.beginPath();const a=W*(i/6);c.moveTo(a,fl);c.lineTo(a+(a-W/2)*.6+3*u,H);c.lineTo(a+(a-W/2)*.6,H);c.fill()}
+ // plaster and tape
+ c.fillStyle='#f4f1ea';c.fillRect(X-W*.045,Y-H*.07,W,h+H*.07);
+ c.fillStyle='#5b93f0';c.fillRect(X-9*u,Y-9*u,w+18*u,h+9*u);c.fillStyle='#4a82e2';for(let i=0;i<w;i+=26*u)c.fillRect(X+i,Y-9*u,2,9*u);
+ paintWall(d,p.c);
+ const rep=!title&&G.repT>0;
+ c.save();c.beginPath();c.rect(X,Y,w,h);c.clip();
+ if(rep){const z=1+2.6*clamp((G.repL-G.repT)/1,0,1),fx=X+w*G.focus.x,fy=Y+h*G.focus.y;c.translate(X+w/2,Y+h/2);c.scale(z,z);c.translate(-fx+(fx-X-w/2)*(1-1/z)*0,-fy)}
+ wallLayer(c,X,Y,w,h,t,title,u,d,p);
+ c.restore();
+ if(rep){ // telestrator
+  const k=clamp((G.repL-G.repT-1.6)/1.4,0,1);c.strokeStyle='#fff';c.lineWidth=5*u;c.lineCap='round';c.beginPath();for(let i=0;i<=40*k;i++){const a=-1+i/40*6.7,r=(1+i*.004)*Math.min(w,h)*.2;c.lineTo(X+w/2+Math.cos(a)*r*1.35,Y+h/2+Math.sin(a)*r)}c.stroke();
+  c.strokeStyle='#fff';if(k===1){c.beginPath();const ax=X+w*.84,ay=Y+h*.86,bx=X+w/2+h*.25,by=Y+h/2+h*.19;c.moveTo(ax,ay);c.lineTo(bx,by);c.moveTo(bx+18*u,by+1);c.lineTo(bx,by);c.lineTo(bx+3*u,by+18*u);c.stroke()}
+  for(let i=0;i<5;i++){const q=(G.repL-G.repT)*(.035+i*.006)+i*.05,x=X+w/2+(i-2)*30*u+Math.sin(t+i*2)*4*u,y=Y+h*(.62-q);c.globalAlpha=clamp(1.3-q*2.4,0,1);c.fillStyle='#dff0ff';c.beginPath();c.arc(x,y,8*u,0,7);c.fill();c.fillStyle='#10172b';c.beginPath();c.arc(x-2.6*u,y-1*u,1.2*u,0,7);c.arc(x+2.6*u,y-1*u,1.2*u,0,7);c.fill();c.strokeStyle='#10172b';c.lineWidth=1.2*u;c.beginPath();c.arc(x,y+1.5*u,2.6*u,.2,2.9);c.stroke()}c.globalAlpha=1;
+  c.fillStyle='#10172b';c.fillRect(X,Y+h-7*u,w,7*u);c.fillStyle='#ff4a2e';c.fillRect(X,Y+h-7*u,w*(1-G.repT/G.repL),7*u)
+ }
+ // light pool and cloud
+ if(!title&&A.cloud){const k=Math.min(1,A.cloud.t/2,(A.cloud.L-A.cloud.t)/2);c.fillStyle='rgba(12,30,80,'+.3*k+')';c.fillRect(0,0,W,Y+h)}
+ // skirting board
+ c.fillStyle='#fff';c.fillRect(0,Y+h,W,fl-Y-h);c.fillStyle='#cbd3e4';c.fillRect(0,fl-4*u,W,4*u);c.fillRect(0,Y+h+3*u,W,2*u);
+ if(title){tin(c,W*.83,H*.985,u*(W<560?.95:1.45),p);if(H>560)ladder(c,W*.05,H*.99,u*1.1);return}
+ if(!rep)actors(c,A,X,Y,w,h,fl,u,t,W,H,p);
+ if(G.stage)show(c,W,H,X,Y,w,h,u,t);
+ referee(c,W*.915,fl+H*.1,u*Math.min(1.1,H/330),t,A);tin(c,W*.09,fl+H*.085,u*.75,p);
+ crowd(c,W,H,fl,u,t,p,A);
+ if(G.wipe>0){const k=1-G.wipe,x=W*(-.45+1.9*k),ww=W*.42;c.fillStyle='#1d5bd0';c.fillRect(x-ww,0,ww,H);c.fillStyle='#fff';c.fillRect(x-14*u,0,34*u,H);c.fillStyle='#c9d6ee';c.fillRect(x+8*u,0,12*u,H)}
+}
+function wallLayer(c,X,Y,w,h,t,title,u,d,p){
+ c.imageSmoothingEnabled=true;c.drawImage(wall,X,Y,w,h);
+ // moving sheen where wet
+ if(tmp.width!==NW){tmp.width=NW;tmp.height=NH}
+ const m=tmp.getContext('2d');m.globalCompositeOperation='source-over';m.clearRect(0,0,NW,NH);m.drawImage(gloss,0,0,NW,NH);m.globalCompositeOperation='source-in';
+ const s=calm?.4:(t*.05)%1.6-.3,g=m.createLinearGradient(NW*(s-.35),0,NW*(s+.35),NH*.8);g.addColorStop(0,'rgba(255,255,255,.05)');g.addColorStop(.45,'rgba(255,255,255,.36)');g.addColorStop(.55,'rgba(255,255,255,.12)');g.addColorStop(.62,'rgba(255,255,255,.26)');g.addColorStop(1,'rgba(255,255,255,.05)');m.fillStyle=g;m.fillRect(0,0,NW,NH);c.drawImage(tmp,X,Y,w,h);
+ // light switch
+ const lx=X+w*.9,ly=Y+h*.5;c.fillStyle='rgba(16,23,43,.22)';rr(c,lx-9*u,ly-12*u,24*u,32*u,4*u);c.fill();c.fillStyle='#fff';rr(c,lx-12*u,ly-15*u,24*u,32*u,4*u);c.fill();c.fillStyle='#cbd3e4';c.fillRect(lx-4*u,ly-6*u,8*u,14*u);
+ if(title)return;
+ const lite='rgba(255,255,255,.5)',dk='rgba(16,23,43,.3)';
+ for(const q of G.prints){const x=X+w*q.x,y=Y+h*q.y;c.save();c.translate(x,y);
+  if(q.k==='finger'){c.rotate(q.a);c.fillStyle=dk;c.beginPath();c.ellipse(1.5*u,2*u,12*u,16*u,0,0,7);c.fill();c.fillStyle='#f4f1ea';c.beginPath();c.ellipse(0,0,11*u,15*u,0,0,7);c.fill();c.strokeStyle=p.c;c.lineWidth=1.8*u;for(let i=1;i<4;i++){c.beginPath();c.ellipse(0,2*u,i*2.7*u,i*3.8*u,0,2.6,6.8);c.stroke()}}
+  else if(q.k==='tail'){c.strokeStyle='#f4f1ea';c.lineWidth=6*u;c.lineCap='round';c.beginPath();c.moveTo(-40*u,0);c.quadraticCurveTo(0,-14*u,44*u,2*u);c.stroke()}
+  else if(q.k==='smear'){c.fillStyle='#f4f1ea';c.beginPath();c.ellipse(0,0,15*u,6*u,-.5,0,7);c.fill()}
+  else{c.fillStyle=lite;for(let i=0;i<22;i++){const a=i*2.4,r=Math.sqrt(i)*8*u;c.beginPath();c.arc(Math.cos(a)*r,Math.sin(a)*r,(1.5+i%3)*u,0,7);c.fill()}}
+  c.restore()}
+ if(G.drip){const x=X+w*G.drip.x,y0=Y+h*.07,L=G.drip.l*h*.93,C=hex(p.c).map(v=>v*.72|0);c.fillStyle=dk;rr(c,x-3*u,y0,11*u,L+4*u,6*u);c.fill();c.fillStyle='rgb('+C+')';c.beginPath();c.moveTo(x-11*u,y0-3*u);c.quadraticCurveTo(x-4*u,y0,x-4*u,y0+10*u);c.lineTo(x-4*u,y0+L);c.arc(x,y0+L,7.5*u,2.6,.54,true);c.lineTo(x+4*u,y0+10*u);c.quadraticCurveTo(x+4*u,y0,x+11*u,y0-3*u);c.fill();c.fillStyle='rgba(255,255,255,.75)';c.beginPath();c.ellipse(x-2.5*u,y0+L-1*u,1.8*u,3.4*u,.3,0,7);c.fill()}
+ const A=G.act;
+ if(A.bristle){c.strokeStyle='#2c1a10';c.lineWidth=2*u;c.beginPath();c.moveTo(X+w*.34,Y+h*.42);c.quadraticCurveTo(X+w*.37,Y+h*.36,X+w*.4,Y+h*.4);c.stroke()}
+ if(A.bubble&&A.bubble.pop===undefined){const r=Math.min(A.bubble.t*2.4,17)*u,x=X+w*.22,y=Y+h*.74;c.fillStyle=dk;c.beginPath();c.arc(x+2*u,y+3*u,r,0,7);c.fill();c.fillStyle=p.c;c.beginPath();c.arc(x,y,r,0,7);c.fill();c.fillStyle='rgba(255,255,255,.7)';c.beginPath();c.ellipse(x-r*.35,y-r*.4,r*.28,r*.18,-.6,0,7);c.fill()}
+ else if(A.bubble){c.strokeStyle='#f4f1ea';c.lineWidth=2.5*u;c.beginPath();c.arc(X+w*.22,Y+h*.74,9*u,0,7);c.stroke()}
+ if(A.fly){const f=A.fly;let x=X+w*(.5+.34*Math.sin(f.t*1.1)),y=Y+h*(.4+.26*Math.sin(f.t*1.9));if(f.land){f.x??=x;f.y??=y;x=f.x;y=f.y}c.fillStyle='#10172b';c.beginPath();c.ellipse(x,y,5*u,3.6*u,0,0,7);c.fill();c.fillStyle='rgba(255,255,255,.85)';c.beginPath();c.ellipse(x-3*u,y-4*u,4*u,2.2*u,.7,0,7);c.ellipse(x+3*u,y-4*u,4*u,2.2*u,-.7,0,7);c.fill()}
+ if(A.lamp){const g=c.createRadialGradient(X+w*.62,Y+h*.85,5,X+w*.62,Y+h*.85,w*.5);g.addColorStop(0,'rgba(255,236,170,.75)');g.addColorStop(1,'rgba(255,236,170,0)');c.fillStyle=g;c.fillRect(X,Y,w,h)}
+}
+function actors(c,A,X,Y,w,h,fl,u,t,W,H,p){
+ if(A.cat){const k=A.cat.t/A.cat.L,x=-60*u+(W+120*u)*k,y=fl+6*u,b=calm?0:Math.sin(t*9)*3*u;c.fillStyle='#10172b';c.beginPath();c.ellipse(x,y-22*u,27*u,13*u,0,0,7);c.fill();c.beginPath();c.arc(x+28*u,y-34*u,11*u,0,7);c.fill();c.beginPath();c.moveTo(x+19*u,y-40*u);c.lineTo(x+20*u,y-54*u);c.lineTo(x+28*u,y-44*u);c.lineTo(x+36*u,y-54*u);c.lineTo(x+38*u,y-38*u);c.fill();c.strokeStyle='#10172b';c.lineCap='round';c.lineWidth=7*u;c.beginPath();c.moveTo(x-24*u,y-26*u);c.quadraticCurveTo(x-46*u,y-30*u,x-38*u,y-70*u+b);c.stroke();c.lineWidth=6*u;[-17,-8,12,20].forEach((q,i)=>{c.beginPath();c.moveTo(x+q*u,y-16*u);c.lineTo(x+q*u+(i%2?b:-b)*1.6,y);c.stroke()});c.fillStyle='#fff';c.beginPath();c.arc(x+32*u,y-36*u,2*u,0,7);c.fill()}
+ if(A.draught){c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=3*u;c.lineCap='round';for(let i=0;i<5;i++){const x=X+((A.draught.t*.35+i*.23)%1.2-.15)*w,y=Y+h*(.15+i*.17);c.beginPath();c.moveTo(x,y);c.bezierCurveTo(x+22*u,y-10*u,x+40*u,y+10*u,x+64*u,y);c.stroke()}}
+ if(A.sign){const f=clamp(A.sign.t*3,0,1),r=A.sign.t>9.5?0:f*1.5;c.save();c.translate(W*.7,fl+14*u);c.rotate(r);c.fillStyle='#f2c531';rr(c,-26*u,-52*u,52*u,48*u,4*u);c.fill();c.fillStyle='#10172b';c.font='700 '+13*u+'px "Sofia Sans Condensed",Arial';c.textAlign='center';if(A.sign.t>9.5)c.scale(-1,1);c.fillText('ПОФАР-',0,-32*u);c.fillText('БОВАНО',0,-17*u);c.restore()}
+ if(A.lamp){const x=W*.62,y=fl+16*u;c.strokeStyle='#10172b';c.lineWidth=4*u;c.beginPath();c.moveTo(x,y);c.lineTo(x,y-74*u);c.stroke();c.fillStyle='#ffe59c';c.beginPath();c.moveTo(x-26*u,y-70*u);c.lineTo(x-14*u,y-104*u);c.lineTo(x+14*u,y-104*u);c.lineTo(x+26*u,y-70*u);c.fill();c.strokeStyle='#c92a10';c.lineWidth=2.5*u;c.beginPath();c.moveTo(x+18*u,y-70*u);c.lineTo(x+18*u+Math.sin(t*2)*3*u,y-54*u);c.stroke()}
+ if(A.thermo){const x=X+w*.9,y=Y+h*.24;c.fillStyle='#fff';c.beginPath();c.arc(x,y,24*u,0,7);c.fill();c.strokeStyle='#ff4a2e';c.lineWidth=4*u;c.beginPath();c.arc(x,y,20*u,2.4,A.thermo.up?6.6:5.2);c.stroke();c.fillStyle='#10172b';c.textAlign='center';c.font='700 '+17*u+'px "Sofia Sans Condensed",Arial';c.fillText(A.thermo.up?'20°':'19°',x,y+6*u)}
+ if(A.swatch){const x=X+w*.52,y=Y+h*.42,k=Math.sin(t*2)*4*u;['#fff',p.c,'#8b929c'].forEach((q,i)=>{c.save();c.translate(x+k,y+60*u);c.rotate((i-1)*.28);c.fillStyle='#fff';rr(c,-16*u,-70*u,32*u,70*u,3*u);c.fill();c.fillStyle=i===1?p.c:i?'#c3a27a':'#e7d8b0';c.fillRect(-13*u,-67*u,26*u,42*u);c.restore()})}
+ if(A.banner){const k=Math.min(1,A.banner.t,A.banner.L-A.banner.t),y=H-H*.2*k+Math.sin(t*3)*2;c.fillStyle='#fff';c.fillRect(W*.16,y-30*u,W*.62,32*u);c.fillStyle='#8b1f58';c.textAlign='center';c.font='700 '+20*u+'px "Sofia Sans Condensed",Arial';c.fillText('ШПАЛЕРИ НАЗАВЖДИ',W*.47,y-7*u)}
+ if(A.plan){const x=W*.24,y=fl+18*u;person(c,x,y,u*1.05,'#7a4fb0');c.save();c.translate(x+4*u,y-46*u);c.rotate(Math.floor(A.plan.t/2.2)*Math.PI/2);c.fillStyle='#fff';c.fillRect(-17*u,-13*u,34*u,26*u);c.strokeStyle='#1d5bd0';c.lineWidth=2*u;c.strokeRect(-13*u,-9*u,26*u,18*u);c.beginPath();c.moveTo(0,-9*u);c.lineTo(0,2*u);c.stroke();c.restore()}
+ if(A.bud){const k=clamp((A.bud.t-3)/4,0,1),x=W*.86-(W*.34)*k,y=Y+h*.55;c.strokeStyle='#fff';c.lineWidth=5*u;c.lineCap='round';c.beginPath();c.moveTo(x+90*u,y+26*u);c.lineTo(x,y);c.stroke();c.fillStyle='#fff';c.beginPath();c.ellipse(x,y,13*u,7*u,.28,0,7);c.fill();c.fillStyle='#cbd3e4';c.beginPath();c.ellipse(x+2*u,y+3*u,9*u,3*u,.28,0,7);c.fill()}
+}
+function person(c,x,y,u,col){c.fillStyle='rgba(16,23,43,.18)';c.beginPath();c.ellipse(x,y,18*u,4*u,0,0,7);c.fill();c.fillStyle='#10172b';c.fillRect(x-9*u,y-28*u,7*u,28*u);c.fillRect(x+2*u,y-28*u,7*u,28*u);c.fillStyle=col;rr(c,x-13*u,y-62*u,26*u,38*u,9*u);c.fill();c.fillStyle='#e2a47b';c.beginPath();c.arc(x,y-74*u,10*u,0,7);c.fill()}
+function referee(c,x,y,u,t,A){person(c,x,y,u,'#ff4a2e');c.fillStyle='#fff';c.fillRect(x-13*u,y-46*u,26*u,4*u);c.fillStyle='#10172b';c.beginPath();c.arc(x,y-77*u,10.5*u,Math.PI,0);c.fill();c.fillRect(x-17*u,y-78*u,12*u,3*u);const card=G.touch&&G.flagT>0;c.strokeStyle='#ff4a2e';c.lineWidth=7*u;c.lineCap='round';c.beginPath();c.moveTo(x-10*u,y-54*u);if(card){c.lineTo(x-24*u,y-84*u);c.stroke();c.fillStyle=G.touch>2?'#c92a10':'#f2c531';c.fillRect(x-31*u,y-108*u,15*u,21*u)}else{c.lineTo(x-20*u,y-40*u);c.stroke();c.fillStyle='#fff';c.fillRect(x-28*u,y-50*u,13*u,16*u)}}
+function tin(c,x,y,u,p){c.fillStyle='rgba(16,23,43,.2)';c.beginPath();c.ellipse(x+6*u,y,34*u,7*u,0,0,7);c.fill();c.fillStyle='#dfe5f1';c.fillRect(x-28*u,y-52*u,56*u,50*u);c.fillStyle='#aab6cf';c.fillRect(x+12*u,y-52*u,16*u,50*u);c.fillStyle=p.c;c.fillRect(x-28*u,y-40*u,56*u,24*u);c.beginPath();c.ellipse(x,y-52*u,28*u,7*u,0,0,7);c.fillStyle='#fff';c.fill();c.beginPath();c.ellipse(x,y-52*u,23*u,5*u,0,0,7);c.fillStyle=p.c;c.fill();c.beginPath();c.moveTo(x-20*u,y-49*u);c.lineTo(x-20*u,y-28*u);c.arc(x-16*u,y-28*u,4*u,Math.PI,0,true);c.lineTo(x-12*u,y-48*u);c.fill()}
+function ladder(c,x,y,u){c.strokeStyle='#ff4a2e';c.lineWidth=8*u;c.lineCap='round';c.beginPath();c.moveTo(x,y);c.lineTo(x+24*u,y-120*u);c.lineTo(x+62*u,y);c.stroke();c.lineWidth=5*u;for(let i=1;i<5;i++){c.beginPath();c.moveTo(x+4.8*i*u,y-24*i*u);c.lineTo(x+(62-7.6*i)*u,y-24*i*u);c.stroke()}}
+const CC=['#8b1f58','#123c93','#c92a10','#10172b','#4a6fb8','#7a4fb0','#33415f'],SK=['#e2a47b','#8d5a3c','#f0c09a','#6b4029','#c98a5e'];
+function crowd(c,W,H,fl,u,t,p,A){
+ const r=clamp(H*.036,9,20);
+ for(let row=0;row<2;row++){const n=Math.ceil(W/(r*2.9)),y0=H-r*(row?.7:2.5);
+  for(let i=0;i<n;i++){const s=Math.sin(i*12.9+row*78)*43.7,z=s-Math.floor(s);let b=calm?0:Math.sin(t*(2+z*2)+z*9)*r*.12*(1+G.exc*3),up=G.exc>.55&&z>.45;if(A.wave){const q=(A.wave.t*.17)%1.1;const dd=Math.abs(i/n-q);if(dd<.12){up=true;b-=r*1.1*(1-dd/.12)}}
+  const x=(i+(row?.1:.6))*r*2.9,y=y0+b;c.fillStyle=CC[(i*3+row*2)%7];rr(c,x-r*1.15,y+r*.7,r*2.3,H,r*.8);c.fill();
+  if(up){c.strokeStyle=CC[(i*3+row*2)%7];c.lineWidth=r*.5;c.lineCap='round';c.beginPath();c.moveTo(x-r,y+r*1.2);c.lineTo(x-r*1.4,y-r*1.1);c.moveTo(x+r,y+r*1.2);c.lineTo(x+r*1.4,y-r*1.1);c.stroke()}
+  c.fillStyle=SK[(i+row*2)%5];c.beginPath();c.arc(x,y,r*.82,0,7);c.fill();c.fillStyle=['#10172b','#7a3d1c','#e9e9f0','#c58a2c'][(i*5+row)%4];c.beginPath();c.arc(x,y-r*.12,r*.86,Math.PI*.95,Math.PI*2.05);c.fill();
+  if(z>.6){c.fillStyle=p.c;c.fillRect(x-r*.95,y+r*.7,r*1.9,r*.45)}}}
+}
+function show(c,W,H,X,Y,w,h,u,t){
+ const k=clamp(G.stage*1.5,0,1);c.fillStyle='#123c93';c.fillRect(X,Y,w,h*k);if(k<1)return;const s=G.stage,b=Y+h;
+ c.fillStyle='#1d5bd0';c.beginPath();c.moveTo(X+w*.5,Y);c.lineTo(X+w*.1,b);c.lineTo(X+w*.9,b);c.fill();c.fillStyle='#8b1f58';c.fillRect(X,b-h*.1,w,h*.1);
+ const cols=['#ff4a2e','#fff',G.p.c],U=Math.min(w/400,h/260);
+ for(let i=0;i<3;i++){const x=X+w*(.22+i*.28)+(calm?0:Math.sin(s*1.6)*16*U),ph=s*3-(i===1?.5:0),y=b-h*.52+Math.sin(ph)*h*.17;
+  c.fillStyle=cols[i];c.fillRect(x-30*U,y,60*U,b-h*.1-y);c.fillStyle='#10172b';c.save();c.translate(x,y);c.rotate(Math.sin(ph*.5)*.12);c.strokeStyle='#dfe5f1';c.lineWidth=5*U;c.beginPath();c.moveTo(34*U,0);c.lineTo(44*U,0);c.lineTo(44*U,-24*U);c.lineTo(0,-24*U);c.lineTo(0,-42*U);c.stroke();c.fillStyle='#f4f1ea';rr(c,-36*U,-13*U,72*U,26*U,10*U);c.fill();c.fillStyle=cols[i];rr(c,-36*U,0,72*U,13*U,8*U);c.fill();c.fillStyle='#10172b';c.beginPath();c.arc(-10*U,-3*U,3*U,0,7);c.arc(10*U,-3*U,3*U,0,7);c.fill();c.strokeStyle='#10172b';c.lineWidth=2.5*U;c.beginPath();c.arc(0,1*U,6*U,.3,2.8);c.stroke();c.fillStyle='#c92a10';rr(c,-6*U,-72*U,12*U,32*U,4*U);c.fill();c.restore()}
+ for(let i=0;i<26;i++){const x=X+((i*.381+Math.sin(s+i)*.02)%1)*w,y=Y+((i*.27+s*(.1+i%5*.02))%1)*h*.88;c.save();c.translate(x,y);c.rotate(s*2+i);c.fillStyle=['#fff','#ff4a2e',G.p.c,'#8fc0ff'][i%4];c.fillRect(-4*U,-2.5*U,8*U,5*U);c.restore()}
+}
+
+/* ---------- SOUND ---------- */
+let ac=null,master,mur,muted=false;try{muted=localStorage.getItem('epd1m')==='1'}catch(e){}
+function audio(){if(ac)return ac.state==='suspended'&&ac.resume();try{ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=muted?0:.8;master.connect(ac.destination);
+ const n=ac.sampleRate*3,bf=ac.createBuffer(1,n,ac.sampleRate),d=bf.getChannelData(0);let l=0;for(let i=0;i<n;i++){l=(l+.03*(R()*2-1))/1.02;d[i]=l*3.2}for(let i=0;i<4000;i++)d[i]=d[i]*i/4000+d[n-4000+i]*(1-i/4000);noiseB=bf;
+ const s=ac.createBufferSource();s.buffer=bf;s.loop=true;s.loopEnd=(n-4000)/ac.sampleRate;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=480;f.Q.value=.7;mur=ac.createGain();mur.gain.value=0;s.connect(f).connect(mur).connect(master);s.start()}catch(e){ac=null}}
+let noiseB=null;
+function tone(f,t0,d,v=.12,type='sine',f2){if(!ac)return;const t=ac.currentTime+t0,o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.012);g.gain.setValueAtTime(v,t+d*.7);g.gain.linearRampToValueAtTime(0,t+d);o.connect(g).connect(master);o.start(t);o.stop(t+d+.05)}
+function hiss(t0,d,f,v,f2){if(!ac||!noiseB)return;const t=ac.currentTime+t0,s=ac.createBufferSource(),b=ac.createBiquadFilter(),g=ac.createGain();s.buffer=noiseB;s.loop=true;b.type='bandpass';b.Q.value=.9;b.frequency.setValueAtTime(f,t);if(f2)b.frequency.linearRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+d*.25);g.gain.linearRampToValueAtTime(0,t+d);s.connect(b).connect(g).connect(master);s.start(t,R()*2);s.stop(t+d+.05)}
+const sfx={whistle(n=0){for(let k=0;k<=n;k++)for(let i=0;i<9;i++)tone(i%2?2350:2180,k*.42+i*.033,.036,.07,'triangle')},tap(){tone(520,0,.06,.07,'triangle',380)},pop(){tone(300,0,.09,.22,'sine',900)},thud(){tone(140,0,.2,.3,'sine',60)},squelch(){hiss(0,.35,900,1.4,300);tone(240,0,.25,.12,'sine',90)},gasp(){hiss(0,.9,500,2.4,1500)},murmur(){hiss(0,2.2,420,1.8,700)},cheer(){hiss(0,3.4,700,3,1100);hiss(.4,3,1300,1.8,900);sfx.music()},music(){[392,494,587,784,587,494,392,494,587,880,784].forEach((f,i)=>tone(f,.2+i*.19,.17,.07,'triangle'))}};
+function muteUI(){$('mute').innerHTML='<svg width="24" height="24" viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z" fill="#10172b"/>'+(muted?'<path d="M16 9l6 6M22 9l-6 6" stroke="#c92a10" stroke-width="2.4"/>':'<path d="M16 8q4 4 0 8M19 5q6 7 0 14" stroke="#10172b" stroke-width="2.2" fill="none"/>')+'</svg>';$('mute').setAttribute('aria-label',muted?'Увімкнути звук':'Вимкнути звук')}
+function plus(t){const s=document.createElement('span');s.className='plus';s.style.left=30+R()*40+'%';s.style.top='58%';s.textContent=t;$('view').append(s);setTimeout(()=>s.remove(),1700)}
+$('clap').onclick=()=>{if(!G||G.phase!=='half')return;G.applause++;G.exc=Math.min(1,G.exc+.3);for(let i=0;i<4;i++)hiss(i*.11+R()*.04,.07,1500+R()*500,2.2);plus(G.applause===1?'1 оплеск':G.applause===8?'Уже якось дивно':G.applause+' оплесків')};
+$('skip').onclick=()=>{if(!G||G.phase!=='half')return;G.q=[];G.cur=0;second()};
+$('mute').onclick=()=>{muted=!muted;audio();if(ac)master.gain.value=muted?0:.8;try{localStorage.setItem('epd1m',muted?'1':'0')}catch(e){}muteUI()};
+
+/* ---------- UI ---------- */
+$('cmds').innerHTML=Object.entries(CMDS).map(([k,c])=>'<button id="c-'+k+'">'+c.b+'</button>').join('');
+for(const k in CMDS)$('c-'+k).onclick=()=>command(k);
+$('cv1').onclick=e=>{const r=$('cv1').getBoundingClientRect(),x=((e.clientX-r.left)/r.width-.045)/.91,y=((e.clientY-r.top)/r.height-.07)/.68;if(x>0&&x<1&&y>0&&y<1)touch(x,y)};
+$('sws').innerHTML=PAINTS.map((p,i)=>'<button id="sw'+i+'" aria-label="'+p.n+'" style="background:'+p.c+'"></button>').join('');
+PAINTS.forEach((p,i)=>$('sw'+i).onclick=()=>{sel=i;save();home()});
+function home(){
+ const p=PAINTS[sel];setTheme(p);$('title').hidden=false;$('end').hidden=true;
+ PAINTS.forEach((_,i)=>$('sw'+i).setAttribute('aria-pressed',i===sel));
+ $('card').innerHTML='<h2>'+p.n+'</h2><p>'+p.bio+'</p><dl><div><dt>Кар’єра</dt><dd>'+p.rec+'</dd></div><div><dt>Найкращий час</dt><dd>'+p.best+'</dd></div><div><dt>Слабкість</dt><dd>'+p.flaw+'</dd></div></dl>';
+ const got=Object.keys(ENDS).filter(k=>store.e[k]);$('cabn').textContent='Фіналів знайдено: '+got.length+' з 8';
+ $('cabl').innerHTML=Object.entries(ENDS).map(([k,e])=>'<li><b>'+(store.e[k]?e.h:'Ще не знайдено')+'</b>'+e.hint+'</li>').join('');
+}
+$('start').onclick=()=>{audio();$('title').hidden=true;newMatch()};
+const setPause=v=>{if(v&&(!G||G.phase==='done'))return;paused=v;$('paused').hidden=!v;if(ac)v?ac.suspend():ac.resume()};
+$('pause').onclick=()=>setPause(true);$('resume').onclick=()=>setPause(false);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)setPause(true)});
+function hud(){if(!G)return;$('dv').textContent=(G.phase==='done'?Math.min(G.d,100):Math.min(G.d,99.9999)).toFixed(4);const m=G.phase==='extra'?90+G.xt/15*5:Math.min(G.clock/HALF*45,G.half===1?45:90),mm=m|0;$('cv').textContent=String(mm).padStart(2,'0')+':'+String((m-mm)*60|0).padStart(2,'0')}
+let last=0;
+function frame(n){
+ const dt=Math.min(.1,(n-last)/1000);last=n;
+ try{if(G){for(let i=0;i<speed&&G;i++)step(dt);if(G&&$('title').hidden&&$('end').hidden&&!paused){hud();drawScene($('cv1'),n/1000,false)}if(mur)mur.gain.value+=((G&&G.phase!=='done'?.25+G.exc*.9:.1)-mur.gain.value)*.05}
+ if(!$('title').hidden){drawScene($('cv2'),n/1000,true)}}catch(e){console.error(e)}
+ requestAnimationFrame(frame)
+}
+makeWall();
+muteUI();home();requestAnimationFrame(frame);
+window.EPD={get G(){return G},step,command,touch,choose,ENDS,finish,PAINTS,set speed(v){speed=v},counts:{lines:EARLY.length+MID.length+LATE.length,events:EVENTS.length+1}};
+}
+</script>
+</body>
+</html>

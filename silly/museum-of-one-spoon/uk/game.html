@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,indexifembedded">
+<link rel="canonical" href="https://eku279.github.io/silly/museum-of-one-spoon/uk/">
+<title>Музей однієї ложки</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;700&family=Forum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--red:#c8372d;--red2:#9f2620;--lcd:#dcebdc;--ink:#16211b;--white:#fff;--wall:#8c2f39}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:#1d1416;color:var(--ink);font:17px/1.45 "Golos Text",Verdana,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+h1,h2,.sign{font-family:Forum,Georgia,serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
+#app{height:100%;display:flex;flex-direction:column}
+#scene{position:relative;flex:1 1 0;min-height:210px;overflow:hidden;background:#333}
+#sv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#sv g.cam{transform-origin:400px 235px;transition:transform .55s cubic-bezier(.3,.7,.3,1)}
+#top{position:absolute;inset:0 0 auto;display:flex;align-items:flex-start;gap:10px;padding:10px 12px;pointer-events:none}
+#sign{background:#fff;color:#1d1416;padding:7px 12px 8px;box-shadow:0 2px 0 #0003;max-width:calc(100% - 56px)}
+#sign small{display:block;font:14px/1.2 "Golos Text",Verdana,sans-serif}
+#sign .sign{font-size:20px;line-height:1.15}
+#mute{pointer-events:auto;margin-left:auto;flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 2px 0 #0003}
+#mute svg{width:22px;height:22px}
+#say{position:absolute;right:12px;top:66px;max-width:min(45%,300px);background:#1c2b4a;color:#fff;padding:9px 13px;border-radius:14px 14px 3px 14px;font-size:16px;line-height:1.3;opacity:0;transform:translateY(-6px);transition:opacity .2s,transform .2s;pointer-events:none}
+#say.near{max-width:calc(100% - 24px)}
+#say.on{opacity:1;transform:none}
+#card{position:absolute;left:12px;right:12px;bottom:12px;margin:auto;width:fit-content;max-width:min(calc(100% - 24px),520px);background:#fffdf6;color:#1d1416;padding:9px 14px;font-size:16px;line-height:1.35;box-shadow:0 3px 0 #0004;opacity:0;transition:opacity .2s;pointer-events:none}
+#card.on{opacity:1}
+#card.pl{font-family:Forum,Georgia,serif;text-align:center;border:1px solid #1d1416;outline:3px solid #fffdf6}
+#dev{flex:none;background:var(--red);color:#fff;padding:12px 14px max(14px,env(safe-area-inset-bottom,0px));box-shadow:inset 0 3px 0 #e4685c,inset 0 -5px 0 var(--red2);display:flex;flex-direction:column;gap:10px;position:relative}
+.hd{display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.2}
+.gr{display:grid;grid-template-columns:repeat(8,5px);gap:4px;margin-left:auto;position:relative}
+.gr i{width:5px;height:5px;border-radius:50%;background:var(--red2)}
+.gr:after{content:"";position:absolute;inset:0 -4px;height:9px;margin:auto;background:#efe6c8;transform:rotate(-8deg);opacity:.95}
+.bat{width:30px;height:14px;border:2px solid #fff;border-radius:3px;padding:1px;flex:none}
+.bat b{display:block;height:100%;background:#fff}
+#lcd{background:var(--lcd);color:var(--ink);border-radius:6px;padding:12px 14px;box-shadow:inset 0 3px 0 #a9bfae;min-height:146px;display:flex;flex-direction:column;justify-content:space-between;gap:8px;cursor:default}
+#lcd p{margin:0}
+#lcd .un{visibility:hidden}
+#lcd .ft{display:flex;justify-content:space-between;align-items:center;font-size:14px;gap:10px;color:#33483b}
+#ln{background:none;border:0;text-decoration:underline;text-underline-offset:3px;padding:10px 0 10px 10px;margin:-10px 0;font-size:14px;color:#33483b}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.b{min-height:48px;border:0;border-radius:8px;background:var(--red2);color:#fff;padding:8px 12px;line-height:1.2;box-shadow:0 3px 0 #741813;font-size:16px}
+.b:active{transform:translateY(2px);box-shadow:0 1px 0 #741813}
+.b.w{background:#fff;color:#1d1416;box-shadow:0 3px 0 #741813}
+.b.o{text-align:left;background:var(--lcd);color:var(--ink)}
+.b:disabled{opacity:.45;cursor:default}
+.col{display:grid;gap:9px}
+button:focus-visible,#sp0:focus-visible{outline:3px solid #ffe27a;outline-offset:2px}
+#hall{position:absolute;inset:0;background:#4c3a3f;opacity:0;pointer-events:none;transition:opacity .25s;overflow:hidden}
+#hall.on{opacity:1;pointer-events:auto}
+#hall svg{position:absolute;inset:0;width:100%;height:100%}
+#hall p{position:absolute;left:16px;right:16px;top:74px;margin:auto;max-width:24em;color:#fff;text-align:center;font-size:18px}
+#hol{transform:translateX(-260px)}
+#hall.run #hol{transform:translateX(1060px);transition:transform 1.45s linear}
+#gd{transition:transform .5s cubic-bezier(.3,.8,.4,1)}
+.dark #gd>:not(.ey){opacity:.14}
+/* title, shop, endings */
+.t h1{font-size:clamp(38px,10vw,50px)}
+.t p{margin:0;max-width:34em}
+.forks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.fk{background:#fff;color:#1d1416;border:0;border-radius:8px;padding:9px 10px;text-align:left;display:grid;grid-template-columns:22px minmax(0,1fr);gap:9px;box-shadow:0 3px 0 #741813;font-size:15px;line-height:1.25;align-items:center}
+.fk svg{width:22px;height:60px}.fk b{display:block}.fk small{font-size:14px}
+.fk:disabled{background:#efd3cf;cursor:default}
+.rec{background:#fff;color:#1d1416;padding:14px 16px 6px;box-shadow:0 3px 0 #741813}
+.rec h2{font-size:22px;margin-bottom:6px}
+.rec dl{margin:0}.rec dl div{display:flex;justify-content:space-between;gap:14px;border-top:1px solid #cfc4c4;padding:6px 0;font-size:16px}.rec dd{margin:0;text-align:right;font-weight:700}
+.eds{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:16px}
+.eds li{display:flex;gap:9px;align-items:baseline}.eds svg{width:12px;height:20px;flex:none;position:relative;top:4px}
+.long #app{height:auto;min-height:100%}
+.long #scene{flex:none;height:42vh;height:42dvh}
+.long #dev{flex:1}
+@media(min-width:900px){
+ #app,.long #app{height:100%;flex-direction:row}
+ #scene,.long #scene{flex:1 1 0;height:100%}
+ #dev,.long #dev{flex:none;width:420px;padding:26px 24px;gap:14px;box-shadow:inset 4px 0 0 #e4685c;overflow-y:auto}
+ #lcd{min-height:250px;font-size:22px;padding:20px 22px;flex:0 1 420px}
+ #sign .sign{font-size:28px}#top{padding:20px}#say{top:110px;right:24px;font-size:19px;max-width:min(36%,320px)}#card{bottom:26px;font-size:18px}
+ .b{min-height:54px}.hd{margin-bottom:4px}
+ .t h1{font-size:50px}
+}
+@media(max-width:379px){.fk{grid-template-columns:16px minmax(0,1fr);gap:7px;padding:9px 7px;font-size:14px}.fk svg{width:16px}}
+@media(max-height:640px) and (max-width:899px){#lcd{min-height:104px;padding:9px 12px}#dev{gap:7px;padding-top:9px}#scene{min-height:170px}}
+@media(prefers-reduced-motion:reduce){*,#sv g.cam,#gd,#hall.run #hol{transition-duration:.01s!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app">
+ <div id="scene">
+  <svg id="sv" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" aria-hidden="false">
+   <defs>
+    <linearGradient id="mA" x1="0" x2="1"><stop offset="0" stop-color="#f4f6f7"/><stop offset=".45" stop-color="#b9c2c8"/><stop offset="1" stop-color="#7c8890"/></linearGradient>
+    <linearGradient id="mB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#77838b"/><stop offset="1" stop-color="#e6ebee"/></linearGradient>
+    <g id="sp"><path d="M0-188C26-188 35-158 32-136C30-116 15-104 6-96L5-24L10-6C10 3-10 3-10-6L-5-24L-6-96C-15-104-30-116-32-136C-35-158-26-188 0-188Z" fill="url(#mA)"/><path d="M0-181C20-181 27-156 25-137C23-121 11-111 0-111C-11-111-23-121-25-137C-27-156-20-181 0-181Z" fill="url(#mB)"/><path d="M-17-160C-14-170-8-174-3-175" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><path d="M12-120C17-124 20-130 21-138" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".8"/><path d="M-2-94L-1.500-26" stroke="#fff" stroke-width="2" opacity=".8"/></g>
+    <g id="fk"><path d="M-22-188h7v44h8v-44h7v44h7v-44h7v44h8v-44h7v56C29-112 15-106 6-98L5-24L10-6C10 3-10 3-10-6L-5-24L-6-98C-15-106-22-112-22-132Z" fill="url(#mA)"/></g>
+   </defs>
+   <g class="cam" id="bg"></g><g class="cam" id="mid"></g><g id="over" style="pointer-events:none"></g><g id="gd" style="pointer-events:none"></g><g class="cam" id="rope" style="pointer-events:none"></g>
+  </svg>
+  <div id="hall"><svg viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice"><rect x="-300" y="-200" width="1400" height="660" fill="#6d5258"/><rect x="-300" y="440" width="1400" height="400" fill="#3a2b30"/><rect x="-300" y="430" width="1400" height="14" fill="#4c3a3f"/><g fill="#8f7178"><rect x="60" y="180" width="130" height="250"/><rect x="335" y="180" width="130" height="250"/><rect x="610" y="180" width="130" height="250"/></g><g fill="#5a4349"><rect x="72" y="192" width="106" height="238"/><rect x="347" y="192" width="106" height="238"/><rect x="622" y="192" width="106" height="238"/></g><g id="hol"></g></svg><p></p></div>
+  <div id="top"><div id="sign"></div><button id="mute" aria-label="Звук"></button></div>
+  <div id="say" role="status"></div><div id="card" role="status"></div>
+ </div>
+ <div id="dev"></div>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i), pick=a=>a[Math.random()*a.length|0];
+/* ---------- drawing helpers ---------- */
+const r=(x,y,w,h,f,a='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${a}/>`;
+const c=(x,y,q,f,a='')=>`<circle cx="${x}" cy="${y}" r="${q}" fill="${f}" ${a}/>`;
+const e=(x,y,a,b,f,z='')=>`<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="${f}" ${z}/>`;
+const p=(d,f,a='')=>`<path d="${d}" fill="${f}" ${a}/>`;
+const l=(d,s,w,a='')=>`<path d="${d}" fill="none" stroke="${s}" stroke-width="${w}" stroke-linecap="round" ${a}/>`;
+const tx=(x,y,s,z,f,a='')=>`<text x="${x}" y="${y}" font-size="${z}" fill="${f}" text-anchor="middle" font-family="Forum,Georgia,serif" ${a}>${s}</text>`;
+const gr=(id,a,b,v=1)=>`<linearGradient id="${id}" x1="0" y1="0" x2="${v?0:1}" y2="${v?1:0}"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient>`;
+const N=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const use=(id,x,y,s=1,a='')=>`<use href="#${id}" transform="translate(${x} ${y}) scale(${s})" ${a}/>`;
+const base=(w1,w2,f1,f2,sk)=>`<defs>${gr('w',w1,w2)}${gr('f',f1,f2)}</defs>`+r(-400,-300,1600,740,'url(#w)')+r(-400,430,1600,600,'url(#f)')+(sk?r(-400,414,1600,18,sk):'');
+const shade=(o=.28)=>p('M330 512L470 512L640 556L470 556Z','#000',`opacity="${o}"`);
+const box=(f,s,t,o)=>shade(o)+r(335,330,130,192,f)+r(425,330,40,192,s)+r(322,322,156,18,t)+r(326,508,148,18,t)+r(322,336,156,4,'#0002');
+const plq=(y=375)=>r(368,y,54,30,'#fffdf6')+l(`M376 ${y+9}h38M376 ${y+15}h38M380 ${y+21}h30`,'#555',2);
+/* ---------- the guard ---------- */
+const guard=()=>`<g>${p('M-46-6L-40-150L40-150L46-6Z','#24375f')}${p('M8-150L40-150L46-6L14-6Z','#1a2948')}${r(-38,-8,34,12,'#111')}${r(4,-8,34,12,'#111')}${p('M-58-120C-60-200-46-232-20-238L20-238C46-232 60-200 58-120L44-112L-44-112Z','#2f4675')}${p('M14-238L20-238C46-232 60-200 58-120L44-112L16-112Z','#24375f')}${p('M-13-240L0-214L13-240Z','#fff')}${p('M-5-232L5-232L4-190L0-184L-4-190Z','#c8372d')}${c(-12,-172,4,'#e9c46a')}${c(-12,-148,4,'#e9c46a')}${r(20,-206,20,13,'#e9c46a')}${r(-12,-256,24,20,'#d79a7c')}${p('M-30-300C-32-262-18-248 0-248C18-248 32-262 30-300Z','#e8b194')}${p('M12-300L30-300C32-262 18-248 4-248C14-262 16-280 12-300Z','#d79a7c')}${p('M-37-300C-40-326-24-340 0-340C24-340 40-326 37-300Z','#24375f')}${r(-34,-308,68,11,'#e9c46a')}${p('M-36-298C-20-306 20-306 36-298C24-288-24-288-36-298Z','#111')}${p('M-18-266C-10-275-3-273 0-270C3-273 10-275 18-266C10-260 4-262 0-264C-4-262-10-260-18-266Z','#6b4a35')}</g><g class="ey">${e(-11,-283,7,6,'#fff')}${e(11,-283,7,6,'#fff')}<g id="pu">${c(-11,-283,3.2,'#111')}${c(11,-283,3.2,'#111')}</g></g>`;
+$('gd').innerHTML=guard();
+$('hol').innerHTML=`<g transform="translate(0 545) rotate(8) scale(.95)">${guard().replace('id="pu"','')}<g transform="translate(78 -150)">${r(-44,0,110,9,'#cfd6da')}${p('M-34 0C-30-40-8-64 12-66C32-62 52-40 56 0Z','#fff')}${p('M22-64C38-56 52-36 56 0L30 0C34-30 30-50 22-64Z','#d9d9d9')}${p('M-74-34L-40 0L-30 14L-84-10Z','#2f4675')}</g></g>`;
+/* ---------- rooms ---------- */
+const wins=(f,g)=>N(3,i=>r(100+i*240,60,120,190,f)+r(108+i*240,68,104,174,g));
+const ROOMS=[
+{n:'Вестибюль',
+ bg:()=>base('#a63d49','#7c2834','#e7d9c6','#b99f86','#ead9c8')+N(14,i=>p(`M${-300+i*100} 432h50l${(i-7)*22-10} 200h-90Z`,'#5c2029','opacity=".25"'))+p('M270 430V190C270 80 530 80 530 190V430Z','#5a1b25')+p('M290 430V196C290 104 510 104 510 196V430Z','#e9b7a0')+r(290,380,220,50,'#c98e78')+N(2,i=>`<g transform="translate(${i*500+110} 0)">`+r(0,60,80,370,'#f1e4d6')+r(50,60,30,370,'#d8c2ae')+l('M16 80V410M32 80V410','#d8c2ae',4)+r(-14,36,108,28,'#f8eee3')+r(-14,404,108,28,'#f8eee3')+'</g>')+`<g transform="translate(196 300)">${r(8,60,8,150,'#3c2a20')}${r(-18,206,60,10,'#3c2a20')}${r(-20,0,64,66,'#6a4a35')}<g id="lf">${N(4,i=>r(-12+i*12,-14+i*2,14,46,i%2?'#fff':'#f6d6cf'))}</g>${r(-24,30,72,38,'#7d5a42')}</g>`,
+ mid:()=>box('#f1e4d6','#d8c2ae','#fbf3ea')+plq(),
+ lines:['Ласкаво просимо до Музею однієї ложки. Я ваш аудіогід. Тримайте мене, будь ласка, як телефон, або як там тепер тримають телефони.','У музеї чотирнадцять зал. У цій першій залі ви побачите ложку.','Ось вона.','Не поспішайте. Коли будете готові, у другій залі є ще.'],
+ pl:'ЛОЖКА. Метал. Подарована музею людиною, у якої їх було дві.',
+ act:'Узяти листівку',
+ do(n){const k=$('lf').children;if(k[3-n+1])k[3-n+1].style.display='none';if(n==4)add(-1);return ['На обкладинці листівки написано «Ложка». Усередині мапа листівки.','Тепер у вас дві листівки. Вони по-різному пишуть слово «Вестибюль».','Три листівки. Стійка починає хвилюватися.','Це була остання листівка. Наступним відвідувачам доведеться здогадуватися.','Стійка порожня. Ви однаково перевіряєте. Пан Голліс щось записує.'][Math.min(n,5)-1]}},
+{n:'Довга галерея',
+ bg:()=>base('#2d7a62','#1d5846','#c99b63','#8a6236')+p('M-400-300L250 110V400L-400 900Z','#1f6350')+p('M1200-300L550 110V400L1200 900Z','#184c3d')+r(250,110,300,292,'#3a8c72')+p('M250 400H550L1200 900H-400Z','url(#f)')+p('M340 400H460L720 900H80Z','#a8323a')+p('M352 400H362L130 900H104ZM438 400H448L696 900H670Z','#e9c46a')+p('M300 40H500L640-300H160Z','#e6f3ec')+[[60,120,110,170],[178,150,56,118]].map(([x,y,w,h])=>p(`M${x} ${y}L${x+w} ${y+w*.36}V${y+h}L${x} ${y+h+w*.3}Z`,'#e2b04a')+p(`M${x+9} ${y+15}L${x+w-9} ${y+w*.36+7}V${y+h-9}L${x+9} ${y+h+w*.3-16}Z`,'#efe1c4')+use('sp',x+w/2,y+h-4,h/250)+p(`M${800-x} ${y}L${800-x-w} ${y+w*.36}V${y+h}L${800-x} ${y+h+w*.3}Z`,'#c8963a')+p(`M${800-x-9} ${y+15}L${800-x-w+9} ${y+w*.36+7}V${y+h-9}L${800-x-9} ${y+h+w*.3-16}Z`,'#e4d3b1')+use('sp',800-x-w/2,y+h-4,h/250)).join('')+`<g id="bn">${r(150,520,20,60,'#3c2a20')}${r(280,520,20,60,'#3c2a20')}${r(128,498,196,26,'#5d3d29')}${r(128,498,196,8,'#8a6040')}</g>`,
+ mid:()=>box('#e8dcc2','#c9b893','#f5ecd8')+plq(),
+ lines:['Довжина галереї сорок метрів, щоб до ложки можна було підійти як слід.','На всіх портретах ложка. Ми просили один зліва, але художник сказав, що лівого боку в неї немає. Йому заплатили повністю.','Зверніть увагу: вона на вас не реагує. Це виховання.'],
+ pl:'ЛОЖКА. Довжина: одна ложка.',
+ act:'Сісти на лаву',
+ do(n){S.sit=!S.sit;cam();$('ab').textContent=S.sit?'Встати':'Сісти на лаву';return S.sit?['Ви сідаєте. Тепер ложка трохи вища.','Ви знову сідаєте. Лава щойно оговталася.','Ви сідаєте. Це вже можна вважати захопленням.'][Math.min(2,(n-1)/2|0)]:['Ви встаєте. Усе знову, як було.','Ви встаєте. Ложка вже бачила, як ви це робите.','Ви встаєте. Ніхто не плескає, але щось таке відчувається.'][Math.min(2,n/2-1|0)]}},
+{n:'Модерне крило',
+ bg:()=>base('#ffffff','#ecebe6','#c9c9c6','#a2a29f')+c(150,150,190,'#ffc414')+r(560,-300,260,560,'#1d4fd7')+p('M560 260L820 260L820 90Z','#e8452c')+r(-400,424,1600,8,'#fff')+`<g id="cube" style="transition:transform .4s">${p('M150 470L240 470L240 560L150 560Z','#fff')}${p('M240 470L274 448V536L240 560Z','#bdbdb8')}${p('M150 470L184 448H274L240 470Z','#f4f4f0')}${p('M240 560L274 536L340 552L300 566Z','#0002')}</g>`,
+ mid:()=>shade(.18)+r(335,326,130,196,'#fff')+r(427,326,38,196,'#d5d5d0')+r(335,326,130,4,'#fff')+plq(),
+ lines:['Ви в модерному крилі. Ложка та сама, але стіна біла, тож вона означає щось інше.','Один критик назвав цю залу сміливою. Він стояв у дверях, а за ним хтось чекав.','Митця не було. Була фабрика, і від коментарів вона відмовилася.'],
+ ask:['Що вам каже ця робота?',[['Вона ставить під сумнів саму ідею супу.',1,'Так. Я роками чекав, щоб хтось згадав про суп.'],['Вона каже: «Ложка».',1,'Правильно. Ви сказали це дуже швидко, але правильно.'],['Нічого. Це столовий прибор.',-2,'Ходімо далі, доки вона не почула.']]],
+ pl:'БЕЗ НАЗВИ (ЛОЖКА). Ложка на кольорі стіни.',
+ act:'Посунути білий куб',
+ do(n){$('cube').style.transform=`translateX(${n%2?-26:0}px)`;return ['Ви посуваєте куб на десять сантиметрів ліворуч. Він не експонат.','Ви повертаєте його. Про його попереднє місце вже написано два есеї.','Ви знову посуваєте його ліворуч. Зібрався б невеликий натовп, якби був натовп.','Ви повертаєте його. Кар’єра в куба вже довша, ніж у більшості скульпторів.','Куб посунуто. Куб завжди був посунутий.'][Math.min(n,5)-1]}},
+{n:'Ложка в приглушеному світлі',dark:1,
+ bg:()=>base('#2a2438','#1a1626','#241d30','#0f0c17')+l('M400-300V60','#0c0912',6)+p('M360 60H440L456 92H344Z','#0c0912')+p('M348 92H452L620 600H180Z','#cdbdf0',`id="beam" opacity="${.07}"`)+r(80,150,110,140,'#221c30')+r(610,150,110,140,'#221c30')+tx(135,226,'2%',34,'#8d7fb5','id="pc"'),
+ mid:()=>shade(.4)+r(335,330,130,192,'#3a3150')+r(425,330,40,192,'#292239')+r(322,322,156,18,'#4a3f63')+plq().replace('#fffdf6','#4a3f63'),
+ spo:.38,
+ lines:['Деяким матеріалам світло шкодить. Ложка до них не належить. Темно тут із ввічливості.','Рівень освітлення — два відсотки. Комісія наполягала на трьох, і хтось пішов у відставку.','Дайте очам звикнути. У моєму пристрої очей не передбачено.','Мені подобається ця зала. Тут зі мною говорять тихіше, а дехто забуває мене покласти.'],
+ pl:'Просимо не читати цієї таблички. Світло, яке на це йде, потрібне деінде.',
+ act:'Додати 1% світла',
+ do(n){const k=Math.min(5,2+n);$('pc').textContent=k+'%';$('beam').setAttribute('opacity',.07+(k-2)*.05);$('so').style.opacity=.38+(k-2)*.09;return ['3%. Тепер видно, що темно.','4%. У ложки з’являється край, а тоді ще один.','5%. Саме цього комісія й боялася.','Далі регулятор не йде. Він під’єднаний до іншого регулятора, у кабінеті, який замкнено.','Ви однаково крутите. У кабінеті трохи повертається маленька ручка. Ніхто цього не бачить.'][Math.min(n,5)-1]}},
+{n:'Зала масштабу',
+ bg:()=>base('#f0b83f','#e39a2b','#b5662a','#7d4019','#8f4d1f')+N(3,i=>`<g transform="translate(${[-60,170,600][i]} 0)">`+r(0,-300,150,734,'#fbe3a8')+r(100,-300,50,734,'#e2b765')+l('M24-300V400M50-300V400M76-300V400','#e2b765',7)+r(-18,396,186,36,'#fff1cb')+'</g>')+r(345,290,34,140,'#5b2d10')+r(350,296,24,134,'#8f4d1f')+c(370,366,2.500,'#ffe9b0')+l('M520 430V-200','#5b2d10',4)+N(7,i=>l(`M512 ${430-i*70}h16`,'#5b2d10',4)+tx(548,436-i*70,i+' m',17,'#5b2d10')),
+ mid:()=>box('#fbe3a8','#e2b765','#fff1cb')+plq()+`<g id="lens" opacity="0" style="transition:opacity .3s">${l('M440 218L500 290','#3c2a20',12)}${c(400,184,62,'#fff','fill-opacity=".22" stroke="#3c2a20" stroke-width="9"')}${l('M362 160C368 148 376 142 386 138','#fff',5)}</g>`,
+ lines:['Тут ложку показано поруч із колоною заввишки одинадцять метрів, щоб ви могли оцінити розмір. Вона завбільшки з ложку.','Відвідувачі часто кажуть, що в листівці вона здавалася більшою. У листівці вона в натуральний розмір.','До речі, мені казали, що ця робота буде на поромах. Здебільшого відправлення. Трохи про буфет.','Перепрошую. Це було для іншої зали.'],
+ ask:['Ви сьогодні самі?',[['Так.',1,'Як і більшість. Ложка теж прийшла сама.'],['Ні. Я з вами.',2,'О. Це. Я зараз прочитаю вам наступне речення, яке в мене є. Ось воно: обережно, сходинка.'],['Я просто шукаю туалет.',-1,'Повз ложку, ліворуч. Майже всі так і відкривають для себе ложку.']]],
+ pl:'ЛОЖКА, МАСШТАБ 1:1. В інших залах показано в масштабі 1:1.',
+ act:'Узяти лупу',
+ do(n){$('lens').setAttribute('opacity',n%2);$('ab').textContent=n%2?'Опустити лупу':'Узяти лупу';return ['Збільшення: 1,0×. Ложка точно така, як є.','Ви опускаєте лупу. Ложка того самого розміру. У цьому й полягав експеримент.','Знову 1,0×. Результат підтверджено другим поглядом.','У лупі звичайне скло. Це подарунок, і нам було незручно казати.','Досі 1,0×. Наука здебільшого така.'][Math.min(n,5)-1]}},
+{n:'Реставраційна майстерня',
+ bg:()=>base('#9fdcd6','#6cbcb8','#d9e6e6','#a5b9bb','#4c9a97')+N(12,i=>l(`M${-160+i*100}-200V414`,'#5fb0ac',2))+N(7,i=>l(`M-300 ${-140+i*90}H1100`,'#5fb0ac',2))+r(80,120,170,90,'#17383a')+tx(165,152,'Вологість',20,'#9fdcd6')+tx(165,192,'45%',34,'#fff','id="hum"')+r(560,300,240,16,'#e9f1f1')+r(560,316,240,10,'#4c9a97')+`<g fill="#17383a"><rect x="600" y="288" width="80" height="12"/><path d="M628 288V250C600 236 604 196 636 192L640 206C622 212 622 232 640 240L642 288Z"/><rect x="630" y="160" width="22" height="66" rx="5" transform="rotate(24 641 193)"/></g>`+p('M60 430V330H240V430H226V346H74V430Z','#e9f1f1')+N(3,i=>p(`M${92+i*44} 330v-26l-12-22v-6h36v6l-12 22v26Z`,['#e8452c','#ffc414','#1d4fd7'][i])),
+ mid:()=>shade(.2)+r(322,322,156,16,'#f3f8f8')+r(322,334,156,6,'#8fa6a9')+r(340,340,12,182,'#c3d2d4')+r(448,340,12,182,'#8fa6a9')+r(340,430,120,10,'#a9bcbf')+plq(352),
+ fr:()=>p('M340 322V170C340 100 460 100 460 170V322Z','#fff','fill-opacity=".2" stroke="#fff" stroke-width="4"')+l('M356 296V176C358 156 366 146 378 140','#fff',6,'opacity=".8"')+c(400,112,9,'#fff')+`<ellipse id="fog" cx="404" cy="190" rx="44" ry="52" fill="#fff" opacity="0" style="transition:opacity .5s"/>`,
+ lines:['У цій лабораторії четверо фахівців цілий рік працюють, щоб ложка лишалася такою, як є.','Торік їм це вдалося. Позаторік теж вдалося, але паперів було більше.','Щоранку вони перевіряють, чи вона не змінилася. Мене не перевіряє ніхто. У мене тріщина біля роз’єму для зарядки, і в березні я про це казав.','Тріщина маленька. Її можна помітити, тільки якщо бути всередині.'],
+ pl:'СТАН: ложка. СТАН ТОРІК: ложка.',
+ act:'Видихнути',
+ do(n){$('hum').textContent=45+Math.min(n,6)+'%';$('fog').setAttribute('opacity',Math.min(.75,n*.17));if(n==3||n==5)add(-1);return ['46%. Десь у будівлі науковець кладе бутерброд.','47%. Бутерброда досі не взяли.','48%. Дуже маленька табличка просить вас лишити трохи подиху собі.','49%. Тепер скликано нараду.','50%. У протоколі наради вас названо «вологою особою».','51%. Ложка не змінилася. Четверо фахівців змінилися.'][Math.min(n,6)-1]}},
+{n:'Інтерактивна зала',
+ bg:()=>base('#ff8fb1','#ff7aa2','#6fd0ff','#3aa9e6','#ffe14d')+c(80,120,120,'#ffe14d')+p('M560-60L860-60L860 210Z','#7a4ce0')+r(-60,300,170,114,'#7a4ce0')+N(5,i=>c(40+i*180,560-(i%2)*50,34,['#ffe14d','#ff7aa2','#fff','#7a4ce0','#ffe14d'][i]))+`<g fill="#fff">${p('M180 150h90v-26l50 46-50 46v-26h-90Z','#fff')}${p('M620 250h-90v-26l-50 46 50 46v-26h90Z','#fff')}</g>`+tx(222,178,'Ложка',21,'#7a4ce0')+tx(572,278,'Ложка',21,'#7a4ce0'),
+ mid:()=>shade(.2)+p('M335 330H465V505C465 522 335 522 335 505Z','#ffe14d')+p('M425 330H465V505C465 512 446 516 425 517Z','#e9bd1c')+`<rect x="318" y="318" width="164" height="22" rx="11" fill="#fff"/>`+plq(360)+c(400,455,34,'#b3221a')+c(400,449,32,'#f0483c')+e(390,436,12,6,'#ff9c93'),
+ lines:['Ласкаво просимо до інтерактивної зали. Діти її обожнюють, якщо вірити заявці на грант.','В інших залах музею на ложку можна дивитися по чотири секунди. Тут обмеження шість із половиною.','Щоб дивитися, натисніть кнопку й тримайте. Секундомір у пана Голліса. Його подарували за двадцять років служби, і ось для чого він його використовує.','На мене, знаєте, теж дивляться. Зазвичай ті, хто шукає, де гучність.'],
+ pl:'ПРОСИМО ТОРКАТИСЯ КНОПКИ. Просимо не торкатися ложки. Кнопка — це те, що велике.',
+ act:'Тримайте, щоб дивитися на ложку',hold:1},
+{n:'Морська зала',
+ bg:()=>`<defs>${gr('se','#bfe9ee','#1d7f93')}</defs>`+base('#a9683c','#8a4f2b','#6a3a1f','#3f2010','#5b3019')+N(12,i=>l(`M-300 ${-160+i*50}H1100`,'#7b4425',3))+N(2,i=>`<g transform="translate(${i?630:170} 190)">${c(0,0,104,'#d9a441')}${c(0,0,86,'url(#se)')}${p('M-86 10C-60-2-40 20-14 10C12 0 34 20 60 8L85 14A86 86 0 0 1 -85 14Z','#14606f')}<g class="shp" style="transition:transform .6s">${i?p('M-30 6L34 6L24 24H-20Z','#fff')+r(-10,-14,26,20,'#e8452c')+r(2,-30,10,16,'#fff'):p('M-34 8L30 8L20 24H-24Z','#e8452c')+p('M0 4V-44L26 4Z','#fff')}</g>${N(8,j=>c(Math.cos(j*.785)*95,Math.sin(j*.785)*95,5,'#8a5f17'))}</g>`)+`<g id="cord">${l('M300-300V170','#f1e0bd',6)}${c(300,178,11,'#e8452c')}</g>`+p('M250 20L330 40V56L250 76Z','#d9a441')+l('M-100 60C60 130 200 130 360 40S700 120 900 40','#f1e0bd',7),
+ mid:()=>shade(.35)+p('M328 330H472L460 522H340Z','#c98a4a')+p('M424 330H472L460 522H430Z','#a86d34')+r(324,350,152,12,'#4a5a60')+r(334,480,132,12,'#4a5a60')+r(320,320,160,16,'#dba566')+plq(385),
+ lines:['Ложка ніколи не була на морі. Зала була морська, ще коли нам дістався будинок.','Я двічі подавав заявку в порт. Другого разу вони відповіли, що інтонація в мене «музейна».','Моя сестра працює в океанаріумі. Кожні сорок хвилин вона каже «восьминіг». Ми про це не говоримо.'],
+ pl:'ЛОЖКА (СУХОПУТНА).',
+ act:'Смикнути за мотузку гудка',
+ do(n){snd.horn();$('cord').style.transform='translateY(16px)';setTimeout(()=>{if($('cord'))$('cord').style.transform=''},500);document.querySelectorAll('.shp').forEach(s=>s.style.transform=`translateX(${(n%3-1)*22}px)`);if(n==4)add(-1);return ['Гудок лунає. Кораблям сказали не зважати, і вони не зважають.','Він лунає знову. Чайка змінює думку.','Якийсь корабель відповів. Відповідь: «Прошу».','Ще одна відповідь. Знову «Прошу», але довше.','Кілька кораблів змінили назву.'][Math.min(n,5)-1]}},
+{n:'Дзеркальна зала',
+ bg:()=>`<defs>${gr('mi','#e9f4ff','#a9b8e0',0)}</defs>`+base('#5b2a86','#3c1a60','#8d6bb8','#4a2a72','#e2b04a')+`<g id="mr">${[[30,120,.62],[150,140,.52],[250,160,.42],[550,160,.42],[650,140,.52],[770,120,.62]].map(([x,y,s],i)=>`<g transform="translate(${x} ${y})"><g transform="scale(${s*1.55})">${p('M-52 240V0C-52-66 52-66 52 0V240Z','#e2b04a')}${p('M-43 232V2C-43-54 43-54 43 2V232Z','url(#mi)')}${r(-26,176,52,56,'#cdbbe2')}<g class="rf" style="transition:transform .5s">${use('sp',0,178,.86,i%2?'':'opacity=".9"')}</g>${l('M-32 60L-6-14M-32 96L10-20','#fff',4,'opacity=".6"')}</g></g>`).join('')}</g>`,
+ mid:()=>box('#d9c8ec','#ae94cf','#f1e8fb')+plq(),
+ lines:['Обережно. Тут дзеркала. Торік один чоловік цілу годину перепрошував самого себе, що стоїть на дорозі.','Ми звемося Музеєм однієї ложки, і саме через цю залу нам пишуть листи.','Порахуйте їх, будь ласка. Не поспішайте. Для мене це важить більше, ніж слід.'],
+ ask:['Скільки в цій залі ложок?',[['Одна.',2,'Дякую. Попередня група сказала «сім», і я мовчав дві зали.'],['Сім.',-1,'Це у вас говорять відбиття. Вони так діють на людей.'],['Волію не казати.',1,'Я теж так написав в анкеті для працівників.']]],
+ pl:'АКЖОЛ. (Далі дрібнішим шрифтом. Великі літери забрав океанаріум.)',
+ act:'Повернути дзеркало',
+ do(n){document.querySelectorAll('.rf').forEach((g,i)=>g.style.transform=(i+n)%3?`translateX(${(i%2?-1:1)*(n%2)*9}px)`:`scaleX(${n%2?-1:1})`);return ['Тепер дзеркало відбиває інше дзеркало. Здається, вони щасливі.','Ви повертаєте його назад. Дзеркала домовляються не губитися.','На мить кожна ложка дивиться на іншу ложку. Потім минає.','Ви помічаєте власне відбиття. Воно саме хотіло щось сказати.','Дзеркала поправлено. Трохи й вас.'][Math.min(n,5)-1]}},
+{n:'Старовинна їдальня',
+ bg:()=>base('#7d2f56','#5c1f3e','#8a5632','#4f2c17','#3d1428')+N(18,i=>r(-300+i*80,-300,40,714,'#8f3a66'))+N(24,i=>c(-280+(i%12)*110,60+(i/12|0)*170,7,'#e2a9c0'))+r(545,70,150,230,'#3d1428')+r(555,80,130,210,'#9cc3e8')+l('M620 80V290M555 180H685','#f1e0d0',6)+p('M530 56H600C596 160 570 240 530 310Z','#d9a441')+p('M712 56H642C646 160 672 240 712 310Z','#b9812b')+r(520,44,202,14,'#e9c46a')+`<g transform="translate(150 0)">${r(-46,96,92,338,'#5a3118')}${r(-36,190,72,220,'#3b1d0c')}${p('M-58 100C-40 50 40 50 58 100Z','#70401f')}${c(0,142,34,'#fffdf6')}${l('M0 114V120M28 142H22M0 170V164M-28 142H-22','#333',3)}${l('M0 142V160','#111',5)}<g id="hd" style="transition:transform .5s;transform-origin:0px 142px">${l('M0 142V120','#111',3)}</g>${l('M0 200V330','#d9a441',4)}${c(0,340,15,'#d9a441')}</g>`+l('M400-300V20','#e9c46a',5)+l('M320 40C330 74 470 74 480 40M400 20V66','#e9c46a',5)+[320,400,480].map(x=>r(x-5,14,10,24,'#fff')+e(x,8,5,8,'#ffe27a')).join(''),
+ mid:()=>shade(.35)+r(244,460,16,70,'#3b1d0c')+r(540,460,16,70,'#3b1d0c')+p('M210 330H590L606 470C560 452 540 480 500 468C460 456 440 482 400 470C360 458 340 482 300 468C260 456 240 480 194 470Z','#fff8f0')+p('M470 330H590L606 470C560 452 540 480 500 468Z','#e5d3cd')+e(400,330,190,18,'#fff')+e(400,331,62,9,'#d7e0ea')+e(400,329,44,6,'#fff')+plq(366)+e(520,322,18,5,'#d7e0ea')+p('M508 320C506 290 534 290 532 320Z','#ffe9c9'),
+ lines:['Це їдальня 1890 року, такою вона була б, якби нікого не запросили.','Стіл накрито на одну ложку. Як бачите, супу немає. Супу ніколи й не було. Листівка обходить цю тему.','Вона потрапила сюди новою. Усе її життя її описують.','Знаю, як це звучить. А я все життя описую. Комусь із нас мав би дістатися суп.','Може, ви помітили, що пан Голліс захекався. Про це мені сказати нічого. Про тацю теж.'],
+ pl:'ПРОСИМО НЕ СІДАТИ. Стілець прибрано, щоб ви не могли. Дякуємо, що не сідаєте.',
+ act:'Завести годинник',
+ do(n){snd.tick();$('hd').style.transform=`rotate(${-6*n}deg)`;return ['Ви заводите годинник. Він іде на хвилину назад. Там йому краще.','Ще хвилина назад. За версією годинника, ви трохи помолодшали.','Три хвилини. Пан Голліс іще не захекався.','Чотири хвилини. Можна вернутися й попередити себе про ложку.','Тепер годинник показує правильний час для якогось іншого місця.'][Math.min(n,5)-1]}},
+{n:'Ложка в природному середовищі',
+ bg:()=>base('#ffd9a0','#fff1cf','#7aa84a','#4a7a2c')+c(620,120,56,'#fff6d6')+p('M-400 330C-200 200-60 250 60 290C200 180 330 210 440 300C560 200 760 200 1200 320V440H-400Z','#c0a4c8')+p('M-400 380C-160 290 40 330 220 370C420 300 620 320 1200 380V440H-400Z','#8f9f6a')+l('M170 110q14-16 26 0q14-16 26 0M250 150q10-12 19 0q10-12 19 0','#7d5a6a',4)+p('M-20 430V240C-90 230-100 130-20 120C0 60 110 70 110 130C170 150 150 240 60 238V430Z','#5c8a3a')+r(14,220,26,214,'#6a4a2c')+N(16,i=>p(`M${-120+i*66} 470q4-40 -10-56q22 18 20 56q8-34 22-46q-10 24-10 46Z`,i%2?'#4a7a2c':'#8fbf55')),
+ mid:()=>shade(.25)+r(250,336,300,190,'#a5662f')+r(470,336,80,190,'#844d1f')+r(262,344,276,56,'#4b2a10')+N(3,i=>r(276+i*88,350,3,46,'#7a4a20'))+e(400,342,74,9,'#c98a4a')+`<g id="drw" style="transition:transform .5s">${r(238,404,324,96,'#c98a4a')}${r(478,404,84,96,'#a86d34')}${l('M250 424H470M250 448H380M250 476H440','#b3773a',3)}${e(400,460,30,11,'#e9c46a')}${e(400,456,24,6,'#fff3c9')}${plq(412).replace(/368/g,'272').replace(/M376/g,'M280').replace(/M380/g,'M284')}</g>`,
+ lines:['У дикій природі ложка живе в шухляді, часто з іншими. Ця шухляда — реконструкція. Інші маються на увазі.','Уночі вона лежить на боці. Ми найняли дослідницю, щоб з’ясувати чому. Вона сказала: «Це ложка», — і нової ми не шукали.','Після закриття мене теж кладуть у шухляду. Комірка дев’ять. Природним середовищем я б це не назвав. Там є степлер.','Я дуже багато розповів степлерові. Він завжди каже те саме, і каже крізь папір.'],
+ pl:'ЛОЖКА. Статус: найменша загроза.',
+ act:'Закрити шухляду',
+ do(n){const k=n%2;snd.thud();$('drw').style.transform=k?'translateY(-62px)':'';$('ab').textContent=k?'Відкрити шухляду':'Закрити шухляду';return ['Ви закриваєте шухляду. Зсередини це зветься вечір.','Ви відкриваєте. Ранок. Вигляд у ложки невиспаний.','Знову вечір. Короткий був день, але насичений.','Ранок. За лічбою шухляди, ви тут уже два дні.','Вечір. Ложки, які маються на увазі, просять дати їм спокій.','Ранок. Ніхто там не може сказати, що йому снилося.'][(n-1)%6]}},
+{n:'Тиха зала',
+ bg:()=>`<defs><radialGradient id="ha"><stop offset="0" stop-color="#fff2c9" stop-opacity=".85"/><stop offset="1" stop-color="#fff2c9" stop-opacity="0"/></radialGradient></defs>`+base('#2c4f9e','#1d3674','#3d2f6b','#231a45')+N(18,i=>p(`M${-300+i*80}-300h40c14 240-14 480 6 716h-52c-10-240 14-480 6-716Z`,'#23428a'))+r(-400,404,1600,30,'#162a5c')+c(400,210,240,'url(#ha)')+e(190,520,70,20,'#b8447a')+e(190,510,64,18,'#d8689a')+e(620,536,70,20,'#c98a2a')+e(620,526,64,18,'#e9b04a'),
+ mid:()=>box('#cdd8f6','#97a8da','#eef2ff')+plq(),
+ fr:()=>`<g id="gh" opacity="0" style="transition:opacity .4s,transform .5s;transform:translate(-50px,60px)">${p('M250 350C240 300 262 280 284 262L322 300C306 330 300 380 290 420Z','#e0a988')}<g transform="rotate(14 306 220)"><rect x="276" y="150" width="60" height="126" rx="13" fill="#c8372d"/><rect x="322" y="150" width="14" height="126" rx="7" fill="#9f2620"/><rect x="284" y="164" width="40" height="48" rx="3" fill="#dcebdc"/>${c(304,240,11,'#fff')}</g>${p('M268 270C276 262 292 262 300 268L298 280C288 276 278 278 270 284Z','#e0a988')}</g>`,
+ lines:['Це Тиха зала. Тут я маю тридцять секунд нічого не казати.','Не можу. Вибачте. Я мав дещо сказати вам іще у вестибюлі.','Я ніколи не бачив ложки.','Камери в мене немає. Мені дали нотатки. Дев’ятнадцять років я йду за нотатками. Там написано «ложка», а далі пляма від кави.'],
+ ask:['Ви її бачите. Скажете мені, яка вона?',[['Вона гарна. На ній грає світло.',3,'На ній грає світло. Ніхто не написав цього в нотатках.','На ній грає світло'],['З одного краю вигнута, і вигляд у неї терплячий.',3,'Терплячий. Так. Я на це сподівався.','Вигляд у неї терплячий'],['Це ложка.',0,'Так. Авжеж. Так і в нотатках.'],['Подряпана й менша, ніж ви розповідали.',-2,'Зрозуміло. Що ж. Мабуть, триматимуся нотаток.']]],
+ pl:'ТИША (2007). Надана залою в тимчасове користування.',
+ act:'Піднести гід до ложки',
+ do(n){const k=n%2;$('gh').setAttribute('opacity',k);$('gh').style.transform=k?'none':'translate(-50px,60px)';$('ab').textContent=k?'Опустити гід':'Піднести гід до ложки';if(n==1)add(1);return ['Ви підносите гід до ложки. Обоє мовчать. Усе йде добре.','Ви опускаєте гід. Він трохи тепліший, ніж був.','Ви знову підносите його. Пан Голліс відвертається до стіни, щоб дати їм хвилинку.','Ви опускаєте його. «Ну, досить», — каже гід, але не дуже рішуче.','Вони звикають одне до одного. По ложці не скажеш, що вона думає.'][Math.min(n,5)-1]}},
+{n:'Зачинено на вдосконалення',
+ bg:()=>base('#d8d3c6','#c4bdac','#b0a892','#837a64')+p('M-100 60C40 20 120 90 90 180C60 260-60 240-100 200Z','#ebe7dc')+p('M520 40C620-10 760 60 720 150C690 210 560 200 530 140Z','#ebe7dc')+`<g stroke="#e0662a" stroke-width="11">${N(4,i=>`<path d="M${[70,230,590,740][i]} -300V470"/>`)}<path d="M40 130H260M560 130H780M70 130L230 300M230 130L70 300M590 130L740 300M740 130L590 300"/></g>`+r(30,112,240,18,'#c79a5b')+r(550,112,240,18,'#c79a5b')+p('M-100 330L900 300V330L-100 360Z','#ffd21f')+N(18,i=>p(`M${-90+i*58} ${329.700-i*1.700}l28-1-22 30-28 1Z`,'#222'))+[[130,520,'#1d4fd7'],[196,546,'#fff']].map(([x,y,f])=>r(x-28,y-50,56,54,'#8c9499')+r(x-28,y-50,56,14,f)+e(x,y-50,28,8,f)).join('')+`<g transform="translate(620 330) rotate(10)">${l('M0 210V-10M56 210V-10M0 20H56M0 60H56M0 100H56M0 140H56M0 180H56','#a5662f',9)}</g>`,
+ mid:()=>box('#e9e4d6','#bdb49c','#f6f2e6')+plq(),
+ fr:()=>`<g id="sheet" style="transition:transform .5s;transform-origin:478px 330px">${p('M400 128C446 128 446 190 452 232C462 280 486 306 496 344L470 336L446 350L420 338L396 350L370 338L344 350L306 342C320 300 340 280 346 232C352 190 354 128 400 128Z','#fbfaf5','fill-opacity=".95"')}${p('M420 136C446 146 446 194 452 232C462 280 486 306 496 344L470 336L446 350C440 290 432 220 420 136Z','#d9d5c7')}${l('M376 170C370 220 362 280 350 334M404 160C402 220 404 290 408 332','#d9d5c7',4)}</g>`,
+ lines:['Цю залу зачинено на вдосконалення. Ложка під простирадлом. Удосконалювати її не треба. Простирадло прийшло з будівельниками.','Приблизно до зали 5 я тримався професійно. Хочу, щоб ви знали: я помітив, коли перестав.','Одного з будівельників звуть Мартин. Якось він сказав мені «доброго ранку». У п’ятницю я прослухав це ще раз.','Я думаю знову написати поромам. Чернетка вже є. Там так: «Шановні пороми».'],
+ ask:['Що має бути після «Шановні пороми»?',[['Розкажіть їм про сьогодні.',2,'«Шановні пороми, сьогодні в мене були відвідувачі». Це вже краще за мою чернетку.'],['Не йдіть. Ви потрібні ложці.',2,'Справді? Тоді лишу листа степлерові. У нього не зімнеться.'],['Напишіть коротко.',0,'«Шановні пороми. Прощавайте». Так. Сильно.']]],
+ pl:'НЕЗАБАРОМ: ложка.',
+ act:'Підняти простирадло',
+ do(n){const k=n%2;$('sheet').style.transform=k?'rotate(38deg) translate(40px,-10px)':'';$('ab').textContent=k?'Опустити простирадло':'Підняти простирадло';return ['Ви піднімаєте простирадло. Під ним ложка. Інакше й бути не могло.','Ви опускаєте простирадло. Ложка знову стає обрисом.','Ви піднімаєте. Досі ложка. У вас був маленький сумнів, і він був несправедливий.','Ви опускаєте. Цього разу ще й підгортаєте.','Ви піднімаєте. Якщо ложка спала, це на вашій совісті.'][Math.min(n,5)-1]}},
+{n:'Остання зала',
+ bg:()=>`<defs>${gr('ss','#ff9a76','#ffe0a3')}</defs>`+base('#8a6f9e','#6b5180','#b5836e','#74483f','#4e3a60')+r(190,30,420,330,'#4e3a60')+r(204,44,392,302,'url(#ss)')+c(470,250,46,'#fff3c4')+p('M204 300C280 270 330 296 400 280C470 262 540 290 596 276V346H204Z','#c65f6b')+p('M204 322C300 300 420 330 596 306V346H204Z','#8f3f5c')+l('M400 44V346M204 190H596','#4e3a60',10)+p('M250 440H540L700 620H150Z','#ffd9a0','id="lit" opacity=".55"')+`<g id="bl" style="transition:transform .6s;transform-origin:400px 40px;transform:scaleY(.14)">${N(12,i=>r(198,40+i*26,404,22,i%2?'#f3e6d6':'#fff5ea'))}</g>`+r(188,24,424,18,'#3b2a4a')+`<g transform="translate(150 420)">${r(-8,20,16,130,'#4a2a1c')}${r(-40,146,80,12,'#4a2a1c')}${p('M-60 26L-50-10L50-10L60 26Z','#6a4030')}${p('M-48 16C-36 4-14 4 0 14C14 4 36 4 48 16L42-10C30-18 12-16 0-8C-12-16-30-18-42-10Z','#fff')}</g>`,
+ mid:()=>box('#f3e2d8','#c9a8a4','#fff3ea')+plq(),
+ lines:['Це остання зала. Тут є вікно, бо на цьому місці архітекторові стало шкода людей.','Ложка посередині. Знаю, я казав це вже тринадцять разів. І щоразу трохи щиріше.','Це та сама ложка. Завжди була та сама ложка. Пан Голліс носить її перед вами на таці. Йому шістдесят один, і йому ще ніхто ніколи не подякував.'],
+ ask:['Є книга відгуків. Напишете щось?',[['«Дякую, пане Голлісе».',2,'Він читає догори ногами, зі свого місця. Тепер він якийсь час поправлятиме кашкета.'],['«Люба ложко, так тримати».',2,'Триматиме. Інакше вона не вміє.'],['«Тринадцять зал зайві».',-2,'Я засвідчу підписом. Ми мусимо зберігати всі. Є полиця.']]],
+ pl:'ЛОЖКА. Та сама.',
+ act:'Опустити штору',
+ do(n){const k=n%2;$('bl').style.transform=k?'scaleY(1)':'scaleY(.14)';$('lit').setAttribute('opacity',k?.06:.55);$('ab').textContent=k?'Підняти штору':'Опустити штору';return ['Ви опускаєте штору. Вечір чекає надворі, склавши руки.','Ви піднімаєте її. Вечір заходить і лягає на ложку. Ніхто цього не планував. На це є бланк.','Знову вниз. Сонця ніхто не питав.','Угору. Уже пізніше. Це не через вас, але відчуття таке.','Униз. Трохи світла ложка однаково лишає собі.'][Math.min(n,5)-1]}}
+];
+const HALL=['Ви йдете до зали 2.','Ви йдете до зали 3. Десь за стіною швидкі кроки.','Знову кроки. Судячи зі звуку, вони знають коротшу дорогу.','Повз вас щось проносять під серветкою. Вас просять помилуватися стелею.','Повз проходить пан Голліс. Каже, що просто розминається.','Пан Голліс вас обганяє. І киває, ніби ви обоє йдете.','Як на чоловіка в такому взутті, він доволі швидкий.','Пронесли тацю. Таці немає.','Пан Голліс просить вас глянути на цей плінтус. Гарний плінтус.','Ви притримуєте двері панові Голлісу. Ніхто з вас не каже чому.','Він більше не вдає, що розминається.','У цьому коридорі тихіше. Він іде навшпиньки, з поваги до наступної зали.','Ви трохи сповільнюєтеся, щоб йому не довелося бігти.'];
+const W1=['За лінію, будь ласка.','Ще трохи назад. Дякую.','Я бачу, що ви її бачите.','Звідси вже видно. Більше ми не пропонуємо.','Допомоги вона не потребує.','Один метр, будь ласка. Нічого особистого. Це метр.','Мотузка не для краси. Для краси китиці.','Ви нахиляєтеся. Нахил я впізнаю.','Ложку застраховано саме від такого виразу обличчя.','Шановна особо. Лінія.'];
+const W2=['Один раз я вже просив, і то було ласкаво.','Ви вже в її повітрі.','Уявіть метр. А тепер станьте на другому його кінці.','Я охороняю її двадцять років і ніколи не був там, де ви.','Якщо вона запітніє, є бланк, і заповнювати його мені стоячи.','Розумієте, вона не може відступити. Тож доведеться вам.','Зараз я кашляну серйозно.'];
+const W3=['Так. Підемо разом.'];
+const WR={3:'Я вас не бачу, але чую, як ви близько.',4:'Щоб оцінити масштаб, треба стати далі. Це і є масштаб.',5:'Науковці чують дихання.',7:'Обережно, край. Краю немає. Усе одно обережно.',8:'Усі ви. Відступіть.',9:'Якщо станете там, вас проситимуть передати сіль.',11:'Кажу пошепки: трохи назад.',12:'Зона в касках. Для вас каски немає. Для мене теж.',13:'Остання зала. Не псуймо її тепер, ні ви, ні я.'};
+const WT=['Ні.','Це була ложка. Ви торкнулися справжньої ложки.','Мушу доповісти іншим охоронцям. Інших немає, доведеться доповісти собі.','Я це відчув.','Двадцять років. Двадцять років ніхто такого не робив.'];
+const EARLY=['Я просто… витирав порох. Ось. Ось вона.','Ви рано. Але вона завжди була тут.','Хвилинку. Ні. Добре. Усе добре. Дивіться на неї.','Не дивіться, будь ласка, на тацю. Таці немає.','Я бігаю для здоров’я.','Добре. Ви тут. Вона тут. Усі тут.','З тієї зали ніхто не йде раніше. Там лава.','Рівно. Рівно ж? Рівно.','Я не захекався. Я так стою.'];
+const LOOK=['Ви дивитеся на ложку. Вона триває.','Ви нахиляєте голову. Ложка ні.','Ви киваєте їй. Хто з вас почав, ви не певні.','Ви відводите погляд і знову дивитеся, а раптом. Ні.','Ви пробуєте побачити її ніби вперше. Це не вперше.','Ви думаєте про ложки, яких знали. Ця попереду.','Ви мружитеся. Вона не вужчає.','Звідси це досі ложка.','Ви розмірковуєте про держак. Потім розмірковуєте про те, що розмірковували.','На секунду ви повністю її розумієте. Це ложка.'];
+const NEAR=['У черпачку ви бачите себе догори ногами. Гарний вигляд.','Звідси її чути. Вона мовчить.','Ви помічаєте крихітну подряпину. Відчуття, що не слід було.'];
+const TOUCH=['Ви торкаєтеся ложки. Вона холодна. Точно така холодна, як ви й думали.','Ви торкаєтеся її знову. Нічого нового ви не дізналися.','Ви торкаєтеся її. Вона трохи хитається, і всі інші теж.'];
+const D=[4,3,2,1.2,.8,.4,.1], Z=[1,1.1,1.26,1.5,1.85,2.4,3.1];
+const EN={
+ soup:{t:'Суп',h:'Поводьтеся з ложкою й гідом так, як хотіли б, щоб поводилися з вами, якби ви були ложкою.',x:['Біля дверей вас наздоганяє пан Голліс. З тацею. Він каже, що музей зачиняється о шостій і що ніхто ще не питав, що ложка робить від шостої до дев’ятої.','Є суп. Томатний. З’ясовується, що ложці це надзвичайно добре вдається.','Гід питає, як воно, і ви йому розповідаєте, нічого не пропускаючи.','О дев’ятій ложка повертається у вітрину. Уранці четверо фахівців перевіряють, чи вона не змінилася. Змін не знаходять, і в графі «Стан» хтось пише «ложка» й підкреслює.']},
+ job:{t:'Посада',h:'Вислухайте кожне слово й жодного разу не підходьте ближче ніж на два метри.',x:['Ви вислухали кожне слово й жодного разу не підійшли до ложки ближче ніж на два метри. За двадцять років пан Голліс такої відстані ще не бачив.','Він знімає кашкета, дивиться на нього й віддає вам. Він теплий і трохи завеликий.','Ваші обов’язки: стояти, помічати й носити тацю. Коридор за стіною коротший, ніж здається.','Пан Голліс поїхав подивитися на порт. Він надіслав листівку. Там написано: «Більше ніж метр».']},
+ home:{t:'Дякуємо за візит',h:'Поводьтеся, як більшість людей.',x:['Ви йдете з усім, що принесли, і, можливо, з виделкою. Надворі трохи дощить, без переконання.','Удома ви відкриваєте шухляду, щоб знайти щось інше. У ній шість ложок. Ви ніколи не думали про них як про шість.','Ви стоїте там трохи довше ніж чотири секунди. Ніхто вас не зупиняє.']},
+ out:{t:'Вас провели до дверей',h:'Торкайтеся речей. Ідіть раніше. Кажіть, що думаєте про столові прибори.',x:['Пан Голліс проводить вас до дверей. За руку він вас не бере. Усю дорогу він несе на таці ложку, щоб ви обоє бачили, про що мова.','Уранці у вестибюлі, за мотузкою, вішають ваш портрет. Дуже схожий. Тепер це другий експонат музею.','На табличці написано: ВІДВІДУВАЧ. Людина. Повернено.','Відвідувачів стало вдвічі більше. Люди підходять зовсім близько, і ніхто не проти.']},
+ fork:{t:'Музей шести виделок',h:'Підтримайте крамничку сувенірів понад усяку міру.',x:['Ви купуєте всі шість виделок. Продавчині треба сісти.','Стільки виделок одній людині не пояснити, тож ви орендуєте будинок навпроти. Ви купуєте мотузку. Люди приходять. Поваги в них немає.','Ви починаєте казати щось на зразок «за лінію, будь ласка». Ви починаєте казати це серйозно.','Іноді вечорами в останньому вікні навпроти щось зблискує. Воно дивиться на вас трохи довше, ніж дозволено.']}
+};
+const FORKS=[['Виделка','Чотири зубці, жодної історії.'],['Виделка в подарунковій обгортці','Форма не дивує.'],['Пам’ятна виделка','На пам’ять про крамничку сувенірів.'],['Дитяча виделка','Коротша. Часто питає «чому».'],['Виделка на три зубці','Зі знижкою. Досі шукаємо.'],['Виделка на стіну','У комплекті гачок, теж виделка.']];
+const BUY=['Продавчиня загортає її в зображення ложки.','«Гарний вибір», — каже продавчиня, яка бачила інші варіанти.','Каса видає тихий звук, схожий на виделку.','Вас питають, чи потрібна торбинка. Торбинка теж для виделок.','«Це вже п’ята», — обережно каже продавчиня.','Полиця порожня. Продавчиня сідає.'];
+const ASKS=['«А ложки у вас є?» Продавчиня каже, що є виделка, яка колись лежала поруч із ложкою.','Продавчиня каже, що колись ложки були, але люди весь час ними користувалися.','Продавчиня каже, що продаж ложок викликав би запитання щодо ложки.','Продавчиня може замовити. Це буде виделка.','«Ложка одна, — лагідно каже продавчиня. — Це ж у назві».','Продавчиня дивиться на виделки, потім на вас, і дає відповісти виделкам.'];
+/* ---------- sound ---------- */
+let ac,mut=false; try{mut=localStorage.getItem('m1s-mute')=='1'}catch(_){}
+const au=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state=='suspended')ac.resume()}catch(_){}};
+const tone=(f,d=.12,ty='sine',v=.08,to=f,at=0)=>{if(!ac||mut)return;try{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+at;o.type=ty;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d+.05)}catch(_){}};
+const nz=(d,f,v,at=0)=>{if(!ac||mut)return;try{const n=ac.sampleRate*d|0,b=ac.createBuffer(1,n,ac.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);const s=ac.createBufferSource(),q=ac.createBiquadFilter(),g=ac.createGain();s.buffer=b;q.type='bandpass';q.frequency.value=f;g.gain.value=v;s.connect(q).connect(g).connect(ac.destination);s.start(ac.currentTime+at)}catch(_){}};
+const snd={beep(){tone(880,.07,'sine',.035)},step(){nz(.07,240,.5)},hem(){nz(.12,520,.5);nz(.2,380,.5,.17)},bell(){tone(1320,.9,'sine',.07);tone(1980,.7,'sine',.03)},horn(){tone(98,1.5,'sawtooth',.07,92);tone(147,1.5,'triangle',.07,139)},tick(){for(let i=0;i<4;i++)nz(.03,2600,.4,i*.12)},thud(){nz(.16,130,.9)},run(){for(let i=0;i<9;i++)nz(.05,300,.4,i*.15)},till(){tone(1568,.12,'triangle',.06);tone(2093,.4,'triangle',.06,2093,.1)},end(){[392,494,587,784].forEach((f,i)=>tone(f,.8,'sine',.05,f,i*.18))}};
+/* ---------- state ---------- */
+const fresh=()=>({m:'title',r:0,l:0,p:0,an:null,d:1,min:3,sc:0,warn:0,touch:0,heard:0,act:0,acts:0,sit:false,q:'',forks:[],asks:0,desk:0,end:'',t0:Date.now(),t1:0,log:{}});
+let S=fresh(), seen=[], typing=0, wT=0, inT=0, cT=0, sT=0, busy=false, lookN=0, wBag={}, note=false, linger=0;
+try{seen=JSON.parse(localStorage.getItem('m1s-ends')||'[]').filter(k=>EN[k])}catch(_){}
+const add=n=>S.sc+=n;
+const tier=()=>S.touch>=3||S.sc<=3?'out':S.sc>=18?'soup':'home';
+const deck=(k,a)=>{if(!wBag[k]||!wBag[k].length)wBag[k]=[...a].sort(()=>Math.random()-.5);return wBag[k].pop()};
+const say=(s,ms=3600)=>{const b=$('say');b.textContent=s;b.classList.toggle('near',D[S.d]<1);b.classList.add('on');clearTimeout(sT);sT=setTimeout(()=>{b.classList.remove('on');home()},ms)};
+const card=(s,pl)=>{const b=$('card');clearTimeout(cT);b.className=pl?'on pl':'on';b.textContent=s;note=!pl;if(!pl)cT=setTimeout(()=>{note=false;plaque()},5200)};
+const legible=()=>D[S.d]<=(S.r>=8?.8:1.2);
+const plaque=()=>{if(note||S.m!='room')return;clearTimeout(cT);if(legible())card(ROOMS[S.r].pl,1);else if($('card').classList.contains('pl')&&$('card').classList.contains('on'))cT=setTimeout(()=>$('card').classList.remove('on'),3200);else $('card').classList.remove('on')};
+/* ---------- scene ---------- */
+const gpos=(x,y,s)=>$('gd').style.transform=`translate(${x}px,${y}px) scale(${s})`;
+const home=()=>{if(S.m!='room')return;if(D[S.d]<1){innerWidth<900?gpos(612,690,1.3):gpos(610,640,1.32)}else gpos(690,560,1);const u=document.querySelector('#gd #pu');if(u)u.setAttribute('transform','translate(-3 1)')};
+const cam=()=>{const z=S.m=='room'?Z[S.d]:1,y=S.sit?-26:0;$('bg').style.transform=`translateY(${y}px) scale(${Math.pow(z,.5)})`;$('mid').style.transform=`translateY(${y*1.6}px) scale(${z})`;$('rope').style.transform=`translateY(${y*2+(z-1)*260}px) scale(${Math.pow(z,1.4)})`;$('rope').style.opacity=S.d>4?0:1};
+const ropes=()=>[205,595].map(x=>e(x,566,30,8,'#0003')+r(x-5,452,10,112,'#d9a441')+r(x+1,452,4,112,'#a87722')+e(x,564,24,7,'#b9862e')+c(x,448,11,'#f0c869')).join('')+l('M205 462C290 540 510 540 595 462','#7a1f2b',11)+l('M205 459C290 536 510 536 595 459','#a8323f',4);
+const draw=()=>{const R=ROOMS[S.r];document.body.classList.toggle('dark',!!R.dark);$('bg').innerHTML=R.bg();$('mid').innerHTML=R.mid()+`<g id="so" style="opacity:${R.spo||1}"><g id="sp0" tabindex="0" role="button" aria-label="Подивитися на ложку" style="cursor:pointer"><rect x="350" y="130" width="100" height="200" fill="transparent"/>${use('sp',400,330)}</g></g>`+(R.fr?`<g style="pointer-events:none">${R.fr()}</g>`:'');$('over').innerHTML='';$('rope').innerHTML=ropes();$('gd').style.display='';cam();home()};
+const pic=(s,g)=>{document.body.classList.remove('dark');$('bg').innerHTML=s;$('mid').innerHTML=$('rope').innerHTML=$('over').innerHTML='';$('gd').style.display=g?'':'none';if(g)gpos(...g);cam();$('card').classList.remove('on');$('say').classList.remove('on')};
+const facade=()=>`<defs>${gr('k','#f7a072','#fde3b6')}</defs>`+r(-400,-300,1600,1100,'url(#k)')+e(120,120,120,26,'#fff','opacity=".6"')+e(690,70,150,24,'#fff','opacity=".6"')+r(-400,470,1600,400,'#b98a6a')+p('M330 520H470L620 800H180Z','#8c2f39')+p('M90 200L400 60L710 200Z','#fff1e2')+p('M400 60L710 200H640L400 92Z','#dcbfa9')+p('M150 188L400 78L650 188Z','#8c2f39')+use('sp',400,186,.5)+r(80,198,640,46,'#fff7ee')+r(80,236,640,8,'#cfae98')+tx(400,230,'Одна ложка',27,'#8c2f39')+r(110,244,580,226,'#8c2f39')+r(110,244,580,40,'#6d222c')+r(350,300,100,170,'#3f1219')+N(6,i=>{const x=[118,212,306,452,546,640][i];return r(x,244,42,226,'#fff7ee')+r(x+28,244,14,226,'#dcbfa9')+r(x-6,456,54,14,'#fff')}).replace(/^/,'')+N(4,i=>r(90-i*22,470+i*16,620+i*44,16,i%2?'#f4e2d2':'#fff7ee'))+use('sp',256,440,.8)+use('sp',566,440,.8)+N(2,i=>`<g transform="translate(${i*760-60} 0)">${r(48,360,24,120,'#6a4a2c')}${e(60,300,62,96,'#55803a')}${e(44,280,36,60,'#7aa84a')}</g>`);
+const deskPic=()=>base('#d8a08c','#c3826c','#8a5632','#5a331a','#a5604a')+r(60,60,300,190,'#fff7ee')+N(12,i=>`<g transform="translate(${84+(i%6)*44} ${80+(i/6|0)*82})">${r(0,0,32,64,'#c9a79a')}${i==8?'':'<rect x="5" y="6" width="22" height="50" rx="5" fill="#c8372d"/>'+r(9,12,14,16,'#dcebdc')}</g>`)+tx(560,130,'Повернення',46,'#6d222c')+r(-400,400,1600,34,'#a5662f')+r(-400,434,1600,500,'#844d1f')+r(260,372,280,30,'#3c2a20')+e(400,374,130,14,'#6d222c')+`<g id="gg" style="transition:transform .8s"><rect x="352" y="250" width="96" height="124" rx="18" fill="#c8372d"/><rect x="426" y="250" width="22" height="124" rx="10" fill="#9f2620"/><rect x="366" y="266" width="62" height="54" rx="5" fill="#dcebdc"/>${l('M380 294h4M410 294h4','#16211b',7)}${c(397,345,12,'#fff')}</g>`;
+const shopPic=()=>base('#ffd0c2','#f7b3a2','#e9dccb','#b9a48c','#c8372d')+r(110,40,580,46,'#c8372d')+tx(400,74,'Крамничка',32,'#fff')+[230,390].map((y,j)=>r(120,y,420,12,'#8a5632')+N(3,i=>(i+j*3)in S.forks||S.forks.includes(i+j*3)?'':(i+j*3==1?r(178+i*140-30,y-116,60,116,'#6fb7d6')+r(178+i*140-4,y-116,8,116,'#fff'):(use('fk',180+i*140,y,i+j*3==3?.4:.62))))).join('')+`<g transform="translate(640 470)">${p('M-60 0C-60-110-40-150 0-150C40-150 60-110 60 0Z','#2f7f79')}${p('M10-150C44-146 60-110 60 0H20Z','#236560')}${r(-10,-168,20,22,'#b87a58')}${c(0,-196,34,'#d99a74')}${p('M-38-190C-46-246 46-246 38-190C26-216-10-222-38-190Z','#3b2418')}${S.forks.length>5?l('M-15-194h8M7-194h8','#222',4):c(-11,-194,3.5,'#222')+c(11,-194,3.5,'#222')}${l('M-7-178q7 '+(S.forks.length>5?-4:4)+' 14 0','#7a3a28',3)}${use('fk',28,-66,.3)}</g>`+r(520,440,700,24,'#a5662f')+r(520,464,700,500,'#844d1f')+r(560,400,70,40,'#33363b')+r(568,406,54,16,'#dcebdc');
+const ENDP={
+ soup:()=>base('#3f5fa8','#2b4585','#5a3a5c','#2c1a33')+c(400,-20,360,'#ffe9b0','opacity=".16"')+r(520,60,140,150,'#1b2d5c')+c(610,110,24,'#fff3c4')+l('M590 60V210M520 135H660','#8fa6dd',6)+l('M400-300V30','#1b2d5c',5)+p('M330 76C340 24 460 24 470 76Z','#e8452c')+e(400,77,70,8,'#fff3c4')+`<g transform="translate(640 500) scale(.92)">${guard()}</g>`+e(400,440,330,54,'#c98a4a')+p('M70 440C70 510 730 510 730 440V470C700 540 100 540 70 470Z','#8a5a2a')+e(400,428,120,22,'#e9eef5')+p('M296 372H504C500 428 460 442 400 442C340 442 300 428 296 372Z','#fff')+p('M430 372H504C500 428 460 442 420 441C440 420 440 392 430 372Z','#cfd9e6')+e(400,372,104,20,'#e9eef5')+e(400,374,92,15,'#e8552c')+`<g transform="translate(436 380) rotate(-152) scale(.98)"><g transform="translate(0 0)">${use('sp',0,190)}</g></g>`+p('M308 374A92 15 0 0 0 492 374C486 400 314 400 308 374Z','#e8552c')+l('M360 340C346 316 374 306 360 280M410 336C396 312 424 300 410 272','#fff',6,'opacity=".6"')+`<g transform="translate(200 440) rotate(-8)"><rect x="-34" y="-92" width="68" height="100" rx="13" fill="#c8372d"/><rect x="18" y="-92" width="16" height="100" rx="8" fill="#9f2620"/><rect x="-24" y="-80" width="42" height="42" rx="4" fill="#dcebdc"/>${l('M-14-62q4 5 8 0M2-62q4 5 8 0','#16211b',3)}${c(-3,-18,9,'#fff')}</g>`,
+ job:()=>ROOMS[1].bg()+box('#e8dcc2','#c9b893','#f5ecd8')+plq()+use('sp',400,330)+ropes()+`<g transform="translate(560 580) scale(1.18)">${guard().replace(/#e8b194/g,'#cfd3dc').replace(/#d79a7c/g,'#aeb4c2').replace(p('M-18-266C-10-275-3-273 0-270C3-273 10-275 18-266C10-260 4-262 0-264C-4-262-10-260-18-266Z','#6b4a35'),l('M-7-264q7 4 14 0','#666',3))}</g>`+`<g transform="translate(130 190) rotate(-6)">${r(-80,-56,170,112,'#fff')}${r(-72,-48,154,60,'#8fd0e0')}${r(-72,-10,154,40,'#1d7f93')}${p('M-20-6H40L28 10H-10Z','#e8452c')}${r(0,-24,16,18,'#fff')}${tx(4,48,'Більше ніж метр',14,'#333')}</g>`,
+ home:()=>base('#e8c9a0','#d9b27f','#c98a4a','#8a5a2a')+r(-400,-300,1600,470,'#bfe0dc')+N(10,i=>l(`M${-160+i*120}-300V170`,'#a3ccc7',3)+l(`M-300 ${-230+i*60}H1100`,'#a3ccc7',3))+r(-400,160,1600,30,'#fff3e0')+p('M150 190H650L760 470H40Z','#6a3f1c')+p('M176 206H624L716 456H84Z','#8f5a2c')+N(6,i=>{const x=165+i*94;return `<g transform="translate(${400+(x-400)*1.06} 440) rotate(${(i-2.500)*2.400})">${use('sp',5,2,1.12,'style="opacity:.25"')}${use('sp',0,0,1.1)}</g>`})+p('M40 470H760L772 600H28Z','#c98a4a')+p('M560 470H760L772 600H590Z','#a86d34')+e(400,530,54,16,'#e9c46a')+e(400,524,44,9,'#fff3c9'),
+ out:()=>ROOMS[0].bg().replace(/<g transform="translate\(196 300\)">[\s\S]*$/,'')+r(290,90,220,290,'#e2b04a')+r(306,106,188,258,'#8fb8b0')+p('M320 364C324 290 350 272 400 272C450 272 476 290 480 364Z','#3d4a6b')+r(386,248,28,30,'#b9a89a')+c(400,214,46,'#d8c8b8')+p('M352 214C346 146 454 146 448 214C430 190 380 188 352 214Z','#6b5548')+l('M382 214h6M412 214h6','#333',6)+l('M390 236q10-6 20 0','#7a5a4a',3)+l('M312 358L488 112','#c8372d',12)+r(340,396,120,40,'#fffdf6')+tx(400,422,'ВІДВІДУВАЧ',20,'#1d1416')+ropes(),
+ fork:()=>`<defs>${gr('k','#28306b','#8a5a9c')}</defs>`+r(-400,-300,1600,1000,'url(#k)')+r(-400,480,1600,500,'#2b2440')+c(660,60,30,'#fff3c4')+r(60,170,420,310,'#e8b04a')+r(400,170,80,310,'#c08a2c')+r(40,140,460,40,'#fff1cb')+tx(270,170,'Музей шести виделок',27,'#5b2d10')+r(84,210,270,190,'#5b2d10')+r(94,220,250,170,'#ffe9b0')+N(6,i=>use('fk',118+i*41,378,.68))+r(380,260,76,220,'#5b2d10')+r(560,120,340,360,'#6d3b52')+r(600,190,110,150,'#3c1c2c')+r(610,200,90,130,'#ffd9a0')+use('sp',655,326,.6)+l('M700 200l14-16M704 218l20-6M688 190l4-20','#fff',4)+N(2,i=>r(90+i*250,430,8,64,'#d9a441')+c(94+i*250,428,8,'#f0c869'))+l('M94 440C150 490 290 490 344 440','#a8323f',8)
+};
+/* ---------- screens ---------- */
+const sign=(a,b)=>{$('sign').style.display=b?'':'none';$('sign').innerHTML=`<small>${a}</small><div class="sign">${b}</div>`};
+const hd=()=>`<div class="hd"><span class="bat" role="img" aria-label="Батарея гіда"><b style="width:${Math.max(6,100-S.r*7)}%"></b></span><span>${S.r>11?'Батарея сідає. Не згадуйте про це.':S.r>5?'Гід 9. Поводитися обережно.':'Гід 9'}</span><span class="gr" title="Динамік вилучено">${'<i></i>'.repeat(24)}</span></div>`;
+const type=s=>{const q=$('cap');clearInterval(typing);typing=0;if(!q)return;const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;q.setAttribute('aria-label',s);q.innerHTML='<span aria-hidden="true"></span><span class="un" aria-hidden="true"></span>';const[a,b]=q.children;let i=rm?s.length:0;const put=()=>{a.textContent=s.slice(0,i);b.textContent=s.slice(i)};put();if(!rm)typing=setInterval(()=>{i+=2;put();if(i>=s.length){clearInterval(typing);typing=0}},22);snd.beep()};
+const full=()=>{const q=$('cap');if(typing&&q){clearInterval(typing);typing=0;q.children[0].textContent=q.getAttribute('aria-label');q.children[1].textContent='';return true}};
+const dist=()=>{if($('dm'))$('dm').textContent=D[S.d].toFixed(1)+' м до ложки';if($('cl'))$('cl').disabled=S.d>5;if($('bk'))$('bk').disabled=S.d<1};
+/* p: 0 lines, 1 question, 2 reply */
+const panel=()=>{const R=ROOMS[S.r],last=S.p==2||(!R.ask&&S.l==R.lines.length-1),q=S.p==1;
+ $('dev').className='';$('dev').innerHTML=hd()+`<div id="lcd"><p id="cap"></p><div class="ft"><span id="dm"></span>${last||q?'':'<button id="ln">Піти із зали раніше</button>'}</div></div>`+(q?`<div class="col">${R.ask[1].map((o,i)=>`<button class="b o" data-o="${i}">${o[0]}</button>`).join('')}</div>`:`<div class="row"><button class="b" id="bk">Відступити</button><button class="b" id="cl">Підійти ближче</button></div><button class="b" id="ab">${R.act}</button><button class="b w" id="nx">${last?(S.r<13?'До зали '+(S.r+2):'Повернути гід'):'Далі'}</button>`);
+ dist();type(q?R.ask[0]:S.p==2?R.ask[1][S.an][2]:R.lines[S.l]);
+ if(q)document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const o=R.ask[1][+b.dataset.o];S.an=+b.dataset.o;add(o[1]);if(o[3])S.q=o[3];S.p=2;panel()});
+ else{$('bk').onclick=()=>step(-1);$('cl').onclick=()=>step(1);$('nx').onclick=next;if($('ln'))$('ln').onclick=()=>go(1);
+  const a=$('ab');if(R.hold)holdBtn(a);else a.onclick=()=>{S.act++;S.acts++;if(!['horn'].includes(R.act))snd.step();card(R.do(S.act))};
+  if(S.lab)a.textContent=S.lab}
+};
+const next=()=>{if(busy||full())return;const R=ROOMS[S.r];const ab=$('ab');if(S.p==0&&S.l<R.lines.length-1){S.lab=ab.textContent;S.l++;panel()}else if(S.p==0&&R.ask){S.lab=ab.textContent;S.p=1;panel()}else go(0)};
+const holdBtn=a=>{let t=0,iv=0;const end=()=>{if(!t)return;const s=(performance.now()-t)/1000;t=0;clearInterval(iv);S.act++;a.textContent='Тримайте, щоб дивитися на ложку';const f=s.toFixed(1);
+  if(s<.4)card('Це був мигцем кинутий погляд. Щоб дивитися як слід, натисніть і тримайте.');else if(s<4)card(`${f} с. Звичайний погляд, доступний у будь-якій залі.`);else if(s<=6.5){card(`${f} с. Трохи довше, ніж будь-де в музеї. Може, кращого у вас уже й не буде.`);if(!S.log.look){S.log.look=1;add(1)}snd.bell()}else{card(`${f} с. Диплом дістають назад із конверта.`);add(-1);S.warn++;snd.hem();say('Це вже витріщання.')}};
+ const st=ev=>{if(ev.type=='keydown'&&(ev.repeat||(ev.key!=' '&&ev.key!='Enter')))return;ev.preventDefault();au();if(t)return;S.acts++;t=performance.now();$('card').classList.remove('on');iv=setInterval(()=>{const s=(performance.now()-t)/1000;a.textContent=`Дивитеся… ${s.toFixed(1)} с`;if(s>=8)end()},100)};
+ a.onpointerdown=st;a.onkeydown=st;a.onkeyup=end;a.onpointerup=a.onpointercancel=a.onpointerleave=a.onblur=end;a.oncontextmenu=ev=>ev.preventDefault();a.style.touchAction='none'};
+/* ---------- distance and the guard ---------- */
+const warn=()=>{clearTimeout(wT);if(S.m!='room'||D[S.d]>=1)return;inT++;S.warn++;add(-1);snd.hem();home();
+ if(inT>=4){say(pick(W3));card('Пан Голліс відводить вас на два метри. Він рахує їх уголос. Їх два.');S.d=2;inT=0;cam();dist();return}
+ const k='wr'+S.r;say(inT==1&&WR[S.r]&&!S.log[k]?(S.log[k]=1,WR[S.r]):inT==1?deck('a',W1):deck('b',W2));wT=setTimeout(warn,4600)};
+const step=n=>{if(busy)return;const o=D[S.d];S.d=Math.max(0,Math.min(6,S.d+n));const d=D[S.d];S.min=Math.min(S.min,d);snd.step();cam();dist();home();plaque();
+ if(d>=1){clearTimeout(wT);inT=0}else if(o>=1){clearTimeout(wT);wT=setTimeout(warn,1400)}else if(n>0){clearTimeout(wT);wT=setTimeout(warn,600)}};
+const look=()=>{if(S.m!='room'||busy)return;if(S.d>=5){S.touch++;add(-3);snd.bell();card(TOUCH[Math.min(S.touch,3)-1]);say(WT[Math.min(S.touch,5)-1]);const s=$('sp0');s.style.transition='transform .15s';s.style.transformOrigin='400px 330px';s.style.transform='rotate(5deg)';setTimeout(()=>s.style.transform='rotate(-3deg)',150);setTimeout(()=>s.style.transform='',300);clearTimeout(wT);wT=setTimeout(warn,3800)}else card(deck(S.d>3?'n':'l',S.d>3?NEAR:LOOK))};
+$('mid').addEventListener('click',ev=>{if(ev.target.closest('#sp0'))look()});
+$('mid').addEventListener('keydown',ev=>{if(ev.target.closest('#sp0')&&(ev.key=='Enter'||ev.key==' ')){ev.preventDefault();ev.stopPropagation();look()}});
+/* ---------- moving on ---------- */
+const go=early=>{if(busy)return;clearTimeout(wT);inT=0;if(early)add(-1);else{add(1);S.heard++}
+ if(S.r==13){S.m='desk';S.desk=0;return render()}
+ busy=true;const h=$('hall');h.querySelector('p').textContent=early&&S.r>2?'Ви йдете раніше. За стіною хтось каже: «Ой ні», — і починає бігти.':HALL[S.r];$('hol').style.visibility=S.r>2?'':'hidden';h.classList.add('on');$('say').classList.remove('on');snd.run();requestAnimationFrame(()=>requestAnimationFrame(()=>h.classList.add('run')));
+ let done=false;const fin=()=>{if(done)return;done=true;clearTimeout(tm);h.onclick=null;Object.assign(S,{r:S.r+1,l:0,p:0,an:null,d:1,act:0,sit:false,lab:''});busy=false;render();h.classList.remove('on');setTimeout(()=>h.classList.remove('run'),260);if(early&&S.r>2)say(deck("e",EARLY))};
+ const tm=setTimeout(fin,1700);h.onclick=fin};
+const DESK=()=>{const t=tier(),a=['Тут мене повертають. Є лоток. З одного боку він м’який.'];
+ if(t=='soup')a.push('Ви дали мені дійти до кінця. Більшість кладе мене десь біля гудка.',S.q?`«${S.q}». Я вписав це в нотатки, поверх плями від кави.`:'Не знаю, що казатиму наступним. Факти, мабуть. Під час фактів думатиму про вас.');
+ else if(t=='out')a.push('Бували візити й коротші. Бували візити голубів.',S.touch?'Пан Голліс каже, що ви її торкалися. Я хотів би знати, яка вона на дотик. Могли б і сказати.':'Я не ображений. На це є налаштування, і воно вимкнене.');
+ else a.push('Ви були цілком нормальним відвідувачем. У мене є список таких. Це майже всі.',S.q?`Але ваші слова мені сподобалися. «${S.q}». Це я собі лишу.`:'Якщо колись попливете поромом і оголошення будуть добрі, згадайте мене. Якщо погані, згадайте ще дужче.');
+ a.push('Вихід через крамничку сувенірів. Кажуть, там самі виделки. Мені дуже шкода.');return a};
+const rec=()=>{const s=Math.round((S.t1-S.t0)/1000);return [['Часу з ложкою',`${s/60|0} хв ${s%60} с`],['Зал, прослуханих до кінця',S.heard+' з 14'],['Найближче до ложки',S.min.toFixed(1)+' m'],['Зауважень від пана Голліса',S.warn],['Торкання ложки',S.touch||'Ні'],['Марних речей увімкнено',S.acts],['Куплено виделок',S.forks.length],['Побачено ложок',1]]};
+const finish=()=>{S.end=S.forks.length>5?'fork':S.min>=2&&S.heard==14&&!S.warn&&S.sc>3?'job':tier();S.t1=Date.now();S.m='end';if(!seen.includes(S.end)){seen.push(S.end);try{localStorage.setItem('m1s-ends',JSON.stringify(seen))}catch(_){}}render();snd.end()};
+const edl=()=>`<ul class="eds">${Object.keys(EN).map(k=>`<li><svg viewBox="-34 -190 68 196"><g fill="${seen.includes(k)?'#fff':'none'}" stroke="#fff" stroke-width="10"><path d="M0-184C26-184 35-158 32-136C30-116 15-104 6-96V0H-6V-96C-15-104-30-116-32-136C-35-158-26-184 0-184Z"/></g></svg><span>${seen.includes(k)?`<b>${EN[k].t}</b>`:EN[k].h}</span></li>`).join('')}</ul>`;
+const render=()=>{const m=S.m,d=$('dev');document.body.classList.toggle('long',m=='end'||m=='shop');note=false;$('card').classList.remove('on');$('app').scrollTop=0;scrollTo(0,0);
+ if(m=='title'){pic(facade(),[610,512,.42]);sign('','');d.className='t';d.innerHTML=`<h1>Музей однієї ложки</h1><p>Чотирнадцять зал. Сьогодні відчинено до шостої. Приділіть п’ять хвилин і стійте за лінією.</p><button class="b w" id="st">Узяти аудіогід</button><p style="font-size:15px">Аудіогід лише текстовий. Динамік вилучили після скарги.${seen.length?` Фіналів знайдено: ${seen.length} з 5.`:''}</p>`;$('st').onclick=()=>{au();const o=S;S=fresh();S.m='room';render()}}
+ if(m=='room'){draw();sign(`Зала ${S.r+1} з 14`,ROOMS[S.r].n);panel();plaque()}
+ if(m=='desk'){const a=DESK();if($('gg')==null)pic(deskPic());sign('Після зали 14','Стіл повернення');const last=S.desk>=a.length-1;d.className='';d.innerHTML=hd()+`<div id="lcd"><p id="cap"></p></div>`+(last?`<div class="col"><button class="b w" id="ge">Лагідно покласти гід</button><button class="b" id="dr">Кинути в лоток</button></div>`:`<button class="b w" id="nx">Далі</button>`);type(a[S.desk]);
+  const out=(n,s)=>{if(busy)return;busy=true;S.gentle=n>0;add(n);$('gg').style.transform=n>0?'translateY(8px)':'translateY(14px) rotate(4deg)';card(s);n>0?snd.beep():snd.thud();setTimeout(()=>{busy=false;S.m='shop';render()},2600)};
+  if(last){$('ge').onclick=()=>out(1,'Ви кладете гід на м’який бік. Екран світиться трохи довше, ніж треба.');$('dr').onclick=()=>out(-2,'Він падає на другий бік.')}else $('nx').onclick=()=>{if(full())return;S.desk++;render()}}
+ if(m=='shop'){shop('«Добрий вечір, — каже продавчиня. — У крамниці все виделки».')}
+ if(m=='end'){const E=EN[S.end];pic(ENDP[S.end]());sign('Фінал',E.t);d.className='t';d.innerHTML=E.x.map(s=>`<p>${s}</p>`).join('')+`<section class="rec"><h2>Запис про відвідувача</h2><dl>${rec().map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl></section><button class="b w" id="ag">Прийти ще раз</button><h2 style="font-size:22px">Фіналів знайдено: ${seen.length} з 5</h2>${edl()}`;$('ag').onclick=()=>{S=fresh();render()}}
+};
+const shop=s=>{pic(shopPic());sign('Вихід через','Крамничка');const d=$('dev');d.className='t';d.innerHTML=`<p id="sm" role="status" style="min-height:3em">${s}</p><div class="forks">${FORKS.map((f,i)=>`<button class="fk" data-f="${i}" ${S.forks.includes(i)?'disabled':''}><svg viewBox="-34 -192 68 200">${i==1?r(-30,-190,60,196,'#6fb7d6')+r(-5,-190,10,196,'#fff')+r(-30,-100,60,10,'#fff'):i==4?p('M-22-188h8v44h12v-44h8v44h12v-44h8v56C26-112 15-106 6-98L5-24L10-6C10 3-10 3-10-6L-5-24L-6-98C-15-106-22-112-22-132Z','url(#mA)'):use('fk',0,i==3?-40:0,i==3?.7:1)}</svg><span><b>${f[0]}</b><small>${S.forks.includes(i)?'Тепер ваша.':f[1]}</small></span></button>`).join('')}</div><button class="b" id="sq">Попросити ложку</button><button class="b w" id="lv">Вийти з музею</button>`;
+ d.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{S.forks.push(+b.dataset.f);snd.till();const y=scrollY;shop(BUY[S.forks.length-1]);scrollTo(0,y);card(BUY[S.forks.length-1])});
+ $('sq').onclick=()=>{const t=ASKS[Math.min(S.asks++,5)];$('sm').textContent=t;card(t)};$('lv').onclick=finish};
+/* ---------- controls ---------- */
+const mi=()=>{$('mute').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="#1d1416" stroke-width="2" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9Z" fill="#1d1416"/>${mut?'<path d="M17 9l5 6M22 9l-5 6"/>':'<path d="M16.500 9q2 3 0 6M19 6.500q4 5.500 0 11"/>'}</svg>`;$('mute').setAttribute('aria-label',mut?'Увімкнути звук':'Вимкнути звук')};
+$('mute').onclick=()=>{mut=!mut;au();mi();snd.beep();try{localStorage.setItem('m1s-mute',mut?'1':'0')}catch(_){}};mi();
+addEventListener('keydown',ev=>{if(ev.ctrlKey||ev.metaKey||ev.altKey)return;const k=ev.key;if(k=='m')$('mute').click();if(S.m!='room'||S.p==1)return;if(k=='ArrowUp'){ev.preventDefault();step(1)}if(k=='ArrowDown'){ev.preventDefault();step(-1)}if((k=='Enter'||k==' '||k=='ArrowRight')&&(k=='ArrowRight'||!ev.target.closest('button'))){ev.preventDefault();next()}});
+$('dev').addEventListener('click',ev=>{if(ev.target.closest('#lcd')&&!ev.target.closest('button'))full()});
+const H=window.claude&&window.claude.hot;
+const start=d=>{if(d&&d.S&&d.S.m&&(d.S.r|0)<14)S=Object.assign(fresh(),d.S);render()};
+try{H&&H.snapshot&&H.snapshot(()=>({S}))}catch(_){}
+if(H&&H.ready){let ok=0;const go1=d=>{if(!ok){ok=1;start(d)}};H.ready(go1);setTimeout(()=>go1(),1500)}else start(H&&H.data);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,indexifembedded">
+<link rel="canonical" href="https://eku279.github.io/silly/haunted-toaster/uk/">
+<title>Тостер із привидом</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Old+Standard+TT:ital@0;1&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--wall:#38182c;--cab:#241019;--ink:#fbeee0;--dim:#d9b9b3;--toast:#f3c58c;--red:#d9472f;--line:#6b3a4c}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--cab);color:var(--ink);font:17px/1.45 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+main{min-height:100%;display:grid;grid-template-rows:auto 1fr}
+.scene{position:relative;overflow:hidden;background:var(--wall);display:flex;justify-content:center;align-items:flex-end}
+.scene svg{display:block;width:100%;max-width:430px;overflow:visible;user-select:none;-webkit-user-select:none}
+#crumbs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;background:linear-gradient(#5e2f31,#7a4542 60%,#6b3a3a);transition:opacity .9s}#crumbs.on{opacity:1}@media(max-width:859px){h1{visibility:hidden}.fin #hud{display:none}}
+header{position:absolute;z-index:2;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:6px 8px 0 16px}
+h1{margin:0;font:400 21px/1.05 "Old Standard TT",Georgia,serif}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--toast);outline-offset:2px}
+#mute{background:var(--cab);border:1px solid var(--line);border-radius:22px;min-height:44px;padding:0 15px;font-size:15px}
+.panel{padding:10px 16px 14px;display:flex;flex-direction:column;gap:8px;width:100%;max-width:620px;margin:0 auto}
+#hud{display:flex;align-items:center;gap:5px;font-size:15px;color:var(--dim);min-height:22px}
+#hud i{width:17px;height:16px;border-radius:6px 6px 3px 3px;border:1.5px solid var(--line);flex:none}
+#hud span{margin-left:auto}
+#say{min-height:78px}
+#say p{margin:0 0 7px;font:400 20px/1.3 "Old Standard TT",Georgia,serif}
+#say p b{display:block;font:700 14px/1.3 "Alegreya Sans",sans-serif;color:var(--toast)}
+#say p.n{color:var(--dim);font-style:italic}
+#say p.k b{color:#a9cfe0}
+#say h2{margin:0 0 6px;font:400 32px/1.05 "Old Standard TT",Georgia,serif}
+#acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#acts button{background:#46202f;border:1px solid var(--line);border-radius:10px;padding:8px 11px;min-height:52px;text-align:left;font-size:16px;line-height:1.22}
+#acts button small{display:block;font-size:13px;color:var(--toast)}
+#acts button.go{grid-column:1/-1;background:var(--red);border-color:var(--red);color:#fff;font-weight:700;text-align:center;font-size:18px}
+#acts button.quiet{grid-column:1/-1;background:none;text-align:center;min-height:44px;color:var(--dim)}
+@media(hover:hover){#acts button:hover{border-color:var(--toast)}}
+#ends{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:4px 14px;font-size:15px;color:var(--dim)}
+#ends li.got{color:var(--toast)}
+body.title h1{font-size:0}
+body.title #big{opacity:1}
+#big{opacity:0;transition:opacity .8s;font:400 47px "Old Standard TT",Georgia,serif;fill:var(--ink);pointer-events:none}
+[role=button],[role=slider]{cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}
+[role=button]:focus,[role=slider]:focus{outline:none}
+[role]:focus-visible .f{stroke:#1d0d15;stroke-width:4}
+.off{pointer-events:none}
+#slice{transform:translateY(190px);transition:transform .55s cubic-bezier(.2,1.25,.4,1)}
+#slice.up{transform:none}
+#lev{transition:transform .25s}#lev.drag{transition:none}
+#nd{transition:transform .2s}
+#tray{transition:transform .45s}#tray.out{transform:translateY(17px)}
+#ket{opacity:0;transform:translateX(150px);transition:transform .9s ease-out,opacity .5s}#ket.in{opacity:1;transform:none}
+#wisp{opacity:0;transition:opacity 1.6s}#wisp.on{opacity:1}
+#wz{transition:transform 1.2s;transform-origin:322px 178px}
+#wf{animation:fl 5s ease-in-out infinite}
+@keyframes fl{50%{transform:translate(-4px,-8px)}}
+#glow{opacity:0;transition:opacity 1.2s}#glow.on{opacity:.85}
+#dark{transition:opacity 2.2s;pointer-events:none}
+#sky,#wal{transition:fill 2s}
+#hint{transition:opacity .5s}
+#mouth path{display:none}#mouth .on{display:block}
+@media(min-width:860px){main{grid-template:1fr/minmax(0,1fr) 440px;height:100%}.scene svg{max-width:min(660px,86vh)}
+.panel{margin:0;max-width:none;padding:28px 28px 32px;justify-content:center;gap:16px;overflow:auto}#say{min-height:150px}#say p{font-size:23px}header{padding:16px 20px}h1{font-size:28px}#say h2{font-size:40px}}
+@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
+</style></head>
+<body class="title"><main>
+<section class="scene" aria-label="Темна кухня з тостером">
+<header><h1>Тостер із привидом</h1><button id="mute" type="button">Звук увімкнено</button></header>
+<svg viewBox="0 14 390 382" role="group" aria-label="Тостер">
+<defs>
+<linearGradient id="en" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e4f1ea"/><stop offset="1" stop-color="#a3c4c0"/></linearGradient>
+<linearGradient id="ch" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f4eef0"/><stop offset=".5" stop-color="#a999a6"/><stop offset="1" stop-color="#d9ced6"/></linearGradient>
+<linearGradient id="st" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fbdcae"/><stop offset="1" stop-color="#efb878"/></linearGradient>
+<linearGradient id="ke" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#d9ebf2"/><stop offset="1" stop-color="#7fa3b5"/></linearGradient>
+<radialGradient id="gl"><stop stop-color="#ff9a55"/><stop offset="1" stop-color="#ff9a55" stop-opacity="0"/></radialGradient>
+<clipPath id="cs"><rect x="-1500" y="-900" width="3400" height="1089"/></clipPath>
+<clipPath id="win"><rect x="236" y="62" width="136" height="164" rx="4"/></clipPath>
+</defs>
+<rect id="wal" x="-1500" y="-900" width="3400" height="1300" fill="#38182c"/>
+<g fill="#442036"><rect x="-1500" y="300" width="3400" height="74"/></g>
+<g stroke="#38182c" stroke-width="3"><path d="M-1500 337H1900"/><path id="tiles" d=""/></g>
+<rect x="226" y="52" width="156" height="184" rx="6" fill="#5b2f45"/>
+<g clip-path="url(#win)"><rect id="sky" x="236" y="62" width="136" height="164" fill="#5d5a94"/><circle id="moon" cx="262" cy="92" r="15" fill="#f8ecd6"/><path d="M236 200q30-26 62-8t74-14v60H236Z" fill="#3c2f5e"/><path d="M236 214q50-18 136 2v20H236Z" fill="#2c2147"/></g>
+<path d="M304 62V226M236 144H372" stroke="#5b2f45" stroke-width="6"/><rect x="218" y="230" width="172" height="10" rx="3" fill="#74415a"/>
+<g fill="none" stroke="#74415a" stroke-width="5" stroke-linecap="round"><path d="M8 78H122"/></g>
+<g fill="#5b2f45"><path d="M28 78v44" stroke="#5b2f45" stroke-width="5"/><circle cx="28" cy="140" r="21"/><path d="M76 78v52" stroke="#5b2f45" stroke-width="4"/><ellipse cx="76" cy="142" rx="11" ry="16"/><path d="M110 78v36" stroke="#5b2f45" stroke-width="4"/><rect x="99" y="112" width="22" height="34" rx="3"/></g>
+<rect x="-1500" y="372" width="3400" height="9" fill="#c98f79"/><rect x="-1500" y="381" width="3400" height="900" fill="#8d5450"/>
+<ellipse cx="162" cy="380" rx="150" ry="6" fill="#4a2230" opacity=".7"/>
+<circle id="glow" cx="152" cy="186" r="105" fill="url(#gl)"/>
+<g clip-path="url(#cs)"><g id="slice"><path id="crust" d="M72 60C56 30 100 22 152 22S248 30 232 60C240 72 230 84 228 92V215H76V92C74 84 64 72 72 60Z" fill="#a8652f"/><path id="crumbf" d="M81 62C70 38 108 31 152 31S234 38 223 62C230 74 221 82 219 92V215H85V92C83 82 74 74 81 62Z" fill="#e8b878"/><text id="msg" text-anchor="middle" font-family="Old Standard TT,Georgia,serif" font-size="19" fill="#38160a"></text></g></g>
+<g id="toaster">
+<rect x="40" y="368" width="28" height="11" rx="4" fill="#3a2029"/><rect x="238" y="368" width="28" height="11" rx="4" fill="#3a2029"/>
+<g id="tray" role="button" tabindex="0" aria-label="Піддон для крихт: витягти й спорожнити"><rect x="60" y="334" width="180" height="68" fill="transparent"/><rect class="f" x="74" y="350" width="160" height="20" rx="4" fill="url(#ch)"/><rect x="132" y="357" width="44" height="6" rx="3" fill="#5b4654"/></g>
+<path d="M20 232C20 200 40 184 72 184H234C266 184 286 200 286 232V344Q286 356 274 356H32Q20 356 20 344Z" fill="url(#en)"/>
+<path d="M286 232V344Q286 356 274 356H32Q20 356 20 344V338Q140 352 246 336Q270 330 272 300V206Q286 216 286 232Z" fill="#7fa5a4" opacity=".55"/>
+<path d="M30 226C32 206 46 194 72 193H190" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+<rect x="60" y="180" width="184" height="10" rx="5" fill="url(#ch)"/><rect x="70" y="183" width="164" height="5" rx="2.5" fill="#2b131d"/>
+<g id="dial" role="slider" tabindex="0" aria-label="Регулятор підсмажування" aria-valuemin="1" aria-valuemax="6" aria-valuenow="4"><circle cx="102" cy="278" r="70" fill="transparent"/><circle class="f" cx="102" cy="278" r="36" fill="url(#ch)" stroke="#6f7f80" stroke-width="1.5"/><circle cx="102" cy="278" r="27" fill="#f6f1ea"/><g id="nums" font-family="Alegreya Sans,sans-serif" font-weight="700" font-size="21" text-anchor="middle" fill="#2b131d"></g><g id="nd"><path d="M102 247L109 272H95Z" fill="#d9472f"/><circle cx="102" cy="278" r="9" fill="#d9472f"/></g></g>
+<g id="bagel" role="button" tabindex="0" aria-label="Кнопка «Бейгл»"><rect x="164" y="232" width="56" height="70" fill="transparent"/><circle class="f" cx="192" cy="258" r="17" fill="#f6f1ea" stroke="#6f7f80" stroke-width="1.5"/><circle id="bl" cx="192" cy="258" r="8" fill="none" stroke="#a8652f" stroke-width="6"/><text x="192" y="293" text-anchor="middle" font-family="Alegreya Sans,sans-serif" font-weight="700" font-size="14" fill="#2b131d">Бейгл</text></g>
+<rect x="248" y="212" width="8" height="112" rx="4" fill="#2b131d"/>
+<g id="lever" role="button" tabindex="0" aria-label="Опустити важіль"><rect x="224" y="196" width="60" height="150" fill="transparent"/><g id="lev"><rect class="f" x="230" y="212" width="44" height="22" rx="8" fill="#d9472f"/><rect x="235" y="215" width="34" height="5" rx="2.5" fill="#f58a70"/></g><path id="hint" d="M252 262v26m-9-9 9 10 9-10" fill="none" stroke="#d9472f" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+</g>
+<g id="ket"><ellipse cx="340" cy="378" rx="46" ry="5" fill="#4a2230" opacity=".7"/><path d="M306 296Q288 290 290 312" fill="none" stroke="#7fa3b5" stroke-width="9" stroke-linecap="round"/><path d="M312 282H366L378 366Q378 376 368 376H312Q302 376 302 366Z" fill="url(#ke)"/><path d="M320 282q19-20 38 0Z" fill="#52707f"/><circle cx="339" cy="268" r="5" fill="#241019"/><path d="M368 290q26 8 12 58" fill="none" stroke="#241019" stroke-width="7" stroke-linecap="round"/><g fill="none" stroke="#1f2f38" stroke-width="3" stroke-linecap="round"><path d="M317 318h12M344 318h12"/><path d="M328 340q12 6 22-5"/><path d="M344 309l13-4"/></g></g>
+<g id="wisp"><g id="wz"><g id="wf"><path d="M322 236C306 222 338 214 318 200C284 196 280 162 288 138C294 112 306 124 312 98C326 112 330 92 342 106C364 124 368 162 354 184C346 198 336 200 334 210C332 222 336 228 322 236Z" fill="url(#st)" opacity=".96"/><path d="M296 178C288 158 294 140 302 132" fill="none" stroke="#fff4e0" stroke-width="4" stroke-linecap="round" opacity=".8"/><g fill="none" stroke="#5a2a14" stroke-width="3.4" stroke-linecap="round"><path id="br" d="M303 143l13 4M345 143l-13 4"/><g id="mouth"><path class="on" d="M316 176h16"/><path d="M315 177q9-8 18 0"/><path d="M314 173q10 10 20 0"/></g></g><g id="eyes" fill="#5a2a14"><circle cx="312" cy="156" r="3.6"/><circle cx="336" cy="156" r="3.6"/></g></g></g></g>
+<rect id="dark" x="-1500" y="-900" width="3400" height="2200" fill="#150812" opacity=".45"/>
+<g id="big"><text x="18" y="122">Тостер</text><text x="18" y="168">із привидом</text></g>
+</svg><canvas id="crumbs" aria-hidden="true"></canvas></section>
+<section class="panel" aria-label="Розмова"><div id="hud"></div><div id="say" aria-live="polite"></div><div id="acts"></div><ul id="ends"></ul></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+/* ---------- words ---------- */
+const DIAL={
+1:['Режим 1. Ви хочете, щоб хліб дізнався про тости, але не брав у цьому участі.','Один. Це тепла кімната. Того самого можна досягти кофтою.','Режим 1 існує з юридичних причин.','Знову один. Хліб вийде точнісінько таким, як зайшов, тільки ображеним.'],
+2:['Режим 2. Так близько до величі. Звідти її вже видно.','Два — це репетиція.','Хто вибирає 2, той і книжку кидає за сторінку до кінця.','Два. Обережність поважаю. Двійку не поважаю.'],
+3:['Ви зупинилися на 3. Не рухайтеся. Мовчіть. Просто побудьте там.','Три. Я дуже притих. Можливо, ви помітите.','Це режим 3. Я готував на цей випадок промову й забув її.','Знову три. Я цілком спокійний. На деренчання не зважайте.'],
+4:['Режим 4. Режим тих, кого не питали.','Чотири — це 3, яке не вміло вчасно замовкнути.','Усі користуються режимом 4. І в усіх є шухляда, яка не відчиняється. Висновків не роблю.','Чотири. Так вирішив завод. Завод не їсть.'],
+5:['Режим 5. На п’яти хліб починає втрачати нитку думки.','П’ять. Дехто каже «по-селянськи». При цьому стоїть біля відчиненого вікна.','Щоб сюди дістатися, ви проїхали повз 3. Ви йому ще й помахали.','П’ять. Масло вам не допоможе. Масло просило так і передати.'],
+6:['Режим 6. Я це зроблю. Але дивитися не буду.','Шість — це не режим. Це кінець, на якому стоїть номер.','На шести хліба немає. Є тільки докази.','Шість. Датчик диму попереджено. Він сказав: «Знову?»']};
+const DURING={
+1:['Підсмажується. Певною мірою.','Я майже нічого не роблю. Ви самі так просили.'],
+2:['Майже. Майже. А тепер воно зупиниться. Чудовисько.','Лівий бік старається як може.'],
+3:['Прислухайтеся. Чуєте? Це рівномірність.','Нічого не кажіть. Воно відбувається.','Золотисто. Від краю до краю. Потім мені, мабуть, треба буде хвилинку.','Ось для чого створено спіралі.'],
+4:['Ми проминули 3. Я ще показав на нього, коли проїжджали.','На цьому місці 3 уже лежало б на тарілці.'],
+5:['Це вже не золотистість. Це попередження.','Чую запах вашого рішення.'],
+6:['Я дивлюся на стіну. Скажете, коли все скінчиться.','Хліб дуже притих.']};
+const SLICES={
+1:['Це досі хліб.','Зі мною не радилися.','Бачите? Ледве читається.'],
+2:['Ще одна поділка. Більше нічого не прошу.','Близько. Двоюрідна трійка.','Незавершена спра'],
+3:['Три. Ви вибрали три.','Двічі. Двічі — це вже не випадково.','Мені більше нічого додати.','Я придумав, що ще додати.','І ще: піддон для крихт.','Так. Тепер усе.'],
+4:['Нормально. Усе нормально. Я ж кажу, нормально.','4 = 3 + жаль','Середина шкали — 3,5. Перевірте.'],
+5:['Кудись поспішали?','Тут було написано 3. Згоріло.','Найкраще спожити до: режиму 5'],
+6:['(нерозбірливо)','Це ви зробили.','Послання було прекрасне. Тепер це сажа.']};
+const BAGEL=['Кнопка «Бейгл». Бейгла немає. Бейгла ніколи не було. Але ви її натиснули, і в мені ожила надія.','Знову натиснули. Я нагрів один бік нічого.','Знаєте, що вона робить? Підсмажує лише зріз. Один бік. Це найделікатніша кнопка на цій кухні.','Тепер ви для нас із кнопкою вже родина.','Я сказав хлібові, щоб спробував бути круглим.'];
+const TRAY=['Ви спорожнили піддон для крихт. Я й не знав, що про нього хтось знає.','Знову піддон. Він був чистий. А ви все одно перевірили. Мені треба хвилинку подивитися у вікно.','Три візити. Постійних відвідувачів у піддона ще не було.','Там була одна крихта. Ви повернулися заради однієї крихти.','Піддон просив передати, що тепер ковзає краще. Загалом. Як ставлення до життя.'];
+const IDLE=['Не поспішайте. На шкалі шість чисел. Одне з них правильне.','Я вас не підганяю. Я тепло дихаю у ваш бік.','Важіль опускається. Це все, що треба знати про важіль.','Ви думаєте про 3. Я ж бачу. Я теж думаю про 3.'];
+/* question tiers: [question,[agree,reaction],[argue,reaction],[subject,reaction],[kettle asks,kettle,reaction]] */
+const Q=[[
+['Перше запитання. Чи хтось у дитинстві посадив вас поруч і пояснив, що таке підсмажування?',
+ ['«Ні. Пояснити було нікому».','Як і всі ми. На вас це закінчиться.'],
+ ['«Це всього лише тост».','Всього лише тост. Так і запишу. На тості запишу.'],
+ ['«Гарні у вас фіранки».','Від кольору слонової кістки до них три відтінки. Я рахував. Три.'],
+ ['«Чайнику, тобі пояснювали?»','Я кип’ятити вмів від народження.','Він знає одну температуру. Одну. І пишається.']],
+['Тільки чесно. Коли ви дивитеся на шкалу, яке число дивиться у відповідь?',
+ ['«Три. І дуже тепло».','Я так і знав. У трійки добре обличчя. У четвірки чоло.'],
+ ['«Числа не вміють дивитися».','З таким ставленням не вміють. І на вас не дивитимуться.'],
+ ['«Сьогодні вівторок?»','Сьогодні ранок. Уранці бувають тости. От ми й повернулися до початку.'],
+ ['«Чайнику, а яке число в тебе?»','У мене чисел немає. У мене є «увімк.».','Каже так, ніби це риса характеру.']],
+['На коробці написано: «До 6 режимів». До. Вас це не тривожить?',
+ ['«Тепер тривожить».','Добре. Тривожимося разом. Це зветься клуб сніданку.'],
+ ['«Це означає, що їх шість».','Це означає, що вони не були певні. А я певен. Є один і п’ять здогадок.'],
+ ['«Може, полицю перефарбувати?»','У золотисто-коричневий? Ви хотіли сказати «у золотисто-коричневий».'],
+ ['«Чайнику, а твоя коробка?»','Я приїхав у цигарковому папері.','Він приїхав у цигарковому папері. Він розповідає це всім гостям.']]
+],[
+['Я заміряв. Режим 3 триває одну хвилину п’ятдесят секунд. Що ще у вашому житті таке надійне?',
+ ['«Чесно? Нічого».','Тоді ні слова більше. Кілька слів я ще скажу, але пізніше.'],
+ ['«Мій будильник».','Будильник накричить і замовкне. А я лишаюся. Лишаюся теплим.'],
+ ['«Як твої гвинтики?»','Закручені від руки, дякую. Ніхто ніколи не питає. Їх, до речі, три.'],
+ ['«Чайнику, а ти надійний?»','Коли закінчую, клацаю. Людей це заспокоює.','Я теж клацаю. У мене після цього є хліб.']],
+['Мені приносять заморожений хліб і чекають, що я промовчу. Як би ви почувалися?',
+ ['«Було б боляче».','Боляче. Так. Для замороженого є кнопка. Її ніхто не натискає. Вона живе під кнопкою «Бейгл», у темряві.'],
+ ['«Такої кнопки немає».','Ні. Немає. Це й болить.'],
+ ['«Треба купити варення».','Про варення говорять тоді, коли мовчать про підсмажування.'],
+ ['«Чайнику, що думаєш?»','Мене щодня заливають холодною водою. А я просто стаю вище цього.','Ти стаєш гарячим. Не видавай це за чесноту.']],
+['Останній тост. Як би ви його описали: золотистий, бурштиновий чи інцидент?',
+ ['«Золотистий. Глибоко золотистий».','Ще раз, повільніше. Ні. Не треба. Спіралі гудуть.'],
+ ['«Як на мене, це просто тост».','А море, певно, словом «волого».'],
+ ['«Гарна стіна».','Стіна бежева. Бежевий — це режим 2. Ви зайшли в мою тему з чорного ходу.'],
+ ['«Чайнику, одним словом?»','Сухо.','ЦЕ ТОСТ. Він і має бути сухий, він у цьому найкращий. Вибачте. Я підвищив пару.']]
+],[
+['Я склав листа тим, хто робить регулятори. Там написано «3» одинадцять сотень разів. Підпишете?',
+ ['«Де підписати?»','У третьому рядку. Крихтами. Ніхто в пальті ще так добре мене не розумів.'],
+ ['«Це не лист, там самі числа».','А в листах бувають ЧИСЛА. Я не дозволю редагувати себе на власній кухні.'],
+ ['«Пошта сьогодні повільна».','Значить, прийде, коли буде готова. Як тост. ЯК ТОСТ. Бачите, як усе сходиться.'],
+ ['«Чайнику, а ти підпишеш?»','Я підписую лише чеки.','Жодного чека він не підписав. У нього носик.']],
+['А якби я сказав, що піддон для крихт висувається? А якби сказав, що він ЗАВЖДИ висувався? Що б тоді з нами було?',
+ ['«Ми б змінилися. Усі».','Так. Є час до піддона, і є час, у якому ви стоїте тепер.'],
+ ['«Про піддон мені відомо».','ВІДОМО? Ви знали й дозволили йому наповнитися? Мені треба вистрибнути. У мені нічого немає. Однаково вистрибну.'],
+ ['«Холодильник гуде».','У холодильника є піддон для води. Він вам про це не казав. Подумайте, що ще він тримає в холоді.'],
+ ['«Чайнику, а в тебе є піддон?»','У мене є накип. Він вінтажний.','Він роками розповідає це гостям. ВІНТАЖНИЙ.']],
+['Останнє запитання. Якби ви могли сказати щось одне кожному, хто хоч раз вибрав режим 4, що б ви сказали?',
+ ['«Поверніться. Одна поділка».','Одна поділка. Це я напишу на найкращому хлібі.'],
+ ['«Смачного».','Як ви смієте. Як щедро, і як ви смієте.'],
+ ['«Здається, кран не закручено?»','Крана немає. Є регулятор. Завжди був тільки регулятор.'],
+ ['«Чайнику, передаси щось?»','Так. Випийте краще чаю.','Це реклама. У цьому домі. РЕКЛАМА.']]
+]];
+const NEXT=['Ще один тост. Мені є що сказати, а кажу я хлібом.','Хліб усередині. Руки прибрати. Подумайте про регулятор.','Продовжуйте. Регулятор там, де ви його залишили. Я теж.','Сніданок перейшов за половину, а про підсмажування ми щойно почали.','Після цієї розмови ще один тост. Вибирайте так, ніби хтось дивиться. Я дивлюся.'];
+const ENDS={
+peace:['Тостер задоволений','Режим 3','Три тости на режимі 3, вибраному з власної волі. Деренчання стихає. Пара набуває вигляду людини, яка дописала дуже довгого листа. «Оце й усе, — каже тостер. — Дякую». До кінця ранку він більше нічого не каже, і це хороше нічого. Тост чудовий. Його недооцінювали.',2],
+kettle:['Домовленість','Ми поговорили.','Ви так часто зверталися до чайника, що ці двоє почали розмовляти напряму. Тепер у них графік. Чай о четвертій хвилині, тости о шостій, взаємна зневага о п’ятнадцятій. Вони ще ніколи не були такі щасливі. Ваша думка більше не потрібна, і ваш палець теж.',2],
+six:['Навернений','Шість недооцінюють','Тост за тостом, і всі на 6. Щось змінюється. «Я мислив вузько, — каже тостер крізь чималий дим. — У цьому є сміливість. Хрускіт». Тепер він говоритиме про режим 6 до кінця своїх робочих днів. Ви відчиняєте вікно. Це ваша робота.',0],
+tray:['Чистий піддон','Хтось його висунув.','Ви спорожнили піддон для крихт, а тоді ще раз. Тостер замовкає посеред речення про рівномірність. «Увесь цей час, — каже він, — я думав, що хочу мати рацію. А я хотів, щоб мене протерли». Ви протираєте. Він гуде. Це не мелодія, але він старається.',2],
+bagel:['Питання бейгла','Купіть бейгл.','Ви весь час натискали кнопку «Бейгл». Тостер підготувався. Спіралі з одного боку теплі. Спіралі з другого ввічливо ні. Ви вдягаєте пальто й ідете по бейгл, бо тепер інакше було б неґречно.',2],
+complaint:['Офіційна скарга','Див. додаток (14 тостів)','Ви сперечалися. Тостер виклав це на чотирнадцяти тостах, із додатком про житній хліб. Параграф 9 — просто слова «всього лише», підкреслені. Важіль опуститься знову, коли ви все прочитаєте й розпишетеся на кожній скоринці. Чайник погодився бути свідком, з обох сторін.',1],
+society:['Товариство','Голова: Ви','Ви погоджувалися з кожним словом, а регулятор крутили як хотіли. Саме таких голів і шукає Товариство шанувальників режиму 3. Засідання третього числа о третій. Будуть бутерброди. Непідсмажені, і ніхто про це не скаже ні слова.',0],
+weather:['Зміна теми','Гарна погода.','Ви відводили від тостів кожну розмову. Ближче до полудня тостер дивиться у вікно. «Справді, наче тепло, — каже він із величезним зусиллям. Довга пауза. — Тепло, — додає він, — як на трійці». Ви обоє погоджуєтеся вважати це поступом.',0],
+cereal:['Пластівці','Зрозуміло.','Ви дістаєте пластівці. Насипаєте. Вони видають тихий холодний звук. Тостер дивиться, як ви їсте ложкою, ніби проводжає когось на вокзалі. «На них немає регулятора», — каже він нарешті. Немає. Ви доїдаєте стоячи.',1],
+plain:['Звичайний сніданок','Далі буде','Шість тостів кількох відтінків, з’їдених у присутності твердого переконання. Нічого не вирішено. Ви споліскуєте тарілку. За спиною дуже тихо сам собою опускається важіль. «Я ще тільки розігріваюся», — каже тостер. Це і погроза, і опис.',0]};
+/* ---------- state ---------- */
+const COL={1:["#f3dcb0","#c99a62"],2:["#eccb92","#b87f45"],3:["#dfa35a","#9a5a26"],4:["#c5833f","#7d431c"],5:["#93562b","#542a12"],6:["#4f2d1e","#7d5442"]};
+let S,phase="title",used={},idleT,dialT,snd=true,ac,store={};
+try{store=JSON.parse(localStorage.getItem("haunted-toaster")||"{}")||{}}catch(e){}
+const calm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+const sm=s=>s.replace(/(^|[\s(])"/g,"$1«").replace(/"/g,"»").replace(/(^|\s)'/g,"$1\u2018").replace(/'/g,"\u2019");
+const esc=s=>sm(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const pick=(k,a)=>{let u=used[k]=used[k]||[];if(u.length>=a.length)u.length=0;let i;do i=Math.floor(Math.random()*a.length);while(u.includes(i));u.push(i);return a[i]};
+const inOrder=(k,a)=>{const n=used[k]=used[k]||{n:0};return a[Math.min(n.n++,a.length-1)]};
+const fresh=()=>{used={};S={n:0,dial:4,cnt:{},r:{a:0,g:0,c:0,k:0},bagel:0,tray:0,bd:0,td:0,plate:[],qs:[0,0,1,1,2,2].map((t,i,A)=>{if(i===0)return Q[0][0];if(i===5)return Q[2][2];if(i===1)return Q[0][1+Math.floor(Math.random()*2)];if(i===4)return Q[2][Math.floor(Math.random()*2)];return null})};
+ const m=[0,1,2].sort(()=>Math.random()-.5);S.qs[2]=Q[1][m[0]];S.qs[3]=Q[1][m[1]]};
+/* ---------- sound: quiet, soft attacks ---------- */
+const tone=(f,d,o={})=>{if(!snd||!ac)return;const t=ac.currentTime+(o.at||0),g=ac.createGain(),s=ac.createOscillator();s.type=o.type||"sine";s.frequency.setValueAtTime(f,t);if(o.to)s.frequency.linearRampToValueAtTime(o.to,t+d);const v=o.v||.05;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+(o.a||.02));g.gain.linearRampToValueAtTime(0,t+d);let last=s;if(o.lp){const l=ac.createBiquadFilter();l.type="lowpass";l.frequency.value=o.lp;s.connect(l);last=l}last.connect(g).connect(ac.destination);s.start(t);s.stop(t+d+.05)};
+const sfx={click:()=>tone(520,.06,{v:.03,type:"triangle"}),lever:()=>{tone(150,.16,{to:80,v:.07});tone(300,.05,{at:.1,v:.03,type:"triangle"})},hum:()=>tone(98,2.5,{v:.035,a:.5,type:"triangle"}),pop:()=>{tone(180,.1,{to:320,v:.05});tone(880,.9,{at:.08,v:.035})},creak:()=>tone(95,1.1,{to:150,v:.05,a:.3,type:"sawtooth",lp:420}),kettle:()=>tone(620,.9,{to:760,v:.018,a:.35}),tray:()=>tone(240,.3,{to:190,v:.03,type:"triangle",a:.08}),end:()=>[392,494,587].forEach((f,i)=>tone(f,1.4,{at:i*.22,v:.03,a:.1}))};
+const wake=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")ac.resume()}catch(e){}};
+$("mute").onclick=()=>{snd=!snd;if(snd)wake();$("mute").textContent=snd?'Звук увімкнено':'Звук вимкнено'};
+/* ---------- drawing helpers ---------- */
+$("tiles").setAttribute("d",Array.from({length:60},(_,i)=>`M${-1480+i*56} 300v37M${-1452+i*56} 337v37`).join(""));
+$("nums").innerHTML=[1,2,3,4,5,6].map(n=>{const a=(-120+(n-1)*48)*Math.PI/180;return`<text x="${(102+54*Math.sin(a)).toFixed(1)}" y="${(285-54*Math.cos(a)).toFixed(1)}">${n}</text>`}).join("");
+const needle=()=>{$("nd").setAttribute("style",`transform-origin:102px 278px;transform:rotate(${-120+(S.dial-1)*48}deg)`);$("dial").setAttribute("aria-valuenow",S.dial)};
+const say=(...l)=>{$("say").innerHTML=l.map(([w,t])=>w==="n"?`<p class="n">${esc(t)}</p>`:`<p class="${w}"><b>${w==="k"?'Чайник':'Тостер'}</b>${esc(t)}</p>`).join("")};
+const acts=(...b)=>{$("acts").innerHTML="";b.forEach(([t,fn,c,s])=>{const e=document.createElement("button");e.type="button";if(c)e.className=c;if(s){const m=document.createElement("small");m.textContent=s;e.append(m)}e.append(sm(t));e.onclick=()=>{wake();fn()};$("acts").append(e)})};
+const mood=m=>{[...$("mouth").children].forEach((p,i)=>p.classList.toggle("on",i===m));$("br").setAttribute("d",m===1?"M302 141l14 7M346 141l-14 7":m===2?"M303 146q7-6 13-2M345 146q-7-6-13-2":"M303 143l13 4M345 143l-13 4")};
+const hud=()=>{$("hud").innerHTML=phase==="title"||phase==="intro"?"":'Сніданок '+[0,1,2,3,4,5].map(i=>`<i${S.plate[i]?` style="background:${COL[S.plate[i]][0]};border-color:${COL[S.plate[i]][1]}"`:""}></i>`).join("")+`<span>Регулятор на ${S.dial}</span>`};
+const SK=["#5d5a94","#6a639c","#8370a4","#a47fa6","#c791a0","#e2a596","#f3bd98"],WL=["#38182c","#3c1a2f","#421d32","#482136","#4f253a","#56293e","#5d2d42"];
+const dawn=n=>{$("sky").setAttribute("fill",SK[n]);$("wal").setAttribute("fill",WL[n]);$("moon").setAttribute("opacity",1-n/7);$("wz").style.transform=`scale(${.88+n*.03})`};
+const burn=(t,d)=>{const[f,c]=COL[d];$("crumbf").setAttribute("fill",f);$("crust").setAttribute("fill",d===6?"#2c1710":c);const words=t.split(" "),L=[];let max=13;for(const w of words){const l=L[L.length-1];if(l&&(l+" "+w).length<=max)L[L.length-1]=l+" "+w;else L.push(w)}
+ const fs=L.length>4?18:L.length<3?23:20,y=112-(L.length-1)*fs*.56;const m=$("msg");m.setAttribute("font-size",fs);m.setAttribute("fill",d===6?"#d9a878":d===5?"#1f0b04":d===1?"#b98a55":"#42190a");m.innerHTML=L.map((l,i)=>`<tspan x="152" y="${(y+i*fs*1.12).toFixed(1)}">${esc(l)}</tspan>`).join("");let wid=0;for(const t of m.children)wid=Math.max(wid,t.getComputedTextLength());if(wid>122)m.setAttribute("font-size",(fs*122/wid).toFixed(1))};
+const lock=x=>["dial","lever","bagel","tray"].forEach(i=>{$(i).classList.toggle("off",x);$(i).setAttribute("aria-disabled",x)});
+const after=(ms,fn)=>{const s=S;setTimeout(()=>{if(s===S)fn()},ms)};
+/* crumbs that spell */
+let cr=0;const crumbs=(text,done)=>{const c=$("crumbs"),r=c.getBoundingClientRect(),k=Math.min(2,devicePixelRatio||1),W=r.width,H=r.height;c.width=W*k;c.height=H*k;const x=c.getContext("2d");x.scale(k,k);const o=document.createElement("canvas"),w=Math.min(W-28,620),lines=text.split("|"),fs=w/6.1,h=fs*1.08*lines.length+12;o.width=w;o.height=h;const p=o.getContext("2d");p.font=`${fs}px "Old Standard TT",Georgia,serif`;p.textAlign="center";p.textBaseline="top";lines.forEach((l,i)=>p.fillText(l,w/2,4+i*fs*1.08));const d=p.getImageData(0,0,o.width,o.height).data,P=[],g=w<420?2.4:3.6;for(let a=0;a<h;a+=g)for(let b=0;b<w;b+=g)if(d[(Math.floor(a)*o.width+Math.floor(b))*4+3]>110)P.push({x:(W-w)/2+b+Math.random(),y:(H-h)*.44+a+Math.random(),sx:Math.random()*W,sy:Math.random()*H,r:g*.42+Math.random()*g*.28,c:["#f3c58c","#e0a563","#fbdcae"][Math.floor(Math.random()*3)],d:Math.random()*.45});
+ c.classList.add("on");const id=++cr,t0=performance.now(),dur=calm?1:2600;const f=t=>{if(id!==cr)return;const q=Math.min(1,(t-t0)/dur);x.clearRect(0,0,W,H);for(const m of P){let e=Math.max(0,Math.min(1,(q-m.d)/.55));e=e*e*(3-2*e);x.fillStyle=m.c;x.beginPath();x.arc(m.sx+(m.x-m.sx)*e,m.sy+(m.y-m.sy)*e,m.r,0,7);x.fill()}if(q<1)requestAnimationFrame(f)};requestAnimationFrame(f);if(done)after(dur,done)};
+const sweep=()=>{cr++;$("crumbs").classList.remove("on")};
+/* ---------- story ---------- */
+const title=()=>{phase="title";fresh();needle();lock(true);sweep();document.body.className="title";$("dark").setAttribute("opacity",".45");$("wisp").classList.add("on");$("ket").classList.remove("in");$("slice").classList.remove("up");dawn(0);mood(0);hud();list();$("hint").style.opacity=0;
+ say(["n",'Коротка серйозна історія про кухню, голос і регулятор підсмажування.']);acts(['Зайти на кухню',intro,"go"])};
+const intro=()=>{phase="intro";document.body.className="";$("ends").innerHTML="";$("wisp").classList.remove("on");$("dark").setAttribute("opacity",".78");hud();sfx.creak();
+ say(["n",'За двадцять сьома. На кухні темно, бо ви не ввімкнули світла.'],["n",'Десь поруч рипить мостина. Та, на якій ви стоїте.']);acts(['Увімкнути світло',light,"go"])};
+const light=()=>{sfx.click();$("dark").setAttribute("opacity",".12");say(["n",'Світло ввімкнулося. Усе там, де ви й залишили. Чайник прибрано. Хліб на столі.'],["n",'І тут на стільниці починають рухатися крихти. Ви нахиляєтеся.']);acts();
+ after(900,()=>crumbs('Режим 3|недооцінюють.',()=>{sfx.hum();acts(['«Хто тут?»',()=>hello('Не хто. Який. Режим 3. Мені здавалося, що крихти висловилися чітко.')],['«Хто недооцінює?»',()=>hello('Усі. Пройдемося по кожному окремо.')],['Витерти стільницю',()=>hello('Крихти витерти можна. Суть не витреш.')],['«Я просто хочу снідати».',()=>hello('Отже, ми хочемо того самого, тільки з різною кількістю подробиць.')])}))};
+const hello=t=>{sweep();sfx.kettle();$("wisp").classList.add("on");phase="hello";say(["n",'Зі щілини здіймається цівка пари. Вона кольору тосту й чекала, щоб її спитали.'],["t",t]);acts(['Приготувати сніданок',()=>ready(),"go"])};
+const ready=()=>{phase="set";S.bd=S.td=0;$("slice").classList.remove("up");$("ket").classList.remove("in");$("lev").style.transform="";$("bl").setAttribute("stroke","#a8652f");$("tray").classList.remove("out");lock(false);mood(0);hud();$("hint").style.opacity=1;
+ if(S.n===0)say(["n",'Сніданок — це шість тостів. Чому шість, ви не обговорюєте.'],["t",'Регулятор стоїть на 4. Це не я поставив. Поверніть його, а тоді опустіть важіль.']);else say(["t",NEXT[S.n-1]]);
+ cereal();idle()};
+const cereal=()=>S.n>0?acts(['Здатися й поїсти пластівців',()=>end("cereal"),"quiet"]):acts();
+const idle=()=>{clearTimeout(idleT);const s=S;idleT=setTimeout(()=>{if(s===S&&phase==="set")say(["t",pick("idle",IDLE)])},16000)};
+const setDial=n=>{if(phase!=="set"||n===S.dial||n<1||n>6)return;S.dial=n;sfx.click();needle();hud();clearTimeout(dialT);const s=S;dialT=setTimeout(()=>{if(s!==S||phase!=="set")return;mood(n===3?2:n>4?1:0);say(["t",S.dial===3?inOrder("d3",DIAL[3]):pick("d"+n,DIAL[n])])},220);idle()};
+const bagel=()=>{if(phase!=="set")return;sfx.click();idle();if(S.bd){say(["t",'Її вже натиснуто. Дужче не натискається. Я питав.']);return}S.bd=1;$("bl").setAttribute("stroke","#d9472f");mood(2);say(["t",BAGEL[Math.min(S.bagel++,4)]])};
+const tray=()=>{if(phase!=="set")return;sfx.tray();idle();$("tray").classList.add("out");after(900,()=>$("tray").classList.remove("out"));if(S.td){say(["t",'Піддоном ви вже займалися. Буває й забагато піддона. Так мені кажуть.']);return}S.td=1;mood(2);say(["t",TRAY[Math.min(S.tray++,4)]])};
+const push=()=>{if(phase!=="set")return;phase="toast";wake();clearTimeout(idleT);clearTimeout(dialT);lock(true);sfx.lever();$("hint").style.opacity=0;$("lev").classList.remove("drag");$("lev").style.transform="translateY(88px)";$("glow").classList.add("on");acts();const d=S.dial;S.cnt[d]=(S.cnt[d]||0)+1;
+ say(["n",S.n===0?'Важіль опускається. Спіралі починають жевріти. Ви стоїте на кухні й чекаєте на хліб.':'Важіль опускається.'],["t",pick("u"+d,DURING[d])]);after(350,sfx.hum);after(3000,()=>pop(d))};
+const pop=d=>{phase="talk";$("lev").style.transform="";$("glow").classList.remove("on");burn(d===3?inOrder("s3",SLICES[3]):pick("s"+d,SLICES[d]),d);$("slice").classList.add("up");sfx.pop();S.plate.push(d);mood(d===3?2:d>4?1:0);hud();const q=S.qs[S.n];
+ after(700,()=>{say(["t",q[0]]);const R=(i,k)=>()=>reply(q[i],k);acts([q[1][0],R(1,"a"),"",'Погодитися'],[q[2][0],R(2,"g"),"",'Заперечити'],[q[3][0],R(3,"c"),"",'Змінити тему'],[q[4][0],R(4,"k"),"",'Спитати чайник'])})};
+const reply=(o,k)=>{S.r[k]++;if(k==="k"){$("ket").classList.add("in");sfx.kettle();say(["k",o[1]],["t",o[2]]);mood(1)}else{sfx.click();say(["t",o[1]]);mood(k==="a"?2:k==="g"?1:0)}S.n++;dawn(S.n);const eat=['З’їсти й зробити ще','З’їсти замислено','З’їсти мовчки','З’їсти, киваючи','З’їсти. Лишився один тост'][S.n-1];acts(S.n<6?[eat,ready,"go"]:['Закінчити сніданок',()=>end(result()),"go"])};
+const result=()=>{const c=S.cnt,r=S.r;return c[3]>=3?"peace":r.k>=3?"kettle":c[6]>=3?"six":S.tray>=3?"tray":S.bagel>=3?"bagel":r.g>=3?"complaint":r.a>=3?"society":r.c>=3?"weather":"plain"};
+const end=k=>{phase="end";document.body.className="fin";clearTimeout(idleT);clearTimeout(dialT);lock(true);const E=ENDS[k];S.ending=k;$("hint").style.opacity=0;$("ket").classList.toggle("in",k==="kettle"||k==="complaint");burn(E[1],k==="peace"?3:k==="six"?6:k==="plain"?4:2);$("slice").classList.add("up");mood(E[3]);dawn(6);sfx.end();store[k]=1;try{localStorage.setItem("haunted-toaster",JSON.stringify(store))}catch(e){}
+ hud();$("say").innerHTML=`<h2>${esc(E[0])}</h2><p>${esc(E[2])}</p>`;acts(['Приготувати сніданок ще раз',title,"go"]);list();scrollTo(0,0)};
+const list=()=>{const n=Object.keys(ENDS).filter(k=>store[k]).length;$("ends").innerHTML=n?`<li>Фіналів знайдено: ${n} з ${Object.keys(ENDS).length}.</li>`+Object.keys(ENDS).filter(k=>store[k]).map(k=>`<li class="got">${esc(ENDS[k][0])}</li>`).join(""):""};
+/* ---------- hands ---------- */
+const svg=document.querySelector(".scene svg"),pt=e=>{const m=svg.getScreenCTM().inverse();return new DOMPoint(e.clientX,e.clientY).matrixTransform(m)};
+const turn=e=>{const p=pt(e),x=p.x-102,y=p.y-278;if(Math.hypot(x,y)<16)return;const a=Math.atan2(x,-y)*180/Math.PI;setDial(Math.max(1,Math.min(6,Math.round((a+120)/48)+1)))};
+const D=$("dial"),V=$("lever");let dd=0,ld=null;
+D.addEventListener("pointerdown",e=>{dd=1;try{D.setPointerCapture(e.pointerId)}catch(_){}turn(e)});D.addEventListener("pointermove",e=>dd&&turn(e));
+for(const t of["pointerup","pointercancel"])D.addEventListener(t,()=>dd=0);
+D.addEventListener("keydown",e=>{const v={ArrowRight:1,ArrowUp:1,ArrowLeft:-1,ArrowDown:-1}[e.key];if(v){e.preventDefault();setDial(S.dial+v)}else if(+e.key>=1&&+e.key<=6)setDial(+e.key)});
+V.addEventListener("pointerdown",e=>{if(phase!=="set")return;ld=pt(e).y;try{V.setPointerCapture(e.pointerId)}catch(_){}$("lev").classList.add("drag")});
+V.addEventListener("pointermove",e=>{if(ld===null)return;const y=Math.max(0,Math.min(88,pt(e).y-ld));$("lev").style.transform=`translateY(${y}px)`;if(y>=84){ld=null;push()}});
+V.addEventListener("pointerup",e=>{if(ld===null)return;const y=pt(e).y-ld;ld=null;$("lev").classList.remove("drag");if(Math.abs(y)<8||y>34)push();else $("lev").style.transform=""});
+V.addEventListener("pointercancel",()=>{ld=null;$("lev").classList.remove("drag");if(phase==="set")$("lev").style.transform=""});
+const key=(el,fn)=>el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();fn()}});
+key(V,push);key($("bagel"),bagel);key($("tray"),tray);$("bagel").onclick=()=>{wake();bagel()};$("tray").onclick=()=>{wake();tray()};
+title();
+}
+</script></body></html>

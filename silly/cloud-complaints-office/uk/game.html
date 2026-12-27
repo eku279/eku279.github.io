@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8">
+<meta name="robots" content="noindex,indexifembedded">
+<link rel="canonical" href="https://eku279.github.io/silly/cloud-complaints-office/uk/">
+<title>Відділ скарг на хмари</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@900&family=Onest:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#12284a;--card:#fffdf8;--hot:#cf3519;--soft:#dcebf7}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none;background:#2f8bd6}
+body{color:var(--ink);font:500 16px/1.4 Onest,system-ui,sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#sky{position:fixed;inset:0;width:100%;height:100%;touch-action:none;cursor:grab;display:block}
+#sky.on{cursor:grabbing}
+h1,h2{font:400 34px/1.05 Rubik,Georgia,serif;margin:0}
+button{font:700 16px/1.1 Onest,system-ui,sans-serif;color:var(--ink);background:var(--card);border:0;border-radius:14px;min-height:48px;padding:0 18px;cursor:pointer;touch-action:manipulation;box-shadow:0 3px 0 rgba(18,40,74,.35)}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(18,40,74,.35)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+button.go{background:var(--hot);color:#fff;box-shadow:0 3px 0 #86200d}
+[hidden]{display:none!important}
+#bar{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:8px 12px 0 16px;pointer-events:none}
+#bar b{font:400 18px/1.1 Rubik,Georgia,serif;color:#fff;flex:1}
+#bar span{background:var(--ink);color:#fff;font-weight:600;font-size:14px;padding:6px 11px;border-radius:20px;white-space:nowrap}
+#mute{pointer-events:auto;width:44px;min-height:44px;padding:0;display:grid;place-items:center;border-radius:50%}
+#dock{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:min(100%,760px);padding:0 14px 14px;pointer-events:none}
+#say{margin-left:104px;min-height:122px;background:var(--card);border-radius:18px;padding:11px 15px 13px;position:relative;box-shadow:0 4px 0 rgba(18,40,74,.28);display:flex;flex-direction:column;justify-content:center}
+#say::before{content:"";position:absolute;left:-13px;top:34px;border:8px solid transparent;border-right-color:var(--card);border-left:0;border-right-width:14px}
+#who{font-size:14px;font-weight:600;color:#4b617f}
+#text{margin:2px 0 0;font-size:17px;line-height:1.32;font-weight:600;text-wrap:pretty}
+#say.new #text{animation:in .3s}
+@keyframes in{from{opacity:0;transform:translateY(5px)}}
+#btns{display:flex;gap:10px;margin-top:12px;pointer-events:auto}
+#btns .go{flex:1}
+#csay{position:fixed;width:max-content;max-width:230px;background:var(--ink);color:#fff;border-radius:14px;padding:8px 13px;font-weight:600;font-size:15px;line-height:1.28;pointer-events:none;transform:translateX(-50%)}
+#csay::after{content:"";position:absolute;left:50%;bottom:-8px;border:8px solid transparent;border-top-color:var(--ink);border-bottom:0;margin-left:-8px}
+#note{position:fixed;right:14px;background:var(--card);border-radius:12px;padding:6px 11px;font-size:14px;font-weight:600;pointer-events:none;max-width:240px;text-align:right}
+#stamp{position:fixed;font:400 27px/1 Rubik,Georgia,serif;color:var(--hot);background:var(--card);border:4px solid var(--hot);border-radius:10px;padding:7px 13px 9px;transform:rotate(-9deg);pointer-events:none;animation:st .22s ease-in}
+@keyframes st{from{transform:rotate(-2deg) scale(1.9);opacity:0}}
+#title{position:fixed;left:0;right:0;bottom:0;padding:26px 20px 22px;background:var(--card);border-radius:26px 26px 0 0;text-align:center}
+#title h1{font-size:clamp(34px,9vw,52px)}
+#title p{max-width:430px;margin:10px auto 16px;font-size:17px;text-wrap:balance}
+#title .go{width:min(100%,330px);min-height:54px;font-size:18px}
+#title small{display:block;margin-top:14px;font-size:14px;color:#4b617f;font-weight:600}
+#end{position:fixed;left:0;right:0;bottom:0;height:62%;background:var(--card);border-radius:26px 26px 0 0;overflow-y:auto;overscroll-behavior:contain;padding:24px 18px 28px;-webkit-overflow-scrolling:touch}
+#end>*{max-width:760px;margin-inline:auto}
+#end p{font-size:17px;margin-block:10px 18px}
+#end h3{font:700 16px/1.2 Onest,sans-serif;margin-block:0 8px}
+#gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px 10px;padding:0;margin-block:0 20px;list-style:none}
+#gal canvas{width:100%;aspect-ratio:3/2;border-radius:12px;display:block}
+#gal li{font-size:14px;line-height:1.3}
+#gal b{display:block;margin-top:6px}
+#foot{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+#foot .go{min-width:210px;flex:1}
+#foot span{font-size:14px;color:#4b617f;font-weight:600}
+@media(min-width:760px){#bar b{font-size:22px}#say{margin-left:150px;min-height:112px}#text{font-size:19px}#end{height:56%;padding-top:32px}#end h2{font-size:44px}#gal{grid-template-columns:repeat(7,1fr)}}
+@media(prefers-reduced-motion:reduce){#say.new #text,#stamp{animation:none}}
+</style></head><body>
+<canvas id="sky" aria-label="Хмара, яку можна штовхати й тягнути"></canvas>
+<div id="bar"><b id="brand" hidden>Відділ скарг на хмари</b><span id="count" hidden></span><i style="flex:1" id="gap"></i>
+<button id="mute" aria-label="Вимкнути звук" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5v5h3.5L11 17.500V4.500L6.5 8.500Z" fill="currentColor"/><path id="mu" d="M14.5 8.200q2 2.8 0 5.600M17 6q3.6 5 0 10"/></svg></button></div>
+<div id="csay" hidden></div><div id="note" hidden></div><div id="stamp" hidden></div>
+<div id="dock" hidden><div id="say" aria-live="polite"><div id="who"></div><p id="text"></p></div>
+<div id="btns"><button id="back">Повернути як було</button><button id="send" class="go">Здати хмару</button></div></div>
+<section id="title"><h1>Відділ скарг на хмари</h1><p>Люди подивилися вгору й побачили не ту тварину. Штовхайте, тягніть і жмакайте кожну хмару, а тоді здавайте.</p><button id="open" class="go">Відкрити відділ</button><small id="found">Хмара вгорі для вправ. Вона не проти.</small></section>
+<section id="end" hidden><h2 id="et"></h2><p id="ep"></p><h3>Хмари, здані сьогодні</h3><ul id="gal"></ul><div id="foot"><button id="again" class="go">Відкрити відділ знову</button><span id="tally"></span></div></section>
+<script>
+{
+const $=i=>document.getElementById(i),cv=$('sky'),g=cv.getContext('2d'),TAU=Math.PI*2;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const pick=a=>a[Math.random()*a.length|0],clamp=(v,a,b)=>v<a?a:v>b?b:v,lerp=(a,b,t)=>a+(b-a)*t;
+
+/* ---------- Words ---------- */
+// w = the animal they wanted. got = puffs [x,y,radius]. rep = replies for this person when a feature turns up.
+const horse=[[-60,0,40],[-20,-4,42],[20,-2,40],[56,-30,27],[78,-50,23],[106,-36,21],[122,-12,17],[-72,46,17],[-70,76,14],[-34,50,15],[-32,78,13],[24,48,16],[26,78,14],[-102,-2,16],[-116,24,13]];
+const JOBS=[
+{id:'rabbit',who:'Пані Пелл, садівниця',w:'кролик',say:'Мені обіцяли кролика. Це розчарований кінь.',got:horse,rep:{ears:'Уже краще. Тепер це кролик, якому розповіли про коня.',tall:'Це кролик, що стоїть на іншому, терплячішому кролику.',legs:'Досі кінь. Він просто змирився.'}},
+{id:'swan',who:'Пан Табб, покрівельник',w:'лебідь',say:'До десяти хвилин на десяту це був лебідь. Відтоді чайник.',got:[[4,14,44],[-24,34,34],[34,34,34],[4,-26,28],[4,-64,18],[70,18,22],[90,-8,18],[106,-32,16],[-44,-36,17],[-68,-46,16],[-92,-34,16],[-102,-10,16],[-92,14,16],[-70,30,18]],rep:{tall:'Тепер це високий чайник. Ми піднялися на один чайник вище.',round:'Це лебідь, що спить у чайнику. Для лебедя, мабуть, прогрес.'}},
+{id:'whale',who:'Пані Варга, мама',w:'кит',say:'Син показав угору й сказав: «Кит». Це черевик. І сказати йому про це довелося мені.',got:[[-78,20,34],[-78,-16,28],[-76,-48,24],[-36,30,32],[4,34,30],[44,38,28],[84,40,28],[-22,4,22]],rep:{flat:'Це другий черевик. На нього ми й чекали.',split:'Тепер це пара черевиків. Син плаче, але вже тихіше.',wide:'Він каже, що це кит. Я кажу, що капець. Ми обоє втомилися.'}},
+{id:'elephant',who:'Пан Лінд, пенсіонер',w:'слон',say:'Я замовляв слона. Передня половина прибула. Коли чекати на решту?',got:[[-10,-20,44],[34,-28,34],[-54,0,20],[-70,28,16],[-74,54,13],[-62,76,11],[30,20,36],[20,62,18],[20,88,15]],rep:{split:'Це задня половина, і прийшла вона окремо. Доведеться розписатися двічі.',wide:'Здається, тут усе. Тільки не в тому порядку.',legs:'Зазвичай ніг чотири. Мені дали асортимент.'}},
+{id:'lobster',who:'Дот і Рей, подружжя',w:'омар',say:'Вона бачить омара. Я бачу іншого омара. Нам би одного на двох.',got:[[0,20,28],[0,50,22],[0,76,16],[0,-10,26],[-34,-28,16],[-60,-48,20],[-84,-70,16],[-54,-80,12],[34,-28,16],[60,-48,20],[84,-70,16],[54,-80,12]],rep:{split:'Тепер їх справді двоє. Вона каже, що їй шкода. Я ще не готовий.',round:'Ми обоє бачимо яйце. Так близько ми не були вже багато років.',ears:'Щодо клешень ми згодні. Середину обговоримо в машині.'}},
+{id:'kitchen',who:'Пан Квілл, геодезист',w:'звичайна хмара',say:'Це точний план моєї кухні. Хочу знати, хто був на моїй кухні.',got:[[-90,-34,26],[-90,8,26],[-90,50,26],[-50,50,26],[-10,50,26],[30,50,26],[70,50,26],[14,-26,22],[44,-26,18],[92,10,16]],rep:{hole:'Тепер там є віконце до їдальні. Про віконце ніхто не знає.',flat:'Це стільниця. Ви підійшли ближче.',lumpy:'Це шафка під мийкою. Будь ласка, досить.'}},
+{id:'tortoise',who:'Пані Абель, на обідній перерві',w:'черепаха',say:'Учора тут була чудова черепаха. Я привела сестру. І ось що дісталося сестрі.',got:[[-70,10,26],[-32,2,32],[12,4,32],[52,10,27],[96,20,15],[-48,40,11],[38,40,11]],rep:{round:'Вона сховалася в панцир. Сестра каже, що почекає. Не почекає.',tall:'Вона стоїть на задніх. Вони так роблять, лише коли мають новину.',wide:'Сестра каже, що це таця. Заради цього вона їхала поїздом.'}},
+{id:'dog',who:'Пан Фенн, господар пса',w:'пес',say:'Схоже на мого пса, але за мить до того, як його знудить.',got:[[-50,10,33],[-10,-6,37],[28,6,33],[68,30,27],[94,46,17],[-60,56,14],[-32,56,14],[18,56,14],[42,60,13],[-92,-4,12],[-106,10,10],[62,0,13]],rep:{split:'Ну ось. Я ж казав.',legs:'Забагато кутів. Але вигляд має бадьоріший.',crumbs:'Так. Саме це сталося з килимом.'}},
+{id:'dragon',who:'Нільс, шість років',w:'дракон',say:'Це дракон, і він класний. Тато каже, що на щось треба поскаржитися.',got:[[-90,30,20],[-60,20,28],[-20,10,35],[24,0,33],[60,-26,26],[90,-44,21],[118,-38,14],[-20,-40,24],[-34,-72,16],[10,-44,20],[-116,14,13],[-136,-4,10],[-30,52,14],[24,46,14]],rep:{same:'Ви його не чіпали. Ви тут єдині з дорослих, хто знається на драконах.',split:'Ви його зламали. Добре. Тепер у мене є скарга.',round:'Це знову яйце. Він так довго звідти вилазив.'}},
+{id:'duck',who:'Пані Ослер, пунктуальна',w:'тварина за розкладом',say:'Уже сорок хвилин качка. В оголошенні написано, що тварини змінюються щочверть години.',got:[[-44,34,34],[-6,38,36],[28,30,30],[46,-6,17],[52,-44,27],[88,-38,10],[102,-36,8],[-84,20,17],[-104,2,10]],rep:{same:'Досі качка. Час я записала й підкреслила.',split:'Це та сама качка, відбуває частинами.',tall:'Це чапля. Чаплі не раніше четвертої.'}},
+{id:'heron',who:'Пан Аск, фотограф',w:'чапля',say:'Я прийшов фотографувати чаплю. Це стовпчик. Я його сфотографував, але без радості.',got:[[0,-54,26],[0,-16,28],[0,22,30],[0,58,32],[-26,74,20],[26,74,20]],rep:{wide:'Стовпчик упав. Оце я надрукую великим форматом.',flat:'Тепер це рамка, у якій нічого немає. Кажуть, таке купують.',same:'Я сфотографував ще раз. Дуже послідовний стовпчик.'}},
+{id:'dove',who:'Пані Талл, мати нареченої',w:'голуб',say:'На весілля нам обіцяли голубів. Це одна велика картоплина.',got:[[-44,4,44],[0,-8,50],[44,8,44],[20,28,38],[-20,30,36],[60,-34,14]],rep:{crumbs:'Кілька малих картоплин. Святковіше, тут не посперечаєшся.',split:'Дві картоплини. Наречений каже, що це про них, і він розчулений.',round:'Картоплина стала круглішою. Вона постаралася заради свята.'}},
+{id:'snail',who:'Тренер Брілл, біговий клуб',w:'гепард',say:'Ми біговий клуб. Це равлик. Самі бачите, як це сприйняли в клубі.',got:[[0,-14,44],[-30,6,34],[30,8,32],[-70,44,18],[-30,48,18],[10,48,18],[50,46,18],[86,36,18],[106,10,12],[112,-14,9]],rep:{flat:'Він розтягнувся перед пробіжкою. Нарешті хтось слухає.',tall:'Стоїть на старті й не біжить. Таких у нас більшість.',legs:'Має ноги. У двох наших учасників на фініші їх уже немає.'}},
+{id:'clear',clear:1,who:'Пан Бланд, зі стільцем',w:'нічого',say:'Там нічого немає. Я дивився двічі, і я приніс стілець.',got:[],rep:{}},
+{id:'stare',mood:1,face:1,who:'Пані Гарк, проходила повз',w:'хмара',say:'Ота подивилася на мене у відповідь.',got:[[-60,14,38],[-12,-8,50],[40,0,44],[80,20,30],[4,32,40]],
+ open:'Я дивилася повз вас.',grab:['Це мій найкращий бік.','Руки. Холодні руки.','Я тільки-но вмостилася.','Ви пересуваєте несучу частину.'],
+ rep:{same:'І далі дивиться. Але ми порозумілися.',tall:'Тепер вона дивиться на мене згори. Збоку було краще.',split:'Кожна половина дивиться на мене окремо. Проблем стало вдвічі більше.'}},
+{id:'sheep',mood:1,face:5,who:'Пан Пім, вівчар',w:'вівця',say:'Вона всім каже, що вона вівця. У мене сорок овець. Я б знав.',got:[[-50,0,36],[-10,-20,38],[30,-4,38],[-20,26,36],[20,30,32],[74,-14,24],[-40,64,11],[-8,68,11],[32,66,11]],
+ open:'Я вівця. Спитайте кого завгодно. Його спитайте.',grab:['Зі справжньою вівцею ви б так не повелися. А я справжня.','Бе-е. Ось. Запишіть.','Це була вовна. Моя вовна.','У мене кузен — светр.'],
+ rep:{lumpy:'Визнаю, вівці тут побільшало. Вівцям я цього не визнаю.',legs:'Ніг скільки треба. Я порахував її разом з іншими, і тепер у мене сорок одна.',same:'Тепер вона ще й бекає. Чуєте? Доволі непогано.'}},
+{id:'bench',mood:1,face:3,who:'Пані Лудд, чекає',w:'верблюд',say:'Я просила верблюда. Це лавка, і вона каже, що в неї перерва.',got:[[-90,0,20],[-56,0,22],[-20,0,22],[16,0,24],[52,0,22],[88,0,20],[-80,38,15],[-80,64,13],[78,38,15],[78,64,13],[-92,-36,18],[-92,-62,15]],
+ open:'Я буду о другій.',grab:['Ще не друга.','Я повідомлю про це як про розтягнення.','Піднімайте з ніг, а не зі спини.','Я була гарною лавкою.'],
+ rep:{lumpy:'Горби є. Не знаю, скільки їх дозволено.',tall:'Вона встала. І навіть не глянула на мене.',same:'Ви поважаєте її перерву. У мене перерви не було з березня.'}},
+{id:'proud',mood:1,face:5,who:'Пан Крейн, високий',w:'жираф',say:'Мені потрібен жираф. Хмара каже, що вона кінь і що питання закрите.',got:[[-60,6,40],[-20,2,42],[20,4,40],[52,-28,28],[62,-62,24],[90,-76,22],[110,-66,14],[-70,52,17],[-68,82,13],[-30,56,14],[22,54,16],[26,82,13]],
+ open:'Я роками вчилася бути конем.',grab:['Коні тут не згинаються.','У мене був диплом. Його здуло.','Ви думаєте про іншу тварину, я ж бачу.','Моя шия — приватна справа.'],
+ rep:{tall:'Це жираф. Жираф, який весь час каже «кінь», але я беру.',wide:'Довгий кінь. Усі вже висловилися, крім мене.',ears:'Це маленькі ріжки. Помалу звикає. Дайте йому вечір.'}}
+];
+// Replies for anyone, by the shape they were given.
+const SEE={
+same:['Ви нічого не змінили. Але чомусь стало гірше.','Це та сама. Поважаю таку впевненість.','Заплющую очі, розплющую. Це й була послуга?','Без змін. Сусід казав, що так і буде, і тепер із мене драбина.','Усе точно як в описі. Принаймні описано правильно.'],
+crumbs:['Це вже не тварина. Це нарада.','Замовлення було просте: {w}. А хто решта?','{w}, але в розібраному вигляді.','Це суп. Суп, якщо дивитися здалеку.','{w} після сімейної розмови.'],
+split:['Два шматки. Мабуть, {w} — це проміжок.','Тепер це {w} і ще адвокат.','Тепер їх двоє, і вони не розмовляють.','Одне з них іде від іншого. А мені просто хотілося подихати повітрям.','Попереду {w}, а за ним помилка, трохи менша.'],
+hole:['У ньому дірка. Крізь неї видно четвер.','Це бублик. А {w} не буває по колу.','Це {w} з вікном. Кого там виглядають?','Ви зробили дуже велику літеру О. Одна в мене вже є.'],
+ears:['Це вуха. Решта не слухає.','Зверху два кінчики. Це або {w}, або замок, а щодо замків усе було сказано чітко.','Я бачу кота. Кота, якому сказали, що він {w}.','Тепер є роги. Треба було спитати.','Це корона. Проти монархів нічого не маю, але записуватися треба заздалегідь.'],
+legs:['Є ноги. Мені не подобається, що воно може прийти сюди.','Це стіл. Гарний стіл. Скарга лишається в силі, можливо, на ньому.','Так, ноги. Усі йдуть додому окремо.','Я бачу штани. Великі, спокійні штани.','Це {w} на ходулях. Я на драбині. Ми подивилися одне на одного.'],
+flat:['Це полиця.','Це {w}, якщо просунути під двері.','Я знову бачу обрій, тільки вище.','Це {w} лежачи. Усе гаразд? Може, говорити тихіше?','Багет. Удома зрадіють. Але скаржаться не вдома.'],
+wide:['Тепер воно широке. Про ширину мови не було.','Я бачу диван, а десь за спинкою {w}.','Це автобус. Мій щойно поїхав без мене. Це вже особисте.','Це {w}, якщо пробігати повз.','Підводний човен. До моря звідси далеко, і він це знає.'],
+tall:['Це маяк. До нього потрібен берег.','Це {w} в ліфті.','Це мій дядько. Приберіть, будь ласка, доки тітка не глянула вгору.','Дуже високо. Так стоїть {w}, почувши своє ім’я.','Я бачу димар, на якому сидить менший димар.'],
+lumpy:['Це мішок, усередині {w}, і звідти просяться назовні.','Це цвітна капуста, а обід у мене вже був.','Стільки горбків. Один із них, можливо, {w}. Перевіряти не буду.','Це мій старий матрац. Оту грудку зліва я знаю особисто.','Це {w} у светрі, який в’язав початківець.'],
+round:['Це м’яч. А {w} має перед.','Це місяць, і він зарано.','Картоплина. Ми зробили повне коло, картоплина теж.','Це {w}, вид згори. Вище не полізу, вірю на слово.','Дуже круглий вигляд. І завершений, чого не скажеш про мою скаргу.'],
+blob:['Це майже {w}. Оце й засмучує.','Я бачу крісло, а на думці в нього {w}.','Це {w} так само, як я стоматолог. Я не стоматолог.','Рукавичка. Одна. Тепер я хвилююся за другу.','Це невелика країна. Не скажу яка, але поїзди там хороші.'],
+none:['Нічого. Виконано чудово. Я всім розкажу.','Ви подивилися на це разом зі мною. По це я, власне, і прийшов.','Досі нічого, але тепер офіційно.'],
+made:['Тепер там хмара. Була одна скарга, ви зробили дві.','Я прийшов щодо нічого, а ви дали мені щось. Не знаю, до кого з цим тепер іти.','Це маленька хмара. Схоже на початок значно довшого дня.']};
+const GOT={same:'та сама',crumbs:'крихти',split:'дві половини',hole:'бублик',ears:'щось із вухами',legs:'стіл',flat:'полиця',wide:'диван',tall:'маяк',lumpy:'цвітна капуста',round:'м’яч',blob:'крісло',none:'нічого, офіційно',made:'щось'};
+const STAMP={same:['Без змін','Занотовано'],crumbs:['Гірше','Розсипано'],split:['Навпіл','Оскаржено'],hole:['Наскрізь'],ears:['Слухає','Оскаржено'],legs:['Пішло','Занотовано'],flat:['Вирівняно','На полицю'],wide:['Розширено','Оскаржено'],tall:['Нагору','Занадто'],lumpy:['З грудками','Повернуто'],round:['Заокруглено','Закрито'],blob:['Майже','Ніби вирішено'],none:['Вирішено'],made:['Гірше']};
+const LAB={t:['капелюх, мабуть','вухо (нібито)','думка','це зад?','димар'],l:['це перед?','лікоть','хвостова частина','хай буде ніс','неясно'],r:['теж перед','коліно','жаль','ручка','іде геть']};
+const GUST=['Вітер. Тримайте хмару, щоб не здуло.','Вітер дещо переробив.','Знову вітер. Без запису.','Вітер має свою думку.','Вітрові більше подобалося як було.','Вітер просто хоче допомогти.'];
+const ENDS={
+counter:{t:'Скаргу подала хмара',p:'Бланк заповнено дрібною мрякою. «Я глянула вниз, мені обіцяли голубів. А ці стоять на двох ногах і тицяють пальцями». Хмара просить пожмакати людей у кращу форму. Справу доручено вам. Почнете з пані Пелл.',s:[[-90,16,34],[-46,-14,46],[8,-22,54],[60,-6,46],[100,20,32],[0,26,46],[-50,30,36],[52,34,36]]},
+same:{t:'Нічого не зроблено, і зроблено добре',p:'Більшу частину неба ви залишили як було. Відділ порахував: так набагато дешевше. Тепер ви керуєте департаментом. Департамент теж залишено як було.',s:horse},
+split:{t:'Департамент менших хмар',p:'Вам дали кілька хмар, а повернули ви дуже багато. Кожній потрібен номер, справа й місце, де сісти. Відкрито другий відділ, щоб скаржитися на цей.',s:[[-130,-20,20],[-112,-14,15],[-60,20,22],[-42,26,16],[-40,-54,18],[-24,-50,14],[20,-6,22],[38,0,16],[70,-60,20],[86,-52,14],[106,18,22],[122,24,15],[10,56,17],[24,58,13]]},
+limbs:{t:'Небо тепер зоопарк',p:'Стільки вух і ніг угорі — за законом це вже зоопарк. Годувати двічі на день. Чим, ніхто не сказав. Крамничка сувенірів відкриється в понеділок.',s:[[-104,10,32],[-120,-30,12],[-90,-30,12],[-118,-46,9],[-92,-46,9],[0,-4,36],[-34,4,24],[34,4,24],[-30,40,11],[-10,44,11],[14,44,11],[32,40,11],[104,4,30],[104,-34,16],[106,-60,14],[122,-62,9],[92,40,10],[116,40,10]]},
+tall:{t:'У дозволі на будівництво відмовлено',p:'Вище певної висоти хмара вважається будівлею. Вашій потрібні сходи, протипожежні двері й хтось на ім’я Колін на вході. У третю вже вселилася родина. Кажуть, там волого.',s:[[-70,70,30],[-70,30,28],[-70,-10,26],[-70,-46,22],[10,70,32],[10,28,32],[10,-14,30],[10,-54,27],[10,-86,20],[84,72,28],[84,36,26],[84,2,22]]},
+wide:{t:'Суцільна хмарність',p:'Ваші хмари були такі широкі, що зустрілися. Над містом одна пласка покришка, і ніхто не бачить жодної тварини. Кількість скарг упала до нуля. Є пам’ятна табличка, але прочитати її в такій темряві не можна.',s:Array.from({length:15},(_,i)=>[-196+i*28,(i%3)*7-26,31-(i%2)*5])},
+wind:{t:'Вітер отримав підвищення',p:'Він працював усю зміну, торкнувся кожної хмари й жодного разу не присів. Вашу кандидатуру розглядали. Від понеділка вітер сидить у вашому кріслі, а також у паперах усіх інших.',s:[[-96,20,18],[-66,10,24],[-30,2,28],[10,-6,28],[48,-16,24],[80,-28,18],[106,-40,13],[128,-50,9]]},
+fine:{t:'Працівник дня, другої його половини',p:'Опрацьовано сім скарг. Ніхто не отримав тієї тварини, яку просив, а двоє помахали рукою. Відділ вважає цей день найкращим, відколи ведуть записи, тобто від обіду.',s:[[-60,14,38],[-12,-8,50],[40,0,44],[80,20,30],[4,32,40]]}};
+
+/* ---------- Cloud: puffs, field, outline ---------- */
+const C=7,T=.52,PAD=70;let hw=190,hh=150,S=1,ox=0,oy=0,W=0,H=0,F=new Float32Array(1),gn=0,gm=0;
+let puffs=[],loops=[],decor=null,job=null;
+// p = where the player left it, q = where it is drawn (q wobbles after p)
+const mk=(a,dx=0)=>a.map(([x,y,r])=>({px:x,py:y,ox:x,oy:y,or:r,R:r,r,vr:0,x:x+dx,y,vx:0,vy:0}));
+function outline(ps){
+ const x0=-hw-PAD,y0=-hh-PAD;gn=Math.ceil((2*hw+2*PAD)/C)+1;gm=Math.ceil((2*hh+2*PAD)/C)+1;
+ if(F.length<gn*gm)F=new Float32Array(gn*gm);F.fill(0);
+ for(const p of ps){const R=p.r*1.9,sp=Math.hypot(p.vx,p.vy),st=calm?0:Math.min(.42,sp/1500),ux=sp?p.vx/sp:1,uy=sp?p.vy/sp:0,a=1/(1+st),b=1+st*.45,E=R*(1+st);
+  const i0=Math.max(1,Math.ceil((p.x-E-x0)/C)),i1=Math.min(gn-2,Math.floor((p.x+E-x0)/C)),j0=Math.max(1,Math.ceil((p.y-E-y0)/C)),j1=Math.min(gm-2,Math.floor((p.y+E-y0)/C));
+  for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const dx=x0+i*C-p.x,dy=y0+j*C-p.y,u=(dx*ux+dy*uy)*a,v=(dy*ux-dx*uy)*b,k=1-(u*u+v*v)/(R*R);if(k>0)F[j*gn+i]+=k*k}}
+ const nx=new Map(),put=(a,b)=>nx.set(a,b);
+ for(let j=0;j<gm-1;j++)for(let i=0;i<gn-1;i++){const k=j*gn+i,m=(F[k]>T?8:0)|(F[k+1]>T?4:0)|(F[k+gn+1]>T?2:0)|(F[k+gn]>T?1:0);if(!m||m===15)continue;
+  const t=2*k,l=2*k+1,r=2*(k+1)+1,b=2*(k+gn);
+  switch(m){case 8:put(l,t);break;case 4:put(t,r);break;case 2:put(r,b);break;case 1:put(b,l);break;case 7:put(t,l);break;case 11:put(r,t);break;case 13:put(b,r);break;case 14:put(l,b);break;case 12:put(l,r);break;case 3:put(r,l);break;case 6:put(t,b);break;case 9:put(b,t);break;case 5:put(t,r);put(b,l);break;case 10:put(l,t);put(r,b)}}
+ const pt=e=>{const k=e>>1,i=k%gn,j=k/gn|0,a=F[k],b=e&1?F[k+gn]:F[k+1],f=(T-a)/(b-a);return e&1?[x0+i*C,y0+(j+f)*C]:[x0+(i+f)*C,y0+j*C]};
+ const out=[];while(nx.size){let s=nx.keys().next().value,e=s,L=[],n=0;do{L.push(pt(e));const z=nx.get(e);nx.delete(e);e=z}while(e!==undefined&&e!==s&&n++<9999);
+  if(L.length<4)continue;let A=0,P=0;for(let i=0;i<L.length;i++){const a=L[i],b=L[(i+1)%L.length];A+=a[0]*b[1]-b[0]*a[1];P+=Math.hypot(a[0]-b[0],a[1]-b[1])}L.A=A/2;L.P=P;out.push(L)}
+ return out}
+function trace(c,Ls){c.beginPath();for(const L of Ls){const n=L.length;let a=L[n-1],b=L[0];c.moveTo((a[0]+b[0])/2,(a[1]+b[1])/2);for(let i=0;i<n;i++){const p=L[i],q=L[(i+1)%n];c.quadraticCurveTo(p[0],p[1],(p[0]+q[0])/2,(p[1]+q[1])/2)}c.closePath()}}
+function paint(c,ps,Ls,shade,lit){if(!Ls.length)return;
+ let y0=1e9,y1=-1e9;for(const L of Ls)for(const p of L){if(p[1]<y0)y0=p[1];if(p[1]>y1)y1=p[1]}
+ c.save();trace(c,Ls);const b=c.createLinearGradient(0,y0,0,y1);b.addColorStop(0,lit);b.addColorStop(.45,shade[0]);b.addColorStop(1,shade[1]);c.fillStyle=b;c.fill();c.clip();
+ for(const p of [...ps].sort((a,b)=>a.y-b.y)){const r=p.r*1.06,x=p.x-p.r*.16,y=p.y-p.r*.24,q=c.createRadialGradient(x-r*.25,y-r*.35,r*.1,x,y,r);q.addColorStop(0,'#fff');q.addColorStop(.38,'rgba(255,255,255,.82)');q.addColorStop(.72,'rgba(255,255,255,.34)');q.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=q;c.beginPath();c.arc(x,y,r,0,TAU);c.fill()}
+ c.restore();trace(c,Ls);c.lineWidth=2;c.strokeStyle='rgba(255,255,255,.75)';c.stroke()}
+const outer=Ls=>{let s=0;for(const L of Ls)if(Math.abs(L.A)>Math.abs(s))s=L.A;return Ls.filter(L=>Math.sign(L.A)===Math.sign(s)&&Math.abs(L.A)>330)};
+/* What does it look like? Returns every feature found, strongest first. */
+function look(ps){
+ const Ls=outline(ps.map(p=>({...p,x:p.px,y:p.py,r:p.R,vx:0,vy:0}))),all=outer(Ls),sum=all.reduce((a,L)=>a+Math.abs(L.A),0),o=all.filter(L=>Math.abs(L.A)>sum*.1),f=[];if(!o.length)return{f:['blob'],box:null};
+ const s=Math.sign(o[0].A);let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9,A=0,P=0,top,lef,rig;
+ for(const L of o){A+=Math.abs(L.A);P+=L.P;for(const p of L){if(p[0]<x0){x0=p[0];lef=p}if(p[0]>x1){x1=p[0];rig=p}if(p[1]<y0){y0=p[1];top=p}if(p[1]>y1)y1=p[1]}}
+ const w=x1-x0,h=y1-y0,q=P*P/(4*Math.PI*A),runs=(a,b)=>{let best=0;const X=-hw-PAD,Y=-hh-PAD;for(let j=Math.round((a-Y)/C);j<=Math.round((b-Y)/C);j++){let n=0,len=0,gap=9;for(let i=0;i<gn;i++){if(F[j*gn+i]>T){if(!len&&gap>=2)n++;len++;gap=0}else{len=0;gap++}}if(n>best)best=n}return best};
+ if(o.length>2)f.push('crumbs');if(o.length===2)f.push('split');
+ if(Ls.some(L=>Math.sign(L.A)!==s&&Math.abs(L.A)>260))f.push('hole');
+ if(w/h>2.7)f.push('flat');if(h/w>1.3)f.push('tall');
+ if(o.length===1){if(runs(y0+h*.06,y0+h*.24)>1)f.push('ears');if(runs(y1-h*.24,y1-h*.06)>1)f.push('legs')}
+ if(w/h>1.75&&w/h<=2.7)f.push('wide');if(q>1.75&&o.length===1)f.push('lumpy');if(q<1.22&&w/h<1.35&&h/w<1.3)f.push('round');
+ f.push('blob');return{f,q,w,h,n:o.length,top,lef,rig}}
+
+/* ---------- Sound: made here, starts after the first tap ---------- */
+let ac=null,quiet=false,nb=null;
+function wake(){if(ac){if(ac.state==='suspended')ac.resume().catch(()=>{});return}try{ac=new(window.AudioContext||window.webkitAudioContext)();nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}catch(e){ac=null}}
+function tone(a,b,t,v,type='sine',wait=0){if(!ac||quiet)return;const o=ac.createOscillator(),k=ac.createGain(),n=ac.currentTime+wait;o.type=type;o.frequency.setValueAtTime(a,n);o.frequency.exponentialRampToValueAtTime(b,n+t);k.gain.setValueAtTime(.0001,n);k.gain.exponentialRampToValueAtTime(v,n+t*.2);k.gain.exponentialRampToValueAtTime(.0001,n+t);o.connect(k).connect(ac.destination);o.start(n);o.stop(n+t+.02)}
+function hiss(f,f2,t,v){if(!ac||quiet)return;const s=ac.createBufferSource(),b=ac.createBiquadFilter(),k=ac.createGain(),n=ac.currentTime;s.buffer=nb;s.loop=true;b.type='bandpass';b.Q.value=.8;b.frequency.setValueAtTime(f,n);b.frequency.linearRampToValueAtTime(f2,n+t);k.gain.setValueAtTime(.0001,n);k.gain.linearRampToValueAtTime(v,n+t*.35);k.gain.linearRampToValueAtTime(.0001,n+t);s.connect(b).connect(k).connect(ac.destination);s.start(n);s.stop(n+t+.02)}
+const snd={squish(v){tone(150+v*60+Math.random()*40,230+v*110,.13,.07);hiss(500,900,.12,.035)},pop(){tone(260,620,.09,.13);tone(620,300,.12,.06,'sine',.07)},fluff(){tone(190,340,.16,.12);hiss(700,1500,.15,.05)},stamp(){tone(130,45,.16,.4);hiss(300,120,.1,.2)},bell(){tone(1180,1170,.7,.07);tone(1770,1760,.5,.03)},wind(){hiss(260,620,2.6,.16)},sigh(){hiss(900,300,.5,.05);tone(240,150,.45,.05)}};
+
+/* ---------- Game state ---------- */
+let mode='title',deck=[],at=0,log=[],used=new Set(),st={},gust=0,gustIn=1e9,gusts=0,dragged=0,face=0,lad=0,ladT=0,tod=0,todT=0,marks=null,time=0,sawWind=false,csayT=0,noteT=0,grabN=0,busy=false,shown='fine';
+let files=[],seenJobs=[];try{files=JSON.parse(localStorage.getItem('cco-ends')||'[]');seenJobs=JSON.parse(localStorage.getItem('cco-jobs')||'[]')}catch(e){}
+if(!Array.isArray(files))files=[];if(!Array.isArray(seenJobs))seenJobs=[];files=files.filter(k=>ENDS[k]);
+const keep=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+const fill=(s,w)=>s.replace(/\b([Aa]) \{w\}/g,(_,a)=>(/^[aeiou]/.test(w)?a+'n':a)+' '+w).replace(/^\{w\}/,w[0].toUpperCase()+w.slice(1)).replace(/\{w\}/g,w);
+const fresh=a=>{const b=a.filter(x=>!used.has(x)),s=pick(b.length?b:a);used.add(s);return s};
+function speak(who,t){$('who').textContent=who;$('text').textContent=t;const s=$('say');s.classList.remove('new');void s.offsetWidth;s.classList.add('new')}
+function cloudSay(t,d=3.4){const c=$('csay');c.textContent=t;c.hidden=false;csayT=d}
+function note(t){$('note').textContent=t;$('note').hidden=false;noteT=3.6}
+function start(){wake();snd.bell();mode='play';used.clear();log=[];at=0;st={taps:0,drag:0,gusts:0,rough:0};
+ const sh=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a.sort((x,y)=>seenJobs.includes(x.id)-seenJobs.includes(y.id))};
+ const n=sh(JOBS.filter(j=>!j.mood&&!j.clear)),m=sh(JOBS.filter(j=>j.mood)),c=JOBS.find(j=>j.clear);
+ if(!seenJobs.length){const i=n.findIndex(j=>j.id==='rabbit');n.unshift(...n.splice(i,1))}
+ deck=[n[0],n[1],m[0],n[2],c,m[1],n[3]];
+ seenJobs=[...new Set([...seenJobs,...deck.map(j=>j.id)])];if(seenJobs.length>=JOBS.length)seenJobs=['rabbit'];keep('cco-jobs',seenJobs);
+ $('title').hidden=$('end').hidden=true;$('dock').hidden=$('brand').hidden=$('count').hidden=false;$('gap').hidden=true;layout();serve()}
+function serve(){job=deck[at];puffs=mk(job.got,-hw*2-60);marks=null;decor=null;dragged=0;gusts=0;gust=0;face=0;grabN=0;busy=false;gustIn=job.clear?14:8+Math.random()*4;todT=at/6;lad=1;ladT=0;
+ job.first=job.clear?[]:look(puffs).f;held.clear();
+ $('stamp').hidden=$('csay').hidden=$('note').hidden=true;$('count').textContent=(at+1)+' з '+deck.length;speak(job.who,job.say);$('send').textContent=job.clear?'Здати небо':'Здати хмару';$('back').hidden=false;$('back').textContent='Повернути як було';
+ if(job.clear)setTimeout(()=>{if(deck[at]===job&&mode==='play'&&!busy)note('Терти небо дозволено.')},2600);
+ if(job.mood)setTimeout(()=>{if(deck[at]===job&&mode==='play')cloudSay(job.open,4)},900)}
+function submit(){if(busy)return;if(mode==='done'){at++;if(at>=deck.length)finish();else{mode='play';snd.bell();serve()}return}
+ busy=true;held.clear();gust=0;gustIn=1e9;$('note').hidden=true;let key,L=look(puffs);
+ if(job.clear)key=puffs.length?'made':'none';
+ else{let d=0,mx=0;for(const p of puffs){const v=Math.hypot(p.px-p.ox,p.py-p.oy)+Math.abs(p.R-p.or);d+=v;mx=Math.max(mx,v)}if(d/puffs.length<5&&mx<16)key='same';else key=L.f.find(k=>k!=='blob'&&!job.first.includes(k))||L.f[0]}
+ if(job.mood&&dragged>700){st.rough++}
+ log.push({job,key,ps:puffs.map(p=>({...p}))});
+ const own=job.rep[key],line=own&&(!used.has(own))&&Math.random()<.8?(used.add(own),own):fill(fresh(SEE[key]),job.w);
+ $('send').textContent='Перевіряємо';$('back').hidden=true;$('csay').hidden=true;
+ setTimeout(()=>{if(mode!=='play')return;mode='done';busy=false;speak(job.who,line);snd.stamp();const s=$('stamp');s.textContent=pick(STAMP[key]);s.hidden=false;s.style.right=Math.max(16,W/2-360)+'px';s.style.top=(oy+hh*S-52)+'px';
+  if(L.top&&key!=='same')marks=[[L.top,pick(LAB.t),0],Math.random()<.5?[L.lef,pick(LAB.l),-1]:[L.rig,pick(LAB.r),1]];
+  if(job.mood)setTimeout(()=>{if(mode==='done')cloudSay(key==='same'?'Дякую. Дехто спершу питає.':pick(['Я про це згадаю де треба.','У мене на цю форму були плани.','Це ще не кінець. Я хмара. У нас кінців немає.','Ваше прізвище. По літерах, парою.']),4)},700);
+  face=key==='same'?1:2;$('send').textContent=at===deck.length-1?'Зачинити відділ':'Наступна скарга'},calm?250:650)}
+function judge(){const n=k=>log.filter(l=>k.includes(l.key)).length;
+ if(st.taps>=16||st.drag>=9000)return'counter';if(n(['same','none'])>=4)return'same';if(n(['split','crumbs'])>=3)return'split';if(n(['ears','legs'])>=3)return'limbs';if(n(['tall'])>=3)return'tall';if(n(['wide','flat'])>=3)return'wide';if(st.gusts>=15)return'wind';if(st.rough>=2)return'counter';return'fine'}
+function finish(k=judge()){mode='end';shown=k;const e=ENDS[k];snd.bell();if(!files.includes(k)){files.push(k);keep('cco-ends',files)}
+ $('et').textContent=e.t;$('ep').textContent=e.p;$('dock').hidden=$('stamp').hidden=$('csay').hidden=$('note').hidden=$('count').hidden=true;$('end').hidden=false;$('end').scrollTop=0;
+ $('tally').textContent=files.length+' з '+Object.keys(ENDS).length+' фіналів у справі';
+ $('gal').innerHTML=log.map((l,i)=>`<li><canvas width="330" height="220"></canvas><b>${GOT[l.key][0].toUpperCase()+GOT[l.key].slice(1)}</b>Замовлення: ${l.job.w}</li>`).join('');
+ [...$('gal').querySelectorAll('canvas')].forEach((c,i)=>{const x=c.getContext('2d'),b=x.createLinearGradient(0,0,0,220),s=sky(i/6);b.addColorStop(0,s[0]);b.addColorStop(1,s[1]);x.fillStyle=b;x.fillRect(0,0,330,220);const ps=log[i].ps.map(p=>({...p,x:p.px,y:p.py,r:p.R,vx:0,vy:0}));if(!ps.length)return;
+  let a=1e9,z=-1e9,u=1e9,v=-1e9;for(const p of ps){a=Math.min(a,p.x-p.r);z=Math.max(z,p.x+p.r);u=Math.min(u,p.y-p.r);v=Math.max(v,p.y+p.r)}const k=Math.min(1.1,300/(z-a),190/(v-u));x.translate(165-(a+z)/2*k,110-(u+v)/2*k);x.scale(k,k);paint(x,ps,outline(ps),[s[3],s[4]],'#fff')});
+ layout();held.clear();puffs=mk(k==='wide'?e.s.map(([x,y,r])=>[x*Math.max(1,(hw+12)/196),y,r*Math.max(1,hw/230)]):e.s,-hw*2-60);decor=k;marks=null;job=k==='counter'?{face:2,mood:1,end:1}:{end:1};face=k==='counter'?2:0;todT=k==='wide'?.35:1;gustIn=1e9;gust=k==='wind'?1e9:0;lad=k==='counter'?0:0;
+ if(k==='counter')setTimeout(()=>{if(mode==='end'&&decor==='counter')cloudSay('Та, що ліворуч, сутулиться.',5)},1400)}
+
+/* ---------- Fingers ---------- */
+const held=new Map();const wx=e=>[(e.clientX-ox)/S,(e.clientY-oy)/S];
+const free=()=>mode==='title'||mode==='end'||(mode==='play'&&!busy);
+cv.addEventListener('pointerdown',e=>{if(mode!=='title')wake();if(!free())return;e.preventDefault();try{cv.setPointerCapture(e.pointerId)}catch(_){}
+ const[x,y]=wx(e);let b=null,bd=1e9;for(const p of puffs){const d=Math.hypot(p.x-x,p.y-y)-p.r;if(d<bd){bd=d;b=p}}
+ const h={x,y,lx:x,ly:y,t:performance.now(),far:0,acc:0,w:null,b:null};
+ if(b&&bd<13){h.b=b;h.w=puffs.map(p=>p===b?1:.7*Math.exp(-((Math.hypot(p.px-b.px,p.py-b.py)/58)**2)));b.vr-=70;cv.classList.add('on')}
+ held.set(e.pointerId,h);
+ if(h.b&&job&&job.mood&&job.grab&&grabN<6&&csayT<1.4){if(grabN%2===0)cloudSay(fresh(job.grab));grabN++}});
+cv.addEventListener('pointermove',e=>{const h=held.get(e.pointerId);if(!h)return;const[x,y]=wx(e),dx=x-h.lx,dy=y-h.ly,d=Math.hypot(dx,dy);h.lx=x;h.ly=y;h.far+=d;h.acc+=d;
+ if(h.b){puffs.forEach((p,i)=>{const w=h.w[i]||0;if(w>.03)place(p,p.px+dx*w,p.py+dy*w)});dragged+=d;st.drag+=mode==='play'?d:0}
+ else if(job&&job.clear){if(h.acc>85&&puffs.length<14){h.acc=0;const r=15+Math.random()*13;puffs.push({px:x,py:y,ox:x+70,oy:y-26,or:r,R:r,r:4,vr:0,x,y,vx:0,vy:0});snd.fluff()}}
+ else shove(x,y);
+ if(h.acc>70&&(h.b||h.hit)){h.acc=0;h.hit=0;snd.squish(Math.min(1,d/30))}});
+function shove(x,y){for(const p of puffs){const dx=p.px-x,dy=p.py-y,d=Math.hypot(dx,dy)||1,m=26+p.R*.72;if(d<m){place(p,x+dx/d*m,y+dy/d*m);dragged+=m-d;if(mode==='play')st.drag+=m-d;for(const h of held.values())h.hit=1}}}
+function place(p,x,y){p.px=clamp(x,-hw+p.R*.75,hw-p.R*.75);p.py=clamp(y,-hh+p.R*.75,hh-p.R*.75)}
+const up=e=>{const h=held.get(e.pointerId);if(!h)return;held.delete(e.pointerId);if(!held.size)cv.classList.remove('on');
+ if(h.b&&h.far<7&&performance.now()-h.t<320){const p=h.b;if(mode==='play')st.taps++;if(p.R>p.or*1.75||p.R>62){p.R=p.or*.72;p.vr=-260;snd.sigh()}else{p.R*=1.2;p.vr=230;snd.fluff()}
+  for(const o of puffs)if(o!==p){const dx=o.x-p.x,dy=o.y-p.y,d=Math.hypot(dx,dy)||1;if(d<110){const k=(110-d)*2.6;o.vx+=dx/d*k;o.vy+=dy/d*k}}}};
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+for(const t of['touchstart','touchmove'])cv.addEventListener(t,e=>e.preventDefault(),{passive:false});
+cv.addEventListener('contextmenu',e=>e.preventDefault());
+
+/* ---------- Every frame ---------- */
+let lastN=1;
+function step(dt){time+=dt;tod=lerp(tod,todT,1-Math.exp(-dt*1.2));ladT=Math.min(1,ladT+dt*1.5);
+ if(csayT>0&&(csayT-=dt)<=0)$('csay').hidden=true;if(noteT>0&&(noteT-=dt)<=0)$('note').hidden=true;
+ if(mode==='play'&&!busy){gustIn-=dt;if(gustIn<=0&&gusts<3&&(dragged>60||(job.clear&&puffs.length))){gust=2.4;gusts++;st.gusts++;gustIn=9+Math.random()*4;snd.wind();note(sawWind?fresh(GUST.slice(1)):GUST[0]);sawWind=true}}
+ const blow=gust>0;if(blow)gust-=dt;const safe=new Set();if(blow)for(const h of held.values())if(h.w)h.w.forEach((w,i)=>w>.2&&safe.add(puffs[i]));
+ const n=Math.max(1,Math.ceil(dt/.0085)),d=dt/n;
+ for(const p of puffs){if(blow&&mode==='play'&&!safe.has(p)){const k=1-Math.exp(-dt*.42);p.px+=(p.ox-p.px)*k;p.py+=(p.oy-p.py)*k;p.R+=(p.or-p.R)*k}
+  const bob=calm?0:Math.sin(time*.9+p.ox*.02)*2.2,gx=blow&&!safe.has(p)?-16-Math.sin(time*9+p.oy*.06)*9:0,gy=blow?Math.sin(time*7+p.ox*.05)*4:0;
+  for(let i=0;i<n;i++){p.vx+=((p.px+gx-p.x)*165-p.vx*(calm?26:11))*d;p.vy+=((p.py+bob+gy-p.y)*165-p.vy*(calm?26:11))*d;p.x+=p.vx*d;p.y+=p.vy*d;p.vr+=((p.R-p.r)*210-p.vr*9)*d;p.r=clamp(p.r+p.vr*d,3,95)}}
+ loops=outline(puffs);const c=outer(loops).length;if(c>lastN&&held.size)snd.pop();lastN=c}
+const mix=(a,b,t)=>{const p=x=>[1,3,5].map(i=>parseInt(x.substr(i,2),16)),A=p(a),B=p(b);return'#'+A.map((v,i)=>Math.round(lerp(v,B[i],t)).toString(16).padStart(2,'0')).join('')};
+// sky top, sky low, sun, cloud shade, cloud underside
+const DAY=[['#2484d6','#a5def2','#fff3bf','#d9e6fb','#9cb6e6'],['#1a74cf','#8fd3f0','#fff6d2','#d6e6fc','#93b2e6'],['#3a66bd','#ffc48f','#ffe08a','#f6dbe0','#c79fce'],['#40438f','#ff9474','#ffc06b','#f5c3c4','#9d7fbd']];
+const sky=t=>{const k=clamp(t,0,1)*3,i=Math.min(2,k|0);return DAY[i].map((c,j)=>mix(c,DAY[i+1][j],k-i))};
+function layout(){W=innerWidth;H=innerHeight;const r=Math.min(2,devicePixelRatio||1);cv.width=W*r;cv.height=H*r;g.setTransform(r,0,0,r,0,0);
+ let t=60,b=mode==='title'?H-$('title').offsetHeight-8:mode==='end'?H-$('end').offsetHeight-6:H-($('dock').offsetHeight||214)-8;
+ const h=Math.max(150,b-t);S=Math.min(W/370,h/255,2.1);hw=Math.min(W/2/S,mode==='end'?420:270);hh=h/2/S;ox=W/2;oy=t+h/2;
+ for(const p of puffs)place(p,p.px,p.py);$('note').style.top=(b-34)+'px';$('note').style.right=Math.max(14,W/2-352)+'px'}
+function blob(c,x,y,rx,ry){c.beginPath();c.ellipse(x,y,rx,ry,0,0,TAU);c.fill()}
+function scene(s){const b=g.createLinearGradient(0,0,0,H*.9);b.addColorStop(0,s[0]);b.addColorStop(.55,mix(mix(s[0],s[1],.55),'#ee8fb0',clamp(tod*1.6-.25,0,.62)));b.addColorStop(1,s[1]);g.fillStyle=b;g.fillRect(0,0,W,H);
+ const sx=W*lerp(.8,.16,tod),sy=lerp(110,H*.6,tod*tod),q=g.createRadialGradient(sx,sy,10,sx,sy,170);q.addColorStop(0,s[2]);q.addColorStop(.2,s[2]);q.addColorStop(.23,s[2]+'66');q.addColorStop(1,s[2]+'00');g.fillStyle=q;g.fillRect(sx-170,sy-170,340,340);
+ g.fillStyle='rgba(255,255,255,.28)';for(let i=0;i<5;i++){const x=((i*337+time*(calm?0:4+i))%(W+400))-200,y=H*(.2+i*.105);g.beginPath();g.roundRect(x,y,120+i*22,7,4);g.roundRect(x+34,y-9,70+i*12,7,4);g.fill()}
+ if(decor==='wide'){g.fillStyle='rgba(58,70,98,.5)';g.fillRect(0,0,W,H)}
+ // the ground, a very long way down
+ const y=H-Math.min(150,H*.2),gr=[['#6fae7a','#4a8f63'],['#8aa86a','#5f7d58']];const c1=mix(gr[0][0],'#c98d6a',tod*.55),c2=mix(gr[0][1],'#7a5f74',tod*.6);
+ g.fillStyle=mix(c1,s[1],.5);g.beginPath();g.moveTo(0,y+8);g.bezierCurveTo(W*.25,y-34,W*.4,y+6,W*.6,y-12);g.bezierCurveTo(W*.8,y-32,W*.9,y,W,y-14);g.lineTo(W,H);g.lineTo(0,H);g.fill();
+ g.fillStyle=c1;g.beginPath();g.moveTo(0,y+34);g.quadraticCurveTo(W*.5,y-12,W,y+30);g.lineTo(W,H);g.lineTo(0,H);g.fill();
+ g.save();g.clip();g.strokeStyle=c2;g.lineWidth=3;for(let i=-6;i<=6;i++){g.beginPath();g.moveTo(W/2+i*34,y+4);g.lineTo(W/2+i*Math.max(120,W*.15),H);g.stroke()}for(let i=0;i<4;i++){g.beginPath();g.moveTo(0,y+46+i*i*13);g.quadraticCurveTo(W*.5,y+10+i*i*14,W,y+42+i*i*13);g.stroke()}g.restore();
+ for(let i=0;i<9;i++){const x=W*(.36+i*.07)+(i%3)*7,hy=y+16+(i*7%13);g.fillStyle='#fff6e6';g.fillRect(x,hy,9,7);g.fillStyle='#cf3519';g.beginPath();g.moveTo(x-2,hy);g.lineTo(x+4.5,hy-6);g.lineTo(x+11,hy);g.fill()}
+ if(puffs.length){let a=0;for(const p of puffs)a+=p.x;g.fillStyle='rgba(18,40,74,.16)';blob(g,ox+a/puffs.length*S,y+30,Math.min(95,W*.2),8)}}
+const SK=['#f3c9a5','#8d5a3b','#c98f63','#f6d7bd','#6d4430','#dba67c'],CO=['#cf3519','#f0b429','#12284a','#7a4fa3','#1f7a6d','#e2708a'],HR=['#3b2a22','#e9e2d6','#7a4a24','#1d1a1f','#b5562a','#8a8a92'];
+function person(x,y,k,i,arm,gone){ // feet at x,y
+ const sk=SK[i%6],co=CO[(i*5+1)%6],hr=HR[(i*7+2)%6];g.save();g.translate(x,y);g.scale(k,k);g.lineCap='round';g.lineJoin='round';
+ g.strokeStyle='#23395c';g.lineWidth=9;g.beginPath();g.moveTo(-6,-26);g.lineTo(-7,-3);g.moveTo(6,-26);g.lineTo(8,-10);g.stroke();
+ g.fillStyle=co;g.beginPath();g.roundRect(-15,-62,30,40,[13,13,7,7]);g.fill();g.fillStyle='rgba(18,40,74,.2)';g.beginPath();g.roundRect(5,-60,10,38,[10,10,7,2]);g.fill();
+ g.strokeStyle=co;g.lineWidth=8;g.beginPath();g.moveTo(-12,-53);g.lineTo(-19,-36);g.stroke();g.beginPath();g.moveTo(12,-54);const ax=12+Math.cos(arm)*23,ay=-54-Math.sin(arm)*23;g.lineTo(ax,ay);g.stroke();
+ g.fillStyle=sk;blob(g,-20,-33,4.5,4.5);blob(g,ax+Math.cos(arm)*3,ay-Math.sin(arm)*3,4.5,4.5);g.strokeStyle=sk;g.lineWidth=3;g.beginPath();g.moveTo(ax+Math.cos(arm)*4,ay-Math.sin(arm)*4);g.lineTo(ax+Math.cos(arm)*11,ay-Math.sin(arm)*11);g.stroke();
+ g.fillStyle=hr;blob(g,-2,-79,16,16);g.fillStyle=sk;g.fillRect(-4,-68,8,9);blob(g,1,-76,14,14.5);
+ g.fillStyle=hr;const f=/^(Пані|Дот)/.test((JOBS[i]||{}).who||'');if(f){g.beginPath();g.roundRect(-18,-84,11,29,5);g.fill();g.beginPath();g.arc(0,-80,15.5,Math.PI,TAU);g.fill();if(i%2)blob(g,-9,-97,8,8);else{g.fillStyle=CO[(i+4)%6];g.beginPath();g.ellipse(0,-88,25,5,0,0,TAU);g.fill();g.beginPath();g.arc(0,-89,13,Math.PI,TAU);g.fill()}}else if(i%3===0){g.beginPath();g.arc(0,-80,15.5,Math.PI,TAU);g.fill()}else if(i%3===1){g.fillStyle=CO[(i+3)%6];g.beginPath();g.roundRect(-13,-103,26,19,4);g.roundRect(-20,-88,40,5,3);g.fill()}else{g.beginPath();g.arc(-1,-81,15,Math.PI*.95,TAU*.98);g.fill();blob(g,-12,-92,8,8)}
+ g.fillStyle='#1b2338';const up=gone?0:-2.5;blob(g,1,-77+up,1.9,2.3);blob(g,9,-77+up,1.9,2.3);g.strokeStyle='#1b2338';g.lineWidth=2;g.beginPath();g.moveTo(1,-67.5);g.lineTo(9,gone===2?-66:-67.5);if(gone){g.moveTo(-2,-83);g.lineTo(3,-84);g.moveTo(7,-86);g.lineTo(12,-84)}g.stroke();g.restore()}
+function ladder(x,y,k){g.strokeStyle='#e8b35c';g.lineWidth=5*k;g.lineCap='round';g.beginPath();g.moveTo(x-13*k,y-34*k);g.lineTo(x-17*k,H+20);g.moveTo(x+13*k,y-34*k);g.lineTo(x+17*k,H+20);g.stroke();g.strokeStyle='#b97f34';g.lineWidth=4*k;for(let r=y-22*k;r<H+10;r+=17*k){g.beginPath();g.moveTo(x-13*k,r);g.lineTo(x+13*k,r);g.stroke()}}
+function sock(x,y){const w=gust>0?1:.12+.08*Math.sin(time*1.7),fl=gust>0&&!calm?Math.sin(time*13)*4:0;g.strokeStyle='#fffdf8';g.lineWidth=4;g.lineCap='round';g.beginPath();g.moveTo(x,y);g.lineTo(x,H);g.stroke();
+ for(let i=0;i<5;i++){const a=lerp(1.35,.05,w),p=n=>[x-Math.cos(a)*n*11,y+4+Math.sin(a)*n*11+fl*n*.12],[a0,b0]=p(i),[a1,b1]=p(i+1),r=9-i*1.1,r1=9-(i+1)*1.1,nx=Math.sin(a),ny=Math.cos(a);g.fillStyle=i%2?'#fffdf8':'#cf3519';g.beginPath();g.moveTo(a0+nx*r,b0+ny*r);g.lineTo(a1+nx*r1,b1+ny*r1);g.lineTo(a1-nx*r1,b1-ny*r1);g.lineTo(a0-nx*r,b0-ny*r);g.fill()}}
+function faceOn(p){const m=face;let lx=0,ly=1.5;for(const h of held.values()){const d=Math.hypot(h.lx-p.x,h.ly-p.y)||1;lx=(h.lx-p.x)/d*3;ly=(h.ly-p.y)/d*3}
+ const mad=m===2||held.size;g.fillStyle='#fff';const bl=!calm&&time%4.3<.13;for(const s of[-1,1]){const x=p.x+s*11,y=p.y-5;g.fillStyle='#24365c';if(bl)g.fillRect(x-5,y-1,10,2.5);else{blob(g,x+lx,y+ly,4.3,5.4);g.fillStyle='#fff';blob(g,x+lx-1.3,y+ly-2,1.5,1.7)}
+  g.strokeStyle='#24365c';g.lineWidth=2.6;g.lineCap='round';g.beginPath();g.moveTo(x-6,y-11+(mad?(s<0?-2:3):0));g.lineTo(x+6,y-11+(mad?(s<0?3:-2):0));g.stroke()}
+ g.beginPath();if(m===1)g.arc(p.x,p.y+8,6,.3,Math.PI-.3);else if(mad)g.arc(p.x,p.y+15,6,Math.PI+.4,TAU-.4);else{g.moveTo(p.x-5,p.y+11);g.lineTo(p.x+5,p.y+11)}g.stroke()}
+function tag(x,y,t,rot=0,fill='#fffdf8'){g.save();g.translate(x,y);g.rotate(rot);g.font='600 14px Onest,sans-serif';const w=g.measureText(t).width+16;g.fillStyle=fill;g.beginPath();g.roundRect(-w/2,-12,w,24,7);g.fill();g.fillStyle=fill==='#cf3519'?'#fff':'#12284a';g.textAlign='center';g.textBaseline='middle';g.fillText(t,0,1);g.restore()}
+function rosette(p){g.fillStyle='#8f2310';g.beginPath();g.moveTo(p.x-9,p.y+4);g.lineTo(p.x-13,p.y+34);g.lineTo(p.x-3,p.y+26);g.lineTo(p.x+2,p.y+4);g.moveTo(p.x+9,p.y+4);g.lineTo(p.x+13,p.y+34);g.lineTo(p.x+4,p.y+26);g.lineTo(p.x-2,p.y+4);g.fill();g.fillStyle='#cf3519';for(let i=0;i<10;i++)blob(g,p.x+Math.cos(i*TAU/10)*12,p.y+Math.sin(i*TAU/10)*12,6,6);g.fillStyle='#fffdf8';blob(g,p.x,p.y,10,10);g.fillStyle='#12284a';g.font='400 13px Rubik,serif';g.textAlign='center';g.textBaseline='middle';g.fillText('1-й',p.x,p.y+1)}
+function dress(k){const P=puffs;if(!P.length)return;
+ if(k==='split')[0,2,4,6,8,10,12].forEach((i,n)=>tag(P[i].x+6,P[i].y+3,'Ні. '+(n*113+48),(n%2?.08:-.08)));
+ if(k==='tall'){g.fillStyle='#24365c';for(const i of[1,2,3,5,6,7,10,11])for(const s of[-1,1]){g.fillStyle=(i+s)%3?'#24365c':'#ffd166';g.beginPath();g.roundRect(P[i].x+s*10-5,P[i].y-8,10,14,2);g.fill()}for(const i of[0,4,9]){g.fillStyle='#cf3519';g.beginPath();g.roundRect(P[i].x-8,P[i].y-8,16,26,[8,8,0,0]);g.fill()}}
+ if(k==='limbs'){for(const[i,d]of[[0,0],[5,-26],[14,6]]){g.fillStyle='#24365c';blob(g,P[i].x+d-5,P[i].y-3,2.6,3.4);blob(g,P[i].x+d+6,P[i].y-3,2.6,3.4)}const y=Math.min(hh-10,66);g.strokeStyle='#8a5a2b';g.lineWidth=4;g.beginPath();g.moveTo(-hw,y-14);g.lineTo(hw,y-14);g.moveTo(-hw,y);g.lineTo(hw,y);for(let x=-hw+10;x<hw;x+=24){g.moveTo(x,y-22);g.lineTo(x,y+10)}g.stroke();tag(0,y-7,'Не спирайтеся, будь ласка, на небо')}
+ if(k==='same'||k==='fine')rosette(P[1]);
+ if(k==='wide')tag(P[7].x,P[7].y+4,'Зачинено: бракує тварин');
+ if(k==='wind'){const p=P[3];g.fillStyle='#cf3519';g.beginPath();g.moveTo(p.x-6,p.y-14);g.lineTo(p.x+6,p.y-14);g.lineTo(p.x+3,p.y-6);g.lineTo(p.x+8,p.y+20);g.lineTo(p.x,p.y+29);g.lineTo(p.x-8,p.y+20);g.lineTo(p.x-3,p.y-6);g.fill();for(let i=0;i<7;i++){const t=(time*(calm?0:.16)+i/7)%1,x=lerp(-hw,hw,t),y=Math.sin(t*9+i*2)*36-30+i*13;g.save();g.translate(x,y);g.rotate(Math.sin(t*12+i)*.7);g.fillStyle='#fffdf8';g.fillRect(-10,-13,20,26);g.fillStyle='#9cb6e6';for(let j=0;j<4;j++)g.fillRect(-6,-8+j*5,12-j%2*4,2);g.restore()}}
+ if(k==='counter'){const p=P[6];g.save();g.translate(p.x-22,p.y+10);g.rotate(-.12);g.fillStyle='#fffdf8';g.fillRect(-30,-36,60,72);g.strokeStyle='#9cb6e6';g.lineWidth=2;g.strokeRect(-30,-36,60,72);g.fillStyle='#12284a';g.font='400 12px Rubik,serif';g.textAlign='center';g.fillText('Скарга',0,-20);g.fillStyle='#9cb6e6';for(let j=0;j<4;j++)g.fillRect(-22,-10+j*8,44-(j*13%17),3);g.fillStyle='#cf3519';g.fillRect(-22,24,24,5);g.restore()}}
+function draw(){const s=sky(tod);scene(s);
+ const k=clamp(W/520,.86,1.2),cw=Math.min(W,760),cx=W/2-cw/2+(W<760?56:84);
+ if(mode==='play'||mode==='done'){sock(Math.min(W-26,W/2+350),H-($('dock').offsetHeight||214)-58);
+  const e=calm?1:1-(1-ladT)**3,y=H-(W<760?88:92)+(1-e)*230,sw=(gust>0&&!calm?Math.sin(time*6)*4:Math.sin(time*.8)*1),i=JOBS.indexOf(job);ladder(cx+sw*.4,y,k);person(cx+sw,y,k,i,mode==='done'?-.9:lerp(.9,1.150,Math.sin(time*2)*.5+.5),mode==='done'?(face===1?1:2):0);
+  if(job.id==='lobster'){person(cx-27*k+sw,y+4,k*.85,3,-1,2)}
+  if(job.clear){g.strokeStyle='#8a5a2b';g.lineWidth=4;g.beginPath();g.moveTo(cx-34*k,y-44);g.lineTo(cx-34*k,y-4);g.moveTo(cx-34*k,y-22);g.lineTo(cx-16*k,y-22);g.lineTo(cx-16*k,y-4);g.stroke()}}
+ if(mode==='end'&&decor==='counter'){const y=oy+hh*S+18;for(const[d,i]of[[-150,0],[-84,3],[96,7],[156,4]]){const x=W/2+d*Math.min(1.5,W/390);if(W<760&&Math.abs(d)<90)continue;ladder(x,y,.6);person(x,y,.6,i,1.1,0)}}
+ g.save();g.translate(ox,oy);g.scale(S,S);paint(g,puffs,loops,[s[3],s[4]],'#fff');if(job&&job.mood&&puffs[job.face])faceOn(puffs[job.face]);if(decor)dress(decor);
+ if(marks){g.lineWidth=2/S;for(const[p,t,d]of marks){g.font='600 14px Onest,sans-serif';const w=(g.measureText(t).width+16)/S,x=clamp(p[0]+(d||.4)*36,-hw+w/2+4,hw-w/2-4),y=clamp(p[1]+(d?46:-26),-hh+4,hh-14);g.strokeStyle='#12284a';g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(x,y);g.stroke();g.fillStyle='#12284a';blob(g,p[0],p[1],3.5/S,3.5/S);g.save();g.translate(x,y);g.scale(1/S,1/S);tag(0,0,t);g.restore()}}
+ g.restore();
+ if(gust>0){g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=3;g.lineCap='round';for(let i=0;i<9;i++){const t=(time*(calm?.05:.85)+i*.37)%1.3,x=W*(1.150-t*1.150),y=oy-hh*S+((i*71)%100)/100*hh*2*S,l=50+i%4*22;g.beginPath();g.moveTo(x,y);g.bezierCurveTo(x+l*.3,y-9,x+l*.6,y+9,x+l,y);if(i%3===0)g.arc(x-1,y-8,8,Math.PI/2,Math.PI*1.7);g.stroke()}}
+ if(!$('csay').hidden&&puffs.length){const L=outer(loops)[0];let ty=1e9;const f=puffs[job.face]||puffs[0];if(L)for(const p of L)if(Math.abs(p[0]-f.x)<60&&p[1]<ty)ty=p[1];if(ty>1e8)ty=f.y-f.r;const c=$('csay'),w=c.offsetWidth/2;c.style.left=clamp(ox+f.x*S,w+10,W-w-10)+'px';c.style.top=Math.max(56,oy+ty*S-c.offsetHeight-12)+'px'}}
+let last=performance.now();function loop(t){const dt=Math.min(.05,(t-last)/1000||.016);last=t;step(dt);draw();requestAnimationFrame(loop)}
+
+/* ---------- Buttons ---------- */
+$('open').onclick=start;$('again').onclick=start;$('send').onclick=submit;
+$('back').onclick=()=>{if(mode!=='play'||busy)return;if(job.clear){puffs=[];snd.sigh();return}for(const p of puffs){p.px=p.ox;p.py=p.oy;p.R=p.or;p.vr=90}dragged=0;snd.sigh()};
+$('mute').onclick=()=>{quiet=!quiet;$('mute').setAttribute('aria-pressed',quiet);$('mute').setAttribute('aria-label',quiet?'Увімкнути звук':'Вимкнути звук');$('mu').setAttribute('d',quiet?'M14.5 8.500l5 5M19.5 8.500l-5 5':'M14.5 8.200q2 2.8 0 5.600M17 6q3.6 5 0 10');if(!quiet){wake();snd.bell()}};
+addEventListener('resize',layout);const ro=new ResizeObserver(()=>layout());ro.observe($('dock'));ro.observe($('title'));ro.observe($('end'));
+if(files.length)$('found').textContent=files.length+' з '+Object.keys(ENDS).length+' фіналів у справі. Хмара вгорі для вправ.';
+puffs=mk([[-84,20,28],[-52,2,38],[-6,-14,50],[46,-2,42],[86,18,28],[20,26,40],[-28,28,38]]);layout();requestAnimationFrame(loop);
+window.cloudOffice={set job(k){at=0;deck=[JOBS.find(j=>j.id===k)];mode='play';serve();puffs.forEach(p=>p.x=p.px)},get s(){return{mode,at,puffs,log,st,job,deck,S,ox,oy,hw,hh,loops,shown}},look:()=>look(puffs),place,JOBS,ENDS,SEE,finish,gust(){gustIn=0}};
+}
+</script></body></html>
