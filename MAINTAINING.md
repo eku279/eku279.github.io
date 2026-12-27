@@ -185,6 +185,15 @@ The newer pages load `/report.js`. It adds one line with a link to Instagram and
 
 A report sent on GitHub wakes an AI agent, which prepares a correction for Edison to approve. It never publishes anything by itself. How it works and how to switch it off: `.github/agent/README.md`.
 
+## Music from Suno
+
+`music.js` puts a “Music” button in the header of the home page, `today`, `chapters`, `sections`, `silly`, `games/road`, `games/paul`, `games/timeline` and `games/catechism`. A tap opens Suno’s own player (`suno.com/embed/…`). No music file is stored here: Edison doesn’t want the tunes downloaded, and Suno no longer gives other sites a direct address of a file.
+
+- The seven tunes were made on 27 December 2026 in Edison’s Suno account: The Courtyard Door (home), No Reason Whatsoever (`silly`), Room to Read (`today`, `chapters`, `sections`), Sixty-Six Lamps (`road`), Sail for Macedonia (`paul`), What Came First (`timeline`), Question and Answer (`catechism`). Instrumental only. They are unlisted on Suno, which is enough for the player. If one is deleted there, its player here stops working.
+- To change a tune, put its number into `TUNES` in `music.js`. For a new page, add a line there and the page’s name to `TUNED` in `next.js`.
+- Nothing is loaded from Suno before the tap, and the button says what Suno learns. Keep both: several of these pages promise that nothing is sent. The footers of `road` and of the pages in `TUNED` in `games/shelf.js` mention the player too.
+- No Suno player on `koly`, `games/promise` (its part about the cross is silent) or the pages that open without internet. The other games play their own music from files.
+
 ## Motion
 
 The home page (doors, ivy, cat), `pytannia` (tea), `koly` (stars, smoke, lit windows), `pilgrim` (stage pictures) and `growing` (four lessons) have small animations, written in CSS, SVG and canvas inside each page: no video files, no libraries. `chapters` and `sections` show one moving picture for each book of the Bible from `scenes` (rules and ideas: `scenes/GUIDE.md`, check: `tools/scenes.py`). Keep three rules: nothing flashes or blinks, nothing moves behind or over text that people read, and everything stands still for people who set their device to reduce motion.
