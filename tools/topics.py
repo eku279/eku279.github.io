@@ -64,6 +64,7 @@ PAGE = {
     "/books/": ("Біблійні історії для читання вголос, поки що англійською", "Bible stories to read aloud"),
     "/klub/": ("Шість занять, щоб допомагати дітям з уроками", "Six sessions for a homework club"),
     "/chytannia/": ("Тренажер читання для підлітків", "Reading practice for teenagers"),
+    "/arminianism/": ("Як погляд на благодать змінює проповідь, молитву й опіку про людей", "How a view of grace changes preaching, prayer and care for people"),
     "/church/": ("Готові запити до ШІ для уроку чи оголошення", "Ready-made AI prompts for a lesson or an announcement"),
     "/interpreter/": ("Вірші й церковні слова двома мовами", "Verses and church words in two languages"),
     "/glossary/": ("400 слів українською, англійською та китайською", "400 words in English, Ukrainian and Chinese"),

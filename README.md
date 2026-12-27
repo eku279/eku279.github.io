@@ -15,7 +15,7 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 | `rodyna` | Нова віра, та сама родина / New faith, same family: calm replies for a new believer's relatives |
 | `nedilia` | Моя перша неділя / My first Sunday: what happens in an evangelical church, and signs of a healthy or harmful one |
 | `udvoh` | Удвох над Біблією / Two people, one Bible: twelve meetings alongside the lessons of `growing`; the ticks stay in the reader's own browser |
-| `arminianism` | Непомітні небезпеки армініанства у служінні / The subtle dangers of Arminianism in ministry: seven dangers, the Arminian answers, faults of the Reformed, questions for a team (draft). Not linked from any page and marked `noindex` until Edison decides otherwise; then take the `robots` line out, add doors, and run `tools/sitemap.py`. Quotes NASB 1995 and Ohienko: keep the notice |
+| `arminianism` | Непомітні небезпеки армініанства у служінні / The subtle dangers of Arminianism in ministry: seven dangers, the Arminian answers, faults of the Reformed, questions for a team. Reviewed by Gemini and opened to everyone on 27 December 2026. Quotes NASB 1995 and Ohienko: keep the notice |
 | `istoria` | Моя історія / My story: a tool for writing a short testimony. It must never save or send what people write |
 | `workbook` | Як читати уривок Біблії, a workbook that teaches the six study steps of `growing` on three passages, with a blank sheet and a print version |
 | `line` | Залишайся на лінії / Stay on the line: a trainer in the eight Bible study skills of the Charles Simeon Trust’s First Principles course, in Ukrainian and English. Each skill has an idea, an example, exercises and a passage to try alone; `#whole` uses all eight on Luke 18:9–14, `#group` is a plan for eight meetings. All the words are in `data.js`. The exercises are our own: never copy the Trust’s course material here. Answers and notes stay in the reader’s own browser |
@@ -134,7 +134,7 @@ The home page starts with six buttons (`#need` in `index.html`). Each opens a sh
 
 ## Visit counter
 
-`count.js` counts how often a page is opened, without cookies, through [GoatCounter](https://www.goatcounter.com/). `next.js` loads it. It is off while `CODE` in that file is empty. It sends the page's address without anything after `#` or `?`, and "poster" if someone came from a printed code (`?qr`).
+`count.js` counts how often a page is opened, without cookies, through [GoatCounter](https://www.goatcounter.com/). `next.js` loads it. It has been on since 27 December 2026; the numbers are at https://edi2730.goatcounter.com. Emptying `CODE` in that file turns it off. It sends the page's address without anything after `#` or `?`, and "poster" if someone came from a printed code (`?qr`).
 
 - Never add it to `rezume`, `dokazy` or `dopomoha`: they promise to send nothing. `istoria` and `games/bible` are left out in `SKIP`.
 - Not counting your own visits: open https://eku279.github.io/#nocount once in each browser you use (`#count` undoes it).
