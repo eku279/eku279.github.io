@@ -15,10 +15,12 @@ const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 let AC = null, master = null, cur = null, want = 'theme'; const BUF = {}, asked = {}, last = {};
 const VOL = { swing: .22, hit: .3, hurt: .4, block: .3, knock: .6, gate: .6, roar: .5, bell: .5, pick: .35, pray: .55, flame: .3, slam: .45, fall: .6, page: .1 };
 const TRACK = { theme: [18.7, 91.436], city: [13.25, 81.317], battle: [36.25, 84.258] };
+{ const s = document.createElement('script'); s.src = '/buzz.js'; s.onload = () => Buzz.taps(); document.head.append(s); }   // vibration on Android phones
 function audio() { if (!AC) try { AC = new (window.AudioContext || window.webkitAudioContext)(); master = AC.createGain(); master.gain.value = save.mute ? 0 : 1; master.connect(AC.destination); Object.keys(VOL).forEach(load); load(want); } catch { AC = null; } if (AC && AC.state !== 'running' && !document.hidden) AC.resume().catch(() => {}); return AC; }
 function load(n) { if (!AC || asked[n]) return; asked[n] = 1; fetch('audio/' + n + '.mp3').then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(a => AC.decodeAudioData(a)).then(b => { BUF[n] = b; if (TRACK[n]) music(want); }).catch(() => { asked[n] = 0; }); }
 function music(n) { want = n; if (!AC) return; load(n); if (!BUF[n] || cur?.n === n) return; const t = AC.currentTime; if (cur) { const o = cur; o.g.gain.setTargetAtTime(0, t, .7); setTimeout(() => { try { o.s.stop(); } catch {} }, 3500); } const s = AC.createBufferSource(), g = AC.createGain(); s.buffer = BUF[n]; s.loop = true;[s.loopStart, s.loopEnd] = TRACK[n]; g.gain.value = 0; g.gain.setTargetAtTime(n === 'battle' ? .3 : .42, t, 1.2); s.connect(g); g.connect(master); s.start(); cur = { s, g, n }; }
-function snd(n, v = 1, rate = 1, gap = .05) { if (save.mute || !AC || !BUF[n]) return; const t = AC.currentTime; if (t - (last[n] || 0) < gap) return; last[n] = t; const s = AC.createBufferSource(), g = AC.createGain(); s.buffer = BUF[n]; s.playbackRate.value = rate; g.gain.value = VOL[n] * v; s.connect(g); g.connect(master); s.start(); }
+const FEEL = { pick: 'pick', bell: 'win', roar: 'thud', slam: 'thud', fall: 'thud', pray: 'soft' };
+function snd(n, v = 1, rate = 1, gap = .05) { window.Buzz?.(FEEL[n], n === 'slam' || n === 'fall' ? 900 : 60); if (save.mute || !AC || !BUF[n]) return; const t = AC.currentTime; if (t - (last[n] || 0) < gap) return; last[n] = t; const s = AC.createBufferSource(), g = AC.createGain(); s.buffer = BUF[n]; s.playbackRate.value = rate; g.gain.value = VOL[n] * v; s.connect(g); g.connect(master); s.start(); }
 
 /* ---------- companies and enemies ---------- */
 /* cost, hp, dmg, every (seconds), reach in rows (9 = the whole road), cd = seconds before the next one is ready */

@@ -101,6 +101,7 @@ h3{font-size:16px;margin:18px 0 6px}
   </div>
  </main>
 </div>
+<script src="/buzz.js"></script>
 <script>function plural_(n,f){f=f.split('|');n=Math.abs(+n);return n%1?f[3]||f[1]:n%10===1&&n%100!==11?f[0]:n%10>1&&n%10<5&&(n%100<11||n%100>14)?f[1]:f[2]}
 
 {
@@ -585,6 +586,7 @@ function finish(id){const E=ENDS[id],first=!seen[id];seen[id]=1;try{localStorage
  $('#pad').innerHTML='<button class="wide" id="again">Подати заявку ще раз</button>'}
 set('title');loop(0);
 window.__game={set,ENDS,MAIN,PANEL,CV,RIVAL1,RIVAL2,CLOSE,DX,say,finish,get G(){return G},set G(v){G=v}};
+window.Buzz?.taps();window.Buzz?.on(S,{peck:'block',seed:'pick',end:'win'});
 }
 </script>
 </body>

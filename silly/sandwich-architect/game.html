@@ -87,6 +87,7 @@ h1{font-size:52px}
 <section id="panel" aria-live="polite"></section>
 </main>
 </div>
+<script src="/buzz.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i), R=Math.random, pick=a=>a[Math.floor(R()*a.length)];
@@ -458,6 +459,7 @@ window.sandwich={get S(){return S},get phase(){return phase},leanPct,topY,bend};
 title();
 const ro=new ResizeObserver(size);ro.observe($('scene'));size();
 requestAnimationFrame(loop);
+window.Buzz?.taps();window.Buzz?.on(SND,{stamp:'thud',land:'hit',true:'good',miss:'bad',win:'win'});
 }
 </script>
 </body>

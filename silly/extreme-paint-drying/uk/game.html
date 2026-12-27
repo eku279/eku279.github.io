@@ -151,6 +151,7 @@ canvas{display:block;width:100%;height:100%;touch-action:manipulation}
 </section>
 <section id="end" class="full" hidden></section>
 <section id="paused" class="full" hidden><div><h2>Пауза</h2><p>Фарба досі сохне, але ми перестали дивитися, а судді вважають це неввічливим.</p><button class="go" id="resume">Дивитися далі</button></div></section>
+<script src="/buzz.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),R=Math.random,pick=a=>a[R()*a.length|0],clamp=(v,a,b)=>v<a?a:v>b?b:v;
@@ -637,6 +638,7 @@ function frame(n){
 makeWall();
 muteUI();home();requestAnimationFrame(frame);
 window.EPD={get G(){return G},step,command,touch,choose,ENDS,finish,PAINTS,set speed(v){speed=v},counts:{lines:EARLY.length+MID.length+LATE.length,events:EVENTS.length+1}};
+window.Buzz?.taps();window.Buzz?.on(sfx,{whistle:'start',pop:'pick',thud:'thud',squelch:'hit',cheer:'win'});
 }
 </script>
 </body>

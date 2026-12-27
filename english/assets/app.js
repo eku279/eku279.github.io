@@ -63,6 +63,7 @@ function quiz(box, qs, finish) {
   qs.forEach((q, i) => {
     const w = el("div", { className: "q" }), fb = el("p", { className: "fb" }); fb.setAttribute("aria-live", "polite");
     const done = (ok, answer) => {
+      window.Buzz?.(ok ? "good" : "bad");
       fb.className = "fb " + (ok ? "ok" : "no");
       fb.append(ok ? T("Правильно. ", "Correct. ") : T("Правильна відповідь: ", "The right answer: ")); if (!ok) fb.append(en("b", answer), /[.?!]$/.test(answer) ? " " : ". ");
       if (q.w) fb.append(q.w);
@@ -113,6 +114,7 @@ function quiz(box, qs, finish) {
   box.append(end);
 }
 
+if ($("#data")) document.head.append(el("script", { src: "/buzz.js" }));   // vibration on Android phones
 const data = $("#data") ? JSON.parse($("#data").textContent) : null;
 const qbox = $(".quiz");
 if (qbox && data) {

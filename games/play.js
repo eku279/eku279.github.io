@@ -45,6 +45,7 @@ const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { cons
 const h = (tag, p = {}, ...kids) => { const e = document.createElement(tag); for (const [k, v] of Object.entries(p)) k === 'class' ? e.className = v : k === 'html' ? e.innerHTML = v : k in e && k !== 'lang' ? e[k] = v : e.setAttribute(k, v); e.append(...kids.filter(x => x != null)); return e; };
 
 /* ---------- music and sounds ---------- */
+{ const s = document.createElement('script'); s.src = '/buzz.js'; document.head.append(s); }   // vibration on Android phones
 /* One tune for English and one for Chinese, both made with Google Gemini. The music all but stops while a word is being spoken, and there is none in the tone game. */
 const sound = (() => {
   const VOL = { right: .3, wrong: .3, tap: .22, done: .4, splash: .4, page: .2, jump: .12, gate: .45, roar: .22 }, LOOP = { en: [.5, 80.43977], zh: [.5, 102.65429] }, LOUD = .26, BUF = {}, on = { m: true, s: true };
@@ -55,7 +56,7 @@ const sound = (() => {
     on,
     /* browsers allow sound only after a tap or a key */
     wake() { if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch { return; } for (const n in VOL) get(n); S.music(want); } if (AC.state !== 'running' && !document.hidden) AC.resume().catch(() => {}); },
-    fx(n, v = 1) { if (!on.s || !AC || !BUF[n]) return; if (n === 'right' || n === 'wrong') chime = Date.now() + 560; const s = AC.createBufferSource(), g = AC.createGain(); s.buffer = BUF[n]; g.gain.value = VOL[n] * v; s.connect(g); g.connect(AC.destination); s.start(); },
+    fx(n, v = 1) { window.Buzz?.({ right: 'good', wrong: 'bad', tap: 'tap', done: 'win', splash: 'soft', gate: 'soft', roar: 'thud' }[n]); if (!on.s || !AC || !BUF[n]) return; if (n === 'right' || n === 'wrong') chime = Date.now() + 560; const s = AC.createBufferSource(), g = AC.createGain(); s.buffer = BUF[n]; g.gain.value = VOL[n] * v; s.connect(g); g.connect(AC.destination); s.start(); },
     music(n) {
       want = n; const go = on.m ? n : null; if (!AC) return;
       if (now && now.n !== go) { const o = now; now = null; o.g.gain.setTargetAtTime(0, AC.currentTime, .4); o.s.stop(AC.currentTime + 2.5); }

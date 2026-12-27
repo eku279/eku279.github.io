@@ -175,6 +175,7 @@ h1{font:700 24px/1.05 "Sofia Sans Condensed","Arial Narrow",sans-serif;margin:0}
  <div id="end"></div>
 </section>
 </main>
+<script src="/buzz.js"></script>
 <script>
 {
 const $ = id => document.getElementById(id);
@@ -470,7 +471,7 @@ const muzak = b => {
   }
   muz = setTimeout(muzak, step * 4000, b + 1);
 };
-const ding = () => { if (ac) { const t = ac.currentTime; tone(1318, t, 1.1, .22); tone(1046, t + .28, 1.3, .2); } };
+const ding = () => { window.Buzz?.('pick'); if (ac) { const t = ac.currentTime; tone(1318, t, 1.1, .22); tone(1046, t + .28, 1.3, .2); } };
 const clunk = () => { if (ac) { const t = ac.currentTime; tone(210, t, .09, .22, 'square'); tone(640, t, .05, .1); } };
 const whoosh = () => { if (!ac) return; const n = ac.sampleRate, b = ac.createBuffer(1, n, n), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * i / n); const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = b; f.type = 'lowpass'; f.frequency.value = 500; g.gain.value = .22; s.connect(f).connect(g).connect(master); s.start(); };
 const store = (k, v) => { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { } return null; };
@@ -605,6 +606,7 @@ const hot = window.claude?.hot;
 hot?.snapshot(() => ({ S, on: !app.classList.contains('intro') }));
 const boot = d => { if (!d?.on || !d.S) return; S = { ...fresh(), ...d.S }; if (S.end) { app.className = ''; setAwk(S.awk); setFloor(S.fl); finish(); } else play(); };
 hot?.ready ? hot.ready(boot) : boot(hot?.data);
+window.Buzz?.taps();
 }
 </script>
 </body></html>

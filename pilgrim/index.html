@@ -324,6 +324,7 @@ body:not(.port) #end .nextstep span{display:none}
   </div>
 </div>
 
+<script src="/buzz.js"></script>
 <script>
 (() => {
 'use strict';
@@ -780,6 +781,7 @@ const sfx = {
   slam: () => snd('slam') || tone(60, .5, 'sawtooth', .09, -20),
   fall: () => snd('fall') || tone(110, .7, 'sawtooth', .07, -60)
 };
+window.Buzz?.taps(); window.Buzz?.on(sfx, { pick: 'pick', hurt: 'hurt', hit: 'hit', block: 'block', knock: 'knock', gate: 'soft', bells: 'win', slam: 'thud', fall: 'big' });
 
 /* ---------------------------------------------------------------- input */
 const keys = { left: 0, right: 0, jump: 0, act: 0, shield: 0, roll: 0 };

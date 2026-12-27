@@ -287,6 +287,7 @@ win:{t:"Nothing was decided",v:"A successful meeting",c:"#8fe0b0",x:["The hour h
 perfect:{t:"You have been made Chair",v:"An exemplary meeting",c:"#8fe0b0",x:["At no point did a decision come close. Senior people have asked how it was done, and have been told that figures will follow.","You are now Permanent Chair of the Standing Group on Next Steps. There is a badge. It says “Interim”."],m:"The meeting recorded its admiration for whoever had been steering. No one could establish that anyone had."},
 overrun:{t:"The meeting is still going",v:"It has overrun",c:"#8fe0b0",x:["Eleven o’clock came just as a decision was becoming likely, so nobody dared to stop. The next group was let in and given chairs. They have been absorbed.","It is now dark. There are twenty-three people in the room, and one of them has asked what about Tuesday."],m:"The meeting was extended. At 14:00 the meeting was extended. At 19:30 the meeting asked what it was extending."}};
 </script>
+<script src="/buzz.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),R=Math.random,pick=a=>a[Math.floor(R()*a.length)],clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -511,6 +512,7 @@ muteIcon();if(found.length)$("seen").textContent=`Outcomes recorded so far: ${fo
 function frame(t){const dt=last?Math.min(.1,(t-last)/1000):0;last=t;if(S){if(running&&!paused){step(dt);if(!S.over)live()}if(!paused)type(dt)}requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 window.theMeeting={get S(){return S},step,use,aim,begin,finish};
+window.Buzz?.taps();window.Buzz?.on(SFX,{good:'good',bad:'bad',event:'start',land:'pick',end:'win'});
 }
 </script>
 </body>

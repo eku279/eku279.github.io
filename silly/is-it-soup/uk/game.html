@@ -115,6 +115,7 @@ u{text-decoration-thickness:3px;text-underline-offset:4px}
  </section>
  <section id="panel" aria-live="polite"><div id="body"></div><div id="act"></div></section>
 </main>
+<script src="/buzz.js"></script>
 <script>
 {
 /* ---------- drawing helpers. Every exhibit is 200 x 140, standing on y = 126 ---------- */
@@ -442,6 +443,7 @@ if(h&&h.snapshot)h.snapshot(()=>({S}));
 boot();
 if(h&&h.ready)h.ready(d=>{if(d&&d.S)boot(d)});else if(h&&h.data)boot(h.data);
 window.__soup={ALL,ART,get S(){return S}};
+window.Buzz?.taps();window.Buzz?.on(SND,{gavel:'thud',sad:'bad',fan:'win'});
 }
 </script>
 </body>

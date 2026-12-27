@@ -87,6 +87,7 @@ h1{font-size:52px}
 <section id="panel" aria-live="polite"></section>
 </main>
 </div>
+<script src="/buzz.js"></script>
 <script>function plural_(n,f){f=f.split('|');n=Math.abs(+n);return n%1?f[3]||f[1]:n%10===1&&n%100!==11?f[0]:n%10>1&&n%10<5&&(n%100<11||n%100>14)?f[1]:f[2]}
 
 {
@@ -459,6 +460,7 @@ window.sandwich={get S(){return S},get phase(){return phase},leanPct,topY,bend};
 title();
 const ro=new ResizeObserver(size);ro.observe($('scene'));size();
 requestAnimationFrame(loop);
+window.Buzz?.taps();window.Buzz?.on(SND,{stamp:'thud',land:'hit',true:'good',miss:'bad',win:'win'});
 }
 </script>
 </body>

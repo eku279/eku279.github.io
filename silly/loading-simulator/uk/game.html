@@ -99,6 +99,7 @@ dialog li.no{color:#74505b}
 </div></section>
 </div>
 <dialog id="dlg" aria-labelledby="dt"><h2 id="dt" tabindex="-1" autofocus>Фінали</h2><ol id="el"></ol><button class="go" id="dx" type="button">Повернутися на своє місце</button></dialog>
+<script src="/buzz.js"></script>
 <script>function plural_(n,f){f=f.split('|');n=Math.abs(+n);return n%1?f[3]||f[1]:n%10===1&&n%100!==11?f[0]:n%10>1&&n%10<5&&(n%100<11||n%100>14)?f[1]:f[2]}
 
 {
@@ -434,6 +435,7 @@ function boot(d){if(d&&d.G&&d.G.mode){G=Object.assign(fresh(),d.G);if(G.mode==='
 window.claude?.hot?.snapshot?.(()=>({G}));
 self.loadSim={get G(){return G},step,act,talk,start,ui,render,FIT,END,STATUS};
 if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data);
+window.Buzz?.taps();window.Buzz?.on(SFX,{good:'good',bad:'bad',panic:'big',arrive:'win'});
 }
 </script>
 </body>

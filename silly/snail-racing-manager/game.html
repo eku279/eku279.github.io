@@ -206,6 +206,7 @@ svg{display:block}
 </head>
 <body>
 <div id="app"><p style="color:#fff;padding:24px">The snails are being carried to the grid.</p></div>
+<script src="/buzz.js"></script>
 <script>
 {
 "use strict";
@@ -669,6 +670,7 @@ window.srm={rate:1,force:null,get S(){return S},ends:Object.keys(ENDS)};
 const hot=window.claude&&window.claude.hot,boot=d=>{d=d||{};if(d.ch&&SNAILS.some(s=>s.id==d.ch.snail)&&d.ch.spo&&d.on){ch=d.ch;setup(4)}else title()};
 if(hot&&hot.snapshot)hot.snapshot(()=>({ch,on:!!S&&!S.over}));
 hot&&hot.ready?hot.ready(boot):boot(hot&&hot.data);
+window.Buzz?.taps();window.Buzz?.on(SFX,{start:'start',you:'pick',sad:'bad',win:'win'});
 }
 </script>
 </body>

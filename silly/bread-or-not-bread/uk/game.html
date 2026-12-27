@@ -92,6 +92,7 @@ h2{font-size:32px;margin:2px 0 8px}
  <div id="act"></div>
 </div></main>
 </div>
+<script src="/buzz.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -423,6 +424,7 @@ item(I[0].d());place();cam('wide');
 const ro=new ResizeObserver(place);ro.observe($('stage'));
 $('start').onclick=begin;
 window.breadArt={I,TROPHY}; // for looking at every drawing at once
+window.Buzz?.taps();window.Buzz?.on(fx,{item:'soft',yes:'good',no:'bad',win:'win'});
 }
 </script>
 </body>

@@ -298,6 +298,7 @@ mistrial:{n:'Процес припинено, за станом здоров’�
 guilty:{n:'Провину доведено',t:['Зойк. Такого в Малій Осоці ще не було. Голова присяжних не може нікому глянути в очі.','Вирок: лишатися гусьми довічно. Це й так було в планах. За чотири хвилини подають апеляцію, а за п’ять її виграють.'],k:'lose',p:'Немає. Сторінку вирвано з книги.'}
 };
 </script>
+<script src="/buzz.js"></script>
 <script>
 /* ---------- The art ---------- */
 {
@@ -392,7 +393,7 @@ try{const s=JSON.parse(localStorage.getItem('goose-lawyer')||'{}');store={v:s.v|
 const save=()=>{try{localStorage.setItem('goose-lawyer',JSON.stringify({...store,muted}))}catch(e){}};
 function ac(){if(muted)return null;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state!='running')AC.resume().catch(()=>{});return AC}catch(e){return null}}
 function noise(a,t,d,f,g,q=1){const b=a.createBuffer(1,a.sampleRate*d|0,a.sampleRate),x=b.getChannelData(0);for(let i=0;i<x.length;i++)x[i]=(Math.random()*2-1)*(1-i/x.length);const s=a.createBufferSource(),fl=a.createBiquadFilter(),gn=a.createGain();s.buffer=b;fl.type='bandpass';fl.frequency.value=f;fl.Q.value=q;gn.gain.value=g;s.connect(fl).connect(gn).connect(a.destination);s.start(t)}
-function honkSound(v,wheeze){const a=ac();if(!a)return;const t=a.currentTime+.01;if(wheeze){noise(a,t,.9,2300,.1,6);noise(a,t+.25,.6,1500,.06,8);return}
+function honkSound(v,wheeze){window.Buzz?.(wheeze?'soft':v<25?'pick':v<50?'hit':v<75?'thud':'big');const a=ac();if(!a)return;const t=a.currentTime+.01;if(wheeze){noise(a,t,.9,2300,.1,6);noise(a,t+.25,.6,1500,.06,8);return}
  const z=v/100,d=.24+z*.75,base=250-z*35,g=a.createGain(),o=a.createOscillator(),o2=a.createOscillator(),top=.035+z*.13;
  o.type='sawtooth';o2.type='square';for(const[k,m]of[[o,1],[o2,1.012]]){k.frequency.setValueAtTime(base*m,t);k.frequency.linearRampToValueAtTime(base*m*1.12,t+.07);k.frequency.setValueAtTime(base*m*1.72,t+.09);k.frequency.linearRampToValueAtTime(base*m*1.6,t+d*.7);k.frequency.linearRampToValueAtTime(base*m*1.2,t+d)}
  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(top,t+.03);g.gain.setValueAtTime(top*.9,t+d*.7);g.gain.linearRampToValueAtTime(0,t+d);
@@ -516,6 +517,7 @@ function docket(){run++;cancel();G=null;window.gooseState=null;document.body.dat
  paper.scrollTop=0;paper.querySelectorAll('.case').forEach(b=>b.onclick=()=>play(+b.dataset.i))}
 $('leave').onclick=docket;$('again').onclick=()=>play(G.ci);$('next').onclick=()=>G.ci<CASES.length-1?play(G.ci+1):docket();
 drawJudge();setCam();docket();
+window.Buzz?.taps();
 }
 </script>
 </body>

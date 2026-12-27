@@ -107,6 +107,7 @@ body.title #big{opacity:1}
 </svg><canvas id="crumbs" aria-hidden="true"></canvas></section>
 <section class="panel" aria-label="Conversation"><div id="hud"></div><div id="say" aria-live="polite"></div><div id="acts"></div><ul id="ends"></ul></section>
 </main>
+<script src="/buzz.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -270,5 +271,6 @@ V.addEventListener("pointercancel",()=>{ld=null;$("lev").classList.remove("drag"
 const key=(el,fn)=>el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();fn()}});
 key(V,push);key($("bagel"),bagel);key($("tray"),tray);$("bagel").onclick=()=>{wake();bagel()};$("tray").onclick=()=>{wake();tray()};
 title();
+window.Buzz?.taps();window.Buzz?.on(sfx,{lever:'hit',pop:'big',end:'win'});
 }
 </script></body></html>

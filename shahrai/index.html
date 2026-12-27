@@ -70,6 +70,7 @@ footer{border-top:1.5px solid var(--line);padding-block:26px 44px;font-size:15px
 </main>
 <footer><div class="in" id="foot"></div></footer>
 
+<script src="/buzz.js"></script>
 <script>{
 let lang='uk';const $=i=>document.getElementById(i),L=a=>a[lang==='uk'?0:1];
 const LINK=['<u>[посилання]</u>','<u>[link]</u>'];
@@ -156,7 +157,7 @@ $('again').onclick=()=>{n=0;A=[];draw(1)}}
 else{const q=Q[n],a=A[n],done=a!==undefined;
 g.innerHTML=dots()+`<div class="ctx" tabindex="-1" id="res"><b>${L(['Ситуація','The situation'])}</b>${L(q.ctx)}</div>`+phone(q)+(done?`<div class="ans" id="ans" tabindex="-1"><h3 class="${q.s?'r':'g'}">${L(q.s?['Це шахраї','This is a scam']:['Це справжнє','This is genuine'])}</h3><p>${L(a===q.s?['Ви відповіли правильно.','You got it right.']:q.s?['Легко помилитися: повідомлення для того й написане.','An easy mistake: the message was written for that.']:['Обережність не завадить, але тут усе гаразд.','It’s good to be careful, but this one is fine.'])}</p><ul>${q.f.map(x=>`<li>${L(x)}</li>`).join('')}</ul><p><b>${L(['Що робити.','What to do.'])}</b> ${L(q.d)}</p><button type="button" id="next">${L(n+1<Q.length?['Далі','Next']:['Мій результат','My result'])}</button></div>`
 :`<div class="btns"><button type="button" class="bad" id="bs">${L(['Це шахраї','It’s a scam'])}</button><button type="button" class="good" id="bg">${L(['Справжнє','It’s genuine'])}</button></div>`);
-if(done)$('next').onclick=()=>{n++;draw(1)};else{$('bs').onclick=()=>{A[n]=1;draw(2)};$('bg').onclick=()=>{A[n]=0;draw(2)}}}
+if(done)$('next').onclick=()=>{n++;draw(1)};else{const say=v=>{A[n]=v;window.Buzz?.(v===q.s?'good':'bad');draw(2)};$('bs').onclick=()=>say(1);$('bg').onclick=()=>say(0)}}
 if(focus){const e=$(focus===2?'ans':'res');e.focus({preventScroll:true});e.scrollIntoView({block:focus===2?'nearest':'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}}
 const li=a=>a.map(x=>`<li>${L(x)}</li>`).join('');
 function all(){document.documentElement.lang=lang;document.title=L(T.h1);document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=L(T[e.dataset.t]));

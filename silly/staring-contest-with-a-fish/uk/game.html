@@ -91,6 +91,7 @@ body.match #hud{display:flex}
  </div>
  <main id="panel" tabindex="-1"></main>
 </div>
+<script src="/buzz.js"></script>
 <script>
 {
 const $=q=>document.querySelector(q), R=Math.random, pick=a=>a[Math.floor(R()*a.length)], clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
@@ -510,6 +511,7 @@ function frame(ts){
 title();requestAnimationFrame(frame);
 /* used only for automated testing */
 window.fishTest={get S(){return S},get match(){return match},get drill(){return drill},get held(){return held},set speed(v){speed=v},band:()=>[trainOpen,trainBand],scenes:()=>Object.keys(SC),scene:s=>{scene=s},found:()=>mem.found};
+window.Buzz?.taps();window.Buzz?.on(sfx,{good:'good',sneeze:'big',lose:'hurt'});
 }
 </script>
 </body>

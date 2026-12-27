@@ -287,6 +287,7 @@ win:{t:'Нічого не вирішено',v:'Успішна нарада',c:"#
 perfect:{t:'Вас призначено головою',v:'Зразкова нарада',c:"#8fe0b0",x:['Рішення жодного разу навіть не наблизилося. Керівництво питало, як це вдалося. Йому відповіли, що цифри надійдуть.','Тепер ви постійний голова Сталої групи з подальших кроків. Є бейдж. На ньому написано: «Тимчасово».'],m:'Нарада висловила захоплення тим, хто її скеровував. Чи хтось скеровував, з’ясувати не вдалося.'},
 overrun:{t:'Нарада досі триває',v:'Не вклалися в час',c:"#8fe0b0",x:['Одинадцята настала саме тоді, коли рішення ставало ймовірним, тож ніхто не наважився зупинитися. Наступну групу впустили й посадили. Її поглинуто.','Уже темно. У залі двадцять троє людей, і хтось щойно спитав: «А як щодо вівторка?»'],m:'Нараду продовжено. О 14:00 нараду продовжено. О 19:30 нарада спитала, що саме вона продовжує.'}};
 </script>
+<script src="/buzz.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),R=Math.random,pick=a=>a[Math.floor(R()*a.length)],clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -511,6 +512,7 @@ muteIcon();if(found.length)$("seen").textContent=`Записаних резул�
 function frame(t){const dt=last?Math.min(.1,(t-last)/1000):0;last=t;if(S){if(running&&!paused){step(dt);if(!S.over)live()}if(!paused)type(dt)}requestAnimationFrame(frame)}
 requestAnimationFrame(frame);
 window.theMeeting={get S(){return S},step,use,aim,begin,finish};
+window.Buzz?.taps();window.Buzz?.on(SFX,{good:'good',bad:'bad',event:'start',land:'pick',end:'win'});
 }
 </script>
 </body>

@@ -114,6 +114,7 @@ button:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 
  </div>
  <div id="sheet"></div>
 </div>
+<script src="/buzz.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),app=$('app'),cv=$('c'),g=cv.getContext('2d');
@@ -706,6 +707,7 @@ if(hot&&hot.ready)hot.ready(start);else start(hot&&hot.data||{});
 /* test hook: lets an automatic driver press the same controls at high speed */
 window.whaleTest={inp,step(n){for(let i=0;i<n&&mode==='play';i++)step(DT)},load(n,f){fails=f|0;load(n,true);play()},decide,manual(v){manual=v},draw(){render(.016)},
  get s(){return{mode,lv,fails,crab,hold,time,endId,run,S,total,x:wh.x,y:wh.y,a:wh.a,v:wh.vx*Math.cos(wh.a)+wh.vy*Math.sin(wh.a),va:wh.va,bay:L.bay,bodies:bodies.length,bad:bodies.some(b=>!isFinite(b.x+b.y+b.a)),out:bodies.filter(b=>b.im&&(b.x<-5||b.x>405||b.y<-15||b.y>515)).length}},setRun(r,t){run=r;if(t)total=t}};
+window.Buzz?.taps();window.Buzz?.on(sfx,{horn:'start',bump:'thud',clank:'hit',stamp:'thud',good:'win',sad:'bad'});
 }
 </script>
 </body>

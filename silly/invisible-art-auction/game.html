@@ -134,6 +134,7 @@ button:active:not(:disabled){transform:translateY(1px)}
 <div id="pan"><div id="txt" aria-live="polite"></div><div id="act"></div></div>
 </div>
 <div id="card" hidden></div>
+<script src="/buzz.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),R=Math.random,pick=a=>a[Math.floor(R()*a.length)];
@@ -367,6 +368,7 @@ const hot=window.claude?.hot;hot?.snapshot?.(()=>({S,muted}));
 const boot=d=>{if(d?.S?.ph){S=d.S;muted=!!d.muted;S.looking=false;if(S.b)S.b.busy=false;if(S.ph==='bid'&&S.b.holder==='you'){S.b=null;S.ph='view';S.q[S.i].parts.forEach(p=>p.out=false)}}render()};
 if(hot?.ready)hot.ready(boot);else boot(hot?.data);
 window.IAA=()=>S;
+window.Buzz?.taps();window.Buzz?.on(snd,{gavel:'thud',you:'good',bad:'bad'});
 }
 </script>
 </body>

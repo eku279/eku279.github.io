@@ -63,6 +63,7 @@ button.go{background:var(--hot);color:#fff;box-shadow:0 3px 0 #86200d}
 <div id="btns"><button id="back">Put it back</button><button id="send" class="go">Submit cloud</button></div></div>
 <section id="title"><h1>Cloud Complaints Office</h1><p>People have looked up and seen the wrong animal. Push, pull and squish each cloud, then hand it in.</p><button id="open" class="go">Open the office</button><small id="found">The cloud above is for practice. It does not mind.</small></section>
 <section id="end" hidden><h2 id="et"></h2><p id="ep"></p><h3>Clouds handed in today</h3><ul id="gal"></ul><div id="foot"><button id="again" class="go">Open the office again</button><span id="tally"></span></div></section>
+<script src="/buzz.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),cv=$('sky'),g=cv.getContext('2d'),TAU=Math.PI*2;
@@ -324,5 +325,6 @@ addEventListener('resize',layout);const ro=new ResizeObserver(()=>layout());ro.o
 if(files.length)$('found').textContent=files.length+' of '+Object.keys(ENDS).length+' outcomes on file. The cloud above is for practice.';
 puffs=mk([[-84,20,28],[-52,2,38],[-6,-14,50],[46,-2,42],[86,18,28],[20,26,40],[-28,28,38]]);layout();requestAnimationFrame(loop);
 window.cloudOffice={set job(k){at=0;deck=[JOBS.find(j=>j.id===k)];mode='play';serve();puffs.forEach(p=>p.x=p.px)},get s(){return{mode,at,puffs,log,st,job,deck,S,ox,oy,hw,hh,loops,shown}},look:()=>look(puffs),place,JOBS,ENDS,SEE,finish,gust(){gustIn=0}};
+window.Buzz?.taps();window.Buzz?.on(snd,{squish:'soft',pop:'pick',stamp:'thud'});
 }
 </script></body></html>

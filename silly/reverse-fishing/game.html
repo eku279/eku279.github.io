@@ -73,6 +73,7 @@ button:active{transform:translateY(1px)}
   <div class="row"><button class="go" id="act">Begin the walk</button><button id="alt" hidden></button></div>
 </section>
 <div id="veil" hidden></div>
+<script src="/buzz.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i), rnd=(a,b)=>a+Math.random()*(b-a), lerp=(a,b,t)=>a+(b-a)*t, clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
@@ -322,6 +323,7 @@ const frame=n=>{const dt=Math.min(.05,(n-last)/1000||0);last=n;clock+=dt;if(!cal
 $('fish').innerHTML=ROD+FISH[1].art+FIN(-34,26,FC.pike,-60);
 window.reverseFishing={S,FISH,BAITS,ENDS,saved,set speed(v){speed=v},photo,board,person};
 requestAnimationFrame(frame);
+window.Buzz?.taps();window.Buzz?.on(SFX,{tug:'hit',plop:'soft',end:'win'});
 }
 </script>
 </body>

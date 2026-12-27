@@ -87,6 +87,7 @@ li.no{color:var(--soft)}
   <div id="stage"><div id="cam"><svg id="bg" viewBox="0 0 1200 640" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg><svg id="act" viewBox="0 0 800 640" preserveAspectRatio="xMidYMax meet" role="img" aria-label="The stage"></svg></div><div id="rec"></div><div id="plate"></div></div>
   <div id="desk"><div id="in" aria-live="polite"></div></div>
 </div>
+<script src="/buzz.js"></script>
 <script>
 {
 "use strict";
@@ -436,6 +437,7 @@ function title(run){
 {const d=store.get();disk={found:d.found&&typeof d.found==='object'?d.found:{},seasons:d.seasons|0,run:d.run||null}}
 const boot=h=>{const r=h&&h.run;if(r&&r.log&&r.log.length)season(r);else title(disk.run)};
 try{window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data)}catch(e){boot()}
+window.Buzz?.taps();window.Buzz?.on(FX,{sting:'win',doom:'big',gasp:'start'});
 }
 </script>
 </body>

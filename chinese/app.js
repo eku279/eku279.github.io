@@ -149,7 +149,7 @@ function quiz(el, qs, onEnd) {
   let good = 0, n = 0;
   el.innerHTML = qs.map((q, j) => `<div class="q" data-j="${j}"><div class="tr" style="display:block">${t()[q.k]}</div>${q.h}${q.k === 'order' ? `<div class="slot"></div><div class="opts">${shuffle(q.parts.map((p, k) => [p, k])).map(([p, k]) => `<button lang="zh" data-k="${k}">${esc(p)}</button>`).join('')}</div><div class="row" style="margin-top:10px"><button class="btn" data-ck>${t().check}</button><button class="btn two" data-cl>${t().clear}</button></div>` : `<div class="opts">${q.o.map(([x, r, z], k) => `<button data-k="${k}"${z ? ' lang="zh"' : ''}>${esc(x)}</button>`).join('')}</div>`}<p class="fb" role="status"></p></div>`).join('') + '<p class="fb" role="status" id="sc"></p>';
   const end = (box, q, ok) => {
-    n++; good += ok; const f = $('.fb', box); f.className = 'fb ' + (ok ? 'y' : 'n');
+    window.Buzz?.(ok ? 'good' : 'bad'); n++; good += ok; const f = $('.fb', box); f.className = 'fb ' + (ok ? 'y' : 'n');
     const ans = q.k === 'order' ? q.full + ' ' + q.py : q.a;
     f.textContent = (ok ? t().right : t().wrong + ans) + (q.tr ? (ok || /[。！？]$/.test(ans) ? ' ' : '. ') + q.tr : q.k === 'order' && ok ? ' ' + q.py : q.k === 'listen' && ok ? ' ' + q.a : '');
     if (q.k === 'order') speak(q.full); else if (q.s) speak(q.s);

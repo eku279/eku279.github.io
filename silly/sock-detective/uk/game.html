@@ -121,6 +121,7 @@ h1{font:700 17px/1.05 var(--disp);margin:0;flex:1;max-width:130px}
 </div>
 <div id="title"><div id="poster"></div><div class="tx"><h2>Справа зниклого носка</h2><p>Зник один носок. Четверо підозрюваних. Детектив, який із вівторка не спав і не дивився вниз.</p><div class="row"><button id="begin">Узяти справу</button><small id="filed"></small></div></div></div>
 
+<script src="/buzz.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -379,7 +380,7 @@ function initSound(){try{ac=new (window.AudioContext||window.webkitAudioContext)
 }catch(e){ac=null}}
 function note(f,t,len,type='triangle',vol=.1,cut=1200){if(!ac)return;try{const o=ac.createOscillator(),g=ac.createGain(),b=ac.createBiquadFilter();o.type=type;o.frequency.value=f;b.type='lowpass';b.frequency.value=cut;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.02);g.gain.exponentialRampToValueAtTime(.0008,t+len);o.connect(b).connect(g).connect(master);o.start(t);o.stop(t+len+.05)}catch(e){}}
 function tick(){if(!on||!ac)return;try{const s=ac.createBufferSource(),g=ac.createGain(),f=ac.createBiquadFilter();s.buffer=noise;f.type='bandpass';f.frequency.value=2200+Math.random()*900;g.gain.setValueAtTime(.06,ac.currentTime);g.gain.exponentialRampToValueAtTime(.0008,ac.currentTime+.03);s.connect(f).connect(g).connect(master);s.start(0,Math.random());s.stop(ac.currentTime+.04)}catch(e){}}
-function sting(k){if(!on||!ac)return;const t=ac.currentTime+.02;({clue:[[294,0],[349,.14],[440,.28]],end:[[147,0],[175,0],[220,0],[277,.02]],truth:[[220,0],[277,.18],[330,.36],[440,.54]]}[k]).forEach(([f,d])=>note(f,t+d,k==='end'?2.2:.7,'sawtooth',.07,900))}
+function sting(k){window.Buzz?.(k==='clue'?'good':'big');if(!on||!ac)return;const t=ac.currentTime+.02;({clue:[[294,0],[349,.14],[440,.28]],end:[[147,0],[175,0],[220,0],[277,.02]],truth:[[220,0],[277,.18],[330,.36],[440,.54]]}[k]).forEach(([f,d])=>note(f,t+d,k==='end'?2.2:.7,'sawtooth',.07,900))}
 function setSound(v){on=v;if(v&&!ac)initSound();if(ac){if(v)ac.resume?.();master.gain.setTargetAtTime(v?.9:0,ac.currentTime,.05)}$('mute').textContent=v?'Звук увімкнено':'Звук вимкнено';$('mute').setAttribute('aria-pressed',v)}
 document.addEventListener('visibilitychange',()=>{if(ac)try{document.hidden?ac.suspend():on&&ac.resume()}catch(e){}});
 
@@ -531,6 +532,7 @@ try{hot?.snapshot?.(()=>({G,dawnSaid}))}catch(e){}
 function start(d){const s=d&&d.G;title();
  if(s&&s.at&&s.at!=='title'){try{G=Object.assign(fresh(),s);dawnSaid=!!d.dawnSaid;leaveTitle();if(s.at==='paper'&&END[s.ending])return paper(s.ending);if(s.at==='ending'&&END[s.ending])return ending(s.ending);go(SUS[s.at]||['kitchen','hall','feet','accuse'].includes(s.at)?s.at:'hub',true)}catch(e){G=fresh();title()}}}
 if(hot?.ready)hot.ready(start);else start(hot?.data??{});
+window.Buzz?.taps();
 }
 </script>
 </body>

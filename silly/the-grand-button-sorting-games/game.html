@@ -110,6 +110,7 @@ p{margin:0;text-wrap:pretty}
 <section class="scr on" id="s-title"><svg class="art" id="art" aria-hidden="true"></svg><div class="in"><div class="txt"><h1>The Grand Button Sorting Games</h1><p>Five judges, 33 categories and one kind of button. Sort carefully. The differences are enormous.</p><p style="font-weight:600">You compete for</p><div class="teams" id="teams"></div><button class="go" id="start">Walk out into the arena</button></div></div></section>
 <section class="scr" id="s-card"><div class="in" id="card"></div></section>
 </div>
+<script src="/buzz.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),R=Math.random,rnd=(a,b)=>a+R()*(b-a),wait=ms=>new Promise(r=>setTimeout(r,ms/(window.__fast||1)));
@@ -236,7 +237,7 @@ T.addEventListener('pointerup',up);T.addEventListener('pointercancel',up);
 for(const t of['touchstart','touchmove'])T.addEventListener(t,e=>{if(!e.target.closest('#sheet')&&!(t=='touchstart'&&e.target.closest('.box')))e.preventDefault()},{passive:false});
 function send(i){if(!live)return;const b=B.find(b=>b.st=='free'&&b.aim==null);if(!b||!boxes[i])return;lastAct=performance.now();b.tap=true;b.hold=lastAct-b.born;b.aim=i;b.v0=900;const k=boxes[i],d=Math.hypot(k.cx-b.x,k.cy-b.y);b.vx=(k.cx-b.x)/d*1100;b.vy=(k.cy-b.y)/d*1100;b.vr=300;snd.let(1000)}
 addEventListener('keydown',e=>{if(/^[1-3]$/.test(e.key)&&!$('sheet').classList.contains('on')&&!e.repeat)send(e.key-1)});
-function take(b,k){b.st='drop';b.k=k;b.t=0;b.fx=b.x;b.fy=b.y;b.fs=b.s;const u=b.odd?.75:.56;b.es=innerWidth>=900?u*1.15:u;const pr=k.pit.getBoundingClientRect(),tr=T.getBoundingClientRect(),n=k.pit.childElementCount;b.ex=pr.left-tr.left+pr.width/2+(((n*37)%7)/7-.42)*pr.width*.62;b.ey=pr.top-tr.top+pr.height*(b.odd?.5:.72-Math.min(.36,(n/4|0)*.14));b.lx=b.ex-(pr.left-tr.left);b.ly=b.ey-(pr.top-tr.top);setTimeout(()=>{snd.drop();b.odd&&snd.squeak();k.el.classList.remove('bump');void k.el.offsetWidth;k.el.classList.add('bump');try{navigator.vibrate?.(12)}catch{}},85)}
+function take(b,k){b.st='drop';b.k=k;b.t=0;b.fx=b.x;b.fy=b.y;b.fs=b.s;const u=b.odd?.75:.56;b.es=innerWidth>=900?u*1.15:u;const pr=k.pit.getBoundingClientRect(),tr=T.getBoundingClientRect(),n=k.pit.childElementCount;b.ex=pr.left-tr.left+pr.width/2+(((n*37)%7)/7-.42)*pr.width*.62;b.ey=pr.top-tr.top+pr.height*(b.odd?.5:.72-Math.min(.36,(n/4|0)*.14));b.lx=b.ex-(pr.left-tr.left);b.ly=b.ey-(pr.top-tr.top);setTimeout(()=>{snd.drop();b.odd&&snd.squeak();k.el.classList.remove('bump');void k.el.offsetWidth;k.el.classList.add('bump');},85)}
 function settle(b){const k=b.k,d=document.createElement('div');d.innerHTML=b.odd?ODD:BTN;const s=d.firstChild;s.style.left=b.lx+'px';s.style.top=b.ly+'px';s.style.transform=`rotate(${b.rot}deg)`+(b.odd?' scale(1.7)':'');k.pit.append(s);b.el.remove();B=B.filter(x=>x!=b);onPlace?.(b,k)}
 let prev=performance.now();
 function frame(now){const dt=Math.min(.033,(now-prev)/1000);prev=now;
@@ -355,6 +356,7 @@ const begin=()=>new Promise(r=>{$('start').onclick=()=>{wake();snd.fan();$('s-ti
  G=window.__games={total:0,ord:shuf([0,1,2,3,4])};$('s-card').classList.remove('on');measure();let e;
  try{await warm();await speed();await free();await sync();snd.bell();e=await appeal();if(e=='other')await other();if(e=='accept')e=G.total>=68?'gold':G.total>=55?'silver':'colin'}catch(x){if(x!='still'){console.error(x);throw x}e='still'}
  await finish(e)}})();
+window.Buzz?.taps();window.Buzz?.on(snd,{drop:'pick',squeak:'soft',fan:'win',sad:'bad'});
 }
 </script>
 </body>

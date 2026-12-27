@@ -102,6 +102,7 @@ header div{flex:1}
 <section id="panel"><p id="who">Адміністрація</p><p id="say" aria-live="polite">Вітаємо. Це кнопка. Більше тут робити нічого, а цього вас просять не робити.</p><div id="chips"></div></section>
 <section id="end" aria-label="Фінал"><div id="art"></div><article><p id="no"></p><h2 id="et" tabindex="-1"></h2><p id="ex"></p><p id="stat"></p><button class="go" id="again">Повернутися туди, попри поради</button><h3>Ваша справа поки що</h3><ul id="list"></ul></article></section>
 
+<script src="/buzz.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
@@ -453,6 +454,7 @@ const hot=window.claude?.hot;
 hot?.snapshot?.(()=>({S,gface}));
 const start=d=>{if(d?.S&&!d.S.over){S=Object.assign(fresh(),d.S);gface=d.gface||'happy';render();if(S.seq){const x=SEQ[S.seq].lines[S.sl];say(x[0],x[1])}else say(STORY[S.step].w,STORY[S.step].t)}else intro(false);sv.visits++;save()};
 hot?.ready?hot.ready(start):start(hot?.data);
+window.Buzz?.taps();window.Buzz?.on(SND,{down:'big',gavel:'thud',stamp:'thud',twang:'hit',end:'win'});
 }
 </script>
 </body>

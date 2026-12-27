@@ -105,6 +105,7 @@ header{grid-column:1/-1;padding:8px 20px}header b{font-size:22px}
 <div class="lid" id="l1"></div><div class="lid" id="l2"></div><div id="big"></div></main>
 <section id="panel"></section></div>
 <div id="end"><div class="in"><div id="art"></div><div id="cert"></div></div></div>
+<script src="/buzz.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)],
@@ -283,7 +284,7 @@ function sim(dt){T+=dt;const f=pil.feel,L=pil.look;
   vd[k]+=a*dt;vx[k]+=ax*dt;vy[k]+=ay*dt}
  for(let k=0;k<NN;k++){d[k]+=vd[k]*dt;lx[k]+=vx[k]*dt;ly[k]+=vy[k]*dt;const lo=-h0[k]*.985;if(d[k]<lo){d[k]=lo;vd[k]*=-.1}}
  pr.wr+=((pr.on?pr.dep*Math.min(1,f.dep*1.2):0)-pr.wr)*Math.min(1,dt*(pr.on?10:Math.min(6,f.k/12)))}
-function impact(v){if(v<.3)return;vsq-=v*(pil.id==='stone'?.05:5.2);for(let k=0;k<NN;k++)vd[k]-=v*1.1*h0[k];puff(Math.min(1,v/2.5));if(pil.id==='stone')thud();
+function impact(v){if(v<.3)return;window.Buzz?.(v>1.4?'hit':'soft',250);vsq-=v*(pil.id==='stone'?.05:5.2);for(let k=0;k<NN;k++)vd[k]-=v*1.1*h0[k];puff(Math.min(1,v/2.5));if(pil.id==='stone')thud();
  if(!RM&&(pil.look.feather||pil.s>1.3)&&v>1.2)feathers(7);if(pil.id==='stone'&&!RM)$('table').animate([{transform:'translateY(0)'},{transform:'translateY(5px)'},{transform:'translateY(0)'}],160)}
 function feathers(n){for(let i=0;i<n;i++){const e=document.createElement('div');e.className='fe';$('fx').append(e);const x=CX+(Math.random()-.5)*SC*1.6,y=CY-20,dx=(Math.random()-.5)*160;
  const an=e.animate([{transform:`translate(${x}px,${y}px) rotate(0)`},{transform:`translate(${x+dx*.6}px,${y-60-Math.random()*70}px) rotate(120deg)`,offset:.3},{transform:`translate(${x+dx}px,${y+40}px) rotate(300deg)`,opacity:0}],{duration:2200+Math.random()*1500,easing:'ease-out'});an.onfinish=()=>e.remove()}}
@@ -397,7 +398,7 @@ function report(step=0){mode='report';endHold(true);const p=cur();if(!step){form
   $('panel').insertAdjacentHTML('beforeend',board());document.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{form.c=form.co[+b.dataset.i];thinkBlip();report(2)})}
  if(step===2){say('Please. It has a family of cushions.');$('panel').innerHTML=head+`<p class="type" style="margin-top:8px">${p.f[form.f]} ${form.c}</p><div class="opts st">${['A','W','R'].map(v=>`<button data-v="${v}">${VN[v]}</button>`).join('')}</div><p class="rule">Regulation 1: flat, lumpy or worn out goes for re-fluffing. Anything concealed or falsely declared gets a warning. Everything else must be approved, however much it hurts.</p>`;
   $('panel').insertAdjacentHTML('beforeend',board());document.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>stamp(b.dataset.v))}}
-function stamp(v){mode='react';const p=cur(),ok=v===p.v,fo=form.f===0;S.rec.push({n:p.n,v,ok,fo,c:form.c});thud();const b=$('big');b.textContent=VS[v];b.className='on';vsq-=2.2;S.z=clamp(S.z-11,0,100);meter();face(v==='A'?'p':'f');say(p[v]);
+function stamp(v){mode='react';const p=cur(),ok=v===p.v,fo=form.f===0;S.rec.push({n:p.n,v,ok,fo,c:form.c});window.Buzz?.('thud');thud();const b=$('big');b.textContent=VS[v];b.className='on';vsq-=2.2;S.z=clamp(S.z-11,0,100);meter();face(v==='A'?'p':'f');say(p[v]);
  clearTimeout(timer);timer=setTimeout(()=>b.className='',1500);
  $('panel').innerHTML=`<h2>${ok?(fo?'Upheld in full':'Verdict upheld, wording queried'):'Overturned on review'}</h2><p class="sub">${ok?(fo?'The Bureau read your report standing up.':'The stamp was right. The sentence described some other pillow.'):`The correct stamp was ${VN[p.v].toLowerCase()}. Nobody will mention it. Everybody knows.`}</p><div id="find" class="type"><b>What the file did not say.</b> ${p.x}</div><div class="row"><button class="pri" id="nx">${S.i<S.list.length-1?'Next pillow':'End the shift'}</button></div>`;
  $('nx').onclick=()=>{b.className='';clearTimeout(timer);if(++S.i<S.list.length)bring();else finish()}}
@@ -475,5 +476,6 @@ function tick(t){requestAnimationFrame(tick);const rt=Math.min(.3,(t-last)/1000|
 const ro=new ResizeObserver(size);ro.observe($('stage'));
 window.PI={get s(){return S},get mode(){return mode},P,get lift(){return lift}};
 intro();requestAnimationFrame(tick);
+window.Buzz?.taps();
 }
 </script></body></html>

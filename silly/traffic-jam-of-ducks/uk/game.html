@@ -84,6 +84,7 @@ h1{font-size:21px;font-weight:900;line-height:1.1}
 <p>Ваша зміна триває годину. Насправді менш ніж три хвилини.</p>
 <button class="big" id="begin">Почати зміну</button></div></div>
 <div class="sheet" id="end" hidden><div class="card" role="dialog" aria-labelledby="et"><p id="ref"></p><h2 id="et"></h2><p id="eb"></p><div id="rows"></div><p id="quote"></p><p><b id="fc"></b></p><ul id="files"></ul><button class="big" id="again">Ще одна зміна</button></div></div>
+<script src="/buzz.js"></script>
 <script>function plural_(n,f){f=f.split('|');n=Math.abs(+n);return n%1?f[3]||f[1]:n%10===1&&n%100!==11?f[0]:n%10>1&&n%10<5&&(n%100<11||n%100>14)?f[1]:f[2]}
 
 {
@@ -286,7 +287,7 @@ function sound(on){snd=on;if(on&&!AC){try{AC=new(window.AudioContext||window.web
 function tone(f,d,type,g,f2,wh){if(!snd||!AC)return;const t=AC.currentTime+(wh||0),o=AC.createOscillator(),v=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+.012);v.gain.exponentialRampToValueAtTime(.0004,t+d);o.connect(v).connect(AC.destination);o.start(t);o.stop(t+d+.02)}
 function quack(c){if(!snd||!AC||time-lastQ<.5)return;lastQ=time;const t=AC.currentTime,p=260/c.size+R()*40;for(let i=0;i<(R()<.4?2:1);i++){const o=AC.createOscillator(),f=AC.createBiquadFilter(),v=AC.createGain(),s=t+i*.2;o.type='sawtooth';o.frequency.setValueAtTime(p*1.2,s);o.frequency.exponentialRampToValueAtTime(p*.72,s+.15);f.type='bandpass';f.frequency.value=1100;f.Q.value=3;v.gain.setValueAtTime(0,s);v.gain.linearRampToValueAtTime(.06,s+.015);v.gain.exponentialRampToValueAtTime(.0004,s+.17);o.connect(f).connect(v).connect(AC.destination);o.start(s);o.stop(s+.2)}}
 function trill(){for(let i=0;i<9;i++)tone(i%2?1500:1680,.05,'sine',.035,0,i*.045)}
-function noise(){tone(180,.06,'triangle',.05);tone(140,.08,'triangle',.05,0,.08)}
+function noise(){window.Buzz?.('soft');tone(180,.06,'triangle',.05);tone(140,.08,'triangle',.05,0,.08)}
 
 /* ---------- drawing ---------- */
 const cv=$('cv'),g=cv.getContext('2d');let W=0,H=0,C=30,K=.6,CX=0,CY=0,bg=null,dpr=1;
@@ -437,6 +438,7 @@ let last=0;function frame(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;if(!
 const ro=new ResizeObserver(size);ro.observe($('stage'));
 reset();say('Доброго ранку. Ви слухаєте «Ставок FM». Рух є.');size();document.fonts&&document.fonts.ready.then(draw);requestAnimationFrame(frame);
 window.__duck={step,draw,tap,whistle,act,get s(){return{T,run,over,result,passed,turns,signals,whistles,waiting:waiting(),sig,cars,evSeen,log,props,walk,beyond,stopTime}},clearW(){wcool=0},ev(i){EV[i][1]()}};
+window.Buzz?.taps();
 }
 </script>
 </body>

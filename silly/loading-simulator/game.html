@@ -99,6 +99,7 @@ dialog li.no{color:#74505b}
 </div></section>
 </div>
 <dialog id="dlg" aria-labelledby="dt"><h2 id="dt" tabindex="-1" autofocus>Endings</h2><ol id="el"></ol><button class="go" id="dx" type="button">Return to your seat</button></dialog>
+<script src="/buzz.js"></script>
 <script>
 {
 /* ---------- words ---------- */
@@ -433,6 +434,7 @@ function boot(d){if(d&&d.G&&d.G.mode){G=Object.assign(fresh(),d.G);if(G.mode==='
 window.claude?.hot?.snapshot?.(()=>({G}));
 self.loadSim={get G(){return G},step,act,talk,start,ui,render,FIT,END,STATUS};
 if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data);
+window.Buzz?.taps();window.Buzz?.on(SFX,{good:'good',bad:'bad',panic:'big',arrive:'win'});
 }
 </script>
 </body>

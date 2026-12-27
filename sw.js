@@ -7,12 +7,12 @@ const FILES = {
   '/den/': [],
   '/susidy/': ['/susidy/arkushi.pdf', '/susidy/sheets.pdf'],
   '/odesa/power/': [],
-  '/chytannia/': ['/chytannia/texts.js', '/chytannia/teksty.pdf'],
+  '/chytannia/': ['/buzz.js', '/chytannia/texts.js', '/chytannia/teksty.pdf'],
   '/klub/': ['/klub/sessions.js', '/klub/nabir.pdf'],
   '/uroky/': ['/uroky/lessons.js', '/uroky/zaniattia.pdf'],
   '/klub/en/': ['/klub/en/sessions.js', '/klub/en/kit.pdf'],
   '/uroky/en/': ['/uroky/en/lessons.js', '/uroky/en/lessons.pdf'],
-  '/chytannia/en/': ['/chytannia/en/texts.js', '/chytannia/en/texts.pdf'],
+  '/chytannia/en/': ['/buzz.js', '/chytannia/en/texts.js', '/chytannia/en/texts.pdf'],
   '/ukryttia/': [],
 };
 const PAGE = new URL(self.registration.scope).pathname, NAME = 'offline ' + PAGE;

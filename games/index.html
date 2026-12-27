@@ -82,4 +82,4 @@ footer{padding-block:28px 48px;font-size:15px;color:var(--soft)}footer .in{displ
 const set=l=>{R.lang=R.dataset.l=l;document.title=T[l];B.forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==l))};
 let l='uk';try{const s=localStorage.getItem('site-lang');if(s)l=s=='uk'?'uk':'en'}catch{}if(/^#(en|uk)$/.test(location.hash))l=location.hash.slice(1);if(l!='uk')set(l);
 B.forEach(b=>b.onclick=()=>set(b.dataset.s))}
-</script><script src="/next.js" data-page="games" defer></script></body></html>
+</script><script src="/buzz.js" defer></script><script src="/next.js" data-page="games" defer></script></body></html>

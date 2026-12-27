@@ -151,6 +151,7 @@ h2{font-size:17px;font-weight:800;line-height:1.3}
 <header><b>Apology Simulator</b><button id="homeb" data-a="home">Home</button><button id="snd" data-a="snd" aria-pressed="false"></button></header>
 <main id="app" aria-live="polite"></main>
 </div>
+<script src="/buzz.js"></script>
 <script>{
 'use strict';
 /* ---------- words ---------- tones: h humble, f formal, c casual, g grand, l legal */
@@ -513,4 +514,6 @@ document.addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')endHold()}
 drawSnd();
 const hot=window.claude?.hot,boot=d=>{if(d&&VIEW[d.v])S=d;try{go()}catch(e){S={v:'home'};go()}};
 hot?.snapshot?.(()=>S);hot?.ready?hot.ready(boot):boot(hot?.data);
-}</script></body></html>
+window.Buzz?.taps();window.Buzz?.on(sfx,{stamp:'thud',yes:'good',no:'bad',beat:'soft'});
+}
+</script></body></html>

@@ -106,6 +106,7 @@ button:focus-visible,#sp0:focus-visible{outline:3px solid #ffe27a;outline-offset
  </div>
  <div id="dev"></div>
 </div>
+<script src="/buzz.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i), pick=a=>a[Math.random()*a.length|0];
@@ -357,6 +358,7 @@ const H=window.claude&&window.claude.hot;
 const start=d=>{if(d&&d.S&&d.S.m&&(d.S.r|0)<14)S=Object.assign(fresh(),d.S);render()};
 try{H&&H.snapshot&&H.snapshot(()=>({S}))}catch(_){}
 if(H&&H.ready){let ok=0;const go1=d=>{if(!ok){ok=1;start(d)}};H.ready(go1);setTimeout(()=>go1(),1500)}else start(H&&H.data);
+window.Buzz?.taps();window.Buzz?.on(snd,{horn:'big',thud:'thud',till:'pick',end:'win'});
 }
 </script>
 </body>

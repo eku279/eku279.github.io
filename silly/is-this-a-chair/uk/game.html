@@ -127,6 +127,7 @@ main{flex:1;display:flex;flex-direction:column}
 <header><b id="ttl"></b><span class="count" id="cnt"></span><button id="home" hidden>Вийти</button><button id="mute" aria-label="Звук"></button></header>
 <main id="view"></main>
 </div>
+<script src="/buzz.js"></script>
 <script>
 {
 /* ---------- Drawings. Every specimen is drawn on a 320 x 250 plate, floor at y=222. ---------- */
@@ -539,6 +540,7 @@ addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.metaKey||e.ctrlK
 const hot=window.claude&&window.claude.hot;if(hot&&hot.snapshot)hot.snapshot(()=>S);
 const boot=d=>{if(d&&d.at&&V[d.at])S=d;try{render()}catch(e){goHome()}};
 if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
+window.Buzz?.taps();window.Buzz?.on(SFX,{stamp:'thud',no:'bad',done:'win'});
 }
 </script>
 </body>

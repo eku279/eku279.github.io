@@ -203,6 +203,15 @@ A report sent on GitHub wakes an AI agent, which prepares a correction for Ediso
 - Nothing is loaded from Suno before the tap, and the line beside the switch says what Suno learns. Keep both: several of these pages promise that nothing is sent. The footers of `road` and of the pages in `TUNED` in `games/shelf.js` mention the player too.
 - No Suno player on `koly`, `games/promise` (its part about the cross is silent) or the pages that open without internet. The other games play their own music from files.
 
+## Vibration
+
+`buzz.js` gives the games and exercises short vibrations: a tick for a button, a double one for a right answer, a heavier one for a wrong answer or a blow, a longer one at the end of a game. It works on Android phones (Chrome, Edge, Opera, Samsung Internet). Safari has no vibration for web pages, and since iOS 26.5 a page can no longer use the detour some sites had found, so on iPhones nothing happens.
+
+- **Which sound feels like what:** `FEEL` next to the sound function of each game (`games/bible/engine.js`, `games/kit/kit.js`, `games/two-by-two/sound.js`, `games/holy-war/game.js`, `games/yellow-cart`), and one `Buzz.on(…)` line in `pilgrim` and at the end of each silly game. The patterns are in `P` in `buzz.js`. It works while the sound is off.
+- **Exercises:** `english`, `chinese`, `line`, `shahrai` and `chytannia` vibrate for right and wrong answers. `level` doesn't: a test shouldn't tell.
+- **The switch** “Vibration: on / off” stands in the footer of `games`, `silly` and of those pages that have a footer, and holds for the whole site (`site-buzz` in the reader's own browser). It only shows on phones that can vibrate. People who reduce motion have it off until they turn it on.
+- **Never** on `koly`, `ne-naodyntsi`, `dytyna` or in the readings themselves. Also silent: the last stage of `christiana` (`quiet`), the cross in `promise` and the games on hard chapters. No long or alarm-like pattern: many readers live with air raid alerts.
+
 ## Motion
 
 The home page (doors, ivy, cat), `pytannia` (tea), `koly` (stars, smoke, lit windows), `pilgrim` (stage pictures) and `growing` (four lessons) have small animations, written in CSS, SVG and canvas inside each page: no video files, no libraries. `chapters` and `sections` show one moving picture for each book of the Bible from `scenes` (rules and ideas: `scenes/GUIDE.md`, check: `tools/scenes.py`). Keep three rules: nothing flashes or blinks, nothing moves behind or over text that people read, and everything stands still for people who set their device to reduce motion.

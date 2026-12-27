@@ -19,6 +19,8 @@ SONGS.keeper = { ...SONGS.battle, bpm: 190, up: 2 };
 SONGS.night = { ...SONGS.road, bpm: 104, up: -5, drum: 0, soft: 1 };
 const NOTE = { C: 0, 'C#': 1, D: 2, 'D#': 3, E: 4, F: 5, 'F#': 6, G: 7, 'G#': 8, A: 9, 'A#': 10, B: 11 };
 const freq = m => 440 * 2 ** ((m - 69) / 12);
+{ const s = document.createElement('script'); s.src = '/buzz.js'; document.head.append(s); }   // vibration on Android phones
+const FEEL = { tap: 'tap', back: 'tap', bump: 'soft', hit: 'hit', strong: 'thud', weak: 'soft', down: 'hurt', spot: 'start', wild: 'start', eat: 'soft', heal: 'soft', coin: 'pick', save: 'good', level: 'win', join: 'win', grow: 'win' };
 const Snd = {
   ac: null, out: null, mute: false, want: null, now: null, buf: {}, asked: {},
   start() { if (this.ac) { if (this.ac.state !== 'running') this.ac.resume().catch(() => {}); return; }
@@ -45,7 +47,7 @@ const Snd = {
       if (v === 0) this.tone(freq(n), at, L * .92, s.soft ? .06 : .085, this.p50, 0, s.g); else if (v === 1) this.tone(freq(n), at, L * .7, .026, this.p25, 0, s.g); else if (v === 2) this.tone(freq(n), at, L * .85, .17, 'tri', 0, s.g); else this.hiss(at, n ? .11 : .035, n ? .07 : .035, n ? 1400 : 6000, s.g); } },
   load(f) { return this.asked[f.file] ??= fetch('audio/' + f.file).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => this.ac.decodeAudioData(b)).then(b => { this.buf[f.file] = b; }); },
   loop(f, g) { const s = this.src = this.ac.createBufferSource(); s.buffer = this.buf[f.file]; s.loop = true; if (f.to) { s.loopStart = f.from || 0; s.loopEnd = f.to; } if (f.rate) s.playbackRate.value = f.rate; g.gain.value = f.vol || .7; s.connect(g); s.start(); },
-  fx(n) { const a = this.ac; if (!a || a.state !== 'running' || this.mute) return; const t = a.currentTime, S = (l, d, v = .09) => l.split(' ').forEach((x, i) => x !== 'r' && this.tone(freq(NOTE[x.slice(0, -1)] + 12 * (+x.slice(-1) + 1)), t + i * d, d * (i === l.split(' ').length - 1 ? 3 : .95), v, this.p25));
+  fx(n) { window.Buzz?.(FEEL[n], n === 'bump' ? 400 : 60); const a = this.ac; if (!a || a.state !== 'running' || this.mute) return; const t = a.currentTime, S = (l, d, v = .09) => l.split(' ').forEach((x, i) => x !== 'r' && this.tone(freq(NOTE[x.slice(0, -1)] + 12 * (+x.slice(-1) + 1)), t + i * d, d * (i === l.split(' ').length - 1 ? 3 : .95), v, this.p25));
     ({ tap: () => this.tone(880, t, .04, .05, this.p50), back: () => this.tone(440, t, .05, .05, this.p50), move: () => this.tone(620, t, .025, .03, this.p50), bump: () => this.tone(120, t, .07, .1, this.p50, 80),
       hit: () => { this.hiss(t, .16, .22, 700); this.tone(220, t, .14, .12, this.p50, 70); }, strong: () => { this.hiss(t, .26, .32, 400); this.tone(330, t, .22, .16, this.p50, 50); }, weak: () => this.hiss(t, .08, .12, 2500), miss: () => this.tone(500, t, .16, .05, this.p25, 900),
       up: () => this.tone(330, t, .22, .07, this.p25, 780), low: () => this.tone(520, t, .24, .07, this.p25, 210), eat: () => [0, .09, .18].forEach(d => this.hiss(t + d, .05, .14, 1800)), down: () => this.tone(480, t, .42, .1, this.p50, 70),

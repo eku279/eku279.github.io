@@ -79,6 +79,7 @@ kbd{font:700 14px/1 Rubik,sans-serif;background:var(--ink);color:#ffe169;border-
 <p class="keys"><kbd>Стрілки</kbd> рух <kbd>Z</kbd> A <kbd>X</kbd> B <kbd>Enter</kbd> старт або пауза <kbd>M</kbd> звук</p>
 </main></div>
 
+<script src="/buzz.js"></script>
 <script>
 {
 // ───────── Basics ─────────
@@ -516,7 +517,8 @@ function tone(type,f0,f1,t,len,vol){const o=ac.createOscillator(),v=ac.createGai
 function hiss(t,len,vol,hz=3000){const s=ac.createBufferSource(),v=ac.createGain(),f=ac.createBiquadFilter();s.buffer=noise;f.type='bandpass';f.frequency.value=hz;f.Q.value=.6;v.gain.setValueAtTime(vol,t);v.gain.exponentialRampToValueAtTime(.001,t+len);s.connect(f).connect(v).connect(master);s.start(t);s.stop(t+len)}
 const FX={move:t=>tone('square',520,520,t,.05,.1),ok:t=>{tone('square',523,523,t,.07,.13);tone('square',784,784,t+.07,.13,.13)},jump:t=>tone('square',240,560,t,.14,.12),puff:t=>{hiss(t,.18,.35,1800);tone('square',380,760,t,.12,.08)},sugar:t=>{tone('square',988,988,t,.05,.1);tone('square',1319,1319,t+.05,.12,.1)},stomp:t=>tone('square',420,90,t,.14,.16),hurt:t=>{tone('sawtooth',330,70,t,.35,.18);hiss(t,.2,.25,900)},spring:t=>tone('triangle',180,900,t,.24,.4),flag:t=>[523,659,784].forEach((f,i)=>tone('square',f,f,t+i*.07,.1,.12)),win:t=>[523,659,784,1047,784,1047].forEach((f,i)=>tone('square',f,f,t+i*.11,.16,.14)),lose:t=>[440,392,330,262].forEach((f,i)=>tone('square',f,f*.97,t+i*.16,.2,.14)),shot:t=>tone('sine',700,1100,t,.05,.09),pop:t=>{tone('sine',300,900,t,.09,.2);hiss(t,.07,.16,2200)},boom:t=>{hiss(t,.35,.5,500);tone('triangle',160,40,t,.35,.4)},place:t=>tone('triangle',200,420,t,.1,.4),no:t=>tone('square',140,120,t,.12,.12),spit:t=>tone('sine',900,600,t,.04,.07),lob:t=>tone('triangle',260,120,t,.12,.3)};
 const lastFx={};
-function sfx(n){if(!ac||muted)return;const t=ac.currentTime;if(t-(lastFx[n]||0)<.035)return;lastFx[n]=t;FX[n](t)}
+const FEEL={move:'tap',ok:'tap',sugar:'pick',stomp:'hit',hurt:'hurt',spring:'soft',flag:'good',win:'win',lose:'bad',boom:'thud',place:'soft',no:'bad'};
+function sfx(n){window.Buzz?.(FEEL[n],n==='boom'?500:60);if(!ac||muted)return;const t=ac.currentTime;if(t-(lastFx[n]||0)<.035)return;lastFx[n]=t;FX[n](t)}
 function play(n){song=n?{t:TUNES[n],i:0,at:0}:null}
 function music(){if(!song||!ac||muted||ac.state!=='running'||paused)return;const L=15/song.t.bpm*1.0;if(song.at<ac.currentTime)song.at=ac.currentTime+.03;
  while(song.at<ac.currentTime+.12){const{a,b}=song.t,i=song.i++,n=a[i%a.length],m=i%2?'.':b[(i>>1)%b.length];if(n!=='.')tone('square',freq(n),freq(n),song.at,L*1.7,.055);if(m!=='.')tone('triangle',freq(m),freq(m),song.at,L*2,.2);if(i%4===2)hiss(song.at,.03,.07,7000);song.at+=L}}

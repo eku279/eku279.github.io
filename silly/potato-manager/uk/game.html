@@ -109,6 +109,7 @@ dl{margin:14px 0 0;border-top:2px solid var(--ink)}dl div{display:flex;justify-c
 <div id="kpi"></div><div id="cap" role="status"></div>
 <main id="desk"><section id="doc"><h1>Картопляний директор</h1><p>Члени правління займають місця.</p></section></main>
 </div>
+<script src="/buzz.js"></script>
 <script>{
 const $=i=>document.getElementById(i),R=Math.random,pick=a=>a[R()*a.length|0],shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=R()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const store={get(k,d){try{const v=JSON.parse(localStorage.getItem('potato-'+k));return v??d}catch{return d}},set(k,v){try{localStorage.setItem('potato-'+k,JSON.stringify(v))}catch{}}};
@@ -383,4 +384,6 @@ const look=()=>{snd.thud();say(some('look',LOOK))};$('spud').onclick=look;$('spu
 function start(d){title();if(d&&d.S&&d.S.i>=0&&d.S.beats&&d.S.beats[d.S.i]){S=d.S;scene();if(S.fin)ending(S.fin);else beat(S.beats[S.i])}}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({S}));hot?.ready?hot.ready(start):start(hot?.data);
 window.__potato={get S(){return S},EV,CONS,CRIS,END};
-}</script></body></html>
+window.Buzz?.taps();window.Buzz?.on(snd,{stamp:'thud',thud:'thud',up:'good',down:'bad',end:'win'});
+}
+</script></body></html>

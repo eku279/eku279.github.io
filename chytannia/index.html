@@ -119,6 +119,7 @@ footer{background:var(--dark);color:#f4effa;padding-block:36px 56px;font-size:16
 <div id="paper"></div>
 <style>#paper{display:none}@media print{body{font-size:12pt;background:#fff;color:#000}body>*:not(#paper){display:none!important}#paper{display:block}#paper section{break-after:page;padding:0}#paper h2{font-size:19pt}#paper .p{font-size:13pt;line-height:1.55;margin-top:9pt;padding-left:18pt;color:#000}#paper .p small,#paper .p em{color:#444}#paper ol{padding-left:16pt;margin:8pt 0}#paper ol>li{margin-top:14pt;break-inside:avoid;font-weight:600}#paper ol div{font-weight:400;display:grid;grid-template-columns:1fr 1fr;gap:2pt 14pt;margin-top:2pt}#paper h3{break-after:avoid}#paper .turn{break-before:page;margin-top:0;font-size:15pt}#paper .key p{break-inside:avoid;font-size:11pt;line-height:1.4}#paper .key h3{margin-top:9pt}#paper p{max-width:none}.w{border:0}.sms>div{border:1px solid #999;background:none}#paper h3{margin-top:12pt;font-size:13pt}#paper .ch u{print-color-adjust:exact;-webkit-print-color-adjust:exact;height:12pt}#paper .key p{margin-top:6pt;max-width:none}@page{size:A4;margin:14mm}}</style>
 
+<script src="/buzz.js"></script>
 <script src="texts.js"></script>
 <script>
 {
@@ -182,7 +183,7 @@ $('hop').onclick = () => at($('ask').getBoundingClientRect().top < innerHeight *
 
 $('read').addEventListener('click', async e => {
   const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
-  if (d.o) { const a = S[T.id] ||= T.q.map(() => []); a[n].push(+d.o); save(); ask(); ($('ask').querySelector('[data-next]') || $('ask').querySelector('.opt button:not(:disabled)')).focus({ preventScroll: true }); }
+  if (d.o) { const a = S[T.id] ||= T.q.map(() => []); a[n].push(+d.o); window.Buzz?.(+d.o === T.q[n].a ? 'good' : 'bad'); save(); ask(); ($('ask').querySelector('[data-next]') || $('ask').querySelector('.opt button:not(:disabled)')).focus({ preventScroll: true }); }
   else if ('next' in d) { ++n < T.q.length ? ask() : total(); $('ask').focus({ preventScroll: true }); if (small()) at($('ask')); }
   else if ('show' in d) at($('text').querySelector('mark') || $('text').querySelector('.look'), 'center');
   else if ('again' in d) { delete S[T.id]; save(); n = 0; ask(); at($('text')); }

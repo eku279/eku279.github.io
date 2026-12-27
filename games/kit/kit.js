@@ -74,8 +74,10 @@ const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } cat
 
 /* ---------- sound ---------- */
 let AC = null, master = null, loop = null; const BUF = {}, lastS = {}; let LOUD = {}, LOOP = [0, 0], muted = !!store.get('trio-mute');
+{ const s = document.createElement('script'); s.src = '/buzz.js'; s.onload = () => Buzz.taps(); document.head.append(s); }   // vibration on Android phones
+const FEEL = { right: 'good', wrong: 'bad', slam: 'thud', horn: 'start', bell: 'win', gate: 'soft', knock: 'knock' };
 function audio() { if (!AC) try { AC = new (window.AudioContext || window.webkitAudioContext)(); master = AC.createGain(); master.gain.value = muted ? 0 : 1; master.connect(AC.destination); for (const n of ['music', ...Object.keys(LOUD)]) fetch('audio/' + n + '.mp3').then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => AC.decodeAudioData(b)).then(b => { BUF[n] = b; if (n === 'music' && !loop) { const s = AC.createBufferSource(), g = AC.createGain(); s.buffer = b; s.loop = true; [s.loopStart, s.loopEnd] = LOOP; g.gain.value = 0; g.gain.setTargetAtTime(.34, AC.currentTime, 1.5); s.connect(g); g.connect(master); s.start(0, LOOP[0]); loop = s; } }).catch(() => {}); } catch { AC = null; } if (AC && AC.state !== 'running' && !document.hidden) AC.resume().catch(() => {}); }
-function snd(n, v = 1, rate = 1) { if (muted || !AC || !BUF[n]) return; const t = AC.currentTime; if (t - (lastS[n] || 0) < .06) return; lastS[n] = t; const s = AC.createBufferSource(), g = AC.createGain(); s.buffer = BUF[n]; s.playbackRate.value = rate; g.gain.value = LOUD[n] * v; s.connect(g); g.connect(master); s.start(); }
+function snd(n, v = 1, rate = 1) { window.Buzz?.(FEEL[n]); if (muted || !AC || !BUF[n]) return; const t = AC.currentTime; if (t - (lastS[n] || 0) < .06) return; lastS[n] = t; const s = AC.createBufferSource(), g = AC.createGain(); s.buffer = BUF[n]; s.playbackRate.value = rate; g.gain.value = LOUD[n] * v; s.connect(g); g.connect(master); s.start(); }
 function mute() { muted = !muted; store.set('trio-mute', muted ? 1 : null); audio(); if (master) master.gain.value = muted ? 0 : 1; }
 document.addEventListener('visibilitychange', () => { if (AC) document.hidden ? AC.suspend() : AC.resume().catch(() => {}); });
 addEventListener('pointerdown', audio); addEventListener('keydown', audio);

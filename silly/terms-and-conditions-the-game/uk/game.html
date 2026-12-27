@@ -128,6 +128,7 @@ figcaption{font:italic 14px/1.5 "Lora",Georgia,serif;color:var(--soft);max-width
 <main id="app"></main>
 <div id="modal"></div>
 
+<script src="/buzz.js"></script>
 <script>
 {
 /* ---------- The pool. h: heading, v: clause and its two amendments, q: question,
@@ -445,6 +446,7 @@ const hot=window.claude?.hot;
 hot?.snapshot?.(()=>S);
 if(hot?.ready)hot.ready(boot);else boot(hot?.data);
 window.__tc={get S(){return S},POOL,by};
+window.Buzz?.taps();window.Buzz?.on(snd,{stamp:'thud',right:'good',wrong:'bad',end:'win'});
 }
 </script>
 </body>

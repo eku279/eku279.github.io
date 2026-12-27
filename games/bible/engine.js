@@ -27,6 +27,8 @@ const body = x => x && x.q ? verse(x) : tr(x);
 
 /* ---------- sound ---------- */
 let AC = null; const SND = {};
+{ const s = document.createElement('script'); s.src = '/buzz.js'; s.onload = () => Buzz.taps(() => !G?.quiet); document.head.append(s); }   // vibration on Android phones
+const FEEL = { pick: 'pick', block: 'block', hurt: 'hurt', knock: 'knock', gate: 'soft', bell: 'win', fall: 'thud', hit: 'hit' };
 /* What the player wants to hear; the word games use the same setting. */
 const hear = { m: true, s: true }; try { Object.assign(hear, JSON.parse(localStorage.getItem('game-sound') || '{}')); } catch {}
 const silent = () => !hear.m && !hear.s, keepHear = () => { try { localStorage.setItem('game-sound', JSON.stringify(hear)); } catch {} };
@@ -35,7 +37,7 @@ function audio() {
   if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); for (const n in VOL) fetch((SET.audio || 'audio/') + n + '.mp3').then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => AC.decodeAudioData(b)).then(b => { SND[n] = b; }).catch(() => {}); } catch { return; } if (G) music(G.id); }
   if (AC.state !== 'running' && !document.hidden) AC.resume().catch(() => {});
 }
-function snd(n, v = 1, rate = 1) { if (!hear.s || !AC || !SND[n]) return; const s = AC.createBufferSource(), g = AC.createGain(); s.buffer = SND[n]; s.playbackRate.value = rate; g.gain.value = VOL[n] * v; s.connect(g); g.connect(AC.destination); s.start(); }
+function snd(n, v = 1, rate = 1) { if (!G?.quiet) window.Buzz?.(FEEL[n]); if (!hear.s || !AC || !SND[n]) return; const s = AC.createBufferSource(), g = AC.createGain(); s.buffer = SND[n]; s.playbackRate.value = rate; g.gain.value = VOL[n] * v; s.connect(g); g.connect(AC.destination); s.start(); }
 /* One tune for each game, audio/music-<id>.mp3, repeated between these two seconds. Only the last one is kept in memory. */
 const TUNE = { fold: [.5, 109.20587], stand: [.5, 103.37803], gaza: [.5, 119.77272], body: [.5, 93.96152], come: [.5, 118.55404] };
 let playing = null, tune = null, loading = null, wantTune = null;

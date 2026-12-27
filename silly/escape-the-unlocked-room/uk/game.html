@@ -167,6 +167,7 @@ ol.ends{margin:0;padding:0;list-style:none;display:grid;gap:2px}
 </section>
 </main>
 <dialog id="dlg" aria-labelledby="dt"><div class="sheet" id="sheet"></div></dialog>
+<script src="/buzz.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i),show=(i,on=true)=>{const e=$(i);on?e.removeAttribute('hidden'):e.setAttribute('hidden','')};
@@ -355,6 +356,7 @@ const boot=d=>{badge();snd();place(...POS[0]);draw();if(d&&d.S&&d.S.on&&d.S.mode
 const hot=window.claude&&window.claude.hot;
 if(hot&&hot.snapshot)hot.snapshot(()=>({S}));
 if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
+window.Buzz?.taps();window.Buzz?.on(sfx,{thud:'thud',no:'bad',boss:'hurt',key:'pick',win:'win'});
 }
 </script>
 </body>

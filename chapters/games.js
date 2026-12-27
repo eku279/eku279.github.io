@@ -53,8 +53,9 @@ const lampArt = on => `<svg viewBox="0 0 48 64" width="48" height="64" aria-hidd
 
 /* ---------- one soft sound at the end, only if the reader keeps game sounds on ---------- */
 let AC, chimeAt;
+let felt; const feel = () => { if (felt) return; felt = document.createElement('script'); felt.src = '/buzz.js'; document.head.append(felt); };   // vibration on Android phones, only once a game is opened
 const warm = () => { try { AC ||= new AudioContext(); if (AC.state !== 'running') AC.resume().catch(() => {}); chimeAt ||= fetch(ROOT + 'games/audio/right.mp3').then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => AC.decodeAudioData(b)).catch(() => null); } catch {} };
-const chime = quiet => { if (quiet) return; try { if (JSON.parse(localStorage.getItem('game-sound') || '{}').s === false) return; } catch {} chimeAt?.then(b => { if (!b || !AC) return; const s = AC.createBufferSource(), g = AC.createGain(); s.buffer = b; g.gain.value = .22; s.connect(g).connect(AC.destination); s.start(); }); };
+const chime = quiet => { if (quiet) return; window.Buzz?.('good'); try { if (JSON.parse(localStorage.getItem('game-sound') || '{}').s === false) return; } catch {} chimeAt?.then(b => { if (!b || !AC) return; const s = AC.createBufferSource(), g = AC.createGain(); s.buffer = b; g.gain.value = .22; s.connect(g).connect(AC.destination); s.start(); }); };
 const quietOf = (B, c) => NONE.includes(B.id) || (HARD[B.id] || []).includes(c.c) || QUIET.test([c.en.title, c.en.story, c.en.main].join(' '));
 
 /* ---------- the window the games open in ---------- */
@@ -96,7 +97,7 @@ const btn = (text, fn, go) => el('button', { type: 'button', textContent: text, 
 const note = text => el('p', { className: 'say', textContent: text, role: 'status' });
 
 async function open(book, chapter, game, after) {
-  shell(); warm(); back = document.activeElement; box.after_ = after; box.x.textContent = t().close; title(t()[game], '');
+  shell(); warm(); feel(); back = document.activeElement; box.after_ = after; box.x.textContent = t().close; title(t()[game], '');
   screen(el('p', { textContent: t().wait })); if (!box.open) box.showModal();
   try { const B = await get(book); if (!box.open) return; if (game === 'order') order(B); else if (game === 'which') which(B); else { const c = B.ch.find(c => c.c === +chapter); if (!c) throw 0; (game === 'fade' ? fade : build)(B, c, 0); } }
   catch { screen(el('p', { textContent: t().fail }), acts(btn(t().again, () => open(book, chapter, game, after), true))); }

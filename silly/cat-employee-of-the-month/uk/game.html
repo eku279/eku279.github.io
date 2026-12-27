@@ -86,6 +86,7 @@ h2{margin:0 0 5px;font-size:22px;line-height:1.12;font-weight:800;text-wrap:bala
    <button id="go">Стати до роботи</button><button id="other" hidden>Почати знову зі стажера</button>
   </div></div></section>
 </div>
+<script src="/buzz.js"></script>
 <script>
 {
 /* ---------- words ---------- */
@@ -522,6 +523,7 @@ async function titleLoop(){while(mode==='title'){await wait(1500);if(mode!=='tit
 try{document.fonts?.ready.then(()=>draw())}catch(e){}
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({G:mode==='end'||mode==='title'?null:G}));
 hot?.ready?hot.ready(open):open(hot?.data??{});
+window.Buzz?.taps();window.Buzz?.on(SND,{land:'hit',crash:'big',boing:'soft',squash:'thud',purr:'soft',stamp:'thud',end:'win'});
 }
 </script>
 </body>
