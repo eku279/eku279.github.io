@@ -17,7 +17,7 @@ const FIND = ['Уроки, запитання, слова й відео про �
 const TOPIC = ['39 тем: що прочитати в Біблії, уроки, запитання, слова й відео', '39 topics: what to read in the Bible, lessons, questions, words and videos'];
 const SECTIONS = ['Для кожного уривка Біблії: вірші, головна думка, запитання й молитва', 'For each passage of the Bible: verses, the main point, questions and a prayer'];
 const WALK = ['Дев’ять коротких ігор за уривками Біблії', 'Nine short games on Bible passages'];
-const LEVEL = ['Перевір свою англійську чи китайську приблизно за 5 хвилин', 'Check your English or Chinese in about 5 minutes'];
+const LEVEL = ['Перевір свою англійську чи китайську приблизно за 10 хвилин', 'Check your English or Chinese in about 10 minutes', '大约 10 分钟，测测你的英语或中文水平'];
 const WATER = ['Де в Одесі набрати безоплатну воду і скільки тримати вдома', 'Where to get free water in Odesa, and how much to keep at home'];
 const HOMESCHOOL = ['Готові уроки з відповідями для дітей 3–18 років', 'Ready lessons with answers for ages 3 to 18'];
 const PILGRIM = ['Гра за книгою Джона Буньяна: дванадцять етапів від міста Загибелі до Небесного Міста', 'A game from John Bunyan’s book: twelve stages from the City of Destruction to the Celestial City'];
@@ -54,7 +54,7 @@ const NAME = {
   interpreter: ['/interpreter/', 'Помічник перекладача проповіді', 'Sermon interpreter’s helper', '讲道翻译助手'],
   english: ['/english/', 'Англійська з нуля', 'English from zero'],
   chinese: ['/chinese/', 'Китайська з нуля', 'Chinese from zero'],
-  level: ['/level/', 'Який у мене рівень?', 'What’s my level?'],
+  level: ['/level/', 'Який у мене рівень?', 'What’s my level?', '我是什么水平？'],
   games: ['/games/', 'Усі ігри', 'All games'],
   walk: ['/games/bible/', 'Пройди уривок: ігри', 'Walk the passage: games'],
   ark: ['/games/two-by-two/', 'По двоє: гра про Ноя', 'Two by Two: a game about Noah'],

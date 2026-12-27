@@ -277,7 +277,7 @@ d: Chair | Mr. Koval insists that he was never told. | Пан Коваль за�
 d: Member | Then I suggest that he check his spam folder. | Тоді пропоную йому перевірити спам.
 d: Chair | Be that as it may, we need his vote. | Хай там як, нам потрібен його голос.
 d: Member | Come what may, I’ll drive to his house and get him. | Хоч би що сталося, я поїду до нього й привезу.
-mc: The judge ordered that he ___ released. | be* | is | was being
+mc: The judge ordered that he ___ released. | be* | being | to be
 mc: I recommend that she ___ a lawyer. | see* | sees | saw
 mc: It is crucial that the door ___ open. | not be left* | isn’t left be | doesn’t left
 mc: She insists that she ___ him yesterday. (факт) | saw* | see | sees
@@ -746,7 +746,7 @@ d: Teacher | Welcome to collocations. | Вітаю у світі сполуче�
 mc: We had ___ rain all night. | heavy* | strong | big
 mc: It’s ___ unlikely that they’ll come. | highly* | strongly | deeply much
 mc: They finally ___ an agreement. | reached* | arrived | made up
-mc: She was ___ disappointed. | bitterly* | highly | heavily
+mc: She was ___ disappointed. | bitterly* | strongly | heavily
 mc: Don’t wake him. He’s ___ asleep. | fast* | quick | strong
 gap: Please ___ in mind that shops close early. | bear / keep
 gap: We need to ___ a decision by Friday. (дійти) | reach / make / come to

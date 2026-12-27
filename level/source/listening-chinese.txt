@@ -1,0 +1,50 @@
+# Listening clips of the Chinese check. No characters in the questions or answers, so people who don't read them can take part.
+# "@ level". Then: id | voice f or m | what is said | question en ~ uk | right answer en ~ uk | three wrong answers en ~ uk
+# "p" ids are the pinyin and tone questions: the answers are pinyin, the same in every language.
+@ a0
+a0-p1|f|妈妈|Which word do you hear? ~ Яке слово ти чуєш?|māma|máma|mǎma|màma
+a0-p2|m|老师|Which word do you hear? ~ Яке слово ти чуєш?|lǎoshī|láoshī|lǎoshì|lāoshí
+a0-p3|f|名字|Which word do you hear? ~ Яке слово ти чуєш?|míngzi|mìngzi|mǐngzi|mínzi
+a0-1|f|我是老师，你呢？|What is her job? ~ Хто вона за професією?|teacher ~ учителька|student ~ студентка|doctor ~ лікарка|driver ~ водійка
+a0-2|m|谢谢你！|What is he saying? ~ Що він каже?|Thank you! ~ Дякую!|Goodbye! ~ До побачення!|Hello! ~ Привіт!|Sorry! ~ Вибач!
+a0-3|f|我不忙。|What is she saying? ~ Що вона каже?|I'm not busy. ~ Я не зайнята.|I'm very busy. ~ Я дуже зайнята.|Are you busy? ~ Ти зайнятий?|I'm not Chinese. ~ Я не китаянка.
+a0-4|m|五、八、九。|Which numbers do you hear? ~ Які числа ти чуєш?|5, 8, 9|5, 6, 9|3, 8, 9|5, 8, 6
+a0-5|f|这是什么？|What is she asking? ~ Про що вона питає?|What is this? ~ Що це?|Who is this? ~ Хто це?|Where is it? ~ Де це?|How much is it? ~ Скільки коштує?
+@ a1
+a1-p1|m|北京|Which word do you hear? ~ Яке слово ти чуєш?|Běijīng|Bēijīng|Běijǐng|Péijīng
+a1-p2|f|吃饭|Which word do you hear? ~ Яке слово ти чуєш?|chīfàn|cīfàn|chīfān|qīfàn
+a1-1|m|我家有四口人，爸爸、妈妈、姐姐和我。|How many people are in his family? ~ Скільки людей у його родині?|4|3|5|6
+a1-2|f|现在八点，我九点上班。|When does she start work? ~ О котрій вона починає працювати?|9:00|8:00|8:30|10:00
+a1-3|m|我想买这件衣服，多少钱？|What does he want to buy? ~ Що він хоче купити?|clothes ~ одяг|a book ~ книжку|fruit ~ фрукти|a ticket ~ квиток
+a1-4|f|今天很冷，我不想去公园。|Why doesn't she want to go to the park? ~ Чому вона не хоче йти в парк?|It's cold. ~ Холодно.|It's raining. ~ Іде дощ.|She's busy. ~ Вона зайнята.|It's far. ~ Далеко.
+a1-5|m|我昨天坐火车去北京了。|How did he get to Beijing? ~ Як він дістався до Пекіна?|by train ~ потягом|by plane ~ літаком|by bus ~ автобусом|by car ~ машиною
+@ a2
+a2-1|m|我比弟弟高，可是弟弟跑得比我快。|Who runs faster? ~ Хто бігає швидше?|his younger brother ~ його молодший брат|he does ~ він сам|both the same ~ обидва однаково|his older brother ~ його старший брат
+a2-2|f|从我家到学校，走路要二十分钟，骑车只要八分钟。|How long does it take by bike? ~ Скільки часу їхати велосипедом?|8 min ~ 8 хв|20 min ~ 20 хв|18 min ~ 18 хв|28 min ~ 28 хв
+a2-3|m|别等我了，我还没做完作业，你们先吃吧。|Why isn't he eating yet? ~ Чому він ще не їсть?|He hasn't finished his homework. ~ Він не доробив домашнє завдання.|He isn't hungry. ~ Він не голодний.|He is waiting for his friends. ~ Він чекає на друзів.|He has already eaten. ~ Він уже поїв.
+a2-4|m|我的手机被妹妹弄坏了，明天得去买一个新的。|What happened? ~ Що сталося?|His sister broke his phone. ~ Сестра зламала його телефон.|He lost his phone. ~ Він загубив телефон.|He broke his sister's phone. ~ Він зламав сестрин телефон.|His sister bought a new phone. ~ Сестра купила новий телефон.
+a2-5|f|因为下雨，我们没去爬山，在家看了一部电影。|What did they do? ~ Що вони робили?|watched a movie at home ~ дивилися фільм удома|climbed a mountain ~ ходили в гори|went to the cinema ~ ходили в кіно|walked in the rain ~ гуляли під дощем
+@ b1
+b1-1|f|这家饭馆的菜虽然有点儿贵，但是味道好极了，我下次还会来。|What does she think of the restaurant? ~ Що вона думає про ресторан?|expensive, but she'll come back ~ дорого, але вона ще прийде|cheap and tasty ~ дешево й смачно|tasty, but she won't come back ~ смачно, але вона більше не прийде|expensive and not tasty ~ дорого й несмачно
+b1-2|m|飞机晚点了两个小时，所以我到酒店的时候，餐厅已经关门了。|What happened? ~ Що сталося?|The restaurant had already closed. ~ Ресторан уже зачинився.|He missed his plane. ~ Він не встиг на літак.|The hotel had no free rooms. ~ У готелі не було вільних номерів.|He waited two hours for dinner. ~ Він дві години чекав на вечерю.
+b1-3|f|幸亏你提醒我，要不我就忘了今天是妈妈的生日。|What is true? ~ Що правда?|Someone reminded her of the birthday. ~ Їй нагадали про день народження.|She forgot the birthday. ~ Вона забула про день народження.|She reminded her mother. ~ Вона нагадала мамі.|Today is her own birthday. ~ Сьогодні її власний день народження.
+b1-4|m|我本来打算学法律，后来发现自己更喜欢音乐，就换了专业。|What does he study now? ~ Що він вивчає тепер?|music ~ музику|law ~ право|languages ~ мови|economics ~ економіку
+b1-5|f|你最好早点儿出发，这个时间路上堵车堵得很厉害。|What is her advice? ~ Що вона радить?|leave early ~ виїхати раніше|leave later ~ виїхати пізніше|take the metro ~ поїхати на метро|stay at home ~ залишитися вдома
+@ b2
+b2-1|m|这部电影宣传得那么好，结果看完以后我挺失望的。|What does he think of the movie? ~ Що він думає про фільм?|worse than the ads promised ~ гірший, ніж обіцяла реклама|better than he expected ~ кращий, ніж він сподівався|just as good as the ads ~ такий самий, як у рекламі|He hasn't seen it yet. ~ Він його ще не бачив.
+b2-2|f|他嘴上说没关系，其实心里很在意。|How does he really feel? ~ Що він відчуває насправді?|It bothers him. ~ Його це зачепило.|He doesn't care. ~ Йому байдуже.|He is happy about it. ~ Він цьому радий.|He finds it funny. ~ Йому смішно.
+b2-3|m|与其抱怨工作太多，不如想想怎么提高效率。|What does he suggest? ~ Що він пропонує?|working more efficiently ~ працювати ефективніше|talking to the boss ~ поговорити з керівником|changing jobs ~ змінити роботу|working longer hours ~ працювати довше
+b2-4|f|房子我看了，别的都满意，就是离公司远了点儿，我得再考虑考虑。|What doesn't she like about the apartment? ~ Що їй не подобається у квартирі?|the distance to work ~ відстань до роботи|the price ~ ціна|the size ~ розмір|the neighbors ~ сусіди
+b2-5|m|这次比赛我们虽然输了，但是发现了不少问题，也算是一种收获。|How does he see the match? ~ Як він ставиться до матчу?|They lost, but learned from it. ~ Вони програли, але чогось навчилися.|They won, but played badly. ~ Вони виграли, але грали погано.|It was a waste of time. ~ Це була марна трата часу.|The result was unfair. ~ Результат був несправедливий.
+@ c1
+c1-1|f|老王这个人，刀子嘴，豆腐心，你别往心里去。|What is Lao Wang like? ~ Який Лао Ван?|harsh in words, kind at heart ~ різкий на словах, добрий у душі|polite, but cunning ~ ввічливий, але хитрий|quiet and shy ~ тихий і сором'язливий|cheerful, but lazy ~ веселий, але ледачий
+c1-2|m|价格倒是不贵，不过一分钱一分货，用不了多久你就知道了。|What is he hinting at? ~ На що він натякає?|The quality is poor. ~ Якість погана.|It's a great bargain. ~ Це дуже вигідна покупка.|The price will go up soon. ~ Ціна скоро зросте.|The seller made a mistake. ~ Продавець помилився.
+c1-3|f|他能有今天的成绩，靠的可不是运气，而是多年如一日的坚持。|What brought him success? ~ Що принесло йому успіх?|years of persistence ~ багаторічна наполегливість|good luck ~ удача|natural talent ~ природний талант|help from friends ~ допомога друзів
+c1-4|m|会上大家七嘴八舌，说了半天也没说出个所以然来。|How did the meeting go? ~ Як минули збори?|Much talk, no clear result. ~ Багато розмов без чіткого результату.|Everyone agreed quickly. ~ Усі швидко погодилися.|Nobody wanted to speak. ~ Ніхто не хотів говорити.|One person talked all the time. ~ Весь час говорила одна людина.
+c1-5|f|这个方案乍一看挺完美，可是一落实到细节，漏洞就出来了。|What does she say about the plan? ~ Що вона каже про план?|The details have flaws. ~ У деталях є вади.|It is perfect in every way. ~ Він бездоганний у всьому.|It was rejected at first glance. ~ Його відхилили з першого погляду.|It is too long to read. ~ Він задовгий, щоб його читати.
+@ c2
+c2-1|m|他这番话听起来是在夸我，实际上话里有话。|What does he think about the words? ~ Що він думає про ці слова?|They had a hidden meaning. ~ У них був прихований зміст.|They were sincere praise. ~ Це була щира похвала.|They were an open insult. ~ Це була відверта образа.|They made no sense. ~ Вони не мали сенсу.
+c2-2|f|你这不是班门弄斧吗？人家可是研究了一辈子书法的。|What is she saying to the listener? ~ Що вона каже співрозмовникові?|You are showing off in front of an expert. ~ Ти хизуєшся перед знавцем.|You should study calligraphy. ~ Тобі варто вчитися каліграфії.|You are too modest. ~ Ти занадто скромний.|You broke someone's tools. ~ Ти зламав чужі інструменти.
+c2-3|m|两家公司明争暗斗了这么多年，没想到最后竟然握手言和了。|How did it end? ~ Чим усе скінчилося?|The companies made peace. ~ Компанії помирилися.|One company went bankrupt. ~ Одна компанія збанкрутувала.|They took the case to court. ~ Вони звернулися до суду.|They are still rivals. ~ Вони й досі суперники.
+c2-4|f|事情已经到了这个地步，再追究谁对谁错，也无济于事了。|What does she think? ~ Що вона думає?|Looking for someone to blame won't help now. ~ Шукати винного вже немає сенсу.|The guilty person must be found. ~ Винного треба знайти.|It can still be put right. ~ Це ще можна виправити.|Everyone did the right thing. ~ Усі вчинили правильно.
+c2-5|m|他的文章看似平淡无奇，细细品味，却别有一番滋味。|What does he say about the articles? ~ Що він каже про статті?|They look plain, but reward careful reading. ~ На вигляд прості, але їх варто читати вдумливо.|They are boring from start to finish. ~ Вони нудні від початку до кінця.|They sound clever, but say little. ~ Звучать розумно, але кажуть мало.|They are mostly about food. ~ Вони здебільшого про їжу.

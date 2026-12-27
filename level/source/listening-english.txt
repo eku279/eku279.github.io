@@ -1,0 +1,44 @@
+# Listening clips of the English check. After changing a line, run tools/level_voices.py (makes the recording) and tools/level.py.
+# "@ level". Then: id | voice f or m | what is said | question en ~ uk ~ zh (one language from B1 up) | right answer | three wrong answers
+@ a0
+a0-1|f|Hello! My name is Anna. I'm from Poland.|Where is Anna from? ~ Звідки Анна? ~ Anna 是哪国人？|Poland|Spain|Ukraine|Italy
+a0-2|m|My number is five, seven, two, nine.|Which number do you hear? ~ Який номер ти чуєш? ~ 你听到的是哪个号码？|5729|5279|5792|9725
+a0-3|f|It's thirteen euros, please.|How much is it? ~ Скільки це коштує? ~ 多少钱？|13 €|30 €|3 €|33 €
+a0-4|m|This is my sister. She's a doctor.|Who is a doctor? ~ Хто лікар? ~ 谁是医生？|his sister|his brother|his mother|his friend
+a0-5|m|Can I have a coffee and some water, please?|What does he want? ~ Що він хоче? ~ 他要什么？|coffee and water|tea and water|coffee and cake|tea and milk
+@ a1
+a1-1|f|The store opens at nine, but on Sunday it opens at half past ten.|When does the store open on Sunday? ~ О котрій магазин відчиняється в неділю? ~ 商店星期天几点开门？|10:30|9:00|9:30|10:00
+a1-2|m|Go straight, then turn left at the bank. The station is next to the park.|Where is the station? ~ Де станція? ~ 车站在哪里？|next to the park|next to the bank|behind the bank|in the park
+a1-3|f|I usually walk to work, but today I'm taking the bus because it's raining.|How is she going to work today? ~ Як вона сьогодні їде на роботу? ~ 她今天怎么去上班？|by bus|on foot|by car|by train
+a1-4|m|We went to the beach on Saturday. It was cold, so we didn't swim.|What is true? ~ Що правда? ~ 哪一项是对的？|They didn't swim.|They stayed at home.|They went on Sunday.|It was a hot day.
+a1-5|m|I'd like the chicken soup, please. No, sorry, the fish.|What does he order in the end? ~ Що він зрештою замовляє? ~ 他最后点了什么？|the fish|the chicken soup|the fish and the soup|a salad
+@ a2
+a2-1|m|Hi, it's Mark. I'm going to be about twenty minutes late. Please start dinner without me.|What does Mark ask them to do? ~ Про що просить Марк? ~ Mark 请他们做什么？|start dinner|wait for him|call him back|come twenty minutes later
+a2-2|f|I've never been to Paris, but my brother has been there twice.|Who has been to Paris? ~ Хто був у Парижі? ~ 谁去过巴黎？|her brother|the woman|both of them|nobody
+a2-3|f|You don't have to bring any food, but bring something warm to wear. It gets cold in the evening.|What should you bring? ~ Що треба взяти із собою? ~ 应该带什么？|warm clothes|some food|a hot drink|nothing
+a2-4|f|I used to live downtown, but it was too noisy, so I moved to a small town by the river.|Why did she move? ~ Чому вона переїхала? ~ 她为什么搬家？|There was too much noise.|The rent was too high.|She found a new job.|She wanted a bigger home.
+a2-5|m|The train to Boston is late. It will now leave at six fifteen from platform four, not platform two.|When and where does the train leave? ~ Коли й звідки вирушає потяг? ~ 火车几点、从哪个站台开？|6:15, platform 4|6:15, platform 2|6:50, platform 4|6:50, platform 2
+@ b1
+b1-1|m|I was going to study medicine, but after a summer job in a hospital, I realized it wasn't for me. Now I'm training to be a teacher.|What is he doing now?|learning to teach|studying medicine|working in a hospital|looking for a summer job
+b1-2|f|We got to the museum and found out it's closed on Mondays. We were disappointed, but there was a great café nearby, so the day wasn't wasted.|How was their day?|It turned out all right.|It was completely wasted.|The museum was excellent.|The café was disappointing.
+b1-3|f|Your order was supposed to arrive on Thursday, but because of the storm, it won't be delivered until Monday. We won't charge you for shipping.|What will the customer get?|free delivery|a full refund|the order on Thursday|a discount on the next order
+b1-4|f|Could you send me the report by Wednesday instead of Friday? My boss wants to see it before the meeting.|She wants the report ___.|earlier than planned|later than planned|after the meeting|on Friday, as planned
+b1-5|m|I don't mind cooking. It's cleaning up afterwards that I can't stand.|What does he hate?|washing the dishes|making dinner|eating alone|shopping for food
+@ b2
+b2-1|f|The movie got terrible reviews, so I went in expecting the worst. Honestly, I don't know what the critics were watching.|She thinks the movie was ___.|better than the critics said|just as bad as the critics said|even worse than she expected|too difficult to understand
+b2-2|m|She must have left her keys at the office, because she was still looking for them when I drove off.|What do we learn?|The keys are probably at the office.|She found her keys in the car.|He drove off with her keys.|She lost her keys on the way to work.
+b2-3|m|I'm not saying the plan won't work. I'm just saying we should have asked the people who will actually have to use it.|What is his criticism?|Nobody asked the users.|The plan is sure to fail.|The plan costs too much.|The users disliked the plan.
+b2-4|f|Prices rose by nearly ten percent in the spring, but they've leveled off since then, and most experts expect them to stay that way.|What are prices doing now?|staying about the same|still rising quickly|falling slowly|going up and down every month
+b2-5|m|You'd better get that tooth looked at before it gets any worse. I put mine off for months and ended up paying twice as much.|What is his advice?|See a dentist soon.|Wait and see if it hurts.|Find a cheaper dentist.|Never pay in advance.
+@ c1
+c1-1|f|Far be it from me to tell you how to run your department, but three resignations in a month would set off alarm bells for me.|What is she doing?|giving a polite warning|announcing her resignation|apologizing for a mistake|praising a good manager
+c1-2|m|It's not so much that the book is badly written. It's that it keeps promising an idea that never quite arrives.|What is his main criticism?|It never makes its point.|The style is clumsy.|It is far too short.|It contains too many ideas.
+c1-3|f|Granted, the new road has cut traffic in the center, but at what cost? Three streets of small shops have all but disappeared.|What has happened to the shops?|Almost all of them are gone.|Only three of them have closed.|They have moved to the new road.|They have more customers now.
+c1-4|m|I could have sworn I'd locked the door, but there it was, wide open, with the cat looking very pleased with itself.|What does he mean?|He was sure the door was locked.|He had promised to lock the door.|He saw someone open the door.|He couldn't find the key.
+c1-5|f|The committee stopped short of calling for her dismissal, though it made no secret of its disappointment.|What did the committee do?|It criticized her but didn't ask for her to go.|It demanded that she be fired at once.|It kept its opinion of her private.|It defended her against her critics.
+@ c2
+c2-1|f|He's nothing if not consistent. He's been wrong about every election since the nineties, and he's never let that dampen his confidence.|What is her tone?|ironic|admiring|apologetic|anxious
+c2-2|m|If the minister's statement was meant to pour oil on troubled waters, somebody must have handed her the wrong can.|What did the statement do?|It made the quarrel worse.|It calmed everyone down.|It explained an oil spill.|It went completely unnoticed.
+c2-3|f|I wouldn't go so far as to say he lied. Let's just say he was economical with the truth.|What does she suggest?|He left things out on purpose.|He told the whole truth.|He knew nothing about it.|He is careful with money.
+c2-4|m|The proposal has been sent to yet another committee, which, as we all know, is where good ideas go to die quietly.|What does he expect?|Nothing will come of the proposal.|The committee will improve the proposal.|The proposal will soon be approved.|The committee will be closed down.
+c2-5|f|Her apology was a masterpiece of its kind: eight sentences, four regrets, and not one admission that she had actually done anything.|What was wrong with the apology?|She never admitted any fault.|She talked for much too long.|She blamed somebody else.|She refused to express regret.

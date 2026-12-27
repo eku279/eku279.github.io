@@ -1,192 +1,434 @@
-{"english": [
+{
+"english": {
+"pick": [
 [
-{"q": ["I ___ from Ukraine.", "I ___ from Ukraine."], "o": ["am", "are", "is"]},
-{"q": ["It’s ___ egg.", "It’s ___ egg."], "o": ["an", "a", "–"]},
-{"q": ["– Is it a key? – No, it ___.", "– Is it a key? – No, it ___."], "o": ["isn’t", "is", "not"]},
-{"q": ["Книжки поруч: ___ are my books.", "The books are right here: ___ are my books."], "o": ["These", "This", "That"]},
-{"q": ["My parents ___ from Odesa.", "My parents ___ from Odesa."], "o": ["are", "is", "am"]},
-{"q": ["– ___ is she? – She’s my sister.", "– ___ is she? – She’s my sister."], "o": ["Who", "What", "Where"]},
-{"q": ["My brother is ten. ___ is a student.", "My brother is ten. ___ is a student."], "o": ["He", "She", "It"]},
-{"q": ["The flag of Ukraine is blue and ___.", "The flag of Ukraine is blue and ___."], "o": ["yellow", "red", "white"]},
-{"q": ["Ти йдеш спати. Що ти скажеш?", "You are going to bed. What do you say?"], "o": ["Good night", "Good evening", "Hello"], "t": ["Good night кажуть, коли прощаються на ніч.", "We say “Good night” when we part for the night."]},
-{"q": ["Хочеш звернутися до незнайомої людини:", "You want to speak to a stranger. You say:"], "o": ["Excuse me!", "Please!", "Here you are!"]}
+{"q": "I ___ from Ukraine.", "o": ["am", "are", "is"], "l": "a0-04", "n": ["Я є, ти є", "I am, you are"]},
+{"q": "It’s ___ egg.", "o": ["an", "a", "–"], "l": "a0-06", "n": ["Що це? Артикль a / an", "What’s this? A or an"]},
+{"q": "– Is it a key? – No, it ___.", "o": ["isn’t", "is", "not"], "l": "a0-06", "n": ["Що це? Артикль a / an", "What’s this? A or an"]},
+{"q": ["Книжки поруч: ___ are my books.", "The books are right here: ___ are my books.", "书就在这儿：___ are my books."], "o": ["These", "This", "That"], "l": "a0-07", "n": ["Цей, той і множина", "This, that and plurals"]},
+{"q": "My parents ___ from Odesa.", "o": ["are", "is", "am"], "l": "a0-08", "n": ["Він, вона, вони: моя сім’я", "He, she, it, they: my family"]},
+{"q": "– ___ is she? – She’s my sister.", "o": ["Who", "What", "Where"], "l": "a0-08", "n": ["Він, вона, вони: моя сім’я", "He, she, it, they: my family"]},
+{"q": "My brother is ten. ___ is a student.", "o": ["He", "She", "It"], "l": "a0-08", "n": ["Він, вона, вони: моя сім’я", "He, she, it, they: my family"]},
+{"q": "The flag of Ukraine is blue and ___.", "o": ["yellow", "red", "white"], "l": "a0-09", "n": ["Кольори та ознаки", "Colors and adjectives"]},
+{"q": ["Ти йдеш спати. Що ти скажеш?", "You are going to bed. What do you say?", "你要去睡觉了，你说什么？"], "o": ["Good night", "Good evening", "Hello"], "t": ["Good night кажуть, коли прощаються на ніч.", "We say “Good night” when we part for the night.", "晚上睡觉前告别时说 Good night。"], "l": "a0-03", "n": ["Привіт!", "Hello!"]},
+{"q": ["Хочеш звернутися до незнайомої людини:", "You want to speak to a stranger. You say:", "你想跟一个陌生人说话，先说："], "o": ["Excuse me!", "Please!", "Here you are!"], "l": "a0-10", "n": ["У магазині: скільки коштує?", "In a shop: how much?"]}
 ],
 [
-{"q": ["My father ___ in an office.", "My father ___ in an office."], "o": ["works", "work", "is work"]},
-{"q": ["___ your sister speak English?", "___ your sister speak English?"], "o": ["Does", "Do", "Is"]},
-{"q": ["We don’t have ___ sugar.", "We don’t have ___ sugar."], "o": ["any", "some", "a"]},
-{"q": ["Look! It ___.", "Look! It ___."], "o": ["is snowing", "snow", "snowing"]},
-{"q": ["We ___ at school yesterday.", "We ___ at school yesterday."], "o": ["were", "was", "are"]},
-{"q": ["This car is ___ than that one.", "This car is ___ than that one."], "o": ["faster", "more fast", "fastest"]},
-{"q": ["___ a hospital in our town.", "___ a hospital in our town."], "o": ["There is", "There are", "It is"]},
-{"q": ["She enjoys ___.", "She enjoys ___."], "o": ["singing", "sing", "to singing"]},
-{"q": ["I ___ go to work yesterday.", "I ___ go to work yesterday."], "o": ["didn’t", "wasn’t", "don’t"]},
-{"q": ["She ___ work on Saturday.", "She ___ work on Saturday."], "o": ["has to", "have to", "must to"]},
-{"q": ["What ___ they going to do?", "What ___ they going to do?"], "o": ["are", "do", "is"]}
+{"q": "My father ___ in an office.", "o": ["works", "work", "is work"], "l": "a1-05", "n": ["Present Simple: я працюю, вона працює", "Present Simple: I work, she works"]},
+{"q": "___ your sister speak English?", "o": ["Does", "Do", "Is"], "l": "a1-06", "n": ["Запитання й заперечення", "Do you…? I don’t…"]},
+{"q": "We don’t have ___ sugar.", "o": ["any", "some", "a"], "l": "a1-13", "n": ["Some та any: їжа", "Some and any: food"]},
+{"q": "Look! It ___.", "o": ["is snowing", "snow", "snowing"], "l": "a1-18", "n": ["Present Continuous: просто зараз", "Present Continuous: right now"]},
+{"q": "We ___ at school yesterday.", "o": ["were", "was", "are"], "l": "a1-21", "n": ["Був, була, були", "Was and were"]},
+{"q": "This car is ___ than that one.", "o": ["faster", "more fast", "fastest"], "l": "a1-25", "n": ["Більший, кращий, дорожчий", "Bigger, better, more expensive"]},
+{"q": "___ a hospital in our town.", "o": ["There is", "There are", "It is"], "l": "a1-09", "n": ["Є, немає", "There is, there are"]},
+{"q": "She enjoys ___.", "o": ["singing", "sing", "to singing"], "l": "a1-16", "n": ["Я люблю читати. Вона допомагає мені", "I like reading. She helps me"]},
+{"q": "I ___ go to work yesterday.", "o": ["didn’t", "wasn’t", "don’t"], "l": "a1-23", "n": ["Went, saw, did: неправильні дієслова", "Went, saw, did: irregular verbs"]},
+{"q": "She ___ work on Saturday.", "o": ["has to", "have to", "must to"], "l": "a1-20", "n": ["Мушу, треба, не треба", "I have to, I must"]},
+{"q": "What ___ they going to do?", "o": ["are", "do", "is"], "l": "a1-24", "n": ["Going to: мої плани", "Going to: my plans"]}
 ],
 [
-{"q": ["At six o’clock we ___ dinner.", "At six o’clock we ___ dinner."], "o": ["were having", "was having", "were have"]},
-{"q": ["Have you ever ___ a horse?", "Have you ever ___ a horse?"], "o": ["ridden", "rode", "ride"]},
-{"q": ["We’ve been friends ___ 2010.", "We’ve been friends ___ 2010."], "o": ["since", "for", "from"]},
-{"q": ["If she ___, we’ll be happy.", "If she ___, we’ll be happy."], "o": ["comes", "will come", "come"]},
-{"q": ["I ___ be shy, but now I’m not.", "I ___ be shy, but now I’m not."], "o": ["used to", "use to", "was used"]},
-{"q": ["The car broke down, so we ___ take a taxi.", "The car broke down, so we ___ take a taxi."], "o": ["had to", "must", "have to"]},
-{"q": ["Is the water ___ to swim?", "Is the water ___ to swim?"], "o": ["warm enough", "enough warm", "too warm enough"]},
-{"q": ["I have a friend ___ brother plays for Dynamo.", "I have a friend ___ brother plays for Dynamo."], "o": ["whose", "who’s", "who"]},
-{"q": ["We decided ___ at home.", "We decided ___ at home."], "o": ["to stay", "staying", "stay"]},
-{"q": ["The TV is too loud. Please ___.", "The TV is too loud. Please ___."], "o": ["turn it off", "turn off it", "turn of it"]},
-{"q": ["She speaks German very ___.", "She speaks German very ___."], "o": ["well", "good", "goodly"]}
+{"q": "At six o’clock we ___ dinner.", "o": ["were having", "was having", "were have"], "l": "a2-01", "n": ["Past Continuous: що відбувалося", "Past Continuous: what was happening"]},
+{"q": "Have you ever ___ a horse?", "o": ["ridden", "rode", "ride"], "l": "a2-05", "n": ["Present Perfect: чи доводилося тобі…?", "Present Perfect: have you ever…?"]},
+{"q": "We’ve been friends ___ 2010.", "o": ["since", "for", "from"], "l": "a2-07", "n": ["For і since: як довго", "For and since"]},
+{"q": "If she ___, we’ll be happy.", "o": ["comes", "will come", "come"], "l": "a2-11", "n": ["Перший умовний: якщо піде дощ…", "First Conditional: if it rains…"]},
+{"q": "I ___ be shy, but now I’m not.", "o": ["used to", "use to", "was used"], "l": "a2-03", "n": ["Used to: колишні звички", "Used to: old habits"]},
+{"q": "The car broke down last night, so we ___ take a taxi.", "o": ["had to", "must", "have to"], "l": "a2-14", "n": ["Had to, could: обов’язок і вміння в минулому", "Have to, must, can in the past"]},
+{"q": "Is the water ___ to swim?", "o": ["warm enough", "enough warm", "too warm enough"], "l": "a2-15", "n": ["Too, enough, very", "Too, enough, very"]},
+{"q": "I have a friend ___ brother plays for Dynamo.", "o": ["whose", "who’s", "who"], "l": "a2-22", "n": ["Підрядні речення з who, which, that", "Relative clauses: who, which, that"]},
+{"q": "We decided ___ at home.", "o": ["to stay", "staying", "stay"], "l": "a2-26", "n": ["Дієслово + to чи -ing", "Verb + to or -ing"]},
+{"q": "The TV is too loud. Please ___.", "o": ["turn it off", "turn off it", "turn of it"], "l": "a2-25", "n": ["Перші фразові дієслова", "First phrasal verbs: get up, turn off, look for"]},
+{"q": "She speaks German very ___.", "o": ["well", "good", "goodly"], "l": "a2-21", "n": ["Прислівники: slowly, well, hard", "Adverbs: slowly, well, hard"]}
 ],
 [
-{"q": ["If I ___ a car, I’d drive to the sea.", "If I ___ a car, I’d drive to the sea."], "o": ["had", "have", "would have"]},
-{"q": ["When we got to the theater, the movie ___.", "When we got to the theater, the movie ___."], "o": ["had already started", "already starts", "has already started"]},
-{"q": ["These shoes ___ in Italy.", "These shoes ___ in Italy."], "o": ["are made", "made", "are making"]},
-{"q": ["You won’t pass ___ you study.", "You won’t pass ___ you study."], "o": ["unless", "if", "in case"]},
-{"q": ["She asked me ___.", "She asked me ___."], "o": ["where I worked", "where did I work", "where do I work"]},
-{"q": ["He ___ me a secret.", "He ___ me a secret."], "o": ["told", "said", "spoke"]},
-{"q": ["She isn’t answering. She ___ a shower.", "She isn’t answering. She ___ a shower."], "o": ["must be taking", "must taking", "mustn’t take"]},
-{"q": ["The teacher made us ___ the text again.", "The teacher made us ___ the text again."], "o": ["read", "to read", "reading"]},
-{"q": ["I ___ for you for an hour! Where were you?", "I ___ for you for an hour! Where were you?"], "o": ["’ve been waiting", "’m waiting", "wait"]},
-{"q": ["She ___ a lot of mistakes on the test.", "She ___ a lot of mistakes on the test."], "o": ["made", "did", "took"]},
-{"q": ["Don’t ___ until tomorrow. Do it now!", "Don’t ___ until tomorrow. Do it now!"], "o": ["put it off", "put off it", "put it out"]}
+{"q": "If I ___ a car, I’d drive to the sea.", "o": ["had", "have", "would have"], "l": "b1-06", "n": ["Другий умовний: якби я був тобою", "Second Conditional: if I were you"]},
+{"q": "When we got to the theater, the movie ___.", "o": ["had already started", "already starts", "has already started"], "l": "b1-02", "n": ["Past Perfect: що сталося раніше", "Past Perfect: what had happened before"]},
+{"q": "These shoes ___ in Italy.", "o": ["are made", "made", "are making"], "l": "b1-09", "n": ["Пасив: is made, was built", "Passive: is made, was built"]},
+{"q": "You won’t pass ___ you study.", "o": ["unless", "if", "in case"], "l": "b1-05", "n": ["Перший умовний: unless, as soon as", "First Conditional: unless, as soon as"]},
+{"q": "She asked me ___.", "o": ["where I worked", "where did I work", "where do I work"], "l": "b1-15", "n": ["Непряма мова: запитання й прохання", "Reported questions and requests"]},
+{"q": "He ___ me a secret.", "o": ["told", "said", "spoke"], "l": "b1-13", "n": ["Say, tell, ask", "Say, tell, ask"]},
+{"q": "She isn’t answering. She ___ a shower.", "o": ["must be taking", "must taking", "mustn’t take"], "l": "b1-17", "n": ["Must, might, can’t: здогадуємося", "Must, might, can’t: guessing"]},
+{"q": "The teacher made us ___ the text again.", "o": ["read", "to read", "reading"], "l": "b1-19", "n": ["Be allowed to, be supposed to", "Be allowed to, be supposed to"]},
+{"q": "I ___ for you for an hour! Where were you?", "o": ["’ve been waiting", "’m waiting", "wait"], "l": "b1-01", "n": ["Present Perfect Continuous", "Present Perfect Continuous"]},
+{"q": "She ___ a lot of mistakes on the test.", "o": ["made", "did", "took"], "l": "b1-30", "n": ["Make, do, have, take", "Make, do, have, take"]},
+{"q": "Don’t ___ until tomorrow. Do it now!", "o": ["put it off", "put off it", "put it out"], "l": "b1-29", "n": ["Фразові дієслова: стосунки й робота", "Phrasal verbs: relationships and work"]}
 ],
 [
-{"q": ["If it ___, we would have had the picnic.", "If it ___, we would have had the picnic."], "o": ["hadn’t rained", "didn’t rain", "wouldn’t have rained"]},
-{"q": ["I failed the exam. I ___ harder.", "I failed the exam. I ___ harder."], "o": ["should have studied", "must have studied", "should study yesterday"]},
-{"q": ["In May I ___ here for five years.", "In May I ___ here for five years."], "o": ["’ll have been working", "’ll be working", "work"]},
-{"q": ["He ___ the best doctor in town.", "He ___ the best doctor in town."], "o": ["is said to be", "is said that he is", "says to be"]},
-{"q": ["___ the bad weather, the match took place.", "___ the bad weather, the match took place."], "o": ["Despite", "Although", "However"]},
-{"q": ["He wrote six books, two of ___ were translated.", "He wrote six books, two of ___ were translated."], "o": ["which", "them", "whom"]},
-{"q": ["She’s a nurse. She’s used to ___ at night.", "She’s a nurse. She’s used to ___ at night."], "o": ["working", "work", "worked"]},
-{"q": ["I feel sick. I wish I ___ so much cake.", "I feel sick. I wish I ___ so much cake."], "o": ["hadn’t eaten", "didn’t eat", "wouldn’t eat"]},
-{"q": ["___ what to do, she called her mother.", "___ what to do, she called her mother."], "o": ["Not knowing", "Not known", "Didn’t know"]},
-{"q": ["“You stole my bike!” → She ___ him of stealing her bike.", "“You stole my bike!” → She ___ him of stealing her bike."], "o": ["accused", "blamed", "denied"]},
-{"q": ["She ___ a brilliant idea for the party.", "She ___ a brilliant idea for the party."], "o": ["came up with", "came up to", "put up with"]}
+{"q": "If it ___, we would have had the picnic.", "o": ["hadn’t rained", "didn’t rain", "wouldn’t have rained"], "l": "b2-05", "n": ["Третій умовний", "Third Conditional"]},
+{"q": "I failed the exam. I ___ harder.", "o": ["should have studied", "must have studied", "should study yesterday"], "l": "b2-10", "n": ["Should have, needn’t have", "Should have, needn’t have"]},
+{"q": "By the end of May, I ___ here for five years.", "o": ["’ll have been working", "’ll be working", "work"], "l": "b2-02", "n": ["Future Continuous і Future Perfect", "Future Continuous and Future Perfect"]},
+{"q": "He ___ the best doctor in town.", "o": ["is said to be", "is said that he is", "says to be"], "l": "b2-13", "n": ["Безособовий пасив: it is said that", "Impersonal passive: it is said that"]},
+{"q": "___ the bad weather, the match took place.", "o": ["Despite", "Although", "However"], "l": "b2-17", "n": ["Зв’язки: although, despite, whereas", "Linking: although, despite, whereas"]},
+{"q": "He wrote six books, two of ___ were translated.", "o": ["which", "them", "whom"], "l": "b2-16", "n": ["Підрядні з прийменниками", "Relative clauses with prepositions"]},
+{"q": "She’s a nurse. She’s used to ___ at night.", "o": ["working", "work", "worked"], "l": "b2-04", "n": ["Used to, would, be used to, get used to", "Used to, would, be used to, get used to"]},
+{"q": "I feel sick. I wish I ___ so much cake.", "o": ["hadn’t eaten", "didn’t eat", "wouldn’t eat"], "l": "b2-07", "n": ["Wish, if only, it’s time", "Wish, if only, it’s time"]},
+{"q": "___ what to do, she called her mother.", "o": ["Not knowing", "Not known", "Didn’t know"], "l": "b2-14", "n": ["Дієприкметникові й дієприслівникові звороти", "Participle clauses"]},
+{"q": "“You stole my bike!” → She ___ him of stealing her bike.", "o": ["accused", "blamed", "denied"], "l": "b2-11", "n": ["Дієслова переказу: admit, deny, suggest", "Reporting verbs: admit, deny, suggest"]},
+{"q": "She ___ a brilliant idea for the party.", "o": ["came up with", "came up to", "put up with"], "l": "b2-25", "n": ["Фразові дієслова з двома частками", "Phrasal verbs with two particles"]}
 ],
 [
-{"q": ["Rarely ___ such a talented student.", "Rarely ___ such a talented student."], "o": ["have I met", "I have met", "I met"]},
-{"q": ["No sooner had she sat down ___ the bell rang.", "No sooner had she sat down ___ the bell rang."], "o": ["than", "when", "then"]},
-{"q": ["The judge ordered that he ___ released.", "The judge ordered that he ___ released."], "o": ["be", "is", "was being"]},
-{"q": ["___ you have any questions, please contact me.", "___ you have any questions, please contact me."], "o": ["Should", "Would", "Had"]},
-{"q": ["___ twice, he didn’t trust anyone.", "___ twice, he didn’t trust anyone."], "o": ["Having been betrayed", "Having betrayed been", "Been betrayed by"]},
-{"q": ["___ though he was, he shared his last piece of bread.", "___ though he was, he shared his last piece of bread."], "o": ["Hungry", "Hunger", "He hungry"]},
-{"q": ["She was ___ disappointed.", "She was ___ disappointed."], "o": ["bitterly", "highly", "heavily"]},
-{"q": ["What the novel lacks in action, it ___ in style.", "What the novel lacks in action, it ___ in style."], "o": ["makes up for", "makes up", "does up"]},
-{"q": ["They returned safe and ___.", "They returned safe and ___."], "o": ["sound", "safely", "silent"]},
-{"q": ["The speaker ___; the listener ___.", "The speaker ___; the listener ___."], "o": ["implies … infers", "infers … implies", "implies … implies"]},
-{"q": ["Were it ___ for my sister, I would have given up.", "Were it ___ for my sister, I would have given up."], "o": ["not", "no", "n’t"]}
+{"q": "Rarely ___ such a talented student.", "o": ["have I met", "I have met", "I met"], "l": "c1-01", "n": ["Інверсія: never have I seen", "Inversion: never have I seen"]},
+{"q": "No sooner had she sat down ___ the bell rang.", "o": ["than", "when", "then"], "l": "c1-01", "n": ["Інверсія: never have I seen", "Inversion: never have I seen"]},
+{"q": "The judge ordered that he ___ released.", "o": ["be", "being", "to be"], "l": "c1-05", "n": ["Умовний спосіб: I suggest he go", "Subjunctive: I suggest he go"]},
+{"q": "___ you have any questions, please contact me.", "o": ["Should", "Would", "Had"], "l": "c1-08", "n": ["Умовні з інверсією: had I known", "Inverted conditionals: had I known"]},
+{"q": "___ twice, he didn’t trust anyone.", "o": ["Having been betrayed", "Having betrayed been", "Been betrayed by"], "l": "c1-07", "n": ["Перфектні й пасивні форми -ing і to", "Perfect and passive -ing and to forms"]},
+{"q": "___ though he was, he shared his last piece of bread.", "o": ["Hungry", "Hunger", "He hungry"], "l": "c1-02", "n": ["Винесення вперед і складні cleft-речення", "Fronting and advanced clefts"]},
+{"q": "She was ___ disappointed.", "o": ["bitterly", "strongly", "heavily"], "l": "c1-13", "n": ["Сталі сполучення", "Strong collocations"]},
+{"q": "What the novel lacks in action, it ___ in style.", "o": ["makes up for", "makes up", "does up"], "l": "c1-18", "n": ["Критичний огляд", "Critical review"]},
+{"q": "They returned safe and ___.", "o": ["sound", "safely", "silent"], "l": "c1-16", "n": ["Парні вислови: safe and sound", "Binomials: safe and sound"]},
+{"q": "The speaker ___; the listener ___.", "o": ["implies … infers", "infers … implies", "implies … implies"], "l": "c1-23", "n": ["Читаємо між рядків", "Reading between the lines"]},
+{"q": "Were it ___ for my sister, I would have given up.", "o": ["not", "no", "n’t"], "l": "c1-08", "n": ["Умовні з інверсією: had I known", "Inverted conditionals: had I known"]}
 ],
 [
-{"q": ["She wrote everything down lest she ___.", "She wrote everything down lest she ___."], "o": ["forget", "forgets", "would forget"]},
-{"q": ["It was a success, ___ a modest one.", "It was a success, ___ a modest one."], "o": ["albeit", "although it", "lest"]},
-{"q": ["He can’t afford a bike, ___ a car.", "He can’t afford a bike, ___ a car."], "o": ["let alone", "leave alone", "much less than"]},
-{"q": ["___ as I respect him, I must disagree.", "___ as I respect him, I must disagree."], "o": ["Much", "Many", "Far"]},
-{"q": ["“The Tenant shall repair any damage” means the tenant ___.", "“The Tenant shall repair any damage” means the tenant ___."], "o": ["is obliged to", "is allowed to", "is unlikely to"]},
-{"q": ["“null and void” =", "“null and void” ="], "o": ["with no legal force", "very old", "hidden"]},
-{"q": ["“Minister slams plan to axe trains” = The minister ___.", "“Minister slams plan to axe trains” = The minister ___."], "o": ["criticized a plan to cut train services", "supported new trains", "broke a train"]},
-{"q": ["“I passed by the skin of my teeth” means I ___.", "“I passed by the skin of my teeth” means I ___."], "o": ["barely passed", "passed easily", "failed"]},
-{"q": ["“A wild-goose chase” is a search that ___.", "“A wild-goose chase” is a search that ___."], "o": ["leads nowhere", "is very fast", "needs a dog"]},
-{"q": ["Синонім start для офіційної церемонії:", "A formal synonym of “start”, for an official ceremony:"], "o": ["commence", "kick off", "get going"]},
-{"q": ["She was elected ___ of the council.", "She was elected ___ of the council."], "o": ["president", "some president", "one president"]}
+{"q": "She wrote everything down lest she ___.", "o": ["forget", "forgets", "would forget"], "l": "c2-03", "n": ["Рідкісні й офіційні конструкції: lest, albeit", "Rare and formal structures: lest, albeit"]},
+{"q": "It was a success, ___ a modest one.", "o": ["albeit", "although it", "lest"], "l": "c2-03", "n": ["Рідкісні й офіційні конструкції: lest, albeit", "Rare and formal structures: lest, albeit"]},
+{"q": "He can’t afford a bike, ___ a car.", "o": ["let alone", "leave alone", "much less than"], "l": "c2-03", "n": ["Рідкісні й офіційні конструкції: lest, albeit", "Rare and formal structures: lest, albeit"]},
+{"q": "___ as I respect him, I must disagree.", "o": ["Much", "Many", "Far"], "l": "c2-03", "n": ["Рідкісні й офіційні конструкції: lest, albeit", "Rare and formal structures: lest, albeit"]},
+{"q": "“The Tenant shall repair any damage” means the tenant ___.", "o": ["is obliged to", "is allowed to", "is unlikely to"], "l": "c2-06", "n": ["Юридична й офіційна англійська", "Legal and official English"]},
+{"q": "“null and void” =", "o": ["with no legal force", "not yet signed", "kept secret by law"], "l": "c2-06", "n": ["Юридична й офіційна англійська", "Legal and official English"]},
+{"q": "“Minister slams plan to axe trains” = The minister ___.", "o": ["criticized a plan to cut train services", "announced a plan to cut train services", "defended a plan for faster trains"], "l": "c2-07", "n": ["Журналістика й заголовки", "Journalism and headlines"]},
+{"q": "“I passed by the skin of my teeth” means I ___.", "o": ["barely passed", "passed on the second try", "passed with top marks"], "l": "c2-14", "n": ["Вислови з Біблії короля Якова", "Expressions from the King James Bible"]},
+{"q": "“A wild-goose chase” is a search that ___.", "o": ["leads nowhere", "takes you far from home", "has to be done in a hurry"], "l": "c2-15", "n": ["Вислови від Шекспіра", "Expressions from Shakespeare"]},
+{"q": ["Синонім start для офіційної церемонії:", "A formal synonym of “start”, for an official ceremony:", "“start” 的正式说法，用于正式典礼："], "o": ["commence", "kick off", "get going"], "l": "c2-05", "n": ["Вільно змінюємо регістр", "Changing register at will"]},
+{"q": "He was charged ___ fraud.", "o": ["with", "of", "for"], "l": "c2-06", "n": ["Юридична й офіційна англійська", "Legal and official English"]}
 ]
 ],
-"chinese": [
+"own": [
 [
-{"q": ["— 谢谢！ — ___！", "— 谢谢！ — ___！"], "o": ["不客气", "对不起", "再见"], "t": ["— Дякую! — Прошу!", "— Thank you! — You're welcome!"]},
-{"q": ["Іду додому й кажу: ___！", "I am leaving, so I say: ___！"], "o": ["再见", "你好", "不客气"], "t": ["До побачення!", "Goodbye!"]},
-{"q": ["五、六、___、八", "五、六、___、八"], "o": ["七", "九", "十"], "t": ["п'ять, шість, сім, вісім", "five, six, seven, eight"]},
-{"q": ["我___学生。", "我___学生。"], "o": ["是", "人", "好"], "t": ["Я студент.", "I am a student."]},
-{"q": ["你忙___？", "你忙___？"], "o": ["吗", "不", "很"], "t": ["Ти зайнятий?", "Are you busy?"]},
-{"q": ["我___忙。(не зайнятий)", "我___忙。(not busy)"], "o": ["不", "是", "吗"], "t": ["Я не зайнятий.", "I am not busy."]},
-{"q": ["«Вода» — це ___.", "\"Water\" is ___."], "o": ["水", "山", "月"]},
-{"q": ["___是学生。(ми)", "___是学生。(we)"], "o": ["我们", "你们", "他们"], "t": ["Ми студенти.", "We are students."]},
-{"q": ["— 你是老师吗？ — ___。", "— 你是老师吗？ — ___。"], "o": ["不是", "不忙", "很好"], "t": ["— Ти вчитель? — Ні.", "— Are you a teacher? — No."]},
-{"q": ["这是___？", "这是___？"], "o": ["什么", "吗", "很"], "t": ["Що це?", "What is this?"]},
-{"q": ["你___什么名字？", "你___什么名字？"], "o": ["叫", "是", "问"], "t": ["Як тебе звати?", "What is your name?"]},
-{"q": ["她___汉字。(пише)", "她___汉字。(writes)"], "o": ["写", "听", "说"], "t": ["Вона пише ієрогліфи.", "She writes characters."]}
+{"q": "one baby, two ___", "a": ["babies"], "l": "a0-07", "n": ["Цей, той і множина", "This, that and plurals"]},
+{"q": "one woman, three ___", "a": ["women"], "l": "a0-07", "n": ["Цей, той і множина", "This, that and plurals"]},
+{"q": "How ___ are you? – I’m ten.", "a": ["old"], "l": "a0-05", "n": ["Числа 0–20", "Numbers 0–20"]},
+{"q": "How ___ is it? – Ten euros.", "a": ["much"], "l": "a0-10", "n": ["У магазині: скільки коштує?", "In a shop: how much?"]},
+{"q": "35 = thirty-___", "a": ["five", "thirty-five"], "l": "a0-10", "n": ["У магазині: скільки коштує?", "In a shop: how much?"]},
+{"q": "What ___ is it? – It’s black.", "a": ["color", "colour"], "l": "a0-09", "n": ["Кольори та ознаки", "Colors and adjectives"]}
 ],
 [
-{"q": ["你家有几___人？", "你家有几___人？"], "o": ["口", "书", "水"], "t": ["Скільки людей у твоїй родині?", "How many people are in your family?"]},
-{"q": ["你的电话是___？", "你的电话是___？"], "o": ["多少", "几", "谁"], "t": ["Який у тебе номер телефону?", "What is your phone number?"]},
-{"q": ["我很忙，你___？", "我很忙，你___？"], "o": ["呢", "吗", "的"], "t": ["Я зайнятий, а ти?", "I'm busy, and you?"]},
-{"q": ["2:00 = ___点", "2:00 = ___点"], "o": ["两", "二", "十"], "t": ["друга година", "two o'clock"]},
-{"q": ["这个字___写？", "这个字___写？"], "o": ["怎么", "什么", "多少"], "t": ["Як пишеться цей ієрогліф?", "How do you write this character?"]},
-{"q": ["我有三___中文书。", "我有三___中文书。"], "o": ["本", "个", "家"], "t": ["У мене три китайські книжки.", "I have three Chinese books."]},
-{"q": ["这个房间___小。", "这个房间___小。"], "o": ["有点儿", "一点儿", "一些"], "t": ["Ця кімната трохи замала.", "This room is a bit small."]},
-{"q": ["这___衣服很漂亮。", "这___衣服很漂亮。"], "o": ["件", "本", "口"], "t": ["Ця річ дуже гарна.", "This piece of clothing is beautiful."]},
-{"q": ["请___说一下。", "请___说一下。"], "o": ["再", "还", "也"], "t": ["Скажіть, будь ласка, ще раз.", "Please say it again."]},
-{"q": ["我昨天___上班。", "我昨天___上班。"], "o": ["没", "不要", "很"], "t": ["Учора я не був на роботі.", "I didn't go to work yesterday."]},
-{"q": ["你看___我的手机了吗？", "你看___我的手机了吗？"], "o": ["见", "听", "找"], "t": ["Ти не бачив мого телефону?", "Have you seen my phone?"]},
-{"q": ["我们走___！", "我们走___！"], "o": ["吧", "吗", "呢"], "t": ["Ходімо!", "Let's go!"]}
+{"q": "I’m ___ (make) a cake.", "a": ["making"], "l": "a1-18", "n": ["Present Continuous: просто зараз", "Present Continuous: right now"]},
+{"q": "It ___ (rain) now. Take an umbrella.", "a": ["is raining", "’s raining", "s raining"], "l": "a1-19", "n": ["I work чи I’m working?", "I work or I’m working?"]},
+{"q": "We ___ (go) to the sea last summer.", "a": ["went"], "l": "a1-23", "n": ["Went, saw, did: неправильні дієслова", "Went, saw, did: irregular verbs"]},
+{"q": "Where ___ you find it yesterday?", "a": ["did"], "l": "a1-23", "n": ["Went, saw, did: неправильні дієслова", "Went, saw, did: irregular verbs"]},
+{"q": "Trains are ___ (safe) than cars.", "a": ["safer"], "l": "a1-25", "n": ["Більший, кращий, дорожчий", "Bigger, better, more expensive"]},
+{"q": "My parents are kind. I love ___.", "a": ["them"], "l": "a1-16", "n": ["Я люблю читати. Вона допомагає мені", "I like reading. She helps me"]},
+{"q": "How ___ does it cost?", "a": ["much"], "l": "a1-14", "n": ["Скільки?", "How much, how many?"]}
 ],
 [
-{"q": ["姐姐___我高。", "姐姐___我高。"], "o": ["比", "很", "最"], "t": ["Сестра вища за мене.", "My sister is taller than me."]},
-{"q": ["你坐___船吗？", "你坐___船吗？"], "o": ["过", "的", "在"], "t": ["Ти колись плавав на кораблі?", "Have you ever been on a boat?"]},
-{"q": ["因为下雨，___我没去。", "因为下雨，___我没去。"], "o": ["所以", "为什么", "就"], "t": ["Дощило, тому я не пішов.", "It was raining, so I didn't go."]},
-{"q": ["我___历史感兴趣。", "我___历史感兴趣。"], "o": ["对", "跟", "在"], "t": ["Я цікавлюся історією.", "I'm interested in history."]},
-{"q": ["他跑___很快。", "他跑___很快。"], "o": ["得", "的", "地"], "t": ["Він швидко бігає.", "He runs fast."]},
-{"q": ["这个字你写___了，再写一遍。", "这个字你写___了，再写一遍。"], "o": ["错", "开始", "懂"], "t": ["Цей ієрогліф ти написав неправильно, напиши ще раз.", "You wrote this character wrong. Write it again."]},
-{"q": ["你想喝茶___喝咖啡？", "你想喝茶___喝咖啡？"], "o": ["还是", "或者", "离"], "t": ["Ти хочеш чаю чи кави?", "Would you like tea or coffee?"]},
-{"q": ["我家___学校很近。", "我家___学校很近。"], "o": ["离", "从", "往"], "t": ["Мій дім близько до школи.", "My home is near the school."]},
-{"q": ["请___门关上。", "请___门关上。"], "o": ["把", "给", "在"], "t": ["Зачини, будь ласка, двері.", "Please close the door."]},
-{"q": ["我的词典___同学借走了。", "我的词典___同学借走了。"], "o": ["被", "把", "让我"], "t": ["Мій словник узяв одногрупник.", "My dictionary was borrowed by a classmate."]},
-{"q": ["如果下雨，我们___不去公园了。", "如果下雨，我们___不去公园了。"], "o": ["就", "才", "还"], "t": ["Якщо піде дощ, ми не підемо в парк.", "If it rains, we won't go to the park."]},
-{"q": ["30 000 = 三___", "30 000 = 三___"], "o": ["万", "千", "百"], "t": ["тридцять тисяч", "thirty thousand"]}
+{"q": "I’ve ___ (see) this movie three times.", "a": ["seen"], "l": "a2-05", "n": ["Present Perfect: чи доводилося тобі…?", "Present Perfect: have you ever…?"]},
+{"q": "They’ve known each other ___ a long time.", "a": ["for"], "l": "a2-07", "n": ["For і since: як довго", "For and since"]},
+{"q": "– How ___ have you studied English? – For two years.", "a": ["long"], "l": "a2-07", "n": ["For і since: як довго", "For and since"]},
+{"q": "He was driving when he ___ (see) the dog.", "a": ["saw"], "l": "a2-02", "n": ["Past Simple чи Past Continuous", "Past Simple or Past Continuous"]},
+{"q": "If we ___ (not hurry), we’ll be late.", "a": ["don’t hurry", "do not hurry"], "l": "a2-11", "n": ["Перший умовний: якщо піде дощ…", "First Conditional: if it rains…"]},
+{"q": "He passed the test ___ (easy).", "a": ["easily"], "l": "a2-21", "n": ["Прислівники: slowly, well, hard", "Adverbs: slowly, well, hard"]},
+{"q": "This car is twice ___ expensive as that one.", "a": ["as"], "l": "a2-23", "n": ["As … as, less, the same as", "As … as, less, the same as"]}
 ],
 [
-{"q": ["这件事___谁负责？", "这件事___谁负责？"], "o": ["由", "按照", "离"], "t": ["Хто за це відповідає?", "Who is in charge of this?"]},
-{"q": ["我们___经理的要求准备资料。", "我们___经理的要求准备资料。"], "o": ["按照", "由", "被"], "t": ["Ми готуємо матеріали так, як просить керівник.", "We are preparing the materials as the manager asked."]},
-{"q": ["没有公交车了，我___走路回家。", "没有公交车了，我___走路回家。"], "o": ["只好", "却", "不但"], "t": ["Автобусів уже не було, довелося йти додому пішки.", "There were no more buses, so I had to walk home."]},
-{"q": ["快走吧，再晚就___了！", "快走吧，再晚就___了！"], "o": ["来不及", "来得及", "正好"], "t": ["Ходімо швидше, бо не встигнемо!", "Hurry up, or we'll be too late!"]},
-{"q": ["___年龄的增长，他越来越冷静。", "___年龄的增长，他越来越冷静。"], "o": ["随着", "按照", "由"], "t": ["З віком він стає дедалі спокійнішим.", "As he gets older, he becomes calmer and calmer."]},
-{"q": ["___多忙，他都给妈妈打电话。", "___多忙，他都给妈妈打电话。"], "o": ["不管", "要是", "虽然"], "t": ["Хоч який зайнятий, він дзвонить мамі.", "No matter how busy he is, he rings his mum."]},
-{"q": ["他太累了，___站着也能睡觉。", "他太累了，___站着也能睡觉。"], "o": ["甚至", "千万", "因此"], "t": ["Він такий утомлений, що засне навіть стоячи.", "He's so tired that he could even sleep standing up."]},
-{"q": ["对不起，我向你___。", "对不起，我向你___。"], "o": ["道歉", "原谅", "抱歉"], "t": ["Вибач, я перепрошую.", "I'm sorry. I apologize to you."]},
-{"q": ["多穿一点儿，___会感冒。", "多穿一点儿，___会感冒。"], "o": ["否则", "因此", "而是"], "t": ["Вдягнися тепліше, інакше застудишся.", "Dress warmly, otherwise you'll catch a cold."]},
-{"q": ["他病了，但是___去上班。", "他病了，但是___去上班。"], "o": ["仍然", "于是", "从来"], "t": ["Він захворів, але все одно ходить на роботу.", "He is ill but still goes to work."]},
-{"q": ["他___自己的名字都不会写。", "他___自己的名字都不会写。"], "o": ["连", "把", "对"], "t": ["Він навіть свого імені не вміє написати.", "He can't even write his own name."]},
-{"q": ["___你已经决定了，我就不说了。", "___你已经决定了，我就不说了。"], "o": ["既然", "不论", "然而"], "t": ["Якщо ти вже вирішив, я мовчу.", "Since you've already decided, I'll say no more."]}
+{"q": "She was sad because she had ___ (lose) her ring.", "a": ["lost"], "l": "b1-02", "n": ["Past Perfect: що сталося раніше", "Past Perfect: what had happened before"]},
+{"q": "If she ___ (live) nearer, we’d see her more often.", "a": ["lived"], "l": "b1-06", "n": ["Другий умовний: якби я був тобою", "Second Conditional: if I were you"]},
+{"q": "All the tickets have ___ sold.", "a": ["been", "already"], "l": "b1-10", "n": ["Пасив в інших часах", "Passive in other tenses"]},
+{"q": "She had her wallet ___ (steal) on the train.", "a": ["stolen"], "l": "b1-11", "n": ["Have something done: не сам, а замовляю", "Have something done"]},
+{"q": "You can drive, ___ you?", "a": ["can’t"], "l": "b1-24", "n": ["Question tags: чи не так?", "Question tags: isn’t it?"]},
+{"q": "I’m used to ___ (work) with children.", "a": ["working"], "l": "b1-25", "n": ["Співбесіда", "Job interview"]},
+{"q": "I’m tired ___ doing the same thing every day.", "a": ["of", "from"], "l": "b1-31", "n": ["Прикметники на -ed і -ing", "Adjectives in -ed and -ing"]}
 ],
 [
-{"q": ["___签了合同，就不能随便改。", "___签了合同，就不能随便改。"], "o": ["一旦", "虽然", "不仅"], "t": ["Щойно підпишеш договір, просто так його не зміниш.", "Once you've signed the contract, you can't just change it."]},
-{"q": ["灯还亮着，___有人在家。", "灯还亮着，___有人在家。"], "o": ["可见", "总之", "从而"], "t": ["Світло ще горить, отже, хтось удома.", "The light is still on, so clearly someone is at home."]},
-{"q": ["学校改进了设备，___提高了教学质量。", "学校改进了设备，___提高了教学质量。"], "o": ["从而", "总之", "然而"], "t": ["Школа оновила обладнання й так поліпшила навчання.", "The school improved its equipment and so raised the quality of teaching."]},
-{"q": ["这个广告___年轻人。", "这个广告___年轻人。"], "o": ["针对", "推荐", "满足于"], "t": ["Ця реклама розрахована на молодь.", "This advert is aimed at young people."]},
-{"q": ["他不但不生气，___笑了。", "他不但不生气，___笑了。"], "o": ["反而", "哪怕", "彼此"], "t": ["Він не лише не розсердився, а навіть засміявся.", "Far from getting angry, he laughed."]},
-{"q": ["___下大雪，他也去上班。", "___下大雪，他也去上班。"], "o": ["哪怕", "自从", "反而"], "t": ["Навіть у сильний снігопад він іде на роботу.", "Even in heavy snow he goes to work."]},
-{"q": ["他的病___没有好转。", "他的病___没有好转。"], "o": ["始终", "过于", "逐步"], "t": ["Його хвороба так і не відступила.", "His illness never improved."]},
-{"q": ["___你的帮助，我早就放弃了。", "___你的帮助，我早就放弃了。"], "o": ["要不是", "不然", "此后"], "t": ["Якби не твоя допомога, я б давно здався.", "If it weren't for your help, I'd have given up long ago."]},
-{"q": ["听着这首歌，我___回到了童年。", "听着这首歌，我___回到了童年。"], "o": ["仿佛", "似的", "象征"], "t": ["Слухаю цю пісню й ніби повертаюся в дитинство.", "Listening to this song, it is as if I were a child again."]},
-{"q": ["大家都说他会赢，他___赢了。", "大家都说他会赢，他___赢了。"], "o": ["果然", "居然", "从前"], "t": ["Усі казали, що він виграє, і він справді виграв.", "Everyone said he would win, and sure enough he did."]},
-{"q": ["这次事故___了很大的损失。", "这次事故___了很大的损失。"], "o": ["造成", "促进", "胜利"], "t": ["Ця аварія завдала великих збитків.", "The accident caused heavy losses."]},
-{"q": ["长城___中国北部。", "长城___中国北部。"], "o": ["位于", "位置", "面临"], "t": ["Велика стіна розташована на півночі Китаю.", "The Great Wall is in northern China."]}
+{"q": "By midnight she’ll have ___ (write) the whole report.", "a": ["written"], "l": "b2-02", "n": ["Future Continuous і Future Perfect", "Future Continuous and Future Perfect"]},
+{"q": "We would have ___ (win) if he hadn’t been ill.", "a": ["won"], "l": "b2-05", "n": ["Третій умовний", "Third Conditional"]},
+{"q": "If they had stayed, they’d ___ here with us now.", "a": ["be"], "l": "b2-06", "n": ["Змішані умовні речення", "Mixed conditionals"]},
+{"q": "He denied ___ (see) anything.", "a": ["seeing", "having seen"], "l": "b2-11", "n": ["Дієслова переказу: admit, deny, suggest", "Reporting verbs: admit, deny, suggest"]},
+{"q": "She has two sons, both of ___ are teachers.", "a": ["whom"], "l": "b2-16", "n": ["Підрядні з прийменниками", "Relative clauses with prepositions"]},
+{"q": "In ___ of the cold, they swam every day.", "a": ["spite"], "l": "b2-17", "n": ["Зв’язки: although, despite, whereas", "Linking: although, despite, whereas"]},
+{"q": "The road is too narrow. They need to ___ (wide) it.", "a": ["widen"], "l": "b2-21", "n": ["Префікси й суфікси", "Prefixes and suffixes"]}
 ],
 [
-{"q": ["房子已经租好了，___家具，我们慢慢买。", "房子已经租好了，___家具，我们慢慢买。"], "o": ["至于", "为何", "期限"], "t": ["Квартиру вже винайняли, а щодо меблів, купуватимемо поступово.", "The flat is rented. As for furniture, we'll buy it bit by bit."]},
-{"q": ["___参加投票的人，都可以发表意见。", "___参加投票的人，都可以发表意见。"], "o": ["凡是", "除非", "至于"], "t": ["Кожен, хто бере участь у голосуванні, може висловитися.", "Everyone who takes part in the vote may give an opinion."]},
-{"q": ["广告说得好，产品___好。", "广告说得好，产品___好。"], "o": ["未必", "难免", "毫无"], "t": ["Реклама гарна, а товар не обов'язково.", "The advertisement sounds good; the product isn't necessarily good."]},
-{"q": ["他___准时，今天怎么还没来？", "他___准时，今天怎么还没来？"], "o": ["一向", "特意", "轮流"], "t": ["Він завжди приходить вчасно, чому ж його досі нема?", "He's always punctual. Why isn't he here yet?"]},
-{"q": ["早上天气很好，___下午下起了大雪。", "早上天气很好，___下午下起了大雪。"], "o": ["不料", "以便", "就算"], "t": ["Зранку було гарно, аж раптом удень пішов сильний сніг.", "The morning was fine, but unexpectedly it snowed hard in the afternoon."]},
-{"q": ["出发前请检查护照，___出问题。", "出发前请检查护照，___出问题。"], "o": ["以免", "以便", "就算"], "t": ["Перед виходом перевірте паспорт, щоб не було неприємностей.", "Check your passport before you leave to avoid problems."]},
-{"q": ["听了他的笑话，大家___笑了起来。", "听了他的笑话，大家___笑了起来。"], "o": ["不禁", "不得", "不宜"], "t": ["Почувши його жарт, усі мимоволі засміялися.", "Hearing his joke, everyone couldn't help laughing."]},
-{"q": ["台风来了，沿海地区___了很大损失。", "台风来了，沿海地区___了很大损失。"], "o": ["遭受", "受灾", "供应"], "t": ["Прийшов тайфун, і приморські райони зазнали великих збитків.", "A typhoon came, and the coastal areas suffered heavy losses."]},
-{"q": ["___你的帮助，我们才准时到达码头。", "___你的帮助，我们才准时到达码头。"], "o": ["多亏", "即便", "为此"], "t": ["Завдяки твоїй допомозі ми вчасно дісталися пристані.", "Thanks to your help we got to the wharf on time."]},
-{"q": ["他___迟到，是因为路上堵车。", "他___迟到，是因为路上堵车。"], "o": ["之所以", "以便", "进而"], "t": ["Він спізнився, бо на дорозі був затор.", "He was late because of a traffic jam."]},
-{"q": ["对大家的意见，我们会认真___考虑。", "对大家的意见，我们会认真___考虑。"], "o": ["加以", "之所以", "足以"], "t": ["Думки всіх ми уважно розглянемо.", "We will give careful consideration to everyone's views."]},
-{"q": ["这些证据___证明他是对的。", "这些证据___证明他是对的。"], "o": ["足以", "加以", "只顾"], "t": ["Цих доказів досить, щоб довести його правоту.", "This evidence is enough to prove that he is right."]}
+{"q": "Little ___ she know that we were planning a party.", "a": ["did"], "l": "c1-01", "n": ["Інверсія: never have I seen", "Inversion: never have I seen"]},
+{"q": "Had it not ___ for the doctor, he would have died.", "a": ["been"], "l": "c1-08", "n": ["Умовні з інверсією: had I known", "Inverted conditionals: had I known"]},
+{"q": "They demanded that he ___ (resign).", "a": ["resign", "should resign"], "l": "c1-05", "n": ["Умовний спосіб: I suggest he go", "Subjunctive: I suggest he go"]},
+{"q": "Their ___ (refuse) to negotiate prolonged the strike.", "a": ["refusal"], "l": "c1-09", "n": ["Номіналізація: від дій до понять", "Nominalization"]},
+{"q": "To the best of my ___, nobody has tried this before.", "a": ["knowledge", "memory", "recollection"], "l": "c1-11", "n": ["Обережні твердження: it would appear that", "Hedging: it would appear that"]},
+{"q": "With all due ___, I see it differently.", "a": ["respect"], "l": "c1-19", "n": ["Перемовини", "Negotiation"]},
+{"q": "The ___ of proof is on the one who makes the claim.", "a": ["burden", "onus"], "l": "c1-28", "n": ["Дебати", "Debate"]}
 ],
 [
-{"q": ["对违反规定的人，公司将___处罚。", "对违反规定的人，公司将___处罚。"], "o": ["予以", "基于", "鉴于"], "t": ["Порушників правил компанія покарає.", "The company will penalize those who break the rules."]},
-{"q": ["___花时间后悔，不如重新开始。", "___花时间后悔，不如重新开始。"], "o": ["与其", "宁可", "岂"], "t": ["Ніж гаяти час на жаль, краще почати наново.", "Rather than spend time on regrets, better start again."]},
-{"q": ["他说的___是些老话，没有新意。", "他说的___是些老话，没有新意。"], "o": ["无非", "岂", "宁可"], "t": ["Він каже лише давно відоме, нічого нового.", "What he says is nothing but old stuff, with no new idea."]},
-{"q": ["凡参加活动者，___可获得礼品一份。", "凡参加活动者，___可获得礼品一份。"], "o": ["均", "兹", "若"], "t": ["Кожен учасник заходу отримає подарунок.", "All participants will receive a gift."]},
-{"q": ["请于本月底前缴费，___不候。", "请于本月底前缴费，___不候。"], "o": ["逾期", "即日", "届时"], "t": ["Сплатіть до кінця місяця: пізніше оплату не приймаємо.", "Please pay before the end of the month; late payments will not be accepted."]},
-{"q": ["谈了三个小时，双方终于达成了___。", "谈了三个小时，双方终于达成了___。"], "o": ["共识", "分歧", "僵局"], "t": ["Після трьох годин сторони нарешті дійшли згоди.", "After three hours of talks the two sides finally reached a consensus."]},
-{"q": ["我们俩很有___，不用说话就明白。", "我们俩很有___，不用说话就明白。"], "o": ["默契", "口气", "眼色"], "t": ["Ми розуміємо одне одного без слів.", "We understand each other without words."]},
-{"q": ["听了老师的解释，我___，原来是这样！", "听了老师的解释，我___，原来是这样！"], "o": ["恍然大悟", "无精打采", "东张西望"], "t": ["Після пояснення вчителя мене осяяло: ось воно як!", "After the teacher's explanation it dawned on me: so that's how it is!"]},
-{"q": ["中国的诗歌传统___。", "中国的诗歌传统___。"], "o": ["源远流长", "循序渐进", "举一反三"], "t": ["Китайська поетична традиція дуже давня.", "China's poetic tradition goes back a very long way."]},
-{"q": ["条件变了，你还用老办法，这不是___吗？", "条件变了，你还用老办法，这不是___吗？"], "o": ["刻舟求剑", "亡羊补牢", "揠苗助长"], "t": ["Умови змінилися, а ти все по-старому. Хіба це не «шукати меч за зарубкою»?", "Conditions have changed and you still use the old method. Isn't that \"marking the boat to find the sword\"?"]},
-{"q": ["这座城市以古老的城墙___。", "这座城市以古老的城墙___。"], "o": ["著称", "不愧", "抱负"], "t": ["Це місто славиться давніми мурами.", "This city is noted for its ancient walls."]},
-{"q": ["他被人___，在监狱里关了三年。", "他被人___，在监狱里关了三年。"], "o": ["冤枉", "报仇", "忍耐"], "t": ["Його обмовили, і він три роки просидів у в'язниці.", "He was wronged and spent three years in prison."]}
+{"q": "Payment is due within ten days unless ___ agreed.", "a": ["otherwise"], "l": "c2-06", "n": ["Юридична й офіційна англійська", "Legal and official English"]},
+{"q": "In the ___ of rain, the ceremony will be held indoors.", "a": ["event", "case"], "l": "c2-06", "n": ["Юридична й офіційна англійська", "Legal and official English"]},
+{"q": "I’ve lost my ___ of thought. What was I saying?", "a": ["train", "line", "chain"], "l": "c2-23", "n": ["Говоримо без підготовки", "Speaking without preparation"]},
+{"q": "A good teacher can think on her ___.", "a": ["feet"], "l": "c2-23", "n": ["Говоримо без підготовки", "Speaking without preparation"]},
+{"q": "Try as he ___, he could not remember the name.", "a": ["might", "would", "may"], "l": "c2-03", "n": ["Рідкісні й офіційні конструкції: lest, albeit", "Rare and formal structures: lest, albeit"]},
+{"q": "One small gift may seem a drop in the ___.", "a": ["bucket", "ocean", "sea"], "l": "c2-14", "n": ["Вислови з Біблії короля Якова", "Expressions from the King James Bible"]},
+{"q": "Something you can believe is ___; something you can’t is incredible.", "a": ["credible", "believable"], "l": "c2-13", "n": ["Латинський, французький і давньоанглійський шари", "Latin, French and Old English layers"]}
 ]
-]}
+],
+"hear": [
+[
+{"id": "a0-1", "s": "Hello! My name is Anna. I’m from Poland.", "q": ["Звідки Анна?", "Where is Anna from?", "Anna 是哪国人？"], "o": ["Poland", "Spain", "Ukraine", "Italy"]},
+{"id": "a0-2", "s": "My number is five, seven, two, nine.", "q": ["Який номер ти чуєш?", "Which number do you hear?", "你听到的是哪个号码？"], "o": ["5729", "5279", "5792", "9725"]},
+{"id": "a0-3", "s": "It’s thirteen euros, please.", "q": ["Скільки це коштує?", "How much is it?", "多少钱？"], "o": ["13 €", "30 €", "3 €", "33 €"]},
+{"id": "a0-4", "s": "This is my sister. She’s a doctor.", "q": ["Хто лікар?", "Who is a doctor?", "谁是医生？"], "o": ["his sister", "his brother", "his mother", "his friend"]},
+{"id": "a0-5", "s": "Can I have a coffee and some water, please?", "q": ["Що він хоче?", "What does he want?", "他要什么？"], "o": ["coffee and water", "tea and water", "coffee and cake", "tea and milk"]}
+],
+[
+{"id": "a1-1", "s": "The store opens at nine, but on Sunday it opens at half past ten.", "q": ["О котрій магазин відчиняється в неділю?", "When does the store open on Sunday?", "商店星期天几点开门？"], "o": ["10:30", "9:00", "9:30", "10:00"]},
+{"id": "a1-2", "s": "Go straight, then turn left at the bank. The station is next to the park.", "q": ["Де станція?", "Where is the station?", "车站在哪里？"], "o": ["next to the park", "next to the bank", "behind the bank", "in the park"]},
+{"id": "a1-3", "s": "I usually walk to work, but today I’m taking the bus because it’s raining.", "q": ["Як вона сьогодні їде на роботу?", "How is she going to work today?", "她今天怎么去上班？"], "o": ["by bus", "on foot", "by car", "by train"]},
+{"id": "a1-4", "s": "We went to the beach on Saturday. It was cold, so we didn’t swim.", "q": ["Що правда?", "What is true?", "哪一项是对的？"], "o": ["They didn’t swim.", "They stayed at home.", "They went on Sunday.", "It was a hot day."]},
+{"id": "a1-5", "s": "I’d like the chicken soup, please. No, sorry, the fish.", "q": ["Що він зрештою замовляє?", "What does he order in the end?", "他最后点了什么？"], "o": ["the fish", "the chicken soup", "the fish and the soup", "a salad"]}
+],
+[
+{"id": "a2-1", "s": "Hi, it’s Mark. I’m going to be about twenty minutes late. Please start dinner without me.", "q": ["Про що просить Марк?", "What does Mark ask them to do?", "Mark 请他们做什么？"], "o": ["start dinner", "wait for him", "call him back", "come twenty minutes later"]},
+{"id": "a2-2", "s": "I’ve never been to Paris, but my brother has been there twice.", "q": ["Хто був у Парижі?", "Who has been to Paris?", "谁去过巴黎？"], "o": ["her brother", "the woman", "both of them", "nobody"]},
+{"id": "a2-3", "s": "You don’t have to bring any food, but bring something warm to wear. It gets cold in the evening.", "q": ["Що треба взяти із собою?", "What should you bring?", "应该带什么？"], "o": ["warm clothes", "some food", "a hot drink", "nothing"]},
+{"id": "a2-4", "s": "I used to live downtown, but it was too noisy, so I moved to a small town by the river.", "q": ["Чому вона переїхала?", "Why did she move?", "她为什么搬家？"], "o": ["There was too much noise.", "The rent was too high.", "She found a new job.", "She wanted a bigger home."]},
+{"id": "a2-5", "s": "The train to Boston is late. It will now leave at six fifteen from platform four, not platform two.", "q": ["Коли й звідки вирушає потяг?", "When and where does the train leave?", "火车几点、从哪个站台开？"], "o": ["6:15, platform 4", "6:15, platform 2", "6:50, platform 4", "6:50, platform 2"]}
+],
+[
+{"id": "b1-1", "s": "I was going to study medicine, but after a summer job in a hospital, I realized it wasn’t for me. Now I’m training to be a teacher.", "q": "What is he doing now?", "o": ["learning to teach", "studying medicine", "working in a hospital", "looking for a summer job"]},
+{"id": "b1-2", "s": "We got to the museum and found out it’s closed on Mondays. We were disappointed, but there was a great café nearby, so the day wasn’t wasted.", "q": "How was their day?", "o": ["It turned out all right.", "It was completely wasted.", "The museum was excellent.", "The café was disappointing."]},
+{"id": "b1-3", "s": "Your order was supposed to arrive on Thursday, but because of the storm, it won’t be delivered until Monday. We won’t charge you for shipping.", "q": "What will the customer get?", "o": ["free delivery", "a full refund", "the order on Thursday", "a discount on the next order"]},
+{"id": "b1-4", "s": "Could you send me the report by Wednesday instead of Friday? My boss wants to see it before the meeting.", "q": "She wants the report ___.", "o": ["earlier than planned", "later than planned", "after the meeting", "on Friday, as planned"]},
+{"id": "b1-5", "s": "I don’t mind cooking. It’s cleaning up afterwards that I can’t stand.", "q": "What does he hate?", "o": ["washing the dishes", "making dinner", "eating alone", "shopping for food"]}
+],
+[
+{"id": "b2-1", "s": "The movie got terrible reviews, so I went in expecting the worst. Honestly, I don’t know what the critics were watching.", "q": "She thinks the movie was ___.", "o": ["better than the critics said", "just as bad as the critics said", "even worse than she expected", "too difficult to understand"]},
+{"id": "b2-2", "s": "She must have left her keys at the office, because she was still looking for them when I drove off.", "q": "What do we learn?", "o": ["The keys are probably at the office.", "She found her keys in the car.", "He drove off with her keys.", "She lost her keys on the way to work."]},
+{"id": "b2-3", "s": "I’m not saying the plan won’t work. I’m just saying we should have asked the people who will actually have to use it.", "q": "What is his criticism?", "o": ["Nobody asked the users.", "The plan is sure to fail.", "The plan costs too much.", "The users disliked the plan."]},
+{"id": "b2-4", "s": "Prices rose by nearly ten percent in the spring, but they’ve leveled off since then, and most experts expect them to stay that way.", "q": "What are prices doing now?", "o": ["staying about the same", "still rising quickly", "falling slowly", "going up and down every month"]},
+{"id": "b2-5", "s": "You’d better get that tooth looked at before it gets any worse. I put mine off for months and ended up paying twice as much.", "q": "What is his advice?", "o": ["See a dentist soon.", "Wait and see if it hurts.", "Find a cheaper dentist.", "Never pay in advance."]}
+],
+[
+{"id": "c1-1", "s": "Far be it from me to tell you how to run your department, but three resignations in a month would set off alarm bells for me.", "q": "What is she doing?", "o": ["giving a polite warning", "announcing her resignation", "apologizing for a mistake", "praising a good manager"]},
+{"id": "c1-2", "s": "It’s not so much that the book is badly written. It’s that it keeps promising an idea that never quite arrives.", "q": "What is his main criticism?", "o": ["It never makes its point.", "The style is clumsy.", "It is far too short.", "It contains too many ideas."]},
+{"id": "c1-3", "s": "Granted, the new road has cut traffic in the center, but at what cost? Three streets of small shops have all but disappeared.", "q": "What has happened to the shops?", "o": ["Almost all of them are gone.", "Only three of them have closed.", "They have moved to the new road.", "They have more customers now."]},
+{"id": "c1-4", "s": "I could have sworn I’d locked the door, but there it was, wide open, with the cat looking very pleased with itself.", "q": "What does he mean?", "o": ["He was sure the door was locked.", "He had promised to lock the door.", "He saw someone open the door.", "He couldn’t find the key."]},
+{"id": "c1-5", "s": "The committee stopped short of calling for her dismissal, though it made no secret of its disappointment.", "q": "What did the committee do?", "o": ["It criticized her but didn’t ask for her to go.", "It demanded that she be fired at once.", "It kept its opinion of her private.", "It defended her against her critics."]}
+],
+[
+{"id": "c2-1", "s": "He’s nothing if not consistent. He’s been wrong about every election since the nineties, and he’s never let that dampen his confidence.", "q": "What is her tone?", "o": ["ironic", "admiring", "apologetic", "anxious"]},
+{"id": "c2-2", "s": "If the minister’s statement was meant to pour oil on troubled waters, somebody must have handed her the wrong can.", "q": "What did the statement do?", "o": ["It made the quarrel worse.", "It calmed everyone down.", "It explained an oil spill.", "It went completely unnoticed."]},
+{"id": "c2-3", "s": "I wouldn’t go so far as to say he lied. Let’s just say he was economical with the truth.", "q": "What does she suggest?", "o": ["He left things out on purpose.", "He told the whole truth.", "He knew nothing about it.", "He is careful with money."]},
+{"id": "c2-4", "s": "The proposal has been sent to yet another committee, which, as we all know, is where good ideas go to die quietly.", "q": "What does he expect?", "o": ["Nothing will come of the proposal.", "The committee will improve the proposal.", "The proposal will soon be approved.", "The committee will be closed down."]},
+{"id": "c2-5", "s": "Her apology was a masterpiece of its kind: eight sentences, four regrets, and not one admission that she had actually done anything.", "q": "What was wrong with the apology?", "o": ["She never admitted any fault.", "She talked for much too long.", "She blamed somebody else.", "She refused to express regret."]}
+]
+]
+},
+"chinese": {
+"pick": [
+[
+{"q": "— 谢谢！ — ___！", "o": ["不客气", "对不起", "再见"], "t": ["— Дякую! — Прошу!", "— Thank you! — You're welcome!"], "l": "a0-02", "n": ["谢谢！ (Дякую!)", "谢谢！ (Thank you!)"]},
+{"q": ["Іду додому й кажу: ___！", "I am leaving, so I say: ___！"], "o": ["再见", "你好", "不客气"], "t": ["До побачення!", "Goodbye!"], "l": "a0-02", "n": ["谢谢！ (Дякую!)", "谢谢！ (Thank you!)"]},
+{"q": "五、六、___、八", "o": ["七", "九", "十"], "t": ["п'ять, шість, сім, вісім", "five, six, seven, eight"], "l": "a0-03", "n": ["一二三 (Один, два, три)", "一二三 (One, two, three)"]},
+{"q": "我___学生。", "o": ["是", "人", "好"], "t": ["Я студент.", "I am a student."], "l": "a0-04", "n": ["Речення з 是", "Sentences with 是"]},
+{"q": "你忙___？", "o": ["吗", "不", "很"], "t": ["Ти зайнятий?", "Are you busy?"], "l": "a0-05", "n": ["Запитання: додай 吗", "Questions: add 吗"]},
+{"q": ["我___忙。(не зайнятий)", "我___忙。(not busy)"], "o": ["不", "是", "吗"], "t": ["Я не зайнятий.", "I am not busy."], "l": "a0-05", "n": ["你忙吗？ (Ти зайнятий?)", "你忙吗？ (Are you busy?)"]},
+{"q": ["«Вода» — це ___.", "\"Water\" is ___."], "o": ["水", "山", "月"], "l": "a0-06", "n": ["水和火 (Вода й вогонь)", "水和火 (Water and fire)"]},
+{"q": ["___是学生。(ми)", "___是学生。(we)"], "o": ["我们", "你们", "他们"], "t": ["Ми студенти.", "We are students."], "l": "a0-07", "n": ["Множина з 们", "Plurals with 们"]},
+{"q": "— 你是老师吗？ — ___。", "o": ["不是", "不忙", "很好"], "t": ["— Ти вчитель? — Ні.", "— Are you a teacher? — No."], "l": "a0-07", "n": ["我们和他们 (Ми і вони)", "我们和他们 (We and they)"]},
+{"q": "这是___？", "o": ["什么", "吗", "很"], "t": ["Що це?", "What is this?"], "l": "a0-08", "n": ["这是什么？ (Що це?)", "这是什么？ (What is this?)"]},
+{"q": "你___什么名字？", "o": ["叫", "是", "问"], "t": ["Як тебе звати?", "What is your name?"], "l": "a0-09", "n": ["Дієслово 叫", "The verb 叫"]},
+{"q": ["她___汉字。(пише)", "她___汉字。(writes)"], "o": ["写", "听", "说"], "t": ["Вона пише ієрогліфи.", "She writes characters."], "l": "a0-10", "n": ["请说中文 (Говоріть китайською)", "请说中文 (Please speak Chinese)"]}
+],
+[
+{"q": "你家有几___人？", "o": ["口", "书", "水"], "t": ["Скільки людей у твоїй родині?", "How many people are in your family?"], "l": "a1-02", "n": ["我爱我家 (Я люблю свою родину)", "我爱我家 (I love my family)"]},
+{"q": "你的电话是___？", "o": ["多少", "几", "谁"], "t": ["Який у тебе номер телефону?", "What is your phone number?"], "l": "a1-03", "n": ["你多大？ (Скільки тобі років?)", "你多大？ (How old are you?)"]},
+{"q": "我很忙，你___？", "o": ["呢", "吗", "的"], "t": ["Я зайнятий, а ти?", "I'm busy, and you?"], "l": "a1-04", "n": ["Повернути запитання: 呢", "Asking back with 呢"]},
+{"q": "2:00 = ___点", "o": ["两", "二", "十"], "t": ["друга година", "two o'clock"], "l": "a1-05", "n": ["现在几点？ (Котра година?)", "现在几点？ (What time is it?)"]},
+{"q": "这个字___写？", "o": ["怎么", "什么", "多少"], "t": ["Як пишеться цей ієрогліф?", "How do you write this character?"], "l": "a1-11", "n": ["Як це зробити: 怎么 + дієслово", "How to do it: 怎么 + verb"]},
+{"q": "我有三___中文书。", "o": ["本", "个", "家"], "t": ["У мене три китайські книжки.", "I have three Chinese books."], "l": "a1-12", "n": ["本: книжки рахують окремо", "本: a special word for books"]},
+{"q": "这个房间___小。", "o": ["有点儿", "一点儿", "一些"], "t": ["Ця кімната трохи замала.", "This room is a bit small."], "l": "a1-15", "n": ["今天天气怎么样？ (Яка сьогодні погода?)", "今天天气怎么样？ (What is the weather like?)"]},
+{"q": "这___衣服很漂亮。", "o": ["件", "本", "口"], "t": ["Ця річ дуже гарна.", "This piece of clothing is beautiful."], "l": "a1-16", "n": ["这件衣服真漂亮！ (Який гарний одяг!)", "这件衣服真漂亮！ (What beautiful clothes!)"]},
+{"q": "请___说一下。", "o": ["再", "还", "也"], "t": ["Скажіть, будь ласка, ще раз.", "Please say it again."], "l": "a1-17", "n": ["再: ще раз", "再: once more"]},
+{"q": "我昨天___上班。", "o": ["没", "不要", "很"], "t": ["Учора я не був на роботі.", "I didn't go to work yesterday."], "l": "a1-18", "n": ["昨天你做了什么？ (Що ти робив учора?)", "昨天你做了什么？ (What did you do yesterday?)"]},
+{"q": "你看___我的手机了吗？", "o": ["见", "听", "找"], "t": ["Ти не бачив мого телефону?", "Have you seen my phone?"], "l": "a1-18", "n": ["昨天你做了什么？ (Що ти робив учора?)", "昨天你做了什么？ (What did you do yesterday?)"]},
+{"q": "我们走___！", "o": ["吧", "吗", "呢"], "t": ["Ходімо!", "Let's go!"], "l": "a1-20", "n": ["Пропозиція з 吧", "Suggestions with 吧"]}
+],
+[
+{"q": "姐姐___我高。", "o": ["比", "很", "最"], "t": ["Сестра вища за мене.", "My sister is taller than me."], "l": "a2-01", "n": ["比: вищий, ніж", "比: more than"]},
+{"q": "你坐___船吗？", "o": ["过", "的", "在"], "t": ["Ти колись плавав на кораблі?", "Have you ever been on a boat?"], "l": "a2-02", "n": ["Дієслово + 过: таке вже було", "Verb + 过: it has happened"]},
+{"q": "因为下雨，___我没去。", "o": ["所以", "为什么", "就"], "t": ["Дощило, тому я не пішов.", "It was raining, so I didn't go."], "l": "a2-04", "n": ["你为什么迟到了？ (Чому ти запізнилася?)", "你为什么迟到了？ (Why are you late?)"]},
+{"q": "我___历史感兴趣。", "o": ["对", "跟", "在"], "t": ["Я цікавлюся історією.", "I'm interested in history."], "l": "a2-05", "n": ["汉语虽然难，但是很有意思 (Китайська важка, але цікава)", "汉语虽然难，但是很有意思 (Chinese is hard but interesting)"]},
+{"q": "他跑___很快。", "o": ["得", "的", "地"], "t": ["Він швидко бігає.", "He runs fast."], "l": "a2-07", "n": ["Дієслово + 得 + оцінка", "Verb + 得 + how"]},
+{"q": "这个字你写___了，再写一遍。", "o": ["错", "开始", "懂"], "t": ["Цей ієрогліф ти написав неправильно, напиши ще раз.", "You wrote this character wrong. Write it again."], "l": "a2-08", "n": ["作业写完了吗？ (Домашнє завдання зробила?)", "作业写完了吗？ (Have you finished your homework?)"]},
+{"q": "你想喝茶___喝咖啡？", "o": ["还是", "或者", "离"], "t": ["Ти хочеш чаю чи кави?", "Would you like tea or coffee?"], "l": "a2-12", "n": ["往左还是往右？ (Ліворуч чи праворуч?)", "往左还是往右？ (Left or right?)"]},
+{"q": "我家___学校很近。", "o": ["离", "从", "往"], "t": ["Мій дім близько до школи.", "My home is near the school."], "l": "a2-12", "n": ["往左还是往右？ (Ліворуч чи праворуч?)", "往左还是往右？ (Left or right?)"]},
+{"q": "请___门关上。", "o": ["把", "给", "在"], "t": ["Зачини, будь ласка, двері.", "Please close the door."], "l": "a2-15", "n": ["把: що ми робимо з річчю", "把: what we do with a thing"]},
+{"q": "我的词典___同学借走了。", "o": ["被", "把", "让我"], "t": ["Мій словник узяв одногрупник.", "My dictionary was borrowed by a classmate."], "l": "a2-16", "n": ["被: з річчю щось зробили", "被: something was done to it"]},
+{"q": "如果下雨，我们___不去公园了。", "o": ["就", "才", "还"], "t": ["Якщо піде дощ, ми не підемо в парк.", "If it rains, we won't go to the park."], "l": "a2-17", "n": ["如果放假，我们就去旅游 (Якщо будуть вихідні, поїдемо в подорож)", "如果放假，我们就去旅游 (If we have a holiday, let's travel)"]},
+{"q": "30 000 = 三___", "o": ["万", "千", "百"], "t": ["тридцять тисяч", "thirty thousand"], "l": "a2-18", "n": ["天气越来越冷 (Стає дедалі холодніше)", "天气越来越冷 (It's getting colder and colder)"]}
+],
+[
+{"q": "这件事___谁负责？", "o": ["由", "按照", "离"], "t": ["Хто за це відповідає?", "Who is in charge of this?"], "l": "b1-01", "n": ["Хто за це береться: 由", "Who does it: 由"]},
+{"q": "我们___经理的要求准备资料。", "o": ["按照", "由", "被"], "t": ["Ми готуємо матеріали так, як просить керівник.", "We are preparing the materials as the manager asked."], "l": "b1-01", "n": ["Відповідно до: 按照", "According to: 按照"]},
+{"q": "没有公交车了，我___走路回家。", "o": ["只好", "却", "不但"], "t": ["Автобусів уже не було, довелося йти додому пішки.", "There were no more buses, so I had to walk home."], "l": "b1-04", "n": ["Довелося: 只好", "Had to: 只好"]},
+{"q": "快走吧，再晚就___了！", "o": ["来不及", "来得及", "正好"], "t": ["Ходімо швидше, бо не встигнемо!", "Hurry up, or we'll be too late!"], "l": "b1-05", "n": ["坐高铁去旅行 (Подорож швидкісним поїздом)", "坐高铁去旅行 (Travelling by high-speed rail)"]},
+{"q": "___年龄的增长，他越来越冷静。", "o": ["随着", "按照", "由"], "t": ["З віком він стає дедалі спокійнішим.", "As he gets older, he becomes calmer and calmer."], "l": "b1-05", "n": ["Разом зі зміною: 随着", "As something changes: 随着"]},
+{"q": "___多忙，他都给妈妈打电话。", "o": ["不管", "要是", "虽然"], "t": ["Хоч який зайнятий, він дзвонить мамі.", "No matter how busy he is, he rings his mum."], "l": "b1-06", "n": ["迷路了怎么办？ (Заблукали: що робити?)", "迷路了怎么办？ (Lost! What now?)"]},
+{"q": "他太累了，___站着也能睡觉。", "o": ["甚至", "千万", "因此"], "t": ["Він такий утомлений, що засне навіть стоячи.", "He's so tired that he could even sleep standing up."], "l": "b1-09", "n": ["Навіть: 甚至", "Even: 甚至"]},
+{"q": "对不起，我向你___。", "o": ["道歉", "原谅", "抱歉"], "t": ["Вибач, я перепрошую.", "I'm sorry. I apologize to you."], "l": "b1-11", "n": ["这件事让我很高兴 (Почуття та їхні причини)", "这件事让我很高兴 (Feelings and their causes)"]},
+{"q": "多穿一点儿，___会感冒。", "o": ["否则", "因此", "而是"], "t": ["Вдягнися тепліше, інакше застудишся.", "Dress warmly, otherwise you'll catch a cold."], "l": "b1-13", "n": ["Інакше: 否则", "Otherwise: 否则"]},
+{"q": "他病了，但是___去上班。", "o": ["仍然", "于是", "从来"], "t": ["Він захворів, але все одно ходить на роботу.", "He is ill but still goes to work."], "l": "b1-15", "n": ["Усе ще: 仍然", "Still: 仍然"]},
+{"q": "他___自己的名字都不会写。", "o": ["连", "把", "对"], "t": ["Він навіть свого імені не вміє написати.", "He can't even write his own name."], "l": "b1-20", "n": ["手机改变生活 (Телефон змінює життя)", "手机改变生活 (How phones change our lives)"]},
+{"q": "___你已经决定了，我就不说了。", "o": ["既然", "不论", "然而"], "t": ["Якщо ти вже вирішив, я мовчу.", "Since you've already decided, I'll say no more."], "l": "b1-21", "n": ["我同意你的看法 (Згода й незгода)", "我同意你的看法 (Agreeing and disagreeing)"]}
+],
+[
+{"q": "___签了合同，就不能随便改。", "o": ["一旦", "虽然", "不仅"], "t": ["Щойно підпишеш договір, просто так його не зміниш.", "Once you've signed the contract, you can't just change it."], "l": "b2-02", "n": ["毕业以后 (Після університету)", "毕业以后 (After graduation)"]},
+{"q": "灯还亮着，___有人在家。", "o": ["可见", "总之", "从而"], "t": ["Світло ще горить, отже, хтось удома.", "The light is still on, so clearly someone is at home."], "l": "b2-04", "n": ["Звідси видно: 可见", "It shows that: 可见"]},
+{"q": "学校改进了设备，___提高了教学质量。", "o": ["从而", "总之", "然而"], "t": ["Школа оновила обладнання й так поліпшила навчання.", "The school improved its equipment and so raised the quality of teaching."], "l": "b2-04", "n": ["会议和讨论 (Наради й дискусії)", "会议和讨论 (Meetings and discussions)"]},
+{"q": "这个广告___年轻人。", "o": ["针对", "推荐", "满足于"], "t": ["Ця реклама розрахована на молодь.", "This advert is aimed at young people."], "l": "b2-05", "n": ["广告有用吗？ (Чи діє реклама?)", "广告有用吗？ (Does advertising work?)"]},
+{"q": "他不但不生气，___笑了。", "o": ["反而", "哪怕", "彼此"], "t": ["Він не лише не розсердився, а навіть засміявся.", "Far from getting angry, he laughed."], "l": "b2-07", "n": ["代沟 (Різниця поколінь)", "代沟 (The generation gap)"]},
+{"q": "___下大雪，他也去上班。", "o": ["哪怕", "自从", "反而"], "t": ["Навіть у сильний снігопад він іде на роботу.", "Even in heavy snow he goes to work."], "l": "b2-07", "n": ["代沟 (Різниця поколінь)", "代沟 (The generation gap)"]},
+{"q": "他的病___没有好转。", "o": ["始终", "过于", "逐步"], "t": ["Його хвороба так і не відступила.", "His illness never improved."], "l": "b2-10", "n": ["Весь час: 始终", "All along: 始终"]},
+{"q": "___你的帮助，我早就放弃了。", "o": ["要不是", "不然", "此后"], "t": ["Якби не твоя допомога, я б давно здався.", "If it weren't for your help, I'd have given up long ago."], "l": "b2-11", "n": ["安慰朋友 (Як утішити друга)", "安慰朋友 (Comforting a friend)"]},
+{"q": "听着这首歌，我___回到了童年。", "o": ["仿佛", "似的", "象征"], "t": ["Слухаю цю пісню й ніби повертаюся в дитинство.", "Listening to this song, it is as if I were a child again."], "l": "b2-14", "n": ["Ніби: 仿佛", "As if: 仿佛"]},
+{"q": "大家都说他会赢，他___赢了。", "o": ["果然", "居然", "从前"], "t": ["Усі казали, що він виграє, і він справді виграв.", "Everyone said he would win, and sure enough he did."], "l": "b2-17", "n": ["Як і слід було чекати: 果然", "Sure enough: 果然"]},
+{"q": "这次事故___了很大的损失。", "o": ["造成", "促进", "胜利"], "t": ["Ця аварія завдала великих збитків.", "The accident caused heavy losses."], "l": "b2-17", "n": ["历史人物 (Постаті історії)", "历史人物 (Figures from history)"]},
+{"q": "长城___中国北部。", "o": ["位于", "位置", "面临"], "t": ["Велика стіна розташована на півночі Китаю.", "The Great Wall is in northern China."], "l": "b2-18", "n": ["长城内外 (По обидва боки Великої стіни)", "长城内外 (On both sides of the Great Wall)"]}
+],
+[
+{"q": "房子已经租好了，___家具，我们慢慢买。", "o": ["至于", "为何", "期限"], "t": ["Квартиру вже винайняли, а щодо меблів, купуватимемо поступово.", "The flat is rented. As for furniture, we'll buy it bit by bit."], "l": "c1-01", "n": ["А щодо…: 至于", "As for: 至于"]},
+{"q": "___参加投票的人，都可以发表意见。", "o": ["凡是", "除非", "至于"], "t": ["Кожен, хто бере участь у голосуванні, може висловитися.", "Everyone who takes part in the vote may give an opinion."], "l": "c1-02", "n": ["提出观点 (Формулюємо тезу)", "提出观点 (Stating a position)"]},
+{"q": "广告说得好，产品___好。", "o": ["未必", "难免", "毫无"], "t": ["Реклама гарна, а товар не обов'язково.", "The advertisement sounds good; the product isn't necessarily good."], "l": "c1-02", "n": ["提出观点 (Формулюємо тезу)", "提出观点 (Stating a position)"]},
+{"q": "他___准时，今天怎么还没来？", "o": ["一向", "特意", "轮流"], "t": ["Він завжди приходить вчасно, чому ж його досі нема?", "He's always punctual. Why isn't he here yet?"], "l": "c1-05", "n": ["人口与家庭 (Населення й родина)", "人口与家庭 (Population and family)"]},
+{"q": "早上天气很好，___下午下起了大雪。", "o": ["不料", "以便", "就算"], "t": ["Зранку було гарно, аж раптом удень пішов сильний сніг.", "The morning was fine, but unexpectedly it snowed hard in the afternoon."], "l": "c1-06", "n": ["Аж раптом: 不料", "Unexpectedly: 不料"]},
+{"q": "出发前请检查护照，___出问题。", "o": ["以免", "以便", "就算"], "t": ["Перед виходом перевірте паспорт, щоб не було неприємностей.", "Check your passport before you leave to avoid problems."], "l": "c1-07", "n": ["法律与公正 (Право і справедливість)", "法律与公正 (Law and justice)"]},
+{"q": "听了他的笑话，大家___笑了起来。", "o": ["不禁", "不得", "不宜"], "t": ["Почувши його жарт, усі мимоволі засміялися.", "Hearing his joke, everyone couldn't help laughing."], "l": "c1-10", "n": ["媒体与真相 (Медіа і правда)", "媒体与真相 (Media and truth)"]},
+{"q": "台风来了，沿海地区___了很大损失。", "o": ["遭受", "受灾", "供应"], "t": ["Прийшов тайфун, і приморські райони зазнали великих збитків.", "A typhoon came, and the coastal areas suffered heavy losses."], "l": "c1-20", "n": ["中国近代史 (Китай у XIX–XX століттях)", "中国近代史 (China in the 19th and 20th centuries)"]},
+{"q": "___你的帮助，我们才准时到达码头。", "o": ["多亏", "即便", "为此"], "t": ["Завдяки твоїй допомозі ми вчасно дісталися пристані.", "Thanks to your help we got to the wharf on time."], "l": "c1-21", "n": ["基督教在中国 (Християнство в Китаї)", "基督教在中国 (Christianity in China)"]},
+{"q": "他___迟到，是因为路上堵车。", "o": ["之所以", "以便", "进而"], "t": ["Він спізнився, бо на дорозі був затор.", "He was late because of a traffic jam."], "l": "c1-23", "n": ["写议论文 (Пишемо аргументативне есе)", "写议论文 (Writing an argumentative essay)"]},
+{"q": "对大家的意见，我们会认真___考虑。", "o": ["加以", "之所以", "足以"], "t": ["Думки всіх ми уважно розглянемо.", "We will give careful consideration to everyone's views."], "l": "c1-23", "n": ["写议论文 (Пишемо аргументативне есе)", "写议论文 (Writing an argumentative essay)"]},
+{"q": "这些证据___证明他是对的。", "o": ["足以", "加以", "只顾"], "t": ["Цих доказів досить, щоб довести його правоту.", "This evidence is enough to prove that he is right."], "l": "c1-23", "n": ["写议论文 (Пишемо аргументативне есе)", "写议论文 (Writing an argumentative essay)"]}
+],
+[
+{"q": "对违反规定的人，公司将___处罚。", "o": ["予以", "基于", "鉴于"], "t": ["Порушників правил компанія покарає.", "The company will penalize those who break the rules."], "l": "c2-01", "n": ["Надати, піддати: 予以", "To give, to accord: 予以"]},
+{"q": "___花时间后悔，不如重新开始。", "o": ["与其", "宁可", "岂"], "t": ["Ніж гаяти час на жаль, краще почати наново.", "Rather than spend time on regrets, better start again."], "l": "c2-02", "n": ["新闻评论 (Публіцистика й колонки)", "新闻评论 (News commentary)"]},
+{"q": "他说的___是些老话，没有新意。", "o": ["无非", "岂", "宁可"], "t": ["Він каже лише давно відоме, нічого нового.", "What he says is nothing but old stuff, with no new idea."], "l": "c2-02", "n": ["新闻评论 (Публіцистика й колонки)", "新闻评论 (News commentary)"]},
+{"q": "凡参加活动者，___可获得礼品一份。", "o": ["均", "兹", "若"], "t": ["Кожен учасник заходу отримає подарунок.", "All participants will receive a gift."], "l": "c2-03", "n": ["公文与合同 (Офіційні документи й договори)", "公文与合同 (Official documents and contracts)"]},
+{"q": "请于本月底前缴费，___不候。", "o": ["逾期", "即日", "届时"], "t": ["Сплатіть до кінця місяця: пізніше оплату не приймаємо.", "Please pay before the end of the month; late payments will not be accepted."], "l": "c2-03", "n": ["公文与合同 (Офіційні документи й договори)", "公文与合同 (Official documents and contracts)"]},
+{"q": "谈了三个小时，双方终于达成了___。", "o": ["共识", "分歧", "僵局"], "t": ["Після трьох годин сторони нарешті дійшли згоди.", "After three hours of talks the two sides finally reached a consensus."], "l": "c2-04", "n": ["谈判 (Переговори)", "谈判 (Negotiation)"]},
+{"q": "我们俩很有___，不用说话就明白。", "o": ["默契", "口气", "眼色"], "t": ["Ми розуміємо одне одного без слів.", "We understand each other without words."], "l": "c2-05", "n": ["口语中的言外之意 (Натяки й підтекст)", "口语中的言外之意 (Reading between the lines)"]},
+{"q": "听了老师的解释，我___，原来是这样！", "o": ["恍然大悟", "无精打采", "东张西望"], "t": ["Після пояснення вчителя мене осяяло: ось воно як!", "After the teacher's explanation it dawned on me: so that's how it is!"], "l": "c2-06", "n": ["四字格的节奏 (Ритм чотирискладових виразів)", "四字格的节奏 (The rhythm of four-character phrases)"]},
+{"q": "中国的诗歌传统___。", "o": ["源远流长", "循序渐进", "举一反三"], "t": ["Китайська поетична традиція дуже давня.", "China's poetic tradition goes back a very long way."], "l": "c2-09", "n": ["文言文语法（一） (Граматика веньяню 1)", "文言文语法（一） (Classical grammar 1)"]},
+{"q": "条件变了，你还用老办法，这不是___吗？", "o": ["刻舟求剑", "亡羊补牢", "揠苗助长"], "t": ["Умови змінилися, а ти все по-старому. Хіба це не «шукати меч за зарубкою»?", "Conditions have changed and you still use the old method. Isn't that \"marking the boat to find the sword\"?"], "l": "c2-10", "n": ["文言文语法（二） (Граматика веньяню 2)", "文言文语法（二） (Classical grammar 2)"]},
+{"q": "这座城市以古老的城墙___。", "o": ["著称", "不愧", "抱负"], "t": ["Це місто славиться давніми мурами.", "This city is noted for its ancient walls."], "l": "c2-11", "n": ["《史记》选读 (Читаємо «Історичні записки»)", "《史记》选读 (Reading the Records of the Grand Historian)"]},
+{"q": "他被人___，在监狱里关了三年。", "o": ["冤枉", "报仇", "忍耐"], "t": ["Його обмовили, і він три роки просидів у в'язниці.", "He was wronged and spent three years in prison."], "l": "c2-11", "n": ["《史记》选读 (Читаємо «Історичні записки»)", "《史记》选读 (Reading the Records of the Grand Historian)"]}
+]
+],
+"own": [
+[
+{"q": ["Я українець / українка.", "I am Ukrainian."], "w": ["我", "是", "乌克兰", "人"], "e": "。", "l": "a0-04", "n": ["Речення з 是", "Sentences with 是"]},
+{"q": ["Я теж зайнятий.", "I am busy too."], "w": ["我", "也", "很", "忙"], "e": "。", "l": "a0-05", "n": ["你忙吗？ (Ти зайнятий?)", "你忙吗？ (Are you busy?)"]},
+{"q": ["Вони теж студенти.", "They are students too."], "w": ["他们", "也", "是", "学生"], "e": "。", "l": "a0-07", "n": ["Множина з 们", "Plurals with 们"]},
+{"q": ["Що це за чай?", "What tea is this?"], "w": ["这", "是", "什么", "茶"], "e": "？", "l": "a0-08", "n": ["这是什么？ (Що це?)", "这是什么？ (What is this?)"]},
+{"q": ["Як її звати?", "What is her name?"], "w": ["她", "叫", "什么", "名字"], "e": "？", "l": "a0-09", "n": ["Дієслово 叫", "The verb 叫"]},
+{"q": ["Ти студент?", "Are you a student?"], "w": ["你", "是", "学生", "吗"], "e": "？", "l": "a0-05", "n": ["Запитання: додай 吗", "Questions: add 吗"]},
+{"q": ["То не ієрогліф.", "That is not a Chinese character."], "w": ["那", "不", "是", "汉字"], "e": "。", "l": "a0-08", "n": ["这是什么？ (Що це?)", "这是什么？ (What is this?)"]}
+],
+[
+{"q": ["Що під стільцем?", "What is under the chair?"], "w": ["椅子", "下边", "有", "什么"], "e": "？", "l": "a1-07", "n": ["我的手机在哪儿？ (Де мій телефон?)", "我的手机在哪儿？ (Where is my phone?)"]},
+{"q": ["У сестрички вісім книжок.", "My little sister has eight books."], "w": ["妹妹", "有", "八", "本", "书"], "e": "。", "l": "a1-12", "n": ["本: книжки рахують окремо", "本: a special word for books"]},
+{"q": ["Хочу поставити тобі запитання.", "I'd like to ask you a question."], "w": ["我", "想", "问", "你", "一", "个", "问题"], "e": "。", "b": ["一个问题我想问你"], "l": "a1-20", "n": ["请进！ (Заходьте!)", "请进！ (Come in!)"]},
+{"q": ["Який одяг тобі подобається?", "Which piece of clothing do you like?"], "w": ["你", "喜欢", "哪", "件", "衣服"], "e": "？", "b": ["哪件衣服你喜欢", "衣服你喜欢哪件"], "l": "a1-16", "n": ["这件衣服真漂亮！ (Який гарний одяг!)", "这件衣服真漂亮！ (What beautiful clothes!)"]},
+{"q": ["Вона не снідала.", "She didn't eat breakfast."], "w": ["她", "没有", "吃", "早饭"], "e": "。", "b": ["早饭她没有吃"], "l": "a1-18", "n": ["Не зробив: 没 (有)", "Did not: 没 (有)"]},
+{"q": ["Що ти робиш?", "What are you doing?"], "w": ["你", "在", "做", "什么", "呢"], "e": "？", "l": "a1-19", "n": ["喂，你在做什么呢？ (Алло, що ти робиш?)", "喂，你在做什么呢？ (Hello, what are you doing?)"]},
+{"q": ["Напишіть, будь ласка, своє ім'я.", "Please write your name."], "w": ["请", "写", "一下", "你", "的", "名字"], "e": "。", "b": ["你的名字请写一下"], "l": "a1-17", "n": ["Дієслово + 一下", "Verb + 一下"]}
+],
+[
+{"q": ["Сьогодні холодніше, ніж учора.", "Today is colder than yesterday."], "w": ["今天", "比", "昨天", "冷"], "e": "。", "l": "a2-01", "n": ["比: вищий, ніж", "比: more than"]},
+{"q": ["Вона вчить нас говорити китайською.", "She teaches us to speak Chinese."], "w": ["她", "教", "我们", "说", "汉语"], "e": "。", "l": "a2-06", "n": ["请帮我一下 (Допоможи мені, будь ласка)", "请帮我一下 (Please help me)"]},
+{"q": ["Вона чудово танцює.", "She dances really well."], "w": ["她", "跳舞", "跳", "得", "非常", "好"], "e": "。", "l": "a2-07", "n": ["Дієслово + 得 + оцінка", "Verb + 得 + how"]},
+{"q": ["Біля дверей хтось стоїть.", "Someone is standing at the door."], "w": ["门口", "站着", "一", "个", "人"], "e": "。", "l": "a2-10", "n": ["着: стан триває", "着: the state goes on"]},
+{"q": ["Вона повернула мені книжку.", "She gave the book back to me."], "w": ["她", "把", "书", "还", "给", "我", "了"], "e": "。", "l": "a2-15", "n": ["把: що ми робимо з річчю", "把: what we do with a thing"]},
+{"q": ["Торт з'їли діти.", "The cake was eaten up by the children."], "w": ["蛋糕", "被", "孩子们", "吃完", "了"], "e": "。", "l": "a2-16", "n": ["被: з річчю щось зробили", "被: something was done to it"]},
+{"q": ["Я приїхав швидкісним потягом.", "I came by high-speed train."], "w": ["我", "是", "坐", "高铁", "来", "的"], "e": "。", "l": "a2-11", "n": ["是…的: коли, де, як", "是…的: when, where, how"]}
+],
+[
+{"q": ["Він справив на мене гарне враження.", "He made a good impression on me."], "w": ["他", "给", "我", "的", "印象", "很", "好"], "e": "。", "l": "b1-02", "n": ["第一次面试 (Перша співбесіда)", "第一次面试 (My first job interview)"]},
+{"q": ["Він не лише має досвід, а ще й старанний.", "He not only has experience but also works hard."], "w": ["他", "不仅", "有", "经验，", "还", "很", "努力"], "e": "。", "l": "b1-01", "n": ["Не лише…, а й…: 不仅……，还……", "Not only… but also…: 不仅……，还……"]},
+{"q": ["Хоч який зайнятий, треба відпочивати.", "However busy you are, you must rest."], "w": ["即使", "再", "忙，", "也", "要", "休息"], "e": "。", "l": "b1-07", "n": ["Навіть якщо: 即使……，也……", "Even if: 即使……，也……"]},
+{"q": ["Дитина з кожним роком вища.", "The child gets taller every year."], "w": ["孩子", "一", "年", "比", "一", "年", "高"], "e": "。", "l": "b1-08", "n": ["运动的习惯 (Спорт і звички)", "运动的习惯 (Sport and habits)"]},
+{"q": ["Автобусом повільніше, ніж на метро.", "The bus is not as fast as the metro."], "w": ["坐", "公交车", "不如", "坐", "地铁", "快"], "e": "。", "l": "b1-10", "n": ["Краще B, ніж A: A 不如 B", "B is better than A: A 不如 B"]},
+{"q": ["Це мене дуже розчарувало.", "This disappointed me a lot."], "w": ["这", "件", "事", "让", "我", "很", "失望"], "e": "。", "l": "b1-11", "n": ["这件事让我很高兴 (Почуття та їхні причини)", "这件事让我很高兴 (Feelings and their causes)"]},
+{"q": ["Дякую тобі за допомогу.", "Thank you for helping me."], "w": ["感谢", "你", "对", "我", "的", "帮助"], "e": "。", "l": "b1-16", "n": ["送礼的学问 (Мистецтво дарувати)", "送礼的学问 (The art of giving gifts)"]}
+],
+[
+{"q": ["Він уміє пояснити суть простими словами.", "He is good at explaining things in simple words."], "w": ["他", "善于", "用", "简单", "的", "话", "说明", "道理"], "e": "。", "l": "b2-01", "n": ["我的专业 (Мій фах)", "我的专业 (My field of study)"]},
+{"q": ["Він сам узяв на себе всю відповідальність.", "He took full responsibility of his own accord."], "w": ["他", "主动", "承担", "了", "全部", "责任"], "e": "。", "b": ["全部责任他主动承担了"], "l": "b2-03", "n": ["办公室里 (Робочі стосунки)", "办公室里 (Office life)"]},
+{"q": ["Поразка зовсім не страшна.", "Failure is nothing to be afraid of."], "w": ["失败", "并", "不", "可怕"], "e": "。", "l": "b2-11", "n": ["安慰朋友 (Як утішити друга)", "安慰朋友 (Comforting a friend)"]},
+{"q": ["Вони пожертвували багато книжок дітям із гірських районів.", "They donated many books to children in mountain areas."], "w": ["他们", "为", "山区", "的", "孩子", "捐", "了", "很多", "书"], "e": "。", "b": ["为山区的孩子他们捐了很多书"], "l": "b2-12", "n": ["志愿者 (Волонтери)", "志愿者 (Volunteers)"]},
+{"q": ["Цей вірш відображає думки поета.", "This poem reflects the poet's thoughts."], "w": ["这", "首", "诗", "反映了", "诗人", "的", "思想"], "e": "。", "l": "b2-16", "n": ["唐诗入门 (Перші вірші доби Тан)", "唐诗入门 (First steps in Tang poetry)"]},
+{"q": ["Він зробив величезний внесок для країни.", "He made a great contribution to his country."], "w": ["他", "为", "国家", "作出了", "伟大", "的", "贡献"], "e": "。", "l": "b2-17", "n": ["历史人物 (Постаті історії)", "历史人物 (Figures from history)"]},
+{"q": ["Оформлювати запис потрібно особисто.", "You must complete the registration in person."], "w": ["报名", "手续", "必须", "由", "本人", "办理"], "e": "。", "l": "b2-22", "n": ["写一封正式的信 (Офіційний лист)", "写一封正式的信 (Writing a formal letter)"]}
+],
+[
+{"q": ["Його думка здається слушною, а насправді дуже однобічна.", "His view seems reasonable but is in fact very one-sided."], "w": ["他", "的", "看法", "看似", "有", "道理，", "其实", "很", "片面"], "e": "。", "l": "c1-02", "n": ["提出观点 (Формулюємо тезу)", "提出观点 (Stating a position)"]},
+{"q": ["Машина не замінить людських почуттів.", "A machine can't replace human feelings."], "w": ["机器", "取代", "不了", "人", "的", "感情"], "e": "。", "b": ["人的感情机器取代不了"], "l": "c1-06", "n": ["人工智能 (Штучний інтелект)", "人工智能 (Artificial intelligence)"]},
+{"q": ["Щодо ціни, вітчизняне дешевше.", "As far as price goes, the domestic one is cheaper."], "w": ["就", "价格", "而言，", "国产", "的", "更", "便宜"], "e": "。", "b": ["国产的就价格而言更便宜"], "l": "c1-09", "n": ["Що стосується: 就…而言", "As far as … goes: 就…而言"]},
+{"q": ["Це правда, якої ми не знали.", "This is a truth we did not know."], "w": ["这", "是", "我们", "所", "不", "知道", "的", "真相"], "e": "。", "l": "c1-10", "n": ["Те, що…: 所 + дієслово", "That which: 所 + verb"]},
+{"q": ["Актори розсмішили глядачів до реготу.", "The performers had the audience roaring with laughter."], "w": ["演员", "把", "观众", "逗", "得", "哈哈", "大笑"], "e": "。", "l": "c1-11", "n": ["幽默与相声 (Гумор і сяншен)", "幽默与相声 (Humour and crosstalk)"]},
+{"q": ["Випробування зміцнили його віру.", "The trials made his conviction firmer."], "w": ["考验", "使", "他", "的", "信念", "更加", "坚定"], "e": "。", "l": "c1-24", "n": ["约翰福音第一章 (Івана 1 у 和合本: слово 道. Повторення C1)", "约翰福音第一章 (John 1 in the Union Version: the word 道. C1 review)"]},
+{"q": ["Лише старанним навчанням надолужиш прогалини.", "Only by hard study can you make up for your weaknesses."], "w": ["下", "功夫", "学习", "才", "能", "弥补", "不足"], "e": "。", "l": "c1-14", "n": ["孔子与《论语》 (Конфуцій і «Бесіди й судження»)", "孔子与《论语》 (Confucius and the Analects)"]}
+],
+[
+{"q": ["Він категорично відхилив вимогу другої сторони.", "He flatly refused the other side's demand."], "w": ["他", "斩钉截铁", "地", "拒绝", "了", "对方", "的", "要求"], "e": "。", "b": ["对方的要求他斩钉截铁地拒绝了"], "l": "c2-04", "n": ["谈判 (Переговори)", "谈判 (Negotiation)"]},
+{"q": ["Він довго зважував, перш ніж написати це речення.", "He weighed his words for a long time before writing this sentence."], "w": ["他", "斟酌", "了", "很", "久", "才", "写", "下", "这", "句", "话"], "e": "。", "b": ["这句话他斟酌了很久才写下"], "l": "c2-08", "n": ["同义词辨析 (Тонкощі синонімів)", "同义词辨析 (Fine shades of synonyms)"]},
+{"q": ["Комісія вже затвердила проєкт.", "The draft has already been approved by the committee."], "w": ["草案", "已经", "由", "委员会", "审定"], "e": "。", "l": "c2-20", "n": ["圣经译本比较 (Порівнюємо китайські переклади Біблії)", "圣经译本比较 (Comparing Chinese Bible translations)"]},
+{"q": ["Добрий переклад зберігає смак оригіналу.", "A good translation keeps the original flavour."], "w": ["好", "的", "译文", "读", "起来", "原汁原味"], "e": "。", "l": "c2-19", "n": ["翻译：信、达、雅 (Переклад: точність, зрозумілість, краса)", "翻译：信、达、雅 (Translation: faithful, clear, elegant)"]},
+{"q": ["Її слово дало мені багато думок.", "Her speech gave me much to think about."], "w": ["她", "的", "致辞", "给", "了", "我", "很", "大", "的", "启迪"], "e": "。", "l": "c2-24", "n": ["自己的声音 (Власний стиль. Підсумковий проєкт C2)", "自己的声音 (Your own voice. C2 final project)"]},
+{"q": ["Його красномовство захопило суддів.", "His eloquence won the admiration of the jury."], "w": ["他", "的", "口才", "让", "评委", "十分", "佩服"], "e": "。", "l": "c2-23", "n": ["即兴演讲与辩论 (Імпровізована промова й дебати)", "即兴演讲与辩论 (Impromptu speaking and debate)"]},
+{"q": ["Автор розкриває загадку лише в епілозі.", "Only in the epilogue does the author resolve the suspense."], "w": ["作者", "到", "尾声", "才", "解开", "悬念"], "e": "。", "b": ["到尾声作者才解开悬念", "悬念作者到尾声才解开"], "l": "c2-15", "n": ["现当代文学 (Сучасна література)", "现当代文学 (Modern and contemporary fiction)"]}
+]
+],
+"hear": [
+[
+{"id": "a0-p1", "s": "妈妈", "q": ["Яке слово ти чуєш?", "Which word do you hear?"], "o": ["māma", "máma", "mǎma", "màma"]},
+{"id": "a0-p2", "s": "老师", "q": ["Яке слово ти чуєш?", "Which word do you hear?"], "o": ["lǎoshī", "láoshī", "lǎoshì", "lāoshí"]},
+{"id": "a0-p3", "s": "名字", "q": ["Яке слово ти чуєш?", "Which word do you hear?"], "o": ["míngzi", "mìngzi", "mǐngzi", "mínzi"]},
+{"id": "a0-1", "s": "我是老师，你呢？", "q": ["Хто вона за професією?", "What is her job?"], "o": [["учителька", "teacher"], ["студентка", "student"], ["лікарка", "doctor"], ["водійка", "driver"]]},
+{"id": "a0-2", "s": "谢谢你！", "q": ["Що він каже?", "What is he saying?"], "o": [["Дякую!", "Thank you!"], ["До побачення!", "Goodbye!"], ["Привіт!", "Hello!"], ["Вибач!", "Sorry!"]]},
+{"id": "a0-3", "s": "我不忙。", "q": ["Що вона каже?", "What is she saying?"], "o": [["Я не зайнята.", "I’m not busy."], ["Я дуже зайнята.", "I’m very busy."], ["Ти зайнятий?", "Are you busy?"], ["Я не китаянка.", "I’m not Chinese."]]},
+{"id": "a0-4", "s": "五、八、九。", "q": ["Які числа ти чуєш?", "Which numbers do you hear?"], "o": ["5, 8, 9", "5, 6, 9", "3, 8, 9", "5, 8, 6"]},
+{"id": "a0-5", "s": "这是什么？", "q": ["Про що вона питає?", "What is she asking?"], "o": [["Що це?", "What is this?"], ["Хто це?", "Who is this?"], ["Де це?", "Where is it?"], ["Скільки коштує?", "How much is it?"]]}
+],
+[
+{"id": "a1-p1", "s": "北京", "q": ["Яке слово ти чуєш?", "Which word do you hear?"], "o": ["Běijīng", "Bēijīng", "Běijǐng", "Péijīng"]},
+{"id": "a1-p2", "s": "吃饭", "q": ["Яке слово ти чуєш?", "Which word do you hear?"], "o": ["chīfàn", "cīfàn", "chīfān", "qīfàn"]},
+{"id": "a1-1", "s": "我家有四口人，爸爸、妈妈、姐姐和我。", "q": ["Скільки людей у його родині?", "How many people are in his family?"], "o": ["4", "3", "5", "6"]},
+{"id": "a1-2", "s": "现在八点，我九点上班。", "q": ["О котрій вона починає працювати?", "When does she start work?"], "o": ["9:00", "8:00", "8:30", "10:00"]},
+{"id": "a1-3", "s": "我想买这件衣服，多少钱？", "q": ["Що він хоче купити?", "What does he want to buy?"], "o": [["одяг", "clothes"], ["книжку", "a book"], ["фрукти", "fruit"], ["квиток", "a ticket"]]},
+{"id": "a1-4", "s": "今天很冷，我不想去公园。", "q": ["Чому вона не хоче йти в парк?", "Why doesn’t she want to go to the park?"], "o": [["Холодно.", "It’s cold."], ["Іде дощ.", "It’s raining."], ["Вона зайнята.", "She’s busy."], ["Далеко.", "It’s far."]]},
+{"id": "a1-5", "s": "我昨天坐火车去北京了。", "q": ["Як він дістався до Пекіна?", "How did he get to Beijing?"], "o": [["потягом", "by train"], ["літаком", "by plane"], ["автобусом", "by bus"], ["машиною", "by car"]]}
+],
+[
+{"id": "a2-1", "s": "我比弟弟高，可是弟弟跑得比我快。", "q": ["Хто бігає швидше?", "Who runs faster?"], "o": [["його молодший брат", "his younger brother"], ["він сам", "he does"], ["обидва однаково", "both the same"], ["його старший брат", "his older brother"]]},
+{"id": "a2-2", "s": "从我家到学校，走路要二十分钟，骑车只要八分钟。", "q": ["Скільки часу їхати велосипедом?", "How long does it take by bike?"], "o": [["8 хв", "8 min"], ["20 хв", "20 min"], ["18 хв", "18 min"], ["28 хв", "28 min"]]},
+{"id": "a2-3", "s": "别等我了，我还没做完作业，你们先吃吧。", "q": ["Чому він ще не їсть?", "Why isn’t he eating yet?"], "o": [["Він не доробив домашнє завдання.", "He hasn’t finished his homework."], ["Він не голодний.", "He isn’t hungry."], ["Він чекає на друзів.", "He is waiting for his friends."], ["Він уже поїв.", "He has already eaten."]]},
+{"id": "a2-4", "s": "我的手机被妹妹弄坏了，明天得去买一个新的。", "q": ["Що сталося?", "What happened?"], "o": [["Сестра зламала його телефон.", "His sister broke his phone."], ["Він загубив телефон.", "He lost his phone."], ["Він зламав сестрин телефон.", "He broke his sister’s phone."], ["Сестра купила новий телефон.", "His sister bought a new phone."]]},
+{"id": "a2-5", "s": "因为下雨，我们没去爬山，在家看了一部电影。", "q": ["Що вони робили?", "What did they do?"], "o": [["дивилися фільм удома", "watched a movie at home"], ["ходили в гори", "climbed a mountain"], ["ходили в кіно", "went to the cinema"], ["гуляли під дощем", "walked in the rain"]]}
+],
+[
+{"id": "b1-1", "s": "这家饭馆的菜虽然有点儿贵，但是味道好极了，我下次还会来。", "q": ["Що вона думає про ресторан?", "What does she think of the restaurant?"], "o": [["дорого, але вона ще прийде", "expensive, but she’ll come back"], ["дешево й смачно", "cheap and tasty"], ["смачно, але вона більше не прийде", "tasty, but she won’t come back"], ["дорого й несмачно", "expensive and not tasty"]]},
+{"id": "b1-2", "s": "飞机晚点了两个小时，所以我到酒店的时候，餐厅已经关门了。", "q": ["Що сталося?", "What happened?"], "o": [["Ресторан уже зачинився.", "The restaurant had already closed."], ["Він не встиг на літак.", "He missed his plane."], ["У готелі не було вільних номерів.", "The hotel had no free rooms."], ["Він дві години чекав на вечерю.", "He waited two hours for dinner."]]},
+{"id": "b1-3", "s": "幸亏你提醒我，要不我就忘了今天是妈妈的生日。", "q": ["Що правда?", "What is true?"], "o": [["Їй нагадали про день народження.", "Someone reminded her of the birthday."], ["Вона забула про день народження.", "She forgot the birthday."], ["Вона нагадала мамі.", "She reminded her mother."], ["Сьогодні її власний день народження.", "Today is her own birthday."]]},
+{"id": "b1-4", "s": "我本来打算学法律，后来发现自己更喜欢音乐，就换了专业。", "q": ["Що він вивчає тепер?", "What does he study now?"], "o": [["музику", "music"], ["право", "law"], ["мови", "languages"], ["економіку", "economics"]]},
+{"id": "b1-5", "s": "你最好早点儿出发，这个时间路上堵车堵得很厉害。", "q": ["Що вона радить?", "What is her advice?"], "o": [["виїхати раніше", "leave early"], ["виїхати пізніше", "leave later"], ["поїхати на метро", "take the metro"], ["залишитися вдома", "stay at home"]]}
+],
+[
+{"id": "b2-1", "s": "这部电影宣传得那么好，结果看完以后我挺失望的。", "q": ["Що він думає про фільм?", "What does he think of the movie?"], "o": [["гірший, ніж обіцяла реклама", "worse than the ads promised"], ["кращий, ніж він сподівався", "better than he expected"], ["такий самий, як у рекламі", "just as good as the ads"], ["Він його ще не бачив.", "He hasn’t seen it yet."]]},
+{"id": "b2-2", "s": "他嘴上说没关系，其实心里很在意。", "q": ["Що він відчуває насправді?", "How does he really feel?"], "o": [["Його це зачепило.", "It bothers him."], ["Йому байдуже.", "He doesn’t care."], ["Він цьому радий.", "He is happy about it."], ["Йому смішно.", "He finds it funny."]]},
+{"id": "b2-3", "s": "与其抱怨工作太多，不如想想怎么提高效率。", "q": ["Що він пропонує?", "What does he suggest?"], "o": [["працювати ефективніше", "working more efficiently"], ["поговорити з керівником", "talking to the boss"], ["змінити роботу", "changing jobs"], ["працювати довше", "working longer hours"]]},
+{"id": "b2-4", "s": "房子我看了，别的都满意，就是离公司远了点儿，我得再考虑考虑。", "q": ["Що їй не подобається у квартирі?", "What doesn’t she like about the apartment?"], "o": [["відстань до роботи", "the distance to work"], ["ціна", "the price"], ["розмір", "the size"], ["сусіди", "the neighbors"]]},
+{"id": "b2-5", "s": "这次比赛我们虽然输了，但是发现了不少问题，也算是一种收获。", "q": ["Як він ставиться до матчу?", "How does he see the match?"], "o": [["Вони програли, але чогось навчилися.", "They lost, but learned from it."], ["Вони виграли, але грали погано.", "They won, but played badly."], ["Це була марна трата часу.", "It was a waste of time."], ["Результат був несправедливий.", "The result was unfair."]]}
+],
+[
+{"id": "c1-1", "s": "老王这个人，刀子嘴，豆腐心，你别往心里去。", "q": ["Який Лао Ван?", "What is Lao Wang like?"], "o": [["різкий на словах, добрий у душі", "harsh in words, kind at heart"], ["ввічливий, але хитрий", "polite, but cunning"], ["тихий і сором’язливий", "quiet and shy"], ["веселий, але ледачий", "cheerful, but lazy"]]},
+{"id": "c1-2", "s": "价格倒是不贵，不过一分钱一分货，用不了多久你就知道了。", "q": ["На що він натякає?", "What is he hinting at?"], "o": [["Якість погана.", "The quality is poor."], ["Це дуже вигідна покупка.", "It’s a great bargain."], ["Ціна скоро зросте.", "The price will go up soon."], ["Продавець помилився.", "The seller made a mistake."]]},
+{"id": "c1-3", "s": "他能有今天的成绩，靠的可不是运气，而是多年如一日的坚持。", "q": ["Що принесло йому успіх?", "What brought him success?"], "o": [["багаторічна наполегливість", "years of persistence"], ["удача", "good luck"], ["природний талант", "natural talent"], ["допомога друзів", "help from friends"]]},
+{"id": "c1-4", "s": "会上大家七嘴八舌，说了半天也没说出个所以然来。", "q": ["Як минули збори?", "How did the meeting go?"], "o": [["Багато розмов без чіткого результату.", "Much talk, no clear result."], ["Усі швидко погодилися.", "Everyone agreed quickly."], ["Ніхто не хотів говорити.", "Nobody wanted to speak."], ["Весь час говорила одна людина.", "One person talked all the time."]]},
+{"id": "c1-5", "s": "这个方案乍一看挺完美，可是一落实到细节，漏洞就出来了。", "q": ["Що вона каже про план?", "What does she say about the plan?"], "o": [["У деталях є вади.", "The details have flaws."], ["Він бездоганний у всьому.", "It is perfect in every way."], ["Його відхилили з першого погляду.", "It was rejected at first glance."], ["Він задовгий, щоб його читати.", "It is too long to read."]]}
+],
+[
+{"id": "c2-1", "s": "他这番话听起来是在夸我，实际上话里有话。", "q": ["Що він думає про ці слова?", "What does he think about the words?"], "o": [["У них був прихований зміст.", "They had a hidden meaning."], ["Це була щира похвала.", "They were sincere praise."], ["Це була відверта образа.", "They were an open insult."], ["Вони не мали сенсу.", "They made no sense."]]},
+{"id": "c2-2", "s": "你这不是班门弄斧吗？人家可是研究了一辈子书法的。", "q": ["Що вона каже співрозмовникові?", "What is she saying to the listener?"], "o": [["Ти хизуєшся перед знавцем.", "You are showing off in front of an expert."], ["Тобі варто вчитися каліграфії.", "You should study calligraphy."], ["Ти занадто скромний.", "You are too modest."], ["Ти зламав чужі інструменти.", "You broke someone’s tools."]]},
+{"id": "c2-3", "s": "两家公司明争暗斗了这么多年，没想到最后竟然握手言和了。", "q": ["Чим усе скінчилося?", "How did it end?"], "o": [["Компанії помирилися.", "The companies made peace."], ["Одна компанія збанкрутувала.", "One company went bankrupt."], ["Вони звернулися до суду.", "They took the case to court."], ["Вони й досі суперники.", "They are still rivals."]]},
+{"id": "c2-4", "s": "事情已经到了这个地步，再追究谁对谁错，也无济于事了。", "q": ["Що вона думає?", "What does she think?"], "o": [["Шукати винного вже немає сенсу.", "Looking for someone to blame won’t help now."], ["Винного треба знайти.", "The guilty person must be found."], ["Це ще можна виправити.", "It can still be put right."], ["Усі вчинили правильно.", "Everyone did the right thing."]]},
+{"id": "c2-5", "s": "他的文章看似平淡无奇，细细品味，却别有一番滋味。", "q": ["Що він каже про статті?", "What does he say about the articles?"], "o": [["На вигляд прості, але їх варто читати вдумливо.", "They look plain, but reward careful reading."], ["Вони нудні від початку до кінця.", "They are boring from start to finish."], ["Звучать розумно, але кажуть мало.", "They sound clever, but say little."], ["Вони здебільшого про їжу.", "They are mostly about food."]]}
+]
+]
+}
+}

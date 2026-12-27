@@ -1,0 +1,117 @@
+# Typed questions (English) and word-order questions (Chinese) of the level check, chosen from the lessons of the two courses.
+# English: "@ level", then how a gap exercise begins. After "+" come more right answers than the lesson lists.
+# Chinese: "@ level", then the sentence of an O line without spaces and without the closing mark. After " / " come other natural orders of the same words.
+# Choose only questions with one possible answer and without a Ukrainian hint. tools/level.py stops if it doesn't find exactly one.
+= english
+@ a0
+one baby, two ___
+one woman, three ___
+How ___ are you? – I’m ten.
+How ___ is it? – Ten euros.
+35 = thirty-___ + thirty-five
+What ___ is it? – It’s black.
+@ a1
+I’m ___ (make) a cake.
+It ___ (rain) now. Take an umbrella.
+We ___ (go) to the sea last summer.
+Where ___ you find it yesterday?
+Trains are ___ (safe) than cars.
+My parents are kind. I love ___.
+How ___ does it cost?
+@ a2
+I’ve ___ (see) this movie three times.
+They’ve known each other ___ a long time.
+– How ___ have you studied English? – For two years.
+He was driving when he ___ (see) the dog.
+If we ___ (not hurry), we’ll be late.
+He passed the test ___ (easy).
+This car is twice ___ expensive as that one.
+@ b1
+She was sad because she had ___ (lose) her ring.
+If she ___ (live) nearer, we’d see her more often.
+All the tickets have ___ sold. + already
+She had her wallet ___ (steal) on the train.
+You can drive, ___ you?
+I’m used to ___ (work) with children.
+I’m tired ___ doing the same thing every day. + from
+@ b2
+By midnight she’ll have ___ (write) the whole report.
+We would have ___ (win) if he hadn’t been ill.
+If they had stayed, they’d ___ here with us now.
+He denied ___ (see) anything.
+She has two sons, both of ___ are teachers.
+In ___ of the cold, they swam every day.
+The road is too narrow. They need to ___ (wide) it.
+@ c1
+Little ___ she know that we were planning a party.
+Had it not ___ for the doctor, he would have died.
+They demanded that he ___ (resign).
+Their ___ (refuse) to negotiate prolonged the strike.
+To the best of my ___, nobody has tried this before. + memory / recollection
+With all due ___, I see it differently.
+The ___ of proof is on the one who makes the claim. + onus
+@ c2
+Payment is due within ten days unless ___ agreed.
+In the ___ of rain, the ceremony will be held indoors. + case
+I’ve lost my ___ of thought. What was I saying? + line / chain
+A good teacher can think on her ___.
+Try as he ___, he could not remember the name. + may
+One small gift may seem a drop in the ___. + sea
+Something you can believe is ___; something you can’t is incredible.
+= chinese
+@ a0
+我是乌克兰人
+我也很忙
+他们也是学生
+这是什么茶
+她叫什么名字
+你是学生吗
+那不是汉字
+@ a1
+椅子下边有什么
+妹妹有八本书
+我想问你一个问题 / 一个问题我想问你
+你喜欢哪件衣服 / 哪件衣服你喜欢 / 衣服你喜欢哪件
+她没有吃早饭 / 早饭她没有吃
+你在做什么呢
+请写一下你的名字 / 你的名字请写一下
+@ a2
+今天比昨天冷
+她教我们说汉语
+她跳舞跳得非常好
+门口站着一个人
+她把书还给我了
+蛋糕被孩子们吃完了
+我是坐高铁来的
+@ b1
+他给我的印象很好
+他不仅有经验，还很努力
+即使再忙，也要休息
+孩子一年比一年高
+坐公交车不如坐地铁快
+这件事让我很失望
+感谢你对我的帮助
+@ b2
+他善于用简单的话说明道理
+他主动承担了全部责任 / 全部责任他主动承担了
+失败并不可怕
+他们为山区的孩子捐了很多书 / 为山区的孩子他们捐了很多书
+这首诗反映了诗人的思想
+他为国家作出了伟大的贡献
+报名手续必须由本人办理
+@ c1
+他的看法看似有道理，其实很片面
+机器取代不了人的感情 / 人的感情机器取代不了
+就价格而言，国产的更便宜 / 国产的就价格而言更便宜
+这是我们所不知道的真相
+演员把观众逗得哈哈大笑
+考验使他的信念更加坚定
+下功夫学习才能弥补不足
+@ c2
+他斩钉截铁地拒绝了对方的要求 / 对方的要求他斩钉截铁地拒绝了
+他斟酌了很久才写下这句话 / 这句话他斟酌了很久才写下
+草案已经由委员会审定
+好的译文读起来原汁原味
+她的致辞给了我很大的启迪
+他的口才让评委十分佩服
+作者到尾声才解开悬念 / 到尾声作者才解开悬念 / 悬念作者到尾声才解开
