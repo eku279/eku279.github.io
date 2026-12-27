@@ -10,10 +10,13 @@ const FILES = {
   '/chytannia/': ['/chytannia/texts.js', '/chytannia/teksty.pdf'],
   '/klub/': ['/klub/sessions.js', '/klub/nabir.pdf'],
   '/uroky/': ['/uroky/lessons.js', '/uroky/zaniattia.pdf'],
+  '/klub/en/': ['/klub/en/sessions.js', '/klub/en/kit.pdf'],
+  '/uroky/en/': ['/uroky/en/lessons.js', '/uroky/en/lessons.pdf'],
+  '/chytannia/en/': ['/chytannia/en/texts.js', '/chytannia/en/texts.pdf'],
   '/ukryttia/': [],
 };
 const PAGE = new URL(self.registration.scope).pathname, NAME = 'offline ' + PAGE;
-const SHARED = ['/next.js', '/offline.js', '/report.js'], MORE = FILES[PAGE] || [];
+const SHARED = ['/next.js', '/offline.js', '/report.js', '/twin.js'], MORE = FILES[PAGE] || [];
 const FONT = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
 const from = new Map();   // window -> 'saved' or 'new', so the page can say which copy the reader sees
 

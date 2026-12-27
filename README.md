@@ -2,6 +2,8 @@
 
 Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: https://eku279.github.io/
 
+Безкоштовні сторінки про Біблію, віру й допомогу у важкі часи. Кожна сторінка має українську й англійську версії. Робить Едісон Ву, Одеса.
+
 | Folder | Page |
 |---|---|
 | `today` | Слово на сьогодні, a passage from John and prayers for each day |
@@ -23,10 +25,10 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 | `chinese` | Chinese course in Ukrainian and English (more levels are being added) |
 | `level` | Level check in English and Chinese, about 5 minutes, with a result to send to a teacher. `#english` and `#chinese` open one test. The questions come from the two courses: run `tools/level.py` after changing them |
 | `counsel` | Одягнути нове / Put on the new: 23 Bible lessons on personal struggles, in Ukrainian and English. The subjects follow the 24 chapters of John C. Broger's *Self-Confrontation*; the book is under copyright, so never paste or translate its text here. `lessons.json` holds the texts, and the same data stands inside `index.html` (`const D`): change both. The reader's notes stay in their own browser. Keep the safety boxes and check their phone numbers |
-| `koly` | Коли болить, help for grief and hard times |
+| `koly` | Коли болить / When it hurts, help for grief and hard times. English: `koly/en`, with verses from the Berean Standard Bible |
 | `doctrines` | У що вірять християни / What Christians believe: 30 doctrines in Ukrainian and English, as a page and as open data. Change `doctrines/doctrines.txt`, then run `tools/doctrines.py` |
 | `tulip` | Благодать від початку до кінця / Grace from first to last: the five points of Calvinism, with answers on 32 disputed verses, in Ukrainian and English. Change `tulip/texts.txt`, then run `tools/tulip.py`, which also lists any quotation it can’t find in `tulip/verses.json`. Two readings are shown where Reformed teachers differ, and the hardest verses say that they are hard: keep that |
-| `catechism` | Two Reformed catechisms in Ukrainian, as open data |
+| `catechism` | Two Reformed catechisms in Ukrainian, as open data. `catechism/en` shows the English originals and can show the Ukrainian beside them |
 | `glossary` | Church glossary in English, Ukrainian and Chinese |
 | `interpreter` | Sermon interpreter's helper, English and Ukrainian |
 | `church` | AI helper for churches |
@@ -44,13 +46,13 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 | `dopomoha` | What help am I entitled to: payments, subsidies and other help for people on low incomes |
 | `shahrai` | Це шахраї? / Is this a scam? Ten practice messages and calls, a sheet to print and a ten-minute group plan. The messages are in `Q`, in the page's script; links in them are never real addresses |
 | `dorosle` | Adult life: a manual for Ukrainian university students, with a budget calculator, renting, first job, health and food. Figures and ticks stay in the reader's own browser |
-| `chytannia` | Вчитайся / Read closely: a reading trainer for Ukrainian teenagers, six texts on three levels with a PDF for teachers (in Ukrainian only). The texts and questions are in `texts.js`. Answers stay in the reader's own browser |
-| `uroky` | Чверть години / A quarter of an hour: twelve 15-minute lessons for teachers in school shelters, with a PDF (in Ukrainian only). They are in `lessons.js`. Keep the subjects calm |
-| `klub` | Після уроків / After class: a kit for a church homework club, six sessions, safety rules and forms, with a PDF (in Ukrainian only). The sessions are in `sessions.js`. Keep the notice that no child protection specialist has checked the safety rules |
+| `chytannia` | Вчитайся / Read closely: a reading trainer for Ukrainian teenagers, six texts on three levels with a PDF for teachers. English: `chytannia/en`. The texts and questions are in `texts.js`. Answers stay in the reader's own browser |
+| `uroky` | Чверть години / A quarter of an hour: twelve 15-minute lessons for teachers in school shelters, with a PDF. English: `uroky/en`. They are in `lessons.js`. Keep the subjects calm |
+| `klub` | Після уроків / After class: a kit for a church homework club, six sessions, safety rules and forms, with a PDF. English: `klub/en`. The sessions are in `sessions.js`. Keep the notice that no child protection specialist has checked the safety rules |
 | `plakaty` | Плакати з QR-кодами / Posters with QR codes: twelve A4 posters with cards to cut out, for churches, shelters and dorms. The words are in `plakaty/posters.json`; `tools/posters.py` makes the PDFs, the previews and the list on the page. Printed codes can't be changed: never move or delete a page that has a poster. Before printing many, check the helpline number on the `koly` poster |
 | `doma` | Школа вдома / School at home: a homeschool page for parents, ages 3 to 18 (not checked by a teacher). All the words (32 lessons, library, week) are in `lessons.js`, each as [Ukrainian, English]. Bible is its own subject; every other lesson has one optional note, `f`, on faith. Verses are paraphrased, not quoted; psalm numbers in the Ukrainian text follow Ohienko. The steps for registering home education come from Ministry order No. 8: check its newest version. Ticks stay in the reader’s own browser |
-| `books` | Bible picture books |
-| `styles` | Style menu: 126 looks for Bible videos, slides and covers, in English only. A public copy, made on 27 December 2026, of Edison’s private page; it does not update by itself. `styles.json` has one style per line, the pictures are in `img` (400 × 500). The list a visitor makes stays in their own browser. Linked from `church`. The footer names the Bible translations and the photographer whose work is in the pictures: keep it |
+| `books` | Bible picture books, in English and Ukrainian (`books/uk`). A new book needs both PDFs. The Ukrainian pages and books quote Ohienko and leave out the giving line |
+| `styles` | Style menu: 126 looks for Bible videos, slides and covers, in English and Ukrainian (`styles/uk`; its descriptions are in `styles/uk/styles.json`, the names stay in English). A public copy, made on 27 December 2026, of Edison’s private page; it does not update by itself. `styles.json` has one style per line, the pictures are in `img` (400 × 500). The list a visitor makes stays in their own browser. Linked from `church`. The footer names the Bible translations and the photographer whose work is in the pictures: keep it |
 | `pilgrim` | Подорож Пілігрима / The Pilgrim's Progress, a side-scrolling game after John Bunyan's book, in Ukrainian and English. One file; `#stage-6` opens one stage. The links shown after a stage are in `AFTER`, in the page's script. Each stage opens on a picture, `art/stage-1.webp` to `stage-12.webp` (820 × 820), made with Higgsfield. They show no one at the gate or the Interpreter's door and an empty cross: keep it that way. The moving strokes over them (embers, smoke, rays) are in `SCENES`, in the page's script |
 | `games` | A page with all the games. `play.js` and `play.css` are the word games of both courses (`english/games.html`, `chinese/#games`): the road, pairs, words from the sky, spelling, tones. They read the words, sentences and verses from the lessons, so new lessons need no work here. Music and sounds are in `games/audio`; the two tunes were made with Google Gemini. The music steps back while a word is spoken, a word waits until the chime is over, and the tone game has no music |
 | `games/bible` | Пройди уривок / Walk the passage, nine short games on Bible passages, in Ukrainian and English. Each opens from the end of one lesson of `growing`: `#idols` (1), `#leap` (2), `#third` (3), `#turn` (4), `#fold` (5), `#stand` (9), `#gaza` (10), `#body` (11), `#come` (12). `engine.js` runs all nine, `art.js` draws, and each game’s words are in its own file, as [English, Ukrainian]. Five games have their own hymn tune, `audio/music-<game>.mp3`; the first four borrow one of those (`tune` in the game’s file). In `turn` the left button does nothing at first on purpose (`L.noLeft`): the player can’t turn until Ephesians 2:4–5. Linked from the home page, `games`, those lessons and the passage finder |
@@ -71,7 +73,7 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 | `silly` | Silly games: a menu of pointless comedy games, in English only, with no lesson in them. Linked from the games page and open to search engines. Only the inner `game.html` files are marked `noindex,indexifembedded`, so that searches lead to the page with the bar. Each game is one file, `silly/<name>/game.html`; the `index.html` beside it shows it under a bar with “All games” and “Another one”. To add a game: its folder, a card in `silly/index.html`, a picture in `silly/pics` and its name in `silly/list.js`, then `tools/sitemap.py` |
 | `odesa` | Guides to Odesa: for Chinese music students, for Ukrainians from other regions, and for English speakers from abroad |
 | `odesa/30` | Перші 30 днів в Одесі / Your first 30 days in Odesa: a calendar for people just evacuated, with a second tab for a church that welcomes a family. The tasks are in `P`, in the page's script. Sums, limits and phone numbers were checked on 26 December 2026; when they change in `dopomoha`, change them here too |
-| `odesa/power` | Blackout basics for newcomers in Odesa, in Chinese and English |
+| `odesa/power` | Blackout basics for newcomers in Odesa, in Chinese, English and Ukrainian (`UK` in the page's script) |
 | `bible` | Find by Bible passage: everything on the site about a chapter |
 | `tools` | Scripts that GitHub runs every Monday |
 
@@ -119,6 +121,16 @@ Almost every page ends with `<script src="/next.js" data-page="..." defer></scri
 - Those three, `napriam`, `chytannia`, `klub`, `uroky` and the Odesa guide link only to practical pages, not to Bible pages.
 
 - **Choosing a reading:** `pick.js` draws the menus «Обери, що читати» (book, chapter, whole chapter or passage) on `today`, `chapters` and `sections`, from the two `data/index.json` files. New readings appear in the menus by themselves. The same script adds the share buttons, the paths of `start` (an address with `?path=john`) and «Продовжити» (Continue), which is kept only in the reader’s own browser. Keep `data-pick`, `data-topick`, `data-resume`, `data-way`, `data-share` and the `pick.js` line when you edit those pages.
+
+## Two languages on every page
+
+Every page exists in Ukrainian and English. Most pages hold both and have a switch. Some are written in one language, and `tools/twins.mjs` writes the other version at an address of its own: `klub`, `uroky`, `chytannia`, `catechism`, `koly` (English under `en/`), `books`, `styles`, `privacy.html` (Ukrainian under `uk/`, `privacy.uk.html`).
+
+- Never edit a page under those `en/` or `uk/` folders by hand. Change the original page, then its sentences in `tools/twins/<id>.json`, and run `node tools/twins.mjs`. Its first lines explain how to list and add sentences that have no translation yet.
+- GitHub runs it too after a change (`.github/workflows/twins.yml`) and shows a warning when a sentence has no translation.
+- A new page written in one language: put `<!--twin-->…<!--/twin-->` and the `<a class="twin">` link in it like in `klub/index.html`, and add it to `tools/twins/config.json`.
+- `twin.js` opens the version the reader has chosen on another page. A shared link always opens as it is.
+- The PDFs `klub/en/kit.pdf`, `uroky/en/lessons.pdf` and `chytannia/en/texts.pdf` are the printed versions of those pages: print them again after a change.
 
 ## Pages that open without internet
 

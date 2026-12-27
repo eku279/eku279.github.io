@@ -34,7 +34,7 @@ midnight = lambda n: str(int(time.time()) // 86400 * 86400 + n * 86400)
 
 with sync_playwright() as p:
     b = p.chromium.launch()
-    ok("pages listed in sw.js", len(PAGES) == 8, str(PAGES))
+    ok("pages listed in sw.js", len(PAGES) == 11, str(PAGES))
     for path in PAGES:
         mode["now"] = "on"; errs = []
         c = b.new_context(viewport={"width": 390, "height": 844}, locale="uk-UA", timezone_id="UTC"); g = c.new_page(); g.on("pageerror", lambda e: errs.append(str(e)))
@@ -50,7 +50,7 @@ with sync_playwright() as p:
         whole = len(g.inner_text("body"))
         if SHOTS: g.screenshot(path=SHOTS / (path.strip("/").replace("/", "-") + "-saved.png"), full_page=True)
         for m, limit in (("off", 3), ("slow", 7)):
-            mode["now"] = m; net["up"] = False; t = time.time(); g.goto(SITE + path + "?l=en"); took = time.time() - t
+            mode["now"] = m; net["up"] = False; t = time.time(); g.goto(SITE + path + ("" if (ROOT / path.strip("/") / "en").is_dir() or path.endswith("/en/") else "?l=en")); took = time.time() - t
             g.wait_for_selector("#offline:not([hidden])", timeout=8000); g.wait_for_timeout(300)
             ok(f"{path} opens with the internet {m} ({took:.1f} s)", took < limit and len(g.inner_text("body")) > whole * .6, str(took))
             ok(f"{path} {m}: says it is a copy", re.search("copy saved on|копія, збережена", g.inner_text("#offline")) and "…" not in g.inner_text("#offline"), g.inner_text("#offline"))

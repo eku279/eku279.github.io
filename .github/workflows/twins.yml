@@ -1,0 +1,49 @@
+name: The second language of the pages
+
+# Some pages are written in one language, and tools/twins.mjs writes the other one (/klub/ -> /klub/en/) from the translations in tools/twins.
+# When such a page or a translation changes, this writes the second version again. A sentence without a translation stays in the first language, and the run shows a warning.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "tools/twins.mjs"
+      - "tools/twins/**"
+      - "klub/**"
+      - "uroky/**"
+      - "chytannia/**"
+      - "catechism/index.html"
+      - "koly/index.html"
+      - "books/**"
+      - "styles/index.html"
+      - "privacy.html"
+      - "silly/**"
+      - "games/two-by-two/**"
+      - "games/yellow-cart/**"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency: twins
+
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Write the second versions again and save them
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p /tmp/node && npm install --silent --prefix /tmp/node acorn@8 acorn-walk@8
+          for try in 1 2 3 4; do
+            TWINS_MODULES=/tmp/node/ node tools/twins.mjs || echo "::warning::Some sentences have no translation yet. See: node tools/twins.mjs --todo <id>"
+            git add -A
+            git diff --cached --quiet && { echo "Everything is up to date."; exit 0; }
+            git commit -qm "Rewrite the pages in the second language"
+            git push -q && exit 0
+            git fetch -q origin main && git reset -q --hard origin/main
+          done
+          exit 1

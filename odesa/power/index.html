@@ -2,7 +2,7 @@
 <html lang="zh-CN" data-l="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>停电指南 Blackout basics</title>
 <meta name="claude:search" content="A phone guide to power cuts in Odesa for newcomers, in Chinese with an English switch. A cutaway apartment building shows what stops when the power goes off. Below: what the Ukrainian outage words mean, how to read the daily schedule, what to do before, during and after, a stuck lift, gas safety, and large Ukrainian phrases to show people.">
-<meta name="description" content="敖德萨停电指南：通知里的乌克兰语是什么意思，停电前、停电时、来电后做什么，困在电梯里怎么办，给别人看的乌克兰语。中文和英文。Blackout basics for newcomers in Odesa, in Chinese and English.">
+<meta name="description" content="敖德萨停电指南：通知里的乌克兰语是什么意思，停电前、停电时、来电后做什么，困在电梯里怎么办，给别人看的乌克兰语。中文和英文。Blackout basics for newcomers in Odesa, in Chinese, English and Ukrainian.">
 <link rel="canonical" href="https://eku279.github.io/odesa/power/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://eku279.github.io/odesa/power/"><meta property="og:title" content="敖德萨停电指南 · Blackout basics for Odesa"><meta property="og:description" content="通知里的词、停电前后做什么、给别人看的乌克兰语。What the notices mean, what to do, and phrases to show."><meta property="og:image" content="https://eku279.github.io/odesa/power/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231f2559'/%3E%3Cpath d='M18 4 8 18h7l-2 10 11-15h-7z' fill='%23ffe27a'/%3E%3C/svg%3E">
@@ -11,7 +11,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}html{scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "PingFang SC","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
-[data-l=en] body{line-height:1.55}[data-l=zh] [lang=en],[data-l=en] [lang|=zh]{display:none!important}
+[data-l=en] body{line-height:1.55}[data-l=zh] [lang=en],[data-l=en] [lang|=zh],[data-l=uk] [lang=en],[data-l=uk] [lang|=zh],html:not([data-l=uk]) .u{display:none!important}
 .in{max-width:1120px;margin:auto;padding:0 max(4vw,18px)}p{margin:0;max-width:44em}
 h1{font-size:clamp(34px,6.4vw,56px);line-height:1.12;margin:0;text-wrap:balance}h2{font-size:clamp(25px,4vw,33px);line-height:1.25;margin:0 0 14px;text-wrap:balance}h3{font-size:19px;margin:0 0 6px;line-height:1.35}
 a{color:var(--link);text-underline-offset:3px}button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border-radius:8px}
@@ -34,11 +34,11 @@ section{padding:44px 0 0}
 #b:not(.off) .o,#b.off .n{display:none}
 </style>
 <header class="top"><div class="in">
-<div class="bar"><a href="/odesa/#power" id="back"><span lang="zh-CN">敖德萨指南</span><span lang="en">Odesa guide</span></a><div class="lang" role="group" aria-label="语言 Language"><button id="l-zh" type="button">中文</button><button id="l-en" type="button">English</button></div></div>
+<div class="bar"><a href="/odesa/#power" id="back"><span lang="zh-CN">敖德萨指南</span><span lang="en">Odesa guide</span><span class="u" lang="uk">Довідник про Одесу</span></a><div class="lang" role="group" aria-label="语言 Language"><button id="l-zh" type="button">中文</button><button id="l-en" type="button">English</button><button id="l-uk" type="button">Українська</button></div></div>
 <div class="hero"><div>
-<h1><span lang="zh-CN">敖德萨停电指南</span><span lang="en">Blackout basics for Odesa</span></h1>
-<p><span lang="zh-CN">刚来的人最需要知道的：通知上的词是什么意思，停电前、停电时、来电后做什么，需要帮忙时给别人看哪句话。</span><span lang="en">What a newcomer needs first: what the words in a notice mean, what to do before, during and after a cut, and which phrase to show when you need help.</span></p>
-<div class="sw" role="group" aria-label="楼里 The building"><button type="button" id="on"><span lang="zh-CN">有电</span><span lang="en">Power on</span></button><button type="button" id="off"><span lang="zh-CN">停电</span><span lang="en">Power off</span></button></div>
+<h1><span lang="zh-CN">敖德萨停电指南</span><span lang="en">Blackout basics for Odesa</span><span class="u" lang="uk">Коли в Одесі вимикають світло</span></h1>
+<p><span lang="zh-CN">刚来的人最需要知道的：通知上的词是什么意思，停电前、停电时、来电后做什么，需要帮忙时给别人看哪句话。</span><span lang="en">What a newcomer needs first: what the words in a notice mean, what to do before, during and after a cut, and which phrase to show when you need help.</span><span class="u" lang="uk">Що насамперед треба знати людині, яка щойно приїхала: що означають слова в повідомленнях, що робити до відключення, під час нього й після та яку фразу показати, коли потрібна допомога.</span></p>
+<div class="sw" role="group" aria-label="楼里 The building"><button type="button" id="on"><span lang="zh-CN">有电</span><span lang="en">Power on</span><span class="u" lang="uk">Світло є</span></button><button type="button" id="off"><span lang="zh-CN">停电</span><span lang="en">Power off</span><span class="u" lang="uk">Світла немає</span></button></div>
 <p id="say" aria-live="polite"></p>
 </div><div class="pic"><svg id="b" class="off" viewBox="0 0 560 470" role="img" aria-label="居民楼剖面图：停电时电梯、水泵和路由器会停 / A cutaway apartment building: the lift, water pump and router stop when the power goes off"></svg></div></div>
 </div></header>
@@ -55,15 +55,15 @@ section{padding:44px 0 0}
 .leg{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}.leg li{display:grid;grid-template-columns:40px 1fr;gap:12px;align-items:start}.leg .sq{height:28px;margin-top:3px;background:var(--soft);outline:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr}.leg b{display:block;line-height:1.35}
 .sm{font-size:15px;color:var(--quiet);margin-top:12px}
 </style>
-<section id="words"><h2><span lang="zh-CN">通知里的词是什么意思</span><span lang="en">What the words in a notice mean</span></h2>
-<p><span lang="zh-CN">最要紧的是分清两种：按时间表停，还是时间表已经作废。</span><span lang="en">The main thing is to tell two cases apart: a cut that follows the schedule, or a schedule that no longer applies.</span></p>
+<section id="words"><h2><span lang="zh-CN">通知里的词是什么意思</span><span lang="en">What the words in a notice mean</span><span class="u" lang="uk">Що означають слова в повідомленні</span></h2>
+<p><span lang="zh-CN">最要紧的是分清两种：按时间表停，还是时间表已经作废。</span><span lang="en">The main thing is to tell two cases apart: a cut that follows the schedule, or a schedule that no longer applies.</span><span class="u" lang="uk">Головне — розрізняти два випадки: вимикають за графіком або графік уже не діє.</span></p>
 <ul class="w" id="w"></ul></section>
 
-<section id="day"><h2><span lang="zh-CN">怎么看一天的时间表</span><span lang="en">How to read the daily schedule</span></h2>
-<p><span lang="zh-CN">先找到你家的分组（черга），再看那一行。一格是一小时，半格是30分钟。下面是一个例子，不是今天的时间表。</span><span lang="en">Find your group (черга), then read its row. One box is an hour, half a box is 30 minutes. This is an example, not today’s schedule.</span></p>
+<section id="day"><h2><span lang="zh-CN">怎么看一天的时间表</span><span lang="en">How to read the daily schedule</span><span class="u" lang="uk">Як читати графік на день</span></h2>
+<p><span lang="zh-CN">先找到你家的分组（черга），再看那一行。一格是一小时，半格是30分钟。下面是一个例子，不是今天的时间表。</span><span lang="en">Find your group (черга), then read its row. One box is an hour, half a box is 30 minutes. This is an example, not today’s schedule.</span><span class="u" lang="uk">Знайдіть свою чергу, а потім її рядок. Одна клітинка — це година, пів клітинки — 30 хвилин. Це приклад, а не сьогоднішній графік.</span></p>
 <div class="day" id="d" role="img" aria-label="例子：8:00–11:30停电，17:30–21:00停电，21:00–22:00可能停电 / Example: off 8:00–11:30 and 17:30–21:00, possibly off 21:00–22:00"></div><div class="hr"><span>0:00</span><span>6:00</span><span>12:00</span><span>18:00</span><span>24:00</span></div>
 <ul class="leg" id="leg"></ul>
-<p class="sm"><span lang="zh-CN">时间表当天可能改几次，早上和出门前各看一次：<a href="https://www.dtek-oem.com.ua/ua/shutdowns">dtek-oem.com.ua</a>，或者Telegram机器人<a href="https://t.me/DTEKOdeskiElektromerezhiBot">DTEKOdeskiElektromerezhiBot</a>。</span><span lang="en">The schedule can change several times a day. Check it in the morning and before you go out: <a href="https://www.dtek-oem.com.ua/ua/shutdowns">dtek-oem.com.ua</a>, or the Telegram bot <a href="https://t.me/DTEKOdeskiElektromerezhiBot">DTEKOdeskiElektromerezhiBot</a>.</span></p></section>
+<p class="sm"><span lang="zh-CN">时间表当天可能改几次，早上和出门前各看一次：<a href="https://www.dtek-oem.com.ua/ua/shutdowns">dtek-oem.com.ua</a>，或者Telegram机器人<a href="https://t.me/DTEKOdeskiElektromerezhiBot">DTEKOdeskiElektromerezhiBot</a>。</span><span lang="en">The schedule can change several times a day. Check it in the morning and before you go out: <a href="https://www.dtek-oem.com.ua/ua/shutdowns">dtek-oem.com.ua</a>, or the Telegram bot <a href="https://t.me/DTEKOdeskiElektromerezhiBot">DTEKOdeskiElektromerezhiBot</a>.</span><span class="u" lang="uk">Графік може змінитися кілька разів на день. Перевіряйте його вранці й перед виходом із дому: <a href="https://www.dtek-oem.com.ua/ua/shutdowns">dtek-oem.com.ua</a> або бот у Telegram <a href="https://t.me/DTEKOdeskiElektromerezhiBot">DTEKOdeskiElektromerezhiBot</a>.</span></p></section>
 
 <style>
 .st{display:grid;gap:30px 40px}@media(min-width:760px){.st{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -73,19 +73,19 @@ section{padding:44px 0 0}
 .two{display:grid;gap:36px 48px}@media(min-width:820px){.two{grid-template-columns:1fr 1fr}}.two section{padding-top:44px}
 .tel{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:14px}.tel b{font-size:25px;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:6px;white-space:nowrap}
 </style>
-<section id="do"><h2><span lang="zh-CN">停电前、停电时、来电后</span><span lang="en">Before, during and after</span></h2><div class="st" id="st"></div></section>
+<section id="do"><h2><span lang="zh-CN">停电前、停电时、来电后</span><span lang="en">Before, during and after</span><span class="u" lang="uk">До відключення, під час нього й після</span></h2><div class="st" id="st"></div></section>
 
 <div class="two">
-<section id="lift"><h2><span lang="zh-CN">困在电梯里</span><span lang="en">Stuck in the lift</span></h2><ul class="dots" id="lf"></ul></section>
-<section id="only"><h2><span lang="zh-CN">时间表上有电，家里却没电</span><span lang="en">The schedule says on, but you have no power</span></h2><ul class="dots" id="on2"></ul></section>
+<section id="lift"><h2><span lang="zh-CN">困在电梯里</span><span lang="en">Stuck in the lift</span><span class="u" lang="uk">Застрягли в ліфті</span></h2><ul class="dots" id="lf"></ul></section>
+<section id="only"><h2><span lang="zh-CN">时间表上有电，家里却没电</span><span lang="en">The schedule says on, but you have no power</span><span class="u" lang="uk">За графіком світло має бути, а його немає</span></h2><ul class="dots" id="on2"></ul></section>
 </div>
 
-<div class="warn" id="gas"><h2><span lang="zh-CN">这几件事会要命</span><span lang="en">These can kill you</span></h2>
-<p><span lang="zh-CN"><b>一氧化碳没有气味。</b>不要在室内、阳台、楼道、地下室或车库里用发电机、炭火或露营炉，开着窗也不行。放在楼外的发电机，离门窗和通风口至少要6米。不要用煤气灶取暖。头痛、恶心、头晕或突然没力气，马上叫所有人出去，到外面打112或103。</span><span lang="en"><b>Carbon monoxide has no smell.</b> Never use a generator, charcoal or a camping stove in a room, stairwell, basement or garage or on a balcony, even with the windows open. A generator outside must stand at least 6 metres from doors, windows and vents. Don’t heat a room with the gas cooker. If you get a headache, feel sick, dizzy or suddenly weak, get everyone outside at once and call 112 or 103 from there.</span></p>
-<p><span lang="zh-CN"><b>闻到煤气味：</b>不要开关电灯和电器，不要点火，不要按门铃，不要坐电梯，也不要在屋里打电话。马上走楼梯出去，路上敲门提醒邻居，到外面打104或112。</span><span lang="en"><b>If you smell gas:</b> don’t switch lights or devices on or off, and don’t light anything. Don’t ring doorbells, take the lift or phone from inside. Leave by the stairs, knock to warn neighbours, and call 104 or 112 from outside.</span></p>
-<p><span lang="zh-CN"><b>蜡烛会引起火灾。</b>用手电筒或充电灯。实在要点，就放在稳当、不会着火的台面上，远离窗帘和纸。出门或睡觉前一定要灭掉。</span><span lang="en"><b>Candles start fires.</b> Use a torch or a rechargeable lamp. If you must light one, stand it on a steady surface that can’t burn, away from curtains and paper. Put it out before you go out or sleep.</span></p>
-<p style="margin-top:18px"><span lang="zh-CN"><b>不会说乌克兰语，先打112。</b>部分接线员会说英语，一个电话可以叫来救护车、消防和煤气抢修。先说地址，再说出了什么事。</span><span lang="en"><b>No Ukrainian? Call 112 first.</b> Some operators speak English, and one call can bring an ambulance, the fire service or the gas service. Give the address first, then say what happened.</span></p>
-<div class="tel"><span><b>112</b><span lang="zh-CN">所有紧急情况，部分接线员会英语</span><span lang="en">any emergency, some English</span></span><span><b>101</b><span lang="zh-CN">火警、救援</span><span lang="en">fire and rescue</span></span><span><b>103</b><span lang="zh-CN">急救</span><span lang="en">ambulance</span></span><span><b>104</b><span lang="zh-CN">煤气</span><span lang="en">gas</span></span></div></div>
+<div class="warn" id="gas"><h2><span lang="zh-CN">这几件事会要命</span><span lang="en">These can kill you</span><span class="u" lang="uk">Від цього можна загинути</span></h2>
+<p><span lang="zh-CN"><b>一氧化碳没有气味。</b>不要在室内、阳台、楼道、地下室或车库里用发电机、炭火或露营炉，开着窗也不行。放在楼外的发电机，离门窗和通风口至少要6米。不要用煤气灶取暖。头痛、恶心、头晕或突然没力气，马上叫所有人出去，到外面打112或103。</span><span lang="en"><b>Carbon monoxide has no smell.</b> Never use a generator, charcoal or a camping stove in a room, stairwell, basement or garage or on a balcony, even with the windows open. A generator outside must stand at least 6 metres from doors, windows and vents. Don’t heat a room with the gas cooker. If you get a headache, feel sick, dizzy or suddenly weak, get everyone outside at once and call 112 or 103 from there.</span><span class="u" lang="uk"><b>Чадний газ не має запаху.</b> Ніколи не вмикайте генератор і не розпалюйте вугілля чи похідний пальник у кімнаті, під’їзді, підвалі, гаражі або на балконі, навіть із відчиненими вікнами. Генератор надворі має стояти щонайменше за 6 метрів від дверей, вікон і вентиляції. Не обігрівайте кімнату газовою плитою. Якщо заболіла голова, нудить, паморочиться або раптом бракує сил, негайно виведіть усіх надвір і вже звідти дзвоніть 112 або 103.</span></p>
+<p><span lang="zh-CN"><b>闻到煤气味：</b>不要开关电灯和电器，不要点火，不要按门铃，不要坐电梯，也不要在屋里打电话。马上走楼梯出去，路上敲门提醒邻居，到外面打104或112。</span><span lang="en"><b>If you smell gas:</b> don’t switch lights or devices on or off, and don’t light anything. Don’t ring doorbells, take the lift or phone from inside. Leave by the stairs, knock to warn neighbours, and call 104 or 112 from outside.</span><span class="u" lang="uk"><b>Якщо чуєте запах газу:</b> не вмикайте й не вимикайте світло чи прилади, нічого не запалюйте. Не дзвоніть у двері, не їдьте ліфтом і не телефонуйте з приміщення. Виходьте сходами, стуком попередьте сусідів, а надворі дзвоніть 104 або 112.</span></p>
+<p><span lang="zh-CN"><b>蜡烛会引起火灾。</b>用手电筒或充电灯。实在要点，就放在稳当、不会着火的台面上，远离窗帘和纸。出门或睡觉前一定要灭掉。</span><span lang="en"><b>Candles start fires.</b> Use a torch or a rechargeable lamp. If you must light one, stand it on a steady surface that can’t burn, away from curtains and paper. Put it out before you go out or sleep.</span><span class="u" lang="uk"><b>Від свічок стаються пожежі.</b> Користуйтеся ліхтариком або акумуляторною лампою. Якщо без свічки ніяк, поставте її на стійку поверхню, яка не горить, подалі від штор і паперу. Гасіть її, перш ніж вийти або лягти спати.</span></p>
+<p style="margin-top:18px"><span lang="zh-CN"><b>不会说乌克兰语，先打112。</b>部分接线员会说英语，一个电话可以叫来救护车、消防和煤气抢修。先说地址，再说出了什么事。</span><span lang="en"><b>No Ukrainian? Call 112 first.</b> Some operators speak English, and one call can bring an ambulance, the fire service or the gas service. Give the address first, then say what happened.</span><span class="u" lang="uk"><b>Не говорите українською? Спершу дзвоніть 112.</b> Частина операторів розмовляє англійською, і за одним дзвінком можуть приїхати швидка, рятувальники або газова служба. Спочатку назвіть адресу, потім скажіть, що сталося.</span></p>
+<div class="tel"><span><b>112</b><span lang="zh-CN">所有紧急情况，部分接线员会英语</span><span lang="en">any emergency, some English</span><span class="u" lang="uk">будь-яка біда, дехто з операторів говорить англійською</span></span><span><b>101</b><span lang="zh-CN">火警、救援</span><span lang="en">fire and rescue</span><span class="u" lang="uk">пожежа, рятувальники</span></span><span><b>103</b><span lang="zh-CN">急救</span><span lang="en">ambulance</span><span class="u" lang="uk">швидка допомога</span></span><span><b>104</b><span lang="zh-CN">煤气</span><span lang="en">gas</span><span class="u" lang="uk">газ</span></span></div></div>
 
 <style>
 .ad{margin-top:16px;display:block;max-width:34em}.ad input{display:block;width:100%;min-height:48px;margin-top:6px;border:1px solid var(--quiet);border-radius:8px;background:var(--bg);padding:0 12px;font-size:18px}
@@ -94,18 +94,106 @@ section{padding:44px 0 0}
 .ph button{margin-top:auto;border:1.5px solid var(--quiet);background:none;padding:0 14px;font-size:15px}
 footer{background:var(--soft);margin-top:56px;padding:32px 0 48px;font-size:15px}footer .in{display:grid;gap:12px}footer ul{margin:0;padding-left:1.2em}
 </style>
-<section id="show"><h2><span lang="zh-CN">给别人看的乌克兰语</span><span lang="en">Ukrainian phrases to show</span></h2>
-<p><span lang="zh-CN">说不出来就把手机递过去。拉丁字母是大概的读音，带符号的音节重读。</span><span lang="en">If you can’t say it, hold out your phone. The Latin letters give a rough pronunciation, with the stressed syllable marked.</span></p>
-<label class="ad"><span lang="zh-CN">你的地址，用乌克兰语写（会填进下面第一句，只保存在你的浏览器里）</span><span lang="en">Your address in Ukrainian (fills the first phrase below; saved only in your browser)</span><input id="addr" autocomplete="off" placeholder="вул. …, буд. …, під’їзд …"></label>
+<section id="show"><h2><span lang="zh-CN">给别人看的乌克兰语</span><span lang="en">Ukrainian phrases to show</span><span class="u" lang="uk">Фрази українською, які можна показати</span></h2>
+<p><span lang="zh-CN">说不出来就把手机递过去。拉丁字母是大概的读音，带符号的音节重读。</span><span lang="en">If you can’t say it, hold out your phone. The Latin letters give a rough pronunciation, with the stressed syllable marked.</span><span class="u" lang="uk">Якщо людина не може цього сказати, вона просто показує телефон. Латинські літери приблизно передають вимову, наголошений склад позначено.</span></p>
+<label class="ad"><span lang="zh-CN">你的地址，用乌克兰语写（会填进下面第一句，只保存在你的浏览器里）</span><span lang="en">Your address in Ukrainian (fills the first phrase below; saved only in your browser)</span><span class="u" lang="uk">Ваша адреса українською (з’явиться в першій фразі нижче; зберігається лише у вашому браузері)</span><input id="addr" autocomplete="off" placeholder="вул. …, буд. …, під’їзд …"></label>
 <ul class="ph" id="ph"></ul></section>
-<section id="next"><h2><span lang="zh-CN">接下来</span><span lang="en">Where to go next</span></h2>
-<ul class="ph"><li><b style="font-size:19px"><a href="/den/?l=en"><span lang="zh-CN">按停电时间安排一天</span><span lang="en">Plan your day around the power</span></a></b><i><span lang="zh-CN">选好停电组，就告诉你什么时候充电、做饭、洗衣服（英文和乌克兰文）。</span><span lang="en">Choose your group and see when to charge, cook and wash clothes.</span></i></li><li><b style="font-size:19px"><a href="/susidy/?l=en"><span lang="zh-CN">邻居互助表格</span><span lang="en">Neighbour check-in sheets</span></a></b><i><span lang="zh-CN">可以打印，停电时间长的时候，邻居之间互相看望（英文和乌克兰文）。</span><span lang="en">Print them to look in on each other in long power cuts.</span></i></li></ul></section>
+<section id="next"><h2><span lang="zh-CN">接下来</span><span lang="en">Where to go next</span><span class="u" lang="uk">Куди далі</span></h2>
+<ul class="ph"><li><b style="font-size:19px"><a href="/den/?l=en"><span lang="zh-CN">按停电时间安排一天</span><span lang="en">Plan your day around the power</span><span class="u" lang="uk">План дня за світлом</span></a></b><i><span lang="zh-CN">选好停电组，就告诉你什么时候充电、做饭、洗衣服（英文和乌克兰文）。</span><span lang="en">Choose your group and see when to charge, cook and wash clothes.</span><span class="u" lang="uk">Виберіть свою чергу й подивіться, коли заряджати, готувати й прати.</span></i></li><li><b style="font-size:19px"><a href="/susidy/?l=en"><span lang="zh-CN">邻居互助表格</span><span lang="en">Neighbour check-in sheets</span><span class="u" lang="uk">Подбаймо про сусідів</span></a></b><i><span lang="zh-CN">可以打印，停电时间长的时候，邻居之间互相看望（英文和乌克兰文）。</span><span lang="en">Print them to look in on each other in long power cuts.</span><span class="u" lang="uk">Аркуші для друку, щоб навідувати одне одного, коли довго немає світла.</span></i></li></ul></section>
 </main>
 <footer><div class="in" id="foot"></div></footer>
 
 <script>{
 const $=i=>document.getElementById(i),R=document.documentElement,get=k=>{try{return localStorage.getItem(k)}catch(e){return null}},set=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
-const t=([z,e])=>`<span lang="zh-CN">${z}</span><span lang="en">${e}</span>`;
+// Ukrainian, by the English sentence. Change a sentence below and its line here together.
+const UK={"Blackout basics for Odesa": "Коли в Одесі вимикають світло",
+"Power on": "Світло є",
+"Power off": "Світла немає",
+"Your outage group": "Ваша група для відключень",
+"Nearly every address belongs to a group, from 1.1 to 6.2. Read only your own group’s row. Your group can change after repairs.": "Майже кожна адреса належить до якоїсь черги, від 1.1 до 6.2. Дивіться лише на рядок своєї. Після ремонтів черга може змінитися.",
+"Hourly outage schedule": "Коли вимикають по годинах",
+"Also written ГПВ. You know when the power goes and comes back, so you can plan around it.": "Пишуть також ГПВ. Відомо, коли світло зникне й коли з’явиться, тому день можна спланувати.",
+"Cuts to keep the grid stable": "Вимикають, щоб мережа працювала стабільно",
+"These follow the schedule too.": "Теж за графіком.",
+"Emergency cuts": "Вимикають терміново",
+"<span class=\"k\">The schedule no longer applies.</span> Power can go at any time, and no one can say when it returns. This often follows an attack.": "<span class=\"k\">Графік більше не діє.</span> Світло може зникнути будь-якої миті, і ніхто не скаже, коли його повернуть. Часто так буває після обстрілу.",
+"A breakdown, or a sudden shortage": "Аварія або раптова нестача електроенергії",
+"<span class=\"k\">Little or no warning.</span> The schedule doesn’t count then either. Or it may be only your building or street.": "<span class=\"k\">Попереджають в останню мить або зовсім не попереджають.</span> Графік тоді теж не діє. А може, світла немає лише у вашому будинку чи на вашій вулиці.",
+"Planned repair work": "Запланований ремонт",
+"Not linked to your group. Only the listed addresses lose power, sometimes for most of the day.": "Не залежить від черги. Світло зникає лише за вказаними адресами, інколи майже на весь день.",
+"Estimated time of return": "Коли світло має з’явитися",
+"Only an estimate, and it often changes.": "Це лише приблизний час, і він часто змінюється.",
+"Off for the first 30 minutes": "Перші пів години світла немає",
+"Off for the last 30 minutes": "Другі пів години світла немає",
+"Possibly off, so plan as if it will be": "Можуть вимкнути, тож плануйте так, ніби вимкнуть",
+"Before a cut": "До відключення",
+"Charge your phone, power bank, laptop and torch": "Зарядіть телефон, павербанк, ноутбук і ліхтарик",
+"Boil water for a thermos and cook your meal": "Закип’ятіть воду в термос і приготуйте їжу",
+"Store drinking water, and fill a bucket for the toilet": "Запасіться питною водою й наберіть відро для туалету",
+"Stop using the lift 30–40 minutes before": "За 30–40 хвилин до відключення вже не їдьте ліфтом",
+"Take your keys and cash: door codes and card machines may not work": "Візьміть ключі й готівку: домофон і термінали можуть не працювати",
+"Install the official “112 Ukraine” app and register, so you can call for help over Wi-Fi when there is no phone signal": "Установіть офіційний застосунок «112 Україна» й зареєструйтеся: так можна покликати допомогу через Wi-Fi, коли немає мобільного зв’язку",
+"Download maps, a dictionary and your documents to use offline": "Завантажте мапи, словник і свої документи, щоб мати їх без інтернету",
+"During a cut": "Під час відключення",
+"Switch off the iron, heater and electric stove, and unplug what you can. You may be out when the power returns.": "Вимкніть праску, обігрівач та електроплиту й витягніть із розеток усе, що можна. Коли світло з’явиться, вас може не бути вдома.",
+"Keep the fridge closed. Food stays safe for about 4 hours in a closed fridge, about 48 hours in a full freezer, and about 24 hours in a half-full one.": "Не відчиняйте холодильник. У зачиненому холодильнику їжа безпечна близько 4 годин, у повній морозильній камері близько 48 годин, у наполовину повній близько 24 годин.",
+"The spark on a gas cooker won’t work: light the match first, then turn on the gas. Open a window a little and stay with it. Use a camping stove outdoors only, and never stand it on an electric hob: when the power returns, the hob can heat the gas canister until it explodes.": "Електропідпал газової плити не спрацює: спершу запаліть сірник, потім відкрийте газ. Трохи прочиніть вікно й не відходьте. Похідним пальником користуйтеся тільки надворі й ніколи не ставте його на електроплиту: коли світло з’явиться, вона нагріє балон, і той може вибухнути.",
+"Put your phone on power saving and keep it for air raid alerts. If the signal is weak, send a text message.": "Увімкніть на телефоні енергозбереження й бережіть заряд для сповіщень про тривогу. Якщо зв’язок слабкий, надішліть SMS.",
+"At night take a torch and wear light colours or a reflector. Traffic lights may be out, so look carefully before you cross. Trams and trolleybuses may stop.": "Увечері беріть ліхтарик і вдягайте світлий одяг або світловідбивач. Світлофори можуть не працювати, тому добре роздивіться, перш ніж переходити. Трамваї й тролейбуси можуть зупинитися.",
+"If you are cold or your phone is dying, go to a Point of Invincibility (Пункт незламності) for heat, sockets and internet. It is free. Find the nearest one in advance on the official map, <a href=\"https://nezlamnist.gov.ua\">nezlamnist.gov.ua</a> (in Ukrainian), or ask a neighbour.": "Якщо холодно або сідає телефон, ідіть до Пункту незламності: там є тепло, розетки й інтернет, усе безкоштовно. Знайдіть найближчий заздалегідь на офіційній мапі <a href=\"https://nezlamnist.gov.ua\">nezlamnist.gov.ua</a> або спитайте в сусідів.",
+"When it comes back": "Коли світло з’явилося",
+"Turn on a light first. Give the power time to settle, then switch devices on one by one. Leave the boiler, kettle and heater until last, and never start them together.": "Спершу ввімкніть лампу. Зачекайте, поки напруга стане стабільною, а тоді вмикайте прилади по одному. Бойлер, чайник та обігрівач залиште наостанок і ніколи не вмикайте їх одночасно.",
+"Charge the power bank and phone first, then boil water and cook. The next cut may come soon.": "Спочатку зарядіть павербанк і телефон, потім кип’ятіть воду й готуйте. Наступне відключення може бути скоро.",
+"If the water comes back yellow, let it run. Drink bottled water or water from a purified water point.": "Якщо після перерви тече жовта вода, дайте їй стекти. Пийте бутильовану воду або воду з бювету.",
+"After more than 4 hours, throw away meat, fish, eggs, milk and leftovers from the fridge. Frozen food that still has ice crystals can be cooked or refrozen. Don’t taste food to check it.": "Якщо світла не було понад 4 години, викиньте з холодильника м’ясо, рибу, яйця, молоко й залишки страв. Заморожені продукти, у яких іще є кристалики льоду, можна приготувати або заморозити знову. Не перевіряйте їжу на смак.",
+"Stay calm. Don’t jump or force the doors. Climbing out between floors is the most dangerous thing you can do.": "Зберігайте спокій. Не стрибайте й не розтискайте двері. Найнебезпечніше — вилазити самому, коли ліфт застряг між поверхами.",
+"Press the call button, or ring the repair number posted in the lift. Take a photo of that number beforehand.": "Натисніть кнопку виклику або зателефонуйте за номером ремонтної служби, вказаним у ліфті. Сфотографуйте цей номер заздалегідь.",
+"If no one answers or can come, call 112 (some operators speak English) or 101. Read out the first phrase below, or send it to a neighbour.": "Якщо ніхто не відповідає або не може приїхати, дзвоніть 112 (дехто з операторів говорить англійською) або 101. Прочитайте вголос першу фразу нижче або надішліть її сусідам.",
+"No signal? Knock and shout: Допоможіть! (dopomozhít, “help”)": "Немає зв’язку? Стукайте й кличте: Допоможіть!",
+"See whether the stairwell and your neighbours have light.": "Подивіться, чи є світло в під’їзді й у сусідів.",
+"Only your flat is dark: check your fuse box. If a switch has tripped, and your hands and the box are dry, reset it once. If it trips again or smells burnt, leave it alone and call your landlord or an electrician.": "Темно лише у вас: перевірте електрощиток. Якщо автомат вибило, а руки й щиток сухі, увімкніть його один раз. Якщо вибиває знову або чути запах горілого, не чіпайте й викличте власника квартири чи електрика.",
+"The whole building is dark: look up your address on the site or in the bot. If no fault is listed, report it.": "Темно в усьому будинку: знайдіть свою адресу на сайті або в боті. Якщо аварії там немає, повідомте про неї.",
+"Power company, 24 hours, in Ukrainian: <a href=\"tel:0800409090\" style=\"white-space:nowrap\">0 800 409 090</a>, free. The line is often busy during outages, so the bot is faster.": "Енергокомпанія, цілодобово: <a href=\"tel:0800409090\" style=\"white-space:nowrap\">0 800 409 090</a>, безкоштовно. Під час відключень лінія часто зайнята, тому швидше через бот.",
+"The lift has stopped and I’m inside. The address is … Please help!": "Ліфт зупинився, я всередині. Адреса така: … Прошу про допомогу!",
+"Do you have power?": "Питаємо, чи є світло",
+"When will the power be back?": "Питаємо, коли дадуть світло",
+"Which outage group is our building in?": "Питаємо про чергу будинку",
+"Where is the nearest Point of Invincibility?": "Питаємо, де можна зігрітися й зарядити телефон",
+"May I charge my phone here?": "Просимо зарядити телефон",
+"Do you have running water?": "Питаємо, чи є вода",
+"I can smell gas here!": "Попереджаємо про запах газу",
+"Can I pay in cash?": "Питаємо, чи беруть готівку",
+"Copy": "Скопіювати",
+"Copied": "Скопійовано",
+"Press and hold the text to copy": "Натисніть на текст і потримайте, щоб скопіювати",
+"Checked on 26 December 2026. Outage plans change fast, so follow the power company’s notice for the day. Put together with the help of AI (Claude) and critiqued by a second AI (Gemini). No electrician or rescuer has checked it yet. Compiled by Edison Wu, Odesa.": "Перевірено 26 грудня 2026 року. Плани відключень швидко змінюються, тому зважайте на повідомлення енергокомпанії на цей день. Сторінку укладено за допомогою ШІ (Claude), а інший ШІ (Gemini) переглянув китайський та англійський тексти. Електрик чи рятувальник її ще не перевіряв. Уклав Едісон Ву, Одеса.",
+"Sources:": "Джерела:",
+"Wording of the Odesa schedule (open data)": "Формулювання в одеському графіку (відкриті дані)",
+"Scheduled and sudden cuts compared, Kyiv Post": "Чим планові відключення відрізняються від раптових, Kyiv Post",
+"Schedules suspended during emergency cuts, Espreso": "Графіки не діють під час екстрених відключень, «Еспресо»",
+"What to do in a stuck lift, Kyiv city authorities": "Що робити, якщо застряг ліфт, Київська міська влада",
+"Power company phone numbers, DTEK": "Телефони енергокомпанії, ДТЕК",
+"Food safety in a power cut, FoodSafety.gov": "Безпека їжі без світла, FoodSafety.gov",
+"The 112 centre in Odesa and its English-speaking operators, Ministry of Internal Affairs": "Центр 112 в Одесі та його англомовні оператори, МВС",
+"Official map of Points of Invincibility": "Офіційна мапа Пунктів незламності",
+"The 112 Ukraine app in Odesa region": "Застосунок «112 Україна» на Одещині",
+"Carbon monoxide, Ministry of Health of Ukraine": "Чадний газ, МОЗ України",
+"In a cut, every electrical device without a battery stops. The higher you live, the sooner the water goes, because a pump pushes it up.": "Коли світла немає, зупиняється кожен електроприлад без акумулятора. Що вище ви живете, то швидше зникає вода, бо нагору її качає насос.",
+"While the power is on, get everything ready for the next cut.": "Поки світло є, підготуйте все до наступного відключення.",
+"Lift stops": "Ліфт стоїть",
+"Router off": "Без Wi-Fi",
+"Low pressure": "Слабкий тиск",
+"Fridge: 4 h": "Їжа: 4 години",
+"Gas often works": "Газ часто є",
+"Water pump stops": "Насос стоїть",
+"No light": "Темно",
+"Lift": "Ліфт",
+"Router": "Роутер",
+"Water": "Вода",
+"Fridge": "Холодильник",
+"Gas cooker": "Газова плита",
+"Water pump": "Насос"};
+const t=([z,e])=>`<span lang="zh-CN">${z}</span><span lang="en">${e}</span><span class="u" lang="uk">${UK[e]||e}</span>`;
 const W=[
 ['Черга 4.2','chérha',['你家的分组','Your outage group'],['几乎每个地址都属于一组，从1.1到6.2。看时间表只看自己那一组。抢修以后分组可能会变。','Nearly every address belongs to a group, from 1.1 to 6.2. Read only your own group’s row. Your group can change after repairs.']],
 ['Графік погодинних відключень','hráfik pohodýnnykh vidkliúchen',['按小时停电的时间表','Hourly outage schedule'],['也写成ГПВ。知道几点停、几点来，可以照着安排一天。','Also written ГПВ. You know when the power goes and comes back, so you can plan around it.']],
@@ -179,7 +267,7 @@ $('foot').innerHTML=`<p>${t(['核对日期：2026年12月26日。停电的安排
 
 /* the building */
 const V=(x,y,w,h)=>`<rect class="lit" x="${x}" y="${y}" width="${w}" height="${h}" rx="2" data-room/>`;
-const tag=(x,y,z,e,c)=>{const l=R.dataset.l==='zh'?z:e,w=l.length*(R.dataset.l==='zh'?17:9.2)+20;return`<g class="${c||''}"><rect class="tag" x="${x}" y="${y}" width="${w}" height="27" rx="5"/><text class="t" x="${x+9}" y="${y+19}">${l}</text></g>`};
+const tag=(x,y,z,e,c)=>{const L=R.dataset.l,l=L==='zh'?z:L==='uk'?UK[e]||e:e,w=l.length*(L==='zh'?17:9.2)+20;return`<g class="${c||''}"><rect class="tag" x="${x}" y="${y}" width="${w}" height="27" rx="5"/><text class="t" x="${x+9}" y="${y+19}">${l}</text></g>`};
 let off=1;
 function draw(){const L=off?'#2a2f5c':'#ffe9ae',wall=off?'#3b4279':'#d9a679',fl=off?'#4d5592':'#b98258';
 const room=(x,y)=>`<rect x="${x}" y="${y}" width="150" height="86" fill="${L}"/>`;
@@ -203,11 +291,11 @@ ${[72,172,272].map(y=>room(82,y)+room(328,y)).join('')}
 ${off?tag(238,184,'电梯停了','Lift stops')+tag(340,182,'路由器断网','Router off')+tag(82,182,'水压变低','Low pressure')+tag(336,76,'冰箱约4小时','Fridge: 4 h')+tag(82,282,'煤气灶多半能用','Gas often works')+tag(322,428,'水泵停了','Water pump stops')+tag(82,80,'灯灭了','No light'):tag(256,284,'电梯','Lift')+tag(330,182,'路由器','Router')+tag(82,182,'水压正常','Water')+tag(372,76,'冰箱','Fridge')+tag(82,282,'煤气灶','Gas cooker')+tag(322,428,'水泵','Water pump')}`;
 $('on').setAttribute('aria-pressed',!off);$('off').setAttribute('aria-pressed',!!off);
 $('say').innerHTML=t(off?['停电时，没有电池的电器都会停。楼越高，水停得越快，因为水要靠水泵送上去。','In a cut, every electrical device without a battery stops. The higher you live, the sooner the water goes, because a pump pushes it up.']:['有电的时候，把下一次停电要用的都准备好。','While the power is on, get everything ready for the next cut.'])}
-function lang(l){R.dataset.l=l;R.lang=l==='zh'?'zh-CN':'en';document.title=l==='zh'?'敖德萨停电指南':'Blackout basics for Odesa';for(const k of['zh','en'])$('l-'+k).setAttribute('aria-pressed',k===l);draw()}
-for(const k of['zh','en'])$('l-'+k).onclick=()=>{lang(k);set('site-lang',k)};
+function lang(l){R.dataset.l=l;R.lang=l==='zh'?'zh-CN':l;document.title={zh:'敖德萨停电指南',en:'Blackout basics for Odesa',uk:'Коли в Одесі вимикають світло'}[l];for(const k of['zh','en','uk'])$('l-'+k).setAttribute('aria-pressed',k===l);draw()}
+for(const k of['zh','en','uk'])$('l-'+k).onclick=()=>{lang(k);set('site-lang',k)};
 $('on').onclick=()=>{off=0;draw()};$('off').onclick=()=>{off=1;draw()};
-$('back').onclick=()=>{if(R.dataset.l==='en')$('back').href='/odesa/?l=en#power'};
-let q=null;try{q=new URLSearchParams(location.search).get('l')}catch(e){}q=q||get('site-lang');lang(q==='en'||q==='uk'?'en':'zh');
+$('back').onclick=()=>{if(R.dataset.l!=='zh')$('back').href='/odesa/?l='+R.dataset.l+'#power'};
+let q=null;try{q=new URLSearchParams(location.search).get('l')}catch(e){}q=q||get('site-lang');lang(q==='en'||q==='uk'?q:'zh');
 }</script>
 <script src="/offline.js" defer></script><script src="/report.js" defer></script>
 </body></html>

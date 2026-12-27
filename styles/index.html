@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Style menu</title>
+<!--twin--><link rel="alternate" hreflang="en" href="https://eku279.github.io/styles/"><link rel="alternate" hreflang="uk" href="https://eku279.github.io/styles/uk/"><script src="/twin.js" data-lang="en" data-other="/styles/uk/"></script><!--/twin-->
 <meta name="description" content="126 looks for Bible videos, slides and covers: what each one suits, and a sample picture for many of them. Search, filter and keep a list of your own.">
 <link rel="canonical" href="https://eku279.github.io/styles/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://eku279.github.io/styles/"><meta property="og:title" content="Style menu"><meta property="og:description" content="126 looks for Bible videos, slides and covers, and what each one suits."><meta property="og:image" content="https://eku279.github.io/styles/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
@@ -32,6 +33,7 @@ header p{margin-top:10px;max-width:60ch}
 #q::placeholder{color:#66575d;opacity:1}
 </style>
 <header><div class="w">
+<a class="twin" href="/styles/uk/" lang="uk" hreflang="uk" style="color:inherit;display:inline-flex;align-items:center;min-height:44px;font-weight:600">Українська</a>
 <h1>Style menu</h1>
 <p>Looks for Bible videos, slides and covers. Tap a picture for details, or the heart to keep a list of your own.</p>
 <input id="q" type="search" placeholder="Search a name or topic" aria-label="Search a name or topic" autocomplete="off">
@@ -89,6 +91,8 @@ footer{padding-block:26px 40px;color:var(--soft);font-size:15px}footer p{max-wid
 {
 const $=i=>document.getElementById(i),KEY='style-menu-saved';
 const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20S4 15 4 9a4 4 0 0 1 8-1.500A4 4 0 0 1 20 9c0 6-8 11-8 11z"/></svg>';
+// what the reader sees for the English words of styles.json; the page in Ukrainian (tools/twins.mjs) needs its own
+const SHOW={},name=t=>SHOW[t]||t;
 const FILTERS=[['all','All'],['video','Video'],['slides','Slides'],['cover','Covers'],['saved','My list']];
 let styles=[],kind='all',words='',saved=new Set();
 try{saved=new Set(JSON.parse(localStorage.getItem(KEY)||'[]'))}catch(e){}
@@ -108,7 +112,7 @@ function paint(){
 function details(s){
   const box=$('dc'),w=el('div','in'),h=el('h2','',s.name);box.replaceChildren();h.id='dn';
   if(s.img){const i=el('img');i.src=s.img;i.alt='Sample of '+s.name;box.append(i)}
-  w.append(h,el('p','meta',[s.kind,s.family].filter(Boolean).join(' · ')),heart(s));
+  w.append(h,el('p','meta',[s.kind,s.family].filter(Boolean).map(name).join(' · ')),heart(s));
   const dl=el('dl');dl.append(el('dt','','Good for'),el('dd','',s.good));w.append(dl);
   if(s.link){const a=el('a','','See the post on Instagram');a.href=s.link;a.target='_blank';a.rel='noopener';w.append(a)}
   box.append(w);paint();$('d').showModal();$('d').scrollTop=0;
@@ -117,11 +121,11 @@ function draw(){
   const hit=styles.filter(fits),pics=hit.filter(s=>s.img),rest=hit.filter(s=>!s.img);
   $('grid').replaceChildren(...pics.map(s=>{
     const c=el('article','card'),p=el('button','pic'),i=el('img');p.type='button';p.setAttribute('aria-label','Details of '+s.name);p.onclick=()=>details(s);
-    i.loading='lazy';i.alt='';i.width=400;i.height=500;i.src=s.img;p.append(i);c.append(p,el('h2','',s.name),el('p','meta',s.kind),heart(s));return c;
+    i.loading='lazy';i.alt='';i.width=400;i.height=500;i.src=s.img;p.append(i);c.append(p,el('h2','',s.name),el('p','meta',name(s.kind)),heart(s));return c;
   }));
   $('list').replaceChildren(...rest.map(s=>{
     const r=el('article','row'),t=el('div'),h=el('h3'),n=el('button','name',s.name);n.type='button';n.onclick=()=>details(s);h.append(n);
-    t.append(h,el('p','meta',s.kind),el('p','good',s.good));r.append(t,heart(s));return r;
+    t.append(h,el('p','meta',name(s.kind)),el('p','good',s.good));r.append(t,heart(s));return r;
   }));
   $('grid').hidden=!pics.length;$('rest').hidden=!rest.length;
   $('msg').textContent=hit.length?`${hit.length} shown, ${pics.length} with a picture`:kind==='saved'&&!saved.size?'Your list is empty. Tap a heart to add a style.':'Nothing matches. Try another word or filter.';

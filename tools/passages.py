@@ -124,8 +124,9 @@ def psalm(b, c, v, c2, v2):
 
 
 def grief():
+    english = dict(re.findall(r'<article id="(\w+)" class="room">.*?<h2[^>]*>(.*?)</h2>', read("koly/en/index.html"), re.S))
     for name, body in re.findall(r'<article id="(\w+)" class="room">(.*?)</article>', read("koly/index.html"), re.S):
-        add("grief", text(re.search(r"<h2[^>]*>(.*?)</h2>", body, re.S)[1]), "", f"/koly/#{name}", [psalm(*r) for r in refs(text(body))])
+        add("grief", text(re.search(r"<h2[^>]*>(.*?)</h2>", body, re.S)[1]), text(english[name]), f"/koly/#{name}", [psalm(*r) for r in refs(text(body))])
 
 
 def answers():

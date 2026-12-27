@@ -61,7 +61,7 @@ PAGE = {
     "/odesa/30/": ("Для тих, кого щойно евакуювали", "For people who have just been evacuated"),
     "/ukryttia/": ("Тихі ігри для дітей на 10, 20 чи 40 хвилин", "Quiet games for children for 10, 20 or 40 minutes"),
     "/doma/": ("Готові уроки для дітей 3–18 років", "Ready lessons for ages 3 to 18"),
-    "/books/": ("Біблійні історії для читання вголос, поки що англійською", "Bible stories to read aloud"),
+    "/books/": ("Біблійні історії для читання вголос", "Bible stories to read aloud"),
     "/klub/": ("Шість занять, щоб допомагати дітям з уроками", "Six sessions for a homework club"),
     "/chytannia/": ("Тренажер читання для підлітків", "Reading practice for teenagers"),
     "/arminianism/": ("Як погляд на благодать змінює проповідь, молитву й опіку про людей", "How a view of grace changes preaching, prayer and care for people"),
