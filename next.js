@@ -5,7 +5,7 @@
    3. Fills <p data-verse="John 3:16" hidden></p> with links to the reading on that chapter, to videos and to /bible/, and on the chapter pages also to the song on that chapter. bible/chapters.json is written by tools/connect.py.
    4. Fills <p data-topic="/counsel/#anger" hidden></p> with links to the topic pages (topics/map.json, from tools/topics.py).
    5. Loads /count.js, the visit counter without cookies.
-   6. Loads /music.js on the pages in TUNED: a button that opens a player from Suno.
+   6. Loads /music.js on the pages in TUNED: a switch that opens a player from Suno.
    Not on /rezume/, /dokazy/ and /dopomoha/: they promise to store nothing, so their links are in their own HTML and their language comes in the address (?l=en). */
 {
 const LIB = '/reformed-library/#lang=', lib = q => l => LIB + (l === 'uk' ? 'uk' : 'en') + '&' + q;
@@ -247,7 +247,7 @@ window.siteTopics();
 new MutationObserver(() => window.siteTopics()).observe(R, { attributes: true, attributeFilter: ['lang'] });
 
 /* ---------- music ---------- */
-// A button that opens a player from Suno. The tunes are in /music.js; a page in this list needs a line there too.
+// A switch that opens a player from Suno. The tunes are in /music.js; a page in this list needs a line there too.
 const TUNED = ['home', 'today', 'chapters', 'sections', 'road', 'paul', 'timeline', 'pairs'];
 if (TUNED.includes(page)) { const s = Object.assign(document.createElement('script'), { src: '/music.js' }); s.dataset.page = page; document.head.append(s); }
 
