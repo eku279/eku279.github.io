@@ -33,6 +33,8 @@ Free pages about the Bible, faith and help for hard times, by Edison Wu, Odesa: 
 | `den` | Plan your day around the power: a day planner for families in power cuts (draft) |
 | `susidy` | Printable neighbour check-in sheets for long power cuts (draft) |
 | `ukryttia` | Ігри в укритті / Games for the shelter: builds a plan of quiet games for 10, 20 or 40 minutes from a list of 24 (`G`, in the page's script); it opens without internet (draft) |
+| `ne-naodyntsi` | Не наодинці / Not alone: a leader's kit for a church grief support group, six meetings (draft). No psychologist has checked it. Keep the notice at the top that asks churches not to run a group from it until one has |
+| `dytyna` | Коли дитина сумує / When a child grieves: a guide for parents and Sunday school teachers (draft). Keep the notice at the top that no child psychologist has checked it |
 | `dzvinok` | Дзвінок щочетверга / A call every Thursday: a church kit for weekly calls to lonely older people. Paper only: it has no fields for names (draft) |
 | `voda` | Drinking water in Odesa: the free city pump rooms, how much water to keep at home, and a notice to print (draft). Repairs change often: see `voda/README.md` |
 | `rezume` | Résumé helper for job seekers, with a step for veterans: civilian words for military work (`MIL`), interview questions (`VQ`) and contacts (`VL`). No veteran has checked that step yet |
