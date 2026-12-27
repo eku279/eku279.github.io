@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://eku279.github.io/silly/pillow-inspector/">
+<title>Pillow Inspector</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Zilla+Slab:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light;--blue:#27448c;--deep:#182c61;--manila:#f6dc92;--mline:#cfa94b;--ink:#1a1c2b;--red:#cc2b24;--white:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--blue);color:var(--ink);font:500 16px/1.4 "Zilla Slab",Rockwell,Georgia,serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;border-radius:6px;border:2px solid var(--ink);background:#fff;padding:6px 10px;touch-action:manipulation}
+button:focus-visible,#gl:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+h1,h2,p,ul,ol{margin:0}
+#app{height:100%;display:grid;grid-template-rows:auto minmax(200px,1fr) auto}
+header{background:var(--deep);color:#fff;display:flex;align-items:center;gap:12px;padding:6px 12px}
+header b{font-size:17px;line-height:1.1}
+header span{font-size:14px;display:block;font-weight:500;opacity:.9}
+#meter{flex:1;font-size:14px}
+#bar{height:12px;border-radius:6px;background:#0d1a3f;border:1px solid #8ea4de;overflow:hidden;margin-top:3px}
+#bar i{display:block;height:100%;width:0;background:#f6dc92;transition:width .3s}
+#bar.hot i{background:#ff7a6b}
+#snd{background:transparent;color:#fff;border-color:#8ea4de;font-size:14px;width:92px;flex:none}
+#stage{position:relative;overflow:hidden;background:repeating-linear-gradient(90deg,#2e4f9f 0 26px,#27448c 26px 30px,#3a5db3 30px 34px,#27448c 34px 38px);user-select:none;-webkit-user-select:none}
+#sign{position:absolute;left:0;right:0;top:0;height:100%;background:radial-gradient(ellipse at 40% 20%,#ffffff2e,#0000 60%)}
+#table{position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(#a9683c,#8a4f2b 70%,#5f3219 70%,#4c2712);border-top:4px solid #c98a58}
+#owner{position:absolute;bottom:44%;right:3%;height:min(53%,330px);aspect-ratio:200/220;transition:transform .5s}
+#owner svg{width:100%;height:100%;display:block;overflow:visible}
+#owner.shake svg{animation:sh .16s 8 alternate}@keyframes sh{to{transform:translateX(3px)}}
+#owner.tall{transform:scale(1.07);transform-origin:50% 100%}
+#shadow{position:absolute;background:radial-gradient(closest-side,#2a1206 55%,#2a120600);pointer-events:none}
+#gl{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#fx{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#fx>svg{position:absolute;overflow:visible}
+.fe{position:absolute;width:12px;height:22px;border-radius:80% 10% 80% 10%;background:#fff;opacity:.95}
+#bubble{position:absolute;left:12px;top:10px;width:56%;max-width:420px;background:#fff;border-radius:12px;padding:9px 12px;font-size:16px;line-height:1.3;pointer-events:none;z-index:2}
+#bubble::after{content:"";position:absolute;right:-13px;top:22px;border:8px solid transparent;border-left-color:#fff;border-right:0;border-width:8px 0 8px 14px}
+#clock{position:absolute;left:50%;top:8px;transform:translateX(-50%);background:#fff;border:4px solid var(--ink);border-radius:50%;width:92px;height:92px;display:none;place-content:center;text-align:center;font:700 25px/1 "Courier Prime",monospace}
+#clock small{font:500 13px "Zilla Slab",serif;display:block;margin-top:3px}
+#clock.ok{border-color:#2c56c8;background:#dfe8ff}#clock.over{border-color:var(--red);background:#ffe0dc}
+.lid{position:absolute;left:-15%;width:130%;height:0;background:#0b1230;pointer-events:none}
+#l1{top:0;border-radius:0 0 50% 50%/0 0 60px 60px}#l2{bottom:0;border-radius:50% 50% 0 0/60px 60px 0 0}
+#big{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%) rotate(-9deg);border:6px solid var(--red);color:var(--red);background:#ffffffe8;font:700 clamp(26px,7vw,46px)/1 "Courier Prime",monospace;padding:14px 18px 8px;border-radius:8px;display:none;white-space:nowrap;pointer-events:none}
+#big.on{display:block;animation:st .22s ease-in}@keyframes st{from{transform:translate(-50%,-50%) rotate(-9deg) scale(2.2);opacity:0}}
+#panel{background:var(--manila);border-top:4px solid var(--mline);padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));overflow:auto;max-height:58vh;position:relative}
+#panel h2{font-size:21px;line-height:1.1}
+.sub{font-size:15px;margin-top:2px}
+.type{font:400 16px/1.35 "Courier Prime",monospace}
+#find{background:#fffaf0;border:1px solid var(--mline);padding:9px 11px 6px;margin:8px 0;min-height:88px}
+#find b{font-weight:700}
+.tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.tools button{padding:5px 2px 4px;font-size:15px;display:grid;justify-items:center;gap:1px;line-height:1.1;position:relative}
+.tools svg{width:28px;height:26px}
+.tools button[aria-pressed=true]{background:var(--blue);color:#fff}
+.tools .dn::after{content:"";position:absolute;right:4px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--red)}
+.row{display:flex;gap:8px;margin-top:8px}
+.row>*{flex:1}.pri{background:var(--red);border-color:#7d120d;color:#fff;font-weight:700}
+.opts{display:grid;gap:7px;margin-top:8px}
+.opts button{text-align:left;background:#fffaf0;font:400 15.5px/1.3 "Courier Prime",monospace;padding:9px 11px 6px}
+.st{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts.st button{text-align:center;font:700 16px/1.15 "Zilla Slab",serif;min-height:66px;border-width:3px;color:var(--red);border-color:var(--red)}
+.rule{font-size:14.5px;margin-top:9px;border-top:1px solid var(--mline);padding-top:7px}
+#end{position:absolute;inset:0;background:var(--blue);overflow:auto;display:none;z-index:5}
+#end.on{display:block}
+#end .in{max-width:1080px;margin:auto;padding:16px;display:grid;gap:14px}
+#art{background:repeating-linear-gradient(90deg,#3a5db3 0 26px,#2e4f9f 26px 30px,#4468c2 30px 34px);border-radius:8px;overflow:hidden}
+#art svg{width:100%;max-height:46vh;display:block}
+#cert{background:#fffaf0;padding:18px 18px 16px;border-radius:4px;border:2px solid var(--mline)}
+#cert h2{font-size:clamp(30px,6vw,46px);line-height:1.05;margin-bottom:8px}
+#cert p{margin-bottom:9px;max-width:62ch}
+#recs{list-style:none;padding:0;border-top:2px solid var(--ink);margin:10px 0}
+#recs li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;border-bottom:1px solid var(--mline);padding:6px 0;font-size:15px}
+#recs li span{font-weight:700}
+#title{position:absolute;left:14px;top:12px;right:34%;color:#fff;pointer-events:none}
+#title h1{font-size:clamp(38px,11vw,72px);line-height:.95}
+#title p{font-size:clamp(16px,4.2vw,20px);margin-top:8px;max-width:22ch}
+.hid{display:none!important}
+.sq{cursor:pointer;transform-box:fill-box;transform-origin:50% 100%;animation:sn 3.4s ease-in-out infinite}@keyframes sn{50%{transform:scale(1.025,.96)}}
+.sq.p{animation:pr .9s}@keyframes pr{20%{transform:scale(1.12,.74)}45%{transform:scale(.95,1.08)}70%{transform:scale(1.03,.97)}}
+.desk{display:none}
+@media(min-width:820px){
+.desk{display:block;margin-top:26px;border-top:2px solid var(--ink);padding-top:12px}.desk h3{margin:0 0 6px;font-size:19px}.desk p{display:grid;grid-template-columns:74px minmax(0,1fr);gap:8px;padding:7px 0;border-bottom:1px solid var(--mline);font-size:16px}
+
+#app{grid-template-columns:minmax(0,1.5fr) minmax(360px,1fr);grid-template-rows:auto minmax(0,1fr)}
+header{grid-column:1/-1;padding:8px 20px}header b{font-size:22px}
+#panel{border-top:0;border-left:4px solid var(--mline);max-height:none;padding:26px 24px}
+#panel h2{font-size:32px}.sub{font-size:17px}#find{min-height:130px;margin:16px 0;font-size:17px}
+.tools button{padding:10px 2px}.row{margin-top:14px}.opts{gap:10px;margin-top:14px}
+#bubble{font-size:19px;padding:14px 18px}
+#end .in{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:start;padding:36px 24px;gap:26px}#art svg{max-height:none}}
+@media(max-height:640px) and (max-width:819px){#find{min-height:70px;margin:6px 0}#panel{padding-top:7px}}
+@media(prefers-reduced-motion:reduce){.sq,#owner.shake svg,#big.on{animation:none}#owner{transition:none}}
+</style></head><body>
+<div id="app">
+<header><div><b>Pillow Inspector</b><span id="cnt">Bureau of Pillow Affairs</span></div>
+<div id="meter"><span id="ml">Drowsiness: alert</span><div id="bar" role="meter" aria-label="Drowsiness" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div></div>
+<button id="snd" aria-pressed="false">Sound off</button></header>
+<main id="stage"><div id="sign"></div><div id="owner"></div><div id="table"></div><div id="shadow"></div>
+<canvas id="gl" tabindex="0" role="application" aria-label="The pillow. Hold with a finger, the mouse or the space bar to test it. For fluffing, drag or use the arrow keys."></canvas>
+<div id="fx"></div>
+<div id="title"><h1>Pillow Inspector</h1><p>Softness is a privilege. You check the paperwork.</p></div>
+<div id="bubble" class="hid" aria-live="polite"></div><div id="clock"><span></span><small>of 2.0 s</small></div>
+<div class="lid" id="l1"></div><div class="lid" id="l2"></div><div id="big"></div></main>
+<section id="panel"></section></div>
+<div id="end"><div class="in"><div id="art"></div><div id="cert"></div></div></div>
+<script>
+{
+const $=i=>document.getElementById(i),rnd=n=>Math.floor(Math.random()*n),pick=a=>a[rnd(a.length)],
+clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- The files ----------
+v: correct verdict (A approved, W warning, R re-fluffing). s: how sleepy it makes you.
+look: pattern number, colours, size. feel: k stiffness, z damping, dep how far it presses. */
+const P=[
+{id:'std',no:'0001',n:'The Household Standard',o:'Mrs. Odell Plinth',c:'It is a pillow. I have nothing further to declare.',v:'A',s:1,
+ look:{p:1,a:'#ffffff',b:'#3f63b8',e:'#27448c',w:1,d:.68,h:.5},feel:{k:110,z:7,dep:.8},own:{sk:'#e8b48f',h:'#8d8d95',hs:'bun',g:1,cl:'#7a3b5e'},
+ t:['Yields, then returns. No attitude.','Fluffs evenly on both sides. Suspiciously cooperative.','Lands flat. Does not complain.','Silence. The correct amount.','Comfortable. This was noted without pleasure.'],
+ f:['The pillow is exactly what it says it is. We checked twice, out of habit.','The pillow has been coached.','The pillow is too calm to be innocent.'],
+ x:'There was no secret. The Bureau has framed this file and hung it in the corridor.',
+ A:'I shall tell the whole building. Quietly. They are asleep.',W:'A warning? It has never even been to the coast.',R:'Re-fluffed? At its age? It has a routine.'},
+{id:'sock',no:'0212',n:"Grandmother's Best",o:'Mr. Fenwick Drabb',c:'Hand-filled by my grandmother. One hundred percent feather.',v:'R',s:.8,
+ look:{p:7,a:'#f7c9cf',b:'#b8405a',e:'#b8405a',w:.95,d:.72,h:.48,lump:1},feel:{k:95,z:8,dep:.65},own:{sk:'#f0c8a6',h:'#5a3520',hs:'flat',m:1,cl:'#4c6b3c'},
+ t:['Three lumps. One has a heel.','The lumps moved. They moved together.','Landed in four separate places.','A faint woollen shifting.','The left ear rested on what is almost certainly a sock.'],
+ f:['The filling has gathered into lumps and appears to have elected a leader.','The filling is feather throughout, and we apologise for asking.','The pillow was assembled by a goose acting alone.'],
+ x:'Contents on opening: feathers, and nine left socks. Grandmother had been told there was a shortage.',
+ A:'She will be so pleased. She also asks if you found a sock.',W:'Grandmother has never been warned. She does the warning.',R:'Please be gentle with it. And count the socks.'},
+{id:'memo',no:'0417',n:'The Long Memory',o:'Ms. Petra Vandermolen',c:'Memory foam. It has forgotten everything, I promise.',v:'W',s:1.15,
+ look:{p:0,a:'#d9d2ee',b:'#d9d2ee',e:'#6a57a5',w:.98,d:.62,h:.42},feel:{k:9,z:9,dep:.95},own:{sk:'#b97a52',h:'#221a1c',hs:'bob',cl:'#d06a2c'},
+ t:['Your handprint remains. So does somebody else\'s.','It will not be fluffed. It is thinking about 2019.','Lands slowly, like a man remembering his keys.','A low hum, as of someone about to bring something up.','It already had the shape of an inspector\'s head. Not yours.'],
+ f:['The pillow remembers, and its owner declared that it does not.','The pillow has no recollection of any kind and may leave.','The pillow is flat, and has always been flat.'],
+ x:'It holds the impressions of eleven previous sleepers and one lasagne dish.',
+ A:'It will remember this. I mean that in a neutral way.',W:'It heard you. It will be hearing you for years.',R:'You cannot fluff the past, Inspector.'},
+{id:'hotel',no:'0308',n:'The Overnight',o:'Mr. Casper Whitlow',c:'A gift. From a building.',v:'W',s:1.25,
+ look:{p:4,a:'#ffffff',b:'#e9ecf5',e:'#c9a13b',w:1.04,d:.7,h:.56},feel:{k:85,z:7,dep:.9},own:{sk:'#f2cfb4',h:'#c98d3a',hs:'side',cl:'#2f3a4d',tie:1},
+ t:['Excellent. Professionally excellent.','A small chocolate fell out. It has been taken into evidence.','A key card fell out. Room 614.','It murmured that breakfast ends at ten.','You briefly believed someone else would do the towels.'],
+ f:['The pillow is the property of a hotel and still answers to Room 614.','The pillow is a family heirloom of modest quality.','The pillow is a towel folded into a swan.'],
+ x:'Room 614 has been one pillow short since March. The guest in it has been using a phone book.',
+ A:'Wonderful. I shall of course never discuss the robe.',W:'What robe? Nobody mentioned a robe.',R:'They do that every morning if you hang the sign out.'},
+{id:'deco',no:'0555',n:'The Decorative One',o:'Lady Isolde Crump',c:'It is ornamental. No head has ever touched it. That is the point of it.',v:'A',s:.35,
+ look:{p:8,a:'#e2b93b',b:'#b8861d',e:'#8c2f5b',w:.72,d:.68,h:.44},feel:{k:240,z:12,dep:.4},own:{sk:'#f4d8c5',h:'#efe9dd',hs:'tall',cl:'#8c2f5b',pearls:1},
+ t:['It pressed back.','Four hundred sequins changed direction and looked at you.','It landed facing the best light.','A quiet, expensive tinkling.','You now have the word BLESSINGS on your cheek, reversed.'],
+ f:['The pillow is useless, and was declared as useless in full.','The pillow is a cheerful everyday sleeper for the whole family.','The pillow has collapsed through overuse.'],
+ x:'It has been moved to a chair every night for six years and put back every morning. It has a full diary.',
+ A:'Naturally. Kindly stop touching it.',W:'You will hear from my upholsterer.',R:'Fluffed? By whom? With what hands?'},
+{id:'stone',no:'0900',n:'The Honest Stone',o:'Mr. Bram Oakhollow',c:'It is a stone.',v:'A',s:.05,
+ look:{p:6,a:'#a4a6ab',b:'#6d7076',e:'#8d9096',w:.74,d:.62,h:.5,round:1},feel:{k:900,z:30,dep:.025},own:{sk:'#c98f66',h:'#4a3a2b',hs:'bald',m:2,cl:'#6b5a3e'},
+ t:['Nothing happened. The table made a small noise.','You have fluffed a stone. This is now in your personnel file.','The table has been added to the casualty list.','Silence, roughly four hundred million years of it.','You are the most awake you have been since childhood.'],
+ f:['The item is a stone, was declared as a stone, and performed as a stone.','The pillow is a little firm but should soften with use.','The pillow is asleep.'],
+ x:'It is a stone.',
+ A:'It is a stone.',W:'It did not flinch. It is a stone.',R:'Good luck.'},
+{id:'snore',no:'0733',n:'The Night Shift',o:'Miss Tilda Rusk',c:'Always alert. Never once dozed off while working.',v:'W',s:1.5,
+ look:{p:3,a:'#fdf3d5',b:'#5e7fc9',e:'#27448c',w:.98,d:.7,h:.52,breathe:1},feel:{k:70,z:6,dep:.9},own:{sk:'#8a5636',h:'#1d1514',hs:'puff',cl:'#e0a92e'},
+ t:['It sighed and rolled slightly towards the wall.','It asked for five more minutes.','It landed without waking.','Snoring. Regular, unhurried, unmistakable.','You were synchronised by the second breath.'],
+ f:['The pillow was asleep on duty throughout its own inspection.','The pillow is alert and answered every question.','The pillow is hollow and contains a small wind.'],
+ x:'It has slept through nine inspections. It passed four of them.',
+ A:'Shh. Tell it in the morning.',W:'I will let it know when it wakes. Thursday, probably.',R:'It will sleep through that as well.'},
+{id:'flat',no:'0118',n:'The Envelope',o:'Mr. Lionel Sproat',c:'Plenty of life left in it. I have had it since school.',v:'R',s:.3,
+ look:{p:1,a:'#efe6cf',b:'#c9b98c',e:'#a08c56',w:1.02,d:.7,h:.12},feel:{k:60,z:14,dep:.6},own:{sk:'#eec3a0',h:'#b9b3a5',hs:'comb',g:1,cl:'#7d6a4c'},
+ t:['You touched the table. The pillow was between you and it, technically.','Fluffing revealed the other side of the same problem.','It drifted down in a gentle zigzag.','Nothing. Then, faintly, the table.','You had better support from the paperwork.'],
+ f:['The pillow has no height, no filling and no further plans.','The pillow is dangerously plump.','The pillow is impersonating a blanket for profit.'],
+ x:'It was posted here. In an envelope. With one stamp.',
+ A:'You see? Everyone said it was a tablecloth.',W:'It has been through worse. It has been through the letterbox.',R:'Will it come back taller? I am not sure I am ready.'},
+{id:'comm',no:'0626',n:'The Commuter',o:'Mr. Dashiell Foss',c:'A travel pillow. It has visited fourteen countries.',v:'W',s:.75,
+ look:{p:9,a:'#4fb0b5',b:'#1d6d78',e:'#f1c94b',w:.76,d:.72,h:.46,round:1},feel:{k:150,z:9,dep:.65},own:{sk:'#d9a27c',h:'#7a2f1d',hs:'quiff',cl:'#1d6d78',b:1},
+ t:['Firm, in the manner of someone with a boarding group.','A parking receipt fell out. Then eleven more.','Landed smoothly. Nobody clapped.','The sound of one car, parked.','Your neck was supported. Your trust was not.'],
+ f:['The pillow has been to a car park, repeatedly, and to no other country.','The pillow is a seasoned traveller of good character.','The pillow is smuggling a smaller pillow.'],
+ x:'Furthest confirmed journey: level three, bay twelve.',
+ A:'Fifteen countries, if you count this office.',W:'It has seen the airport. From the ring road. In the rain.',R:'Can it be back by Friday? We are nearly going somewhere.'},
+{id:'goose',no:'0044',n:'The Signed Goose',o:'Ms. Harriet Quillby',c:'Goose down. The goose has provided a statement.',v:'A',s:1.4,
+ look:{p:0,a:'#fbfaf4',b:'#fbfaf4',e:'#e58a2b',w:1.06,d:.74,h:.62,feather:1},feel:{k:48,z:6,dep:1},own:{sk:'#f3cdb0',h:'#a8552a',hs:'bun',cl:'#e58a2b'},
+ t:['Deep, warm and slow to forgive.','Feathers rose, considered the room, and sat down again.','It glided a short distance first.','A distant honk. Approving.','You dreamed of a lake, on public time.'],
+ f:['The pillow is goose, as declared, and the goose has confirmed this in writing.','The pillow contains no goose and has never met one.','The pillow is migrating and should not be detained.'],
+ x:'The statement reads: moulted voluntarily, would moult again. It is signed with a foot.',
+ A:'She is outside. She will want to shake your hand. Do not let her.',W:'I will tell the goose. You will not be in the room when I do.',R:'The goose does her own re-fluffing.'},
+{id:'keen',no:'0381',n:'The Overkeen',o:'Mr. Rufus Tamblyn',c:'Very springy. Perhaps too pleased to see people.',v:'A',s:.6,
+ look:{p:2,a:'#ffd44d',b:'#e2512f',e:'#e2512f',w:.92,d:.7,h:.56},feel:{k:230,z:1.7,dep:.85},own:{sk:'#e9b491',h:'#d9682b',hs:'curl',cl:'#3c8a86',b:1},
+ t:['It came back. It came back again. It is still coming back.','It believed this was a game and that it was winning.','It bounced, and looked around to see who had noticed.','A steady boing, fading into optimism.','Your head was returned to you early.'],
+ f:['The pillow returns to shape eleven times, which is within the law if not within reason.','The pillow is worn out and has lost interest in people.','The pillow gave false answers in a calm voice.'],
+ x:'It has been adopted from three previous homes. All three waved it off. It waved back.',
+ A:'It is going to be unbearable. Thank you.',W:'Look at it. It thinks warning is its new name.',R:'More bounce? Inspector, we have a low ceiling.'},
+{id:'bisc',no:'0777',n:'The Quiet Pantry',o:'Mr. Osbert Lunt',c:'Only feathers in there. Do not listen to it.',v:'W',s:.85,
+ look:{p:3,a:'#f4e3c3',b:'#c08a4a',e:'#7b4a20',w:.96,d:.7,h:.5},feel:{k:130,z:9,dep:.6},own:{sk:'#f0c4a4',h:'#6b4a2e',hs:'side',m:1,cl:'#7b4a20',round:1},
+ t:['A snap. Then a second, smaller snap.','Crumbs. The owner looked at the ceiling.','It landed with a crunch and an air of regret.','Rustling, as of a packet being closed slowly.','You woke hungry after two seconds. That has never happened.'],
+ f:['The pillow contains biscuits, and its owner said that it did not.','The pillow is filled with feathers and with nothing you could dip.','The pillow is hungry.'],
+ x:'Eleven biscuits, wrapped. A twelfth was present when the inspection began.',
+ A:'Biscuit? I mean, thank you.',W:'They are for emergencies. There is one most evenings.',R:'You will break them. You will break what. Nothing.'},
+{id:'sofa',no:'0261',n:'The Newcomer',o:'Mrs. Winifred Gorse',c:'A bed pillow. It has always been a bed pillow.',v:'W',s:.55,
+ look:{p:5,a:'#8e3340',b:'#6c202c',e:'#f0e4cf',w:.82,d:.78,h:.58},feel:{k:260,z:13,dep:.42},own:{sk:'#c48a66',h:'#3a2a2a',hs:'bob',g:1,cl:'#445f9d'},
+ t:['Firm at the edges. There is a zip under the pillowcase.','A coin fell out. Then a remote control.','It landed upright and waited to be sat on.','Somebody else\'s television, very far away.','You had the strong sense that guests were coming.'],
+ f:['The item is a sofa cushion in a pillowcase, travelling under a false name.','The pillow has been a bed pillow since birth.','The pillow has gone flat from years of sleep.'],
+ x:'There is a sofa somewhere with a gap in it. The family has been told to sit carefully.',
+ A:'You see, dear? You belong here. Stay off the settee.',W:'It only wanted a career in the bedroom. As we all do. For sleeping.',R:'It cannot be fluffed. It can only be turned over, once a year.'},
+{id:'cat',no:'0099',n:"The Cat's Pillow",o:'Mr. Ignatius Bell',c:'My pillow. I use it whenever I am permitted.',v:'R',s:1,
+ look:{p:2,a:'#cfd8f3',b:'#4a5f9f',e:'#4a5f9f',w:.96,d:.72,h:.5,crater:1},feel:{k:75,z:12,dep:.6},own:{sk:'#ecc6a8',h:'#77706a',hs:'comb',cl:'#5f6d48',scr:1},
+ t:['There is a crater in the middle. It is warm.','You fluffed it. The crater returned, with fur.','It landed, and something in the corridor said meow.','Purring. The cat is not in the room.','Your head did not fit the crater. You were made to feel this.'],
+ f:['The pillow has sunk permanently into the shape of a cat and needs lifting.','The pillow is in perfect form and free of cats.','The pillow was falsely declared; the cat is the owner\'s sister.'],
+ x:'The cat holds the lease. Mr. Bell sleeps at the foot of the bed, by arrangement.',
+ A:'She will be satisfied. She will not say so.',W:'I shall read it aloud to her. From a distance.',R:'Re-fluffed. Who is going to tell her? I ask because it is not going to be me.'},
+{id:'long',no:'0840',n:'The Long One',o:'Mr. Alaric Pym',c:'A bolster. Equal at both ends, as the law expects.',v:'R',s:.9,
+ look:{p:1,a:'#fff4ea',b:'#cc4b3e',e:'#cc4b3e',w:1.22,d:.42,h:.5,lean:1},feel:{k:100,z:9,dep:.75},own:{sk:'#9a6440',h:'#1c1a1f',hs:'tall',m:2,cl:'#39415e'},
+ t:['The right end is full. The left end is a memory.','The filling moved left, saw it, and moved back.','One end arrived before the other. They were not speaking.','At the right end, bustle. At the left end, wind.','Your head slid west to east in under a second.'],
+ f:['All of the filling has emigrated to the right-hand end and must be redistributed.','The pillow is balanced to a standard rarely seen.','The pillow is two pillows sharing one passport.'],
+ x:'The left end has not had a feather since spring. It had been sending letters.',
+ A:'Good. We simply sleep on a slope, facing away.',W:'I will warn both ends, separately.',R:'Tell the left end that help is coming. It will not believe you.'},
+{id:'soft',no:'0009',n:'The Ninth Cloud',o:'Miss Aurelia Finch',c:'Extremely soft. Please do not operate machinery near it.',v:'A',s:2,
+ look:{p:9,a:'#ffffff',b:'#cfdcff',e:'#9fb6f2',w:1.08,d:.76,h:.68},feel:{k:34,z:5,dep:1.1},own:{sk:'#f6d9c6',h:'#f0d58c',hs:'puff',cl:'#9fb6f2'},
+ t:['Your hand went in. You have asked for it back.','It fluffed you.','It has not landed yet, in any meaningful sense.','A long exhale. It may have been yours.','You remember the first second very fondly.'],
+ f:['The pillow is hazardously soft, and its owner said so clearly and in advance.','The pillow is coarse and will keep the public awake.','The pillow has collapsed and contains no softness.'],
+ x:'Two inspectors were sent before you. Both are still technically at work.',
+ A:'I knew it. Would you like to sit down? No. No, better not.',W:'I did warn you. We could warn each other.',R:'If they make it any softer, nobody will come back out.'},
+{id:'warm',no:'0360',n:'Both Sides Warm',o:'Mr. Gideon Marsh',c:'It used to have a cool side. I keep turning it over to check.',v:'R',s:.95,
+ look:{p:4,a:'#f7a57e',b:'#ee8460',e:'#a63a22',w:1,d:.7,h:.38},feel:{k:75,z:11,dep:.75},own:{sk:'#f0b795',h:'#5b3b2b',hs:'curl',cl:'#a63a22',sweat:1},
+ t:['Warm.','Turned over eleven times. Warm, all eleven.','It landed warm side up. There was no alternative.','A tired simmering.','Warm. Then you turned your head. Warm.'],
+ f:['The cool side is exhausted and the filling has given up around it.','The pillow has two cool sides and is showing off.','The pillow is warm because it is hiding something.'],
+ x:'The cool side was used up in July by a guest who turned it over every four minutes.',
+ A:'Fine. I will sleep on the wall.',W:'I have warned it myself. It only got warmer.',R:'If you find the cool side, tell it I am sorry.'}
+];
+const TOOLS=['Press','Fluff','Drop','Listen','Rest'],
+HOW=['Hold the pillow down, then let go.','Rub the pillow quickly from side to side.','Drag the pillow upwards and let go. A tap will also do.','Hold your ear to the pillow and keep still.','Hold your head on the pillow for two seconds. Not three.'],
+COST=[5,4,3,6,8],
+MUR=[['Mind the corner. It is shy.','It does not usually let strangers.','Must you use the glove?','Its mother was a cushion.'],['It has just had its hair done.','Is that the official rhythm?','I do that at home. In private.','Gently. It is dizzy.'],['Oh.','It landed on its good side.','Is there no form for that?','I looked away.'],['What is it saying? No. Do not tell me.','I have never known what to say to it either.','It is usually more talkative.','I can hear my own heart. Is that relevant?'],['You look peaceful. Is that allowed?','Two seconds is a long time in this light.','You blinked slowly, Inspector.','Shall I dim the lamp?']],
+CLOSE=['Let this be entered in ink.','We are not angry. We are upholstered.','A copy will be placed under every mattress concerned.','This office does not nap, and neither does its opinion.','The owner is advised to stand up straight while reading this.','Any smile observed during this process has been struck from the record.','Failure to feel this in the neck is itself an offence.','The matter is closed, folded and put in the cupboard.','Do not write to us. We will know.','This finding is final and slightly raised at the edges.','The Bureau was comfortable at no time.','A second letter exists. You do not want the second letter.','May the owner reflect on this from a horizontal position.','Signed without a cushion of any kind.','We have measured your pillow and, in passing, you.','This report is firmer than its subject.'],
+WAKE=['Cold tea. It tasted of cupboard. You are back.','Cold tea. A leaf made eye contact. You are back.','The last of the cold tea. From here you are on your own.'],
+VN={A:'Approved',W:'Warning',R:'Re-fluffing'},VS={A:'APPROVED',W:'WARNING',R:'RE-FLUFF'};
+const E={
+sleep:{t:'Approved, as a pillow',b:['At some point during the inspection you stopped being the inspector.','A colleague was called. He pressed you, fluffed you, listened, and wrote for some time. You are medium-firm, with good recovery and a warm side. You did not object, which he recorded as excellent temperament.','You have been approved without conditions and issued to a family of four. They are very pleased.']},
+trib:{t:'The hearing of the third second',b:['The regulation allows a head to rest for two seconds. Yours rested for longer, on three separate occasions, with what a witness called "a small smile".','The hearing lasted nine hours. The chairs were hard on purpose.','You keep your job. You will now test pillows from the far side of a window.']},
+comfort:{t:'The great comfort',b:['You approved everything. By Tuesday the whole country was comfortable. By Wednesday nobody had got up.','The trains are running, but only in the sense that they have not been stopped.','You were given a medal by an official lying down. He meant to say more.']},
+hard:{t:'The hard winter',b:['You sent every pillow for re-fluffing. The Re-fluffing Department is two people and one of them is Colin.','Until further notice the public is sleeping on folded coats and strong opinions.','You have been moved to Cardboard, where they say your standards will be appreciated.']},
+strong:{t:'Strongly worded',b:['You issued nothing but warnings. The pillows are unchanged but no longer look anyone in the eye.','Your reports have been bound in one volume. It is read aloud to mattresses who are thinking of starting something.','A child asked for your autograph and then apologised.']},
+chief:{t:'Chief Inspector of Soft Goods',b:['Your findings were upheld. Your wording was upheld. A cushion in another town confessed after hearing about you.','You have been promoted to a larger desk, with a chair so upright it counts as a colleague.','You will never again be comfortable. Congratulations.']},
+fine:{t:'Satisfactory, regrettably',b:['Your work was adequate. The Bureau looked for a stronger word and then went to lunch.','Some findings were upheld. The others have been put in a drawer that is known not to open.','You may go home. Your own pillow has been informed that you are coming, and has tidied up.']},
+inq:{t:'An inquiry into the inquirer',b:['Most of your findings have been overturned, one of them by the pillow itself.','A panel of cushions has been appointed to look into you. They will press you for answers, then watch how quickly you recover.','Until then, please do not touch anything soft.']}
+};
+
+/* ---------- Saved endings (optional) ---------- */
+let mem={e:[],s:[]};try{const m=JSON.parse(localStorage.getItem('pillow-inspector')||'{}');mem={e:Array.isArray(m.e)?m.e:[],s:Array.isArray(m.s)?m.s:[]}}catch(e){}
+const save=()=>{try{localStorage.setItem('pillow-inspector',JSON.stringify(mem))}catch(e){}};
+
+/* ---------- Sound ---------- */
+let ac=null,on=false,nb=null;
+$('snd').onclick=()=>{on=!on;if(on){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){on=false}}
+ $('snd').textContent=on?'Sound on':'Sound off';$('snd').setAttribute('aria-pressed',on);if(on)puff(.5)};
+function noise(f,d,g,q=1,f2=f,at=0){if(!on||!ac)return;if(!nb){nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const c=nb.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1}
+ const t=ac.currentTime+at,s=ac.createBufferSource(),b=ac.createBiquadFilter(),a=ac.createGain();s.buffer=nb;b.type='lowpass';b.Q.value=q;b.frequency.setValueAtTime(f,t);b.frequency.exponentialRampToValueAtTime(f2,t+d);
+ a.gain.setValueAtTime(.0001,t);a.gain.linearRampToValueAtTime(g,t+Math.min(.04,d/4));a.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(b).connect(a).connect(ac.destination);s.start(t);s.stop(t+d+.05)}
+function tone(f,f2,d,g,ty='sine',at=0){if(!on||!ac)return;const t=ac.currentTime+at,o=ac.createOscillator(),a=ac.createGain();o.type=ty;o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f2,t+d);
+ a.gain.setValueAtTime(.0001,t);a.gain.linearRampToValueAtTime(g,t+.02);a.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(a).connect(ac.destination);o.start(t);o.stop(t+d+.05)}
+const puff=g=>noise(900,.35,g*.5,1,160),thud=()=>{noise(500,.16,.7,1,90);tone(120,50,.16,.5)},click=()=>noise(3500,.04,.18,1,2000);
+function voice(id){({snore:()=>{noise(260,.8,.5,6,420);noise(700,.7,.22,3,300,.85)},goose:()=>{tone(320,240,.22,.12,'sawtooth');tone(300,210,.3,.1,'sawtooth',.28)},keen:()=>{for(let i=0;i<5;i++)tone(180,420,.16,.14/(i+1),'triangle',i*.17)},cat:()=>{for(let i=0;i<14;i++)noise(170,.07,.5,5,130,i*.075)},bisc:()=>{for(let i=0;i<6;i++)noise(5000,.05,.16,1,2500,i*.13+Math.random()*.08)},stone:()=>{},std:()=>{}}[id]||(()=>noise(300,1,.2,3,500)))()}
+
+/* ---------- Soft pillow: a sprung sheet of 45 x 31 points drawn in WebGL ---------- */
+const N=45,M=31,NN=N*M,cv=$('gl'),F=n=>new Float32Array(n);
+const d=F(NN),vd=F(NN),lx=F(NN),vx=F(NN),ly=F(NN),vy=F(NN),h0=F(NN),bx=F(NN),by=F(NN),U=F(NN),V=F(NN),Z=F(NN),X=F(NN),Y=F(NN),nr=F(NN*3);
+let pil=P[0],sq=1,vsq=0,lift=0,vl=0,held=false,plump=0,roll=0,vroll=0,press={on:false,u:0,v:0,r:.34,dep:0,tx:0,ty:0,wr:0},T=0,W=1,H=1,SC=100,CX=0,CY=0;
+for(let j=0;j<M;j++)for(let i=0;i<N;i++){const k=j*N+i;U[k]=i/(N-1)*2-1;V[k]=j/(M-1)*2-1}
+function shape(p){pil=p;const L=p.look;for(let k=0;k<NN;k++){const u=U[k],v=V[k];
+  if(L.round){bx[k]=u*Math.sqrt(1-v*v/2)*L.w*1.08;by[k]=v*Math.sqrt(1-u*u/2)*L.d*1.08}
+  else{bx[k]=u*L.w*(1-.09*(1-v*v)+.03*v*v*u*u);by[k]=v*L.d*(1-.11*(1-u*u)+.04*u*u*v*v)}
+  let h=Math.pow(Math.max(0,(1-u*u)*(1-v*v)),.46)*L.h;
+  if(L.lump)h+=Math.pow(Math.max(0,(1-u*u)*(1-v*v)),.5)*(.13*Math.exp(-((u+.45)**2+(v-.2)**2)*16)+.15*Math.exp(-((u-.35)**2+(v+.25)**2)*14)+.1*Math.exp(-((u-.2)**2+(v-.45)**2)*22)-.07);
+  if(L.crater)h*=1-.62*Math.exp(-((u*1.1)**2+(v*1.05)**2)*4.2);
+  if(L.lean)h*=.62+.55*Math.tanh(u*2.2);
+  h0[k]=Math.max(0,h)}
+ d.fill(0);vd.fill(0);lx.fill(0);vx.fill(0);ly.fill(0);vy.fill(0);plump=0;sq=1;vsq=0;roll=0;vroll=0}
+function sim(dt){T+=dt;const f=pil.feel,L=pil.look;
+ // whole-body squash, lift and roll
+ const st=1+(L.breathe?Math.sin(T*1.7)*.07:0);vsq+=(-(sq-st)*f.k*1.7-vsq*f.z*1.3)*dt;sq=clamp(sq+vsq*dt,.35,1.5);
+ vroll+=(-roll*90-vroll*Math.min(8,f.z))*dt;roll+=vroll*dt;
+ if(!held&&lift>0){vl-=(L.h<.2?2.2:7.5)*dt;if(L.h<.2){vl=Math.max(vl,-.8);roll=Math.sin(T*5)*.12*Math.min(1,lift*2)}lift+=vl*dt;if(lift<=0){lift=0;impact(-vl);const b=clamp(.55-f.z*.045,0,.5);vl=vl<-.7?-vl*b:0;if(vl>0)lift=.001}}
+ const c=pil.id==='stone'?200:620,pr=press,R=pr.r;let vol=0;for(let k=0;k<NN;k++)vol-=d[k];vol=Math.max(0,vol/NN);
+ for(let j=1;j<M-1;j++)for(let i=1;i<N-1;i++){const k=j*N+i,g=h0[k]/L.h;
+  let a=-f.k*d[k]+c*(d[k-1]+d[k+1]+d[k-N]+d[k+N]-4*d[k])-f.z*vd[k]+vol*f.k*.9*g,
+  ax=-f.k*lx[k]+c*(lx[k-1]+lx[k+1]+lx[k-N]+lx[k+N]-4*lx[k])-f.z*vx[k],
+  ay=-f.k*ly[k]+c*(ly[k-1]+ly[k+1]+ly[k-N]+ly[k+N]-4*ly[k])-f.z*vy[k];
+  if(pr.on){const du=(U[k]-pr.u)*L.w,dv=(V[k]-pr.v)*L.d,q=(du*du+dv*dv)/(R*R);if(q<5){const w=Math.exp(-q*1.3),K=4200*w;
+    a+=K*(-pr.dep*h0[k]*Math.exp(-q*.7)*1.12-d[k])-22*w*vd[k];
+    // cloth is pulled toward the hand
+    ax+=K*.6*(pr.tx-du*.16*pr.dep-lx[k])-14*w*vx[k];ay+=K*.6*(pr.ty-dv*.16*pr.dep-ly[k])-14*w*vy[k]}}
+  vd[k]+=a*dt;vx[k]+=ax*dt;vy[k]+=ay*dt}
+ for(let k=0;k<NN;k++){d[k]+=vd[k]*dt;lx[k]+=vx[k]*dt;ly[k]+=vy[k]*dt;const lo=-h0[k]*.985;if(d[k]<lo){d[k]=lo;vd[k]*=-.1}}
+ pr.wr+=((pr.on?pr.dep*Math.min(1,f.dep*1.2):0)-pr.wr)*Math.min(1,dt*(pr.on?10:Math.min(6,f.k/12)))}
+function impact(v){if(v<.3)return;vsq-=v*(pil.id==='stone'?.05:5.2);for(let k=0;k<NN;k++)vd[k]-=v*1.1*h0[k];puff(Math.min(1,v/2.5));if(pil.id==='stone')thud();
+ if(!RM&&(pil.look.feather||pil.s>1.3)&&v>1.2)feathers(7);if(pil.id==='stone'&&!RM)$('table').animate([{transform:'translateY(0)'},{transform:'translateY(5px)'},{transform:'translateY(0)'}],160)}
+function feathers(n){for(let i=0;i<n;i++){const e=document.createElement('div');e.className='fe';$('fx').append(e);const x=CX+(Math.random()-.5)*SC*1.6,y=CY-20,dx=(Math.random()-.5)*160;
+ const an=e.animate([{transform:`translate(${x}px,${y}px) rotate(0)`},{transform:`translate(${x+dx*.6}px,${y-60-Math.random()*70}px) rotate(120deg)`,offset:.3},{transform:`translate(${x+dx}px,${y+40}px) rotate(300deg)`,opacity:0}],{duration:2200+Math.random()*1500,easing:'ease-out'});an.onfinish=()=>e.remove()}}
+
+const gl=cv.getContext('webgl',{alpha:true,antialias:true,premultipliedAlpha:true});let pg,uL={},bufs={};
+if(gl){const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS))console.error(gl.getShaderInfoLog(o));return o};
+pg=gl.createProgram();
+gl.attachShader(pg,sh(gl.VERTEX_SHADER,`attribute float ax,ay,az,ad;attribute vec2 uv;attribute vec3 an;uniform vec2 res,ctr;uniform float sc,side,roll,lift;varying vec2 q;varying vec3 n;varying float dn;
+void main(){q=uv;dn=ad;float c=cos(roll),s=sin(roll);float x=ax*c+az*s,z=az*c-ax*s+lift;float Yy=ay*.60+z*.80,dp=ay*.80-z*.60;float p=1./(1.+dp*.08);
+n=vec3(an.x,an.y*.6+an.z*.8,an.z*.6-an.y*.8);vec2 o=(ctr+vec2(x,Yy)*sc*p)/res*2.-1.;gl_Position=vec4(o,dp*.3,1.);}`));
+gl.attachShader(pg,sh(gl.FRAGMENT_SHADER,`precision highp float;varying vec2 q;varying vec3 n;varying float dn;uniform vec3 A,B,C;uniform float pat,wr,asp,rnd2;uniform vec2 pc;
+float h(vec2 p){return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5);}
+float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}
+float bd(float x,float w){return smoothstep(w,w-.06,abs(fract(x)-.5)*2.);}
+void main(){vec2 u=vec2(q.x*asp,q.y);float m=0.;vec3 N=normalize(n);float gl=0.;
+if(pat>.5&&pat<1.5){float f=u.x*4.5;m=max(bd(f,.26),max(bd(f+.27,.1),bd(f-.27,.1)));}
+else if(pat<2.5&&pat>1.5){vec2 g=u*4.2;g.x+=.5*mod(floor(g.y),2.);m=smoothstep(.3,.26,length(fract(g)-.5));}
+else if(pat<3.5&&pat>2.5){m=.5*step(.5,fract(u.x*3.6))+.5*step(.5,fract(u.y*3.6));}
+else if(pat<4.5&&pat>3.5){m=bd((u.x+u.y)*6.,.5);}
+else if(pat<5.5&&pat>4.5){vec2 g=vec2(u.x+u.y,u.x-u.y)*2.6;vec2 f=fract(g)-.5;m=smoothstep(.40,.5,max(abs(f.x),abs(f.y)));N.xy+=f*.35;}
+else if(pat<6.5&&pat>5.5){m=ns(u*5.)*.6+ns(u*22.)*.5;N.xy+=vec2(ns(u*9.)-.5,ns(u*9.+7.)-.5)*.7;}
+else if(pat<7.5&&pat>6.5){vec2 g=u*3.4;g.x+=.5*mod(floor(g.y),2.);vec2 f=fract(g)-.5;float a=atan(f.y,f.x),r=length(f);m=smoothstep(.02,-.02,r-.2-.09*cos(a*5.))*(1.-smoothstep(.09,.06,r)*.9);}
+else if(pat<8.5&&pat>7.5){vec2 g=u*15.;g.x+=.5*mod(floor(g.y),2.);vec2 f=fract(g)-.5;float r=h(floor(g));N.xy+=f*.8+(r-.5)*.5;m=smoothstep(.4,.52,length(f))*.8+r*.3;gl=.8;}
+else if(pat>8.5){m=bd(u.y*4.5+.35*sin(u.x*7.),.42);}
+vec3 c=mix(A,B,clamp(m,0.,1.));vec2 a=abs(q);float ed=max(a.x,a.y);
+if(pat<5.5||pat>6.5){float pk=smoothstep(.62,1.,ed);N.x+=sin(q.x*46.+ns(q*6.)*5.)*.30*pk*smoothstep(.4,1.,a.y)*(1.-rnd2);N.y+=sin(q.y*34.+ns(q*6.)*5.)*.30*pk*smoothstep(.4,1.,a.x)*(1.-rnd2);
+ N.xy+=(vec2(ns(u*3.1),ns(u*3.1+9.))-.5)*.22;
+ vec2 pd=vec2((q.x-pc.x)*asp,q.y-pc.y);float r=length(pd),an2=atan(pd.y,pd.x);float ring=exp(-pow((r-.52)*3.4,2.))*wr;N.xy+=vec2(-pd.y,pd.x)/max(r,.05)*sin(an2*13.+ns(vec2(an2*2.,1.))*5.)*.42*ring;
+ c=mix(c,C,smoothstep(.972,.984,ed));}
+N=normalize(N);float l=dot(N,normalize(vec3(-.45,.75,.62)));float s=.56+.5*l;s*=1.-clamp(-dn*1.7,0.,.5);s*=1.-.16*smoothstep(.86,1.,ed);
+vec3 col=c*mix(vec3(.60,.62,.82),vec3(1.06,1.03,.98),clamp(s,0.,1.));col+=gl*pow(max(0.,dot(N,normalize(vec3(-.25,.6,.9)))),24.);col*=.97+.03*h(floor(gl_FragCoord.xy));gl_FragColor=vec4(col,1.);}`));
+gl.linkProgram(pg);gl.useProgram(pg);
+for(const u of ['res','ctr','sc','side','roll','lift','A','B','C','pat','wr','asp','rnd2','pc'])uL[u]=gl.getUniformLocation(pg,u);
+for(const [n,s] of [['ax',1],['ay',1],['az',1],['ad',1],['uv',2],['an',3]]){const b=gl.createBuffer(),l=gl.getAttribLocation(pg,n);bufs[n]=b;gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,s,gl.FLOAT,false,0,0)}
+const uv=F(NN*2);for(let k=0;k<NN;k++){uv[k*2]=U[k];uv[k*2+1]=V[k]}gl.bindBuffer(gl.ARRAY_BUFFER,bufs.uv);gl.bufferData(gl.ARRAY_BUFFER,uv,gl.STATIC_DRAW);
+const ix=[];for(let j=0;j<M-1;j++)for(let i=0;i<N-1;i++){const k=j*N+i;ix.push(k,k+1,k+N,k+1,k+N+1,k+N)}
+gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(ix),gl.STATIC_DRAW);gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL)}
+const hex=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)/255);
+function size(){const r=cv.getBoundingClientRect(),q=Math.min(2,devicePixelRatio||1);if(!r.width)return;W=r.width;H=r.height;cv.width=W*q;cv.height=H*q;SC=Math.min(W*.385,H*.5);CX=W/2;CY=H*.70;if(mode==='intro')CY=H*.72}
+function surf(sign){const L=pil.look,wide=1+.42*(1-sq),hs=(1+plump)*sq,seam=L.h*.3*sq;
+ for(let k=0;k<NN;k++){X[k]=bx[k]*wide+lx[k];Y[k]=by[k]*wide+ly[k];Z[k]=sign>0?seam+(h0[k]+d[k])*hs:Math.max(0,seam-h0[k]*.42*hs);if(sign>0){const e=Math.max(Math.abs(U[k]),Math.abs(V[k]));if(e<1)Z[k]=Math.max(Z[k],.02);}}
+ for(let j=0;j<M;j++)for(let i=0;i<N;i++){const k=j*N+i,l=i?k-1:k,r=i<N-1?k+1:k,b=j?k-N:k,t=j<M-1?k+N:k;
+  const ax=X[r]-X[l],ay=Y[r]-Y[l],az=Z[r]-Z[l],cx=X[t]-X[b],cy=Y[t]-Y[b],cz=Z[t]-Z[b];let x=ay*cz-az*cy,y=az*cx-ax*cz,z=ax*cy-ay*cx;const q=sign/(Math.hypot(x,y,z)||1);nr[k*3]=x*q;nr[k*3+1]=y*q;nr[k*3+2]=z*q}}
+function up(n,a){gl.bindBuffer(gl.ARRAY_BUFFER,bufs[n]);gl.bufferData(gl.ARRAY_BUFFER,a,gl.DYNAMIC_DRAW)}
+function draw(){if(!gl)return;const L=pil.look,q=cv.width/W;gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);if(hideP)return;
+ gl.uniform2f(uL.res,cv.width,cv.height);gl.uniform2f(uL.ctr,CX*q,(H-CY)*q);gl.uniform1f(uL.sc,SC*q);gl.uniform1f(uL.roll,roll);gl.uniform1f(uL.lift,lift);
+ gl.uniform3fv(uL.A,hex(L.a));gl.uniform3fv(uL.B,hex(L.b));gl.uniform3fv(uL.C,hex(L.e));gl.uniform1f(uL.pat,L.p);gl.uniform1f(uL.wr,press.wr);gl.uniform1f(uL.asp,L.w/L.d);gl.uniform1f(uL.rnd2,L.round?.6:0);gl.uniform2f(uL.pc,press.u,press.v);
+ for(const s of [-1,1]){surf(s);up('ax',X);up('ay',Y);up('az',Z);up('an',nr);up('ad',s>0?d:zero);gl.drawElements(gl.TRIANGLES,(N-1)*(M-1)*6,gl.UNSIGNED_SHORT,0)}
+ const sw=SC*L.w*2.12*(1+.4*(1-sq))*(1-lift*.18),shh=SC*L.d*1.32*(1-lift*.15),e=$('shadow').style;e.width=sw+'px';e.height=shh+'px';e.left=CX-sw/2+SC*.05+'px';e.top=CY-shh/2+SC*.05+'px';e.opacity=.75-lift*.35}
+let hideP=false;const zero=F(NN);
+
+/* ---------- People ---------- */
+function person(o,x='n'){const f=x==='f',p=x==='p',sk=o.sk,dk='#0003';
+ const hair={bun:`<circle cx="100" cy="22" r="19" fill="${o.h}"/><path d="M52 92C44 44 70 30 100 30s56 14 48 62c-8-28-22-36-48-36s-40 8-48 36z" fill="${o.h}"/>`,flat:`<path d="M46 66c0-28 22-40 56-40s54 12 54 34l22 6c4 6-4 8-14 8H48z" fill="${o.cl}"/><path d="M50 74h106v7H50z" fill="${dk}"/>`,bob:`<path d="M44 124C34 58 58 28 100 28s66 30 56 96c-14 4-16-2-14-40-24-2-52-8-62-24-6 14-16 20-22 24 2 38 0 44-14 40z" fill="${o.h}"/>`,side:`<path d="M50 86c-8-40 18-58 54-56 34 2 52 22 46 56-6-14-10-20-14-26-26 6-56 4-68-6-8 8-14 16-18 32z" fill="${o.h}"/>`,tall:`<path d="M52 86C40 20 62-8 102-8s58 34 46 94c-6-22-18-32-48-32s-40 10-48 32z" fill="${o.h}"/>`,bald:`<path d="M50 96c-4-10-2-20 2-24 2 10 0 16-2 24zM150 96c4-10 2-20-2-24-2 10 0 16 2 24z" fill="${o.h}"/>`,puff:`<path d="M46 98C18 90 26 52 46 50 44 22 76 10 100 18c26-10 58 6 54 34 22 6 26 38 0 46 0-26-14-40-54-40S46 72 46 98z" fill="${o.h}"/>`,comb:`<path d="M50 94c-6-18-2-28 4-32 2 10 2 20-4 32zM150 94c6-18 2-28-4-32-2 10-2 20 4 32z" fill="${o.h}"/><path d="M58 52c20-20 60-22 86-4M60 58c22-18 56-20 82-6" stroke="${o.h}" stroke-width="5" fill="none"/>`,quiff:`<path d="M50 84c-4-30 6-44 26-46-4-20 40-30 64-10 16 14 14 34 10 56-6-16-12-24-22-28-24 8-46 4-56-2-10 6-18 16-22 30z" fill="${o.h}"/>`,curl:`<g fill="${o.h}"><circle cx="58" cy="62" r="18"/><circle cx="76" cy="42" r="20"/><circle cx="102" cy="34" r="21"/><circle cx="128" cy="44" r="19"/><circle cx="144" cy="64" r="17"/></g>`}[o.hs]||'';
+ const eye=p?'<path d="M70 98q9-11 18 0M112 98q9-11 18 0" stroke="#1a1c2b" stroke-width="5" fill="none" stroke-linecap="round"/>':`<g fill="#fff"><ellipse cx="79" cy="97" rx="${f?13:9}" ry="${f?15:9}"/><ellipse cx="121" cy="97" rx="${f?13:9}" ry="${f?15:9}"/></g><g fill="#1a1c2b"><circle cx="${f?79:77}" cy="${f?97:100}" r="${f?3.5:5}"/><circle cx="${f?121:119}" cy="${f?97:100}" r="${f?3.5:5}"/></g>`;
+ const br=f?'M62 80l24-10M138 80l-24-10':p?'M64 78q14-10 26-4M136 78q-14-10-26-4':'M66 82l22-2M134 82l-22-2';
+ const mo=f?'<path d="M80 142q6-9 12 0t12 0 12 0" stroke="#7a2320" stroke-width="5" fill="none" stroke-linecap="round"/>':p?'<path d="M76 132q24 24 48 0z" fill="#7a2320"/><path d="M80 133h40l-3 5H83z" fill="#fff"/>':'<path d="M84 140h32" stroke="#7a2320" stroke-width="5" stroke-linecap="round"/>';
+ const mu=o.m?`<path d="M100 122c-10-8-${o.m>1?44:28} 0-${o.m>1?46:32} ${o.m>1?18:12} 14 0 26 2 ${o.m>1?46:32}-2 6 4 18 2 ${o.m>1?46:32} 2-2-${o.m>1?18:12}-22-20-${o.m>1?46:32}-12z" fill="${o.h}"/>`:'';
+ return `<svg viewBox="0 0 200 220" aria-hidden="true"><path d="M8 230c0-46 32-62 92-62s92 16 92 62z" fill="${o.cl}"/><path d="M100 168c60 0 92 16 92 62h-46c0-34-14-54-46-62z" fill="${dk}"/>
+ <path d="M82 150h36v24q-18 18-36 0z" fill="${sk}"/><path d="M82 160q18 12 36 0v8q-18 12-36 0z" fill="${dk}"/>
+ ${o.tie?'<path d="M92 178h16l6 46H86z" fill="#cc2b24"/>':''}${o.pearls?'<g fill="#fff">'+[...Array(9)].map((_,i)=>`<circle cx="${68+i*8}" cy="${174+Math.sin(i/8*Math.PI)*16}" r="5"/>`).join('')+'</g>':''}
+ <ellipse cx="48" cy="104" rx="9" ry="14" fill="${sk}"/><ellipse cx="152" cy="104" rx="9" ry="14" fill="${sk}"/>
+ <path d="M50 92c0-40 20-56 50-56s50 16 50 56c0 ${o.round?48:42}-20 ${o.round?72:70}-50 ${o.round?72:70}s-50-${o.round?24:28}-50-${o.round?72:70}z" fill="${sk}"/><path d="M118 40c22 8 32 26 32 52 0 42-20 70-50 70 24-14 34-60 18-122z" fill="#0000001c"/>
+ ${hair}<path d="M100 98q-9 16-3 20h9" stroke="#0006" stroke-width="3.5" fill="none" stroke-linecap="round"/>${eye}<path d="${br}" stroke="${o.h==='#efe9dd'||o.h==='#f0d58c'?'#9a7f4c':o.h}" stroke-width="6" fill="none" stroke-linecap="round"/>${mo}${mu}
+ ${o.g?'<g fill="none" stroke="#1a1c2b" stroke-width="3.5"><circle cx="79" cy="98" r="17"/><circle cx="121" cy="98" r="17"/><path d="M96 98h8"/></g>':''}${o.b?`<path d="M60 128c4 30 20 38 40 38s36-8 40-38c-6 18-14 24-20 24h-40c-8 0-14-8-20-24z" fill="${o.h}"/>`:''}
+ ${o.scr?'<path d="M128 116l12 10M126 122l12 10M56 84l8 12" stroke="#cc2b24" stroke-width="3" stroke-linecap="round"/>':''}${p?'<g fill="#e8604c55"><circle cx="66" cy="118" r="9"/><circle cx="134" cy="118" r="9"/></g>':''}${f||o.sweat?'<path d="M160 58q9 14 0 20-9-6 0-20zM40 66q8 12 0 18-8-6 0-18z" fill="#bfe2ff"/>':''}</svg>`}
+const insp=(x='n',cap=1)=>`<g>
+ <path d="M10 230c0-46 32-62 90-62s90 16 90 62z" fill="#2c3350"/><path d="M84 170l16 26 16-26z" fill="#fff"/><path d="M96 182h8l5 40H91z" fill="#cc2b24"/><path d="M82 146h36v24q-18 16-36 0z" fill="#e3ab86"/>
+ <path d="M52 92c0-38 20-52 48-52s48 14 48 52c0 42-18 70-48 70s-48-28-48-70z" fill="#eeb893"/>
+ ${x==='z'?'<path d="M68 102q11 9 22 0M110 102q11 9 22 0" stroke="#1a1c2b" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="100" cy="142" rx="10" ry="8" fill="#7a2320"/>':'<g fill="#fff"><ellipse cx="80" cy="98" rx="10" ry="8"/><ellipse cx="120" cy="98" rx="10" ry="8"/></g><g fill="#1a1c2b"><circle cx="80" cy="99" r="4.5"/><circle cx="120" cy="99" r="4.5"/></g><path d="M66 86l24 6M134 86l-24 6" stroke="#3b2a20" stroke-width="7" stroke-linecap="round"/>'+(x==='f'?'<path d="M82 144q9-9 18 0t18 0" stroke="#7a2320" stroke-width="5" fill="none"/>':'<path d="M82 144h36" stroke="#7a2320" stroke-width="5" stroke-linecap="round"/>')}
+ <path d="M100 104q-8 14-2 18h8" stroke="#0006" stroke-width="3.5" fill="none"/><path d="M100 124c-8-5-26-2-30 8 12 2 24 0 30-3 6 3 18 5 30 3-4-10-22-13-30-8z" fill="#3b2a20"/>
+ ${cap?'<path d="M42 62c0-34 24-48 58-48s58 14 58 48z" fill="#27448c"/><path d="M42 60h116v14H42z" fill="#182c61"/><path d="M44 74h112q-12 13-56 13t-56-13z" fill="#0d1a3f"/><rect x="86" y="28" width="28" height="20" rx="8" fill="#f6dc92"/>':''}</g>`;
+const glove=`<path d="M30 96c-14-12-24-26-20-34 5-6 14 0 20 8V20c0-12 15-12 16 0v26l1-38c0-12 16-12 16 0l1 38 2-32c1-11 16-10 15 2l-2 36 4-20c3-10 15-7 14 3-3 26-8 44-16 61z" fill="#fff" stroke="#8fa0c8" stroke-width="3"/><path d="M30 94h56l6 60H26z" fill="#27448c"/><path d="M29 94h58v11H29z" fill="#f6dc92"/>`;
+const HANDS=[`<svg id="hd" viewBox="0 0 110 154" style="width:92px;height:129px"><g transform="rotate(180 55 77) translate(0,4)">${glove}</g></svg>`,
+`<svg id="hd" viewBox="0 0 260 154" style="width:190px;height:113px"><g transform="translate(0,150) scale(1,-1)">${glove}</g><g transform="translate(250,150) scale(-1,-1)">${glove}</g></svg>`,'',
+`<svg id="hd" viewBox="0 0 110 170" style="width:92px;height:142px"><path d="M55 0v84" stroke="#182c61" stroke-width="10"/><path d="M55 84c-30 0-46 30-46 66h92c0-36-16-66-46-66z" fill="#e0b13c"/><path d="M9 150h92l-3 12H12z" fill="#a67716"/><path d="M34 100q-12 20-12 42" stroke="#fff8" stroke-width="7" fill="none" stroke-linecap="round"/></svg>`,
+`<svg id="hd" viewBox="0 0 200 170" style="width:170px;height:145px"><g transform="rotate(-82 100 100) translate(4,0) scale(.86)">${insp('z').replace(/<path d="M10 230.*?<path d="M82 146/,'<path d="M82 146')}</g></svg>`];
+const icon=['M5 8c3 6 5 7 9 7s6-1 9-7M14 1v11M10 8l4 4 4-4M2 22h24','M2 12h24M7 7l-5 5 5 5M21 7l5 5-5 5','M14 1v13M9 10l5 5 5-5M3 22h22M7 19q7-3 14 0','M10 22c5 0 4-6 7-9s4-11-4-11-8 6-8 8M10 10c0-5 6-4 5 0','M2 21V7M2 17h24v4M26 17c0-6-6-7-14-7M7 10.5a3 3 0 100 .1'];
+
+/* ---------- Game ---------- */
+let mode='intro',S=null,tool=0,timer=0;
+const cur=()=>S.list[S.i];
+function meter(){const x=Math.round(S?S.z:0),b=$('bar');b.firstElementChild.style.width=x+'%';b.className=x>66?'hot':'';b.setAttribute('aria-valuenow',x);$('ml').textContent='Drowsiness: '+(x<20?'alert':x<40?'blinking':x<60?'yawning':x<80?'nodding':'nearly gone')}
+function drowse(a){if(!S||mode==='end')return;S.z=clamp(S.z+a,0,100);meter();if(S.z>=100&&mode!=='sleep')asleep()}
+function say(t,x){const b=$('bubble');b.classList.toggle('hid',!t);b.textContent=t||'';if(x)face(x)}
+function face(x){const o=$('owner');o.innerHTML=person(cur().own,x);o.className=x==='f'?'shake':x==='p'?'tall':''}
+function intro(){mode='intro';hideP=false;S=null;meter();$('end').className='';$('title').className='';say('');shape(P[0]);$('owner').innerHTML=`<svg viewBox="0 0 200 220">${insp()}</svg>`;$('owner').className='';$('cnt').textContent='Bureau of Pillow Affairs';
+ $('panel').innerHTML=`<h2>Your shift: six pillows</h2><p style="margin:8px 0">Test each one by touch, then file a report and stamp it. Soft pillows make you drowsy. If the meter fills, you fall asleep, and there is a procedure for that.</p><p>Go ahead and press the one on the desk. It is off duty.</p><div class="row"><button class="pri" id="go">Report for duty</button></div>${mem.e.length?`<p class="rule">Endings on record: ${mem.e.length} of ${Object.keys(E).length}</p>`:''}`;
+ $('go').onclick=start;tool=0;size()}
+function start(){const by=v=>shuf(P.filter(p=>p.v===v)).sort((a,b)=>mem.s.includes(a.id)-mem.s.includes(b.id));
+ const a=by('A'),w=by('W'),r=by('R'),one=[a.shift(),w.shift(),r.shift()],rest=shuf([...a,...w,...r]).sort((x,y)=>mem.s.includes(x.id)-mem.s.includes(y.id));
+ S={list:shuf([...one,...rest.slice(0,3)]),i:0,z:0,tea:3,over:0,rec:[],t:{}};mem.s=[...S.list.map(p=>p.id),...mem.s.filter(i=>!S.list.some(p=>p.id===i))].slice(0,11);save();
+ $('title').className='hid';$('end').className='';bring()}
+function bring(){mode='test';S.t={};hideP=false;const p=cur();shape(p);held=false;lift=1.1;vl=0;tool=0;size();face('n');say(p.c);$('cnt').textContent=`File ${S.i+1} of ${S.list.length}`;panel();meter()}
+function panel(msg){const p=cur(),n=Object.keys(S.t).length;
+ $('panel').innerHTML=`<h2>${p.n}</h2><p class="sub">File ${p.no}. Owner: ${p.o}</p><div id="find" class="type" aria-live="polite">${msg||(S.t[tool]?`<b>${TOOLS[tool]}.</b> ${S.t[tool]}`:`<b>${TOOLS[tool]}.</b> ${HOW[tool]}`)}</div>
+ <div class="tools">${TOOLS.map((t,i)=>`<button id="t${i}" aria-pressed="${i===tool}" class="${S.t[i]?'dn':''}" aria-label="${t}${S.t[i]?', done':''}"><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${icon[i]}"/></svg>${t}</button>`).join('')}</div>
+ <div class="row"><button id="tea" ${S.tea?'':'disabled'}>Cold tea (${S.tea} left)</button><button id="rep" class="pri" ${n<2?'disabled':''}>${n<2?`${2-n} more test${n?'':'s'} needed`:'Write the report'}</button></div>${board()}`;
+ TOOLS.forEach((t,i)=>$('t'+i).onclick=()=>{tool=i;click();endHold(true);panel()});
+ $('tea').onclick=()=>{S.tea--;S.z=clamp(S.z-22,0,100);noise(1200,.3,.2,8,2400);meter();panel(WAKE[2-S.tea])};
+ $('rep').onclick=()=>report()}
+const board=()=>`<div class="desk"><h3>Evidence so far</h3>${TOOLS.map((t,i)=>`<p><b>${t}</b><span>${S.t[i]||'Not yet tested.'}</span></p>`).join('')}</div>`;
+function done(i,extra=''){const p=cur(),again=!!S.t[i];S.t[i]=p.t[i]+extra;if(!again)say(pick(MUR[i]));drowse(COST[i]*p.s*(again?.5:1));if(mode==='test'){thinkBlip();panel(again?`<b>${TOOLS[i]}, again.</b> The result has not changed. Neither has the pillow.`:0)}}
+const thinkBlip=()=>{for(let i=0;i<4;i++)noise(3200,.03,.12,1,1800,i*.07)};
+let form={};
+function report(step=0){mode='report';endHold(true);const p=cur();if(!step){form={fo:shuf([0,1,2]),co:shuf(CLOSE.filter(c=>!S.rec.some(r=>r.c===c))).slice(0,3)};say('Is that a pen?')}
+ const head=`<h2>Report on file ${p.no}</h2>`;
+ if(step===0){$('panel').innerHTML=head+`<p class="sub">Choose the finding that matches what you felt.</p><div class="opts">${form.fo.map(i=>`<button data-i="${i}">${p.f[i]}</button>`).join('')}</div><div class="row"><button id="back">Back to testing</button></div>${board()}`;$('back').onclick=()=>{mode='test';panel()};
+  document.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{form.f=+b.dataset.i;thinkBlip();report(1)})}
+ if(step===1){say('It is a long letter. Is it a long letter?');$('panel').innerHTML=head+`<p class="sub">Choose a closing sentence. It should be felt.</p><div class="opts">${form.co.map((c,i)=>`<button data-i="${i}">${c}</button>`).join('')}</div>`;
+  $('panel').insertAdjacentHTML('beforeend',board());document.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{form.c=form.co[+b.dataset.i];thinkBlip();report(2)})}
+ if(step===2){say('Please. It has a family of cushions.');$('panel').innerHTML=head+`<p class="type" style="margin-top:8px">${p.f[form.f]} ${form.c}</p><div class="opts st">${['A','W','R'].map(v=>`<button data-v="${v}">${VN[v]}</button>`).join('')}</div><p class="rule">Regulation 1: flat, lumpy or worn out goes for re-fluffing. Anything concealed or falsely declared gets a warning. Everything else must be approved, however much it hurts.</p>`;
+  $('panel').insertAdjacentHTML('beforeend',board());document.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>stamp(b.dataset.v))}}
+function stamp(v){mode='react';const p=cur(),ok=v===p.v,fo=form.f===0;S.rec.push({n:p.n,v,ok,fo,c:form.c});thud();const b=$('big');b.textContent=VS[v];b.className='on';vsq-=2.2;S.z=clamp(S.z-11,0,100);meter();face(v==='A'?'p':'f');say(p[v]);
+ clearTimeout(timer);timer=setTimeout(()=>b.className='',1500);
+ $('panel').innerHTML=`<h2>${ok?(fo?'Upheld in full':'Verdict upheld, wording queried'):'Overturned on review'}</h2><p class="sub">${ok?(fo?'The Bureau read your report standing up.':'The stamp was right. The sentence described some other pillow.'):`The correct stamp was ${VN[p.v].toLowerCase()}. Nobody will mention it. Everybody knows.`}</p><div id="find" class="type"><b>What the file did not say.</b> ${p.x}</div><div class="row"><button class="pri" id="nx">${S.i<S.list.length-1?'Next pillow':'End the shift'}</button></div>`;
+ $('nx').onclick=()=>{b.className='';clearTimeout(timer);if(++S.i<S.list.length)bring();else finish()}}
+function asleep(){mode='sleep';endHold(true);say('Inspector? Inspector.','f');$('panel').innerHTML='<h2>You are resting your eyes</h2><p style="margin-top:8px">The regulation covers this. A colleague has been sent for.</p>';noise(260,1,.5,6,420);clearTimeout(timer);timer=setTimeout(()=>finish('sleep'),2300)}
+function which(){const r=S.rec,n=r.length,c=k=>r.filter(k).length;if(S.over>=3)return'trib';if(c(x=>x.v==='A')===n)return'comfort';if(c(x=>x.v==='R')===n)return'hard';if(c(x=>x.v==='W')===n)return'strong';const ok=c(x=>x.ok);return ok>=5&&c(x=>x.fo)>=4?'chief':ok>=3?'fine':'inq'}
+function art(id){const bg='<rect y="215" width="400" height="85" fill="#8a4f2b"/><rect y="215" width="400" height="5" fill="#c98a58"/>',pl=(x,y,c,s=1,r=0)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M-60-24q60 14 120 0-12 24 0 48-60-14-120 0 12-24 0-48z" fill="${c}"/><path d="M-60 24q60-14 120 0-12-14-6-30-40 26-108 14 0 10-6 16z" fill="#0002"/></g>`,
+ I=(x,t='translate(110 8)',c=1)=>`<g transform="${t}">${insp(x,c)}</g>`;
+ const m={
+ sleep:`<svg x="250" y="20" width="170" height="187" viewBox="0 0 200 220">${person({sk:'#c98f66',h:'#3a2418',hs:'flat',g:1,cl:'#2c3350',tie:1},'n')}</svg>${bg}<g class="sq" id="ins"><g transform="translate(10 258) rotate(-86) translate(0 0) scale(1.02)">${insp('z',0)}</g></g><g transform="translate(300 140) rotate(38) scale(.5)"><g transform="rotate(180 55 77)">${glove}</g></g><g transform="translate(296 262) rotate(-7)"><rect x="-84" y="-22" width="168" height="40" fill="#fffaf0" stroke="#cc2b24" stroke-width="4" rx="5"/><text y="8" text-anchor="middle" font-family="Courier Prime,monospace" font-weight="700" font-size="25" fill="#cc2b24">APPROVED</text></g>`,
+ trib:`${I('f','translate(100 40)')}${bg}<rect x="20" y="228" width="360" height="72" fill="#4c2712"/>${pl(66,205,'#fff',.8)}${pl(334,205,'#f6dc92',.8)}<circle cx="336" cy="70" r="42" fill="#fff" stroke="#1a1c2b" stroke-width="7"/><path d="M336 70V42M336 70l22 14" stroke="#cc2b24" stroke-width="6" stroke-linecap="round"/>`,
+ comfort:`${bg}${pl(100,215,'#fff',1.5)}${pl(300,215,'#f6dc92',1.5)}<g transform="translate(20 246) rotate(-84) scale(.85)">${insp('z')}</g><g transform="translate(212 252) rotate(-84) scale(.85)">${person(P[3].own,'p').replace('<svg ','<svg width="200" height="220" ')}</g><circle cx="200" cy="60" r="28" fill="#f6dc92" stroke="#cfa94b" stroke-width="5"/><path d="M184 32l-12-32h22l8 28zM216 32l12-32h-22l-8 28z" fill="#cc2b24"/>`,
+ hard:`${I('n','translate(134 44) scale(.92)')}${bg}${[0,1,2,3,4,5,6].map(i=>pl(70+(i%2)*14,214-i*27,['#fff','#f6dc92','#f7a57e','#cfdcff','#d9d2ee','#4fb0b5','#f7c9cf'][i],.95,i%2?4:-3)).join('')}${pl(330,214,'#fff',.9)}${pl(336,186,'#e2b93b',.9,5)}`,
+ strong:`${I('n','translate(100 10)')}${bg}<g transform="translate(200 236)"><path d="M-120-26q60-18 120 0 60-18 120 0v58q-60-18-120 0-60-18-120 0z" fill="#fffaf0" stroke="#cc2b24" stroke-width="6"/><path d="M0-26v58M-100-12q40-10 80 0M-100 2q40-10 80 0M20-12q40-10 80 0M20 2q40-10 80 0" stroke="#1a1c2b" stroke-width="3" fill="none"/></g>`,
+ chief:`<path d="M200 130L60 0h280z" fill="#f6dc9233"/>${I('n','translate(100 44)')}<path d="M156 60h88l-10-44-22 20-12-26-12 26-22-20z" fill="#f6dc92" stroke="#cfa94b" stroke-width="4"/>${bg}<rect x="110" y="236" width="180" height="42" rx="4" fill="#f6dc92"/><text x="200" y="264" text-anchor="middle" font-family="Zilla Slab,serif" font-weight="700" font-size="23" fill="#1a1c2b">Chief Inspector</text>`,
+ fine:`${I('n','translate(40 10)')}${bg}${pl(300,212,'#fff',1.3)}<rect x="240" y="60" width="120" height="86" fill="#fffaf0" stroke="#cfa94b" stroke-width="5"/><text x="300" y="112" text-anchor="middle" font-family="Courier Prime,monospace" font-weight="700" font-size="25" fill="#1a1c2b">C plus</text>`,
+ inq:`${I('f','translate(100 -4) scale(1)')}${bg}${[['#8e3340',70],['#e2b93b',200],['#4fb0b5',330]].map(([c,x])=>pl(x,232,c,.98)+`<g fill="#fff"><circle cx="${x-13}" cy="228" r="9"/><circle cx="${x+13}" cy="228" r="9"/></g><g fill="#1a1c2b"><circle cx="${x-13}" cy="225" r="4"/><circle cx="${x+13}" cy="225" r="4"/></g><path d="M${x-26} 217l18 5M${x+26} 217l-18 5" stroke="#1a1c2b" stroke-width="4"/>`).join('')}`};
+ return `<svg viewBox="0 0 400 300" role="img" aria-label="${E[id].t}">${m[id]}</svg>`}
+const POKE=['Springs back well.','Medium-firm. Noted.','Murmured something about Form 12.','No objection was raised.','The warm side is excellent.'];
+function finish(id){id=id||which();mode='end';clearTimeout(timer);const e=E[id],fresh=!mem.e.includes(id);if(fresh)mem.e.push(id);save();endHold(true);
+ $('art').innerHTML=art(id);$('cert').innerHTML=`<h2>${e.t}</h2>${e.b.map(x=>`<p>${x}</p>`).join('')}${id==='sleep'?'<p id="pk" class="type"><b>Final test.</b> Press the inspector.</p>':''}${S.rec.length?`<ul id="recs">${S.rec.map(r=>`<li>${r.n}<span>${VN[r.v]}</span><i style="grid-column:1/-1;font-style:normal">${r.ok?(r.fo?'Upheld in full':'Upheld, wording queried'):'Overturned'}</i></li>`).join('')}</ul>`:''}
+ <p>Endings on record: ${mem.e.length} of ${Object.keys(E).length}.${mem.e.length<8?' The others are classified.':' The archive is complete. Go to bed.'}</p><button class="pri" id="again" style="width:100%">Work another shift</button>`;
+ $('end').className='on';$('end').scrollTop=0;$('end').dataset.id=id;$('again').onclick=start;
+ const a=$('ins');if(a)a.onclick=()=>{a.classList.remove('p');void a.getBoundingClientRect();a.classList.add('p');puff(.8);$('pk').innerHTML='<b>Pressed.</b> '+pick(POKE)};if(a)a.onanimationend=()=>a.classList.remove('p')}
+
+/* ---------- Touch ---------- */
+let hold=null,hx=0,hy=0;
+const toUV=(x,y)=>{const L=pil.look;return[clamp((x-CX)/SC/L.w,-.82,.82),clamp(((CY-y)/SC-L.h*.85*.8-lift*.8)/.6/L.d,-.8,.8)]};
+const over=(x,y)=>{const L=pil.look,a=(x-CX)/SC/L.w,b=(CY-y)/SC;return Math.abs(a)<1.15&&b>-L.d*.6-.2&&b<L.d*.6+L.h*.9+.3+lift};
+function begin(x,y,key){if(!['intro','test'].includes(mode)||auto||lift>.6&&tool!==2)return;if(!key&&!over(x,y))return;
+ hold={t:0,x,y,x0:x,y0:y,fl:0,done:false,ly:0};hx=x;hy=y;const[u,v]=toUV(x,y),f=pil.feel;press.u=u;press.v=v;press.tx=press.ty=0;if(tool!==2){lift=0;vl=0}
+ if(tool===2){held=true;vl=0;if(key)hold.ly=0}else{press.on=true;press.r=[.34,.42,0,.3,.62][tool];press.dep=0;hold.dep=[f.dep,f.dep*.6,0,f.dep*.4,f.dep*.92][tool]*.9;puff(.35)}
+ $('fx').querySelector('#hd')?.remove();if(HANDS[tool]&&(mode==='test'||tool===0))$('fx').insertAdjacentHTML('beforeend',HANDS[tool]);cv.style.cursor='grabbing'}
+function move(x,y){if(!hold)return;const dx=x-hx,dy=y-hy;hx=x;hy=y;
+ if(tool===2){hold.ly=clamp((hold.y0-y)/SC/.8,0,1.25);lift=Math.max(lift,0);return}
+ if(tool===1){press.tx=clamp((x-hold.x0)/SC*.5,-.3,.3);press.ty=clamp((hold.y0-y)/SC*.4,-.2,.2);hold.fl+=Math.abs(dx)+Math.abs(dy)*.5;vroll+=dx*.012/(pil.id==='stone'?12:1);vsq+=Math.abs(dx)*.01/(pil.id==='stone'?20:1);if(Math.random()<.12){puff(.3);if((pil.look.feather||pil.s>1.3)&&!RM)feathers(1)}
+  if(!hold.done&&hold.fl>W*1.4&&mode==='test'){hold.done=true;plump=pil.id==='stone'||pil.look.h<.2?0:.13;done(1)}}
+ else{const[u,v]=toUV(x,y);if(tool===0){press.u=u;press.v=v}}}
+function endHold(cancel){const h=hold;hold=null;press.on=false;$('clock').style.display='none';if($('bubble').textContent&&mode!=='intro')$('bubble').classList.remove('hid');$('fx').querySelector('#hd')?.remove();cv.style.cursor='';
+ if(!h){held=false;return}
+ if(tool===2){held=false;if(cancel){return}
+  if(lift<.35){hold=null;auto=.95}else vl=0;h.t=0;if(mode==='test')dropWait=true;return}
+ puff(.4);if(cancel||mode!=='test')return;
+ if(tool===0){if(h.t>.35){const f=pil.feel;done(0,` <b>${(f.dep*9.6).toFixed(1)} cm.</b>`)}else panel('<b>Press.</b> Too brief. That was a greeting.')}
+ if(tool===1&&!h.done)panel('<b>Fluff.</b> Insufficient. Rub it from side to side as though you mean it.');
+ if(tool===3&&!h.done)panel('<b>Listen.</b> You left mid-sentence. Hold still for longer.');
+ if(tool===4){if(h.t<1.6)panel(`<b>Rest.</b> ${h.t.toFixed(1)} seconds. Not legally a rest. Hold for two.`);
+  else if(h.t<=2.5)done(4,` <b>${h.t.toFixed(1)} s, compliant.</b>`);
+  else{S.over++;done(4,` <b>${h.t.toFixed(1)} s. That is violation ${S.over}. At three there is a hearing.</b>`)}}}
+let auto=0,dropWait=false;
+cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.focus({preventScroll:true});try{cv.setPointerCapture(e.pointerId)}catch(_){}const r=cv.getBoundingClientRect();begin(e.clientX-r.left,e.clientY-r.top)});
+cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();move(e.clientX-r.left,e.clientY-r.top)});
+cv.addEventListener('pointerup',()=>endHold());cv.addEventListener('pointercancel',()=>endHold());cv.addEventListener('contextmenu',e=>e.preventDefault());
+cv.addEventListener('touchstart',e=>e.preventDefault(),{passive:false});
+cv.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!e.repeat&&!hold)begin(CX,CY-SC*pil.look.h*.68,true)}
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();if(tool!==1)return;if(!hold)begin(CX,CY-SC*pil.look.h*.68,true);if(hold)move(hold.x0+(e.key==='ArrowLeft'?-1:1)*SC*.35,hy)}});
+cv.addEventListener('keyup',e=>{if(hold&&(e.key===' '||e.key==='Enter'))endHold()});cv.addEventListener('blur',()=>{if(hold)endHold(true)});
+
+/* ---------- Loop ---------- */
+let last=0,lid=0;
+function tick(t){requestAnimationFrame(tick);const rt=Math.min(.3,(t-last)/1000||0),dt=Math.min(.033,rt);last=t;
+ if(hold){hold.t+=rt;if(press.on)press.dep+=(hold.dep-press.dep)*Math.min(1,dt*(tool===4?7:11));
+  if(tool===2)lift+=(hold.ly-lift)*Math.min(1,dt*16);
+  if(mode==='test'){const s=pil.s;if(tool===0&&hold.t>1.2)drowse(rt*2.4*s);
+   if(tool===3&&!hold.done&&hold.t>.25&&!hold.v){hold.v=1;voice(pil.id)}
+   if(tool===3&&!hold.done&&hold.t>1.4){hold.done=true;done(3)}
+   if(tool===4&&hold){drowse(rt*(hold.t>2.5?11+13*s:2.5*s));const c=$('clock');if(hold){c.style.display='grid';$('bubble').classList.add('hid');c.className=hold.t>2.5?'over':hold.t>=1.6?'ok':'';c.firstElementChild.textContent=hold.t.toFixed(1)}}}
+  const e=$('hd');if(e){const zz=clamp(SC/150,1,1.75),w0=parseFloat(e.style.width),w=w0*zz,hh=parseFloat(e.style.height)*zz,px=tool===1?CX+press.tx*SC*1.6:tool===0||tool===3?clamp(hx,CX-SC,CX+SC):CX,L=pil.look,ds=tool===3?.25:.55;
+   const cy=tool===0||tool===3?hy+press.dep*L.h*SC*ds:CY-L.h*SC*(1.05-press.dep*.62)-(tool===4?-SC*.1:0)+(tool===1?-press.ty*SC:0);
+   e.style.transformOrigin='0 0';e.style.transform=`scale(${zz})`;e.style.left=px-w/2+'px';e.style.top=(tool===4?cy-hh*.72:cy-hh+14)+'px'}}
+ if(auto>0&&!hold){held=true;lift+=(auto+.05-lift)*Math.min(1,dt*9);if(lift>=auto){auto=0;held=false;vl=0}}
+ const n=Math.max(1,Math.ceil(dt*130));for(let i=0;i<n;i++)sim(Math.max(dt,.001)/n);
+ if(dropWait&&!held&&lift===0&&!auto&&!hold){dropWait=false;if(mode==='test'&&tool===2)setTimeout(()=>{if(mode==='test')done(2)},350)}
+ const z=S&&mode!=='end'?S.z:0,bl=RM?0:Math.max(0,Math.sin(t/900)-.55)*Math.max(0,z-45)*.25,tg=mode==='sleep'?56:z>45?(z-45)*.34+bl:0;lid+=(tg-lid)*Math.min(1,dt*(mode==='sleep'?2.4:4));$('l1').style.height=$('l2').style.height=lid.toFixed(1)+'%';
+ if(mode!=='end')draw()}
+const ro=new ResizeObserver(size);ro.observe($('stage'));
+window.PI={get s(){return S},get mode(){return mode},P,get lift(){return lift}};
+intro();requestAnimationFrame(tick);
+}
+</script></body></html>
