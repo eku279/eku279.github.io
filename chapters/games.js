@@ -54,6 +54,7 @@ const lampArt = on => `<svg viewBox="0 0 48 64" width="48" height="64" aria-hidd
 /* ---------- soft sounds, from /sounds.js, only if the reader keeps them on ---------- */
 if (!window.Sounds) document.head.append(el('script', { src: ROOT + 'sounds.js' }));
 const fx = (n, quiet) => { if (!quiet) window.Sounds?.play(n); };
+const still = q => body.toggleAttribute('data-still', !!q);   // chapters without sounds get no tick on iPhones either (/buzz.js)
 const quietOf = (B, c) => NONE.includes(B.id) || (HARD[B.id] || []).includes(c.c) || QUIET.test([c.en.title, c.en.story, c.en.main].join(' '));
 
 /* ---------- the window the games open in ---------- */
@@ -117,7 +118,7 @@ const verses = c => c[lang()].v;
 function choose(B, c, i, game) { const v = verses(c); return v.length > 1 && el('div', { className: 'row' }, el('span', { textContent: t().pickV }), ...v.map((x, k) => { const b = el('button', { type: 'button', textContent: x[0], onclick: () => game(B, c, k) }); b.setAttribute('aria-pressed', k === i); b.setAttribute('aria-label', `${t().verse} ${x[0]}`); return b; })); }
 function build(B, c, i) {
   const [n, text] = verses(c)[i], parts = cut(text), got = [], q = quietOf(B, c); let miss = 0, left = shuffle(parts.map((p, k) => k)); if (parts.length > 2 && left.every((x, k) => x === k)) left = left.reverse();
-  title(t().build, `${name(B, c)}:${n}`);
+  still(q); title(t().build, `${name(B, c)}:${n}`);
   const say = note(t().buildP), slot = el('p', { className: 'big slot', lang: lang() }), chips = el('div', { className: 'chips' }), undo = btn(t().undo, () => { left.push(got.pop()); miss = 0; draw(); });
   const draw = () => {
     slot.textContent = got.map(k => parts[k]).join(' ') || ' '; undo.hidden = !got.length; undo.style.display = got.length ? '' : 'none';
@@ -137,7 +138,7 @@ function build(B, c, i) {
 /* ---------- fading verse ---------- */
 function fade(B, c, i) {
   const [n, text] = verses(c)[i], w = text.split(/(\s+)/), at = shuffle(w.map((x, k) => k).filter(k => /[\p{L}\p{N}]/u.test(w[k]))); let step = 0, all = false;
-  title(t().fade, `${name(B, c)}:${n}`);
+  still(quietOf(B, c)); title(t().fade, `${name(B, c)}:${n}`);
   const say = note(''), p = el('p', { className: 'big', lang: lang() }), row = el('div', { className: 'acts' });
   const draw = () => {
     const gone = new Set(all ? [] : at.slice(0, Math.round(at.length * step / 4)));
@@ -155,7 +156,7 @@ const inStory = B => { const r = STORY[B.id]; return r ? soft(B).filter(c => c.c
 const link = (B, c) => el('a', { href: `${ROOT}chapters/${B.id}-${c.c}/${lang() === 'uk' ? '' : 'en/'}`, textContent: `${t().read} ${num(c)}`, onclick: () => box.close() });
 function order(B) {
   const pool = inStory(B), wide = Math.min(pool.length, 8), from = Math.random() * (pool.length - wide + 1) | 0, set = shuffle(pool.slice(from, from + wide)).slice(0, 4).sort((a, b) => a.c - b.c), L = lang(), q = set.some(c => quietOf(B, c)); let k = 0, miss = 0;
-  title(t().order, B[L === 'uk' ? 'titleUk' : 'titleEn']);
+  still(q); title(t().order, B[L === 'uk' ? 'titleUk' : 'titleEn']);
   const say = note(t().orderP), done = el('ol', { className: 'cards' }), wait = el('ul', { className: 'cards' });
   const words = c => [el('b', { textContent: c[L].title }), el('span', { textContent: first(c[L].story) })];
   let mix = shuffle(set); if (mix.every((c, i) => c === set[i])) mix = mix.reverse();
@@ -175,7 +176,7 @@ function which(B) {
   const round = () => {
     const c = set[r], long = c[L].v.filter(v => v[1].split(/\s+/).length > 7), v = shuffle(long.length ? long : c[L].v)[0];
     const near = shuffle(pool.filter(x => x !== c)).slice(0, 2), say = note(t().whichP), list = el('ul', { className: 'cards' }), row = acts(); let open_ = true;
-    title(t().which, `${B[L === 'uk' ? 'titleUk' : 'titleEn']}, ${t().of(r + 1, set.length)}`);
+    still(quietOf(B, c)); title(t().which, `${B[L === 'uk' ? 'titleUk' : 'titleEn']}, ${t().of(r + 1, set.length)}`);
     const help = btn(t().help, () => { say.textContent = c[L].story; });
     for (const x of [c, ...near].sort((a, b) => a.c - b.c)) { const b = el('button', { type: 'button', onclick: () => {
       if (!open_) return; if (x !== c) { fx('wrong', quietOf(B, c)); b.classList.add('no'); say.textContent = `${t().no} ${first(x[L].story)}`; return; }

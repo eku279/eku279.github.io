@@ -91,9 +91,10 @@ function show(fn, mode) { view = fn; if (mode) document.body.dataset.mode = mode
 function paint() { const p = $('#panel'), y = p.scrollTop; p.textContent = ''; document.documentElement.lang = lang; document.title = tr(GAME.title); $('#h1').textContent = tr(GAME.title); $('#home').textContent = '← ' + tr(COMMON.home); $('#lng').textContent = tr(COMMON.other); $('#snd').textContent = tr(muted ? COMMON.soundOff : COMMON.soundOn); view?.(p); p.scrollTop = y; GAME.bar?.(); fit(); }
 /* While a clock runs the panel is redrawn often. This changes only what differs, so that taps, scrolling and focus are not lost. */
 function refresh() { const p = $('#panel'), q = document.createElement('div'); view?.(q); morph(p, q); GAME.bar?.(); }
+const kids = n => [...n.childNodes].filter(x => x.className !== 'tick');   // without the layer that /buzz.js puts on buttons on iPhones
 function morph(a, b) {
-  for (let i = 0; i < Math.max(a.childNodes.length, b.childNodes.length); i++) {
-    const x = a.childNodes[i], y = b.childNodes[i]; if (!y) { a.lastChild.remove(); i--; continue; } if (!x) { a.append(y); i--; continue; } if (x.nodeType !== y.nodeType || x.nodeName !== y.nodeName || x.id !== y.id) { x.replaceWith(y); i--; continue; }
+  for (let i = 0; i < Math.max(kids(a).length, b.childNodes.length); i++) {
+    const x = kids(a)[i], y = b.childNodes[i]; if (!y) { x.remove(); i--; continue; } if (!x) { a.append(y); i--; continue; } if (x.nodeType !== y.nodeType || x.nodeName !== y.nodeName || x.id !== y.id) { x.replaceWith(y); i--; continue; }
     if (x.nodeType === 3) { if (x.data !== y.data) x.data = y.data; continue; } if (x.nodeName === 'CANVAS') continue; if (x.className !== y.className) x.className = y.className; if (x.style.cssText !== y.style.cssText) x.style.cssText = y.style.cssText; x.onclick = y.onclick; if ('disabled' in y && x.disabled !== y.disabled) x.disabled = y.disabled; morph(x, y);
   }
 }
