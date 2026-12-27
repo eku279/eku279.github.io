@@ -147,6 +147,7 @@ cite{font-family:var(--sans);font-size:16px;font-weight:650;letter-spacing:.02em
 #panel:focus{outline:none}
 #panel[data-step=finish] h3{font-family:var(--book);font-size:clamp(27px,3vw,40px);color:#ffd17c}
 #panel[data-step=finish] p{font-size:20px}
+.devotion{display:flex;width:fit-content;align-items:center;gap:8px;min-height:44px;margin:0 auto;padding:0 10px;color:#ffde91;font-size:17px;font-weight:650;text-underline-offset:4px}
 dialog{width:min(610px,calc(100vw - 26px));max-height:calc(100dvh - 35px);padding:0;scrollbar-color:#aac2be #103647;overscroll-behavior:contain}
 dialog::backdrop{background:#031520aa;backdrop-filter:blur(4px)}
 .sheetHead{padding:16px 22px 12px;border-bottom:1px solid var(--rule);position:sticky;top:0;background:#0b2d3e;z-index:2;flex-wrap:wrap;gap:8px}
@@ -609,7 +610,7 @@ Object.assign(words,{
  gapWait:['Safe by the ship. Choose the opening to try again.','Усі в безпеці біля корабля. Вибери прохід і спробуй ще раз.'],
  gapFree:['Take your time. Choose the opening in each wave.','Не поспішай. Знайди прохід у кожній хвилі.'],
  gap:['Opening','Прохід'],mid:['Middle','Центр'],breakers:['Wave %1 of 3','Хвиля %1 з 3'],lane:['Course','Курс'],
- allGames:['All games','Усі ігри'],more:['More on this site','Ще на цьому сайті'],reading:['A short reading on Acts 27','Коротке читання на Дії 27'],journeys:['Paul’s journeys: a game on a map','Дорогами Павла: гра на мапі'],
+ allGames:['All games','Усі ігри'],more:['More on this site','Ще на цьому сайті'],pray:['Read and pray: Acts\u00a027','Читання й молитва: Дії\u00a027'],reading:['A short reading on Acts 27','Коротке читання на Дії 27'],journeys:['Paul’s journeys: a game on a map','Дорогами Павла: гра на мапі'],
  mistake:['Found a mistake? Write on Instagram','Є помилка? Напиши в Instagram'],
  audioError:['Sound is unavailable in this browser.','У цьому браузері звук недоступний.']
 });
@@ -1939,7 +1940,7 @@ function taskPanel(id){
  case 'aim':return aimPanel();
  case 'fire':case 'warm':return firePanel(id);
  case 'together':return heading(id)+copy('reflect')+proceed('finishBtn');
- case 'finish':return heading(id)+kicker('discuss')+copy('question')+row(btn('log',icon('log')+tr('log'))+btn('home',icon('home')+tr('home'),'primary'));
+ case 'finish':return heading(id)+kicker('discuss')+copy('question')+'<a class="devotion" href="/chapters/acts-27/'+(lang==='en'?'en/':'')+'">'+tr('pray')+icon('arrow')+'</a>'+row(btn('log',icon('log')+tr('log'))+btn('home',icon('home')+tr('home'),'primary'));
  }
 }
 function updateInstruments(){
