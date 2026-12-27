@@ -33,7 +33,8 @@ def main():
     bad, outside = [], {}
     for page in sorted(ROOT.rglob("*.html")):
         name = page.relative_to(ROOT)
-        for a, b in LINK.findall(page.read_text(encoding="utf-8")):
+        text = re.sub(r"""<link\b[^>]*rel=["']preconnect["'][^>]*>""", "", page.read_text(encoding="utf-8"))   # only the name of a server, not a page
+        for a, b in LINK.findall(text):
             link = (a or b).replace("&amp;", "&").split("#")[0]
             if not link or link.startswith(("data:", "mailto:", "tel:", "blob:")):
                 continue
