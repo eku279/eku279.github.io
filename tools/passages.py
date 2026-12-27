@@ -154,6 +154,19 @@ def teachings():
         add("doctrine", d["uk"]["title"], en["title"], f"/doctrines/#{d['id']}", refs("; ".join([*en["read"], *en["text"], en["why"], *en["misunderstanding"]])), refs(en["key"]))
 
 
+def grace():
+    """The five points page: each point with its proofs, then each disputed verse."""
+    for block in re.split(r"^=== ", read("tulip/texts.txt"), flags=re.M)[1:]:
+        kind, *rest = block.split("\n", 1)[0].split()
+        if kind == "point":
+            uk, en = re.search(r"^name: (.*?) \|\| (.*)$", block, re.M).groups()
+            add("tulip", uk, en, f"/tulip/#{rest[0]}", refs("; ".join(re.findall(r"^proof: ([^|]+?) \|\|", block, re.M))))
+        elif kind == "verse":
+            uk, en = re.search(r"^claim: (.*?) \|\| (.*)$", block, re.M).groups()
+            verse = re.search(r"^read: (.*)$", block, re.M)[1]
+            add("tulip", uk, en, f"/tulip/#{rest[1]}", refs(verse), refs(verse))
+
+
 def words():
     for t in json.loads(read("glossary/glossary.json"))["terms"]:
         if t["verse"]:
@@ -218,12 +231,12 @@ def games():
 
 
 def main():
-    for job in (today, by_chapter, by_passage, growing, first_steps, talks, grief, counsel, catechisms, teachings, words, courses, games, pilgrim):
+    for job in (today, by_chapter, by_passage, growing, first_steps, talks, grief, counsel, catechisms, teachings, grace, words, courses, games, pilgrim):
         job()
     kinds = {}
     for e in entries:
         kinds[e[0]] = kinds.get(e[0], 0) + 1
-    least = dict(today=1, chapter=17, passage=1000, lesson=12, study=9, start=25, talk=12, grief=10, counsel=20, catw=100, catb=20, doctrine=30, word=300, english=40, chinese=70, game=18)
+    least = dict(today=1, chapter=17, passage=1000, lesson=12, study=9, start=25, talk=12, grief=10, counsel=20, catw=100, catb=20, doctrine=30, tulip=37, word=300, english=40, chinese=70, game=18)
     short = [k for k, n in least.items() if kinds.get(k, 0) < n]
     if short:   # a page was rebuilt and can't be read any more
         sys.exit(f"Too few passages found for: {', '.join(short)}. Nothing was changed.")
