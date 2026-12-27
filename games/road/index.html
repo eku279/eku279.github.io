@@ -46,10 +46,10 @@ footer{background:var(--pale);margin-top:44px;padding-block:28px 40px}footer .in
 <main class="in"><div class="now"><p id="count" role="status"></p><button class="mode" id="mode" type="button" aria-pressed="false"></button></div><div id="map"></div></main>
 <footer><div class="in"><div id="foot" style="display:grid;gap:12px"></div><button class="link" id="wipe" type="button"></button><div id="sure" hidden><span></span><button class="mode" type="button"></button><button class="mode" type="button"></button></div></div></footer>
 <dialog id="book" aria-labelledby="bh"><div></div></dialog>
-<script src="/chapters/games.js"></script>
+<script src="/sounds.js"></script><script src="/chapters/games.js"></script>
 <script>
 {
-const $ = i => document.getElementById(i), { lamps, offers, open, words, ROOT } = ChapterGames;
+const $ = i => document.getElementById(i), { lamps, offers, open, flame, words, ROOT } = ChapterGames;
 const S = {
   uk: { back: 'Біблія, розділ за розділом', h: 'Світло на дорозі', lead: 'Прочитай розділ Біблії й засвіти лампу. Можна читати в будь-якому порядку й робити перерви: лампи не гаснуть.', ps: ['Для моєї ноги Твоє слово світильник, то світло для стежки моєї.', 'Псалми 119:105, переклад Огієнка'],
     parts: ['Закон', 'Історія Ізраїля', 'Пісні та мудрість', 'Пророки', 'Євангелія та Дії', 'Листи та Об’явлення'], none: 'Жодна лампа ще не світиться. Прочитай один розділ, і засвітиться перша.', count: (n, b) => `Прочитано розділів: ${n}. Книг, у яких є світло: ${b} із 66.`,
@@ -96,13 +96,14 @@ $('map').onclick = e => { const b = e.target.closest('[data-b]'); if (!b) return
 $('book').onclick = e => {
   if (e.target === $('book') || e.target.closest('.x')) return $('book').close();
   const g = e.target.closest('[data-g]'), c = e.target.closest('[data-c]');
-  if (g) open(cur.id, null, g.dataset.g); if (c) { const n = +c.dataset.c, y = $('book').scrollTop; lamps.set(cur.id, n, !lamps.has(cur.id, n)); book(); $('book').scrollTop = y; $('book').querySelector(`[data-c="${n}"]`).focus({ preventScroll: true }); }
+  if (g) open(cur.id, null, g.dataset.g); if (c) { const n = +c.dataset.c, y = $('book').scrollTop; lamps.set(cur.id, n, !lamps.has(cur.id, n)); if (lamps.has(cur.id, n)) flame(cur.id, n, cur.ch.find(x => x[0] === n)?.[2] || ''); book(); $('book').scrollTop = y; $('book').querySelector(`[data-c="${n}"]`).focus({ preventScroll: true }); }
 };
 $('book').addEventListener('close', () => { const id = cur.id; map(); document.querySelector(`[data-b="${id}"]`)?.focus({ preventScroll: true }); });
 $('mode').onclick = () => { mark = !mark; draw(); };
 $('wipe').onclick = () => { $('sure').hidden = false; $('wipe').hidden = true; };
 { const [, y, n] = $('sure').children, shut = () => { $('sure').hidden = true; $('wipe').hidden = false; }; y.onclick = () => { lamps.clear(); shut(); draw(); }; n.onclick = shut; }
 for (const k of ['uk', 'en']) $('l-' + k).onclick = () => { L = k; try { localStorage.setItem('site-lang', k); } catch {} draw(); };
+if (window.Sounds) document.querySelector('.head').append(Sounds.button());
 let wide = 0; new ResizeObserver(() => { const w = $('map').clientWidth; if (I && w !== wide) { wide = w; map(); } }).observe($('map'));
 addEventListener('pageshow', e => { if (e.persisted && I) map(); });
 draw(); fetch(ROOT + 'chapters/data/index.json').then(r => r.json()).then(x => { I = x; draw(); }).catch(() => { $('count').textContent = S[L].fail; });

@@ -51,10 +51,9 @@ const lamps = {
 };
 const lampArt = on => `<svg viewBox="0 0 48 64" width="48" height="64" aria-hidden="true">${on ? '<circle cx="24" cy="36" r="23" fill="#f4c443" opacity=".22"/>' : ''}<path d="M17 14a7 7 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="3"/><path d="M12 22l5-7h14l5 7z" fill="currentColor"/><path d="M14 24h20v24H14z" fill="${on ? '#f4c443' : 'none'}" stroke="currentColor" stroke-width="3"/>${on ? '<path d="M24 29c5 6 5 13 0 15-5-2-5-9 0-15z" fill="#fff6d8"/>' : ''}<path d="M10 48h28v6H10z" fill="currentColor"/></svg>`;
 
-/* ---------- one soft sound at the end, only if the reader keeps game sounds on ---------- */
-let AC, chimeAt;
-const warm = () => { try { AC ||= new AudioContext(); if (AC.state !== 'running') AC.resume().catch(() => {}); chimeAt ||= fetch(ROOT + 'games/audio/right.mp3').then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(b => AC.decodeAudioData(b)).catch(() => null); } catch {} };
-const chime = quiet => { if (quiet) return; try { if (JSON.parse(localStorage.getItem('game-sound') || '{}').s === false) return; } catch {} chimeAt?.then(b => { if (!b || !AC) return; const s = AC.createBufferSource(), g = AC.createGain(); s.buffer = b; g.gain.value = .22; s.connect(g).connect(AC.destination); s.start(); }); };
+/* ---------- soft sounds, from /sounds.js, only if the reader keeps them on ---------- */
+if (!window.Sounds) document.head.append(el('script', { src: ROOT + 'sounds.js' }));
+const fx = (n, quiet) => { if (!quiet) window.Sounds?.play(n); };
 const quietOf = (B, c) => NONE.includes(B.id) || (HARD[B.id] || []).includes(c.c) || QUIET.test([c.en.title, c.en.story, c.en.main].join(' '));
 
 /* ---------- the window the games open in ---------- */
@@ -69,7 +68,7 @@ function shell() {
 .cg button{font:inherit;color:inherit;cursor:pointer}.cg :focus-visible{outline:3px solid #f4c443;outline-offset:3px}
 .cg .x{flex:none;border:2px solid #a9bfae;background:none;border-radius:999px;min-height:44px;padding:0 16px;font-size:15px}
 .cg main{flex:1;overflow:auto;padding:18px;display:flex;flex-direction:column;gap:16px;overscroll-behavior:contain}
-.cg main p{margin:0}.cg .say{min-height:3.1em;color:#cfe0d2}.cg .big{font-size:clamp(20px,5.4vw,25px);line-height:1.5;margin:0;text-wrap:pretty}
+.cg footer{padding:10px 18px;border-top:1px solid #2b4c35;color:#a9bfae}.cg main p{margin:0}.cg .say{min-height:3.1em;color:#cfe0d2}.cg .big{font-size:clamp(20px,5.4vw,25px);line-height:1.5;margin:0;text-wrap:pretty}
 .cg .slot{min-height:4.2em;border-bottom:2px solid #2b4c35;padding-bottom:14px}.cg .ref{color:#a9bfae;font-size:15px}
 .cg .chips{display:flex;flex-wrap:wrap;gap:10px}.cg .chips button{border:2px solid #4b7359;background:#17452e;border-radius:14px;min-height:48px;padding:9px 15px;font-size:18px;line-height:1.3;text-align:start}
 .cg .chips .no{border-style:dashed;border-color:#a9bfae;opacity:.7}.cg .chips .gold,.cg .cards .gold{border-color:#f4c443;opacity:1}
@@ -96,7 +95,7 @@ const btn = (text, fn, go) => el('button', { type: 'button', textContent: text, 
 const note = text => el('p', { className: 'say', textContent: text, role: 'status' });
 
 async function open(book, chapter, game, after) {
-  shell(); warm(); back = document.activeElement; box.after_ = after; box.x.textContent = t().close; title(t()[game], '');
+  shell(); window.Sounds?.warm(); if (window.Sounds && !box.sfx) { box.sfx = Sounds.button(); body.after(el('footer', {}, box.sfx)); } back = document.activeElement; box.after_ = after; box.x.textContent = t().close; title(t()[game], '');
   screen(el('p', { textContent: t().wait })); if (!box.open) box.showModal();
   try { const B = await get(book); if (!box.open) return; if (game === 'order') order(B); else if (game === 'which') which(B); else { const c = B.ch.find(c => c.c === +chapter); if (!c) throw 0; (game === 'fade' ? fade : build)(B, c, 0); } }
   catch { screen(el('p', { textContent: t().fail }), acts(btn(t().again, () => open(book, chapter, game, after), true))); }
@@ -117,7 +116,7 @@ function cut(text) {
 const verses = c => c[lang()].v;
 function choose(B, c, i, game) { const v = verses(c); return v.length > 1 && el('div', { className: 'row' }, el('span', { textContent: t().pickV }), ...v.map((x, k) => { const b = el('button', { type: 'button', textContent: x[0], onclick: () => game(B, c, k) }); b.setAttribute('aria-pressed', k === i); b.setAttribute('aria-label', `${t().verse} ${x[0]}`); return b; })); }
 function build(B, c, i) {
-  const [n, text] = verses(c)[i], parts = cut(text), got = []; let miss = 0, left = shuffle(parts.map((p, k) => k)); if (parts.length > 2 && left.every((x, k) => x === k)) left = left.reverse();
+  const [n, text] = verses(c)[i], parts = cut(text), got = [], q = quietOf(B, c); let miss = 0, left = shuffle(parts.map((p, k) => k)); if (parts.length > 2 && left.every((x, k) => x === k)) left = left.reverse();
   title(t().build, `${name(B, c)}:${n}`);
   const say = note(t().buildP), slot = el('p', { className: 'big slot', lang: lang() }), chips = el('div', { className: 'chips' }), undo = btn(t().undo, () => { left.push(got.pop()); miss = 0; draw(); });
   const draw = () => {
@@ -126,11 +125,11 @@ function build(B, c, i) {
   };
   const tap = (k, b) => {
     const want = got.length;
-    if (parts[k] !== parts[want]) { b.classList.add('no'); say.textContent = ++miss > 1 ? t().hint : t().notYet; if (miss > 1) chips.children[left.findIndex(x => parts[x] === parts[want])].classList.add('gold'); return; }
+    if (parts[k] !== parts[want]) { fx('wrong', q); b.classList.add('no'); say.textContent = ++miss > 1 ? t().hint : t().notYet; if (miss > 1) chips.children[left.findIndex(x => parts[x] === parts[want])].classList.add('gold'); return; }
     if (k !== want) left[left.indexOf(want)] = k; // the same word stands twice in the verse
-    left.splice(left.indexOf(k), 1); got.push(want); miss = 0; say.textContent = t().buildP; draw();
+    left.splice(left.indexOf(k), 1); got.push(want); miss = 0; say.textContent = t().buildP; draw(); fx(left.length ? 'tap' : 'right', q);
     if (left.length) (chips.children[0]).focus({ preventScroll: true });
-    else { chime(quietOf(B, c)); const go = btn(t().toFade, () => fade(B, c, i), true); screen(el('p', { className: 'big soft', textContent: text }), el('p', { className: 'ref', textContent: `${name(B, c)}:${n}, ${t().ver}` }), note(t().built), choose(B, c, i, build), acts(go, btn(t().again, () => build(B, c, i)), btn(t().done, () => box.close()))); go.focus({ preventScroll: true }); }
+    else { const go = btn(t().toFade, () => fade(B, c, i), true); screen(el('p', { className: 'big soft', textContent: text }), el('p', { className: 'ref', textContent: `${name(B, c)}:${n}, ${t().ver}` }), note(t().built), choose(B, c, i, build), acts(go, btn(t().again, () => build(B, c, i)), btn(t().done, () => box.close()))); go.focus({ preventScroll: true }); }
   };
   draw(); screen(choose(B, c, i, build), say, slot, chips, acts(undo));
 }
@@ -144,7 +143,7 @@ function fade(B, c, i) {
     const gone = new Set(all ? [] : at.slice(0, Math.round(at.length * step / 4)));
     p.replaceChildren(...w.map((x, k) => { if (!gone.has(k)) return x; const b = el('button', { type: 'button', className: 'hid', textContent: x, onclick: () => { const on = b.classList.toggle('peek'); b.setAttribute('aria-label', on ? x : t().hidden); } }); b.setAttribute('aria-label', t().hidden); return b; }));
     say.textContent = all ? t().shown : t().fadeP[step];
-    const go = all ? btn(t().again, () => { all = false; step = 0; draw(); }, true) : step < 4 ? btn(step < 3 ? t().hide : t().hideAll, () => { step++; draw(); }, true) : btn(t().show, () => { all = true; chime(quietOf(B, c)); draw(); }, true);
+    const go = all ? btn(t().again, () => { all = false; step = 0; draw(); }, true) : step < 4 ? btn(step < 3 ? t().hide : t().hideAll, () => { step++; fx('page', quietOf(B, c)); draw(); }, true) : btn(t().show, () => { all = true; fx('right', quietOf(B, c)); draw(); }, true);
     row.replaceChildren(go, ...(all ? [btn(t().build, () => build(B, c, i)), btn(t().done, () => box.close())] : [])); if (body.contains(row)) go.focus({ preventScroll: true });
   };
   draw(); screen(choose(B, c, i, fade), say, p, el('p', { className: 'ref', textContent: `${name(B, c)}:${n}, ${t().ver}` }), row);
@@ -155,17 +154,17 @@ const soft = B => B.ch.filter(c => !(HARD[B.id] || []).includes(c.c));
 const inStory = B => { const r = STORY[B.id]; return r ? soft(B).filter(c => c.c >= r[0] && c.c <= r[1]) : []; };
 const link = (B, c) => el('a', { href: `${ROOT}chapters/${B.id}-${c.c}/${lang() === 'uk' ? '' : 'en/'}`, textContent: `${t().read} ${num(c)}`, onclick: () => box.close() });
 function order(B) {
-  const pool = inStory(B), wide = Math.min(pool.length, 8), from = Math.random() * (pool.length - wide + 1) | 0, set = shuffle(pool.slice(from, from + wide)).slice(0, 4).sort((a, b) => a.c - b.c), L = lang(); let k = 0, miss = 0;
+  const pool = inStory(B), wide = Math.min(pool.length, 8), from = Math.random() * (pool.length - wide + 1) | 0, set = shuffle(pool.slice(from, from + wide)).slice(0, 4).sort((a, b) => a.c - b.c), L = lang(), q = set.some(c => quietOf(B, c)); let k = 0, miss = 0;
   title(t().order, B[L === 'uk' ? 'titleUk' : 'titleEn']);
   const say = note(t().orderP), done = el('ol', { className: 'cards' }), wait = el('ul', { className: 'cards' });
   const words = c => [el('b', { textContent: c[L].title }), el('span', { textContent: first(c[L].story) })];
   let mix = shuffle(set); if (mix.every((c, i) => c === set[i])) mix = mix.reverse();
   for (const c of mix) { const b = el('button', { type: 'button', onclick: () => {
-    if (c !== set[k]) { b.classList.add('no'); say.textContent = ++miss > 1 ? t().hint : t().later; if (miss > 1) wait.querySelector(`[data-c="${set[k].c}"]`).classList.add('gold'); return; }
-    k++; miss = 0; b.parentNode.remove(); for (const x of wait.querySelectorAll('.no,.gold')) x.classList.remove('no', 'gold');
+    if (c !== set[k]) { fx('wrong', q); b.classList.add('no'); say.textContent = ++miss > 1 ? t().hint : t().later; if (miss > 1) wait.querySelector(`[data-c="${set[k].c}"]`).classList.add('gold'); return; }
+    k++; miss = 0; fx(k < set.length ? 'tap' : 'right', q); b.parentNode.remove(); for (const x of wait.querySelectorAll('.no,.gold')) x.classList.remove('no', 'gold');
     done.append(el('li', { className: 'soft' }, el('div', { className: 'set' }, el('span', { textContent: name(B, c) }), ...words(c)))); say.textContent = t().orderP;
     if (k < set.length) { wait.querySelector('button').focus({ preventScroll: true }); return; }
-    chime(set.some(c => quietOf(B, c))); [...done.children].forEach((li, i) => li.firstChild.append(link(B, set[i]))); say.textContent = t().ordered; const go = btn(t().more, () => order(B), true); screen(say, done, acts(pool.length > 4 ? go : btn(t().again, () => order(B), true), btn(t().done, () => box.close())));
+    [...done.children].forEach((li, i) => li.firstChild.append(link(B, set[i]))); say.textContent = t().ordered; const go = btn(t().more, () => order(B), true); screen(say, done, acts(pool.length > 4 ? go : btn(t().again, () => order(B), true), btn(t().done, () => box.close())));
   } }, ...words(c)); b.dataset.c = c.c; wait.append(el('li', {}, b)); }
   screen(say, done, wait);
 }
@@ -179,12 +178,12 @@ function which(B) {
     title(t().which, `${B[L === 'uk' ? 'titleUk' : 'titleEn']}, ${t().of(r + 1, set.length)}`);
     const help = btn(t().help, () => { say.textContent = c[L].story; });
     for (const x of [c, ...near].sort((a, b) => a.c - b.c)) { const b = el('button', { type: 'button', onclick: () => {
-      if (!open_) return; if (x !== c) { b.classList.add('no'); say.textContent = `${t().no} ${first(x[L].story)}`; return; }
-      open_ = false; b.classList.add('gold'); say.textContent = `${t().yes} ${name(B, c)}:${v[0]}.`; const go = btn(t().nxt, () => (++r < set.length ? round() : end()), true); row.replaceChildren(go); go.focus({ preventScroll: true });
+      if (!open_) return; if (x !== c) { fx('wrong', quietOf(B, c)); b.classList.add('no'); say.textContent = `${t().no} ${first(x[L].story)}`; return; }
+      open_ = false; fx('right', quietOf(B, c)); b.classList.add('gold'); say.textContent = `${t().yes} ${name(B, c)}:${v[0]}.`; const go = btn(t().nxt, () => (++r < set.length ? round() : end()), true); row.replaceChildren(go); go.focus({ preventScroll: true });
     } }, el('b', { textContent: x[L].title }), el('span', { textContent: name(B, x) })); list.append(el('li', {}, b)); }
     row.append(help); screen(el('p', { className: 'big soft', textContent: v[1] }), say, list, row);
   };
-  const end = () => { chime(set.some(c => quietOf(B, c))); title(t().which, B[L === 'uk' ? 'titleUk' : 'titleEn']); screen(note(t().whichDone), el('ul', { className: 'cards' }, ...set.sort((a, b) => a.c - b.c).map(c => el('li', {}, el('div', { className: 'set' }, el('b', { textContent: c[L].title }), link(B, c))))), acts(btn(t().again, () => which(B), true), btn(t().done, () => box.close()))); };
+  const end = () => { fx('done', set.some(c => quietOf(B, c))); title(t().which, B[L === 'uk' ? 'titleUk' : 'titleEn']); screen(note(t().whichDone), el('ul', { className: 'cards' }, ...set.sort((a, b) => a.c - b.c).map(c => el('li', {}, el('div', { className: 'set' }, el('b', { textContent: c[L].title }), link(B, c))))), acts(btn(t().again, () => which(B), true), btn(t().done, () => box.close()))); };
   round();
 }
 
@@ -194,7 +193,7 @@ const offers = (id, chs) => { if (NONE.includes(id)) return []; const ok = chs.f
 
 function lampBox(e) {
   const [id, n] = e.dataset.lamp.split(' '), c = +n, on = lamps.has(id, c), x = t();
-  const flip = v => { lamps.set(id, c, v); lampBox(e); e.querySelector('button').focus({ preventScroll: true }); };
+  const flip = v => { lamps.set(id, c, v); if (v) get(id).then(B => { const x = B.ch.find(x => x.c === c); if (x) fx('flame', quietOf(B, x)); }).catch(() => {}); lampBox(e); e.querySelector('button').focus({ preventScroll: true }); };
   const kit = el('div', { className: 'lamp' }); kit.innerHTML = lampArt(on);
   kit.append(el('div', {}, el('h3', { textContent: on ? x.lit : x.light }), el('p', { textContent: on ? x.litP : x.lampP }), el('div', { className: 'two' }, el('button', { type: 'button', className: on ? '' : 'gold', textContent: on ? x.off : x.light.split(' ').slice(0, lang() === 'uk' ? 2 : 3).join(' '), onclick: () => flip(!on) }), el('a', { href: ROOT + 'games/road/', textContent: x.road }))));
   const books = el('div', { className: 'two' }); e.className = 'cgb'; e.replaceChildren(kit, books);
@@ -204,6 +203,8 @@ window.siteGames = () => {
   for (const e of document.querySelectorAll('[data-remember]:empty')) { shell(); const [id, n] = e.dataset.remember.split(' '), x = t(); e.className = 'cgb'; e.append(el('h3', { textContent: x.remember }), el('p', { textContent: x.rememberP }), el('div', { className: 'two' }, el('button', { type: 'button', textContent: x.build, onclick: () => open(id, n, 'build') }), el('button', { type: 'button', textContent: x.fade, onclick: () => open(id, n, 'fade') }))); }
   for (const e of document.querySelectorAll('[data-lamp]:empty')) { shell(); lampBox(e); }
 };
-window.ChapterGames = { open, lamps, offers, words: T, cut, ROOT };
+/* on the road only the titles are known: a book of grief, a hard chapter or a sad title lights up in silence */
+const flame = (id, n, title) => fx('flame', NONE.includes(id) || (HARD[id] || []).includes(n) || QUIET.test(title));
+window.ChapterGames = { open, lamps, flame, offers, words: T, cut, ROOT };
 window.siteGames();
 }

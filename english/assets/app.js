@@ -51,6 +51,9 @@ $$("[data-hide]").forEach(b => b.onclick = () => {
 });
 
 // ---------- exercises ----------
+// soft sounds for the answers and their switch, from /sounds.js; the exercises work without it too
+const fx = (n, v, wait) => window.Sounds?.play(n, v, wait);
+const sfx = document.querySelector(".quiz,[data-drill],#go") && document.head.appendChild(el("script", { src: "/sounds.js" }));
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const norm = s => s.toLowerCase().replace(/[’‘`´]/g, "'").replace(/^'/, "").replace(/[.?!,]+$/g, "").replace(/\s+/g, " ").trim();
 const KEEP = /^(I|I’m|Taras|Ukraine|Kyiv|Odesa|Lviv|English|Monday|Friday)$/;
@@ -63,10 +66,10 @@ function quiz(box, qs, finish) {
   qs.forEach((q, i) => {
     const w = el("div", { className: "q" }), fb = el("p", { className: "fb" }); fb.setAttribute("aria-live", "polite");
     const done = (ok, answer) => {
-      fb.className = "fb " + (ok ? "ok" : "no");
+      fb.className = "fb " + (ok ? "ok" : "no"); fx(ok ? "right" : "wrong");
       fb.append(ok ? T("Правильно. ", "Correct. ") : T("Правильна відповідь: ", "The right answer: ")); if (!ok) fb.append(en("b", answer), /[.?!]$/.test(answer) ? " " : ". ");
       if (q.w) fb.append(q.w);
-      if (ok) right++; if (!--left) finish(end, right, qs.length);
+      if (ok) right++; if (!--left) { if (right / qs.length >= .8) fx("done", 1, 650); finish(end, right, qs.length); }
     };
     const head = el("p", {}, `${i + 1}. `);
     if (q.t === "mc") {
@@ -111,6 +114,8 @@ function quiz(box, qs, finish) {
     w.append(fb); box.append(w);
   });
   box.append(end);
+  const put = () => { if (window.Sounds && box.isConnected && !$(".sfx", box)) box.prepend(Sounds.button()); };
+  window.Sounds ? put() : sfx && sfx.addEventListener("load", put);
 }
 
 const data = $("#data") ? JSON.parse($("#data").textContent) : null;

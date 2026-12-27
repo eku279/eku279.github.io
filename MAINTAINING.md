@@ -194,6 +194,16 @@ The newer pages load `/report.js`. It adds one line with a link to Instagram and
 
 A report sent on GitHub wakes an AI agent, which prepares a correction for Edison to approve. It never publishes anything by itself. How it works and how to switch it off: `.github/agent/README.md`.
 
+## Sounds
+
+`sounds.js` plays short, quiet sounds and draws the switch “Sounds: On / Off” for the pages that have no sound code of their own: `games/paul`, `timeline`, `catechism` and `promise` (through `games/shelf.js`), `games/road` and the reading games and lamps on the chapter pages (`chapters/games.js`), `line`, `shahrai`, and the exercises of both language courses. The files are in `games/audio`. The bigger games, the word games and `silly` have their own sounds.
+
+- One choice for the site: the switch and the word games share `game-sound` in the reader’s own browser. Sounds are on until somebody turns them off.
+- For a new page: `<script src="/sounds.js"></script>`, then `window.Sounds?.play('right')` and `Sounds.button()`. Its first lines list the sounds. The page must work without the file.
+- Silent on purpose: `koly`, `dytyna`, `ne-naodyntsi`, all prayers and readings, `level` (it must not give answers away), the pages that open without internet, the part of `promise` about the cross, chapters about grief or violence (`QUIET` and `HARD` in `chapters/games.js`) and four events in `timeline` (`QUIET`).
+- No sirens, alarms, explosions or ringing phones anywhere: many visitors live with air raids.
+- In the Chinese course a word is spoken only after the chime. In `paul`, `SEA` lists the stops he reached by ship, from Acts.
+
 ## Music from Suno
 
 `music.js` puts a “Music: Off / On” switch in the header of the home page, `today`, `chapters`, `sections`, `silly`, `games/road`, `games/paul`, `games/timeline` and `games/catechism`. “On” opens Suno’s own player (`suno.com/embed/…?autoplay=true`), which starts the tune by itself; if a browser blocks that, the visitor taps Play, so the player must stay visible. “Off” takes the player away. The switch can’t see what happens inside the player: after the tune ends it still says “On”. Suno doesn’t document this setting, so test it if the music stops starting. No music file is stored here: Edison doesn’t want the tunes downloaded, and Suno no longer gives other sites a direct address of a file.
