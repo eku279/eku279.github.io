@@ -153,6 +153,10 @@ The middle door of the courtyard on the home page leads to `#behind`: the newest
 - If `daily.json` can't be loaded, the page shows the words written in `index.html`.
 - The first verse is quoted with the name of its translation: keep that.
 
+## Name plates on the doors
+
+Every door of the courtyard has a plate with the name of its page, in Ukrainian and English, so that nobody has to guess. The names are in `NAMES` in `tools/yard.py`; after changing one, run `python3 tools/yard.py`. Two short lines for each name, no more. The tool also draws the second courtyard, for screens narrower than 860px: four floors of three doors (`FLOORS`). Draw or move a door in the wide courtyard only, never in the small one. No door without a plate.
+
 ## Picture cards on the home page
 
 Each part of the home page starts with a few picture cards: windows (`.wins`) for pages, screens (`.screens`) for games. The pictures are in `home/` (480 × 480, no words in them), cut from the `share.png` of those pages, from the first window of `koly` and from the cover of the book on Samuel. The others come straight from `scenes` and `games`. The groups under them (`.grp`) still list every page: a new page gets a door there, and a card only in place of another one.
