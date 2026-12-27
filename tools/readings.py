@@ -151,6 +151,12 @@ def pages(site):
     out = {}
     spans = {int(n): {f"{p[0]}-{p[1]}": p for p in rows} for n, rows in read("sections/list.json").items()}
     books = {b["id"]: b for b in site.se}
+    quiet = read("scenes/quiet.json")
+    known = {"chapters": {f"{b['id']}-{c[0]}" for b in site.ch for c in b["ch"]}, "sections": {f"{b['id']}-{s[0]}" for b in site.se for s in b["ch"] if len(s) < 6}}
+    for kind, names in known.items():
+        if set(quiet[kind]) - names:
+            sys.exit(f"scenes/quiet.json: no such {kind}: {sorted(set(quiet[kind]) - names)}")
+    scene = lambda kind, b, part: "quiet" if f"{b['id']}-{part}" in quiet[kind] else b["id"]   # noqa: E731
     for lang in ("uk", "en"):
         en = lang == "en"
         tags = lambda r: [(t[lang][0], f"/topics/{t['id']}/{'en/' if en else ''}") for t in site.topics.get(r, [])][:3]   # noqa: E731
@@ -165,7 +171,7 @@ def pages(site):
                 nav = (step(flat[i - 1]) if i else None, step(flat[i + 1]) if i + 1 < len(flat) else None)
                 parts = [(address("sections", b["id"], s[0], lang), s[2 if en else 1], s[4 if en else 3]) for s in books.get(b["id"], {"ch": []})["ch"] if len(s) < 6 and int(s[0].split("-")[0]) == n]
                 more = site.related(b["n"], (n, 1), (n, 999), lang)
-                out[f"chapters/{b['id']}-{n}/{'en/' if en else ''}index.html"] = page("chapters", lang, b, str(n), data[n][lang], label(b, c), nav, more, tags(f"{b['id']} {n}"), parts, b["id"], f"{b['en']} {n}:1")
+                out[f"chapters/{b['id']}-{n}/{'en/' if en else ''}index.html"] = page("chapters", lang, b, str(n), data[n][lang], label(b, c), nav, more, tags(f"{b['id']} {n}"), parts, scene("chapters", b, n), f"{b['en']} {n}:1")
                 i += 1
         flat = [(b, s) for b in site.se for s in b["ch"]]
         label = lambda b, s: f"{b[lang]} {s[2 if en else 1]}"   # noqa: E731
@@ -178,7 +184,7 @@ def pages(site):
                 if len(s) < 6:
                     nav = (step(flat[i - 1]) if i else None, step(flat[i + 1]) if i + 1 < len(flat) else None)
                     c, v, c2, v2 = spans[b["n"]][s[0]][:4]
-                    out[f"sections/{b['id']}-{s[0]}/{'en/' if en else ''}index.html"] = page("sections", lang, b, s[0], data[s[0]][lang], label(b, s), nav, site.related(b["n"], (c, v), (c2, v2), lang), tags(f"{b['id']} {s[0]}"), [], b["id"], f"{b['en']} {s[0].replace('-', ':')}")
+                    out[f"sections/{b['id']}-{s[0]}/{'en/' if en else ''}index.html"] = page("sections", lang, b, s[0], data[s[0]][lang], label(b, s), nav, site.related(b["n"], (c, v), (c2, v2), lang), tags(f"{b['id']} {s[0]}"), [], scene("sections", b, s[0]), f"{b['en']} {s[0].replace('-', ':')}")
                 i += 1
     return out
 

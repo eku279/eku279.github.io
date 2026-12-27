@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" preserveAspectRatio="xMidYMax slice">
+<!-- For the darkest readings (scenes/quiet.json): bare hills before dawn, mist, a thin line of light. Nothing else. -->
+<style>
+@media (prefers-reduced-motion:no-preference){
+.m1{animation:mi 6s ease-in-out infinite alternate}
+.m2{animation:mi 6s ease-in-out -3s infinite alternate}
+.m3{animation:mi 6s ease-in-out -4.5s infinite alternate}
+.li{animation:li 6s ease-in-out infinite alternate}
+}
+@keyframes mi{from{transform:translateX(-46px)}to{transform:translateX(46px)}}
+@keyframes li{from{opacity:.75}to{opacity:1}}
+</style>
+<defs><linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b2a1b"/><stop offset=".3" stop-color="#163430"/><stop offset=".62" stop-color="#3f5a5c"/></linearGradient><radialGradient id="g"><stop offset="0" stop-color="#b9b8a2" stop-opacity=".6"/><stop offset="1" stop-color="#b9b8a2" stop-opacity="0"/></radialGradient><radialGradient id="m"><stop offset="0" stop-color="#b4c4c2" stop-opacity=".62"/><stop offset="1" stop-color="#b4c4c2" stop-opacity="0"/></radialGradient></defs>
+<path fill="url(#s)" d="M0 0h900v300H0z"/><ellipse class="li" cx="560" cy="172" rx="430" ry="52" fill="url(#g)"/>
+<path fill="#2f4a4c" d="M0 178C110 160 210 158 320 168S540 178 640 162S820 152 900 164V300H0z"/>
+<g class="m1"><ellipse cx="260" cy="196" rx="330" ry="17" fill="url(#m)"/><ellipse cx="740" cy="190" rx="260" ry="14" fill="url(#m)"/></g>
+<path fill="#233c3c" d="M0 206C140 188 260 196 380 206S640 214 760 198S870 194 900 196V300H0z"/>
+<g class="m2"><ellipse cx="520" cy="226" rx="360" ry="17" fill="url(#m)"/><ellipse cx="90" cy="222" rx="230" ry="13" fill="url(#m)"/></g>
+<path fill="#182e2b" d="M0 236C120 226 260 238 420 240S720 224 900 234V300H0z"/>
+<g class="m3" opacity=".6"><ellipse cx="330" cy="256" rx="320" ry="13" fill="url(#m)"/><ellipse cx="800" cy="254" rx="240" ry="12" fill="url(#m)"/></g>
+<path fill="#0f211d" d="M0 268C180 256 380 270 560 268S800 258 900 264V300H0z"/>
+</svg>

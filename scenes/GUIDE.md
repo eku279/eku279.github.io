@@ -2,6 +2,8 @@
 
 One small animated picture for each book of the Bible, shown under the title on `/chapters/` and `/sections/`. `scenes/<book id>.svg` is loaded by itself: a missing file only means the still picture stays. `all.svg` belongs to the list of books. Models to copy: `ruth.svg` (landscape), `all.svg` (object).
 
+`quiet.svg` stands on the darkest readings (killing, rape, the death of children, despair, the cross) in place of the picture of the book: bare hills before dawn, mist, a thin line of light. Which readings: `quiet.json`; after a change run `python3 tools/readings.py`.
+
 ## Rules
 1. God is never pictured: not the Father, Christ or the Spirit, no angel, throne, hand, halo, dove or beam from heaven that stands for Him. People only tiny, far off and without a face, and only if the idea needs them. A cross is empty.
 2. The place, plants, buildings and tools are true to the passage and its time. Read the passage (Berean Standard Bible, `interpreter/bible/en-*.json`) before drawing. Nothing on screen that the passage contradicts.

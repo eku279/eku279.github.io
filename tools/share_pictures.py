@@ -24,5 +24,6 @@ with sync_playwright() as p:
     for bk in json.loads((R/'chapters/data/index.json').read_text()):
         svg=(R/f"scenes/{bk['id']}.svg").read_text()
         for l in ('uk','en'): shot(svg,bk['titleUk' if l=='uk' else 'titleEn'],S[l],O/f"{bk['id']}-{l}.jpg")
+    for l in ('uk','en'): shot((R/'scenes/quiet.svg').read_text(),'Біблія' if l=='uk' else 'The Bible',S[l],O/f'quiet-{l}.jpg')   # readings in scenes/quiet.json
     all_=re.search(r"all:`(.*?)`,",(R/'chapters/index.html').read_text(),re.S)[1]
     shot(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" preserveAspectRatio="xMidYMax slice">'+re.sub(r"\$\{G\('g0','(#\w+)','(#\w+)'\)\}",r'<linearGradient id="g0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="\1"/><stop offset="1" stop-color="\2"/></linearGradient>',all_)+'</svg>','Знайти за темою','Find by topic',R/'topics/share.png')

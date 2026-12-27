@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 R=pathlib.Path(__file__).resolve().parent.parent;a=sys.argv[1:];out=pathlib.Path('/tmp/sheets')
 if '--out' in a:i=a.index('--out');out=pathlib.Path(a[i+1]);del a[i:i+2]
 out.mkdir(parents=True,exist_ok=True)
-books=['all']+[b['id'] for b in json.loads((R/'chapters/data/index.json').read_text())]
+books=['all','quiet']+[b['id'] for b in json.loads((R/'chapters/data/index.json').read_text())]
 ids=a or [f.stem for f in sorted((R/'scenes').glob('*.svg'))];bad=0;LOOP=12
 def rule(i,s):
     e=[]
