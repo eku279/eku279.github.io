@@ -36,7 +36,7 @@ const TOP = { River: 'torrent', Desert: 'duststorm', Wood: 'thicket', Sky: 'dive
 
 /* id, name, name when young, ground, strength/force/guard/speed, level it grows up, how easily it trusts you, first trick, second trick, other ground, verse, note */
 const KINDS = [
-  ['sheep', 'sheep', 'lamb', 'Field', [62, 52, 58, 50], 12, 190, 'huddle', 'charge', 'Wood', 'Genesis 4:4', 'Abel kept sheep and brought the best of his flock to the Lord. Many years later John pointed to Jesus and called Him the Lamb of God (John 1:29).'],
+  ['sheep', 'sheep', 'lamb', 'Field', [62, 52, 58, 50], 12, 190, 'huddle', 'charge', 'Wood', 'Genesis 4:4', 'Abel kept sheep and brought the best of his flock to the Lord. Long after, John called Jesus the Lamb of God (John 1:29).'],
   ['dove', 'dove', 0, 'Sky', [50, 46, 46, 78], 0, 200, 'lull', 'graze', 'Field', 'Genesis 8:11', 'She will come back to Noah in the evening with a fresh olive leaf.'],
   ['sparrow', 'sparrow', 0, 'Sky', [42, 50, 40, 74], 0, 230, 'stare', 'pounce', 'Wood', 'Matthew 10:29', 'Two are sold for a penny, Jesus said, yet not one falls to the ground apart from the Father.'],
   ['donkey', 'donkey', 'foal', 'Field', [70, 60, 60, 46], 13, 170, 'stamp', 'charge', 'Mountain', 'Zechariah 9:9', 'Zechariah saw the King coming, humble, and riding on a donkey.'],
@@ -51,12 +51,12 @@ const KINDS = [
   ['frog', 'frog', 0, 'River', [52, 50, 50, 66], 0, 200, 'lull', 'pounce', 'Wood', 'Exodus 8:3', 'Frogs will fill Pharaoh\'s palace, his bed and his ovens.'],
   ['stork', 'stork', 0, 'River', [64, 60, 54, 74], 0, 130, 'stare', 'dive', 'Sky', 'Jeremiah 8:7', 'The stork knows her seasons, Jeremiah says. God\'s people did not know what He requires.'],
   ['camel', 'camel', 'camel calf', 'Desert', [86, 64, 72, 50], 20, 110, 'graze', 'stampede', 'Field', 'Genesis 24:10-19', 'Rebekah will draw water for ten thirsty camels, and so the servant finds a wife for Isaac.'],
-  ['ostrich', 'ostrich', 0, 'Desert', [66, 64, 52, 92], 0, 110, 'stamp', 'charge', 'Field', 'Job 39:14-18', 'She forgets her eggs in the sand, but she laughs at the horse and its rider.'],
+  ['ostrich', 'ostrich', 0, 'Desert', [66, 64, 52, 92], 0, 110, 'stamp', 'charge', 'Field', 'Job 39:14-18', 'She leaves her eggs on the ground and forgets that a foot may crush them. Yet she laughs at the horse and its rider.'],
   ['lion', 'lion', 'lion cub', 'Desert', [76, 84, 62, 68], 18, 70, 'roar', 'pounce', 'Field', 'Daniel 6:22', 'God will send His angel and shut the mouths of the lions, and Daniel will not be hurt.'],
   ['lizard', 'lizard', 0, 'Desert', [46, 54, 48, 80], 0, 200, 'stare', 'pounce', 'Mountain', 'Proverbs 30:28', 'You can catch it in your hands, yet it lives in the palaces of kings.'],
   ['goat', 'mountain goat', 'kid', 'Mountain', [66, 68, 62, 64], 20, 130, 'stamp', 'charge', 'Field', 'Psalm 104:18', 'The high mountains are for the wild goats.'],
   ['badger', 'rock badger', 0, 'Mountain', [60, 48, 76, 50], 0, 180, 'huddle', 'pounce', 'Desert', 'Proverbs 30:26', 'A creature of little power that makes its home in the rocks, and is wise to do it.'],
-  ['leopard', 'leopard', 0, 'Mountain', [70, 80, 56, 90], 0, 70, 'roar', 'pounce', 'Wood', 'Jeremiah 13:23', 'It cannot change its spots. No more can we change our own hearts, Jeremiah says.'],
+  ['leopard', 'leopard', 0, 'Mountain', [70, 80, 56, 90], 0, 70, 'roar', 'pounce', 'Wood', 'Jeremiah 13:23', 'It cannot change its spots. No more can people who are used to evil start doing good, Jeremiah says.'],
   ['wolf', 'wolf', 'wolf pup', 'Mountain', [68, 74, 58, 74], 20, 90, 'howl', 'pounce', 'Wood', 'Isaiah 11:6', 'One day the wolf will live with the lamb. You will only meet it at night.'],
   ['eagle', 'eagle', 'eaglet', 'Sky', [66, 76, 58, 82], 18, 80, 'stare', 'pounce', 'Mountain', 'Isaiah 40:31', 'Those who wait on the Lord will mount up with wings like eagles.'],
   ['behemoth', 'behemoth', 0, 'River', [118, 96, 92, 40], 0, 45, 'roar', 'charge', 'Field', 'Job 40:15-21', 'God Himself points Job to it: it eats grass like an ox and lies hidden among the reeds.']

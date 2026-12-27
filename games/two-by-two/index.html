@@ -2,17 +2,20 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Two by Two</title>
-<meta name="claude:search" content="A playable retro monster-collecting style role-playing game with a Bible theme, in handheld-era pixel art. The player is one of Noah's family, walks through six lands, meets animals in tall grass, wins their trust in turn-based contests, and collects a male and female of 24 kinds while finding five parts for the ark. Day and night follow the real clock. On-screen buttons or keyboard.">
-<meta name="description" content="A free pixel adventure: you are one of Noah’s household. Meet the animals, bring them home in pairs, and find what the ark still needs. · Безкоштовна піксельна пригода англійською про Ноя, тварин і ковчег.">
+<meta name="claude:search" content="A playable retro monster-collecting style role-playing game with a Bible theme, in handheld-era pixel art. The player is one of Noah's family, walks through six lands, meets animals in tall grass, wins their trust in turn-based contests, and collects a male and female of 24 kinds while finding five parts for the ark. Day and night follow the real clock. On-screen buttons or keyboard. In Ukrainian and English.">
+<meta name="description" content="A free pixel adventure: you are one of Noah’s household. Meet the animals, bring them home in pairs, and find what the ark still needs. · Безкоштовна піксельна пригода українською й англійською про Ноя, тварин і ковчег.">
 <link rel="canonical" href="https://eku279.github.io/games/two-by-two/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://eku279.github.io/games/two-by-two/"><meta property="og:title" content="Two by Two"><meta property="og:description" content="A free pixel adventure: you are one of Noah’s household. Meet the animals, bring them home in pairs, and find what the ark still needs."><meta property="og:image" content="https://eku279.github.io/games/two-by-two/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c2150'/%3E%3Cpath d='M3 16h26l-4 11H7z' fill='%236e4a34'/%3E%3Cpath d='M8 10h16v6H8z' fill='%23a87048'/%3E%3Cpath d='M6 10l4-4h12l4 4z' fill='%23a8623a'/%3E%3Cpath d='M14 18h4v7h-4z' fill='%23ffe6a0'/%3E%3C/svg%3E">
 <style>
 /* A handheld made of gopher wood and pitch. One look in both themes. */
-@font-face{font-family:'Jersey 10';src:url(jersey10.woff2) format('woff2');font-display:block}
+@font-face{font-family:'Jersey 10';src:url(jersey10.woff2) format('woff2');font-weight:100 900;font-display:block}
+@font-face{font-family:Handjet;src:url(handjet-lat.woff2) format('woff2');font-weight:100 900;font-display:block}
+@font-face{font-family:Handjet;src:url(handjet-cyr.woff2) format('woff2');font-weight:100 900;font-display:block;unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 :root{color-scheme:dark;--pitch:#241a2e;--wood:#b9763f;--wood2:#a5652f;--seam:#5b3220;--light:#e8c88c;--leaf:#5f8f34;--fig:#8a3a78}
+:lang(uk) body{font-family:Handjet,"Trebuchet MS",sans-serif}
 *{box-sizing:border-box}html,body{height:100%;margin:0}
-body{background:var(--wood2);font:400 19px/1.2 "Jersey 10","Trebuchet MS",sans-serif;color:#fdf4dc;overflow:hidden;-webkit-text-size-adjust:100%}
+body{background:var(--wood2);font:600 19px/1.2 "Jersey 10",Handjet,"Trebuchet MS",sans-serif;color:#fdf4dc;overflow:hidden;-webkit-text-size-adjust:100%}
 #game{height:100%;height:100dvh;display:flex;flex-direction:column;align-items:center;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none;
 padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));
 background:radial-gradient(3px 3px at 14px 14px,var(--pitch) 60%,#0000),repeating-linear-gradient(#0000 0 82px,var(--seam) 82px 85px,#d89a5e 85px 86px),repeating-linear-gradient(92deg,#ffffff0a 0 3px,#0000 3px 11px,#0000000d 11px 13px,#0000 13px 29px),var(--wood);background-size:100% 86px,auto,auto,auto}
@@ -40,11 +43,11 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:none}
 <div id="hold">
 <div id="pad" role="group" aria-label="Direction pad. The arrow keys work too."><i></i><i></i><i></i><b></b><b></b><b></b><b></b></div>
 <div id="ab"><button type="button" class="b" data-k="b" aria-label="B: back, or run">B</button><button type="button" class="a" data-k="a" aria-label="A: talk, choose">A</button></div>
-<div id="row"><button type="button" data-k="menu">Menu</button><button type="button" id="mute" aria-pressed="true">Sound on</button><a id="all" href="/games/" hidden>All games</a></div>
+<div id="row"><button type="button" id="menu" data-k="menu">Menu</button><button type="button" id="mute" aria-pressed="true">Sound on</button><a id="all" href="/games/" hidden>All games</a></div>
 </div>
 <p id="keys">Keyboard: arrows to walk, Z for A, X for B, M for the menu</p>
 </main>
 <div id="live" role="status" aria-live="polite"></div>
 <script>if(/\.github\.io$/.test(location.hostname))document.getElementById("all").hidden=false</script>
-<script src="art.js"></script><script src="data.js"></script><script src="map.js"></script><script src="sound.js"></script><script src="ui.js"></script><script src="battle.js"></script><script src="game.js"></script>
+<script src="art.js"></script><script src="data.js"></script><script src="words.js"></script><script src="map.js"></script><script src="sound.js"></script><script src="ui.js"></script><script src="battle.js"></script><script src="game.js"></script>
 </body></html>

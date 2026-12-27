@@ -9,10 +9,10 @@ const tween = (ms, f) => new Promise(r => tweens.push({ t: 0, ms, f, r }));
 async function run(f) { if (busy) return; busy++; try { return await f(); } catch (e) { console.error(e); } finally { busy--; } }
 
 function R(x, y, w, h, c) { cx.fillStyle = c; cx.fillRect(x, y, w, h); }
-const fontOf = s => `${s * 1.3}px "Jersey 10", "Trebuchet MS", sans-serif`;
-function T(s, x, y, c = INK, size = 10, al = 'left') { cx.font = fontOf(size); cx.textAlign = al; cx.textBaseline = 'alphabetic'; cx.fillStyle = c; cx.fillText(s, x, y + size * .78); }
-const wide = (s, size = 10) => { cx.font = fontOf(size); return cx.measureText(s).width; };
-function wrap(s, w, size = 10) { const out = []; for (const para of s.split('\n')) { let l = ''; for (const word of para.split(' ')) { const n = l ? l + ' ' + word : word; if (wide(n, size) > w && l) { out.push(l); l = word; } else l = n; } out.push(l); } return out; }
+const fontOf = s => `600 ${s * 1.3}px ${lang === 'uk' ? '' : '"Jersey 10", '}Handjet, "Trebuchet MS", sans-serif`;
+function T(s, x, y, c = INK, size = 10, al = 'left') { cx.font = fontOf(size); cx.textAlign = al; cx.textBaseline = 'alphabetic'; cx.fillStyle = c; cx.fillText(_(s), x, y + size * .78); }
+const wide = (s, size = 10) => { cx.font = fontOf(size); return cx.measureText(_(s)).width; };
+function wrap(s, w, size = 10) { const out = []; for (const para of _(s).split('\n')) { let l = ''; for (const word of para.split(' ')) { const n = l ? l + ' ' + word : word; if (wide(n, size) > w && l) { out.push(l); l = word; } else l = n; } out.push(l); } return out; }
 function box(x, y, w, h, c = PAPER) { R(x + 1, y, w - 2, h, INK); R(x, y + 1, w, h - 2, INK); R(x + 1, y + 1, w - 2, h - 2, WOODC); R(x + 2, y + 2, w - 4, h - 4, c); R(x + 2, y + 2, 1, 1, WOODC); R(x + w - 3, y + 2, 1, 1, WOODC); R(x + 2, y + h - 3, 1, 1, WOODC); R(x + w - 3, y + h - 3, 1, 1, WOODC); }
 /* male and female marks, 5 x 7 */
 const MARK = { m: ['..###', '...##', '..#.#', '.##..', '#..#.', '#..#.', '.##..'], f: ['.###.', '#...#', '#...#', '.###.', '..#..', '.###.', '..#..'] };
@@ -22,7 +22,7 @@ function bar(x, y, w, f, c) { R(x, y, w, 4, INK); R(x + 1, y + 1, w - 2, 2, '#e0
 function open(o) { return new Promise(r => { o.done = v => { const i = ui.indexOf(o); if (i >= 0) ui.splice(i, 1); r(v); }; ui.push(o); }); }
 /* Talk. hold: stays on screen and gives back a function that closes it. auto: moves on by itself. */
 function say(text, { name, hold, auto, y = 100, dark: night } = {}) {
-  const lines = wrap(text, 136), pages = []; while (lines.length) pages.push(lines.splice(0, 3));
+  text = _(text); if (name) name = _(name); const lines = wrap(text, 136), pages = []; while (lines.length) pages.push(lines.splice(0, 3));
   el('live').textContent = (name ? name + ': ' : '') + text;
   let p = 0, n = 0, rest = 0, typed = false; const len = () => pages[p].join('').length;
   return new Promise(res => {
