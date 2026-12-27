@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="uk" translate="no"><head><meta charset="utf-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Після заняття</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="Фільм, читання й урок після заняття клубу. The film, the reading and the lesson after each club meeting.">
@@ -52,6 +52,8 @@ const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&
 const ref = (r, l) => { const [b, v] = r.split(' '); return (BOOK[b] || [b, b, b])[AT[l]] + (l === 'zh' ? '' : ' ') + v.replace('-', '–'); };
 const kyiv = () => new Date().toLocaleString('sv-SE', { timeZone: 'Europe/Kyiv' }).replace(' ', 'T').slice(0, 16);
 const day = (w, l) => new Date(w.from.slice(0, 10) + 'T12:00').toLocaleDateString(T[l].loc, { day: 'numeric', month: 'long' });
+const reads = w => w.read.map(r => { const s = TITLES[r], uk = lang === 'uk'; return `<li><a href="/sections/${r}/${uk ? '' : 'en/'}"><small>${s ? s[uk ? 0 : 1] : ref(w.ref, lang)}</small>${s ? esc(s[uk ? 2 : 3]) : ''}</a></li>`; }).join('');
+let now_;   // the meeting on the screen
 function draw() {
   const t = T[lang], i = AT[lang], c = D.clubs[club];
   R.lang = lang === 'zh' ? 'zh-Hans' : lang; document.title = t.title;
@@ -66,9 +68,10 @@ function draw() {
   const ask = `<section class="row"><h2>${t.ask}</h2><p>${t.askp}</p><a class="btn" href="https://ig.me/m/edi2730" target="_blank" rel="noopener">${t.msg}</a></section>`;
   if (!w) { $('h1').textContent = t.title; $('lead').textContent = all[0] ? t.soon(day(all[0], lang)) : t.none; $('main').innerHTML = ask; return; }
   $('h1').textContent = ref(w.ref, lang); $('lead').textContent = t.lead(day(w, lang), w.film);
-  const tail = lang === 'uk' ? '' : 'en/', older = open.filter(x => x !== w).reverse();
+  now_ = w;
+  const older = open.filter(x => x !== w).reverse();
   $('main').innerHTML = (w.film ? `<div><div class="film"><button type="button" id="play"><svg viewBox="0 0 78 78" aria-hidden="true"><circle cx="39" cy="39" r="39" fill="#ffc94d"/><path d="M31 23l26 16-26 16z" fill="#142323"/></svg>${t.play}</button></div><p style="margin-top:9px">${club === 'chinese' ? t.zh : t.en}${lang === 'zh' ? '。' : '. '}<a href="https://youtu.be/${w.film}" target="_blank" rel="noopener">${t.yt}</a></p></div>` : '')
-    + `<section class="row"><h2>${t.read}</h2><p>${t.readp}</p><ul>${w.read.map(r => { const s = TITLES[r]; return `<li><a href="/sections/${r}/${tail}"><small>${s ? s[lang === 'uk' ? 0 : 1] : ref(w.ref, lang)}</small>${s ? esc(s[lang === 'uk' ? 2 : 3]) : ''}</a></li>`; }).join('')}</ul></section>`
+    + `<section class="row"><h2>${t.read}</h2><p>${t.readp}</p><ul id="reads">${reads(w)}</ul></section>`
     + (w.lesson ? `<section class="row"><h2>${t.learn}</h2><p>${t.learnp}</p><ul><li><a href="/english/${w.lesson[0]}.html"><small>${w.lesson[0].slice(0, 2).toUpperCase()}</small>${esc(w.lesson[1])}</a></li></ul></section>` : '')
     + ask + (older.length ? `<details><summary>${t.old} (${older.length})</summary><ul>${older.map(x => `<li><a href="#${club}" data-w="${x.from}">${ref(x.ref, lang)}, ${day(x, lang)}</a></li>`).join('')}</ul></details>` : '');
   const p = $('play'); if (p) p.onclick = () => { p.parentElement.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${w.film}?autoplay=1&rel=0${club === 'chinese' ? '&cc_load_policy=1&cc_lang_pref=en' : ''}" title="${t.play}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`; };
@@ -80,7 +83,7 @@ $('main').onclick = e => { const a = e.target.closest('[data-w]'); if (a) { e.pr
 addEventListener('hashchange', open_);
 fetch('weeks.json', { cache: 'no-cache' }).then(r => r.json()).then(d => {
   D = d; open_();
-  fetch('/sections/data/index.json').then(r => r.json()).then(bs => { for (const b of bs) for (const s of b.ch) TITLES[b.id + '-' + s[0]] = s.slice(1, 5); if (!document.querySelector('iframe')) draw(); }).catch(() => {});
+  fetch('/sections/data/index.json').then(r => r.json()).then(bs => { for (const b of bs) for (const s of b.ch) TITLES[b.id + '-' + s[0]] = s.slice(1, 5); if (now_ && $('reads')) $('reads').innerHTML = reads(now_); }).catch(() => {});
 }).catch(() => { $('h1').textContent = 'Після заняття'; $('lead').textContent = 'Сторінка не завантажилася. Онови її, будь ласка. Please reload the page.'; });
 </script>
 <script src="/report.js" defer></script><script src="/next.js" data-page="club" defer></script>
