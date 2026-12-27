@@ -1,4 +1,4 @@
-/* Music from Suno: a small button in the header; a tap opens Suno's own player on the page.
+/* Music from Suno: a small button in the header; a tap opens Suno's own player on the page and starts the tune (?autoplay=true; where a browser blocks that, the player waits for a tap on Play).
    next.js loads this on the pages in TUNED; silly/index.html loads it itself: <script src="/music.js" data-page="silly" defer></script>
    The music is not stored here: the player streams it from suno.com. Nothing is asked from Suno before the tap, because several of these pages promise that nothing is sent.
    To change a tune: put the last part of its address (suno.com/song/…) into TUNES. A tune doesn't have to be published on Suno, but one that is deleted there falls silent here.
@@ -15,8 +15,8 @@ const TUNES = {
 };
 TUNES.today = TUNES.chapters = TUNES.sections = TUNES.reading;
 const T = {
-  uk: ['Музика', 'Відкриється плеєр Suno. Сервіс отримає дані про відвідування і може зберегти файли cookie.', 'Прибрати музику', 'Музику створено за допомогою ШІ Suno.', 'Музичний плеєр Suno'],
-  en: ['Music', 'Opens a player from Suno. Suno will see your visit and may store cookies.', 'Remove the music', 'The music was made with Suno’s AI.', 'Suno music player'],
+  uk: ['Музика', 'Музика зазвучить у плеєрі Suno. Сервіс отримає дані про відвідування і може зберегти файли cookie.', 'Прибрати музику', 'Музику створено за допомогою ШІ Suno.', 'Музичний плеєр Suno'],
+  en: ['Music', 'Plays in Suno’s player. Suno will see your visit and may store cookies.', 'Remove the music', 'The music was made with Suno’s AI.', 'Suno music player'],
 };
 const [song, place] = TUNES[document.currentScript.dataset.page] || [], spot = song && document.querySelector(place), R = document.documentElement;
 if (spot) {
@@ -37,7 +37,7 @@ if (spot) {
   btn.onclick = () => {
     if (player) { player.remove(); player = null; }
     else {
-      player = Object.assign(document.createElement('iframe'), { referrerPolicy: 'no-referrer', allow: 'autoplay; encrypted-media', src: 'https://suno.com/embed/' + song });
+      player = Object.assign(document.createElement('iframe'), { referrerPolicy: 'no-referrer', allow: 'autoplay; encrypted-media', src: `https://suno.com/embed/${song}?autoplay=true` });
       box.append(player);   // after the button, so that the next Tab goes into it
     }
     draw();
