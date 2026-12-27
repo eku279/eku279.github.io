@@ -95,6 +95,15 @@ After every change GitHub also runs the tests of `dokazy` and `dopomoha` (`.gith
 - The hymn tunes in `games/bible` are in the public domain: "Der Herr ist mein getreuer Hirt" (`fold`), "A Mighty Fortress" (`stand`), "O Lamm Gottes, unschuldig" (`gaza`), "Praise to the Lord, the Almighty" (`body`) and the Genevan Psalm 42 (`come`), all in Bach's settings. `tools/music` arranges and plays them with free instruments (MuseScore_General, MIT). If a tune is rendered again, copy its new loop times into `TUNE` in `games/bible/engine.js`. The loop times of the word games are in `LOOP` in `games/play.js`.
 - The `share.png` files (1200 × 630) are the pictures people see when someone shares a link.
 
+## Looks from the Style Library
+
+Some pages take their look from Edison's Style Library (a public copy is in `styles`). Keep to it when you change them.
+
+- **The Bible's own words** stand in one typeface, Literata, on paper with red verse numbers: on every reading, on `today`, and in the verses of `games/paul`, `promise`, `timeline` and `catechism`. Our own words never use it for running text, so that a reader can see at once what is Scripture and what isn't. The font is on the site itself (`chapters/fonts`, 50 KB, OFL). The styles are in `chapters/read.css` (Rubric & Margin); `today/index.html` has a copy, and `games/shelf.css` loads the same font.
+- **`topics`** is set as a contents page (`.toc` in `chapters/read.css`). `tools/topics.py` counts the number beside each topic: what it lists to read, learn, ask and use, without the catechism numbers, the words and the video link.
+- **`glossary`**: each opened word is a dictionary entry (Lexicon Entry), and the name of the topic stays at the top of the screen.
+- **Four game menus** open on a picture drawn by the page itself: a sea chart (`paul`; real coast, no depth numbers, because we have no source for them), two arches with matching passages (`promise`; Canon Tables), a picture scroll (`timeline`; pictures from `scenes`) and a library card with question 1 (`catechism`; Catalogue Card).
+
 ## An address for every reading and topic
 
 `tools/readings.py` writes a page for each chapter and passage in both languages (5,654 in all), and `tools/topics.py` one for each topic, so that Google can list them and a shared link shows its own title and picture. The look of all of them is in `chapters/read.css` and `chapters/read.js`; the share pictures are in `scenes/share` (`tools/share_pictures.py`).

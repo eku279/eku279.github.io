@@ -30,7 +30,8 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
  background:linear-gradient(90deg,var(--lit) 0 5px,transparent 5px calc(100% - 5px),var(--shade) calc(100% - 5px))}
 header{grid-area:head;width:100%;max-width:620px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px}
 h1{margin:0;font:400 clamp(20px,6cqw,30px)/1 "Dela Gothic One",Rubik,sans-serif;background:var(--red);color:#fff6e0;padding:9px 14px 10px;border-radius:5px;box-shadow:0 3px 0 var(--deep)}
-h1 b{font-weight:400;color:#ffe169}
+h1 b{font-weight:400;color:#ffe169;white-space:nowrap}.twin{flex:none}
+@container (max-width:460px){header{gap:8px}h1{font-size:17px;line-height:1.1;padding:7px 10px 8px}.grip{display:none}}
 .grip{flex:1;height:26px;background:repeating-linear-gradient(90deg,var(--shade) 0 4px,var(--lit) 4px 6px,var(--plastic) 6px 12px);border-radius:3px}
 #mute{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
 #mute svg{width:22px;height:22px;fill:none;stroke:#ffe169;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}

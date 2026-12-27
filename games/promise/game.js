@@ -10,7 +10,9 @@ const W = { pick: ['Choose a part', 'Обери частину'], ask: ['Where d
 const quote = v => { const t = tr(v.q).replace(/[,;:]$/, ''); return el('blockquote', {}, Shelf.uk ? `«${t}»` : t.includes('“') ? t : `“${t}”`, el('cite', { textContent: tr(v.r) })); };
 const link = v => el('a', { href: `${ROOT}chapters/#${v.h}`, textContent: `${tr(W.read)}: ${tr(v.r).replace(/\d+:\d+$/, v.h.match(/\d+$/)[0])}` });
 let s = null;
-const menu = () => { s = null; screen(el('h2', { textContent: tr(W.pick) }), el('div', { className: 'pick' }, ...PARTS.map((p, i) => el('button', { type: 'button', onclick: () => start(i) }, el('b', { textContent: tr(p.t) }), el('span', { textContent: tr(p.l) }))))); };
+/* The menu opens on two arches (Canon Tables in the Style Library), as old Gospel books set matching passages side by side: the first pair of each part. */
+const canon = () => { const first = PARTS.map(p => p.pairs[0]), side = (head, k) => el('ol', {}, el('li', { textContent: tr(head) }), ...first.map(x => el('li', { textContent: tr(x[k].r) }))); return el('div', { className: 'menu-art canon' }, side(['Promised', 'Обіцяно'], 'p'), el('div', { ariaHidden: 'true' }, ...first.map(() => el('i'))), side(['Fulfilled', 'Сповнено'], 'n')); };
+const menu = () => { s = null; screen(canon(), el('h2', { textContent: tr(W.pick) }), el('div', { className: 'pick' }, ...PARTS.map((p, i) => el('button', { type: 'button', onclick: () => start(i) }, el('b', { textContent: tr(p.t) }), el('span', { textContent: tr(p.l) }))))); };
 function start(i) { const all = PARTS[i].pairs, set = shuffle(all).slice(0, 4).sort((a, b) => all.indexOf(a) - all.indexOf(b)); s = { i, set, mix: shuffle(set), at: 0, open: false }; draw(); }
 const joined = x => el('div', { className: 'pair' }, el('div', { className: 'old' }, el('p', { className: 'who', textContent: tr(x.w) }), quote(x.p)), el('i', { className: 'thread', ariaHidden: 'true' }), el('div', { className: 'new' }, el('p', { className: 'who', textContent: tr(x.f) }), quote(x.n)));
 function draw() {

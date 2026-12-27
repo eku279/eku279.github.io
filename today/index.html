@@ -45,7 +45,13 @@ section{padding-block:clamp(28px,6vw,52px)}
 <svg class="art" id="art" viewBox="0 0 900 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
 </header>
 <style>
-.vs p{font-size:clamp(20px,5vw,24px);line-height:1.5}.vs p+p{margin-top:10px}.vs sup{font-size:14px;color:var(--soft);margin-inline-end:6px;line-height:0}
+/* The Bible's own words: the same look as in chapters/read.css */
+@font-face{font-family:Scripture;src:url(/chapters/fonts/literata.woff2) format('woff2');font-weight:400 700;font-display:swap;size-adjust:104%}
+.vs{background:light-dark(#f7f1e4,#1b1a14);color:light-dark(#1b1915,#f2ebdc)}
+.vs .in::before{content:"";display:block;height:7px;border:solid light-dark(#a8231b,#d9705c);border-width:3px 0 1px;margin-bottom:22px}
+.vs .in>p:not(.ref){font-family:Scripture,Georgia,"Times New Roman",serif;font-size:clamp(21px,5.3vw,26px);line-height:1.52}.vs sup{font:600 14px/0 Geologica,system-ui,sans-serif;color:light-dark(#a8231b,#f0917d);margin-inline-end:6px}
+.vs .ref{color:light-dark(#5b544a,#b9afa0)}
+.vs p+p{margin-top:10px}
 .vs .ref{font-size:15px!important;margin-top:16px!important}.vs h2,.pts h2{margin-bottom:20px}
 .main{background:var(--gold);color:#13281b}.main .in,.pray .in{display:grid;gap:12px}.main p{font-size:19px;line-height:1.5}
 .note{padding-bottom:0}.note .in{display:grid;gap:10px}.note p{font-size:19px}

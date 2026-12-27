@@ -27,10 +27,10 @@ SOS = {"uk": 'Якщо ти в небезпеці, дзвони <a href="tel:112
 T = {
     "uk": dict(name="Знайти за темою", lead="Вибери тему. Побачиш, що про неї прочитати в Біблії, а також уроки, запитання, слова й відео з усіх сторінок.", find="Що шукаєш?", ph="Наприклад: прощення", none="Такої теми ще немає. Спробуй інше слово або",
                bible="знайди за уривком Біблії", read="Прочитай у Біблії", learn="Уроки", ask="Чесні запитання", help="Допомога й матеріали", play="Ігри", teach="Чого навчає Біблія", cat="У катехизисах", w="Вестмінстерський", b="Баптистський",
-               words="Слова", videos="Відео", vid="Відео українською в Реформатській бібліотеці", near="Близькі теми", all="Усі теми"),
+               words="Слова", videos="Відео", vid="Відео українською в Реформатській бібліотеці", near="Близькі теми", all="Усі теми", count="Число праворуч показує, скільки матеріалів зібрано на цю тему."),
     "en": dict(name="Find by topic", lead="Pick a topic. You will see what to read on it in the Bible, and the lessons, questions, words and videos on it from every page.", find="What are you looking for?", ph="For example: forgiveness", none="That topic isn’t here yet. Try another word, or",
                bible="find by Bible passage", read="Read in the Bible", learn="Lessons", ask="Honest questions", help="Help and materials", play="Games", teach="What the Bible teaches", cat="In the catechisms", w="Westminster", b="Baptist",
-               words="Words", videos="Videos", vid="Videos and podcasts in the Reformed Library", near="Related topics", all="All topics"),
+               words="Words", videos="Videos", vid="Videos and podcasts in the Reformed Library", near="Related topics", all="All topics", count="The number on the right shows how many things there are to open on that topic."),
 }
 SECTION = {"lesson": "learn", "study": "learn", "counsel": "learn", "practice": "learn", "talk": "ask", "answer": "ask", "tulip": "ask", "start": "ask", "grief": "help", "game": "play"}
 LABEL = {"lesson": ("Рости у Христі", "Growing in Christ"), "study": ("Рости у Христі", "Growing in Christ"), "counsel": ("Одягнути нове", "Put on the new"), "practice": ("Як вивчати Біблію", "How to study the Bible"),
@@ -113,7 +113,7 @@ def pages():
     sect = {f"{b['id']} {s[0]}": (b, s) for b in read("sections/data/index.json") for s in b["ch"]}
     doc = {d["id"]: d for d in read("doctrines/doctrines.json")["doctrines"]}
     word = {w["id"]: w for w in read("glossary/glossary.json")["terms"]}
-    name, topic, out, where = names(), {t["id"]: t for t in src["topics"]}, {}, {}
+    name, topic, out, where, size = names(), {t["id"]: t for t in src["topics"]}, {}, {}, {}
     for t in src["topics"]:
         for u in [*t["see"], *(f"/doctrines/#{d}" for d in t["doctrines"])]:
             if "#" in u:
@@ -142,6 +142,7 @@ def pages():
                     continue
                 part[SECTION[kind]].append((u, LABEL[kind][i] if kind in LABEL else "", said(kind, u, (uk, eng)[i], en), ""))
             words, w, bq = dict.fromkeys(t["words"]), [], []
+            size[t["id"], lang] = sum(map(len, part.values())) + len(t["doctrines"])
             for d in t["doctrines"]:
                 part["teach"].append((f"/doctrines/#{d}", "", doc[d][lang]["title"], doc[d][lang]["summary"]))
                 words.update(dict.fromkeys(doc[d]["glossary"]))
@@ -175,20 +176,21 @@ def pages():
 </body></html>
 """
         groups = ""
-        for g, uk, eng in src["groups"]:
+        for num, (g, uk, eng) in zip(("I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"), src["groups"], strict=False):
             items = [t for t in src["topics"] if t["group"] == g]
-            groups += f'<section class="rows wide" data-g><div class="in"><h2>{(uk, eng)[i]}</h2><ul>' + "".join(
-                f'<li data-f="{esc(" ".join([*t["uk"], *t["en"], t["find"]]).lower())}"><a href="{go(t)}"><b>{esc(t[lang][0])}</b><small>{esc(t[lang][1])}</small></a></li>' for t in items) + "</ul></div></section>\n"
+            groups += f'<section class="rows wide" data-g><div class="in"><h2><i>{num}</i>{(uk, eng)[i]}</h2><ul>' + "".join(
+                f'<li data-f="{esc(" ".join([*t["uk"], *t["en"], t["find"]]).lower())}"><a href="{go(t)}"><b data-n="{size[t["id"], lang]}">{esc(t[lang][0])}</b><small>{esc(t[lang][1])}</small></a></li>' for t in items) + "</ul></div></section>\n"
         # A reader who comes from another page of the site in English gets the English list.
         hop = "" if en else "<script>try{const l=localStorage.getItem('site-lang');if(l&&l!=='uk'&&document.referrer.startsWith(location.origin)&&!document.referrer.includes('/topics/'))location.replace('/topics/en/')}catch{}</script>\n"
         out[f"topics/{tail}index.html"] = head(lang, "/topics/", x["name"], x["lead"], "/topics/share.png") + f"""{hop}</head><body>
 <!-- Written by tools/topics.py from topics/topics.json. Change the list there, not here. -->
 <header class="hero">
 {bar(lang, "/topics/", "/" if not en else "/#en", "Едісон Ву, Одеса" if not en else "Edison Wu, Odesa")}
-<div class="in head" style="padding-bottom:30px"><h1 id="title">{x['name']}</h1><p>{x['lead']}</p></div>
+<div class="in head"><h1 id="title">{x['name']}</h1><p>{x['lead']}</p></div>
+<img class="art" data-scene="all" alt="">
 </header>
-<main>
-<section class="choose" style="padding-block:22px"><div class="in"><label class="find">{x['find']}<input type="search" id="q" autocomplete="off" placeholder="{x['ph']}"></label><p id="none" role="status" style="margin-top:12px" hidden>{x['none']} <a href="/bible/">{x['bible']}</a>.</p></div></section>
+<main class="toc">
+<section class="choose" style="padding-block:22px"><div class="in"><label class="find">{x['find']}<input type="search" id="q" autocomplete="off" placeholder="{x['ph']}"></label><p id="none" role="status" style="margin-top:12px" hidden>{x['none']} <a href="/bible/">{x['bible']}</a>.</p><p class="count">{x['count']}</p></div></section>
 {groups}</main>
 <footer><div class="in">{''.join(f'<p>{y}</p>' for y in FOOT[lang])}</div></footer>
 <script>

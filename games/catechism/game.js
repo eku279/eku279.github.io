@@ -16,7 +16,9 @@ function cut(x) { const q = new Set(Q(x).split(/\s+/).map(stem)), w = A(x).split
 const fit = x => cut(x).length < 190;
 async function menu() { state = null; const part = (n, i) => el('button', { type: 'button', onclick: () => round(i) }, el('b', { textContent: tr(PARTS[i]) }));
   const row = el('div', { className: 'row' }, ...Object.keys(BOOKS).map(k => { const b = btn(BOOKS[k].t, () => { book = k; menu(); }); b.setAttribute('aria-pressed', k === book); return b; }));
-  screen(el('h2', { textContent: tr(W.which) }), row, el('h2', { textContent: tr(W.topics) }), el('div', { className: 'pick' }, ...PARTS.map(part))); load(book).catch(() => {}); }
+  /* The menu opens on the first question as a card from a library drawer (Catalogue Card in the Style Library). */
+  const card = el('div', { className: 'menu-art card', hidden: true }); load(book).then(([q]) => { card.replaceChildren(el('p', { className: 'no1' }, el('span', { textContent: `${tr(W.q)} 1` }), el('span', { textContent: BOOKS[book].t[0].match(/\d+$/)[0] })), el('p', { className: 'ask', textContent: Q(q) }), el('p', { className: 'ans', textContent: A(q) })); card.hidden = false; }).catch(() => {});
+  screen(card, el('h2', { textContent: tr(W.which) }), row, el('h2', { textContent: tr(W.topics) }), el('div', { className: 'pick' }, ...PARTS.map(part))); load(book).catch(() => {}); }
 async function round(i) { let all; try { all = await load(book); } catch { screen(el('p', { textContent: tr(W.fail) })); return; } const [a, z] = BOOKS[book].parts[i], here = all.filter(x => x.number >= a && x.number <= z).sort((p, q) => cut(p).length - cut(q).length), pool = here.slice(0, Math.max(7, here.filter(fit).length)); /* short answers, but never fewer than seven to draw from */
   state = { i, set: shuffle(pool).slice(0, 4).sort((p, q) => p.number - q.number), at: 0, right: [] }; state.mix = shuffle(state.set); draw(); }
 function draw() {

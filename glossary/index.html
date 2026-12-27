@@ -42,10 +42,17 @@ summary b{font:500 21px/1.25 var(--serif);overflow-wrap:anywhere}
 summary b:first-child{font-weight:700}
 summary i{font-style:normal;justify-self:end;color:var(--quiet)}
 summary i::before{content:"+"}details[open] summary i::before{content:"–"}
-.body{background:var(--soft);padding:16px 18px 18px;margin:0 0 14px;border-radius:8px}
-.three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.three p{margin:0}
-.also{color:var(--quiet);font-size:15.5px;margin-top:6px!important}
-.facts{margin:14px 0 0;font-size:16px}.facts p{margin:8px 0 0;max-width:80ch}
+/* The page of a dictionary (Lexicon Entry in the Style Library): a running head for each topic, a large headword, hairlines and one accent. */
+.run{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;gap:16px;margin:0;padding:30px 4px 9px;background:var(--bg);font:600 14px/1.3 Commissioner,"PingFang SC","Noto Sans SC",system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--link)}.run span{letter-spacing:0;color:var(--quiet)}
+details{scroll-margin-top:62px}
+details[open]{background:light-dark(#faf8f5,#10292e);border-top-color:var(--link)}details[open]+details,details[open]+.run+details{border-top-color:var(--link)}
+details[open] summary{padding-block:20px 12px}details[open] summary:hover{background:none}
+details[open] summary b:first-child{font-size:clamp(32px,8vw,46px);line-height:1.05;grid-column:1/4}details[open] summary b{font-size:21px;color:var(--quiet)}details[open] summary b:first-child{color:var(--ink)}details[open] summary i{grid-column:4;grid-row:1}
+.body{padding:0 4px 22px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:20px 28px;border-top:1px solid var(--line);padding-top:16px}.three p{margin:0;font:500 19px/1.42 var(--serif)}
+.three>div{display:grid;grid-template-columns:30px 1fr;gap:0 12px;align-content:start}.three>div::before{content:attr(data-k);grid-row:1/3;width:30px;height:30px;border-radius:50%;background:var(--link);color:var(--bg);display:grid;place-items:center;font:600 12px/1 Commissioner,"PingFang SC",system-ui,sans-serif}.three p{grid-column:2}
+.three .also{color:var(--quiet);font:400 15.5px/1.45 Commissioner,"PingFang SC","Noto Sans SC",system-ui,sans-serif;margin-top:6px}
+.facts{margin:16px 0 0;padding-top:6px;border-top:1px solid var(--line);font-size:16px}.facts p{margin:8px 0 0;max-width:80ch}
 .facts strong{font-weight:600}
 .fix{display:inline-flex;align-items:center;min-height:44px}
 mark{background:var(--mark);color:inherit;border-radius:3px}
@@ -53,7 +60,7 @@ footer{background:var(--soft);padding:32px 0 48px}footer h2{font:700 25px/1.2 va
 .foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:28px 40px}footer p{margin:8px 0 0}footer .more a{display:block;padding:6px 0}
 .dl a{display:inline-flex;align-items:center;min-height:44px;margin-right:18px}
 @media(max-width:700px){.find{grid-template-columns:1fr}
-summary{grid-template-columns:1fr 24px;gap:1px 12px}summary b{grid-column:1;font-size:19px}summary b:first-child{font-size:22px}summary i{grid-column:2;grid-row:1}
+summary{grid-template-columns:1fr 24px;gap:1px 12px}summary b{grid-column:1;font-size:19px}summary b:first-child{font-size:22px}summary i,details[open] summary i{grid-column:2;grid-row:1}details[open] summary b:first-child{grid-column:1;font-size:clamp(30px,9vw,38px)}.run{padding-top:24px}
 .three{grid-template-columns:1fr;gap:14px}}
 @media print{header .find,.lang,footer,.fix{display:none}}
 </style>
@@ -78,19 +85,19 @@ const a=(h,t)=>`<a href="${h}" target="_blank" rel="noopener">${t}</a>`;
 const L={
 uk:{title:'Церковний словник: українська, англійська, китайська',h1:'Церковний словник',lead:'400 слів українською, англійською та китайською для тих, хто перекладає проповіді або навчає Біблії. Натисніть на слово, щоб побачити пояснення.',
 draft:'Словник склав ШІ, а перевірив інший ШІ. Пастори й носії мови його ще не перевірили, тож звіряйте слова, перш ніж використовувати їх у церкві.',
-ph:'Шукайте будь-якою з трьох мов',all:'Усі теми',n:n=>`Слів: ${n}`,none:'Такого слова немає. Спробуйте коротшу форму, наприклад «прощ» замість «прощення».',also:'Також кажуть',verse:'Вірш',oh:'Огієнко',cuv:'和合本 (китайська Біблія)',note:'Порада перекладачеві (англійською)',ask:'Запитання до вас',fix:'Запропонувати виправлення в Instagram',
+ph:'Шукайте будь-якою з трьох мов',all:'Усі теми',n:n=>`Слів: ${n}`,none:'Такого слова немає. Спробуйте коротшу форму, наприклад «прощ» замість «прощення».',alt:'Також кажуть',verse:'Вірш',oh:'Огієнко',cuv:'和合本 (китайська Біблія)',note:'Порада перекладачеві (англійською)',ask:'Запитання до вас',fix:'Запропонувати виправлення в Instagram',
 fixh:'Знайшли помилку?',fixp:`Напишіть, як кажуть у вашій церкві: в Instagram ${a(IG,'@edi2730')}. Найбільше потрібна допомога пасторів, перекладачів і тих, хто говорить китайською.`,
 dlh:'Завантажити',dlp:'Увесь словник одним файлом. Його можна вільно використовувати, копіювати та змінювати (ліцензія MIT).',
 abh:'Про словник',abp:'Номери віршів подано за англійськими Бібліями; де в Огієнка вони інші, його номер стоїть у дужках. Пояснення написано з погляду реформатської протестантської віри, з хрещенням віруючих. Упорядник: Едісон Ву, Одеса.',also:'<a href="https://eku279.github.io/catechism/">Катехизиси українською</a> <a href="https://eku279.github.io/church/">ШІ-помічник для церкви</a> <a href="https://eku279.github.io/">Усі безкоштовні сторінки</a>'},
 en:{title:'Church glossary: English, Ukrainian, Chinese',h1:'Church glossary',lead:'400 words in English, Ukrainian and Chinese for people who interpret sermons or teach the Bible. Press a word to see what it means.',
 draft:'AI wrote it and a second AI reviewed it. No pastor or native speaker has checked it yet, so check a word before you use it in church.',
-ph:'Search in any of the three languages',all:'All topics',n:n=>n===1?'1 word':`${n} words`,none:'No word matches. Try a shorter form, such as “forgiv” for “forgiveness”.',also:'Also heard',verse:'Verse',oh:'Ohienko',cuv:'Chinese Union Version',note:'Note for interpreters',ask:'Question for Ukrainian readers',fix:'Suggest a correction on Instagram',
+ph:'Search in any of the three languages',all:'All topics',n:n=>n===1?'1 word':`${n} words`,none:'No word matches. Try a shorter form, such as “forgiv” for “forgiveness”.',alt:'Also heard',verse:'Verse',oh:'Ohienko',cuv:'Chinese Union Version',note:'Note for interpreters',ask:'Question for Ukrainian readers',fix:'Suggest a correction on Instagram',
 fixh:'Found a mistake?',fixp:`Tell me what your church says: on Instagram ${a(IG,'@edi2730')}. Help from pastors, interpreters and Chinese speakers is needed most.`,
 dlh:'Download',dlp:'The whole glossary in one file. You may use, copy and change it freely (MIT license).',
 abh:'About',abp:'Verse numbers follow English Bibles. Where Ohienko’s Ukrainian Bible has a different number, it is in brackets. The meanings are written from a Reformed Protestant view, with believer’s baptism. Compiled by Edison Wu, Odesa.',also:'<a href="https://eku279.github.io/catechism/">Catechisms in Ukrainian</a> <a href="https://eku279.github.io/church/">AI helper for churches</a> <a href="https://eku279.github.io/#en">All free pages</a>'},
 zh:{title:'教会词汇表：中文、英文、乌克兰文',h1:'教会词汇表',lead:'四百个中文、英文和乌克兰文的教会用词，供讲道翻译员和圣经老师使用。点一个词，就能看到解释。',
 draft:'词汇表由人工智能编写，并由另一个人工智能审阅，尚未经牧者或母语者检查。在教会使用以前，请先核对。',
-ph:'可用三种语言搜索',all:'全部主题',n:n=>`共 ${n} 个词`,none:'没有找到。请试试更短的词。',also:'也说',verse:'经文',oh:'乌克兰文圣经（Ohienko）',cuv:'和合本',note:'给翻译员的提示（英文）',ask:'给乌克兰读者的问题（乌克兰文）',fix:'在 Instagram 上提出修改建议',
+ph:'可用三种语言搜索',all:'全部主题',n:n=>`共 ${n} 个词`,none:'没有找到。请试试更短的词。',alt:'也说',verse:'经文',oh:'乌克兰文圣经（Ohienko）',cuv:'和合本',note:'给翻译员的提示（英文）',ask:'给乌克兰读者的问题（乌克兰文）',fix:'在 Instagram 上提出修改建议',
 fixh:'发现错误了吗？',fixp:`请告诉我你们教会怎么说：可在 Instagram 联系 ${a(IG,'@edi2730')}。特别需要牧者、翻译员和讲中文的朋友帮忙。`,
 dlh:'下载',dlp:'整份词汇表在一个文件里，可以自由使用、复制和修改（MIT 许可）。',
 abh:'关于词汇表',abp:'经文章节按英文圣经编号；乌克兰文圣经编号不同的，写在括号里。解释采用改革宗新教的立场，并持信徒受洗的观点。编者：Edison Wu，敖德萨。',also:'<a href="https://eku279.github.io/#en">全部免费页面（英文）</a>'}};
@@ -103,8 +110,8 @@ const norm=s=>s.toLowerCase().normalize('NFC').replace(/[\u2019\u02bc`]/g,"'").r
 D.forEach(t=>{t.k=norm([t.en,t.uk,t.zh,...t.uk_also,...t.zh_also].join('\n'));t.m=norm([t.meaning_en,t.meaning_uk,t.meaning_zh,t.words_ohienko,t.words_cuv,t.verse,t.verse&&ref(t.verse,'uk'),t.verse&&ref(t.verse,'zh'),t.verse_ohienko].join('\n'))});
 let l='uk';try{const s=new URLSearchParams(location.search).get('lang')||localStorage.getItem('site-lang')||localStorage.getItem('gl');if(L[s])l=s}catch{}
 function hi(s,q){if(!q)return esc(s);const i=norm(s).indexOf(q);return i<0||norm(s).length!==s.length?esc(s):esc(s.slice(0,i))+'<mark>'+esc(s.slice(i,i+q.length))+'</mark>'+esc(s.slice(i+q.length))}
-function body(t){const T=L[l],o=O[l],al=k=>t[k+'_also']?.length?`<p class="also">${T.also}: ${esc(t[k+'_also'].join(k==='zh'?'、':'; '))}</p>`:'';
- let h='<div class="three">'+o.map(k=>`<div lang="${LG[k]}"><p>${esc(t['meaning_'+k])}</p>${al(k)}</div>`).join('')+'</div><div class="facts">';
+function body(t){const T=L[l],o=O[l],al=k=>t[k+'_also']?.length?`<p class="also">${T.alt}: ${esc(t[k+'_also'].join(k==='zh'?'、':'; '))}</p>`:'';
+ let h='<div class="three">'+o.map(k=>`<div lang="${LG[k]}" data-k="${{uk:'УК',en:'EN',zh:'中'}[k]}"><p>${esc(t['meaning_'+k])}</p>${al(k)}</div>`).join('')+'</div><div class="facts">';
  if(t.verse){h+=`<p><strong>${T.verse}:</strong> ${esc(ref(t.verse,l))}${t.verse_ohienko?` (${esc(t.verse_ohienko)})`:''}`;
   if(t.words_ohienko)h+=`. ${T.oh}: <span lang="uk">«${esc(t.words_ohienko)}»</span>`;if(t.words_cuv)h+=`. ${T.cuv}: <span lang="zh-Hans">${esc(t.words_cuv)}</span>`;h+='</p>'}
  if(t.note_en)h+=`<p><strong>${T.note}:</strong> <span lang="en">${esc(t.note_en)}</span></p>`;
@@ -114,7 +121,8 @@ function draw(){const q=norm($('#q').value.trim()),g=$('#g').value,o=O[l];
  let r=D.filter(t=>(!g||t.group===g)&&(!q||t.k.includes(q)||t.m.includes(q)));
  if(q){const s=t=>{const w=t.k.split('\n');return w.some(x=>x===q)?0:w.some(x=>x.startsWith(q))?1:t.k.includes(q)?2:3};r=r.map((t,i)=>[s(t),i,t]).sort((x,y)=>x[0]-y[0]||x[1]-y[1]).map(x=>x[2])}
  $('#n').textContent=r.length?L[l].n(r.length):L[l].none;
- $('#list').innerHTML=r.map(t=>`<details id="${t.id}"><summary>${o.map(k=>`<b lang="${LG[k]}">${hi(t[k],q)}</b>`).join('')}<i aria-hidden="true"></i></summary></details>`).join('')}
+ let last='';const gi={uk:0,en:1,zh:2}[l],many=k=>r.filter(t=>t.group===k).length;
+ $('#list').innerHTML=r.map(t=>(q||t.group===last?'':`<h2 class="run">${G[last=t.group][gi]}<span>${many(last)}</span></h2>`)+`<details id="${t.id}"><summary>${o.map(k=>`<b lang="${LG[k]}">${hi(t[k],q)}</b>`).join('')}<i aria-hidden="true"></i></summary></details>`).join('')}
 $('#list').addEventListener('toggle',e=>{const d=e.target;if(d.open&&!d.querySelector('.body')){const b=document.createElement('div');b.className='body';b.innerHTML=body(D.find(t=>t.id===d.id));d.append(b)}},true);
 function lang(x){l=x;try{localStorage.setItem('gl',x)}catch{}const T=L[l],h=document.documentElement;h.lang=LG[l];document.title=T.title;
  document.querySelectorAll('[data-t]').forEach(e=>e.innerHTML=T[e.dataset.t]);

@@ -33,7 +33,7 @@ mark{background:var(--lem);color:#1d1530;padding:.08em .12em;box-decoration-brea
 .hero{background:var(--hot);color:var(--dark);padding-block:14px clamp(36px,5vw,64px)}
 .hero :focus-visible{outline-color:var(--dark)}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;font-weight:600}
-.bar b{font:700 18px Unbounded,sans-serif}
+.bar b{font:700 18px Unbounded,sans-serif}@media(max-width:440px){.bar b+span{display:none}}
 .first{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,72px);align-items:center;padding-top:clamp(18px,3vw,40px)}
 .hero h1{font-size:clamp(31px,4.3vw,54px)}.hero p{font-size:19px;margin:18px 0 26px}
 .page{display:block;background:#fff;color:#1d1530;text-decoration:none;padding:clamp(20px,3vw,38px);transform:rotate(1.6deg);box-shadow:14px 14px 0 #1d1530}

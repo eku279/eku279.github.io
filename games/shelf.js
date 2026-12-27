@@ -17,6 +17,13 @@ const Shelf = (() => {
     P.draw();
   }
   const page = p => { P = p; document.querySelectorAll('.lang button').forEach(b => { b.onclick = () => { L = b.lang; try { localStorage.setItem('site-lang', L); } catch {} show(); }; }); show(); };
+  /* a picture from /scenes; for people who reduce motion it is taken in without its movement, like in chapters/read.js */
+  const scene = id => {
+    const img = el('img', { alt: '' }), u = `${ROOT}scenes/${id}.svg`;
+    if (!matchMedia('(prefers-reduced-motion:reduce)').matches) img.src = u;
+    else fetch(u).then(r => (r.ok ? r.text() : Promise.reject())).then(x => { img.src = 'data:image/svg+xml,' + encodeURIComponent(x.replace(/\(prefers-reduced-motion:\s*no-preference\)/, 'not all')); }).catch(() => {});
+    return img;
+  };
   const screen = (...k) => $('main').replaceChildren(...k.filter(Boolean));
-  return { ROOT, tr, el, btn, shuffle, verse, chime, page, screen, get uk() { return L === 'uk'; } };
+  return { ROOT, tr, el, btn, shuffle, verse, scene, chime, page, screen, get uk() { return L === 'uk'; } };
 })();

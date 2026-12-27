@@ -17,7 +17,10 @@ const W = { put: ['Where does this belong?', 'Де місце цієї поді�
 let s = null;
 /* eight events spread over the whole range, so that neighbours aren't too close at the start */
 function start(k) { const [, , a, z] = SETS[k], pool = ALL.slice(a, z), step = pool.length / 8, set = Array.from({ length: 8 }, (_, i) => pool[Math.floor(i * step + Math.random() * step)]), m = shuffle(set); s = { k, line: [m[0]], rest: m.slice(1), just: null }; draw(); }
-function menu() { s = null; screen(el('h2', { textContent: tr(W.sets) }), el('div', { className: 'pick' }, ...[2, 0, 1].map(k => el('button', { type: 'button', onclick: () => start(k) }, el('b', { textContent: tr(SETS[k][0]) }), el('span', { textContent: tr(SETS[k][1]) }))))); }
+/* The menu opens on one long picture scroll (Unrolled Handscroll in the Style Library), made of the pictures of the Bible's books in /scenes. */
+const BOOKS = [['genesis', 'Genesis', 'Буття'], ['exodus', 'Exodus', 'Вихід'], ['ruth', 'Ruth', 'Рут'], ['1-samuel', '1 Samuel', '1 Самуїла'], ['nehemiah', 'Nehemiah', 'Неемії'], ['luke', 'Luke', 'Луки'], ['acts', 'Acts', 'Дії'], ['revelation', 'Revelation', 'Об’явлення']];
+const scroll = () => el('div', { className: 'menu-art scroll' }, el('ol', { tabIndex: 0, ariaLabel: tr(['From Genesis to Revelation', 'Від Буття до Об’явлення']) }, ...BOOKS.map(b => el('li', {}, Shelf.scene(b[0]), tr([b[1], b[2]])))));
+function menu() { s = null; screen(scroll(), el('h2', { textContent: tr(W.sets) }), el('div', { className: 'pick' }, ...[2, 0, 1].map(k => el('button', { type: 'button', onclick: () => start(k) }, el('b', { textContent: tr(SETS[k][0]) }), el('span', { textContent: tr(SETS[k][1]) }))))); }
 function draw(note) {
   if (!s) return menu(); const x = s.rest[0], say = el('p', { className: 'say', role: 'status', textContent: note || tr(x ? W.put : W.done) });
   const card = e => el('li', {}, el('div', { className: 'set' + (e === s.just ? ' just soft' : '') }, el('b', { textContent: tr(e.t) }), el('span', {}, x ? tr(e.r) : el('a', { href: `${ROOT}chapters/#${e.h}`, textContent: `${tr(W.read)}: ${tr(e.r)}` }))));
