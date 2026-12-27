@@ -153,7 +153,7 @@ function fade(B, c, i) {
 /* ---------- what came first? ---------- */
 const soft = B => B.ch.filter(c => !(HARD[B.id] || []).includes(c.c));
 const inStory = B => { const r = STORY[B.id]; return r ? soft(B).filter(c => c.c >= r[0] && c.c <= r[1]) : []; };
-const link = (B, c) => el('a', { href: `${ROOT}chapters/#${B.id}-${c.c}`, textContent: `${t().read} ${num(c)}`, onclick: () => box.close() });
+const link = (B, c) => el('a', { href: `${ROOT}chapters/${B.id}-${c.c}/${lang() === 'uk' ? '' : 'en/'}`, textContent: `${t().read} ${num(c)}`, onclick: () => box.close() });
 function order(B) {
   const pool = inStory(B), wide = Math.min(pool.length, 8), from = Math.random() * (pool.length - wide + 1) | 0, set = shuffle(pool.slice(from, from + wide)).slice(0, 4).sort((a, b) => a.c - b.c), L = lang(); let k = 0, miss = 0;
   title(t().order, B[L === 'uk' ? 'titleUk' : 'titleEn']);

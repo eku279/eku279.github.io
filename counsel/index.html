@@ -75,6 +75,7 @@ form{display:grid;gap:18px;margin-top:18px}label{font-weight:600;display:block}t
 <section class="pray"><div class="in"><h2 id="pt"></h2><p id="prayer"></p></div></section>
 <div class="in"><div class="txt2"><h2 id="nt"></h2><p class="note" id="np"></p>
 <form id="plan"></form></div>
+<div class="txt2" style="padding-block:0 12px"><p class="note" id="topic" hidden></p></div>
 <nav class="go"><a id="prev"></a><a id="next"></a></nav></div>
 </article>
 <style>
@@ -92,7 +93,7 @@ uk:{brand:'Одягнути нове',lang:'English',pic:'Старе пальт�
  f:['Що сталося? (коли, де, що було зроблено чи сказано)','Чого мені тоді хотілося або в що вірилося?','Який вірш на це відповідає?','Що знімаю і що одягаю замість цього?','Один крок цього тижня, і хто про нього знатиме?'],
  copy:'Скопіювати',del:'Стерти мої записи',sure:'Натисни ще раз, щоб стерти',copied:'Скопійовано. Можна надіслати тому, кому довіряєш.',nocopy:'Не вдалося скопіювати. Виділи текст вручну.',gone:'Записи стерто.',saved:'Збережено в цьому браузері.',nosave:'Цей браузер не зберігає записи. Скопіюй їх, перш ніж закрити сторінку.',mine:'є записи',ch:'Розділ книжки',chs:'Розділи книжки',
  ft:'Про ці уроки',f1:'Теми відповідають 24 розділам книжки Джона Броджера <a href="https://play.google.com/store/books/details?id=z25HEAAAQBAJ">Self-Confrontation</a> (Biblical Counseling Foundation). Тексти тут наші власні, книжку не відтворено. Фонд не створював і не схвалював цю сторінку.',
- f2:'Уроки написав ШІ (Claude) на основі біблійних есе Едісона Ву, Одеса. Це чернетка: пастор, лікар і носій мови ще її не перевірили. Уроки не замінюють церкви, лікаря чи психолога.',
+ f2:'Уроки написав ШІ (Claude) на основі біблійних есе Едісона Ву, Одеса. Пастор, лікар і носій мови ще їх не перевірили. Уроки не замінюють церкви, лікаря чи психолога.',
  f3:'Біблія: Новий Завіт і Книга Псалмів, Бібліка® Відкрита Новий Переклад Українською™ © 2022 Biblica, Inc., <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.uk">CC BY-SA 4.0</a>. Пропущено лише позначку «Села». Нумерація псалмів у цьому перекладі відрізняється від деяких інших видань.',
  f4:'Помилка або запитання? <a href="https://www.instagram.com/edi2730/">@edi2730 в Instagram</a>.'},
 en:{brand:'Put on the new',lang:'Українська',pic:'An old coat on the floor and a new one on the hook',hp:'23 short Bible lessons on the things we struggle with. Choose yours, read, and take one step this week.',
@@ -101,7 +102,7 @@ en:{brand:'Put on the new',lang:'Українська',pic:'An old coat on the f
  f:['What happened? (when, where, what was done or said)','What did I want or believe at that moment?','Which verse answers that?','What do I take off, and what goes on instead?','One step this week, and who will know about it?'],
  copy:'Copy',del:'Erase my notes',sure:'Press again to erase',copied:'Copied. You can send it to someone you trust.',nocopy:'Copying failed. Select the text by hand.',gone:'Notes erased.',saved:'Saved in this browser.',nosave:'This browser does not save notes. Copy them before you close the page.',mine:'has notes',ch:'Book chapter',chs:'Book chapters',
  ft:'About these lessons',f1:'The subjects match the 24 chapters of John C. Broger’s <a href="https://play.google.com/store/books/details?id=z25HEAAAQBAJ">Self-Confrontation</a> (Biblical Counseling Foundation). The wording here is our own, and the book is not reproduced. The Foundation did not make or endorse this page.',
- f2:'The lessons were written by AI (Claude), drawing on Bible essays by Edison Wu, Odesa. This is a draft: no pastor, doctor or native speaker has checked it yet. The lessons do not replace a church, a doctor or a psychologist.',
+ f2:'The lessons were written by AI (Claude), drawing on Bible essays by Edison Wu, Odesa. No pastor, doctor or native speaker has checked them yet. The lessons do not replace a church, a doctor or a psychologist.',
  f3:'Bible: Berean Standard Bible, public domain.',
  f4:'Found a mistake, or have a question? <a href="https://www.instagram.com/edi2730/">@edi2730 on Instagram</a>.'}};
 const $=i=>document.getElementById(i),esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -127,6 +128,7 @@ const draw=move=>{
   $('plan').innerHTML=u.f.map((f,i)=>`<label for="n${i}">${f}<textarea id="n${i}"></textarea></label>`).join('')+`<div class="btns"><button type="button" id="copy">${u.copy}</button><button type="button" class="two" id="del">${u.del}</button></div><p class="note" id="ok" role="status"></p>`;
   u.f.forEach((f,i)=>$('n'+i).value=v[i]||'');
   for(const[k,d]of[['prev',D[n-1]],['next',D[n+1]]]){$(k).hidden=!d;if(d){$(k).href='#'+d.id;$(k).textContent=(k==='prev'?'← ':'')+d.t[L]+(k==='next'?' →':'')}}
+  $('topic').dataset.topic='/counsel/#'+x.id;window.siteTopics?.();
  }
  if(move){scrollTo(0,0);if(x)$('lt').focus({preventScroll:true})}
 };

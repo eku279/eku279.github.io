@@ -1,4 +1,4 @@
-/* "Found a mistake?" for the draft pages: <script src="/report.js" defer></script>
+/* "Found a mistake?" for the newer pages: <script src="/report.js" defer></script>
    The links go into <p data-report>…</p> if the page has one (its own words stay as the question; data-report="short" leaves out GitHub), otherwise into a new line at the end of the footer.
    data-hash on the script tag: the address in the message also says which reading is open (#john-3).
    Instagram has no dependable way to fill in a message from a link, so a tap copies a first line that names the page. Nothing is stored or sent. */

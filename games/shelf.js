@@ -12,7 +12,7 @@ const Shelf = (() => {
   const chime = () => { try { if (JSON.parse(localStorage.getItem('game-sound') || '{}').s === false) return; } catch {} bell?.then(b => { if (!b) return; const s = AC.createBufferSource(), g = AC.createGain(); s.buffer = b; g.gain.value = .2; s.connect(g).connect(AC.destination); s.start(); }); };
   function show() {
     document.documentElement.lang = L; document.title = tr(P.title); $('#h1').textContent = tr(P.title); $('#lead').textContent = tr(P.lead); $('#back').textContent = tr(['All games', 'Усі ігри']);
-    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.lang === L)); $('#foot').innerHTML = [['<b>This is a draft.</b> Made with AI (Claude). Nothing you do here is sent anywhere.', '<b>Це чернетка.</b> Створено за допомогою ШІ (Claude). Нікому нічого не надсилається.'], ...P.foot].map(x => `<p>${tr(x)}</p>`).join('');
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.lang === L)); $('#foot').innerHTML = [['Made with AI (Claude). Nothing you do here is sent anywhere.', 'Створено за допомогою ШІ (Claude). Нікому нічого не надсилається.'], ...P.foot].map(x => `<p>${tr(x)}</p>`).join('');
     P.draw();
   }
   const page = p => { P = p; document.querySelectorAll('.lang button').forEach(b => { b.onclick = () => { L = b.lang; try { localStorage.setItem('site-lang', L); } catch {} show(); }; }); show(); };

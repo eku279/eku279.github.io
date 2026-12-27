@@ -30,5 +30,5 @@ function draw() {
   screen(el('div', { className: 'q soft' }, el('p', { style: 'color:var(--soft)', textContent: `${tr(W.q)} ${x.number}. ${tr([`${s.at + 1} of 4`, `${s.at + 1} з 4`])}` }), el('p', { className: 'big', textContent: Q(x) })), say, list); s.open = false;
 }
 page({ title: ['Questions and answers', 'Запитання й відповіді'], lead: ['Christians have learned the basics of the faith through short questions for centuries. Match each one with its answer.', 'Християни віками вчать основи віри через короткі запитання. Добери до кожного відповідь.'],
-  foot: [['The Ukrainian translation of both catechisms is a draft made with AI. A catechism explains the Bible; it doesn’t replace it.', 'Український переклад обох катехизисів — чернетка, зроблена за допомогою ШІ. Катехизис пояснює Біблію, а не заміняє її.']], draw });
+  foot: [['The Ukrainian translation of both catechisms was made with AI. No pastor has checked it yet. A catechism explains the Bible; it doesn’t replace it.', 'Український переклад обох катехизисів зроблено за допомогою ШІ. Пастори його ще не перевіряли. Катехизис пояснює Біблію, а не заміняє її.']], draw });
 }

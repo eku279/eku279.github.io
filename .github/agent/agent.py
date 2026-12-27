@@ -18,7 +18,7 @@ from pathlib import Path
 A_DAY, EACH = 8, 3            # reports a day that the agent answers: in all, and from one person
 FILES, LINES, GROWTH = 8, 80, 6000   # largest change: files, changed lines, characters added or removed
 KINDS = {".html", ".json", ".md", ".txt", ".csv", ".js", ".css"}
-CLOSED = re.compile(r"(^|/)(\.[^/]+|LICENSE[^/]*|google[^/]*|sw\.js|count\.js|privacy\.html|robots\.txt|sitemap\.xml)(/|$)|^tools/|(^|/)tests/|\.py$|\.sh$|\.ya?ml$")
+CLOSED = re.compile(r"(^|/)(\.[^/]+|LICENSE[^/]*|google[^/]*|sw\.js|count\.js|privacy\.html|robots\.txt|sitemap\.xml)(/|$)|^tools/|^(chapters|sections|topics)/[^/]+/(en/)?index\.html$|^topics/map\.json$|(^|/)tests/|\.py$|\.sh$|\.ya?ml$")
 CODE = re.compile(r"<\s*(?:script|iframe|object|embed|form|input|base|meta|link)\b|\bon[a-z]+\s*=|javascript:|data:text|\b(?:fetch|eval|import|Function|XMLHttpRequest|sendBeacon|WebSocket|atob)\s*\(|document\.(?:write|cookie)|localStorage|innerHTML", re.I)
 LINK = re.compile(r"""(?:https?:)?//[^\s"'<>\\)`]+|(?:mailto|tel|sms|tg):[^\s"'<>\\)`]+""", re.I)
 TEXT = re.compile(r"""'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"|`(?:\\.|[^`\\])*`""", re.S)

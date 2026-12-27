@@ -101,8 +101,8 @@ def ref(r, link=True):
     n = EN.index(book)
     uk = ("Псалом 18:2–7" if r == "Psalm 19:1–6" else "Псалом 18:2") if book == "Psalm" else f"{UK[n]} {rest}"
     pair = uk.replace("-", "–"), r.replace("-", "–")
-    to = f'/chapters/#{("Psalms" if book == "Psalm" else book).lower().replace(" ", "-")}-{rest.split(":")[0]}'
-    return tuple(f'<a href="{to}">{x}</a>' for x in pair) if link else pair
+    to = f'/chapters/{("Psalms" if book == "Psalm" else book).lower().replace(" ", "-")}-{rest.split(":")[0]}/'
+    return tuple(f'<a href="{to}{l}">{x}</a>' for x, l in zip(pair, ("", "en/"))) if link else pair
 
 
 def reads(t, link=True):

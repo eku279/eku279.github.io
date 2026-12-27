@@ -31,7 +31,7 @@ h1{font-size:clamp(38px,6vw,72px)}.hero p{font-size:19px;margin-top:16px}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.clock{width:210px;justify-self:start}}
 </style>
 <header><div class="in">
-  <div class="bar"><span>Чверть години</span><span>Чернетка</span></div>
+  <div class="bar"><span>Чверть години</span><span>Едісон Ву, Одеса</span></div>
   <div class="hero"><div><h1>Урок в укритті за 15 хвилин</h1><p>Дванадцять готових занять для вчителів. Тихі, без інтернету й слайдів. Можна почати одразу й зупинитися будь-коли.</p></div>
   <svg class="clock" viewBox="0 0 240 240" role="img" aria-label="Годинник, на якому зафарбовано чверть години"><circle cx="120" cy="120" r="112" fill="#fff"/><circle class="q" cx="120" cy="120" r="50" fill="none" stroke="#ff5a2b" stroke-width="100" stroke-dasharray="78.54 400" transform="rotate(-90 120 120)" /><circle cx="120" cy="120" r="112" fill="none" stroke="#10212c" stroke-width="10"/><g stroke="#10212c" stroke-width="7" stroke-linecap="round" id="tick"></g><path d="M120 120V38M120 120h58" stroke="#10212c" stroke-width="10" stroke-linecap="round"/><circle cx="120" cy="120" r="9" fill="#10212c"/></svg></div>
 </div></header>
@@ -68,7 +68,7 @@ details{margin-top:18px;border-top:1px solid var(--line)}summary{min-height:48px
 </div><p style="margin-top:26px;display:flex;flex-wrap:wrap;gap:0 10px"><a class="btn" style="display:inline-flex;align-items:center;text-decoration:none" href="zaniattia.pdf">Усі заняття (PDF)</a><button class="btn" id="print" type="button" hidden>Роздрукувати всі заняття</button></p></div></section>
 </main>
 <footer><div class="in">
-  <p>Це чернетка. Заняття створено за допомогою ШІ, учитель їх ще не перевіряв. Поради про хвилину тиші, тихі голоси, аркуші з кроками й роботу групами взято з <a href="https://mon.gov.ua/news/dva-plany-na-urok-i-khvylyna-tyshi-dosvid-uchyteliv-iaki-navchaiut-ditei-v-ukryttiakh">досвіду вчителів, про який розповіло МОН</a> в листопаді 2026 року.</p>
+  <p>Заняття створено за допомогою ШІ, учитель їх ще не перевіряв. Поради про хвилину тиші, тихі голоси, аркуші з кроками й роботу групами взято з <a href="https://mon.gov.ua/news/dva-plany-na-urok-i-khvylyna-tyshi-dosvid-uchyteliv-iaki-navchaiut-ditei-v-ukryttiakh">досвіду вчителів, про який розповіло МОН</a> в листопаді 2026 року.</p>
   <p>Як школа організовує навчання під час тривог, пояснюють <a href="https://mon.gov.ua/news/yak-shkolam-orhanizovuvaty-navchannia-pid-chas-povitrianykh-tryvoh-metodychni-rekomendatsii-mon">рекомендації МОН</a>.</p>
   <p>Зробив Едісон Ву, Одеса. <a href="/">Інші безкоштовні сторінки</a></p><p data-report>Навчаєте дітей в укритті й бачите, що тут не спрацює?</p></div></footer>
 <div id="paper"></div>
@@ -98,7 +98,7 @@ document.querySelector('main').addEventListener('click', e => {
   if (k === 'b') s.b = v; else if (k === 'n') s.n = v; else if (k === 'l') s.id = v; else return;
   draw(); if (k === 'l') $('one').scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth' }); else $(b.id).focus();
 });
-$('paper').innerHTML = `<section><h2>Чверть години: уроки в укритті</h2><p style="margin-top:8pt">Дванадцять занять по 15 хвилин. До кожного заняття є сторінка для вчителя. Якщо потрібен папір, за нею йде аркуш для учня.</p><p style="margin-top:8pt"><b>Спершу безпека.</b> Правила школи й сигнали тривоги головніші за завдання. Порахуйте дітей і почніть із хвилини тиші. Якщо дитині страшно, не змушуйте її працювати, сядьте поруч і говоріть спокійно.</p>${Object.entries(B).map(([k, v]) => `<h3 class="t">${v}</h3><ul>${LESSONS.filter(l => l.b === k).map(l => `<li><b>${l.t}</b>. ${l.sub}. ${needs(l)}.</li>`).join('')}</ul>`).join('')}<p class="t">Чернетка. Створено за допомогою ШІ, учитель ще не перевіряв. Едісон Ву, Одеса, грудень 2026.</p></section>` +
+$('paper').innerHTML = `<section><h2>Чверть години: уроки в укритті</h2><p style="margin-top:8pt">Дванадцять занять по 15 хвилин. До кожного заняття є сторінка для вчителя. Якщо потрібен папір, за нею йде аркуш для учня.</p><p style="margin-top:8pt"><b>Спершу безпека.</b> Правила школи й сигнали тривоги головніші за завдання. Порахуйте дітей і почніть із хвилини тиші. Якщо дитині страшно, не змушуйте її працювати, сядьте поруч і говоріть спокійно.</p>${Object.entries(B).map(([k, v]) => `<h3 class="t">${v}</h3><ul>${LESSONS.filter(l => l.b === k).map(l => `<li><b>${l.t}</b>. ${l.sub}. ${needs(l)}.</li>`).join('')}</ul>`).join('')}<p class="t">Створено за допомогою ШІ, учитель ще не перевіряв. Едісон Ву, Одеса, грудень 2026.</p></section>` +
   LESSONS.map(l => `<section><p>${B[l.b]}. ${l.sub}. ${needs(l)}. Для вчителя</p><h2>${l.t}</h2><p>${l.goal}</p>${plan(l)}<p class="t"><b>Мало часу?</b> ${l.stop}</p><p class="t"><b>Відповіді.</b> ${l.key}</p>${l.need === 'v' ? `<h3 class="t" style="margin-bottom:8pt">Прочитайте вголос</h3><div class="sheet" style="font-size:12.5pt"><div>${l.sheet}</div></div>` : ''}</section>${l.need === 'v' ? '' : `<section class="sheet"><h2>${l.t}</h2><p class="name">Ім’я ______________________ Клас ______</p><div>${l.sheet}</div></section>`}`).join('');
 $('print').hidden = self !== top; $('print').onclick = () => print();
 draw();

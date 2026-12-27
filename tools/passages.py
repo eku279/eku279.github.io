@@ -70,7 +70,7 @@ def by_chapter():
             continue
         b = json.loads(path.read_text(encoding="utf-8"))
         for c in b["ch"]:
-            add("chapter", c["uk"]["title"], c["en"]["title"], f"/chapters/#{b['id']}-{c['c']}", refs(json.dumps(c["en"], ensure_ascii=False)), [(b["n"], c["c"], 1, c["c"], 999)])
+            add("chapter", c["uk"]["title"], c["en"]["title"], f"/chapters/{b['id']}-{c['c']}/", refs(json.dumps(c["en"], ensure_ascii=False)), [(b["n"], c["c"], 1, c["c"], 999)])
 
 
 def by_passage():
@@ -82,7 +82,7 @@ def by_passage():
         b = json.loads(path.read_text(encoding="utf-8"))
         for s in b["ch"]:
             c, v, c2, v2 = where[b["n"]][s["id"]][:4]
-            add("passage", s["uk"]["title"], s["en"]["title"], f"/sections/#{b['id']}-{s['id']}", [], [(b["n"], c, v, c2, v2)])
+            add("passage", s["uk"]["title"], s["en"]["title"], f"/sections/{b['id']}-{s['id']}/", [], [(b["n"], c, v, c2, v2)])
 
 
 def growing():
@@ -174,6 +174,22 @@ def grace():
             add("tulip", uk, en, f"/tulip/#{rest[1]}", refs(verse), refs(verse))
 
 
+def practice():
+    """The passages on which the workbook and Stay on the line let people practise."""
+    page = read("workbook/index.html")
+    sheets, _ = json.JSONDecoder().raw_decode(page[page.index("const W=") + 8:])
+    for w in sheets:
+        if w.get("main"):
+            add("practice", f"Як читати уривок Біблії. {w['t'][1]}", f"How to read a Bible passage. {w['t'][0]}", f"/workbook/#{w['id']}-start", [], refs(w["main"][0]) or refs(w["main"][0] + ":1"))
+    page = read("line/data.js")
+    for part in re.split(r"\n\{ id: ", page[page.index("const S = ["):])[1:]:
+        name, en, uk = re.match(r"'(\w+)', n: \['([^']+)', '([^']+)'\]", part).groups()
+        own = refs(" ".join(re.findall(r"\bown: \[\['((?:[^'\\]|\\.)*)'", part)))
+        if own:
+            add("practice", uk if name == "line" else f"Залишайся на лінії. {uk}", en if name == "line" else f"Stay on the line. {en}", f"/line/#{name}", [], own)
+    add("practice", "Залишайся на лінії. Усі вісім навичок", "Stay on the line. All eight skills", "/line/#whole", [], refs("Luke 18:9–14"))
+
+
 def words():
     for t in json.loads(read("glossary/glossary.json"))["terms"]:
         if t["verse"]:
@@ -238,12 +254,12 @@ def games():
 
 
 def main():
-    for job in (today, by_chapter, by_passage, growing, first_steps, talks, answers, grief, counsel, catechisms, teachings, grace, words, courses, games, pilgrim):
+    for job in (today, by_chapter, by_passage, growing, first_steps, talks, answers, grief, counsel, catechisms, teachings, grace, practice, words, courses, games, pilgrim):
         job()
     kinds = {}
     for e in entries:
         kinds[e[0]] = kinds.get(e[0], 0) + 1
-    least = dict(today=1, chapter=17, passage=1000, lesson=12, study=9, start=25, talk=12, answer=21, grief=10, counsel=20, catw=100, catb=20, doctrine=30, tulip=37, word=300, english=40, chinese=70, game=18)
+    least = dict(today=1, chapter=17, passage=1000, lesson=12, study=9, start=25, talk=12, answer=21, grief=10, counsel=20, catw=100, catb=20, doctrine=30, tulip=37, practice=9, word=300, english=40, chinese=70, game=18)
     short = [k for k, n in least.items() if kinds.get(k, 0) < n]
     if short:   # a page was rebuilt and can't be read any more
         sys.exit(f"Too few passages found for: {', '.join(short)}. Nothing was changed.")

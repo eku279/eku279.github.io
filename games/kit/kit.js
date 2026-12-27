@@ -65,7 +65,7 @@ const COMMON = {
   soundOn: ['Sound: on', 'Звук: є'], soundOff: ['Sound: off', 'Звук: немає'], menu: ['Menu', 'Меню'], about: ['About this game', 'Про гру'], added: ['What the game adds', 'Що додала гра'], again: ['Try again', 'Спробувати ще раз'], more: ['Read more', 'Читати далі'], leave: ['Back to the title', 'На початок'], go: ['Go on', 'Грати далі'],
   hard: ['Difficulty: normal', 'Складність: звичайна'], easy: ['Difficulty: gentle', 'Складність: легша'],
   nasb: ['English verses: New American Standard Bible®, Copyright © 1960, 1971, 1977, 1995 by The Lockman Foundation. Used by permission. All rights reserved. www.Lockman.org. Ukrainian verses: Ivan Ohienko’s translation.', 'Вірші українською: переклад Івана Огієнка. Англійські вірші: New American Standard Bible®, Copyright © 1960, 1971, 1977, 1995 by The Lockman Foundation. Used by permission. All rights reserved. www.Lockman.org'],
-  made: ['Draft. Made with AI (Claude). Nothing you do here is sent anywhere.', 'Чернетка. Гру створено за допомогою ШІ (Claude). Вона нікуди нічого не надсилає.'],
+  made: ['Made with AI (Claude). Nothing you do here is sent anywhere.', 'Гру створено за допомогою ШІ (Claude). Вона нікуди нічого не надсилає.'],
 };
 let lang = (() => { let l; try { l = localStorage.getItem('site-lang'); } catch {} return l ? (l === 'uk' ? 'uk' : 'en') : /^(uk|ru)/i.test(navigator.language) ? 'uk' : 'en'; })();
 const tr = p => p == null ? '' : typeof p === 'string' ? p : p[lang === 'uk' ? 1 : 0], fill = (p, o) => tr(p).replace(/\{(\w+)\}/g, (_, k) => o[k]);

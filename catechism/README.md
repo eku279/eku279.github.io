@@ -6,7 +6,7 @@ A new Ukrainian translation of two catechisms, as open data:
 - `baptist-catechism-1695.uk.json`: the Baptist Catechism (1695), 114 questions
 - `catechisms.uk.csv`: both in one table
 
-**Status: draft.** The translation was made by AI (Claude) and reviewed by a second AI (Gemini). No pastor or native speaker has checked it yet. Please don't use it as a church's official text.
+**Status.** The translation was made by AI (Claude) and reviewed by a second AI (Gemini). No pastor or native speaker has checked it yet. Please don't use it as a church's official text.
 
 ## The data
 

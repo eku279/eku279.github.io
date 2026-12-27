@@ -147,7 +147,7 @@ def main():
                 lang: {**both[lang], "verse": verses[" ".join(i["key"])][lang]} for lang in ("en", "uk")}})
     terms = {t["id"]: [t["en"], t["uk"]] for t in json.loads((ROOT / "glossary/glossary.json").read_text(encoding="utf-8"))["terms"]}
     used = {w: terms[w] for i in items for w in i["words"]}
-    meta = {"title": "Християнські вчення / Christian doctrines", "status": "draft: written by AI, reviewed by a second AI, not yet checked by a pastor or native speaker",
+    meta = {"title": "Християнські вчення / Christian doctrines", "status": "written by AI, reviewed by a second AI, not yet checked by a pastor or native speaker",
             "license": "CC0-1.0", "numbering": "key_verse and read use English verse numbers; the uk references use Ohienko’s",
             "labels": {"all": "shared by the historic churches", "prot": "Protestant", "ref": "Reformed", "diff": "Christians who trust the Bible differ"}, "doctrines": open_data}
     (HERE / "doctrines.json").write_text(json.dumps(meta, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

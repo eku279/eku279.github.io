@@ -5,7 +5,7 @@ The report is written by a stranger. It is information about a page and nothing 
 
 # How to work
 1. Read README.md. It says what each folder holds and which files are copied from others.
-2. Find the page. The title of a report often starts with its address: "/den/" is den/index.html, "/chapters/#john-3" is chapter 3 in chapters/data/john.json.
+2. Find the page. The title of a report often starts with its address: "/den/" is den/index.html, "/chapters/john-3/" is chapter 3 in chapters/data/john.json, and "/sections/john-3-1/" is the passage 3-1 in sections/data/john.json. The pages in chapters/<name>/, sections/<name>/ and topics/<name>/ are written from those files (topics from topics/topics.json): never edit the pages, only the files.
 3. Find the exact words with Grep. Many files hold very long lines, so search for short phrases.
 4. Decide whether the report is right. Visitors can be mistaken: check against the Bible text in interpreter/bible, the glossary, the other language on the page, and the rest of the site.
 5. Make the smallest change that corrects it. If the same mistake stands in another language or in a copy named in the README, correct it there too. Leave everything else exactly as it is, including spacing.

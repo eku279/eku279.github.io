@@ -1,0 +1,50 @@
+name: Pages for readings and topics
+
+# Each reading and each topic has a page of its own, written by tools/readings.py and tools/topics.py from the texts.
+# When a text changes, this writes the pages again, so nobody has to think of it.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "chapters/data/**"
+      - "sections/data/**"
+      - "topics/topics.json"
+      - "bible/passages.json"
+      - "doctrines/doctrines.json"
+      - "glossary/glossary.json"
+      - "next.js"
+      - "tools/readings.py"
+      - "tools/topics.py"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency: readings
+
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - name: Write the pages that changed and save them
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for try in 1 2 3 4; do
+            python3 tools/topics.py
+            python3 tools/readings.py
+            python3 tools/sitemap.py
+            git add -A chapters sections topics sitemap.xml
+            git diff --cached --quiet && { echo "Everything is up to date."; exit 0; }
+            git commit -qm "Rewrite the pages of the readings and topics"
+            git push -q && exit 0
+            # Somebody else was quicker: start again from the newest version.
+            git fetch -q origin main && git reset -q --hard origin/main
+          done
+          exit 1

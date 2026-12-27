@@ -5,7 +5,7 @@
      <a href="#pick" data-topick></a> a button in the header that jumps to them (hidden when data-top is set)
      <div data-resume hidden></div>   "Continue": the last reading, or the next one if the end was reached. Kept only in the reader's own browser ("read-last").
      <p data-way hidden></p>          "John in 21 days, reading 3 of 21", when the address has ?path=john. The paths are in start/paths.json.
-     <div data-share="#john-3"></div> the share buttons
+     <div data-share></div>           the share buttons, for the address of this page (data-share="#day-2": and a place on it)
    The names and titles are read from chapters/data/index.json and sections/data/index.json, so new readings appear here by themselves. */
 {
 const T = {
@@ -46,7 +46,7 @@ const load = () => (wait ||= Promise.allSettled([get('chapters'), get('sections'
 
 /* A reading is written "john 3" (a chapter) or "john 3-22" (a passage). */
 const cut = r => { const [b, c = ''] = r.split(' '); return { b, c: parseInt(c), p: c.includes('-') ? c : '' }; };
-const link = (r, way) => { const x = cut(r); return `/${x.p ? 'sections' : 'chapters'}/${way ? '?path=' + way : ''}#${r.replace(' ', '-')}`; };
+const link = (r, way) => { const x = cut(r); return `/${x.p ? 'sections' : 'chapters'}/${r.replace(' ', '-')}/${lang() === 'uk' ? '' : 'en/'}${way ? '?path=' + way : ''}`; };   // the pages that tools/readings.py writes
 const look = r => {   // its name and title in the page's language, or nothing if there is no such reading
   const x = cut(r), l = lang(), b = books.find(y => y.id === x.b), c = b?.ch.get(x.c), p = x.p && c?.parts.find(y => y.id === x.p);
   return x.p ? p && { name: `${b[l]} ${p.l[l]}`, title: p.t[l] } : c?.whole && { name: `${b[l]} ${l === 'uk' ? c.lu : x.c}`, title: c.whole[l] };
