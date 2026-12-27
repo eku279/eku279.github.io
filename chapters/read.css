@@ -48,5 +48,5 @@ footer{background:var(--pale);padding-block:28px 40px}footer .in{display:grid;ga
 .rows+.rows{padding-top:0}.rows .tags{margin-top:14px}.rows .cat{margin-top:12px}.rows .cat a{display:inline-block;padding:8px 6px}
 .sos{background:var(--gold);color:#13281b;padding-block:16px}.sos a{color:inherit;font-weight:600;white-space:nowrap}
 .find{display:grid;gap:6px;font-weight:600}.find input{font:inherit;font-weight:400;font-size:18px;min-height:54px;padding:8px 16px;border:2px solid var(--line);border-radius:14px;background:var(--bg);color:var(--ink);width:100%}
-@media(min-width:720px){.wide .in{max-width:1080px}.wide .rows ul,.rows.wide ul{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}.wide li:last-child{border-bottom:0}}
+@media(min-width:720px){.wide .rows ul,.rows.wide ul{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}.wide li:last-child{border-bottom:0}}
 [hidden]{display:none!important}
