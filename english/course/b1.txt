@@ -19,7 +19,7 @@ goal: Скажеш, як довго щось робиш, і поясниш, чо
 + It’s been raining since morning. | Дощ іде від ранку.
 + I’ve been thinking about your question. | Я думала над твоїм запитанням.
 # Дієслова стану
-*Know, have (мати), be, like, believe* у Continuous не ставимо: *I’ve **known** him for years.*
+*Know, have (мати), be, like, believe* зазвичай не ставимо в Continuous: *I’ve **known** him for years.*
 x I’m learning English for two years. | I’ve been learning English for two years. | «Скільки часу досі» передає Present Perfect (Continuous).
 x I’ve been knowing her since school. | I’ve known her since school. | Know — дієслово стану.
 x I’ve been writing five emails today. | I’ve written five emails today. | Кількість результатів: Simple.
@@ -50,7 +50,7 @@ gap: It has been ___ (snow) since last night. | snowing
 gap: I’ve ___ (read) forty pages, and I like the book so far. | read
 gap: They have ___ living here since 2019. | been
 ord: How long have you been learning English | Скільки ти вже вчиш англійську?
-ord: She has been working here for ten years | Вона працює тут десять років
+ord: She has been working here for ten years / For ten years she has been working here | Вона працює тут десять років
 
 == Past Perfect: what had happened before | Past Perfect: що сталося раніше
 goal: Покажеш, яка з двох минулих подій відбулася першою.
@@ -97,7 +97,7 @@ gap: She was sad because she had ___ (lose) her ring. | lost
 gap: ___ you ever tried sushi before that trip? | Had
 gap: I called him, but he had already ___ (go) out. | gone
 ord: The train had left before we arrived / Before we arrived the train had left | Поїзд поїхав ще до того, як ми прийшли
-ord: I had never seen the ocean before / Never before had I seen the ocean / I had never before seen the ocean | Я ніколи раніше не бачив океану
+ord: I had never seen the ocean before / Never before had I seen the ocean / I had never before seen the ocean / Never had I seen the ocean before | Я ніколи раніше не бачив океану
 lis: She’d left early. | She left early. | She’d left early.*
 
 == Narrative tenses together | Усі часи розповіді разом
@@ -113,11 +113,11 @@ Past Perfect Continuous: *had been* + *-ing*. *My feet hurt because I **had been
 *It **was getting** dark, and snow **was falling**. Petro **had been walking** since noon, and he **had eaten** nothing. Suddenly he **saw** a light. He **ran** to the house and **knocked**.*
 Тло, тло, довга передісторія, коротка передісторія, події.
 + The roads were wet because it had been raining. | Дороги були мокрі, бо до того йшов дощ.
-+ While she was packing, she found a letter she had never opened. | Пакуючи речі, вона знайшла лист, який так і не відкрила.
++ While she was packing, she found a letter she had never opened. | Пакуючи речі, вона знайшла лист, якого доти жодного разу не відкривала.
 # Порада
 Не став Past Perfect у кожне речення. Одного чи двох вистачить, щоб відкрити передісторію. Далі повертайся до Past Simple.
 x He was seeing a light and was running to it. | He saw a light and ran to it. | Події, що рухають сюжет, ставимо в Past Simple.
-x I was tired because I worked all day long before that. | I was tired because I had been working all day. | Довга дія до минулого моменту: had been working.
+x I was tired because I have been working all day. | I was tired because I had been working all day. | Розповідь у минулому, тому had been working, а не have been.
 say: Розповідай групами слів і роби паузу після кожної: *It was getting dark | and snow was falling.* На повороті сюжету сповільнися: *Suddenly… he saw a light.*
 v: glove | рукавиця, рукавичка | I’ve lost a glove.
 v: footstep | крок (звук) | We heard footsteps.
@@ -202,7 +202,7 @@ read: Joseph and his brothers | Йосип і його брати
 r: Joseph was his father’s favorite son, and his brothers hated him for it. One day, when he was seventeen, they sold him to traders who were traveling to Egypt. They showed their father his coat, covered in goat’s blood, and he believed that a wild animal had killed him.
 r: In Egypt Joseph worked hard, but he was sent to prison for something he hadn’t done. He had been sitting there for years when the king had a strange dream. Joseph explained it: seven good years were coming, and then seven years of hunger. The king was so impressed that he put Joseph in charge of the whole country.
 r: When the hunger came, Joseph’s brothers traveled to Egypt to buy grain. They didn’t recognize the man in front of them, but he recognized them at once. In the end he couldn’t hide his tears any longer. “I am your brother Joseph,” he said, “the one you sold!”
-r: They were terrified. But Joseph had forgiven them. He had understood something greater: they had planned evil, but God had planned to save thousands of lives.
+r: They were terrified. But Joseph had forgiven them. He had understood something greater: they had planned evil, but God had planned to save many lives.
 v: trader | купець | The traders came from the east.
 v: wild | дикий | Wild animals live in the forest.
 v: hunger | голод | Many people died of hunger.
@@ -318,7 +318,7 @@ d: Orest | If you understood every language, you wouldn’t need this course. | 
 d: Halia | And if you were invisible, nobody would notice you in class! | А якби ти був невидимий, ніхто б не помічав тебе на уроці!
 d: Orest | Exactly. That’s the plan. | Отож-бо. Такий і план.
 mc: If I ___ a car, I’d drive to the sea. | had* | have | would have
-mc: What ___ you do if you saw a bear? | would* | will | did
+mc: What ___ you do if you saw a bear? | would* | will | do
 mc: If I ___ you, I’d tell her. | were* | am | would be
 mc: Хочу порадити обережно: | I’d talk to him if I were you.* | I’ll talk to him if I am you. | I talk to him if I were you.
 gap: If she ___ (live) nearer, we’d see her more often. | lived
@@ -470,7 +470,7 @@ goal: Розкажеш про річ, коли неважливо або нев�
 + Breakfast isn’t served after ten. | Після десятої сніданок не подають.
 # Народитися
 *I **was born** in Kherson.* Англійською це теж пасив.
-x This house built in 1900. | This house was built in 1900. | Без be немає пасиву.
+x This house built in 1900. | This house was built in 1900. | Тут для пасиву бракує was.
 x The letter was wrote by Ira. | The letter was written by Ira. | Третя форма, а не друга.
 x I born in 1995. | I was born in 1995. | Born завжди з be, у минулому was або were.
 say: У пасиві *was* слабке, наголос падає на третю форму: *It was BUILT in 1804.* Рік 1804 читаємо *eighteen oh four*.
@@ -497,7 +497,7 @@ mc: The telephone ___ in the 1870s. | was invented* | is invented | invented
 mc: The picture was painted ___ my grandmother. | by* | from | with
 mc: Where ___ you ___? | were … born* | did … born | are … born
 gap: Coffee is ___ (grow) in Brazil. | grown
-gap: The bridge ___ destroyed in the war. | was
+gap: The bridge ___ destroyed in the war. | was / got / has been
 gap: The bread was cut ___ a sharp knife. | with / using
 ord: English is spoken in many countries / In many countries English is spoken | Англійською говорять у багатьох країнах
 ord: When was this church built | Коли збудували цю церкву?
@@ -523,7 +523,7 @@ goal: Утвориш пасив у будь-якому часі, змінивш�
 x The road is repairing now. | The road is being repaired now. | Дорогу ремонтують люди, тому пасив.
 x The work must finished. | The work must be finished. | Після must потрібне be.
 x It has sent yesterday. | It was sent yesterday. | З yesterday Past Simple, і в пасиві потрібне be.
-say: *Has been* звучить /həz bɪn/, *is being* /ɪz ˈbiːɪŋ/. Різниця між *been* і *being* лише в кінці слова, тому зважай і на *has* чи *is*.
+say: *Has been* звучить /həz bɪn/, *is being* /ɪz ˈbiːɪŋ/. У *been* один склад, у *being* два. Зважай і на *has* чи *is*.
 v: repair | ремонтувати; ремонт | The road is being repaired.
 v: order online | замовити онлайн | I ordered it online.
 v: ship it | відправити, відвантажити | They shipped it yesterday.
@@ -563,7 +563,7 @@ goal: Скажеш, що послугу для тебе робить майст�
 | минуле | *She had her photo taken.* |
 | майбутнє | *I’m going to have my eyes checked.* |
 | порада | *You should have that tooth looked at.* |
-Питаємо й заперечуємо через *do / did*: *Where do you **have** your hair **cut**? I didn’t have it repaired.*
+У Present Simple і Past Simple питаємо й заперечуємо через *do / does / did*: *Where do you **have** your hair **cut**? I didn’t have it repaired.*
 У розмові замість *have* часто кажуть *get*: *I need to **get** my phone **fixed**.*
 + I had my hair cut yesterday. | Я вчора підстриглася в перукарні.
 + We’re having a new kitchen put in. | Нам ставлять нову кухню.
@@ -648,11 +648,11 @@ mc: This knife is used ___ bread. | for cutting* | for cut | to cutting
 mc: First the milk ___, and then the eggs ___. | is heated … are added* | heats … add | is heating … are adding
 mc: The set consists ___ six cups. | of* | from | with
 mc: ___ the tea is ready, pour it into cups. | Once* | Until | Unless
-gap: What is this button ___ for? | used
-gap: ___ sure the window is closed. | Make
-gap: The leaves are ___ (dry) in the sun. | dried
+gap: What is this button ___ for? | used / meant / designed / intended
+gap: ___ sure the window is closed. | Make / Be
+gap: The leaves are ___ (dry) in the sun. (Present Simple, пасив) | dried
 ord: It is used to open bottles | Цим відкривають пляшки
-ord: Finally the bread is taken out of the oven | Насамкінець хліб виймають з печі
+ord: Finally the bread is taken out of the oven / The bread is finally taken out of the oven | Насамкінець хліб виймають з печі
 
 --- wrap
 read: The wall is rebuilt | Стіну відбудовано
@@ -704,7 +704,7 @@ x She said me that she was tired. | She told me that she was tired. | Say me н�
 x He told that he was sick. | He said that he was sick. | Після tell потрібна людина.
 x I asked from him a question. | I asked him a question. | Без прийменника.
 x She said me to wait. | She told me to wait. | Наказ передає tell … to.
-say: *Said* звучить /sɛd/, не «сейд». *Says* теж несподіване: /sɛz/. *Asked* /æskt/: три приголосні разом, але в потоці чути лише /æst/.
+say: *Said* звучить /sɛd/, не «сейд». *Says* теж несподіване: /sɛz/. *Asked* /æskt/: три приголосні разом, а у швидкій мові часто чути /æst/.
 v: say hello to | передати вітання, привітатися з | Say hello to your mom.
 v: told | розповів, сказав (комусь) | He told us everything.
 v: joke | жарт | He told a joke.
@@ -748,7 +748,7 @@ goal: Передаси чужі слова так, як це роблять ан
 | *“I **must** go.”* | *He said he **had to** go.* |
 Українською час не змінюється: «Він сказав, що **працює**». Тому про цей крок легко забути.
 # Змінюються й інші слова
-*here → there, today → that day, tomorrow → the next day, yesterday → the day before, this → that, ago → before*
+Якщо час чи місце розмови вже інші: *here → there, today → that day, tomorrow → the next day, yesterday → the day before, this → that, ago → before*
 # Коли крок не потрібен
 Якщо сказане досі правда, можна лишити теперішній: *She said she **lives** in Lviv.* Якщо головне дієслово в теперішньому, нічого не змінюємо: *He **says** he’s tired.*
 + Olha said she was waiting for a call. | Ольга сказала, що чекає на дзвінок.
@@ -781,8 +781,8 @@ mc: “I will help.” → He said he ___ help. | would* | will to | had
 mc: “I bought a car.” → He told me he ___ a car. | had bought* | has bought | buys
 mc: “We can’t come tomorrow.” → They said they couldn’t come ___. | the next day* | yesterday | the day before
 gap: “I live alone.” → He said he ___ alone. | lived / lives
-gap: “I’ve lost it.” → She said she ___ lost it. | had / ’d
-gap: “I must go.” → He said he ___ to go. | had
+gap: “I’ve lost it.” → She said she ___ lost it. | had / ’d / has / ’s
+gap: “I must go.” → He said he ___ to go. | had / has
 ord: He told me that he was busy | Він сказав мені, що зайнятий
 ord: She said she would call me later | Вона сказала, що подзвонить мені пізніше
 
@@ -816,7 +816,7 @@ v: salary | зарплата | They asked about my salary.
 v: employer | роботодавець | My employer pays for the course.
 v: previous job | попередня робота | Why did you leave your previous job?
 v: strength | сильна сторона, сила | What are your strengths?
-v: weakness | слабка сторона | Chocolate is my weakness.
+v: weakness | слабкість, слабка сторона | Chocolate is my weakness.
 v: personal | особистий | That’s a personal question.
 v: curious | допитливий, цікавий | I’m just curious.
 v: polite | ввічливий | He’s always polite.
@@ -833,7 +833,7 @@ mc: He asked ___ I spoke French. | if* | that | did
 mc: Could you tell me how much ___? | it costs* | does it cost | costs it
 mc: “Don’t be late!” → She told us ___. | not to be late* | to be not late | don’t be late
 gap: Do you know where the exit ___? | is
-gap: “What do you want?” → He asked what I ___. | wanted
+gap: “What do you want?” → He asked what I ___. | wanted / want
 gap: I don’t know ___ he’ll come or not. (чи) | whether / if
 ord: Could you tell me where the station is | Чи не скажете, де вокзал?
 ord: She asked me if I was hungry | Вона спитала мене, чи я голодний
@@ -884,7 +884,7 @@ mc: ___ the news, the road is closed. | According to* | Apparently | In my opini
 mc: – My grandfather died last week. – … | I’m so sorry to hear that.* | You’re kidding! | Congratulations!
 mc: The news ___ surprising. | is* | are | were
 mc: Не впевнений, бо лише чув: | Apparently, she’s left.* | She has definitely left. | I saw her leave.
-gap: In my ___, it’s a bad idea. | opinion / view
+gap: In my ___, it’s a bad idea. | opinion / view / experience / estimation
 gap: Congratulations ___ your wedding! | on
 gap: There’s a ___ that the factory will close. (чутка) | rumor / rumour
 ord: I have heard that they are moving | Я чув, що вони переїжджають
@@ -934,7 +934,7 @@ goal: Зробиш висновок із того, що бачиш, і скаж�
 x He mustn’t be at home. The windows are dark. | He can’t be at home. The windows are dark. | Впевнене «ні» в здогаді: can’t.
 x She must to be sick. | She must be sick. | Після must без to.
 x It can be true. I’m not sure. | It might be true. I’m not sure. | Про можливість тут і зараз: might або could.
-say: У здогадах *must* звучить наголошено: *You MUST be Anna!* Перед приголосним /t/ зникає: *must be* /ˈmʌs bi/.
+say: У здогадах *must* часто наголошуємо: *You MUST be Anna!* Перед приголосним /t/ зазвичай зникає: *must be* /ˈmʌs bi/.
 v: guess right | вгадати | You guessed right!
 v: certain | певний, упевнений | I’m certain about it.
 v: clue | підказка, зачіпка | The police found a clue.
@@ -967,7 +967,7 @@ ord: That cannot be the right answer | Це не може бути правил�
 == Be able to, manage to | Be able to, manage to
 goal: Скажеш, що змога є, була, буде або що врешті вдалося.
 # Там, де can не має форми
-*Can* існує лише в теперішньому і має минуле *could*. Для інших часів беремо *be able to*.
+*Can* має лише одну іншу форму, минулу *could*. Про домовленість на майбутнє теж кажемо *can*: *I can help tomorrow.* Де потрібна інша форма (*will…, have…, to…*), беремо *be able to*.
 | Час | Приклад |
 | майбутнє | *I**’ll be able to** help tomorrow.* |
 | Present Perfect | *I **haven’t been able to** sleep.* |
@@ -1058,7 +1058,7 @@ mc: You’re not ___ to smoke in the building. | allowed* | let | made
 mc: The meeting was ___ to start at nine, but nobody’s here. | supposed* | allowed | made
 mc: The teacher made us ___ the text again. | read* | to read | reading
 gap: We ___ allowed to use calculators on the exam yesterday. (не) | weren’t / were not
-gap: You’re ___ to take off your shoes. (так заведено) | supposed / expected
+gap: You’re ___ to take off your shoes. (так заведено) | supposed / expected / meant
 gap: Let me ___ (explain). | explain
 ord: Are we allowed to take photos here | Тут можна фотографувати?
 ord: I was supposed to call you yesterday / Yesterday I was supposed to call you | Я мав подзвонити тобі вчора
@@ -1106,11 +1106,11 @@ d: Waiter | Another pencil? | Інший олівець?
 d: Guest | Another soup, please. | Інший суп, будь ласка.
 mc: Would you mind ___ the door? | closing* | to close | close
 mc: – Would you mind if I sat here? – … (не проти) | No, not at all.* | Yes, I would. | Yes, please don’t.
-mc: I was ___ if you could help me. | wondering* | asking you | wanting
+mc: I was ___ if you could help me. | wondering* | wonder | wanting
 mc: I’d like ___ complaint. | to make a* | make a | to do a
 gap: I’m ___ there’s a mistake in the bill. (на жаль) | afraid
 gap: I really ___ your help. (ціную) | appreciate / value
-gap: Could I ___ the menu, please? | have / see / get
+gap: Could I ___ the menu, please? | have / see / get / look at / take a look at / have a look at
 ord: Would you mind turning the music down / Would you mind turning down the music | Ви не могли б зробити музику тихіше?
 ord: I would like to speak to the manager | Я хотів би поговорити з керівником
 
@@ -1120,7 +1120,7 @@ r: King Herod had put Peter in prison. He was supposed to be judged the next day
 r: Suddenly a light shone, and an angel stood next to him. “Get up quickly!” The chains fell off. “Put on your clothes and follow me.” Peter thought he must be seeing a vision. They walked past the guards, and the iron gate opened by itself.
 r: Peter went to a house where many people were praying, and he knocked. A girl named Rhoda heard his voice. She was so happy that she forgot to open the door! She ran back and said, “Peter is outside!”
 r: “You must be crazy,” they told her. “It can’t be Peter. It must be his angel.” But Peter kept knocking. When they finally opened the door, they couldn’t believe their eyes.
-r: They had been asking God for exactly this. And when God answered, they were the last to believe it!
+r: They had been praying for Peter all that time. And when God answered, they could hardly believe it!
 v: judge | судити; суддя | Don’t judge others.
 v: chain | ланцюг | The chains fell off.
 v: guard | охоронець, вартовий | The guards were asleep.
@@ -1154,7 +1154,7 @@ goal: Поставиш коми так, щоб речення означало �
 | *that* | можна | не можна |
 | пропустити слово | можна, якщо далі підмет | не можна |
 Українською частину з «який» завжди виділяємо комами, англійською коми змінюють зміст.
-+ The students who passed the exam were happy. | Студенти, які склали іспит, раділи. (лише вони)
++ The students who passed the exam were happy. | Студенти, які склали іспит, раділи. (саме ті, хто склав)
 + The students, who passed the exam, were happy. | Студенти раділи: вони всі склали іспит.
 + Odesa, which is on the Black Sea, has a big port. | Одеса, що стоїть на Чорному морі, має великий порт.
 # Which про все речення
@@ -1187,9 +1187,9 @@ mc: She sang for an hour, ___ surprised everyone. | which* | what | that
 mc: People ___ smoke pay more for insurance. | who* | , who | which
 gap: Ivan Franko, ___ books are read all over Ukraine, was born in 1856. | whose
 gap: The bag ___ I bought yesterday is already broken. | that / which
-gap: Lviv, ___ I studied, is a beautiful city. | where
+gap: Lviv, ___ I studied, is a beautiful city. | where / in which
 ord: The man who lives next door is a pilot | Чоловік, який живе по сусідству, — пілот
-ord: He forgot my name which was embarrassing | Він забув моє ім’я, і це було незручно
+ord: He forgot my name, which was embarrassing | Він забув моє ім’я, і це було незручно
 
 == Articles: the harder cases | Артиклі: складніші випадки
 goal: Розберешся з артиклями в назвах, загальних твердженнях і сталих виразах.
@@ -1234,10 +1234,10 @@ d: Myron | It really is short. It lost two words. | Справді коротк�
 mc: ___ is more important than money. | Health* | The health | A health
 mc: They sailed across ___. | the Atlantic Ocean* | Atlantic Ocean | an Atlantic Ocean
 mc: My brother is sick. He’s been ___ for three days. | in bed* | in the bed | in a bed
-mc: She plays ___ violin in the orchestra. | the* | – | at
+mc: She plays ___ violin in the orchestra. | the* | an | at
 mc: ___ Carpathians are lower than ___ Alps. | The … the* | – … – | The … –
 gap: ___ unemployed need more support. | The
-gap: We go to school ___ bus. | by
+gap: We go to school ___ bus. | by / on the / on a
 gap: The sun rises in ___ east. | the
 ord: Life is full of surprises | Життя сповнене несподіванок
 ord: The rich should help the poor | Багаті мають допомагати бідним
@@ -1287,7 +1287,7 @@ mc: I’ll never forget ___ the ocean for the first time. | seeing* | to see | s
 mc: If the key doesn’t work, try ___ it the other way. | turning* | turn | to turning
 gap: I regret ___ (not study) harder in school. | not studying / not having studied
 gap: I forgot ___ (lock) the door this morning! | to lock
-gap: She went on ___ (read) as if nothing had happened. | reading
+gap: She went on ___ (read) as if nothing had happened. (продовжила) | reading
 ord: We stopped to buy some water | Ми зупинилися купити води
 ord: I remember meeting him in Lviv | Я пам’ятаю, як познайомився з ним у Львові
 
@@ -1335,7 +1335,7 @@ d: Man | Oh no. He wasn’t upset, was he? | Ой. Він не засмутив�
 d: Woman | Not at all. He only comes for the books now! | Анітрохи. Тепер ходить лише по книжки!
 mc: It’s a beautiful day, ___? | isn’t it* | is it | doesn’t it
 mc: You haven’t seen my glasses, ___? | have you* | haven’t you | did you
-mc: Your parents live in Poltava, ___? | don’t they* | aren’t they | do they
+mc: Your parents live in Poltava, ___? | don’t they* | aren’t they | did they
 mc: Let’s take a break, ___? | shall we* | will we | don’t we
 mc: She used to dance, ___? | didn’t she* | wasn’t she | used she
 gap: You can drive, ___ you? | can’t
@@ -1432,12 +1432,12 @@ goal: Складеш англійське резюме й короткий ли�
 | мови | *Languages: Ukrainian (native), English (B1)* |
 У США й Британії не додають фото, дату народження й сімейний стан. У США кажуть *résumé*, у Британії *CV*.
 # Дієслова замість посад
-Кожен рядок досвіду починай з дієслова в минулому, без *I*: ***Managed** a team of six. **Increased** sales by 15%. **Taught** English to adults.* Цифри переконують краще за прикметники.
+Кожен рядок досвіду починай з дієслова без *I*. Про колишню роботу пиши в минулому, про теперішню — у Present Simple: ***Managed** a team of six. **Increased** sales by 15%. **Taught** English to adults.* Цифри переконують краще за прикметники.
 # Супровідний лист: чотири абзаци
 1. На яку посаду й звідки дізнався: *I am writing to apply for the position of…*
 2. Чому ти підходиш: один-два приклади.
 3. Чому саме ця компанія.
-4. Подяка: *I would welcome the opportunity to discuss my application.*
+4. Подяка: *Thank you for your time. I would welcome the opportunity to discuss my application.*
 + Please find attached my résumé. | Моє резюме у вкладенні.
 + I am available to start immediately. | Можу почати відразу.
 + References are available on request. | Рекомендації надам на прохання.
@@ -1450,7 +1450,7 @@ v: résumé | резюме (амер.) | Her résumé is one page long.
 v: cover letter | супровідний лист | Write a short cover letter.
 v: education | освіта | Education is important.
 v: degree | диплом про вищу освіту; градус | She has a degree in law.
-v: increase | збільшувати; зростання | Sales increased by ten percent.
+v: increase | збільшувати, зростати; зростання | Sales increased by ten percent.
 v: manage | керувати | He manages a small team.
 v: develop | розвивати, розробляти | We developed a new app.
 v: opportunity | можливість, нагода | It’s a great opportunity.
@@ -1568,13 +1568,13 @@ d: Listener | Can I ask a question now? | А можна запитати зар�
 d: Speaker | Of course. | Звісно.
 d: Listener | Is it OK to sleep during a presentation? | А під час презентації спати можна?
 d: Speaker | That’s a good question. Let me move on to point two, quickly! | Гарне запитання. Перейду швиденько до другого пункту!
-mc: Today I’d like to talk ___ our new project. | about* | on | over
+mc: Today I’d like to talk ___ our new project. | about* | at | from
 mc: ___ you can see on this slide, sales are up. | As* | How | That
 mc: Не знаєш відповіді: | I’m not sure, but I can find out for you.* | No idea. Next! | It’s a stupid question.
 mc: Let’s ___ to the next point. | move on* | go up | moved
 gap: To ___ up, we need more time. (підсумовуючи) | sum / wrap
 gap: Thank you for ___ (listen). | listening
-gap: Let me ___ you an example. | give / show
+gap: Let me ___ you an example. | give / show / offer
 ord: Does that answer your question | Це відповідає на ваше запитання?
 ord: Let me start with a short story | Почну з короткої історії
 
@@ -1711,7 +1711,7 @@ mc: Can you ___ me a favor? | do* | make | take
 mc: Let’s ___ a photo in front of the church. | take* | make | do
 mc: The concert will ___ place on Sunday. | take* | have | make
 mc: I always ___ my homework before dinner. | do* | make | have
-gap: You have to ___ a decision today. | make / take
+gap: You have to ___ a decision today. | make / take / reach / come to
 gap: Did you ___ part in the race? | take
 gap: Don’t worry. Just ___ your best. | do / try
 ord: She has made a lot of progress | Вона досягла великого прогресу
@@ -1781,7 +1781,7 @@ goal: Напишеш коротке есе: одна думка, дві прич
 # Стиль
 В есе уникаємо скорочень (*do not*, а не *don’t*), слів *a lot, thing, good* та розмовних зворотів. Замість *I think* щоразу бери різне: *I believe, in my opinion, it seems to me*.
 # Зв’язки
-*However* «проте» починає речення, після нього кома: *Phones are useful. **However**, they can distract us.* *Therefore* «тому», *in addition* «крім того», *although* «хоча».
+*However* «проте» найчастіше починає речення, і після нього ставимо кому: *Phones are useful. **However**, they can distract us.* *Therefore* «тому», *in addition* «крім того», *although* «хоча».
 + In my view, children should learn to cook at school. | На мою думку, дітей треба вчити готувати в школі.
 + Although it takes time, it saves money. | Хоча це й забирає час, зате заощаджує гроші.
 + For these reasons, I believe that reading aloud still matters. | Тому я вважаю, що читати вголос досі важливо.
@@ -1813,16 +1813,16 @@ mc: ___ it was raining, we went for a walk. | Although* | However | In addition
 mc: Перший абзац есе має: | назвати тему й твою думку* | розповісти довгу історію | повторити висновок
 mc: Для есе краще: | It is not necessary.* | It ain’t necessary. | It’s no big deal.
 gap: ___ my opinion, this rule is fair. | In
-gap: In ___, schools should start later. (на завершення) | conclusion
+gap: In ___, schools should start later. (на завершення) | conclusion / closing / summary
 gap: Another ___ is that it is cheaper. (причина) | reason
 ord: For these reasons I believe that sports are important | Тому я вважаю, що спорт важливий
 ord: Although it was difficult we finished on time / We finished on time although it was difficult | Хоча було важко, ми закінчили вчасно
 
 --- wrap
 read: Martha and Mary | Марта і Марія
-r: On the way to Jerusalem, Jesus came to a village where a woman named Martha lived. She was a generous host, and she welcomed him into her home. She wanted to do everything well: make a good dinner, do the dishes, find a seat for each guest.
+r: On the way to Jerusalem, Jesus came to a village where a woman named Martha lived. She was a generous host, and she welcomed him into her home. She wanted to do everything well, and there was a lot to prepare.
 r: She had a sister called Mary. Mary didn’t help. She sat down at Jesus’ feet and listened to every word he said.
-r: Martha was getting more and more tired and annoyed. Finally she couldn’t stand it any longer. “Lord, don’t you care that my sister has left me to do all the work by myself? Tell her to help me!”
+r: Martha had so much to do that she was getting more and more annoyed. Finally she couldn’t stand it any longer. “Lord, don’t you care that my sister has left me to do all the work by myself? Tell her to help me!”
 r: Jesus wasn’t angry with her. He said her name twice, gently. “Martha, Martha, you are worried and upset about many things, but only one thing is necessary. Mary has chosen the better part, and it will not be taken away from her.”
 r: Martha’s dinner was a gift of love. However, the guest in her house had brought something greater than dinner, and she had almost missed it.
 v: welcome someone | привітати, прийняти когось | They welcomed us warmly.

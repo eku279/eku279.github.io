@@ -17,7 +17,7 @@
 
 182 lessons in 45 units. Each unit ends with a Bible story retold at that level, a writing task, idioms and a culture note.
 
-The lessons were written by Claude (Anthropic), and Gemini reviewed every level once for mistakes in English and Ukrainian; the real ones it found were corrected. On December 27, 2026 Google Antigravity (also Gemini) read C1 and C2 again; Claude checked its 14 points and corrected them. The page of common mistakes (`mistakes.html`) was added later and Gemini has not reviewed it yet. No teacher or native-speaking editor has checked the whole course yet, so mistakes are possible. Corrections are welcome: open an issue, or edit the text files below.
+The lessons were written by Claude (Anthropic), and Gemini reviewed every level once for mistakes in English and Ukrainian; the real ones it found were corrected. On December 27, 2026 Google Antigravity (also Gemini) read C1 and C2 again; Claude checked its 14 points and corrected them. The same day ChatGPT (OpenAI) read B1 and B2 line by line; Claude checked its 140 points, corrected 98 lines, and Gemini reviewed the corrections. The page of common mistakes (`mistakes.html`) was added later and Gemini has not reviewed it yet. No teacher or native-speaking editor has checked the whole course yet, so mistakes are possible. Corrections are welcome: open an issue, or edit the text files below.
 
 ## How it is built
 
