@@ -71,6 +71,7 @@ PAGE = {
     "/plakaty/": ("Для дошки в церкві, укритті чи гуртожитку", "For a board in a church, a shelter or a dorm"),
     "/susidy/": ("Аркуші, щоб навідувати одне одного без світла", "Sheets for looking in on each other in power cuts"),
     "/svitlo/": ("План церкви на випадок відключень", "A plan for a church during power cuts"),
+    "/games/two-by-two/": ("Гра про Ноя, який повірив Богові", "A game about Noah, who believed God"),
     "/games/holy-war/": ("Захисти місто Мансоул", "Defend the town of Mansoul"),
 }
 

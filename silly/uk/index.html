@@ -87,7 +87,8 @@ footer a{color:#fff;text-underline-offset:3px}
 const all=document.getElementById('all'),grp=document.getElementById('grp');
 grp.onclick=()=>{const on=all.classList.toggle('only');grp.setAttribute('aria-pressed',on);grp.textContent=on?'Показати всі ігри':'Грати гуртом'};
 document.getElementById('any').onclick=()=>{const g=all.classList.contains('only')?[...all.querySelectorAll('[data-group] a')].map(a=>a.getAttribute('href').replace(/\/$/,'')):0;
-location.href=(g?g[Math.floor(Math.random()*g.length)]:'../'+another()+'/uk')+'/'};
+location.href=(g?g[Math.floor(Math.random()*g.length)]:'../'+another()+'/uk')+'/'+location.search};
+if(location.hash==='#group')grp.click();
 </script>
 </body>
 </html>

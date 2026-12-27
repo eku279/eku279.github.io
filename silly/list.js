@@ -6,3 +6,5 @@ function another(now){
   if(now){seen=seen.filter(g=>g!==now).concat(now).slice(-10);try{sessionStorage.setItem('silly-seen',JSON.stringify(seen))}catch(e){}}
   const left=SILLY.filter(g=>!seen.includes(g));return left[Math.floor(Math.random()*left.length)];
 }
+// /silly/?l=en (from the English course and the club page) keeps the games in English from one to the next.
+if(/[?&]l=en\b/.test(location.search))document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(a&&!a.matches('.twin')&&a.origin===location.origin&&a.pathname.startsWith('/silly/'))a.search='?l=en'},true);
