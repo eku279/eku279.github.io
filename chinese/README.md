@@ -26,7 +26,7 @@ Each lesson has a dialogue, words, grammar with examples, two or three common mi
 - `index.html`, `app.js`: the site. No framework and no build step.
 - `lessons/*.txt`: the lessons as plain text. **Edit these.**
 - `lessons/c2-more.txt`: the HSK 7–9 words that no lesson uses (`word|uk|en`, with `{reading}` when a word has two).
-- `lessons/mistakes.txt`: the common mistakes, 303 in all, two or three for each lesson (`lesson|wrong|right|meaning uk|en|why uk|why en`; a field may be `uk~en`). They come after the grammar in the lesson, in its practice and on `#mistakes`. The right sentence gets its pinyin from the script, so check it after a change. Gemini has reviewed the Chinese and Ukrainian text of A0 and A1; the other levels are still to come. No native speaker has checked them yet.
+- `lessons/mistakes.txt`: the common mistakes, 303 in all, two or three for each lesson (`lesson|wrong|right|meaning uk|en|why uk|why en`; a field may be `uk~en`). They come after the grammar in the lesson, in its practice and on `#mistakes`. The right sentence gets its pinyin from the script, so check it after a change. Gemini has reviewed the Chinese and Ukrainian text of all levels, and the points that held up were corrected. No native speaker has checked them yet.
 - `lessons/placement.txt`: which lesson questions the "What is my level?" page (`#level`) may ask. It gives up to five a level, moves up after four right answers and down after two wrong ones, and suggests the lowest level that was not passed.
 - `lessons/roadmap.txt`: the plan the levels were written from.
 - `data/*.json`: made from the lessons by `tools/build.py`. Don't edit by hand.
