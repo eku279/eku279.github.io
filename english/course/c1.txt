@@ -47,7 +47,7 @@ mc: Only after the war ___. | did they return* | they returned | returned they d
 gap: Under no circumstances ___ you sign it without reading. (слід) | should / must
 gap: Little ___ she know that we were planning a party. | did
 gap: Hardly had he spoken ___ the lights went out. | when / before
-ord: Never have I heard such beautiful singing | Ніколи я не чув такого гарного співу
+ord: Never have I heard such beautiful singing | Ніколи я не чув такого гарного співу (почни з never)
 ord: Not only did he apologize but he also paid | Він не лише вибачився, а й заплатив
 
 == Fronting and advanced clefts | Винесення вперед і складні cleft-речення
@@ -149,7 +149,7 @@ mc: This is the ___ place where we first met. | very* | much | own
 mc: ___ have some more cake! | Do* | Does | Did
 gap: The president ___ opened the hospital. (особисто, він) | himself / personally
 gap: Not a ___ mistake! Well done! (жодної) | single
-gap: She built the house with her ___ hands. | own / bare
+gap: She built the house with her ___ hands. | own / bare / very own
 ord: What on earth are you doing here | Що ж ти тут таке робиш?
 ord: I do hope you will be able to come | Дуже сподіваюся, що ти зможеш прийти
 
@@ -232,7 +232,7 @@ mc: What worried Paul about the church in Philippi? | rivalry among the believer
 mc: “The poem runs in the opposite direction” means that Christ ___. | moved down instead of climbing* | left Philippi | refused to come
 mc: Why is “no less” used about death on a cross? | to stress how shameful it was* | to show it was quick | to compare two crosses
 mc: What does the last paragraph contrast? | self-hatred and freedom* | slaves and children | stone and wood
-write: Напиши промову на дві хвилини (200–230 слів) на честь людини, яку мало хто помічає. Ужий дві інверсії, один cleft, одне емфатичне do і хоча б два випадки еліпсису.
+write: Напиши промову на дві хвилини (200–230 слів) на честь людини, яку мало хто помічає. Використай дві інверсії, один cleft, одне емфатичне do і хоча б два випадки еліпсису.
 model: Dear friends, we usually clap for the people on this stage. Tonight I would like us to turn around and look at the back of the hall. Standing by the light switches, as she does every Friday, is Mrs. Halyna Petrenko. For thirty-one years she has cleaned this building. Never have I arrived before her, though I have tried to. Never have I left after her, though I once pretended to. What few of you know is that she keeps a box of gloves in her closet. Lost ones. Each winter she washes them, finds them partners, not always matching, and gives them to children who come without. When I asked her why she had never told anyone, she looked at me with genuine surprise. “Told them what?” she said. Some people want to change the world and announce it. Others simply do so. Mrs. Petrenko, I know you hate this kind of attention, and I do apologize. But not until we learn to see people like you will we understand what holds a community together. It isn’t speeches. It’s clean floors, warm hands, and somebody who stays until the last light is out. So tonight, for once, please sit down. We’ll get the lights.
 culture: Hoist with his own petard | Шекспір лишив нам вислів *hoist with his own petard* («Гамлет»): хтось підірвався на власній міні, тобто попався у власну пастку. *Own* тут робить усю роботу: іронія в тому, що пастка саме **своя**.
 idiom: to blow your own trumpet | хвалитися, сурмити про свої заслуги (амер. toot your own horn) | I don’t want to blow my own trumpet, but it was my idea.
@@ -463,7 +463,7 @@ mc: Why was the case so difficult? | There were no witnesses.* | The king was ol
 mc: What was the real purpose of Solomon’s order? | to reveal the true mother* | to punish both women | to frighten the crowd
 mc: How did the true mother show herself? | She preferred to lose him rather than have him killed.* | She argued louder. | She took the sword.
 mc: What does the final sentence point to? | Christ dying for the guilty* | another court case | Solomon’s death
-write: Напиши офіційного листа (200–230 слів) до міської ради: опиши проблему в районі й запропонуй рішення. Ужий умовний спосіб (suggest that … be), дві інверсії й два складні модальні.
+write: Напиши офіційного листа (200–230 слів) до міської ради: опиши проблему в районі й запропонуй рішення. Використай умовний спосіб (suggest that … be), дві інверсії й два складні модальні.
 model: Dear Members of the Council, I am writing on behalf of the residents of Kanatna Street regarding the crosswalk outside School No. 121. Although the crossing appears to have been repainted in the spring, drivers are unlikely to notice it before sunrise, since the only street lamp has been broken for months. In November a girl of nine was struck by a car. Had the driver been going any faster, she would not be alive today. We do not wish to accuse anyone. We are, however, convinced that without action a second accident is bound to happen. We therefore request that the lamp be replaced without delay and that a speed bump be installed on each side of the crossing. We would also suggest that the matter not be postponed until the next budget, as the total cost is likely to be modest; two local companies have already offered to help with the work. Were the Council to agree, volunteers from our street would gladly assist crossing guards during the morning rush. Every child is entitled to walk to school in safety. Should you require further information, including photographs and the signatures of 214 residents, please do not hesitate to contact me. Sincerely, Roman Hnatiuk
 culture: God save the King | Гімн Сполученого Королівства починається умовним способом: *God save the King* означає «Хай Бог береже короля». Будь це звичайний теперішній, було б *God saves*. Так само збудовано *God bless America* і *Long live Ukraine*.
 idiom: to split the difference | зійтися посередині, поділити різницю навпіл | You say 100, I say 80. Let’s split the difference.
@@ -490,7 +490,7 @@ goal: Перетвориш дію на поняття, щоб писати ст�
 x The government failed. This made people lose trust. | The government’s failure led to a loss of trust. | Дві події в одному реченні.
 x We did an analyze. | We did an analysis. / We analyzed it. | Іменник: analysis, у множині analyses.
 x We made a discussion about it. | We discussed it. | Дієслово коротше й природніше.
-say: Наголос мандрує: *ANalyze → aNALysis, deCIDE → deCIsion, phoTOGraphy, PHOtograph, photoGRAPHic*. Вчи іменник одразу з наголосом.
+say: Наголос мандрує: *ANalyze → aNALysis, exPLAIN → explaNAtion, phoTOGraphy, PHOtograph, photoGRAPHic*. Вчи іменник одразу з наголосом.
 v: analysis | аналіз | The analysis took weeks.
 v: analyze | аналізувати | They analyzed the results.
 v: growth | зростання, ріст | Growth has slowed.
@@ -628,13 +628,13 @@ goal: Користуватимешся комою, тире, крапкою з �
 | **,** | див. нижче | |
 # Кома рятує життя
 *Let’s eat, Grandma!* Їжмо, бабусю! *Let’s eat Grandma!* З’їжмо бабусю!
-*She likes cooking, her family and her dog.* Без першої коми вийде канібалізм.
+*She likes cooking, her family and her dog.* Без коми вийде канібалізм.
 # Де українська ставить кому, а англійська ні
 Перед *that*: *I know **that** he came.* Перед *because, if, when* посеред речення: *Call me **if** you’re late.* Перед уточнювальним *who / which / that*.
 # Де кома потрібна
 Після вступної частини: *After dinner, we left.* Між двома реченнями перед *and, but, so*: *I called, **but** he was out.* Перед останнім елементом списку (*Oxford comma*, звична в США): *red, white, **and** blue*. Після *However* на початку.
 # Апостроф
-*its* — «його», *it’s* — «воно є» або «воно має»; *the boys’ room* кількох хлопців.
+*its* — «його», *it’s* — скорочення від *it is* або *it has* (*it’s been*); *the boys’ room* кількох хлопців.
 + The recipe needs three things: flour, water, and time. | Для рецепта треба три речі: борошно, вода й час.
 x I think, that it’s true. | I think that it’s true. | Перед that без коми.
 x I was tired, I went home. | I was tired; I went home. / I was tired, so I went home. | Дві незалежні частини самою комою не з’єднуємо (comma splice).
@@ -653,7 +653,7 @@ v: ambiguous | двозначний | The sentence is ambiguous.
 v: pause | пауза; робити паузу | Pause after the comma.
 v: insert | вставити | Insert a comma here.
 d: Author | You moved one comma, and now my hero is dead. | Ви переставили одну кому, і тепер мій герой мертвий.
-d: Proofreader | Let me see. “Pardon impossible to execute.” There was no comma at all. | Дайте гляну. «Pardon impossible to execute». Там коми взагалі не було.
+d: Proofreader | Let me see. “Pardon impossible to be executed.” There was no comma at all. | Дайте гляну. «Pardon impossible to be executed». Там коми взагалі не було.
 d: Author | And where did you put it? | І куди ви її поставили?
 d: Proofreader | After “impossible.” | Після «impossible».
 d: Author | It should be after “pardon”! | А треба після «pardon»!
@@ -693,7 +693,7 @@ mc: What does Luke say his sources were? | eyewitnesses* | his own memories | Th
 mc: Why does the writer find Luke trustworthy? | He admits he wasn’t there himself.* | He was rich. | He uses long sentences.
 mc: Which word does Luke use about the events? | certainty* | probability | possibility
 mc: What changes after the preface? | the style* | the author | the language
-write: Напиши вступ до невеликого дослідження (200–230 слів): тема, що вже відомо, на які джерела спираєшся, наскільки певні висновки. Ужий номіналізацію, обережні формули й принаймні одну крапку з комою.
+write: Напиши вступ до невеликого дослідження (200–230 слів): тема, що вже відомо, на які джерела спираєшся, наскільки певні висновки. Використай номіналізацію, обережні формули й принаймні одну крапку з комою.
 model: The disappearance of neighborhood bakeries from Ukrainian cities has attracted surprisingly little attention. Reports in the local press tend to present it as the inevitable result of competition from supermarkets; the reality would appear to be more complex. This study looks at eleven small bakeries that closed in Odesa between 2015 and 2021 and at three that survived. It draws on two kinds of sources: the owners’ account books, where these could be obtained, and interviews with nineteen former customers. Neither is without weaknesses. Account books record what was sold, not why, and memory is a notoriously generous witness. The analysis nevertheless suggests a pattern. In eight of the eleven cases, sales had remained relatively stable until the final year. What changed was not demand but the owner’s age and the absence of anyone willing to take over. The closure of a bakery may, in other words, be a family story rather than an economic one. Such a conclusion must remain tentative, given the small number of cases, and it cannot be assumed that other cities followed the same path. It does, however, raise a question that the supermarket theory overlooks: not who stopped buying the bread, but who stopped getting up at three in the morning to bake it.
 culture: Eats, shoots and leaves | Книжка Лінн Трасс *Eats, Shoots & Leaves* (2003) про пунктуацію стала бестселером. Назва з жарту: панда *eats shoots and leaves* (їсть пагони й листя), а із зайвою комою вона *eats, shoots and leaves*: їсть, стріляє і йде геть.
 idiom: in a nutshell | коротко, в кількох словах | In a nutshell, we need more time.
