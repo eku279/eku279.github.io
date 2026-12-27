@@ -3,7 +3,7 @@
 Безкоштовний курс англійської для тих, хто говорить українською: граматика, слова, вимова, діалоги, читання, письмо й тести.
 Сайт: https://eku279.github.io/english/
 
-*A free English course for Ukrainian speakers, from the alphabet to C2. Explanations in Ukrainian, American English with British notes.*
+*A free English course for Ukrainian speakers, from the alphabet to C2. American English with British notes. The same course with the explanations in English: https://eku279.github.io/english/en/. There, words, examples and dialogues still have their Ukrainian translation.*
 
 | Level | Lessons | Status |
 |---|---|---|
@@ -26,10 +26,11 @@ Everything is plain text and static pages. No accounts, no tracking; progress st
 - `course/a0.txt`, `course/a1.txt` and so on: the lessons
 - `course/map.txt`: the plan for A2 to C2. A level is built as soon as its lesson file exists
 - `course/build.py`: checks the lessons and writes the pages. Don't edit the `.html` files by hand
+- `course/en.json`: the explanations in English, for the pages under `en/`. After changing a Ukrainian explanation, the build stops and names it; `course/en_texts.py` lists what needs English and saves it. Claude wrote these translations; no teacher or native speaker has checked them yet
 - `course/placement.txt`: which lesson exercises the "Який у мене рівень?" page (`placement.html`) may ask. It gives up to five a level, moves up after four right answers and down after two wrong ones, and suggests the lowest level that was not passed
 - `course/mistakes.txt`: the common mistakes of Ukrainian speakers, by theme, with false friends and pronunciation. It becomes `mistakes.html`, together with the typical mistakes (`x` lines) of every lesson; its first lines explain the format
 - `course/fetch.py`: looks up transcriptions and Bible verses
-- `assets/`: styles, exercises, flashcards
+- `assets/`: styles, exercises, flashcards, shared by both languages; `en/assets/` holds only the English texts of the exercises
 - `games.html`: word games. The script is `/games/play.js`, shared with the Chinese course; `assets/app.js` gives it the words
 
 After a change:

@@ -67,11 +67,12 @@ function markup(src, from, visit, plain) {
 }
 
 // places where a string is a key or a command, never a text
+const words = new Set();   // single small English words: often code, sometimes text. --todo shows them; the ones that are text go into "also" in config.json
 const SILENT = new Set(['getElementById', 'querySelector', 'querySelectorAll', 'closest', 'matches', 'addEventListener', 'removeEventListener', 'getContext', 'getItem', 'setItem', 'removeItem', 'createElement', 'createElementNS', 'setProperty', 'getPropertyValue', 'toggle', 'contains', 'matchMedia', 'getAttribute', 'removeAttribute', 'hasAttribute', 'createOscillator', 'dispatchEvent', 'require', 'RegExp', 'Path2D', 'split', 'localeCompare', 'Error']);
-const CODE = /^(#[0-9a-f]{3,8}|[a-z][\w.#:-]*|[-\w.]+\/[-\w./]*|use strict|[\d.,\s%a-z()-]*(px|rem|em|vh|vw|deg|ms|s)\b[\s\S]*|(rgb|hsl)a?\(.*|M[\d .,a-zA-Z-]+[zZ]?|[A-Z]?[a-z]*(Key|Arrow)\w*|Arrow\w+|Escape|Enter|Tab|Space|Backspace|Digit\d|Key[A-Z])$/;
+const CODE = /^(#[0-9a-f]{3,8}|[a-z][\w.#:-]*|[-\w.]+\/[-\w./]*|use strict|(?:[\d.,%-]+\s+)*[\d.-]*\d(?:px|rem|em|vh|vw|deg|ms|s)\b[\s\S]*|[\w-]+\s[\d.]+m?s\b[\s\S]*|[.kwrpmyegbnltvohcdsiazux⏎\n]+|(rgb|hsl)a?\(.*|M[\d .,a-zA-Z-]+[zZ]?|[A-Z]?[a-z]*(Key|Arrow)\w*|Arrow\w+|Escape|Enter|Tab|Space|Backspace|Digit\d|Key[A-Z])$/;
 
 function script(src, from, visit, where, c) {
-  const all = c.all, still = new Set(c.data || []);   // c.data: constants that stay as they are
+  const all = c.all, still = new Set(c.data || []), also = new Set(c.also || []);   // c.data: constants that stay as they are
   let ast;
   try { ast = acorn.parse(src, { ecmaVersion: 'latest', sourceType: 'script', allowReturnOutsideFunction: true }); } catch (e) { throw Error(`${where}: ${e.message}`); }
   const edits = [], used = new Set();
@@ -100,7 +101,7 @@ function script(src, from, visit, where, c) {
   walk.fullAncestor(ast, (n, _s, anc) => {
     if (n.type === 'Literal' && typeof n.value === 'string') {
       if (used.has(n.start) || quiet(anc)) return; used.add(n.start);
-      if (from === 'en' && !all && CODE.test(n.value)) return;
+      if (from === 'en' && !all && CODE.test(n.value) && !also.has(n.value)) { if (/^[a-z]{3,}$/.test(n.value)) words.add(n.value); return; }
       if (!wanted(n.value, from)) return;
       const r = markup(n.value, from, visit);
       if (r !== n.value) edits.push([n.start, n.end, quote(r)]);
@@ -109,7 +110,7 @@ function script(src, from, visit, where, c) {
       const p = anc[anc.length - 2]; if (p?.type === 'TaggedTemplateExpression' || quiet(anc)) return;
       let text = ''; n.quasis.forEach((q, i) => { text += q.value.cooked.replace(/\{(\d+)/g, '\u0001$1') + (i < n.expressions.length ? `{${i + 1}}` : ''); });
       if (!wanted(text, from)) return;
-      if (from === 'en' && !all && !n.expressions.length && CODE.test(text)) return;
+      if (from === 'en' && !all && !n.expressions.length && CODE.test(text) && !also.has(text)) return;
       const r = markup(text, from, visit);
       if (r === text) return;
       edits.push([n.start, n.end, { r, n }]);
@@ -166,12 +167,12 @@ function build(c, mode) {
     out = out.replace(/(\s(?:src|href|srcset|poster)=)(["']?)([^"'\s>]+)/g, (m, k, q, u) => (/^([a-z]+:|\/|#|\{|\$)/i.test(u) || own.has(u.replace(/[?#].*/, '')) ? m : k + q + deep + u));
     const A = '/' + a.replace(/index\.html$/, ''), B = '/' + b.replace(/index\.html$/, '');
     out = out.replace(/<html([^>]*?)\slang="[^"]*"/, `<html$1 lang="${to}"`).replaceAll(`"${HOME}${A}"`, `"${HOME}${B}"`)
-      .replace(/<!--twin-->[\s\S]*?<!--\/twin-->/g, m => m.replace(/data-lang="\w+"/, `data-lang="${to}"`).replace(/data-other="[^"]*"/, `data-other="${A}"`))
+      .replace(/<!--twin-->[\s\S]*?<!--\/twin-->/g, m => m.replace(/data-lang="\w+"/, `data-lang="${to}"`).replace(/data-other="[^"]*"/, `data-other="${A}"`).replace(new RegExp(`(hreflang="${from}" href=")[^"]*`), `$1${HOME}${A}`))
       .replace(/<a class="twin"([^>]*)>[^<]*<\/a>/g, (m, x) => `<a class="twin"${x.replace(/href="[^"]*"/, `href="${A}"`).replace(/lang="\w+"/g, `lang="${from}"`)}>${from === 'uk' ? 'Українська' : 'English'}</a>`);
     for (const [x, y] of c.replace || []) { if (!out.includes(x) && c.pages.length === 1) console.warn(`${c.id}: nothing to replace: ${x.slice(0, 60)}`); out = out.replaceAll(x, y); }
     files.push([b, out]);
   }
-  if (mode === 'todo') { for (const [t, n] of todo) console.log(`${n}|${t.replace(/\n/g, '⏎')}`); return todo; }
+  if (mode === 'todo') { for (const [t, n] of todo) console.log(`${n}|${t.replace(/\n/g, '⏎')}`); if (words.size) console.log('# single words left out: ' + [...words].join(' ')); return todo; }
   if (mode === 'add') return { map, todo, file };
   for (const [b, s] of files) { fs.mkdirSync(path.dirname(`${ROOT}/${b}`), { recursive: true }); fs.writeFileSync(`${ROOT}/${b}`, s); }
   const old = Object.keys(map).filter(k => !seen.has(k));

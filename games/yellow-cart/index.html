@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Yellow cart 12-in-1</title>
+<!--twin--><link rel="alternate" hreflang="en" href="https://eku279.github.io/games/yellow-cart/"><link rel="alternate" hreflang="uk" href="https://eku279.github.io/games/yellow-cart/uk/"><script src="/twin.js" data-lang="en" data-other="/games/yellow-cart/uk/"></script><!--/twin-->
 <meta name="claude:search" content="A retro multi-game cartridge you play in the browser. Pick from a numbered menu of 12 entries: three original pixel-art games (a jump-and-run platformer with a runaway kettle, a tower defense in a cabbage garden, an undersea shooter with a seahorse knight), each in four versions. Bright yellow handheld console with on-screen buttons, chiptune sound and keyboard controls. Similar to old 100-in-1 multicarts and arcade compilations.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Three original pixel games in twelve versions behind one retro menu: a runaway kettle, a cabbage garden to guard and a seahorse with a bubble gun. Free, in the browser. · Безкоштовні піксельні ігри: чайник-утікач, город із капустою й морський коник.">
@@ -31,13 +32,14 @@ header{grid-area:head;width:100%;max-width:620px;display:flex;align-items:center
 h1{margin:0;font:400 clamp(20px,6cqw,30px)/1 "Dela Gothic One",Rubik,sans-serif;background:var(--red);color:#fff6e0;padding:9px 14px 10px;border-radius:5px;box-shadow:0 3px 0 var(--deep)}
 h1 b{font-weight:400;color:#ffe169}
 .grip{flex:1;height:26px;background:repeating-linear-gradient(90deg,var(--shade) 0 4px,var(--lit) 4px 6px,var(--plastic) 6px 12px);border-radius:3px}
-#mute{width:44px;height:44px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+#mute{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
 #mute svg{width:22px;height:22px;fill:none;stroke:#ffe169;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#home{width:44px;height:44px;border-radius:50%;background:var(--ink);display:grid;place-items:center}#home svg{width:22px;height:22px;fill:none;stroke:#ffe169;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#home{flex:none;width:44px;height:44px;border-radius:50%;background:var(--ink);display:grid;place-items:center}#home svg{width:22px;height:22px;fill:none;stroke:#ffe169;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 #mute[aria-pressed=true] .on{display:none}#mute[aria-pressed=false] .off{display:none}
 </style>
 <div class="unit"><main class="shell">
 <header><h1>Yellow cart <b>12-in-1</b></h1><i class="grip" aria-hidden="true"></i>
+<a class="twin" href="/games/yellow-cart/uk/" lang="uk" hreflang="uk" style="grid-column:auto;color:var(--ink);font-size:13px;font-weight:700;display:flex;align-items:center;min-height:44px;padding:0 6px">Українська</a>
 <a id="home" href="/games/" aria-label="All games"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5l-7 7 7 7"/></svg></a>
 <button id="mute" aria-label="Mute sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z" fill="#ffe169"/><path class="on" d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/><path class="off" d="M17 9.5l5 5M22 9.5l-5 5"/></svg></button></header>
 
@@ -90,11 +92,15 @@ function ring(c,x,y,r){g.fillStyle=PAL[c]||c;const n=Math.max(8,r*4|0);for(let i
 
 // 5×7 pixel letters, one byte per column, from space to Z
 const FONT='0000000000 00005F0000 0007000700 147F147F14 242A7F2A12 2313086462 3649562050 0005030000 001C224100 0041221C00 2A1C7F1C2A 08083E0808 0050300000 0808080808 0060600000 2010080402 3E5149453E 00427F4000 4261514946 2141454B31 1814127F10 2745454539 3C4A494930 0171090503 3649494936 064949291E 0036360000 0056360000 0814224100 1414141414 0041221408 0201510906 324979413E 7E1111117E 7F49494936 3E41414122 7F4141221C 7F49494941 7F09090901 3E4149497A 7F0808087F 00417F4100 2040413F01 7F08142241 7F40404040 7F020C027F 7F0408107F 3E4141413E 7F09090906 3E4151215E 7F09192946 4649494931 01017F0101 3F4040403F 1F2040201F 3F4038403F 6314081463 0708700807 6151494543'.split(' ');
+// Ukrainian letters for the Ukrainian version: those that look like Latin ones share their picture, the others are added to the font
+const CYR='БГҐДЄЖЗИЇЙЛПУФЦЧШЩЬЮЯ',AS={'А':'A','В':'B','Е':'E','І':'I','К':'K','М':'M','Н':'H','О':'O','Р':'P','С':'C','Т':'T','Х':'X','’':"'",'–':'-','—':'-'},CYR0=FONT.length;
+FONT.push(...'7F49494931 7F01010101 7E02020203 603E213F60 3E49494122 63147F1463 4149494936 7F1008047F 00457C4500 7C2112097C 403E01017F 7F0101017F 274848483F 1C227F221C 3F20203F60 070808087F 7F407F407F 3F203F207F 7F48484830 7F083E413E 462919097F'.split(' '));
+const glyph=c=>{c=AS[c]||c;const i=CYR.indexOf(c);return i<0?(c.charCodeAt(0)-32<CYR0?c.charCodeAt(0)-32:0):CYR0+i};
 const fontCache={};
 function fontFor(c){if(fontCache[c])return fontCache[c];const s=canvas(FONT.length*6,8),x=s.getContext('2d');x.fillStyle=PAL[c]||c;
  FONT.forEach((f,i)=>{for(let k=0;k<5;k++){const v=parseInt(f.substr(k*2,2),16);for(let j=0;j<7;j++)if(v>>j&1)x.fillRect(i*6+k,j,1,1)}});return fontCache[c]=s}
 function text(s,x,y,c='w',o={}){s=String(s).toUpperCase();const z=o.z||1,w=s.length*6*z-z;if(o.mid)x-=w/2;if(o.end)x-=w;x=Math.round(x);
- if(o.sh)text(s,x+z,y+z,o.sh,{z});const f=fontFor(c);for(let i=0;i<s.length;i++){const n=s.charCodeAt(i)-32;if(n>0&&n<FONT.length)g.drawImage(f,n*6,0,5,8,x+i*6*z,y,5*z,8*z)}}
+ if(o.sh)text(s,x+z,y+z,o.sh,{z});const f=fontFor(c);for(let i=0;i<s.length;i++){const n=glyph(s[i]);if(n>0)g.drawImage(f,n*6,0,5,8,x+i*6*z,y,5*z,8*z)}}
 
 // ───────── Sprites (letters are palette colours; "sym" mirrors a left half) ─────────
 const SP={};

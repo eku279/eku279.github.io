@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Builds the course site from map.txt, the lesson files a0.txt … c2.txt and mistakes.txt.
 
-A level from map.txt counts as ready when its lesson file exists.
+A level from map.txt counts as ready when its lesson file exists. The course is written twice:
+in Ukrainian here, and in English under en/ with the explanations from en.json (see en_texts.py).
+In the templates below, ⟦українською¦in English⟧ is the wording of the two versions.
 
     python3 course/build.py
 
@@ -9,10 +11,12 @@ Needs only Python 3.9+. After adding new words or a new verse, run fetch.py firs
 (see the README): it fills words-ipa.json and verses.json.
 """
 import html, json, re, sys, pathlib
+import en_texts
 
 HERE = pathlib.Path(__file__).resolve().parent
-OUT = HERE.parent
-URL = "https://eku279.github.io/english/"
+ROOT = HERE.parent
+SITE, HOME = "https://eku279.github.io", "/english/"
+LANG = "uk"
 ERR = []
 
 LEVELS = {
@@ -23,18 +27,34 @@ for _l in (HERE / "map.txt").read_text(encoding="utf-8").splitlines():
     if _l.startswith("@ "):
         _c, _n, _g = (x.strip() for x in _l[2:].split("|"))
         if (HERE / f"{_c.lower()}.txt").exists(): LEVELS[_c.lower()] = (_n, _g)
+LEVELS_EN = {
+    "a0": ("From zero", "You’ll read simple words, say hello, talk about yourself and buy something in a shop."),
+    "a1": ("First chats", "You’ll talk about your day, your home and your plans, find your way in a city, order in a café and tell what happened yesterday."),
+    "a2": ("A confident start", "You’ll talk about experiences and plans, give advice, and manage on a trip, at the doctor’s and at the post office."),
+    "b1": ("On your own", "You’ll keep up a conversation on familiar topics, explain your opinion and understand the main point of news and films."),
+    "b2": ("Free conversation", "You’ll talk freely with native speakers, argue your point and read articles and books."),
+    "c1": ("Advanced", "You’ll speak flexibly and precisely at work and in your studies, and understand long texts and hidden meaning."),
+    "c2": ("Mastery", "You’ll understand almost everything, express the finest shades of meaning and write in different styles."),
+}
+def level(lv): return (LEVELS_EN if LANG == "en" else LEVELS)[lv]
+def out(): return ROOT / "en" if LANG == "en" else ROOT
+def ui(s):
+    """⟦українською¦in English⟧ -> the wording of this version."""
+    return re.sub("⟦(.*?)¦(.*?)⟧", lambda m: m[2 if LANG == "en" else 1], s, flags=re.S)
+COUNT = {"урок": "lesson lessons", "слово": "word words", "завдання": "exercise exercises", "помилка": "mistake mistakes"}
 KEYS = {"goal", "say", "v", "d", "mc", "gap", "ord", "lis", "read", "r", "verse", "write", "model", "culture", "idiom"}
 
 
 # ---------- text ----------
 def many(n, one, few, lots):
     """1 урок, 3 уроки, 28 уроків"""
+    if LANG == "en": return f"{n:,} {COUNT[one].split()[n != 1]}"
     a, b = n % 10, n % 100
     return f"{n} " + (one if a == 1 and b != 11 else few if 2 <= a <= 4 and not 12 <= b <= 14 else lots)
 
 def ready():
     ls = [x.upper() for x in LEVELS]
-    return f"{ls[0]} і {ls[1]}" if len(ls) == 2 else f"від {ls[0]} до {ls[-1]}"
+    return f"{ls[0]} ⟦і¦and⟧ {ls[1]}" if len(ls) == 2 else f"⟦від¦⟧ {ls[0]} ⟦до¦to⟧ {ls[-1]}"
 
 def esc(s):
     return html.escape(s, quote=False)
@@ -183,32 +203,39 @@ ICON = ("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0
 
 def page(path, title, desc, body, level="", data=None):
     up = "../" * path.count("/")
-    canon = URL + ("" if path == "index.html" else path)
+    tail = "" if path == "index.html" else path
+    here, other = HOME + ("en/" if LANG == "en" else "") + tail, HOME + ("" if LANG == "en" else "en/") + tail
+    canon, to = SITE + here, "uk" if LANG == "en" else "en"
+    css = up + ("../" if LANG == "en" else "") + "assets/"
+    both = {LANG: here, to: other}
+    twin = "".join(f'<link rel="alternate" hreflang="{l}" href="{SITE}{both[l]}">' for l in ("uk", "en")) + f'<script src="/twin.js" data-lang="{LANG}" data-other="{other}"></script>'
+    title, desc = " ".join(ui(title).split()), " ".join(ui(desc).split())
     d = f'<script type="application/json" id="data">{json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}</script>' if data else ""
     # Links to the other free pages and to videos on the unit's Bible chapter; a single lesson stays free of them.
     nxt = "" if re.search(r"/\d+\.html$", path) else '<script src="/next.js" data-page="english" defer></script>'
     doc = f"""<!DOCTYPE html>
-<html lang="uk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="{LANG}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{esc(title)}</title><meta name="description" content="{html.escape(desc)}">
+{twin}
 <link rel="canonical" href="{canon}"><link rel="icon" href="{ICON}">
 <meta property="og:type" content="website"><meta property="og:url" content="{canon}"><meta property="og:title" content="{html.escape(title)}">
-<meta property="og:description" content="{html.escape(desc)}"><meta property="og:image" content="{URL}share.png">
+<meta property="og:description" content="{html.escape(desc)}"><meta property="og:image" content="{SITE}{HOME}share.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Gentium+Book+Plus&family=Golos+Text:wght@400;600;800&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&display=swap">
-<link rel="stylesheet" href="{up}assets/style.css"></head>
+<link rel="stylesheet" href="{css}style.css"></head>
 <body data-up="{up}" data-level="{level}">
-<a class="skip" href="#main">До уроку</a>
-<header class="top"><a class="brand" href="{up}index.html">Англійська A0–C2</a>
-<nav><a href="{up}index.html#levels">Рівні</a><a href="{up}words.html">Слова</a><a href="{up}games.html">Ігри</a></nav></header>
+<a class="skip" href="#main">⟦До уроку¦To the lesson⟧</a>
+<header class="top"><a class="brand" href="{up}index.html">⟦Англійська¦English⟧ A0–C2</a>
+<nav><a href="{up}index.html#levels">⟦Рівні¦Levels⟧</a><a href="{up}words.html">⟦Слова¦Words⟧</a><a href="{up}games.html">⟦Ігри¦Games⟧</a><a class="twin" href="{other}" lang="{to}" hreflang="{to}">⟦English¦Українська⟧</a></nav></header>
 <main id="main">{body}</main>
-<footer class="foot"><p>Безкоштовний відкритий курс Едісона Ву. <a href="https://eku279.github.io/">Інші безкоштовні сторінки</a>. <a href="https://github.com/eku279/eku279.github.io/tree/main/english">Код і тексти на GitHub</a></p>
-<p>Уроки написано за допомогою ШІ, тож помилки можливі. Якщо помітиш, напиши в <a href="https://www.instagram.com/edi2730/">Instagram @edi2730</a>.</p></footer>
-{d}<script src="{up}assets/app.js"></script>{nxt}</body></html>
+<footer class="foot"><p>⟦Безкоштовний відкритий курс Едісона Ву.¦A free, open course by Edison Wu.⟧ <a href="https://eku279.github.io/">⟦Інші безкоштовні сторінки¦Other free pages⟧</a>. <a href="https://github.com/eku279/eku279.github.io/tree/main/english">⟦Код і тексти на GitHub¦Code and texts on GitHub⟧</a></p>
+<p>⟦Уроки написано за допомогою ШІ, тож помилки можливі. Якщо помітиш, напиши в¦The lessons were written with the help of AI, so mistakes are possible. If you notice one, write on⟧ <a href="https://www.instagram.com/edi2730/">Instagram @edi2730</a>.</p></footer>
+{d}<script src="{css}app.js"></script>{nxt}</body></html>
 """
-    f = OUT / path; f.parent.mkdir(exist_ok=True); f.write_text(doc, encoding="utf-8")
+    f = out() / path; f.parent.mkdir(exist_ok=True, parents=True); f.write_text(ui(doc), encoding="utf-8")
 
 def say_btn(text):
-    return f'<button class="say" type="button" data-say="{html.escape(text)}" aria-label="Послухати"></button>'
+    return f'<button class="say" type="button" data-say="{html.escape(text)}" aria-label="⟦Послухати¦Listen⟧"></button>'
 
 def clean(en):
     """What the voice should read: no Ukrainian notes in brackets."""
@@ -229,37 +256,41 @@ def body_html(body):
                 rows = "".join("<tr>" + "".join(f"<td>{rich(c)}</td>" for c in r) + "</tr>" for r in grp[1:])
                 out.append(f'<div class="tbl"><table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table></div>')
             elif t == "ex":
-                out.append('<ul class="ex">' + "".join(f'<li>{say_btn(clean(a))}<span lang="en">{rich(a)}</span><span class="ua">{esc(b)}</span></li>' for a, b in grp) + "</ul>")
+                out.append('<ul class="ex">' + "".join(f'<li>{say_btn(clean((s or [a])[0]))}<span lang="en">{rich(a)}</span><span class="ua">{esc(b)}</span></li>' for a, b, *s in grp) + "</ul>")
             else:
-                out.append('<div class="bad"><h3>Типова помилка</h3>' + "".join(
+                out.append('<div class="bad"><h3>⟦Типова помилка¦A common mistake⟧</h3>' + "".join(
                     f'<p><del lang="en">{esc(a)}</del> <ins lang="en">{esc(b)}</ins><span>{rich(c)}</span></p>' for a, b, c in grp) + "</div>")
             continue
         k += 1
     return "\n".join(out)
 
+def two(a, b, before="", after=""):
+    """The second name, unless it is the same: the English version has only one."""
+    return "" if a == b else before + esc(b) + after
+
 def pairs(ps):
     return "".join(f'<p><del lang="en">{esc(a)}</del> <ins lang="en">{esc(b)}</ins><span>{rich(c)}</span></p>' for a, b, c in ps)
 
 def mistakes_page(themes, names, course):
-    plain, cyr = (lambda s: s.replace("*", "")), re.compile("[а-яіїєґ]", re.I)
+    plain, note = (lambda s: s.replace("*", "")), re.compile("[а-яіїєґ(]", re.I)
     def more(l):
         lv, i = l.split("-") if l else ("", "")
-        return f'<a class="more" href="{lv}/{i}.html">Урок {lv.upper()}: {esc(names[l])}</a>' if l else ""
+        return f'<a class="more" href="{lv}/{i}.html">⟦Урок¦Lesson⟧ {lv.upper()}: {esc(names[l])}</a>' if l else ""
     menu, body, drill = "", "", {}
     for t in themes:
         rows = "".join(f'<li><del lang="en">{esc(a)}</del><ins lang="en">{esc(b)}</ins><span>{rich(c)}</span>{more(l)}</li>' for a, b, c, l in t["x"])
         inner = f'<ul class="fix">{rows}</ul>' if rows else ""
         if t["f"]:
-            inner += '<div class="tbl"><table class="false"><thead><tr><th>Слово</th><th>Що означає</th><th>З чим плутають</th></tr></thead><tbody>' + "".join(
-                f'<tr><td lang="en"><b>{esc(w)}</b></td><td>{esc(m)}</td><td><del>{esc(no)}</del><span>англійською: {rich(re.sub(r"([a-z][a-z,& -]*[a-z])", r"*\1*", en))}</span></td></tr>' for w, m, no, en in t["f"]) + "</tbody></table></div>"
+            inner += '<div class="tbl"><table class="false"><thead><tr><th>⟦Слово¦Word⟧</th><th>⟦Що означає¦What it means⟧</th><th>⟦З чим плутають¦Confused with⟧</th></tr></thead><tbody>' + "".join(
+                f'<tr><td lang="en"><b>{esc(w)}</b></td><td>{esc(m)}</td><td><del>{esc(no)}</del><span>⟦англійською:¦in English:⟧ {rich(re.sub(r"([a-z][a-z,& -]*[a-z])", r"*\1*", en))}</span></td></tr>' for w, m, no, en in t["f"]) + "</tbody></table></div>"
         if t["p"]:
             inner += '<ul class="fix snd">' + "".join(
                 f'<li>{say_btn(w)}<div><b lang="en">{esc(w)}</b> <del class="ipa">/{a}/</del> <ins class="ipa">/{b}/</ins><span>{rich(c)}</span>{more(l)}</div></li>' for w, a, b, c, l in t["p"]) + "</ul>"
-        qs = [{"t": "mc", "q": "", "o": [a, b], "a": 1, "w": plain(c)} for a, b, c, _ in t["x"] if not cyr.search(a + b)]
-        qs += [{"t": "mc", "q": f"Що означає {w}?", "o": [m, no], "a": 0, "w": f"А «{no}» англійською: {en}."} for w, m, no, en in t["f"]]
+        qs = [{"t": "mc", "q": "", "o": [a, b], "a": 1, "w": plain(c)} for a, b, c, _ in t["x"] if not note.search(a + b)]
+        qs += [{"t": "mc", "q": ui(f"⟦Що означає {w}?¦What does {w} mean?⟧"), "o": [m, no], "a": 0, "w": ui(f"⟦А «{no}» англійською: {en}.¦And «{no}» in English: {en}.⟧")} for w, m, no, en in t["f"]]
         if qs:
             drill[t["id"]] = qs
-            inner += f'<div class="drill"><button type="button" class="btn ghost" data-drill="{t["id"]}">Перевірити себе</button></div>'
+            inner += f'<div class="drill"><button type="button" class="btn ghost" data-drill="{t["id"]}">⟦Перевірити себе¦Check yourself⟧</button></div>'
         menu += f'<li><a href="#{t["id"]}">{esc(t["name"])}</a></li>'
         body += f'<section id="{t["id"]}"><h2>{esc(t["name"])}</h2>{"".join(f"<p>{rich(x)}</p>" for x in t["text"])}{inner}</section>'
     every, total = "", 0
@@ -269,17 +300,17 @@ def mistakes_page(themes, names, course):
             bad = [b[1] for b in l["body"] if b[0] == "bad"]; k += len(bad)
             part += f'<div class="bad"><h3><a href="{lv}/{l["i"]:02d}.html">{l["i"]}. {esc(l["ua"])}</a></h3>{pairs(bad)}</div>'
         total += k
-        every += f'<details id="{lv}"><summary>Рівень {lv.upper()}: {many(k, "помилка", "помилки", "помилок")}</summary>{part}</details>'
+        every += f'<details id="{lv}"><summary>⟦Рівень¦Level⟧ {lv.upper()}: {many(k, "помилка", "помилки", "помилок")}</summary>{part}</details>'
     n = sum(len(t[k]) for t in themes for k in "xfp")
-    page("mistakes.html", "Типові помилки в англійській | Англійська A0–C2",
-         f"{many(n, 'помилка', 'помилки', 'помилок')}, яких часто припускаються українці: артиклі, часи, прийменники, порядок слів, фальшиві друзі, вимова. З поясненнями й вправами.", f"""
-<div class="sheet mist"><h1>Типові помилки в англійській</h1>
-<p class="goal">{many(n, 'помилка', 'помилки', 'помилок')}, яких легко припуститися, коли думаєш українською. Вони розкладені за темами, і до кожної є правильний варіант і коротке пояснення.</p>
-<nav class="themes" aria-label="Теми"><ol>{menu}</ol></nav>
-<section id="mix"><h2>Перевір себе</h2><p>Десять завдань з усіх тем. Щоразу вони інші.</p><div class="drill"><button type="button" class="btn" data-drill="">Почати</button></div></section>
+    page("mistakes.html", "⟦Типові помилки в англійській | Англійська¦Common mistakes in English | English⟧ A0–C2",
+         f"{many(n, 'помилка', 'помилки', 'помилок')}⟦, яких часто припускаються українці: артиклі, часи, прийменники, порядок слів, фальшиві друзі, вимова. З поясненнями й вправами.¦ that Ukrainian speakers often make: articles, tenses, prepositions, word order, false friends, pronunciation. With explanations and exercises.⟧", f"""
+<div class="sheet mist"><h1>⟦Типові помилки в англійській¦Common mistakes in English⟧</h1>
+<p class="goal">{many(n, 'помилка', 'помилки', 'помилок')}⟦, яких легко припуститися, коли думаєш українською. Вони розкладені за темами, і до кожної є правильний варіант і коротке пояснення.¦ that are easy to make when you think in Ukrainian. They are sorted by topic, and each has the right version and a short explanation.⟧</p>
+<nav class="themes" aria-label="⟦Теми¦Topics⟧"><ol>{menu}</ol></nav>
+<section id="mix"><h2>⟦Перевір себе¦Check yourself⟧</h2><p>⟦Десять завдань з усіх тем. Щоразу вони інші.¦Ten exercises from all the topics. They are different every time.⟧</p><div class="drill"><button type="button" class="btn" data-drill="">⟦Почати¦Start⟧</button></div></section>
 {body}
-<section id="all"><h2>Усі помилки з уроків</h2><p>У кожному уроці курсу є типові помилки до його теми. Тут вони зібрані разом: {total}. Знайди слово або відкрий свій рівень.</p>
-<label class="find">Знайти помилку<input id="mfind" type="search" placeholder="наприклад: since, артикль, make"></label><p class="note" id="mnone" aria-live="polite" hidden>Нічого не знайдено. Спробуй інше слово.</p>
+<section id="all"><h2>⟦Усі помилки з уроків¦All the mistakes from the lessons⟧</h2><p>⟦У кожному уроці курсу є типові помилки до його теми. Тут вони зібрані разом: {total}. Знайди слово або відкрий свій рівень.¦Every lesson of the course has the common mistakes for its topic. Here they are together: {total}. Look for a word or open your level.⟧</p>
+<label class="find">⟦Знайти помилку¦Find a mistake⟧<input id="mfind" type="search" placeholder="⟦наприклад: since, артикль, make¦for example: since, article, make⟧"></label><p class="note" id="mnone" aria-live="polite" hidden>⟦Нічого не знайдено. Спробуй інше слово.¦Nothing found. Try another word.⟧</p>
 {every}</section></div>""", data=drill)
     return n
 
@@ -290,13 +321,23 @@ def vocab(vs, ipa):
 
 def wid(w): return re.sub(r"\W+", "-", w.lower()).strip("-")
 
-def main():
+def main(lang="uk"):
+    global LANG
+    LANG = lang
     ipa = json.loads((HERE / "words-ipa.json").read_text(encoding="utf-8"))
     verses = json.loads((HERE / "verses.json").read_text(encoding="utf-8"))
     course = {lv: parse(lv) for lv in LEVELS}
     place = placement(course)
     themes, names = mistakes(course)
     later = [l for l in parse_map() if l[0] not in LEVELS]
+    if lang == "en":
+        for us in course.values(): en_texts.units(us)
+        en_texts.themes(themes); en_texts.place(place)
+        names = {l["id"]: l["en"] for us in course.values() for u in us for l in u["lessons"]}
+        if en_texts.MISSING: ERR.append("no English yet, see en_texts.py: " + " / ".join(list(en_texts.MISSING)[:20]))
+        for us in course.values():
+            for q in (q for u in us for x in u["lessons"] + [u["wrap"]] for q in x["q"]):
+                if len(set(q.get("o", []))) != len(q.get("o", [])): ERR.append(f"en: repeated option: {q['q']} {q['o']}")
     missing = sorted({v[0] for us in course.values() for u in us for x in u["lessons"] + [u["wrap"]] for v in x["v"]} - set(ipa))
     if missing: ERR.append(f"no transcription for: {missing}")
     if ERR: print("\n".join(ERR)); sys.exit(1)
@@ -307,13 +348,13 @@ def main():
         flat = []
         for u in units:
             flat += [(f"{lv}/{l['i']:02d}.html", f"{l['i']}. {l['ua']}") for l in u["lessons"]]
-            flat += [(f"{lv}/unit-{u['n']}.html", f"Підсумок: {u['ua']}")]
+            flat += [(f"{lv}/unit-{u['n']}.html", ui(f"⟦Підсумок¦Review⟧: {u['ua']}"))]
         pos = {p: k for k, (p, _) in enumerate(flat)}
         def nextprev(p):
             k = pos[p]; a = b = ""
-            if k: a = f'<a href="../{flat[k-1][0]}">Назад: {esc(flat[k-1][1])}</a>'
-            if k + 1 < len(flat): b = f'<a class="btn" href="../{flat[k+1][0]}">Далі: {esc(flat[k+1][1])}</a>'
-            else: b = f'<a class="btn" href="../test.html#{lv}">Тест рівня {L}</a>'
+            if k: a = f'<a href="../{flat[k-1][0]}">⟦Назад¦Back⟧: {esc(flat[k-1][1])}</a>'
+            if k + 1 < len(flat): b = f'<a class="btn" href="../{flat[k+1][0]}">⟦Далі¦Next⟧: {esc(flat[k+1][1])}</a>'
+            else: b = f'<a class="btn" href="../test.html#{lv}">⟦Тест рівня {L}¦{L} level test⟧</a>'
             return f'<nav class="np">{b}{a}</nav>'
         for u in units:
             pool = []
@@ -322,47 +363,47 @@ def main():
                 for w, ua, e in l["v"]: words.append([w, ipa[w], ua, e, lv, u["n"]])
                 pool += l["q"]
                 dlg = "".join(f'<li>{say_btn(en)}<div><b>{esc(who)}</b><span lang="en">{esc(en)}</span><span class="ua">{esc(ua)}</span></div></li>' for who, en, ua in l["d"])
-                page(p, f"{l['ua']} | Англійська {L}", l["goal"], f"""
-<article class="sheet lesson"><p class="crumb"><a href="../{lv}.html">Рівень {L}</a>, розділ {u['n']}, урок {l['i']}</p>
-<h1><span lang="en">{esc(l['en'])}</span><small>{esc(l['ua'])}</small></h1><p class="goal">{esc(l['goal'])}</p>
+                page(p, f"{l['ua']} | ⟦Англійська¦English⟧ {L}", l["goal"], f"""
+<article class="sheet lesson"><p class="crumb"><a href="../{lv}.html">⟦Рівень¦Level⟧ {L}</a>, ⟦розділ¦unit⟧ {u['n']}, ⟦урок¦lesson⟧ {l['i']}</p>
+<h1><span lang="en">{esc(l['en'])}</span>{two(l['en'], l['ua'], '<small>', '</small>')}</h1><p class="goal">{esc(l['goal'])}</p>
 {body_html(l['body'])}
-<section><h2>Вимова</h2><p>{rich(l['say'])}</p></section>
-<section><h2>Слова уроку</h2>{vocab(l['v'], ipa)}<p class="tools"><a class="btn ghost" href="../words.html#{lv}-{u['n']}">Повторити слова на картках</a><a class="btn ghost" href="../games.html#{lv}-{u['n']}">Пограти зі словами розділу</a></p></section>
-<section><h2>Діалог</h2><div class="tools"><button type="button" class="btn ghost" data-play>Послухати весь діалог</button><button type="button" class="btn ghost" data-hide aria-pressed="false">Сховати переклад</button></div><ol class="dlg">{dlg}</ol></section>
-<section><h2>Вправи</h2><div class="quiz" data-id="{l['id']}"></div></section>
+<section><h2>⟦Вимова¦Pronunciation⟧</h2><p>{rich(l['say'])}</p></section>
+<section><h2>⟦Слова уроку¦Words⟧</h2>{vocab(l['v'], ipa)}<p class="tools"><a class="btn ghost" href="../words.html#{lv}-{u['n']}">⟦Повторити слова на картках¦Review the words on cards⟧</a><a class="btn ghost" href="../games.html#{lv}-{u['n']}">⟦Пограти зі словами розділу¦Play with the unit’s words⟧</a></p></section>
+<section><h2>⟦Діалог¦Dialogue⟧</h2><div class="tools"><button type="button" class="btn ghost" data-play>⟦Послухати весь діалог¦Listen to the whole dialogue⟧</button><button type="button" class="btn ghost" data-hide aria-pressed="false">⟦Сховати переклад¦Hide the translation⟧</button></div><ol class="dlg">{dlg}</ol></section>
+<section><h2>⟦Вправи¦Exercises⟧</h2><div class="quiz" data-id="{l['id']}"></div></section>
 {nextprev(p)}</article>""", lv, l["q"])
             w = u["wrap"]; p = f"{lv}/unit-{u['n']}.html"
             for x, ua, e in w["v"]: words.append([x, ipa[x], ua, e, lv, u["n"]])
             v = verses[w["verse"]]
             first, last = u["lessons"][0]["i"], u["lessons"][-1]["i"]
             text = "".join(f"<p>{rich(x)}</p>" for x in w["r"])
-            page(p, f"Підсумок розділу «{u['ua']}» | Англійська {L}", f"Читання, письмо та вислови до уроків {first}–{last}.", f"""
-<article class="sheet lesson"><p class="crumb"><a href="../{lv}.html">Рівень {L}</a>, розділ {u['n']}, після уроків {first}–{last}</p>
-<h1><span lang="en">{esc(u['en'])}</span><small>Підсумок розділу: {esc(u['ua'])}</small></h1>
-<section><h2>Читання: <span lang="en">{esc(w['read'][0])}</span></h2><p class="note">Біблійна історія «{esc(w['read'][1])}», переказана {'простою ' if lv in ('a0', 'a1', 'a2', 'b1') else ''}англійською. Спершу переглянь нові слова.</p>
-{vocab(w['v'], ipa)}<div class="reading" lang="en">{text}</div><button type="button" class="btn ghost" data-read>Послухати текст</button>
+            page(p, f"⟦Підсумок розділу «{u['ua']}» | Англійська¦Unit review: {u['ua']} | English⟧ {L}", f"⟦Читання, письмо та вислови до уроків¦Reading, writing and idioms for lessons⟧ {first}–{last}.", f"""
+<article class="sheet lesson"><p class="crumb"><a href="../{lv}.html">⟦Рівень¦Level⟧ {L}</a>, ⟦розділ¦unit⟧ {u['n']}, ⟦після уроків¦after lessons⟧ {first}–{last}</p>
+<h1><span lang="en">{esc(u['en'])}</span><small>⟦Підсумок розділу: {esc(u['ua'])}¦Unit review⟧</small></h1>
+<section><h2>⟦Читання¦Reading⟧: <span lang="en">{esc(w['read'][0])}</span></h2><p class="note">⟦Біблійна історія «{esc(w['read'][1])}», переказана {'простою ' if lv in ('a0', 'a1', 'a2', 'b1') else ''}англійською. Спершу переглянь нові слова.¦A Bible story retold in {'simple ' if lv in ('a0', 'a1', 'a2', 'b1') else ''}English. Look at the new words first.⟧</p>
+{vocab(w['v'], ipa)}<div class="reading" lang="en">{text}</div><button type="button" class="btn ghost" data-read>⟦Послухати текст¦Listen to the text⟧</button>
 <figure class="verse"><blockquote lang="en">{esc(v['en'])}</blockquote><figcaption>{esc(v['en_ref'])}, BSB</figcaption>
-<blockquote>{esc(v['uk'])}</blockquote><figcaption>{esc(v['uk_ref'])}, переклад Івана Огієнка</figcaption></figure><p class="note" data-verse="{html.escape(v['en_ref'])}" hidden></p></section>
-<section><h2>Чи все зрозуміло?</h2><div class="quiz" data-id="{lv}-u{u['n']}"></div></section>
-<section><h2>Письмо</h2><p>{esc(w['write'])}</p><textarea lang="en" rows="7" data-draft="{lv}-u{u['n']}" aria-label="Твій текст" placeholder="Write here…"></textarea>
-<p class="note">Текст зберігається лише в цьому браузері.</p><details><summary>Показати приклад</summary><p lang="en">{rich(w['model'])}</p></details></section>
-<section><h2>Вислови</h2><ul class="ex">{''.join(f'<li>{say_btn(a)}<span lang="en"><b>{esc(a)}</b></span><span class="ua">{esc(b)}</span><span class="egg" lang="en">{esc(c)}</span></li>' for a, b, c in w['idiom'])}</ul></section>
-<section><h2>Культура: {rich(w['culture'][0])}</h2><p>{rich(w['culture'][1])}</p></section>
-<p class="tools"><a class="btn ghost" href="../test.html#{lv}-{u['n']}">Тест розділу {u['n']}</a><a class="btn ghost" href="../games.html#{lv}-{u['n']}">Пограти зі словами розділу</a></p>{nextprev(p)}</article>""", lv, w["q"])
+<blockquote>{esc(v['uk'])}</blockquote><figcaption>{esc(v['uk_ref'])}, ⟦переклад Івана Огієнка¦Ivan Ohienko’s translation⟧</figcaption></figure><p class="note" data-verse="{html.escape(v['en_ref'])}" hidden></p></section>
+<section><h2>⟦Чи все зрозуміло?¦Did you understand it?⟧</h2><div class="quiz" data-id="{lv}-u{u['n']}"></div></section>
+<section><h2>⟦Письмо¦Writing⟧</h2><p>{esc(w['write'])}</p><textarea lang="en" rows="7" data-draft="{lv}-u{u['n']}" aria-label="⟦Твій текст¦Your text⟧" placeholder="Write here…"></textarea>
+<p class="note">⟦Текст зберігається лише в цьому браузері.¦The text is saved only in this browser.⟧</p><details><summary>⟦Показати приклад¦Show an example⟧</summary><p lang="en">{rich(w['model'])}</p></details></section>
+<section><h2>⟦Вислови¦Idioms⟧</h2><ul class="ex">{''.join(f'<li>{say_btn(a)}<span lang="en"><b>{esc(a)}</b></span><span class="ua">{esc(b)}</span><span class="egg" lang="en">{esc(c)}</span></li>' for a, b, c in w['idiom'])}</ul></section>
+<section><h2>⟦Культура¦Culture⟧: {rich(w['culture'][0])}</h2><p>{rich(w['culture'][1])}</p></section>
+<p class="tools"><a class="btn ghost" href="../test.html#{lv}-{u['n']}">⟦Тест розділу {u['n']}¦Unit {u['n']} test⟧</a><a class="btn ghost" href="../games.html#{lv}-{u['n']}">⟦Пограти зі словами розділу¦Play with the unit’s words⟧</a></p>{nextprev(p)}</article>""", lv, w["q"])
             tests[f"{lv}-{u['n']}"] = pool
 
     # level pages
     def level_page(lv, name, can, inner, extra=""):
-        page(f"{lv}.html", f"Рівень {lv.upper()}: {name} | Англійська A0–C2", can, f"""
-<div class="sheet level"><header class="lvhead cover {lv}"><div class="label"><b>{lv.upper()}</b><span>{esc(name)}</span></div><div><h1>Рівень {lv.upper()}: {esc(name)}</h1><p>{esc(can)}</p>{extra}</div></header>{inner}</div>""", lv)
+        page(f"{lv}.html", f"⟦Рівень¦Level⟧ {lv.upper()}: {name} | ⟦Англійська¦English⟧ A0–C2", can, f"""
+<div class="sheet level"><header class="lvhead cover {lv}"><div class="label"><b>{lv.upper()}</b><span>{esc(name)}</span></div><div><h1>⟦Рівень¦Level⟧ {lv.upper()}: {esc(name)}</h1><p>{esc(can)}</p>{extra}</div></header>{inner}</div>""", lv)
     for lv, units in course.items():
         inner = "".join(
-            f'<section class="unit"><h2>{u["n"]}. {esc(u["ua"])}<span lang="en">{esc(u["en"])}</span></h2><ol start="{u["lessons"][0]["i"]}">' +
-            "".join(f'<li data-done="{l["id"]}"><a href="{lv}/{l["i"]:02d}.html"><span lang="en">{l["i"]}. {esc(l["en"])}</span><small>{esc(l["ua"])}</small></a></li>' for l in u["lessons"]) +
-            f'</ol><p class="after"><a data-done="{lv}-u{u["n"]}" href="{lv}/unit-{u["n"]}.html">Читання «{esc(u["wrap"]["read"][1])}», письмо, вислови</a><a data-done="t-{lv}-{u["n"]}" href="test.html#{lv}-{u["n"]}">Тест розділу</a></p></section>' for u in units)
-        level_page(lv, *LEVELS[lv], inner, f'<p class="prog" data-prog="{lv}" data-total="{sum(len(u["lessons"]) for u in units)}"></p><a class="btn light" href="test.html#{lv}">Тест рівня {lv.upper()}</a> <a class="btn light" href="mistakes.html#{lv}">Типові помилки</a>')
+            f'''<section class="unit"><h2>{u["n"]}. {esc(u["ua"])}{two(u["ua"], u["en"], '<span lang="en">', "</span>")}</h2><ol start="{u["lessons"][0]["i"]}">''' +
+            "".join(f'<li data-done="{l["id"]}"><a href="{lv}/{l["i"]:02d}.html"><span lang="en">{l["i"]}. {esc(l["en"])}</span>{two(l["en"], l["ua"], "<small>", "</small>")}</a></li>' for l in u["lessons"]) +
+            f'</ol><p class="after"><a data-done="{lv}-u{u["n"]}" href="{lv}/unit-{u["n"]}.html">⟦Читання «{esc(u["wrap"]["read"][1])}», письмо, вислови¦Reading “{esc(u["wrap"]["read"][1])}”, writing, idioms⟧</a><a data-done="t-{lv}-{u["n"]}" href="test.html#{lv}-{u["n"]}">⟦Тест розділу¦Unit test⟧</a></p></section>' for u in units)
+        level_page(lv, *level(lv), inner, f'<p class="prog" data-prog="{lv}" data-total="{sum(len(u["lessons"]) for u in units)}"></p><a class="btn light" href="test.html#{lv}">⟦Тест рівня {lv.upper()}¦{lv.upper()} level test⟧</a> <a class="btn light" href="mistakes.html#{lv}">⟦Типові помилки¦Common mistakes⟧</a>')
     for lv, name, can, us in later:
-        inner = '<p class="soon">Уроки цього рівня ще готуються. Ось що в ньому буде.</p>' + "".join(
+        inner = '<p class="soon">⟦Уроки цього рівня ще готуються. Ось що в ньому буде.¦The lessons of this level are still being written. Here is what it will have.⟧</p>' + "".join(
             f'<section class="unit off"><h2>{k}. {esc(ua)}<span lang="en">{esc(en)}</span></h2><ol>' + "".join(f'<li><span><span lang="en">{esc(a)}</span><small>{esc(b)}</small></span></li>' for a, b in ls) + "</ol></section>"
             for k, (en, ua, ls) in enumerate(us, 1))
         level_page(lv, name, can, inner)
@@ -372,45 +413,48 @@ def main():
     # home
     n_words = len({w[0] for w in words}); n_less = sum(len(u["lessons"]) for us in course.values() for u in us)
     n_ex = sum(len(x["q"]) for us in course.values() for u in us for x in u["lessons"] + [u["wrap"]])
-    covers = "".join(f'<a class="book cover {lv}" href="{lv}.html"><span class="label"><small>Зошит з англійської мови</small><b>{lv.upper()}</b><span>{esc(LEVELS[lv][0])}</span><em data-name></em></span></a>' for lv in list(LEVELS)[:2])
-    spines = "".join(f'<a class="spine cover {lv}" href="{lv}.html"><b>{lv.upper()}</b><span>{esc(name)}</span></a>' for lv, name in [(l, LEVELS[l][0]) for l in list(LEVELS)[2:]] + [(l[0], l[1]) for l in later])
+    covers = "".join(f'<a class="book cover {lv}" href="{lv}.html"><span class="label"><small>⟦Зошит з англійської мови¦English exercise book⟧</small><b>{lv.upper()}</b><span>{esc(level(lv)[0])}</span><em data-name></em></span></a>' for lv in list(LEVELS)[:2])
+    spines = "".join(f'<a class="spine cover {lv}" href="{lv}.html"><b>{lv.upper()}</b><span>{esc(name)}</span></a>' for lv, name in [(l, level(l)[0]) for l in list(LEVELS)[2:]] + [(l[0], l[1]) for l in later])
     total_later = sum(len(u[2]) for l in later for u in l[3])
-    rows = "".join(f'<li class="{lv}"><a href="{lv}.html"><b>{lv.upper()}</b><span><strong>{esc(LEVELS[lv][0])}</strong>{esc(LEVELS[lv][1])}</span><em>{many(sum(len(u["lessons"]) for u in course[lv]), "урок", "уроки", "уроків")}</em></a></li>' for lv in LEVELS)
-    rows += "".join(f'<li class="{lv} off"><a href="{lv}.html"><b>{lv.upper()}</b><span><strong>{esc(name)}</strong>{esc(can)}</span><em>готується</em></a></li>' for lv, name, can, _ in later)
-    page("index.html", "Англійська від A0 до C2: безкоштовний курс українською",
-         f"Граматика, слова, вимова, діалоги, читання й письмо. {many(n_less, 'урок', 'уроки', 'уроків')}, рівні {ready()}.", f"""
-<section class="hero"><div class="say-hi"><h1>Англійська від першої літери до C2</h1>
-<p>Безкоштовний курс з поясненнями українською. {"Готові рівні" if later else "Усі рівні"} {ready()}: {many(n_less, "урок", "уроки", "уроків")}, {many(n_words, "слово", "слова", "слів")}, {many(n_ex, "завдання", "завдання", "завдань")}.</p>
-<p class="tools"><a class="btn" id="go" href="a0/01.html">Почати з першого уроку</a><a class="btn ghost" href="placement.html">Який у мене рівень?</a></p>
-<p class="alt">Є й докладні тести кожного рівня: {", ".join(f'<a href="test.html#{l}">{l.upper()}</a>' for l in LEVELS)}. Якщо буде 80% або більше, переходь на наступний.</p>
-<label class="sign">Підпиши свій зошит<input id="name" maxlength="24" autocomplete="off" placeholder="Ім’я"></label></div>
+    rows = "".join(f'<li class="{lv}"><a href="{lv}.html"><b>{lv.upper()}</b><span><strong>{esc(level(lv)[0])}</strong>{esc(level(lv)[1])}</span><em>{many(sum(len(u["lessons"]) for u in course[lv]), "урок", "уроки", "уроків")}</em></a></li>' for lv in LEVELS)
+    rows += "".join(f'<li class="{lv} off"><a href="{lv}.html"><b>{lv.upper()}</b><span><strong>{esc(name)}</strong>{esc(can)}</span><em>⟦готується¦soon⟧</em></a></li>' for lv, name, can, _ in later)
+    page("index.html", "⟦Англійська від A0 до C2: безкоштовний курс українською¦English from A0 to C2: a free course for Ukrainian speakers⟧",
+         f"⟦Граматика, слова, вимова, діалоги, читання й письмо.¦Grammar, words, pronunciation, dialogues, reading and writing.⟧ {many(n_less, 'урок', 'уроки', 'уроків')}, ⟦рівні¦levels⟧ {ready()}.", f"""
+<section class="hero"><div class="say-hi"><h1>⟦Англійська від першої літери до C2¦English from the first letter to C2⟧</h1>
+<p>⟦Безкоштовний курс з поясненнями українською.¦A free course for people who speak Ukrainian, here with the explanations in English. Words and examples are translated into Ukrainian.⟧ {"⟦Готові рівні¦Levels ready:⟧" if later else "⟦Усі рівні¦All levels,⟧"} {ready()}: {many(n_less, "урок", "уроки", "уроків")}, {many(n_words, "слово", "слова", "слів")}, {many(n_ex, "завдання", "завдання", "завдань")}.</p>
+<p class="tools"><a class="btn" id="go" href="a0/01.html">⟦Почати з першого уроку¦Start with lesson 1⟧</a><a class="btn ghost" href="placement.html">⟦Який у мене рівень?¦What’s my level?⟧</a></p>
+<p class="alt">⟦Є й докладні тести кожного рівня:¦There is also a full test for each level:⟧ {", ".join(f'<a href="test.html#{l}">{l.upper()}</a>' for l in LEVELS)}. ⟦Якщо буде 80% або більше, переходь на наступний.¦If you get 80% or more, go on to the next one.⟧</p>
+<label class="sign">⟦Підпиши свій зошит¦Put your name on your exercise book⟧<input id="name" maxlength="24" autocomplete="off" placeholder="⟦Ім’я¦Name⟧"></label></div>
 <div class="shelf"><div class="books">{covers}</div><div class="spines">{spines}</div></div></section>
-<section class="sheet how"><h2>Як проходити урок</h2><p>Один урок забирає 20–30 хвилин. Прочитай правило, послухай слова й діалог, повтори вголос і зроби вправи. Після кожного розділу є біблійна історія англійською твого рівня, письмо й тест. Слова повторюй на <a href="words.html">картках</a>: вони самі нагадають, що вже час згадати. А ще є <a href="games.html">ігри</a> зі словами кожного розділу.</p><p>Основа курсу — американська англійська. Де британці кажуть чи пишуть інакше, є примітка.</p></section>
-<section class="sheet" id="levels"><h2>Сім рівнів</h2><ul class="levels">{rows}</ul></section>
-<section class="sheet how"><h2>Типові помилки</h2><p><i lang="en">I am agree</i>, <i lang="en">I feel myself good</i>, <i lang="en">depends from</i>… {many(n_bad, "помилка", "помилки", "помилок")} за темами: артиклі, часи, прийменники, порядок слів, фальшиві друзі перекладача, вимова. Є пояснення, вправи й пошук.</p><p class="tools"><a class="btn ghost" href="mistakes.html">Переглянути помилки</a></p></section>
-<section class="sheet how"><h2>Для вчителів і клубів</h2><p>Уроки можна показувати на екрані, друкувати й роздавати учням. Кожен урок має окреме посилання. Для груп підійде план: діалог у парах, вправи разом, письмо вдома.</p></section>""")
+<section class="sheet how"><h2>⟦Як проходити урок¦How to do a lesson⟧</h2><p>⟦Один урок забирає 20–30 хвилин. Прочитай правило, послухай слова й діалог, повтори вголос і зроби вправи. Після кожного розділу є біблійна історія англійською твого рівня, письмо й тест. Слова повторюй на <a href="words.html">картках</a>: вони самі нагадають, що вже час згадати. А ще є <a href="games.html">ігри</a> зі словами кожного розділу.¦One lesson takes 20–30 minutes. Read the rule, listen to the words and the dialogue, repeat them aloud and do the exercises. After each unit there is a Bible story in English at your level, a writing task and a test. Review the words on <a href="words.html">cards</a>: they come back when it is time to remember them. There are also <a href="games.html">games</a> with the words of each unit.⟧</p><p>⟦Основа курсу — американська англійська. Де британці кажуть чи пишуть інакше, є примітка.¦The course teaches American English. Where the British say or write something differently, there is a note.⟧</p></section>
+<section class="sheet" id="levels"><h2>⟦Сім рівнів¦Seven levels⟧</h2><ul class="levels">{rows}</ul></section>
+<section class="sheet how"><h2>⟦Типові помилки¦Common mistakes⟧</h2><p><i lang="en">I am agree</i>, <i lang="en">I feel myself good</i>, <i lang="en">depends from</i>… {many(n_bad, "помилка", "помилки", "помилок")}⟦ за темами: артиклі, часи, прийменники, порядок слів, фальшиві друзі перекладача, вимова. Є пояснення, вправи й пошук.¦ of Ukrainian speakers by topic: articles, tenses, prepositions, word order, false friends, pronunciation. With explanations, exercises and a search box.⟧</p><p class="tools"><a class="btn ghost" href="mistakes.html">⟦Переглянути помилки¦See the mistakes⟧</a></p></section>
+<section class="sheet how"><h2>⟦Для вчителів і клубів¦For teachers and clubs⟧</h2><p>⟦Уроки можна показувати на екрані, друкувати й роздавати учням. Кожен урок має окреме посилання. Для груп підійде план: діалог у парах, вправи разом, письмо вдома.¦You can show the lessons on a screen, print them and hand them out. Every lesson has its own link, and the switch at the top opens the same lesson with Ukrainian explanations. A plan for groups: the dialogue in pairs, the exercises together, the writing at home.⟧</p></section>""")
 
-    page("words.html", "Слова й картки | Англійська A0–C2", f"{many(n_words, 'слово', 'слова', 'слів')} рівнів {ready()} з вимовою, перекладом і прикладами.", f"""
-<div class="sheet"><h1>Слова й картки</h1><p>Картка повертається тоді, коли слово починає забуватися: спершу щодня, потім рідше.</p>
-<div class="pick"><label>Набір<select id="deck"></select></label><label>Напрям<select id="dir"><option value="en">англійська → українська</option><option value="ua">українська → англійська</option></select></label></div>
-<div id="card" aria-live="polite"></div><h2>Усі слова набору</h2><label class="find">Знайти слово<input id="find" type="search" placeholder="англійською чи українською"></label><ul class="voc" id="list"></ul></div>""")
-    page("games.html", "Ігри зі словами | Англійська A0–C2", f"Чотири гри зі словами кожного розділу, рівні {ready()}: дорога до дому на горі, пари, слова з неба й правопис.", '<div id="games"><h1>Ігри зі словами</h1></div>')
-    page("test.html", "Тест | Англійська A0–C2", "Перевір себе після розділу або рівня.", '<div class="sheet"><h1 id="tt">Тест</h1><p id="ti"></p><div id="test"></div></div>')
-    page("placement.html", "Який у мене рівень англійської? | Англійська A0–C2", "Кілька запитань, і ти знатимеш, з якого рівня курсу почати.", '<div class="sheet"><div id="place"></div></div>',
-         data={"levels": [[lv, *LEVELS[lv]] for lv in course], "q": place})
+    page("words.html", "⟦Слова й картки | Англійська¦Words and cards | English⟧ A0–C2", f"{many(n_words, 'слово', 'слова', 'слів')} ⟦рівнів¦of levels⟧ {ready()} ⟦з вимовою, перекладом і прикладами.¦with pronunciation, Ukrainian translation and examples.⟧", f"""
+<div class="sheet"><h1>⟦Слова й картки¦Words and cards⟧</h1><p>⟦Картка повертається тоді, коли слово починає забуватися: спершу щодня, потім рідше.¦A card comes back when you are about to forget the word: every day at first, then less often.⟧</p>
+<div class="pick"><label>⟦Набір¦Set⟧<select id="deck"></select></label><label>⟦Напрям¦Direction⟧<select id="dir"><option value="en">⟦англійська → українська¦English → Ukrainian⟧</option><option value="ua">⟦українська → англійська¦Ukrainian → English⟧</option></select></label></div>
+<div id="card" aria-live="polite"></div><h2>⟦Усі слова набору¦All the words of the set⟧</h2><label class="find">⟦Знайти слово¦Find a word⟧<input id="find" type="search" placeholder="⟦англійською чи українською¦in English or Ukrainian⟧"></label><ul class="voc" id="list"></ul></div>""")
+    page("games.html", "⟦Ігри зі словами | Англійська¦Word games | English⟧ A0–C2", f"⟦Чотири гри зі словами кожного розділу, рівні¦Four games with the words of every unit, levels⟧ {ready()}: ⟦дорога до дому на горі, пари, слова з неба й правопис.¦the road to the house on the hill, pairs, words from the sky and spelling.⟧", '<div id="games"><h1>⟦Ігри зі словами¦Word games⟧</h1></div>')
+    page("test.html", "⟦Тест | Англійська¦Test | English⟧ A0–C2", "⟦Перевір себе після розділу або рівня.¦Check yourself after a unit or a level.⟧", '<div class="sheet"><h1 id="tt">⟦Тест¦Test⟧</h1><p id="ti"></p><div id="test"></div></div>')
+    page("placement.html", "⟦Який у мене рівень англійської? | Англійська¦What’s my level of English? | English⟧ A0–C2", "⟦Кілька запитань, і ти знатимеш, з якого рівня курсу почати.¦A few questions will show you which level of the course to start with.⟧", '<div class="sheet"><div id="place"></div></div>',
+         data={"levels": [[lv, *level(lv)] for lv in course], "q": place})
 
     unit_verses = {f"{lv}-{u['n']}": [verses[u["wrap"]["verse"]][k] for k in ("en", "en_ref", "uk", "uk_ref")] for lv, us in course.items() for u in us}
     unit_names = {f"{lv}-{u['n']}": u["ua"] for lv, us in course.items() for u in us}
     order = [[f"{lv}-{l['i']:02d}", f"{lv}/{l['i']:02d}.html", l["ua"]] for lv, us in course.items() for u in us for l in u["lessons"]]
     dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
-    (OUT / "assets/data.js").write_text(f"window.WORDS={dump(words)};\nwindow.TESTS={dump(tests)};\nwindow.UNITS={dump(unit_names)};\nwindow.VERSES={dump(unit_verses)};\n", encoding="utf-8")
-    (OUT / "assets/order.js").write_text(f"window.ORDER={dump(order)};\n", encoding="utf-8")
+    (out() / "assets").mkdir(exist_ok=True)
+    (out() / "assets/data.js").write_text(f"window.WORDS={dump(words)};\nwindow.TESTS={dump(tests)};\nwindow.UNITS={dump(unit_names)};\nwindow.VERSES={dump(unit_verses)};\n", encoding="utf-8")
+    (out() / "assets/order.js").write_text(f"window.ORDER={dump(order)};\n", encoding="utf-8")
+    css = "../assets/" if lang == "en" else "assets/"
+    app = f'<script src="{css}app.js">'
     for f, extra in (("index.html", "order.js"), ("words.html", "data.js"), ("test.html", "data.js")):
-        t = (OUT / f).read_text(encoding="utf-8")
-        (OUT / f).write_text(t.replace('<script src="assets/app.js">', f'<script src="assets/{extra}"></script><script src="assets/app.js">'), encoding="utf-8")
+        t = (out() / f).read_text(encoding="utf-8")
+        (out() / f).write_text(t.replace(app, f'<script src="assets/{extra}"></script>{app}'), encoding="utf-8")
     # the games page shares its script and styles with the Chinese course: /games/play.js and /games/play.css
-    t = (OUT / "games.html").read_text(encoding="utf-8").replace('<link rel="stylesheet" href="assets/style.css">', '<link rel="stylesheet" href="/games/play.css"><link rel="stylesheet" href="assets/style.css">')
-    (OUT / "games.html").write_text(t.replace('<script src="assets/app.js">', '<script src="assets/data.js"></script><script src="/games/play.js"></script><script src="assets/app.js">'), encoding="utf-8")
-    print(f"{n_less} lessons, {n_words} words, {n_ex} exercises, {total_later} lessons planned")
+    t = (out() / "games.html").read_text(encoding="utf-8").replace(f'<link rel="stylesheet" href="{css}style.css">', f'<link rel="stylesheet" href="/games/play.css"><link rel="stylesheet" href="{css}style.css">')
+    (out() / "games.html").write_text(t.replace(app, f'<script src="assets/data.js"></script><script src="/games/play.js"></script>{app}'), encoding="utf-8")
+    print(f"{lang}: {n_less} lessons, {n_words} words, {n_ex} exercises, {total_later} lessons planned")
 
-if __name__ == "__main__": main()
+if __name__ == "__main__": main("uk"); main("en")
