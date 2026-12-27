@@ -37,10 +37,13 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          mkdir -p /tmp/node && npm install --silent --prefix /tmp/node acorn@8 acorn-walk@8
+          mkdir -p /tmp/node && npm install --silent --ignore-scripts --prefix /tmp/node acorn@8.19.2 acorn-walk@8.3.5
           for try in 1 2 3 4; do
-            TWINS_MODULES=/tmp/node/ node tools/twins.mjs || echo "::warning::Some sentences have no translation yet. See: node tools/twins.mjs --todo <id>"
-            git add -A
+            code=0; TWINS_MODULES=/tmp/node/ node tools/twins.mjs || code=$?
+            [ "$code" = 3 ] && echo "::warning::Some sentences have no translation yet. See: node tools/twins.mjs --todo <id>"
+            [ "$code" = 0 ] || [ "$code" = 3 ] || { echo "::error::tools/twins.mjs stopped halfway, so nothing is saved."; exit 1; }
+            python3 tools/check_links.py --here
+            git add -A klub/en uroky/en chytannia/en catechism/en koly/en books styles/uk games/yellow-cart/uk silly privacy.uk.html
             git diff --cached --quiet && { echo "Everything is up to date."; exit 0; }
             git commit -qm "Rewrite the pages in the second language"
             git push -q && exit 0

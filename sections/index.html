@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://eku279.github.io/sections/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://eku279.github.io/sections/"><meta property="og:title" content="Біблія, уривок за уривком"><meta property="og:description" content="Коротке читання на кожен уривок: вірші, головна думка, запитання й молитва."><meta property="og:image" content="https://eku279.github.io/sections/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="/fonts/geologica.css">
 <style>
 /* Twin of chapters/: same type, layout and scenes, but one text for each headed passage. The texts are in data/<book>.json, the passages in list.json. */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0c1f14);--ink:light-dark(#13281b,#eef5e9);--soft:light-dark(#4d6153,#a9bfae);--pale:light-dark(#e6f1dc,#17351f);--night:#0b2a1b;--gold:#f4c443;--link:light-dark(#14482c,#f4c443);--line:light-dark(#cfdfc6,#2b4c35)}
@@ -69,7 +69,7 @@ foot:['<b>Потрібна допомога просто зараз?</b> Якщ�
 en:{ot:'Old Testament',nt:'New Testament',name:'The Bible, passage by passage',lead:'A short reading for each passage: a few verses, the main point, two questions and a prayer.',count:a=>`The whole Bible, ${a.toLocaleString('en-US')} passages.`,read:'Read',whole:'Read the whole passage in your own Bible.',by:'Read by chapter',full:'The whole chapter',ver:'Berean Standard Bible',main:'The main point',gos:'What this means for you',ask:'Think about it',step:'One step for today',pray:'Pray',next:'Next',prev:'Previous passage',nextb:'Next passage',all:'All books',req:'How can we pray for you?',reqp:'Write on Instagram. Your request will not appear on this page.',reqb:'Message @edi2730',fail:'The text could not be loaded. Please refresh the page.',
 foot:['<b>Need help right now?</b> If you are in danger, call your local emergency number. In Ukraine, call 112, or «Людина в біді» for support at any hour: 0&nbsp;800&nbsp;210&nbsp;160, free.','If you are under 18, tell a parent or guardian before you write.','English verses: Berean Standard Bible, public domain. Ukrainian verses: Огієнко. AI helped to write these texts. Read them with an open Bible and alongside your church.','<a href="https://eku279.github.io/#en">All free pages</a>']}};
 const $=i=>document.getElementById(i);
-let L='uk',I,seq=0;const cache={};try{const s=localStorage.getItem('site-lang');if(s&&s!='uk')L='en'}catch{}
+let L='uk',I,seq=0;const cache={};try{const s=new URLSearchParams(location.search).get('l')||localStorage.getItem('site-lang');if(s&&s!='uk')L='en'}catch{}
 const get=f=>cache[f]||=fetch('data/'+f+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete cache[f];throw e});
 // Every passage has its own address, /sections/john-3-1/ and /sections/john-3-1/en/ (tools/readings.py). An old link, /sections/#john-3-1, leads there.
 const h=(b,c)=>`/${c[5]?'chapters':'sections'}/${b.id}-${c[0]}/${L=='uk'?'':'en/'}`;

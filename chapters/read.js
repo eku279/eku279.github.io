@@ -8,6 +8,4 @@ for (const img of document.querySelectorAll('img[data-scene]')) {
   else fetch(u).then(r => (r.ok ? r.text() : Promise.reject())).then(x => { img.src = 'data:image/svg+xml,' + encodeURIComponent(x.replace(/\(prefers-reduced-motion:\s*no-preference\)/, 'not all')); }).catch(() => {});
 }
 for (const a of document.querySelectorAll('.lang a')) a.addEventListener('click', () => { try { localStorage.setItem('site-lang', a.lang); } catch {} });
-const q = document.querySelector('.lang a:not([aria-current])');
-if (q && location.search) q.search = location.search;   // stay on the same reading path in the other language
 }

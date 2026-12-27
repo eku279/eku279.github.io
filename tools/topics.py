@@ -20,7 +20,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from readings import FOOT, HOME, ROOT, esc, read, said   # noqa: E402
+from readings import FOOT, HOME, ROOT, crumbs, esc, read, said   # noqa: E402
 
 SOS = {"uk": 'Якщо ти в небезпеці, дзвони <a href="tel:112">112</a>. Поговорити з кимось просто зараз: «Людина в біді», <a href="tel:0800210160">0&nbsp;800&nbsp;210&nbsp;160</a>, цілодобово, безкоштовно.',
        "en": 'If you are in danger, call your local emergency number (112 in Ukraine). To talk to someone right now in Ukraine: «Людина в біді», <a href="tel:0800210160">0&nbsp;800&nbsp;210&nbsp;160</a>, free, day and night.'}
@@ -97,7 +97,7 @@ def head(lang, path, title, about, share):
 <link rel="canonical" href="{here}">
 <link rel="alternate" hreflang="uk" href="{HOME}{path}"><link rel="alternate" hreflang="en" href="{HOME}{path}en/"><link rel="alternate" hreflang="x-default" href="{HOME}{path}">
 <meta property="og:type" content="website"><meta property="og:url" content="{here}"><meta property="og:locale" content="{'en_US' if en else 'uk_UA'}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(about)}"><meta property="og:image" content="{HOME}{share}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;600;800&display=swap"><link rel="stylesheet" href="/chapters/read.css">
+<link rel="stylesheet" href="/chapters/read.css">
 """
 
 
@@ -162,7 +162,8 @@ def pages():
                 body += f'<section class="rows"><div class="in"><h2>{x["videos"]}</h2>{rows([(f"/reformed-library/#lang={lang}&amp;{query}", "", x["vid"], "")])}</div></section>\n'
             body += f'<section class="more"><div class="in"><h2>{x["near"]}</h2><p class="tags">' + "".join(f'<a href="{go(topic[k])}">{esc(topic[k][lang][0])}</a>' for k in t["near"]) + f'</p><div class="nav" style="margin-top:22px"><a class="btn" href="/topics/{tail}">{x["all"]}</a></div></div></section>\n'
             scene = t["read"][0].split()[0]
-            out[f"topics/{t['id']}/{tail}index.html"] = head(lang, f"/topics/{t['id']}/", f"{t[lang][0]}. {t[lang][1]}".rstrip("."), t[lang][1], f"/scenes/share/{scene}-{lang}.jpg") + f"""</head><body>
+            out[f"topics/{t['id']}/{tail}index.html"] = head(lang, f"/topics/{t['id']}/", f"{t[lang][0]}. {t[lang][1]}".rstrip("."), t[lang][1], f"/scenes/share/{scene}-{lang}.jpg") + crumbs([(x["name"], f"{HOME}/topics/{tail}"), (t[lang][0], f"{HOME}/topics/{t['id']}/{tail}")]) + f"""
+</head><body>
 <!-- Written by tools/topics.py from topics/topics.json. Change the list there, not here. -->
 <header class="hero">
 {bar(lang, f"/topics/{t['id']}/", f"/topics/{tail}", x['name'])}

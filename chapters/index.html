@@ -4,7 +4,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://eku279.github.io/chapters/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://eku279.github.io/chapters/"><meta property="og:title" content="Біблія, розділ за розділом"><meta property="og:description" content="Коротке читання на кожен розділ: вірші, головна думка, запитання й молитва."><meta property="og:image" content="https://eku279.github.io/chapters/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="/fonts/geologica.css">
 <script>
 // An old link, /chapters/#john-3: go straight to /chapters/john-3/, before anything is drawn. The numbers are the chapters of each book.
 {const m=location.hash.match(/^#([\w-]+)-(\d+)$/);
@@ -75,7 +75,7 @@ foot:['<b>Потрібна допомога просто зараз?</b> Якщ�
 en:{ot:'Old Testament',nt:'New Testament',name:'The Bible, chapter by chapter',lead:'A short reading for each chapter: a few verses, the main point, two questions and a prayer.',count:a=>`The whole Bible, ${a.toLocaleString('en-US')} chapters.`,read:'Read',whole:'Read the whole chapter in your own Bible.',by:'Read in shorter passages',road:'Your road: lamps and games',ver:'Berean Standard Bible',main:'The main point',gos:'What this means for you',ask:'Think about it',step:'One step for today',pray:'Pray',next:'Next',prev:'Previous chapter',nextb:'Next chapter',all:'All books',req:'How can we pray for you?',reqp:'Write on Instagram. Your request will not appear on this page.',reqb:'Message @edi2730',fail:'The text could not be loaded. Please refresh the page.',
 foot:['<b>Need help right now?</b> If you are in danger, call your local emergency number. In Ukraine, call 112, or «Людина в біді» for support at any hour: 0&nbsp;800&nbsp;210&nbsp;160, free.','If you are under 18, tell a parent or guardian before you write.','English verses: Berean Standard Bible, public domain. Ukrainian verses: Огієнко. AI helped to write these texts. Read them with an open Bible and alongside your church.','<a href="https://eku279.github.io/#en">All free pages</a>']}};
 const $=i=>document.getElementById(i);
-let L='uk',I,seq=0;const cache={};try{const s=localStorage.getItem('site-lang');if(s&&s!='uk')L='en'}catch{}
+let L='uk',I,seq=0;const cache={};try{const s=new URLSearchParams(location.search).get('l')||localStorage.getItem('site-lang');if(s&&s!='uk')L='en'}catch{}
 const get=f=>cache[f]||=fetch('data/'+f+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete cache[f];throw e});
 // Every chapter has its own address, /chapters/john-3/ and /chapters/john-3/en/ (tools/readings.py). An old link, /chapters/#john-3, leads there.
 const at=id=>`/chapters/${id}/${L=='uk'?'':'en/'}`;

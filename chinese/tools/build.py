@@ -252,6 +252,7 @@ def main():
             elif os.environ.get('STROKES'):st[c]={k:x for k,x in json.load(open(f"{os.environ['STROKES']}/{c}.json",encoding='utf-8')).items()}
             else:warn.append(f'no stroke data for {c}: set STROKES')
         J(st,f'strokes-{g}.json')
+        if '学' in st:J({'学':st['学']},'strokes-hero.json')   # the character on the first page, so that it doesn't load the whole level
     print(len(L),'lessons;',{g:sum(v[1]==g for v in CHP.values()) for g in dict.fromkeys(v[1] for v in CHP.values())},'characters')
     print(*[w for w in dict.fromkeys(warn) if ' text: ' not in w],sep='\n')
 main()

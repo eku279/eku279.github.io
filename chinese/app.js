@@ -20,7 +20,7 @@ const T = {
     plan: 'Від A0 до C2', planLead: 'Кожен рівень має 20–24 уроки (A0 має 10). Проходити можна всі. На рівні C2 уроки подають понад 900 найважливіших слів, а решту переліку HSK 7–9 шукай у розділі «Слова» й учи картками.', ready: 'готово', soon: 'у плані', cum: 'слів загалом', gp: 'граматичних тем у переліку HSK',
     map: 'Відповідність між HSK і CEFR приблизна: її вибрали для цього курсу, офіційної таблиці тут немає.',
     novoice: 'На цьому пристрої не знайдено китайського голосу. Додай китайську (спрощену) в налаштуваннях озвучення тексту.', pass: 'Рівень пройдено! Можна йти далі.', fail: 'Повтори слова й спробуй ще раз. Для переходу далі потрібно 80%.',
-    testLead: 'Двадцять запитань зі слів і граматики рівня. 80% — добрий знак, що можна йти далі.', load: 'Завантаження…', err: 'Не вдалося завантажити уроки. Онови сторінку.', saveNote: 'Поступ зберігається лише в цьому браузері.',
+    testLead: 'Двадцять запитань зі слів і граматики рівня. 80% — добрий знак, що можна йти далі.', noStrokes: 'Ієрогліф не завантажився. Натисни кнопку під ним, щоб спробувати ще раз.', load: 'Завантаження…', err: 'Не вдалося завантажити уроки. Онови сторінку.', saveNote: 'Поступ зберігається лише в цьому браузері.',
   },
   en: {
     name: 'Chinese from zero', lead: 'Free lessons in grammar, words, characters and culture. All levels from A0 to C2: 150 lessons.',
@@ -42,14 +42,14 @@ const T = {
     plan: 'From A0 to C2', planLead: 'Each level has 20 to 24 lessons (A0 has 10). All of them are ready to study. At C2 the lessons teach over 900 key words; the rest of the HSK 7–9 list is under Words and in the flashcards.', ready: 'ready', soon: 'planned', cum: 'words in total', gp: 'grammar points on the HSK list',
     map: 'The match between HSK and CEFR is approximate. It was chosen for this course and is not an official table.',
     novoice: 'No Chinese voice was found on this device. Add Chinese (Simplified) in the text-to-speech settings.', pass: 'Level passed! You can move on.', fail: 'Review the words and try again. You need 80% to move on.',
-    testLead: 'Twenty questions on the words and grammar of the level. A score of 80% is a good sign that you can move on.', load: 'Loading…', err: 'The lessons could not be loaded. Please refresh the page.', saveNote: 'Your progress is saved only in this browser.',
+    testLead: 'Twenty questions on the words and grammar of the level. A score of 80% is a good sign that you can move on.', noStrokes: 'The character didn’t load. Press the button under it to try again.', load: 'Loading…', err: 'The lessons could not be loaded. Please refresh the page.', saveNote: 'Your progress is saved only in this browser.',
   },
 };
 const LV = [['A0', 'HSK 1', 0], ['A1', 'HSK 1', 300], ['A2', 'HSK 2–3', 1000], ['B1', 'HSK 4', 2000], ['B2', 'HSK 5', 3600], ['C1', 'HSK 6', 5400], ['C2', 'HSK 7–9', 11000]];
 const KEY = 'chinese-course';
 let S = { lang: 'uk', py: 1, tr: 1, done: {}, srs: {} };
 try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
-try { const s = localStorage.getItem('site-lang'); if (s) S.lang = s === 'uk' ? 'uk' : 'en'; } catch (e) {}
+try { const s = new URLSearchParams(location.search).get('l') || localStorage.getItem('site-lang'); if (s) S.lang = s === 'uk' ? 'uk' : 'en'; } catch (e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
 let L = [], PLAN = [], STROKES = {}, D = {}, CH = [], WL = [];
 let MORE; // the HSK 7–9 words that no lesson uses, loaded when a page needs them
@@ -105,13 +105,15 @@ let toastT; function toast(s) { const P = $('#pop'); P.textContent = s; P.style.
 
 /* Characters */
 const SF = {};
-function strokes(c) { const g = (CP[c] || ['', 'a1'])[1]; SF[g] = SF[g] || fetch(`data/strokes-${g}.json`).then(r => r.json()).then(j => Object.assign(STROKES, j)); return SF[g]; }
-async function writer(el, c, auto) {
-  await strokes(c); if (!STROKES[c] || !self.HanziWriter || !el.isConnected) return null;
+// One file for each level. A file that didn't arrive is asked for again the next time, not remembered as broken.
+const grab = g => SF[g] ||= fetch(`data/strokes-${g}.json`).then(r => { if (!r.ok) throw Error(g); return r.json(); }).then(j => Object.assign(STROKES, j)).catch(e => { delete SF[g]; throw e; });
+async function writer(el, c, auto, g = (CP[c] || ['', 'a1'])[1], then) {
+  el._try = () => writer(el, c, auto, g, then);
+  try { if (!STROKES[c]) { el.textContent = t().load; await grab(g); } } catch (e) { el.textContent = t().noStrokes; return null; } if (!STROKES[c] || !self.HanziWriter || !el.isConnected) return null;
   el.innerHTML = ''; const n = el.clientWidth;
   const w = HanziWriter.create(el, c, { width: n, height: n, padding: n * 0.06, strokeColor: '#1b1413', outlineColor: '#f3c9c2', radicalColor: '#c4231a', drawingColor: '#1b1413', drawingWidth: Math.max(6, n / 18), highlightColor: '#c4231a', strokeAnimationSpeed: 1.1, delayBetweenStrokes: 160, charDataLoader: (ch, cb) => cb(STROKES[ch]) });
   if (auto && !matchMedia('(prefers-reduced-motion:reduce)').matches) w.animateCharacter();
-  el._w = w; return w;
+  el._w = w; then?.(w); return w;
 }
 async function charDialog(c) {
   const d = $('#dlg'), py = charPy(c), i = ix(); let ws = WL.filter(w => w[0].includes(c)).slice(0, 8);
@@ -181,7 +183,8 @@ const P = {
       <figure><div class="grid" id="hero"></div><figcaption>${t().trace}<br><button class="lnk" style="color:#fff" data-anim="hero">${t().again}</button></figcaption></figure></div></section>
       ${levels().map(v => `<div class="in"><div class="lv"><b>${v}</b><span>${t()[v.toLowerCase()]} · ${t().done} ${nDone(v)} / ${L.filter(l => l.lv === v).length}</span></div><ul class="list">${L.filter(l => l.lv === v).map(li).join('')}</ul><p style="margin-top:18px"><a class="btn two" href="#test-${v.toLowerCase()}">${t().test} ${v}</a></p></div>`).join('')}
       <div class="in"><div class="note"><p>${t().draft}</p></div></div>`;
-    writer($('#hero'), '学', false).then(w => { if (!w) return; const q = () => w.quiz({ showHintAfterMisses: 2 }); if (matchMedia('(prefers-reduced-motion:reduce)').matches) q(); else w.animateCharacter({ onComplete: q }); });
+    // 学 has a small file of its own, so that the first page doesn't load a whole level
+    writer($('#hero'), '学', false, 'hero', w => { const q = () => w.quiz({ showHintAfterMisses: 2 }); if (matchMedia('(prefers-reduced-motion:reduce)').matches) q(); else w.animateCharacter({ onComplete: q }); });
   },
   async lesson(l) {
     await load(l.lv); if (location.hash.slice(1) !== l.id) return;
@@ -344,8 +347,8 @@ document.addEventListener('click', e => {
   else if (d.w) pop(b);
   else if (d.ch) charDialog(d.ch);
   else if (d.tg) { if (d.tg === 'slow') slow = !slow; else { S[d.tg] = S[d.tg] ? 0 : 1; save(); document.body.classList.toggle('no' + d.tg, !S[d.tg]); } b.setAttribute('aria-pressed', d.tg === 'slow' ? slow : !!S[d.tg]); }
-  else if (d.anim) { const w = $('#' + d.anim)._w; if (w) { w.cancelQuiz(); w.showCharacter({ duration: 0 }); w.animateCharacter({ onComplete: () => { if (d.anim === 'hero') w.quiz({ showHintAfterMisses: 2 }); } }); } }
-  else if (d.quiz) { const w = $('#' + d.quiz)._w; if (w) w.quiz({ showHintAfterMisses: 2, onComplete: () => { const m = $('#dgm'); if (m && d.quiz === 'dg') m.textContent = t().well; } }); }
+  else if (d.anim) { const w = $('#' + d.anim)._w; if (!w) $('#' + d.anim)._try?.(); else { w.cancelQuiz(); w.showCharacter({ duration: 0 }); w.animateCharacter({ onComplete: () => { if (d.anim === 'hero') w.quiz({ showHintAfterMisses: 2 }); } }); } }
+  else if (d.quiz) { const w = $('#' + d.quiz)._w; if (!w) $('#' + d.quiz)._try?.(); else w.quiz({ showHintAfterMisses: 2, onComplete: () => { const m = $('#dgm'); if (m && d.quiz === 'dg') m.textContent = t().well; } }); }
 });
 addEventListener('scroll', () => { const p = $('#pop'); if (p.style.top !== 'auto') p.style.cssText = ''; }, { passive: true });
 Promise.all(['index', 'plan', 'chars'].map(f => fetch(`data/${f}.json`).then(r => { if (!r.ok) throw 0; return r.json(); }))).then(([a, b, c]) => {

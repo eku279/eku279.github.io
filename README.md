@@ -14,9 +14,9 @@ Free pages about the Bible, faith and help for hard times, in Ukrainian and Engl
 
 ### Three places to start
 
-| [![A tree by the water](scenes/share/psalms-en.jpg)](https://eku279.github.io/chapters/) | [![Noah's ark and pairs of animals](games/two-by-two.webp)](https://eku279.github.io/games/) | [![An armchair with a blanket](home/koly.webp)](https://eku279.github.io/koly/en/) |
+| [![A tree by the water](scenes/share/psalms-en.jpg)](https://eku279.github.io/chapters/?l=en) | [![Noah's ark and pairs of animals](games/two-by-two.webp)](https://eku279.github.io/games/#en) | [![An armchair with a blanket](home/koly.webp)](https://eku279.github.io/koly/en/) |
 |---|---|---|
-| **[The Bible, chapter by chapter](https://eku279.github.io/chapters/)**<br>A short reading for each of the 1,189 chapters: verses, the main point, questions and a prayer. | **[Games](https://eku279.github.io/games/)**<br>Gather the animals with Noah, rebuild Nehemiah’s wall or walk with John Bunyan’s pilgrim, all in the browser. | **[When it hurts](https://eku279.github.io/koly/en/)**<br>For grief, loneliness, sleepless nights and fear: simple advice, and words you can say to God. |
+| **[The Bible, chapter by chapter](https://eku279.github.io/chapters/?l=en)**<br>A short reading for each of the 1,189 chapters: verses, the main point, questions and a prayer. | **[Games](https://eku279.github.io/games/#en)**<br>Gather the animals with Noah, rebuild Nehemiah’s wall or walk with John Bunyan’s pilgrim, all in the browser. | **[When it hurts](https://eku279.github.io/koly/en/)**<br>For grief, loneliness, sleepless nights and fear: simple advice, and words you can say to God. |
 
 There is much more: English and Chinese courses, help with money and papers, plans for power cuts, and tools for churches.
 
@@ -24,7 +24,7 @@ There is much more: English and Chinese courses, help with money and papers, pla
 
 - **Tell me about a mistake.** [Open an issue](https://github.com/eku279/eku279.github.io/issues/new) or write to [@edi2730](https://www.instagram.com/edi2730/) on Instagram, in Ukrainian or English. A wrong word counts too.
 - **Check a page in your field.** AI helped make the texts, voices and pictures, and some pages still need a person who knows the subject:
-  - a pastor for the [church glossary](https://eku279.github.io/glossary/) and the [catechisms](https://eku279.github.io/catechism/en/)
+  - a pastor for the [church glossary](https://eku279.github.io/glossary/?lang=en) and the [catechisms](https://eku279.github.io/catechism/en/)
   - a psychologist for the [grief group kit](https://eku279.github.io/ne-naodyntsi/) and [When a child grieves](https://eku279.github.io/dytyna/)
   - a lawyer for the [evidence folder](https://eku279.github.io/dokazy/)
   - a teacher for [School at home](https://eku279.github.io/doma/)

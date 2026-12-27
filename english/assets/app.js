@@ -288,7 +288,7 @@ if (deck && window.WORDS) {
   let queue = [];
   const due = w => { const b = S.box[w[0]]; return !b || b[1] <= Date.now(); };
   const row = w => {
-    const s = el("button", { className: "say", type: "button" }); s.dataset.say = w[0].replace("…", ","); s.setAttribute("aria-label", T("Послухати", "Listen"));
+    const s = el("button", { className: "say", type: "button" }); s.dataset.say = w[0].replace("…", ","); s.setAttribute("aria-label", T("Послухати: ", "Listen: ") + w[0]);
     return el("li", {}, s, el("div", {}, en("b", w[0]), " ", el("span", { className: "ipa", textContent: `/${w[1]}/` }), " ", el("span", { className: "ua", textContent: w[2] }), en("i", w[3])));
   };
   const show = () => {
@@ -304,7 +304,7 @@ if (deck && window.WORDS) {
       return;
     }
     const w = queue[0], fromEn = dir.value === "en", f = el("div", { className: "flash" }), r = el("div", { className: "row" });
-    const say = el("button", { className: "say", type: "button" }); say.dataset.say = w[0].replace("…", ","); say.setAttribute("aria-label", T("Послухати", "Listen"));
+    const say = el("button", { className: "say", type: "button" }); say.dataset.say = w[0].replace("…", ","); say.setAttribute("aria-label", T("Послухати: ", "Listen: ") + w[0]);   // the button only stands beside the visible word
     if (fromEn) f.append(en("p", w[0], "w"), el("p", { className: "ipa", textContent: `/${w[1]}/` }), say); else f.append(el("p", { className: "w", textContent: w[2] }));
     const grade = ok => { const b = (S.box[w[0]] || [0])[0], n = ok ? Math.min(b + 1, GAP.length - 1) : 0; S.box[w[0]] = [n, Date.now() + GAP[n] * DAY - (n ? DAY / 4 : 0)]; save(); queue.shift(); if (!ok) queue.splice(Math.min(4, queue.length), 0, w); next(); };
     const flip = el("button", { type: "button", className: "btn", textContent: T("Показати відповідь", "Show the answer") });

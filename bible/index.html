@@ -5,7 +5,7 @@
 <link rel="canonical" href="https://eku279.github.io/bible/">
 <meta property="og:type" content="website"><meta property="og:url" content="https://eku279.github.io/bible/"><meta property="og:title" content="Знайти за уривком Біблії"><meta property="og:description" content="Вибери книгу й розділ Біблії та побач усі уроки, запитання, слова й відео про нього."><meta property="og:image" content="https://eku279.github.io/share.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Alegreya:wght@700;800&display=swap">
+<link rel="stylesheet" href="/fonts/alegreya-sans.css"><link rel="stylesheet" href="/fonts/alegreya.css">
 <style>
 /* Blue cloth cover, white pages, thumb-index tabs in the colours of the parts of the Bible, one coral ribbon */
 :root{color-scheme:light;--cover:#1c3a8a;--deep:#142a66;--page:#fff;--ink:#15193a;--soft:#4d5474;--line:#d5daea;--ribbon:#e4483a}
@@ -121,12 +121,12 @@ const B=`Буття|Genesis|50
 Об’явлення|Revelation|22`.split('\n').map(x=>x.split('|'));
 const PARTS=[['Закон','Law',1,5,'#f3c969'],['Історія','History',6,17,'#f0a98c'],['Поезія і мудрість','Poetry and wisdom',18,22,'#e9b6d8'],['Пророки','Prophets',23,39,'#b9b3f2'],['Євангелія і Дії','Gospels and Acts',40,44,'#8fd6cf'],['Листи й Об’явлення','Letters and Revelation',45,66,'#a9d58c']];
 const KIND=[[['today'],'Слово на сьогодні','Today’s reading'],[['chapter'],'Біблія, розділ за розділом','The Bible, chapter by chapter'],[['passage'],'Біблія, уривок за уривком','The Bible, passage by passage'],[['lesson','study'],'Рости у Христі','Growing in Christ'],[['start'],'Перші кроки з Христом','First steps with Christ'],[['talk'],'Розмова на кухні','Kitchen Talk'],[['answer'],'Готові відповісти','Ready to answer'],[['practice'],'Як вивчати Біблію','How to study the Bible'],[['grief'],'Коли болить','When it hurts'],[['counsel'],'Одягнути нове','Put on the new'],[['doctrine'],'У що вірять християни','What Christians believe'],[['tulip'],'Благодать від початку до кінця','Grace from first to last'],[['catw','catb'],'Катехизиси','Catechisms'],[['word'],'Церковний словник','Church glossary'],[['game'],'Ігри','Games'],[['english'],'Англійська з нуля','English from zero'],[['chinese'],'Китайська з нуля','Chinese from zero']];
-const T={uk:{h1:'Знайти за уривком Біблії',ph:'Івана 3:16',q:'Уривок',go:'Знайти',bad:'Не вдалося розпізнати уривок. Спробуй так: Івана 3:16 або Рим 8.',v:'вірш',vs:'вірші',vuk:'Відео українською',ven:'Відео й подкасти англійською',none:'Про цей розділ ще нічого немає. Спробуй сусідній розділ, його видно за кольором.',key:'Що темніший колір, то більше сторінок і відео є про цей розділ.',fail:'Не вдалося завантажити список. Онови сторінку.',b:'Баптистський катехизис',w:'Вестмінстерський короткий катехизис',main:'головне читання',ua:'',also:n=>`Ще ${n} ${n%10==1&&n%100!=11?'читання згадує':n%10>1&&n%10<5&&(n%100<12||n%100>14)?'читання згадують':'читань згадують'} цей розділ`},
-en:{h1:'Find by Bible passage',ph:'John 3:16',q:'Passage',go:'Find',bad:'That passage could not be read. Try John 3:16 or Rom 8.',v:'verse',vs:'verses',vuk:'Videos in Ukrainian',ven:'Videos and podcasts in English',none:'There is nothing on this chapter yet. Try a chapter near it: the coloured ones have pages.',key:'The darker the colour, the more pages and videos there are on that chapter.',fail:'The list could not be loaded. Please refresh the page.',b:'Baptist Catechism',w:'Westminster Shorter Catechism',main:'main reading',ua:'in Ukrainian',also:n=>`${n} more ${n==1?'reading mentions':'readings mention'} this chapter`,
+const T={uk:{h1:'Знайти за уривком Біблії',ph:'Івана 3:16',q:'Уривок',go:'Знайти',bad:'Не вдалося розпізнати уривок. Спробуй так: Івана 3:16 або Рим 8.',v:'вірш',vs:'вірші',vuk:'Відео українською',ven:'Відео й подкасти англійською',none:'Про цей розділ ще нічого немає. Спробуй сусідній розділ, його видно за кольором.',key:'Що темніший колір, то більше сторінок і відео є про цей розділ.',wait:'Список завантажується. Це може тривати кілька секунд.',fail:'Не вдалося завантажити список. Онови сторінку.',b:'Баптистський катехизис',w:'Вестмінстерський короткий катехизис',main:'головне читання',ua:'',also:n=>`Ще ${n} ${n%10==1&&n%100!=11?'читання згадує':n%10>1&&n%10<5&&(n%100<12||n%100>14)?'читання згадують':'читань згадують'} цей розділ`},
+en:{h1:'Find by Bible passage',ph:'John 3:16',q:'Passage',go:'Find',bad:'That passage could not be read. Try John 3:16 or Rom 8.',v:'verse',vs:'verses',vuk:'Videos in Ukrainian',ven:'Videos and podcasts in English',none:'There is nothing on this chapter yet. Try a chapter near it: the coloured ones have pages.',key:'The darker the colour, the more pages and videos there are on that chapter.',wait:'The list is loading. This can take a few seconds.',fail:'The list could not be loaded. Please refresh the page.',b:'Baptist Catechism',w:'Westminster Shorter Catechism',main:'main reading',ua:'in Ukrainian',also:n=>`${n} more ${n==1?'reading mentions':'readings mention'} this chapter`,
 all:'All free pages',lead:'Type a passage, or pick a book and a chapter. You will see the lessons, questions, church words and videos on it.',f1:'Chapters and verses are numbered as in English Bibles.',f2:'The lessons, translations and videos are made with the help of AI. Pastors and teachers have not checked all of it yet. Read with an open Bible and alongside your church.'}};
 for(const e of document.querySelectorAll('[data-t]'))T.uk[e.dataset.t]=e.textContent;
-let L='uk',D=null,b=43,c=3,v=0;
-try{const s=localStorage.getItem('site-lang');if(s)L=s=='uk'?'uk':'en'}catch{}
+let L='uk',D=null,b=43,c=3,v=0,broken=0;
+try{const s=new URLSearchParams(location.search).get('l')||localStorage.getItem('site-lang');if(s)L=s=='uk'?'uk':'en'}catch{}
 const t=()=>T[L],nm=i=>B[i-1][L=='uk'?0:1],slug=i=>B[i-1][1].toLowerCase().replace(/ /g,'-');
 // Many titles are what somebody says, and the page answers it: quotation marks show that it isn't our own claim.
 const said=(e,s)=>(e[0]=='talk'||e[0]=='answer'||e[0]=='tulip'&&e[3].split('#')[1].length>1)&&!/^[«“]|\?$/.test(s)?L=='uk'?`«${s}»`:`“${s}”`:s;
@@ -139,7 +139,8 @@ function find(s){const m=norm(s).match(/^(\d ?)?([^\d]+?) ?(\d+)?(?: ?[:, ] ?(\d
  const n=((m[1]||'').trim()+' '+m[2].trim()).trim(),i=SHORT[n]||[0,1].map(k=>B.findIndex(x=>norm(x[k])==n)+1).find(Boolean)||[0,1].map(k=>B.findIndex(x=>norm(x[k]).startsWith(n))+1).find(Boolean);
  if(i&&B[i-1][2]=='1'&&m[3]&&!m[4])return[i,1,+m[3]]; // Jude 3 is verse 3
  const ch=+(m[3]||1);return i&&ch>=1&&ch<=+B[i-1][2]?[i,ch,+(m[4]||0)]:0}
-const rows=(i,n)=>D.chapters[i+'.'+n]||[],vids=(i,n)=>D.videos[i+'.'+n]||[0,0];
+// Before the list has loaded, a search or a book already counts: `late` is the book whose first chapter with pages is still to be found.
+let late=0;const rows=(i,n)=>D?.chapters[i+'.'+n]||[],vids=(i,n)=>D?.videos[i+'.'+n]||[0,0],first=k=>Array.from({length:+B[k-1][2]},(_,i)=>i+1).find(n=>rows(k,n).length)||1;
 const go=(i,n,x=0)=>{const h='#'+slug(i)+'-'+n+(x?'-'+x:'');if(location.hash==h)hash();else location.hash=h};
 function hash(){const m=location.hash.match(/^#([a-z\d-]*?[a-z])-(\d+)(?:-(\d+))?$/),i=m&&B.findIndex((_,k)=>slug(k+1)==m[1])+1;if(i&&+m[2]>=1&&+m[2]<=+B[i-1][2]){[b,c,v]=[i,+m[2],+(m[3]||0)]}draw()}
 function draw(){const x=t();document.documentElement.lang=L;document.title=x.h1;
@@ -147,7 +148,7 @@ function draw(){const x=t();document.documentElement.lang=L;document.title=x.h1;
  $('q').placeholder=x.ph;$('q').setAttribute('aria-label',x.q);$('key').textContent=x.key;
  $('parts').innerHTML=PARTS.map(p=>`<div class="part" style="--c:${p[4]}"><h2>${p[L=='uk'?0:1]}</h2><div class="tabs">${B.map((_,k)=>k+1).filter(k=>k>=p[2]&&k<=p[3]).map(k=>`<button type="button" data-b="${k}" aria-pressed="${k==b}">${nm(k)}</button>`).join('')}</div></div>`).join('');
  for(const a of document.querySelectorAll('.tabs [aria-pressed=true]'))a.parentNode.scrollLeft=a.offsetLeft-a.parentNode.offsetLeft-60;
- $('bk').textContent=nm(b);if(!D)return;
+ $('bk').textContent=nm(b);if(!D){$('chs').innerHTML='';$('res').innerHTML=`<h2>${esc(chName(b,c)+(v?':'+v:''))}</h2><p style="margin-top:16px">${broken?x.fail:x.wait}</p>`;return}
  $('chs').innerHTML=Array.from({length:+B[b-1][2]},(_,k)=>{const n=k+1,w=rows(b,n).length*3+vids(b,n)[0]+vids(b,n)[1];return `<button type="button" data-c="${n}" class="${w>24?'many':w?'some':''}" aria-pressed="${n==c}" aria-label="${esc(chName(b,n))}">${n}${b==19&&L=='uk'&&oh(n)!=n?` <small>(${oh(n)})</small>`:''}</button>`}).join('');
  const R=rows(b,c),V=vids(b,c),lib=l=>`${S}/reformed-library/#lang=${l}&book=${b}&ch=${c}`,hit=r=>v&&r[1]&&r[1]<=v&&r[2]>=v;
  // Ukrainian psalm verses can be one off (Ohienko counts the heading), so they show no verse
@@ -161,11 +162,11 @@ function draw(){const x=t();document.documentElement.lang=L;document.title=x.h1;
   const near=ks[0]=='chapter'?g.filter(r=>r[3]):g,far=g.filter(r=>!near.includes(r));
   h+=`<div class="row${ks[0]=='word'?' words':''}"><h3>${L=='uk'?uk:en}</h3><div>${near.length?`<ul>${near.map(li).join('')}</ul>`:''}${far.length?`<details${far.some(hit)?' open':''}><summary>${x.also(far.length)}</summary><ul>${far.map(li).join('')}</ul></details>`:''}</div></div>`}
  $('res').innerHTML=h+(R.length||V[0]||V[1]?'':`<p style="margin-top:16px">${x.none}</p>`)}
-$('f').onsubmit=e=>{e.preventDefault();const r=find($('q').value||t().ph);$('bad').textContent=r?'':t().bad;if(r){go(...r);$('q').blur();$('res').scrollIntoView()}};
-$('parts').onclick=e=>{const k=+e.target.dataset?.b;if(!k)return;const first=Array.from({length:+B[k-1][2]},(_,i)=>i+1).find(n=>rows(k,n).length)||1;go(k,first);document.querySelector('.chs').scrollIntoView()};
+$('f').onsubmit=e=>{e.preventDefault();const r=find($('q').value||t().ph);$('bad').textContent=r?'':t().bad;if(r){late=0;go(...r);$('q').blur();$('res').scrollIntoView()}};
+$('parts').onclick=e=>{const k=+e.target.dataset?.b;if(!k)return;late=D?0:k;go(k,first(k));document.querySelector('.chs').scrollIntoView()};
 $('chs').onclick=e=>{const k=+e.target.closest('button')?.dataset.c;if(k){go(b,k);$('res').scrollIntoView()}};
 for(const l of['uk','en'])$(l).onclick=()=>{L=l;$('bad').textContent='';draw()};
 addEventListener('hashchange',hash);draw();
-fetch('passages.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j;hash()}).catch(()=>{$('res').textContent=t().fail});
+fetch('passages.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{D=j;if(late&&late==b)go(late,first(late));else hash()}).catch(()=>{broken=1;draw()});
 }
 </script><script src="/next.js" data-page="bible" defer></script></body></html>

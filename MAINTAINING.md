@@ -80,7 +80,15 @@ The videos and podcast behind many of these pages have their own index, the [Ref
 
 `tools/connect.py` links the catechism, the daily reading and the two courses to videos in the [Reformed Library](https://github.com/eku279/reformed-library). To change which videos stand under a catechism question, edit `catechism/videos-map.json`. `tools/check_links.py` looks for broken links. `tools/sitemap.py` writes `sitemap.xml`, the page list for Google.
 
-After every change GitHub also runs the tests of `dokazy` and `dopomoha` (`.github/workflows/tests.yml`). If one fails, it sends an email.
+After every change GitHub also runs the tests in `.github/workflows/tests.yml`. If one fails, it sends an email.
+
+- `dokazy` and `dopomoha`: do they still give the right answers?
+- `tools/test_pages.py`: slow and broken connections, the keyboard, screen reader lines, links that ask for a language, and what leaves the browser.
+- `tools/test_offline.py`: the pages that open without internet.
+- `tools/check_meta.py`: the address, the languages and the share picture of every page in the sitemap.
+- `tools/check_links.py --here` and `tools/fonts.py --check`.
+
+The jobs that write pages by themselves stop without saving if a step fails, so half a refresh is never published.
 
 ## Bible texts and pictures
 
@@ -103,6 +111,13 @@ Some pages take their look from Edison's Style Library (a public copy is in `sty
 - **`topics`** is set as a contents page (`.toc` in `chapters/read.css`). `tools/topics.py` counts the number beside each topic: what it lists to read, learn, ask and use, without the catechism numbers, the words and the video link.
 - **`glossary`**: each opened word is a dictionary entry (Lexicon Entry), and the name of the topic stays at the top of the screen.
 - **Four game menus** open on a picture drawn by the page itself: a sea chart (`paul`; real coast, no depth numbers, because we have no source for them), two arches with matching passages (`promise`; Canon Tables), a picture scroll (`timeline`; pictures from `scenes`) and a library card with question 1 (`catechism`; Catalogue Card).
+
+## Fonts
+
+The fonts are on the site itself, in `fonts/`, so no page waits for Google's font server or tells it who is reading. A page links to one small stylesheet for each family, such as `/fonts/onest.css`; the browser then loads only the alphabets it needs. The readings and topics take Geologica from `chapters/read.css`.
+
+- For a new page, link to a family that is already there. For a new family, see the first lines of `tools/fonts.py`: it fetches nothing from Google and writes everything.
+- Only `silly` and the Chinese fonts still come from Google. The Chinese ones load after the page is shown.
 
 ## An address for every reading and topic
 
@@ -132,6 +147,8 @@ Almost every page ends with `<script src="/next.js" data-page="..." defer></scri
 - The résumé helper, the evidence folder and `dopomoha` promise to store nothing, so they don't load `next.js`: their links are in their own HTML, and `?l=en` opens them in English.
 - Those three, `napriam`, `chytannia`, `klub`, `uroky` and the Odesa guide link only to practical pages, not to Bible pages.
 
+- **A reading path** stands after `#` (`/chapters/john-11/#path=grief`), never after `?`: a browser doesn't send that part to anybody. `pick.js` then takes it out of the address too, so that a copied link doesn't tell what someone is going through; the tab itself remembers it. Older links with `?path=` still work. Keep it that way.
+- **A link that asks for a language:** `?l=en` works on `bible`, `chapters`, `sections`, `chinese` and most practical pages, `#en` on the home page, `games` and `pytannia`, `?lang=en` on `glossary`. Use it in links from outside, such as the GitHub profile.
 - **Choosing a reading:** `pick.js` draws the menus «Обери, що читати» (book, chapter, whole chapter or passage) on `today`, `chapters` and `sections`, from the two `data/index.json` files. New readings appear in the menus by themselves. The same script adds the share buttons, the paths of `start` (an address with `?path=john`) and «Продовжити» (Continue), which is kept only in the reader’s own browser. Keep `data-pick`, `data-topick`, `data-resume`, `data-way`, `data-share` and the `pick.js` line when you edit those pages.
 
 ## Two languages on every page
@@ -147,7 +164,7 @@ Every page exists in Ukrainian and English. Most pages hold both and have a swit
 
 ## Pages that open without internet
 
-`svitlo`, `den`, `susidy`, `ukryttia` and `odesa/power` are needed most when the power and the internet are gone, so they load `/offline.js`. `chytannia`, `uroky` and `klub` do too, for lessons without internet. After one visit in Chrome or Safari the browser keeps a copy (`/sw.js` does it), and a line under the header says so. With internet the reader always gets the newest page. The day planner also keeps the last schedule it loaded and shows when that was.
+`svitlo`, `den`, `susidy`, `ukryttia` and `odesa/power` are needed most when the power and the internet are gone, so they load `/offline.js`. `chytannia`, `uroky` and `klub` do too, for lessons without internet. After one visit in Chrome or Safari the browser keeps a copy (`/sw.js` does it), and a line under the header says so. The page and its scripts are saved together or not at all, and the line appears only when all of them are there. With internet the reader always gets the newest page. The day planner also keeps the last schedule it loaded and shows when that was. Hours that somebody typed by hand stay until they press “Show the schedule for group …”: only they know what their own house has.
 
 - To add a page: a line in `FILES` in `sw.js`, and `<script src="/offline.js" defer></script>` in the page. Don't add `rezume`, `dokazy` or `dopomoha`: they promise to store nothing.
 - To switch it off: replace the whole of `sw.js` with `self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('offline ')).map(n=>caches.delete(n)))).then(()=>self.registration.unregister())));` and take the `offline.js` line out of the pages. Don't just delete `sw.js`: phones that saved a page would keep the old keeper.
@@ -178,7 +195,7 @@ The home page starts with six buttons (`#need` in `index.html`). Each opens a sh
 
 ## Visit counter
 
-`count.js` counts how often a page is opened, without cookies, through [GoatCounter](https://www.goatcounter.com/). `next.js` loads it. It has been on since 27 December 2026; the numbers are at https://edi2730.goatcounter.com. Emptying `CODE` in that file turns it off. It sends the page's address without anything after `#` or `?`, and "poster" if someone came from a printed code (`?qr`).
+`count.js` counts how often a page is opened, without cookies, through [GoatCounter](https://www.goatcounter.com/). `next.js` loads it. It has been on since 27 December 2026; the numbers are at https://edi2730.goatcounter.com. Emptying `CODE` in that file turns it off. It sends the page's address without anything after `#` or `?`, and "poster" if someone came from a printed code (`?qr`). The topics that say something about the reader, such as grief, doubt or temptation (`QUIET` in `count.js`), are all counted as `/topics/`: a new topic of that kind belongs in that list.
 
 - Never add it to `rezume`, `dokazy` or `dopomoha`: they promise to send nothing. `istoria` and `games/bible` are left out in `SKIP`.
 - Not counting your own visits: open https://eku279.github.io/#nocount once in each browser you use (`#count` undoes it).

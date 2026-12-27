@@ -220,8 +220,7 @@ def page(path, title, desc, body, level="", data=None):
 <link rel="canonical" href="{canon}"><link rel="icon" href="{ICON}">
 <meta property="og:type" content="website"><meta property="og:url" content="{canon}"><meta property="og:title" content="{html.escape(title)}">
 <meta property="og:description" content="{html.escape(desc)}"><meta property="og:image" content="{SITE}{HOME}share.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Gentium+Book+Plus&family=Golos+Text:wght@400;600;800&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..700&display=swap">
+<link rel="stylesheet" href="/fonts/caveat.css"><link rel="stylesheet" href="/fonts/gentium-book-plus.css"><link rel="stylesheet" href="/fonts/golos-text.css"><link rel="stylesheet" href="/fonts/literata.css">
 <link rel="stylesheet" href="{css}style.css"></head>
 <body data-up="{up}" data-level="{level}">
 <a class="skip" href="#main">⟦До уроку¦To the lesson⟧</a>
@@ -235,7 +234,7 @@ def page(path, title, desc, body, level="", data=None):
     f = out() / path; f.parent.mkdir(exist_ok=True, parents=True); f.write_text(ui(doc), encoding="utf-8")
 
 def say_btn(text):
-    return f'<button class="say" type="button" data-say="{html.escape(text)}" aria-label="⟦Послухати¦Listen⟧"></button>'
+    return f'<button class="say" type="button" data-say="{html.escape(text)}" aria-label="⟦Послухати¦Listen⟧: {html.escape(text)}"></button>'
 
 def clean(en):
     """What the voice should read: no Ukrainian notes in brackets."""
@@ -377,7 +376,7 @@ def main(lang="uk"):
             v = verses[w["verse"]]
             first, last = u["lessons"][0]["i"], u["lessons"][-1]["i"]
             text = "".join(f"<p>{rich(x)}</p>" for x in w["r"])
-            page(p, f"⟦Підсумок розділу «{u['ua']}» | Англійська¦Unit review: {u['ua']} | English⟧ {L}", f"⟦Читання, письмо та вислови до уроків¦Reading, writing and idioms for lessons⟧ {first}–{last}.", f"""
+            page(p, f"⟦Підсумок розділу «{u['ua']}» | Англійська¦Unit review: {u['ua']} | English⟧ {L}", f"⟦Рівень {L}, розділ «{u['ua']}»: біблійна історія «{w['read'][1]}», письмо та вислови до уроків {first}–{last}.¦Level {L}, {u['ua']}: the Bible story “{w['read'][0]}”, writing and idioms for lessons {first}–{last}.⟧", f"""
 <article class="sheet lesson"><p class="crumb"><a href="../{lv}.html">⟦Рівень¦Level⟧ {L}</a>, ⟦розділ¦unit⟧ {u['n']}, ⟦після уроків¦after lessons⟧ {first}–{last}</p>
 <h1><span lang="en">{esc(u['en'])}</span><small>⟦Підсумок розділу: {esc(u['ua'])}¦Unit review⟧</small></h1>
 <section><h2>⟦Читання¦Reading⟧: <span lang="en">{esc(w['read'][0])}</span></h2><p class="note">⟦Біблійна історія «{esc(w['read'][1])}», переказана {'простою ' if lv in ('a0', 'a1', 'a2', 'b1') else ''}англійською. Спершу переглянь нові слова.¦A Bible story retold in {'simple ' if lv in ('a0', 'a1', 'a2', 'b1') else ''}English. Look at the new words first.⟧</p>

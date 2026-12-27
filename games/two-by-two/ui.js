@@ -39,11 +39,14 @@ function say(text, { name, hold, auto, y = 100, dark: night } = {}) {
 function choose(items, { x = 90, y = 4, w = 66, rows = 8, cols = 1, cancel = true, sel = 0, title, rh = 12, extra, small } = {}) {
   items = items.map(i => typeof i === 'string' ? { l: i } : i); let top = 0; const vis = Math.min(rows, Math.ceil(items.length / cols)), ty = title ? 13 : 0, h = vis * rh + 7 + ty, cw = (w - 8) / cols;
   const fix = () => { const r = sel / cols | 0; if (r < top) top = r; if (r >= top + vis) top = r - vis + 1; }; fix();
+  // The menus are drawn, so a screen reader hears the choice from #pick: its name, whether it can be chosen, and its place in the list.
+  const tell = first => { const t = items[sel]; el('pick').textContent = [first && title && _(title), [t.l, t.r === '-' ? '' : t.r].filter(Boolean).map(_).join(' ') + (t.off ? lang === 'uk' ? ' (недоступно)' : ' (not available)' : ''), `${sel + 1}/${items.length}`].filter(Boolean).join(', '); };
+  tell(1);
   const o = { sel: () => sel,
     key(k) { const n = items.length, old = sel;
       if (k === 'down') sel = sel + cols < n ? sel + cols : cols === 1 ? 0 : sel; else if (k === 'up') sel = sel - cols >= 0 ? sel - cols : cols === 1 ? n - 1 : sel; else if (k === 'right') sel = cols > 1 ? Math.min(n - 1, sel + 1) : Math.min(n - 1, sel + vis); else if (k === 'left') sel = cols > 1 ? Math.max(0, sel - 1) : Math.max(0, sel - vis);
       else if (k === 'a') { if (items[sel].off) return Snd.fx('bump'); Snd.fx('tap'); return o.done(sel); } else if (k === 'b' || k === 'menu') { if (cancel) { Snd.fx('back'); o.done(-1); } return; }
-      if (old !== sel) Snd.fx('move'); fix(); },
+      if (old !== sel) { Snd.fx('move'); tell(); } fix(); },
     tap(a, b) { if (a < x || a > x + w || b < y || b > y + h) return cancel && o.key('b'); const r = (b - y - 4 - ty) / rh | 0, c = Math.min(cols - 1, (a - x - 4) / cw | 0), i = (top + r) * cols + c; if (b - y - 4 - ty >= 0 && i < items.length) { sel = i; o.key('a'); } },
     draw() { box(x, y, w, h); if (title) { T(title, x + 7, y + 4, '#7a3a2a'); R(x + 5, y + 15, w - 10, 1, '#d8bc8c'); }
       for (let i = top * cols; i < Math.min(items.length, (top + vis) * cols); i++) { const t = items[i], a = x + 4 + (i % cols) * cw, b = y + 4 + ty + ((i / cols | 0) - top) * rh; if (i === sel) { R(a, b, cw, rh - 1, '#f2cf7a'); R(a, b, 2, rh - 1, '#a8402f'); } let q = a + 5; if (t.c) { R(q, b + 2, 6, 6, INK); R(q + 1, b + 3, 4, 4, t.c); q += 9; } T(t.l, q, b, t.off ? '#a8987c' : INK, small || 10); if (t.g) [...t.g].forEach((g, j) => mark(g, q + wide(t.l, small || 10) + 3 + j * 7, b + 1)); if (t.r != null) T(String(t.r), a + cw - 3, b, '#6a5444', small || 10, 'right'); }

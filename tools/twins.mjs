@@ -218,5 +218,5 @@ else if (mode === '--add') {
 } else {
   let open = 0;
   for (const c of CONFIG) if (!mode || c.id === mode) open += build(c).size;
-  if (open) process.exit(1);
+  if (open) process.exit(3);   // only this: a sentence waits for its translation. A crash ends with 1
 }

@@ -4,7 +4,7 @@
                                       data-top on the same element: the menus already stand at the top of the page.
      <a href="#pick" data-topick></a> a button in the header that jumps to them (hidden when data-top is set)
      <div data-resume hidden></div>   "Continue": the last reading, or the next one if the end was reached. Kept only in the reader's own browser ("read-last").
-     <p data-way hidden></p>          "John in 21 days, reading 3 of 21", when the address has ?path=john. The paths are in start/paths.json.
+     <p data-way hidden></p>          "John in 21 days, reading 3 of 21", when the address has #path=john. The paths are in start/paths.json.
      <div data-share></div>           the share buttons, for the address of this page (data-share="#day-2": and a place on it)
    The names and titles are read from chapters/data/index.json and sections/data/index.json, so new readings appear here by themselves. */
 {
@@ -29,6 +29,12 @@ const lang = () => (document.documentElement.lang === 'uk' ? 'uk' : 'en');
 const get = f => fetch(`/${f}/data/index.json`).then(r => { if (!r.ok) throw 0; return r.json(); });
 let books, wait, from, cur = {};
 
+/* The path somebody is on, such as #path=john or #path=grief. It stands after #, because a browser never sends that part to anybody,
+   and it is taken out of the address at once, so that a copied link doesn't tell what someone is going through. The tab itself remembers it.
+   Older links have ?path=. */
+const PATH = (/^#path=([\w-]+)$/.exec(location.hash) || /[?&]path=([\w-]+)/.exec(location.search) || [])[1] || history.state?.path || '';
+if (PATH && document.querySelector('[data-way]')) try { history.replaceState({ ...history.state, path: PATH }, '', location.pathname); } catch {}
+
 /* One list from both files: [{ id, n, en, uk, ch: Map(3 → { t: [label, title] of the whole chapter or null, parts: [[id, label, title]] }) }], label and title as { uk, en } */
 const load = () => (wait ||= Promise.allSettled([get('chapters'), get('sections')]).then(([c, s]) => {
   if (!c.value && !s.value) { wait = null; throw 0; }
@@ -46,13 +52,15 @@ const load = () => (wait ||= Promise.allSettled([get('chapters'), get('sections'
 
 /* A reading is written "john 3" (a chapter) or "john 3-22" (a passage). */
 const cut = r => { const [b, c = ''] = r.split(' '); return { b, c: parseInt(c), p: c.includes('-') ? c : '' }; };
-const link = (r, way) => { const x = cut(r); return `/${x.p ? 'sections' : 'chapters'}/${r.replace(' ', '-')}/${lang() === 'uk' ? '' : 'en/'}${way ? '?path=' + way : ''}`; };   // the pages that tools/readings.py writes
+const link = (r, way) => { const x = cut(r); return `/${x.p ? 'sections' : 'chapters'}/${r.replace(' ', '-')}/${lang() === 'uk' ? '' : 'en/'}${way ? '#path=' + way : ''}`; };   // the pages that tools/readings.py writes
 const look = r => {   // its name and title in the page's language, or nothing if there is no such reading
   const x = cut(r), l = lang(), b = books.find(y => y.id === x.b), c = b?.ch.get(x.c), p = x.p && c?.parts.find(y => y.id === x.p);
   return x.p ? p && { name: `${b[l]} ${p.l[l]}`, title: p.t[l] } : c?.whole && { name: `${b[l]} ${l === 'uk' ? c.lu : x.c}`, title: c.whole[l] };
 };
 let list; const paths = () => (list ||= fetch('/start/paths.json').then(r => { if (!r.ok) throw 0; return r.json(); }).catch(() => { list = null; return {}; }));
 window.siteReadings = { load, look, link, paths };
+// The other language of the same reading stays on the path.
+if (PATH) for (const a of document.querySelectorAll('.lang a:not([aria-current])')) a.hash = 'path=' + PATH;
 
 /* ---------- Continue ---------- */
 const mem = v => { try { if (v === undefined) return JSON.parse(localStorage.getItem('read-last')); v ? localStorage.setItem('read-last', JSON.stringify(v)) : localStorage.removeItem('read-last'); } catch {} };
@@ -74,7 +82,7 @@ async function resume(box) {
 }
 let seen;
 function keepPlace(r, end) {
-  const p = new URLSearchParams(location.search).get('path') || '', old = mem();
+  const p = PATH, old = mem();
   seen?.disconnect();
   paths().then(P => {
     if (document.querySelector('[data-pick]')?.dataset.pick !== r) return;
@@ -86,7 +94,7 @@ function keepPlace(r, end) {
 
 /* ---------- Paths ---------- */
 async function way(r) {
-  const box = document.querySelector('[data-way]'), id = new URLSearchParams(location.search).get('path');
+  const box = document.querySelector('[data-way]'), id = PATH;
   if (!box) return;
   box.hidden = true;
   if (!r || !id) return;

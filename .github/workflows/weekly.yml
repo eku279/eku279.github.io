@@ -34,8 +34,9 @@ jobs:
         run: python3 tools/daily.py
       - name: Refresh the page list for Google
         run: python3 tools/sitemap.py
-      - name: Save them
-        if: ${{ !cancelled() }}
+      - name: Do all the links inside the site lead somewhere?
+        run: python3 tools/check_links.py --here
+      - name: Save them   # only if every step above went well: half a refresh is never published
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -43,6 +44,7 @@ jobs:
           git add daily.json catechism/videos.json today/videos.json bible/chapters.json bible/passages.json level/questions.json sitemap.xml
           git diff --cached --quiet || (git commit -m "Refresh the video links ($(date -u +%F))" && git pull --rebase && git push)
       - name: Compare the word lists with the glossary
+        if: ${{ !cancelled() }}
         run: python3 tools/words.py --check
       - name: Look for broken links
         if: always()

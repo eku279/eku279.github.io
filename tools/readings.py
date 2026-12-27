@@ -99,6 +99,13 @@ class Site:
         return out[:3]
 
 
+def crumbs(way):
+    """The way to a page (home page, list, reading) for search engines, which may show it above the title."""
+    way = [("Edison Wu", HOME + "/"), *way]
+    data = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i, "name": html.unescape(n), "item": u} for i, (n, u) in enumerate(way, 1)]}
+    return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>"
+
+
 def page(kind, lang, b, part, d, name, nav, more, tags, parts, scene, verse):
     """One reading. nav = (previous, next): each (address, name, title) or None."""
     t, o = T[lang], OWN[kind][lang]
@@ -120,7 +127,8 @@ def page(kind, lang, b, part, d, name, nav, more, tags, parts, scene, verse):
 <link rel="canonical" href="{here}">
 <link rel="alternate" hreflang="uk" href="{HOME}{address(kind, b['id'], part)}"><link rel="alternate" hreflang="en" href="{HOME}{address(kind, b['id'], part, 'en')}"><link rel="alternate" hreflang="x-default" href="{HOME}{address(kind, b['id'], part)}">
 <meta property="og:type" content="article"><meta property="og:url" content="{here}"><meta property="og:locale" content="{'uk_UA' if lang == 'uk' else 'en_US'}"><meta property="og:title" content="{esc(title)}"><meta property="og:description" content="{esc(d['story'])}"><meta property="og:image" content="{HOME}/scenes/share/{scene}-{lang}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geologica:wght@400;600;800&display=swap"><link rel="stylesheet" href="/chapters/read.css">
+<link rel="stylesheet" href="/chapters/read.css">
+{crumbs([(o["name"], f"{HOME}/{kind}/"), (name, here)])}
 </head><body>
 <!-- Written by tools/readings.py from {kind}/data/{b['id']}.json. Change the text there, not here. -->
 <header class="hero">

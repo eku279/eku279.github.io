@@ -1,6 +1,7 @@
 /* Keeps the blackout pages working without internet. offline.js starts one copy of this file for each page listed in FILES,
    and each copy looks after its own folder only: the rest of the site never goes through it.
    The page: from the internet if it answers within 3 seconds, otherwise the saved copy. Scripts, PDFs and fonts: the saved copy first, refreshed for next time.
+   The page and all its scripts are saved together or not at all, so a new copy never replaces a working one by halves.
    To add a page: a line in FILES and <script src="/offline.js" defer></script> in the page. To switch this off: see the README. */
 const FILES = {
   '/svitlo/': [],
@@ -17,7 +18,8 @@ const FILES = {
 };
 const PAGE = new URL(self.registration.scope).pathname, NAME = 'offline ' + PAGE;
 const SHARED = ['/next.js', '/offline.js', '/report.js', '/twin.js'], MORE = FILES[PAGE] || [];
-const FONT = /^https:\/\/fonts\.(googleapis|gstatic)\.com\//;
+const NEED = [PAGE, ...SHARED, ...MORE.filter(u => u.endsWith('.js'))];   // without these the page would open empty
+const FONT = /^\/fonts\//;
 const from = new Map();   // window -> 'saved' or 'new', so the page can say which copy the reader sees
 
 const keep = async (key, res) => { if (res.status === 200) await (await caches.open(NAME)).put(key, res.clone()); return res; };
@@ -25,17 +27,24 @@ const saved = key => caches.open(NAME).then(c => c.match(key));
 const load = u => fetch(u, { cache: 'reload' }).then(r => { if (!r.ok) throw Error(u); return keep(u, r); });
 
 async function fonts(html) {
-  for (const [css] of html.matchAll(/https:\/\/fonts\.googleapis\.com\/css2\?[^"']+/g)) {
-    const text = await (await keep(css, await fetch(css))).clone().text();
-    // the file has one block for each alphabet: Ukrainian and English are enough
-    const files = [...text.matchAll(/\/\* (cyrillic|latin) \*\/[^}]*url\((https:[^)]+)\)/g)].map(m => m[2]);
-    await Promise.all([...new Set(files)].map(async f => keep(f, await fetch(f))));
+  for (const [css] of html.matchAll(/\/fonts\/[\w-]+\.css/g)) {
+    const text = await (await load(css)).clone().text();
+    // the stylesheet has one line for each alphabet: Ukrainian and English are enough
+    const files = [...text.matchAll(/url\((\/fonts\/files\/[\w-]+?-(?:cyrillic|latin)-(?!ext)[\w-]+\.woff2)\)/g)].map(m => m[1]);
+    await Promise.all([...new Set(files)].map(load));
   }
 }
 
 self.addEventListener('install', e => e.waitUntil((async () => {
-  const [page] = await Promise.all([PAGE, ...SHARED].map(load));
-  await Promise.allSettled([...MORE.map(load), page.clone().text().then(fonts)]);   // nice to have: the page works without them
+  const got = await Promise.all(NEED.map(async u => {
+    const r = await fetch(u, { cache: 'reload' });
+    if (!r.ok) throw Error(u);
+    await r.clone().blob();   // all of it has arrived
+    return [u, r];
+  }));
+  const html = await got[0][1].clone().text(), box = await caches.open(NAME);
+  await Promise.all(got.map(([u, r]) => box.put(u, r)));
+  await Promise.allSettled([...MORE.filter(u => !NEED.includes(u)).map(load), fonts(html)]);   // nice to have: the page works without them
   await self.skipWaiting();
 })()));
 
@@ -56,8 +65,8 @@ self.addEventListener('fetch', e => {
       from.set(e.resultingClientId, how);
       return res;
     })());
-  } else if (u.origin === location.origin ? SHARED.includes(path) || MORE.includes(path) : FONT.test(q.url)) {
-    const key = FONT.test(q.url) ? q.url : path;
+  } else if (u.origin === location.origin && (SHARED.includes(path) || MORE.includes(path) || FONT.test(path))) {
+    const key = path;
     e.respondWith((async () => {
       const old = await saved(key);
       if (old && FONT.test(key)) return old;

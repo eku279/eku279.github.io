@@ -27,6 +27,10 @@ jobs:
           python3 dokazy/build.py
           python3 dopomoha/build.py
           git diff --exit-code -- dokazy dopomoha
+      - name: Does every page have its own address, both languages and its fonts?
+        run: |
+          python3 tools/check_meta.py
+          python3 tools/fonts.py --check
       - name: Get a browser
         run: |
           python3 -m venv /tmp/venv
@@ -37,6 +41,9 @@ jobs:
       - name: What help am I entitled to
         if: ${{ !cancelled() }}
         run: /tmp/venv/bin/python dopomoha/tests/test_page.py
+      - name: A slow or broken connection, the keyboard, and what leaves the browser
+        if: ${{ !cancelled() }}
+        run: /tmp/venv/bin/python tools/test_pages.py
       - name: Do the blackout pages open without internet
         if: ${{ !cancelled() }}
         run: /tmp/venv/bin/python tools/test_offline.py

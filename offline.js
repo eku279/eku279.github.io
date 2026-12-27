@@ -1,5 +1,5 @@
 /* For the pages that must open in a power cut: saves the page (sw.js does the work) and says so in one line under the header.
-   It says "saved" only after checking that the copy is there. Nothing is sent anywhere. */
+   It says "saved" only after checking that the copy is there, with every script the page needs. Nothing is sent anywhere. */
 {
 const PAGE = location.pathname.replace(/index\.html$/, ''), R = document.documentElement, ua = navigator.userAgent;
 const IOS = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
@@ -35,6 +35,8 @@ new MutationObserver(draw).observe(R, { attributes: true, attributeFilter: ['lan
     await navigator.serviceWorker.ready;
     const copy = await (await caches.open('offline ' + PAGE)).match(PAGE);
     if (!copy) return;
+    const kept = await caches.open('offline ' + PAGE), parts = [...(await copy.clone().text()).matchAll(/<script\b[^>]*\ssrc="([^"]+)"/g)].map(m => new URL(m[1], location.origin + PAGE).pathname);
+    if (how !== 'saved' && !(await Promise.all(parts.map(p => kept.match(p)))).every(Boolean)) return;   // half a copy is no promise
     date = copy.headers.get('date'); state = how === 'saved' ? 'old' : 'saved'; draw();
   } catch {}
 })();
