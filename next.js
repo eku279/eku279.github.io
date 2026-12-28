@@ -30,7 +30,7 @@ const NAME = {
   start: ['/start/', 'З чого почати читати Біблію', 'Where to start reading the Bible'],
   chapters: ['/chapters/', 'Біблія, розділ за розділом', 'The Bible, chapter by chapter'],
   sections: ['/sections/', 'Біблія, уривок за уривком', 'The Bible, passage by passage'],
-  growing: ['/growing/', 'Рости у Христі', 'Growing in Christ'],
+  growing: ['/growing/', 'Рости у Христі', 'Growing in Christ', '在基督里成长'],
   rodyna: ['/rodyna/', 'Нова віра, та сама родина', 'New faith, same family'],
   nedilia: ['/nedilia/', 'Моя перша неділя', 'My first Sunday'],
   udvoh: ['/udvoh/', 'Удвох над Біблією', 'Two people, one Bible'],
