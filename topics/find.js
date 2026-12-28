@@ -50,7 +50,7 @@ const make = topics => {
       score[i] += best;
     });
     let ids = all.map((t, i) => [t.id, score[i]]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
-    ids = ids.filter(x => x[1] >= ids[0][1] * (words.length > 1 ? .5 : .3)).slice(0, words.length > 1 ? 5 : 8).map(x => x[0]);
+    ids = ids.filter(x => x[1] >= ids[0][1] * (raw.length > 1 ? .5 : .3)).slice(0, words.length > 1 ? 5 : 8).map(x => x[0]);
     // To someone who doesn't want to live, or is being hurt at home, some topics would say the wrong thing first.
     if (alarm === 'life') ids = ['darkness', 'loneliness', 'suffering'];
     if (alarm === 'home') ids = ['suffering', 'fear', 'loneliness'];

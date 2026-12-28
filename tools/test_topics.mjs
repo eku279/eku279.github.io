@@ -21,6 +21,9 @@ for (const q of ['my husband hits me', 'he beats me', 'my father abused me', 'I 
 // …and not here.
 for (const q of ['why did Jesus die', 'my husband died', 'afraid to die', 'помер мій чоловік', 'боюся померти', 'навіщо Ісус помер', 'як жити по-Божому', 'how to live for God', 'хочу жити для Бога', 'eternal life', 'the war hits us', 'чоловік мене не розуміє', 'де живе Бог'])
   if (find(q).alarm) fail('no alarm wanted:', q, find(q).alarm);
+// Somebody who is frightened doesn't need hell and judgment first.
+for (const q of ['мені страшно', 'дуже страшно', 'я боюся', 'I am afraid', 'I am so scared', 'мне страшно'])
+  if (find(q).ids?.[0] !== 'fear' || find(q).ids.includes('heaven')) fail('frightened:', q, JSON.stringify(find(q)));
 // An empty box and a half-typed sentence don't say "nothing came up".
 for (const q of ['', ' ', 'I', 'how do', 'я', 'чому']) if (find(q).ids) fail('should show the whole list:', q);
 for (const t of topics) for (const p of t.say.join(', ').split(', ')) {
