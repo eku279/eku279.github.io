@@ -80,8 +80,8 @@ D: 导游|九世纪，外来宗教被朝廷禁止，这块碑也被埋在地下�
 D: 安娜|真是一段漫长的旅程！那《圣经》是什么时候翻译成中文的？|Який довгий шлях! А коли Біблію переклали китайською?|What a long journey! And when was the Bible translated into Chinese?
 D: 导游|1807年，马礼逊坐船来到广州。他历经艰辛，在助手的协助下将整本《圣经》译成中文，1823年出版。|1807 року Роберт Моррісон приплив до Гуанчжоу. Попри всі труднощі, він із помічниками переклав китайською всю Біблію, і 1823 року вона вийшла друком.|In 1807 Robert Morrison came to Guangzhou by ship. Through many hardships, and with helpers, he translated the whole Bible into Chinese; it was published in 1823.
 D: 安娜|现在大家读的和合本，是他翻译的吗？|А 和合本, яку читають тепер, — це його переклад?|Is the Union Version people read now his translation?
-D: 导游|不是。那是许多译者一同翻译的，1919年才出版。即便过了 一百 多 年，它依旧是最通用的版本。|Ні. Її разом перекладали багато людей, і вийшла вона 1919 року. Минуло понад сто років, а вона й досі найпоширеніша.|No. Many translators worked on it together, and it came out in 1919. Even after more than a hundred years it is still the most widely used version.
-R: Книжний пасив: 为…所, 被…所|The written passive: 为…所, 被…所
+D: 导游|不是。那是许多译者一同翻译的，1919年才出版。即便过{guò}了 一百 多 年，它依旧是最通用的版本。|Ні. Її разом перекладали багато людей, і вийшла вона 1919 року. Минуло понад сто років, а вона й досі найпоширеніша.|No. Many translators worked on it together, and it came out in 1919. Even after more than a hundred years it is still the most widely used version.
+R: Книжний пасив: 为 (wéi)…所, 被…所|The written passive: 为 (wéi)…所, 被…所
 T: 为 (wéi) + хто + 所 + дієслово: 为人所知 «відомий людям». Те саме, що 被人知道, але урочистіше. Після дієслова не ставлять ні 了, ні додатка.|为 (wéi) + agent + 所 + verb: 为人所知 "known to people." It equals 被人知道 but is more solemn. Neither 了 nor an object follows the verb.
 E: 他的名字很少 为人所知 。|Його ім'я мало кому відоме.|His name is little known.
 E: 我被他的故事所感动。|Мене зворушила його історія.|I was moved by his story.
@@ -120,7 +120,7 @@ F: 请___手机关掉。|将|为,所|Вимкніть, будь ласка, те
 F: ___没有回报，她也愿意帮助别人。|即便|多亏,为此|Навіть без віддяки вона готова допомагати іншим.|Even without anything in return, she is willing to help others.
 F: ___你的帮助，我们才准时到达码头。|多亏|即便,为此|Завдяки твоїй допомозі ми вчасно дісталися пристані.|Thanks to your help we got to the wharf on time.
 O: 许多 团体 参加 了 这 次 公益 活动 。|Багато організацій долучилося до цієї доброчинної акції.|Many groups took part in this charity event.
-O: 历经 几 年 ， 他们 终于 完成 了 修订 。|Через кілька років вони нарешті завершили редагування.|After several years they finally completed the revision.
+O: 历经 几 年 ， 他们 终于 完成 了 修订 。|Через кілька років вони нарешті завершили редагування.|After several years they finally completed the revision.|他们 历经 几 年 终于 完成 了 修订
 
 # c1-22|演讲的艺术|Мистецтво промови|Public speaking
 G: Підготуй коротку промову. Паралелізм 排比, запитання 设问 і 反问, 也好…也好….|Prepare a short speech. Parallelism 排比, the questions 设问 and 反问, 也好…也好….
@@ -186,7 +186,7 @@ W: 事务|справи|affairs
 W: 手势|жест|gesture
 W: 踏实|сумлінний, спокійний|steady, at ease
 W: 听觉|слух|hearing
-W: 同行|колега по фаху; працювати в тій самій галузі|someone in the same trade; to be in the same trade
+W: 同行|колега за фахом; працювати в тій самій галузі|someone in the same trade; to be in the same trade
 W: 新颖|свіжий, оригінальний|novel, original
 W: 薪水|зарплата|salary
 W: 也好|чи то… чи то; нехай буде так|whether … or; might as well
@@ -351,7 +351,7 @@ F: 对大家的意见，我们会认真___考虑。|加以|之所以,足以|Ду
 F: 这些证据___证明他是对的。|足以|加以,只顾|Цих доказів досить, щоб довести його правоту.|This evidence is enough to prove that he is right.
 F: 先学好拼音，___学习汉字。|进而|由此可见,之所以|Спершу добре вивчи піньїнь, а тоді берися до ієрогліфів.|First learn pinyin well, then go on to characters.
 O: 请 用 一 句 话 说明 文章 的 要点 。|Одним реченням поясніть головну думку статті.|Please explain the main point of the article in one sentence.
-O: 研究 的 初步 成效 十分 显著 。|Перші результати дослідження дуже помітні.|The initial results of the study are striking.
+O: 研究 的 初步 成效 十分 显著 。|Перші результати дослідження дуже помітні.|The initial results of the study are striking.|初步 的 研究 成效 十分 显著
 
 # c1-24|约翰福音第一章|Івана 1 у 和合本: слово 道. Повторення C1|John 1 in the Union Version: the word 道. C1 review
 G: Прочитай пролог Івана з коментарем і підсумуй рівень. Багатозначне 道, 不是…乃是…, 凡…的 і 借着.|Read the prologue of John with notes and review the level. The many senses of 道, 不是…乃是…, 凡…的 and 借着.
@@ -418,7 +418,7 @@ D: 王老师|好问题。希腊文的“逻各斯”既是“话语”，又是�
 D: 安娜|那么读者会不会误解，以为是老子的“道”？|А читач не сплутає його з 道 Лаоцзи?|Then might readers misunderstand and think it is Laozi's 道?
 D: 王老师|难免。所以要看下文：“万物是借着他造的。”老子的道没有名字，这里的道却是一位“他”。|Не без того. Тому дивимося далі: «Усе через Нього повстало». Дао Лаоцзи безіменне, а тут 道 — це «Він».|It's hard to avoid. So we read on: "Through Him all things were made." Laozi's Dao has no name, but here 道 is a "He."
 D: 安娜|第五节真美：“光照在黑暗里，黑暗却不接受光。”|А п'ятий вірш який гарний: «А Світло у темряві світить, і темрява не обгорнула його».|Verse five is so beautiful: "The Light shines in the darkness, and the darkness has not overcome it."
-D: 王老师|这一句很短，却给了无数陷入恐惧和绝望的 人 力量。请接着读第十四节。|Коротке речення, а скількох воно підтримало в страху й відчаї. Прочитайте далі чотирнадцятий вірш.|It is short, yet it has given strength to countless people in fear and despair. Please go on to verse fourteen.
+D: 王老师|这一句很短，却给了无数陷入恐惧和绝望的 人 力量。请接着读第十四节。|Коротке речення, а скількох воно підтримало в страху й відчаї. Прочитай далі чотирнадцятий вірш.|It is short, yet it has given strength to countless people in fear and despair. Please go on to verse fourteen.
 D: 安娜|“道成了肉身，住在我们中间。”啊，这就是最大的不同：道自己走进了人间。|«І Слово сталося тілом, і перебувало між нами». Ось де найбільша різниця: 道 саме прийшло до людей.|"The Word became flesh and made His dwelling among us." So this is the greatest difference: the 道 Himself walked into our world.
 D: 王老师|说得好。学到C1，你读得懂的不只是字，还有字背后的历史和信念。|Добре сказано. На рівні C1 ти читаєш уже не лише знаки, а й історію та віру за ними.|Well said. At C1 you can read not only the characters but the history and the faith behind them.
 R: Один знак, багато доріг: 道|One character, many roads: 道
@@ -461,4 +461,4 @@ F: 他___朋友的帮助，走出了绝望。|借着|来临,支撑|Завдяк�
 F: 大家都___着春天早日来临。|盼望|忍受,丧失|Усі чекають, щоб скоріше настала весна.|Everyone is looking forward to spring coming soon.
 F: 遇到挫折时，不要___。|灰心|来临,明亮|Не занепадай духом від невдач.|Don't lose heart when you meet with setbacks.
 O: 考验 使 他 的 信念 更加 坚定 。|Випробування зміцнили його віру.|The trials made his conviction firmer.
-O: 祝 你 一帆风顺 ， 早日 实现 心愿 。|Хай тобі щастить у всьому й нехай скоріше здійсниться мрія.|May all go smoothly, and may your wish soon come true.
+O: 祝 你 一帆风顺 ， 早日 实现 心愿 。|Хай тобі щастить у всьому й нехай скоріше здійсниться мрія.|May all go smoothly, and may your wish soon come true.|祝 你 早日 实现 心愿 一帆风顺 / 祝 你 一帆风顺 心愿 早日 实现

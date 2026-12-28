@@ -89,7 +89,7 @@ W: 支|підпирати|to prop up
 W: 制|виготовляти|to make
 W: 砖|цегла|brick
 W: 祖先|предки|ancestors
-D: 讲解员|大家看，这块龟骨上的痕迹，就是三千多年前的文字：甲骨文。|Погляньте: ці сліди на панцирі черепахи — письмо, якому понад три тисячі років. Це написи на кістках.|Look: the marks on this tortoise shell are writing more than three thousand years old, oracle-bone script.
+D: 讲解员|大家看，这块龟甲上的痕迹，就是三千多年前的文字：甲骨文。|Погляньте: ці сліди на панцирі черепахи — письмо, якому понад три тисячі років. Це написи на кістках.|Look: the marks on this tortoise shell are writing more than three thousand years old, oracle-bone script.
 D: 安娜|好不容易才认出一个“山”字，它跟图案一样！|Насилу впізнала один знак, 山. Він як малюнок!|I finally managed to recognize one character, 山. It looks just like a picture!
 D: 讲解员|对。相传1899年，一位学者生病买药，发现“药材”上有字，这才开始搜集。|Так. За переказом, 1899 року хворий учений купив ліки, побачив на «ліках» письмена й став їх збирати.|Yes. The story goes that in 1899 a sick scholar bought medicine, found writing on the "ingredients," and began to collect them.
 D: 安娜|真是不看不知道，一看吓一跳！那后来呢？|Поки не побачиш, не знатимеш, а побачиш — вразишся! А що було потім?|You don't know until you look, and when you look you're amazed! What came next?
@@ -106,12 +106,12 @@ R: Поки не…, а як…: 不 X 不知道，一 X…|Until you …: 不 X
 T: Одне дієслово повторюють: без дії не знаєш, а щойно зробиш — дивуєшся. Часто: 不看不知道，一看吓一跳.|The same verb is repeated: without doing it you don't know, and once you do, you are surprised. A common one: 不看不知道，一看吓一跳.
 E: 不学不知道，一学才发现汉字这么有意思。|Поки не вчиш, не знаєш, а почнеш — бачиш, які цікаві ці знаки.|You don't know until you study them; once you do, you find how interesting characters are.
 E: 不比不知道，一比才知道差距有多大。|Поки не порівняєш, не знатимеш, яка велика різниця.|Only when you compare do you see how big the gap is.
-R: Лічильні слова за формою: 串, 滴, 扇, 块|Measure words by shape: 串, 滴, 扇, 块
-T: 串 — нанизане (一串钥匙), 滴 — краплі, 扇 — двері й вікна (читається shàn), 块 — шматок. Лічильне слово вже малює предмет.|串 is for things strung together (一串钥匙), 滴 for drops, 扇 for doors and windows (read shàn), 块 for lumps. The measure word already draws the object.
+R: Лічильні слова за формою: 串, 滴, 扇 (shàn), 块|Measure words by shape: 串, 滴, 扇 (shàn), 块
+T: 串 — нанизане (一串钥匙), 滴 — краплі, 扇 (shàn) — двері й вікна, 块 — шматок. Лічильне слово вже малює предмет.|串 is for things strung together (一串钥匙), 滴 for drops, 扇 (shàn) for doors and windows, 块 for lumps. The measure word already draws the object.
 E: 这扇{shàn}门是用一整块木材制成的。|Ці двері зроблено із суцільного дерева.|This door is made from a single piece of timber.
 E: 他腰上挂着一串钥匙。|У нього на поясі висить в'язка ключів.|A bunch of keys hangs at his waist.
 X: 讲解员|jiǎngjiěyuán|екскурсовод|museum guide
-X: 龟骨|guīgǔ|черепаховий панцир|tortoise shell
+X: 龟甲|guījiǎ|черепаховий панцир|tortoise shell
 X: 甲骨文|jiǎgǔwén|письмо на кістках і панцирах|oracle-bone script
 X: 铜器|tóngqì|бронзовий посуд|bronze vessel
 X: 写法|xiěfǎ|написання|way of writing
@@ -129,7 +129,7 @@ X: 好不容易|hǎo bù róngyì|насилу|with great difficulty
 C: 圈|囗 (огорожа) + 卷 (звук)|囗 (enclosure) + 卷 (sound)|Огорожа довкола: коло. Обвести кружком: 圈出来.|An enclosure all round: a circle. To circle something: 圈出来.
 C: 泥|氵 (вода) + 尼 (звук)|氵 (water) + 尼 (sound)|Земля з водою: глина. З неї ліпили посуд і форми для бронзи.|Earth with water: clay. Pots and bronze moulds were made of it.
 K: Шість способів скласти знак|Six ways to make a character|Словник Сюй Шеня, укладений близько 100 року, пояснює шість типів знаків, 六书. Малюнок: 山, 鱼. Вказівка: 上, 下. Поєднання змістів: 休 (людина біля дерева). Зміст і звук: 妈 (女 + 马). Ще два типи стосуються запозичень. Найбільше четвертих, понад 80 %. Тому, побачивши незнайомий знак, шукай ліворуч зміст, а праворуч підказку звуку.|Xu Shen's dictionary, compiled around the year 100, explains six types of character, 六书. Pictures: 山, 鱼. Pointers: 上, 下. Joined meanings: 休 (a person by a tree). Meaning plus sound: 妈 (女 + 马). Two more types concern borrowing. The fourth type is by far the largest, over 80%. So when you meet a new character, look for the meaning on the left and a hint of the sound on the right.
-S: 一字千金|Один знак вартий тисячі золотих.|One character is worth a thousand in gold.|Так хвалять довершений текст. Лю Бувей обіцяв золото тому, хто виправить у його книжці бодай знак.|Praise for perfect writing. Lü Buwei promised gold to anyone who could improve a single character of his book.
+S: 一字千金|Один знак вартий тисячі золотих.|One character is worth a thousand in gold.|Так хвалять довершений текст. Люй Бувей обіцяв золото тому, хто виправить у його книжці бодай знак.|Praise for perfect writing. Lü Buwei promised gold to anyone who could improve a single character of his book.
 B: Isaiah 40:8|草必枯干，花必凋残，惟有我们神的话必永远立定|Трава засихає, а квітка зів'яне, Слово ж нашого Бога повіки стоятиме!|The grass withers and the flowers fall, but the word of our God stands forever.
 F: 我___才买到两张票。|好不容易|源于,相传|Я насилу дістав два квитки.|I had a hard time getting two tickets.
 F: 他买了一___葡萄。|串|扇,滴|Він купив гроно винограду.|He bought a bunch of grapes.
@@ -234,7 +234,7 @@ E: 师者，教书育人也。|Учитель — той, хто навчає й
 E: 好学者未必聪明，但一定有进步。|Той, хто любить учитися, не завжди кмітливий, та поступ матиме.|One who loves learning may not be clever, but will surely progress.
 R: І та але: 而|And and but: 而
 T: 而 з'єднує дієслова й прикметники, а не іменники (для них 和 і 与). Зміст підкаже, чи це «і», чи «але»: 严而不厉 «строгий, але не суворий».|而 joins verbs and adjectives, not nouns (use 和 or 与 for those). Context tells you whether it means "and" or "but": 严而不厉 "strict but not harsh."
-E: 他的话简单而有力。|Його слова прості й сильні.|His words are simple and powerful.
+E: 他的 话简单而有力。|Його слова прості й сильні.|His words are simple and powerful.
 E: 这位导师严格而不无情。|Цей наставник вимогливий, та не бездушний.|This supervisor is strict but not heartless.
 X: 孔子|Kǒngzǐ|Конфуцій|Confucius
 X: 动词|dòngcí|дієслово|verb
@@ -262,7 +262,7 @@ F: 百分___五十的学生选修了文科。|之|而,者|П'ятдесят ві
 F: 她的回答简短___清楚。|而|之,者|Її відповідь коротка й ясна.|Her answer was short and clear.
 F: 有志___事竟成。|者|而,之|Хто має волю, той свого доб'ється.|Where there is a will, there is a way.
 F: 导师认真___了我的论文。|辅导|传承,招生|Науковий керівник ретельно допоміг мені з роботою.|My supervisor gave me careful guidance on my thesis.
-O: 他 从小 就 树立 了 远大 的 理想 。|Він змалку мав високу мету.|From childhood he had high ideals.
+O: 他 从小 就 树立 了 远大 的 理想 。|Він змалку мав високу мету.|From childhood he had high ideals.|从小 他 就 树立 了 远大 的 理想
 O: 下 功夫 学习 才 能 弥补 不足 。|Лише старанним навчанням надолужиш прогалини.|Only by hard study can you make up for your weaknesses.
 X: 有志者事竟成|yǒu zhì zhě shì jìng chéng|хто має волю, той досягне|where there's a will there's a way
 X: 简短|jiǎnduǎn|короткий|brief
@@ -366,7 +366,7 @@ T: 其 — класичне «його, її, їхній» або «той». С
 E: 别着急，顺其自然吧。|Не поспішай, хай усе йде своїм ходом.|Don't fret. Let things take their course.
 E: 每一种生物都有其特点。|Кожна жива істота має свої особливості.|Every living thing has its own characteristics.
 R: За допомогою, щоб: 以|With, in order to: 以
-T: 以 має два головні значення: «за допомогою» (以水发电) і «щоб» (种树以防风). Конструкція 以 A 为 B — «вважати A за B».|以 has two main meanings: "by means of" (以水发电) and "in order to" (种树以防风). The pattern 以 A 为 B means "to take A as B."
+T: 以 має два головні значення: «за допомогою» (以水发电) і «щоб» (种树以防风). Конструкція 以 A 为 (wéi) B — «вважати A за B».|以 has two main meanings: "by means of" (以水发电) and "in order to" (种树以防风). The pattern 以 A 为 (wéi) B means "to take A as B."
 E: 这个村子以种植水果为主。|Це село живе передусім із садівництва.|This village mainly grows fruit.
 E: 他们在山坡上种树，以减弱风力。|Вони садять на схилі дерева, щоб послабити вітер.|They plant trees on the hillside to weaken the wind.
 R: Тоді, то: 则|Then: 则
@@ -397,7 +397,7 @@ F: 他们用太阳能发电，___减少污染。|以|则,其|Вони вироб
 F: 感情的事，还是顺___自然吧。|其|以,则|У почуттях краще нічого не силувати.|In matters of the heart, it's better to let things take their course.
 F: 春天来了，湖上的冰开始___了。|融化|排放,喷|Прийшла весна, лід на озері почав танути.|Spring has come, and the ice on the lake has begun to melt.
 O: 树 能 吸收 空气 中 的 二氧化碳 。|Дерева поглинають із повітря вуглекислий газ.|Trees absorb carbon dioxide from the air.
-O: 眼看 就 要 下雨 了 ， 快 走 吧 。|От-от піде дощ, ходімо швидше.|It's about to rain. Let's hurry.
+O: 眼看 就 要 下雨 了 ， 快 走 吧 。|От-от піде дощ, ходімо швидше.|It's about to rain. Let's hurry.|快 走 吧 眼看 就 要 下雨 了
 
 # c1-16|《孙子兵法》|«Мистецтво війни»|The Art of War
 G: Обговори гру й тактику. Класичне «A — це B» без 是, 早不 X 晚不 X, 放着 X 不 Y.|Discuss a game and its tactics. The classical "A is B" without 是, 早不 X 晚不 X, 放着 X 不 Y.
@@ -521,13 +521,13 @@ X: 夺得|duódé|здобути|to win
 X: 偏偏|piānpiān|як навмисне, саме|of all things
 C: 武|止 (стопа, зупинити) + 戈 (зброя)|止 (foot, stop) + 戈 (weapon)|Давнє пояснення: справжня військова сила — зупинити зброю. Мовознавці бачать тут радше воїна, що йде зі зброєю.|An old explanation says true military strength is to stop weapons. Linguists rather see a soldier marching with a weapon.
 C: 射|身 + 寸 (рука)|身 + 寸 (hand)|На давньому малюнку лук і рука, а не тіло: стріляти. Лук згодом став схожий на 身.|The ancient drawing shows a bow and a hand, not a body: to shoot. The bow later came to look like 身.
-K: Тридцять шість хитрощів|The thirty-six stratagems|«Мистецтво війни» написав Сунь У близько V століття до н. е. У ній тринадцять коротких розділів. Її плутають з іншою, набагато пізнішою збіркою, «Тридцять шість стратагем». Звідти вислови 声东击西 («шуміти на сході, бити на заході») та 走为上 (zǒu wéi shàng, «найкраще — втекти»). Обидві книжки читають менеджери й тренери. Сам Сунь-цзи радив перемагати розумом, бо війна дорого коштує обом.|The Art of War was written by Sun Wu around the 5th century BC. It has thirteen short chapters. People confuse it with another, much later collection, the Thirty-Six Stratagems. That is where 声东击西 ("make noise in the east, strike in the west") and 走为上 (zǒu wéi shàng, "the best plan is to leave") come from. Managers and coaches read both. Sunzi himself advised winning by the mind, because war costs both sides dearly.
+K: Тридцять шість хитрощів|The thirty-six stratagems|Книжку «Мистецтво війни» написав Сунь У близько V століття до н. е. У ній тринадцять коротких розділів. Її плутають з іншою, набагато пізнішою збіркою, «Тридцять шість стратагем». Звідти вислови 声东击西 («шуміти на сході, бити на заході») та 走为上 (zǒu wéi shàng, «найкраще — втекти»). Обидві книжки читають менеджери й тренери. Сам Сунь-цзи радив перемагати розумом, бо війна дорого коштує обом.|The Art of War was written by Sun Wu around the 5th century BC. It has thirteen short chapters. People confuse it with another, much later collection, the Thirty-Six Stratagems. That is where 声东击西 ("make noise in the east, strike in the west") and 走为上 (zǒu wéi shàng, "the best plan is to leave") come from. Managers and coaches read both. Sunzi himself advised winning by the mind, because war costs both sides dearly.
 S: 三十六计，走为上计|З тридцяти шести хитрощів найкраща — піти геть.|Of the thirty-six stratagems, leaving is the best.|Коли справа програшна, розумніше відступити.|When the cause is lost, it is wiser to withdraw.
 B: Proverbs 16:32|治服己心的，强如取城|хто ж панує над собою самим, ліпший від завойовника міста|he who controls his temper is greater than one who captures a city
 F: 早不停电，___不停电，我正要保存文件就停电了。|晚|不,也|Світло зникло саме тоді, як я збирався зберегти файл!|The power would go out just as I was about to save my file!
 F: 他___好工作不做，天天在家睡觉。|放着|占据,引着|Маючи добру роботу, він нічого не робить, лише спить удома.|He has a good job to do, yet he sleeps at home all day.
 F: 我们两___都赢了，再赢一场就是冠军。|局|番,户|Ми виграли обидві партії, ще одна — і ми чемпіони.|We've won both games. One more and we're champions.
 F: 士兵必须___命令。|服从|躲避,夺取|Солдат мусить виконувати наказ.|A soldier must obey orders.
-O: 她 在 滑雪 比赛 中 夺得 了 金牌 。|Вона здобула золото в лижних змаганнях.|She won gold in the skiing competition.
-O: 他 的 射击 水平 十分 高超 。|Він стріляє надзвичайно майстерно.|His shooting is superb.
+O: 她 在 滑雪 比赛 中 夺得 了 金牌 。|Вона здобула золото в лижних змаганнях.|She won gold in the skiing competition.|在 滑雪 比赛 中 她 夺得 了 金牌
+O: 他 的 射击 技术 十分 高超 。|Він стріляє надзвичайно майстерно.|His shooting is superb.|他 射击 的 技术 十分 高超
 X: 引着|yǐnzhe|ведучи за собою|leading
