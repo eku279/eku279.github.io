@@ -5,6 +5,8 @@
 
 topics/topics.json says what belongs to a topic, one topic to a line:
     uk, en      [name, one line under it];  find: other words for the search box
+    say         ["…", "…"], what people type in their own words, in Ukrainian and in English, with a comma after each phrase; topics/find.js
+                does the searching, and "node tools/test_topics.mjs" tests it
     read        readings, "john 3" (chapters/) or "john 3-1" (sections/)
     see         other addresses on this site; their titles are looked up, so an address that doesn't exist stops the script
     doctrines   ids from doctrines/doctrines.json; the glossary words and catechism questions of each come along by themselves
@@ -24,11 +26,14 @@ from readings import FOOT, HOME, ROOT, crumbs, esc, read, said   # noqa: E402
 
 SOS = {"uk": 'Якщо ти в небезпеці, дзвони <a href="tel:112">112</a>. Поговорити з кимось просто зараз: «Людина в біді», <a href="tel:0800210160">0&nbsp;800&nbsp;210&nbsp;160</a>, цілодобово, безкоштовно.',
        "en": 'If you are in danger, call your local emergency number (112 in Ukraine). To talk to someone right now in Ukraine: «Людина в біді», <a href="tel:0800210160">0&nbsp;800&nbsp;210&nbsp;160</a>, free, day and night.'}
+# For the search box on the list, when what somebody types sounds as if they are being hurt at home. Numbers looked up on 28 December 2026.
+SOS_HOME = {"uk": 'Якщо тебе б’ють, кривдять або тобі погрожують, ти в цьому не винен і не винна. У небезпеці дзвони <a href="tel:112">112</a>. Лінія допомоги при домашньому насильстві: <a href="tel:1547">15-47</a>, цілодобово, безкоштовно.',
+            "en": 'If someone is hitting, abusing or threatening you, it is not your fault. In danger, call your local emergency number (112 in Ukraine). Domestic violence helpline in Ukraine: <a href="tel:1547">15-47</a>, free, day and night.'}
 T = {
-    "uk": dict(name="Знайти за темою", lead="Вибери тему. Побачиш, що про неї прочитати в Біблії, а також уроки, запитання, слова й відео з усіх сторінок.", find="Що шукаєш?", ph="Наприклад: прощення", none="Такої теми ще немає. Спробуй інше слово або",
+    "uk": dict(name="Знайти за темою", lead="Вибери тему. Побачиш, що про неї прочитати в Біблії, а також уроки, запитання, слова й відео з усіх сторінок.", find="Що шукаєш?", ph="Наприклад: не можу пробачити", none="За цими словами нічого не знайшлося. Спробуй одне слово, переглянь усі теми нижче або", hits="Найближчі теми",
                bible="знайди за уривком Біблії", read="Прочитай у Біблії", learn="Уроки", ask="Чесні запитання", help="Допомога й матеріали", play="Ігри", teach="Чого навчає Біблія", cat="У катехизисах", w="Вестмінстерський", b="Баптистський",
                words="Слова", videos="Відео", vid="Відео українською в Реформатській бібліотеці", near="Близькі теми", all="Усі теми", count="Число праворуч показує, скільки матеріалів зібрано на цю тему."),
-    "en": dict(name="Find by topic", lead="Pick a topic. You will see what to read on it in the Bible, and the lessons, questions, words and videos on it from every page.", find="What are you looking for?", ph="For example: forgiveness", none="That topic isn’t here yet. Try another word, or",
+    "en": dict(name="Find by topic", lead="Pick a topic. You will see what to read on it in the Bible, and the lessons, questions, words and videos on it from every page.", find="What are you looking for?", ph="For example: I can’t forgive", none="Nothing came up for these words. Try a single word, look through all the topics below, or", hits="Closest topics",
                bible="find by Bible passage", read="Read in the Bible", learn="Lessons", ask="Honest questions", help="Help and materials", play="Games", teach="What the Bible teaches", cat="In the catechisms", w="Westminster", b="Baptist",
                words="Words", videos="Videos", vid="Videos and podcasts in the Reformed Library", near="Related topics", all="All topics", count="The number on the right shows how many things there are to open on that topic."),
 }
@@ -180,7 +185,7 @@ def pages():
         for num, (g, uk, eng) in zip(("I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"), src["groups"], strict=False):
             items = [t for t in src["topics"] if t["group"] == g]
             groups += f'<section class="rows wide" data-g><div class="in"><h2><i>{num}</i>{(uk, eng)[i]}</h2><ul>' + "".join(
-                f'<li data-f="{esc(" ".join([*t["uk"], *t["en"], t["find"]]).lower())}"><a href="{go(t)}"><b data-n="{size[t["id"], lang]}">{esc(t[lang][0])}</b><small>{esc(t[lang][1])}</small></a></li>' for t in items) + "</ul></div></section>\n"
+                f'<li data-id="{t["id"]}" data-name="{esc(t["uk"][0] + " " + t["en"][0])}" data-line="{esc(t["uk"][1] + " " + t["en"][1])}" data-find="{esc(t["find"])}" data-say="{esc(", ".join(t["say"]))}"><a href="{go(t)}"><b data-n="{size[t["id"], lang]}">{esc(t[lang][0])}</b><small>{esc(t[lang][1])}</small></a></li>' for t in items) + "</ul></div></section>\n"
         # A reader who comes from another page of the site in English gets the English list.
         hop = "" if en else "<script>try{const l=localStorage.getItem('site-lang');if(l&&l!=='uk'&&document.referrer.startsWith(location.origin)&&!document.referrer.includes('/topics/'))location.replace('/topics/en/')}catch{}</script>\n"
         out[f"topics/{tail}index.html"] = head(lang, "/topics/", x["name"], x["lead"], "/topics/share.png") + f"""{hop}</head><body>
@@ -192,22 +197,11 @@ def pages():
 </header>
 <main class="toc">
 <section class="choose" style="padding-block:22px"><div class="in"><label class="find">{x['find']}<input type="search" id="q" autocomplete="off" placeholder="{x['ph']}"></label><p id="none" role="status" style="margin-top:12px" hidden>{x['none']} <a href="/bible/">{x['bible']}</a>.</p><p class="count">{x['count']}</p></div></section>
+<div role="status"><section class="sos" id="sos-life" hidden><div class="in"><p>{SOS[lang]}</p></div></section><section class="sos" id="sos-home" hidden><div class="in"><p>{SOS_HOME[lang]}</p></div></section></div>
+<section class="rows wide" id="hits" hidden><div class="in"><h2>{x['hits']}</h2><ul id="list"></ul></div></section>
 {groups}</main>
 <footer><div class="in">{''.join(f'<p>{y}</p>' for y in FOOT[lang])}</div></footer>
-<script>
-{{
-const q = document.getElementById('q'), all = [...document.querySelectorAll('[data-f]')], fold = s => s.toLowerCase().replace(/[ʼ'`´]/g, '’').trim();
-for (const li of all) li.dataset.f = fold(li.dataset.f);
-// The end of a longer word may differ (прощення, прощенням), so only its beginning has to match.
-const look = () => {{
-  const ws = fold(q.value).split(/\\s+/).filter(Boolean).map(w => (w.length > 5 ? w.slice(0, -2) : w.length > 4 ? w.slice(0, -1) : w));
-  for (const li of all) li.hidden = !ws.every(w => (' ' + li.dataset.f.replace(/[«»“”,.:?!()]/g, ' ')).includes(' ' + w));
-  for (const g of document.querySelectorAll('[data-g]')) g.hidden = !g.querySelector('li:not([hidden])');
-  document.getElementById('none').hidden = all.some(li => !li.hidden);
-}};
-q.addEventListener('input', look); if (q.value) look();
-}}
-</script>
+<script src="/topics/find.js" defer></script>
 <script src="/chapters/read.js" defer></script><script src="/report.js" defer></script><script src="/next.js" data-page="topics" defer></script>
 </body></html>
 """
