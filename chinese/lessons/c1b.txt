@@ -54,7 +54,7 @@ W: 寿命|тривалість життя|lifespan
 W: 属|належати; народитися в рік (тварини)|to belong to; to be born in the year of
 W: 衰老|старіти|to age
 W: 岁数|вік|age
-W: 汤圆|танюань (кульки з начинкою)|sweet rice dumplings
+W: 汤圆|тан'юань (кульки з начинкою)|sweet rice dumplings
 W: 特意|навмисно, спеціально|on purpose, specially
 W: 添|додати|to add
 W: 听话|слухняний|obedient
@@ -118,7 +118,7 @@ F: 他___准时，今天怎么还没来？|一向|特意,轮流|Він завж�
 F: 玩笑___玩笑，这件事你得{děi}认真想想。|归|属,顾|Жарти жартами, а про це подумай серйозно.|Joking aside, you need to think seriously about this.
 F: 我们家做饭是___的，今天该我了。|轮流|勉强,强迫|У нас готують по черзі, сьогодні я.|We take turns cooking at home. Today it's me.
 O: 她 特意 从 外地 赶回 来 参加 宴会 。|Вона спеціально приїхала з іншого міста на бенкет.|She came back from out of town specially for the banquet.
-O: 就算 再 累 ， 他 也 不 发愁 。|Хай який утомлений, він не журиться.|However tired he is, he doesn't worry.
+O: 就算 再 累 ， 他 也 不 发愁 。|Хай який утомлений, він не журиться.|However tired he is, he doesn't worry.|他 就算 再 累 也 不 发愁 / 就算 他 再 累 也 不 发愁
 X: 赶回|gǎnhuí|поспішити назад|to hurry back
 
 # c1-06|人工智能|Штучний інтелект|Artificial intelligence
@@ -209,7 +209,7 @@ D: 安娜|准确吗？我用过一个，不料它把“小心地滑”翻译成�
 D: 李明|哈哈，它没识别出来，那个“地{dì}”是“地面”的意思。|Ха-ха, вона не розпізнала, що 地 тут означає «підлога».|Ha ha, it failed to recognize that 地 there means "floor."
 D: 安娜|所以我一时不知道该不该相信它。|Тому я на мить розгубилася, вірити їй чи ні.|So for a moment I didn't know whether to trust it.
 D: 李明|新 型号 强化了语音识别，还能借助摄像头扫描菜单。|У новій моделі краще розпізнавання мови, і вона може камерою сканувати меню.|The new model has better speech recognition, and it can scan menus with the camera.
-D: 安娜|太便捷了！那以后还需要学外语吗？|Як зручно! То навіщо тоді вчити мови?|How handy! Then will we still need to learn languages?
+D: 安娜|太便捷了！那以后还需要学外语吗？|Як зручно! А далі ще треба буде вчити іноземні мови?|How handy! Then will we still need to learn languages?
 D: 李明|当然需要。机器能取代查词典，却取代不了跟人交心。|Звісно, потрібно. Машина замінить пошук у словнику, але не щиру розмову.|Of course. A machine can replace looking things up, but not opening your heart to someone.
 D: 安娜|有道理。要么完全依赖机器，要么完全不用，都太极端。|Слушно. Цілком покластися на машину або зовсім її не вживати — обидві крайнощі.|Good point. Relying on machines completely or not using them at all: both are too extreme.
 D: 李明|对，它是辅助工具。关键的判断，还得{děi}靠自己的头脑。|Так, це допоміжний засіб. Важливі рішення все одно за твоєю головою.|Right, it's an aid. For the judgements that matter you still have to use your own head.
@@ -317,7 +317,7 @@ D: 安娜|没有。他一再催我转账，还不许我告诉别人，我就怀�
 D: 小雨|你倒是很冷静。真正的公安不会在电话里要钱。|А ти не розгубилася. Справжня поліція не вимагає грошей телефоном.|You kept your head, I must say. The real police don't ask for money over the phone.
 D: 安娜|我 要 不 要 去投诉？又没损失什么，会不会太麻烦他们？|Може, поскаржитися? Я ж нічого не втратила. Чи не завдам людям клопоту?|Should I complain? I haven't lost anything. Would it be too much trouble for them?
 D: 小雨|一点儿也不麻烦。把号码和录音交上去，就是线索，以免别人受害。|Аж ніяк. Номер і запис — це зачіпка. Передай їх, щоб не постраждали інші.|Not at all. The number and the recording are a clue. Hand them in so that nobody else gets hurt.
-D: 安娜|那倒也是。我有权不提供自己的隐私，对吧？|І то правда. Я ж маю право не розголошувати особисте, так?|That's true enough. And I have the right not to give out private information, don't I?
+D: 安娜|那倒也是。我有权保护自己的隐私，对吧？|І то правда. Я ж маю право берегти свою приватність, так?|That's true enough. And I have the right to protect my privacy, don't I?
 D: 小雨|对，法律保障 每 个 人 的权利。法律面前人人平等，外国人也一样。|Так, закон захищає права кожного. Перед законом усі рівні, іноземці теж.|Yes, the law protects everyone's rights. All are equal before the law, foreigners included.
 D: 安娜|谢谢你再三提醒我，不然我就把钱转走了。|Дякую, що ти не раз мене попереджала, бо я б переказала гроші.|Thank you for warning me again and again, or I would have sent the money.
 R: Знову й знову: 一再 і 再三|Again and again: 一再 and 再三
@@ -468,13 +468,13 @@ X: 糊涂|hútu|безтямний, спантеличений|muddled
 X: 晕倒|yūndǎo|знепритомніти|to faint
 X: 瞒|mán|приховувати (від когось)|to keep from (someone)
 C: 患|串 (нанизати) + 心 (серце)|串 (to string) + 心 (heart)|Те, що пронизує серце: біда, хвороба. 患者 «пацієнт», 患难 (huànnàn) «лихо».|What pierces the heart: trouble, illness. 患者 "patient," 患难 (huànnàn) "adversity."
-C: 肺|月 (тіло) + 市|月 (body) + 市|月 ліворуч у назвах органів — це «м'ясо, тіло» (肉), а не «місяць»: 肝, 脖, 胸, 脂.|月 on the left in names of organs is "flesh" (肉), not "moon": 肝, 脖, 胸, 脂.
+C: 肺|月 (тіло) + 巿 (fú, звук; не 市)|月 (body) + 巿 (fú, the sound; not 市)|月 ліворуч у назвах органів — це «м'ясо, тіло» (肉), а не «місяць»: 肝, 脖, 胸, 脂.|月 on the left in names of organs is "flesh" (肉), not "moon": 肝, 脖, 胸, 脂.
 K: Кому кажуть діагноз|Who hears the diagnosis|У Китаї про тяжку хворобу довго казали спершу родині, а вона вирішувала, чи знатиме сам хворий. Так берегли його спокій і не порушували ролі дітей. Закон про лікарів, чинний від березня 2022 року, велить пояснювати стан пацієнтові. Якщо це недоречно, пояснюють близьким. Тож звичай і право шукають спільної мови, а не лише в Китаї.|In China serious illness was long told to the family first, and they decided whether the patient should know. This was meant to protect the patient's peace and the children's duty. The law on doctors in force since March 2022 requires doctors to explain the condition to the patient, or to close relatives where telling the patient is not suitable. Custom and law look for common ground, and not only in China.
-S: 心病还须心药医|Недугу серця лікує лише ліки для серця.|An illness of the heart needs medicine for the heart.|Душевний біль не вилікувати пігулками, треба усунути його причину.|Pills won't cure an ache of the heart; its cause must be dealt with.
+S: 心病还须心药医|Недугу серця лікують лише ліки для серця.|An illness of the heart needs medicine for the heart.|Душевний біль не вилікувати пігулками, треба усунути його причину.|Pills won't cure an ache of the heart; its cause must be dealt with.
 B: Jeremiah 17:14|耶和华啊，求你医治我，我便痊愈|Уздоров мене, Господи, і буду вздоровлений я|Heal me, O LORD, and I will be healed
 F: 你___知道答案，为什么不说？|明明|优先,虽|Ти ж знаєш відповідь, чому мовчиш?|You obviously know the answer. Why don't you say it?
 F: 我到医院的时候，大夫___在。|恰好|虽,以免|Коли я прийшов до лікарні, лікар якраз був на місці.|When I got to the hospital, the doctor happened to be in.
 F: 他年纪___大，身体却很健康。|虽|明明,恰好|Він хоч і в літах, та здоровий.|Though he is old, he is in good health.
 F: 这种药饭后___，一天两次。|服用|抑制,损伤|Ці ліки приймають після їди двічі на день.|Take this medicine after meals, twice a day.
 O: 护士 给 他 量{liáng} 了 血压 。|Медсестра виміряла йому тиск.|The nurse took his blood pressure.
-O: 近来 他 食欲 不 好 ， 睡眠 也 不足 。|Останнім часом у нього поганий апетит, та й спить він замало.|Lately his appetite has been poor, and he isn't sleeping enough.
+O: 近来 他 食欲 不 好 ， 睡眠 也 不足 。|Останнім часом у нього поганий апетит, та й спить він замало.|Lately his appetite has been poor, and he isn't sleeping enough.|他 近来 食欲 不 好 睡眠 也 不足 / 近来 他 睡眠 不足 食欲 也 不 好 / 他 近来 睡眠 不足 食欲 也 不 好

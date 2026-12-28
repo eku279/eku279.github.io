@@ -174,8 +174,8 @@ for li,le in enumerate(L):
     le['b']=dict(z=z,p=pyphr(z),uk=u,en=e,ru=f'{BK[b][0]} {uc}:{uv}',re=f'{BK[b][1]} {c}:{v}',rz=f'{BK[b][2]} {c}:{v}')
     nf=[]
     for q,a,wr,u,e in le['f']:
-        s=q.split('~');nf.append(dict(q=[s[0],s[-1]],a=a,w=wr.split(','),t=[u,e]))
-        tok(re.sub(r'___',a,s[-1]) if not re.search('[A-Za-z]',s[-1]) else a,li,'fill')
+        s=q.split('~');nf.append(dict(q=[re.sub(r'\{.*?\}','',z) for z in (s[0],s[-1])],a=a,w=wr.split(','),t=[u,e]))
+        tok(re.sub(r'___',a,s[-1]) if not re.search('[A-Za-z]',re.sub(r'\{.*?\}','',s[-1])) else a,li,'fill')
         for x in wr.split(',')+[a]:
             if x in D and D[x][3]>li:warn.append(f'{I} option {x} later')
     le['f']=nf
@@ -194,7 +194,7 @@ for li,le in enumerate(L):
     nm=[]
     for x,y,mu,me,u,e in le.get('m',[]):
         x=x.split('~');y=y.split('~')
-        y=[[[z,'']] if re.search(r'[^\W\d_\u4e00-\u9fff]',z) else tok(z,li,'mistake') for z in y]
+        y=[[[z,'']] if re.search(r'[^\W\d_\u4e00-\u9fff]',re.sub(r'\{.*?\}','',z)) else tok(z,li,'mistake') for z in y]
         nm.append(dict(x=[x[0],x[-1]],y=[y[0],y[-1]],t=[mu,me],w=[rich(u,li),rich(e,li)]))
     le['m']=nm
     for w in le['w']:

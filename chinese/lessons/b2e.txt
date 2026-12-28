@@ -1,5 +1,5 @@
 # b2-17|历史人物|Постаті історії|Figures from history
-G: Розкажи про людину та її слід. 被 / 叫 / 让……给 V, 果然, 从而.|Tell about a person and their legacy. 被 / 叫 / 让……给 V, 果然, 从而.
+G: Розкажи про людину та її слід. 被 / 叫 / 让……给 V, 果然, 导致 / 造成 / 促进.|Tell about a person and their legacy. 被 / 叫 / 让……给 V, 果然, 导致 / 造成 / 促进.
 W: 传说|легенда|legend
 W: 神话|міф|myth
 W: 神秘|таємничий|mysterious
@@ -207,7 +207,7 @@ R: Довге речення: хто, коли, де, з ким, як|A long sen
 T: Обставини стоять перед дієсловом у сталому порядку: час, місце, з ким, чим або як. 他昨天在公园里跟朋友高兴地聊天儿.|Before the verb the details come in a fixed order: time, place, with whom, by what means or how. 他昨天在公园里跟朋友高兴地聊天儿.
 P: хто + коли + де + з ким + як + дія~who + when + where + with whom + how + action
 E: 我们上星期跟旅行社一起坐大巴去了长城。|Минулого тижня ми з туристичною агенцією їздили автобусом до Великої стіни.|Last week we went to the Great Wall by coach with a travel agency.
-E: 她每天早上在湖边认真地练习武术。|Щоранку вона старанно тренує ушу біля озера.|Every morning she practises martial arts seriously by the lake.
+E: 她每天早上在湖边认真地练习武术。|Щоранку вона старанно займається ушу біля озера.|Every morning she practises martial arts seriously by the lake.
 X: 集合|jíhé|збиратися|to gather
 X: 腿|tuǐ|нога|leg
 X: 摔倒|shuāidǎo|упасти|to fall down
@@ -218,7 +218,7 @@ X: 湖边|húbiān|берег озера|lakeside
 X: 看不到头|kàn bu dào tóu|кінця не видно|no end in sight
 C: 围|囗 (рамка) + 韦 (wéi, звук)|囗 (frame) + 韦 (wéi, the sound)|Рамка навколо: оточувати.|A frame all round: to surround.
 C: 登|癶 (дві ступні) + 豆|癶 (two feet) + 豆|Дві ступні вгорі: підніматися.|Two feet at the top: to climb.
-K: Хто будував і навіщо|Who built it and why|Перші стіни звели ще до об'єднання країни, а Цінь Шихуан з'єднав їх у III столітті до н. е. Кам'яна стіна біля Пекіна, яку бачать туристи, — часів Мін. Повідомлення передавали від вежі до вежі: удень димом, уночі вогнем. За легендою, Мен Цзянню шукала чоловіка, забраного на будову, і від її плачу стіна завалилася. На північ від стіни жили кочівники, і їхні династії, Юань і Цін, теж правили Китаєм.|The first walls went up before the country was united, and Qin Shi Huang joined them in the 3rd century BC. The stone wall near Beijing that tourists see is from the Ming. Messages were passed from tower to tower, by smoke in the day and by fire at night. In the legend Meng Jiangnü went looking for her husband, taken to work on the wall, and wept until it collapsed. Nomads lived north of the wall, and their dynasties, the Yuan and the Qing, also ruled China.
+K: Хто будував і навіщо|Who built it and why|Перші стіни звели ще до об'єднання країни, а Цінь Шихуан з'єднав їх у III столітті до н. е. Кам'яна стіна біля Пекіна, яку бачать туристи, — часів Мін. Повідомлення передавали від вежі до вежі: удень димом, уночі вогнем. За легендою, Мен Цзянню шукала чоловіка, забраного на будову, і від її плачу стіна завалилася. На північ від стіни жили кочівники та інші північні народи, і їхні династії, Юань і Цін, теж правили Китаєм.|The first walls went up before the country was united, and Qin Shi Huang joined them in the 3rd century BC. The stone wall near Beijing that tourists see is from the Ming. Messages were passed from tower to tower, by smoke in the day and by fire at night. In the legend Meng Jiangnü went looking for her husband, taken to work on the wall, and wept until it collapsed. Nomads and other northern peoples lived north of the wall, and their dynasties, the Yuan and the Qing, also ruled China.
 S: 众志成城|Спільна воля людей — міцна стіна.|A people united in will is a strong wall.|Разом люди подолають будь-що.|United, people can overcome anything.
 B: Psalms 18:2|耶和华是我的岩石，我的山寨|Господь моя скеля й твердиня моя|The LORD is my rock, my fortress|Псалом 17:3
 F: 请___着这条路一直走。|沿|给,围|Ідіть, будь ласка, прямо цією дорогою.|Please go straight along this road.
@@ -259,7 +259,7 @@ W: 存款|вклад, заощадження|deposit, savings
 W: 存放|зберігати, залишити на зберігання|to leave in safe keeping
 W: 账户|рахунок|account
 W: 汇率|курс валют|exchange rate
-W: 人民币|юань, жэньміньбі|renminbi
+W: 人民币|юань, женьміньбі|renminbi
 W: 黄金|золото|gold
 W: 税|податок|tax
 W: 租金|плата за оренду|rent
@@ -442,7 +442,7 @@ D: 王老师|用竹子，很重{zhòng}。后来有人改进了造纸的方法�
 D: 李明|没有纸，根本不会有今天的教育和科研。|Без паперу взагалі не було б сучасної освіти й науки.|Without paper there would be no modern education or research at all.
 D: 安娜|的确！那现代的发明呢？|Справді! А сучасні винаходи?|Indeed! And modern inventions?
 D: 李明|机器人、电动汽车、智能手机……我的公司正在研发一种新电池，充电只要五分钟。|Роботи, електромобілі, смартфони… Моя фірма розробляє нову батарею: заряджається за п'ять хвилин.|Robots, electric cars, smartphones… My company is developing a new battery that charges in just five minutes.
-D: 王老师|了不起！科学就是不断地观察、实验和改进。|Надзвичайно! Наука — це безперервно спостерігати, дослідити й удосконалювати.|Remarkable! Science means constantly observing, testing and improving.
+D: 王老师|了不起！科学就是不断地观察、实验和改进。|Надзвичайно! Наука — це безперервно спостерігати, експериментувати й удосконалювати.|Remarkable! Science means constantly observing, testing and improving.
 R: І тоді: ……，便……|And then: ……，便……
 T: 便 — книжне 就. Воно стоїть після підмета й показує, що друга дія йде одразу за першою або випливає з неї.|便 is a written 就. It goes after the subject and shows that the second action follows at once or results from the first.
 E: 会议一结束，他便离开了。|Щойно нарада закінчилася, він пішов.|As soon as the meeting ended, he left.
@@ -469,7 +469,7 @@ C: 造|辶 (рух) + 告|辶 (movement) + 告|Робити, створюват�
 K: Від паперу до космосу|From paper to space|Удосконалення паперу пов'язують з іменем Цай Луня (105 рік). Друкувати з дощок почали за доби Тан, а в XI столітті Бі Шен придумав рухомі літери з глини. Порох шукали не для війни: алхіміки прагнули безсмертя. Сучасні проєкти мають назви з легенд: місяцехід 玉兔 (Yùtù), «Нефритовий заєць», станція 天宫 (Tiāngōng), «Небесний палац». Ту Юю, перша китаянка з Нобелівською премією в науці, знайшла підказку в давній книзі.|The improvement of paper is linked with the name of Cai Lun (AD 105). Printing from wooden blocks began under the Tang, and in the 11th century Bi Sheng thought of movable type made of clay. Gunpowder was not found by people seeking war: alchemists were after immortality. Modern projects are named from legends: the lunar rover 玉兔 (Yùtù), "Jade Rabbit," and the space station 天宫 (Tiāngōng), "Heavenly Palace." Tu Youyou, the first Chinese woman with a Nobel Prize in science, found her clue in an ancient book.
 S: 工欲善其事，必先利其器|Майстер, щоб добре зробити справу, спершу гострить знаряддя.|A craftsman who wants to do good work must first sharpen his tools.|Слова Конфуція: добра підготовка — половина справи.|Words of Confucius: good preparation is half the work.
 B: Psalms 104:24|耶和华啊，你所造的何其多！都是你用智慧造成的|Які то численні діла Твої, Господи, — Ти мудро вчинив їх усіх|How many are Your works, O LORD! In wisdom You have made them all
-F: 我___不知道这件事！|根本|彻底,的确是|Я взагалі нічого про це не знаю!|I know nothing about this at all!
+F: 我___不知道这件事！|根本|彻底,广泛|Я взагалі нічого про це не знаю!|I know nothing about this at all!
 F: 他听到消息，___马上打了电话。|便|再,才|Почувши новину, він одразу зателефонував.|When he heard the news, he phoned at once.
 F: 你说得对，这___是个好办法。|的确|根本,连忙|Твоя правда, це справді добрий спосіб.|You're right. This is indeed a good way.
 F: 手机没电了，得___。|充电|安装,燃烧|Телефон сів, треба зарядити.|My phone's dead. It needs charging.
