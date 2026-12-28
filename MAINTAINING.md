@@ -114,6 +114,10 @@ Some pages take their look from Edison's Style Library (a public copy is in `sty
 - **`glossary`**: each opened word is a dictionary entry (Lexicon Entry), and the name of the topic stays at the top of the screen.
 - **Four game menus** open on a picture drawn by the page itself: a sea chart (`paul`; real coast, no depth numbers, because we have no source for them), two arches with matching passages (`promise`; Canon Tables), a picture scroll (`timeline`; pictures from `scenes`) and a library card with question 1 (`catechism`; Catalogue Card).
 
+## Offers with an end date
+
+The student offer from Google (`#aiyear` in `napriam` and `dorosle`) shows only until 31 December 2026; after that both blocks can be deleted. The programs for churches (`#free` in `church`) have no end date: check their rules again when you check the help pages.
+
 ## Fonts
 
 The fonts are on the site itself, in `fonts/`, so no page waits for Google's font server or tells it who is reading. A page links to one small stylesheet for each family, such as `/fonts/onest.css`; the browser then loads only the alphabets it needs. The readings and topics take Geologica from `chapters/read.css`.
