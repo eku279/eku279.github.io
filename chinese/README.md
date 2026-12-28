@@ -3,7 +3,7 @@
 A free Mandarin course (simplified characters) in Ukrainian and English.
 Page: https://eku279.github.io/chinese/
 
-**Status: draft.** The lessons were written by AI (Claude). All levels, A0 to C2, were also reviewed by a second AI (Gemini), and the points that held up were corrected. On December 27 and 28, 2026 two AI models in Google Antigravity (Gemini and Claude Opus) read levels A1 to C2 again, line by line; Claude checked every point and corrected the real mistakes. No native speaker of Chinese has checked them yet. Corrections are welcome: open an issue or write to [@edi2730](https://www.instagram.com/edi2730/) on Instagram.
+**Status: draft.** The lessons were written by AI (Claude). All levels, A0 to C2, were also reviewed by a second AI (Gemini), and the points that held up were corrected. On December 27 and 28, 2026 two AI models in Google Antigravity (Gemini and Claude Opus) read all levels, A0 to C2, again line by line; Claude checked every point and corrected the real mistakes. No native speaker of Chinese has checked them yet. Corrections are welcome: open an issue or write to [@edi2730](https://www.instagram.com/edi2730/) on Instagram.
 
 ## What is ready
 
