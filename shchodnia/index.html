@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en" translate="no"><head><meta charset="utf-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Daily Ukrainian</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Short Ukrainian lessons for an English speaker at A1 to A2: one grammar point, a table and a quick drill. Tap a word to hear it and see its meaning.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://eku279.github.io/shchodnia/"><meta property="og:title" content="Українська щодня · Daily Ukrainian"><meta property="og:description" content="Short Ukrainian lessons: one grammar point and a quick drill."><meta property="og:image" content="https://eku279.github.io/share.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23fff'/%3E%3Cpath fill='%23c3122b' d='M13 2h6v4h-6zM9 6h4v4H9zM19 6h4v4h-4zM5 10h4v12H5zM23 10h4v12h-4zM9 22h4v4H9zM19 22h4v4h-4zM13 26h6v4h-6z'/%3E%3Cpath d='M13 13h6v6h-6z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/fonts/onest.css"><link rel="stylesheet" href="/fonts/unbounded.css">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#141212);--ink:light-dark(#1b1918,#efe9e4);--mute:light-dark(#645d59,#a59d97);--red:light-dark(#c3122b,#ff5d6c);--line:light-dark(#e6e0dc,#2c2826);--panel:light-dark(#f7f3f1,#1d1a19);--ok:light-dark(#1f7a4a,#5fd39a)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Unbounded,Onest,sans-serif;font-weight:700;line-height:1.15;text-wrap:balance;margin:0}
+button,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.stitch{display:block;width:100%;height:46px}
+.in{max-width:760px;margin:0 auto;padding-inline:max(5vw,16px)}
+header{padding-top:22px}h1{font-size:clamp(26px,7vw,40px)}
+.sub{color:var(--mute);margin:8px 0 0}
+.bar,.row{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}.bar{margin-top:14px}
+select{min-height:46px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel);font-size:16px;width:100%}
+.pill{font-size:15px;color:var(--mute);margin:8px 0 0}
+#novoice{margin:14px 0 0;padding:12px 14px;border-left:3px solid var(--red);background:var(--panel);font-size:15px}
+.todo{margin-top:14px}.todoh{margin:0 0 8px;font-size:15px;font-weight:700;color:var(--red)}.todoh.all{color:var(--ok)}
+.todo button{min-height:44px;padding:4px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:15px}
+.todo button.on{border-color:var(--red);font-weight:700}
+main{padding-block:8px 40px}section{padding:26px 0;border-top:1px solid var(--line)}section:first-child{border-top:0}
+section h2{font-size:clamp(19px,5vw,22px);margin-bottom:14px}h3{font-size:18px;line-height:1.3;margin:26px 0 6px}
+.uk{font-size:19px;font-weight:600}.en{color:var(--mute);font-size:15.5px}
+.say,.btn{min-height:46px;border-radius:10px;font-weight:700;cursor:pointer;padding:0 16px;border:1px solid var(--line);background:var(--panel);font-size:15px}
+.say:hover,.opts button:hover:enabled{border-color:var(--red)}
+.btn{border-color:var(--ink);background:var(--ink);color:var(--bg);font-size:17px}
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:16px}
+td,th{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-size:14px;color:var(--mute);font-weight:600}
+td:nth-child(2){font-weight:700;color:var(--red)}
+ul{padding-left:20px;margin:10px 0 0}li{margin:6px 0}
+.q{padding:14px 0;border-bottom:1px dashed var(--line)}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.opts button{min-height:46px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);cursor:pointer;font-size:17px;text-align:left}
+.opts button.right{border-color:var(--ok);color:var(--ok);font-weight:700}
+.opts button.wrong{border-color:var(--red);color:var(--red);text-decoration:line-through}
+.fb{font-size:15.5px;color:var(--mute);margin-top:6px}
+.w{cursor:pointer;border-radius:4px;-webkit-tap-highlight-color:transparent}.w:hover{text-decoration:underline dotted;text-underline-offset:4px}
+.w.hit{background:var(--red);color:var(--bg);box-shadow:0 0 0 3px var(--red)}
+#tip{position:absolute;z-index:10;left:8px;top:0;max-width:min(330px,calc(100vw - 16px));padding:10px 14px 12px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:16px;line-height:1.4;box-shadow:0 8px 24px rgb(0 0 0/.28)}
+#tipw{display:block;font-size:19px;font-weight:700;margin-bottom:2px}
+.done{text-align:center}.done p{color:var(--mute)}
+footer{border-top:1px solid var(--line);padding-block:22px 48px;font-size:15px;color:var(--mute)}footer p{margin:0 0 12px}footer a{color:inherit}
+</style></head><body>
+<!-- Edison's own daily lessons. How the page works: MAINTAINING.md, "shchodnia". The lessons are in lessons/, one file each, written by tools/shchodnia.py. -->
+<svg class="stitch" aria-hidden="true"><defs><pattern id="x" width="48" height="46" patternUnits="userSpaceOnUse"><path fill="var(--red)" d="M20 4h8v4h-8zM16 8h16v4H16zM12 12h8v4h-8zM28 12h8v4h-8zM8 16h8v14H8zM32 16h8v14h-8zM12 30h8v4h-8zM28 30h8v4h-8zM16 34h16v4H16zM20 38h8v4h-8z"/><path fill="var(--ink)" d="M20 19h8v8h-8zM0 21h4v4H0zM44 21h4v4h-4z"/></pattern></defs><rect width="100%" height="46" fill="url(#x)"/></svg>
+<header class="in">
+  <h1 lang="uk">Українська щодня</h1>
+  <p class="sub" id="sub">Loading the lessons…</p>
+  <div class="bar"><select id="pick" aria-label="Choose a lesson"></select></div>
+  <p class="pill" id="streak"></p>
+  <div id="todo" class="todo" hidden></div>
+  <p class="pill">Tap any Ukrainian word to hear it and see what it means.</p>
+  <div class="bar"><button class="say" data-say="Привіт! Це українська мова. Гарного дня, друзі!">Test the voice</button><span class="pill" id="voice" style="margin:0"></span></div>
+  <p id="novoice" hidden></p>
+</header>
+<main class="in" id="lesson"></main>
+<div id="tip" role="status" hidden><span id="tipw"></span><span id="tipd"></span></div>
+<footer class="in">
+  <p id="sync">Your answers are saved in this browser only.</p>
+  <p><button class="say" id="copy">Copy a link for my other device</button> <span id="copied" role="status"></span></p>
+  <p>The link carries your finished lessons and answers. The lessons were written with AI (Claude) and no teacher has checked them.</p>
+  <p><a href="/">eku279.github.io</a></p>
+</footer>
+<script>
+{
+/* Sends a finished lesson or an answer to Edison's private Google Form, so that the task that writes the lessons knows what he has done.
+   Only a browser that was opened once with his private link (it carries a code after #) sends anything; for everybody else nothing leaves the browser. */
+const FORM='https://docs.google.com/forms/d/e/1FAIpQLScooHGcJDS29vTCaiEaK77Q1yqqhsJ5q4yATHFpTxX3lt27sg/formResponse',ENTRY='859144674';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const plain=s=>String(s||'').replace(/\u0301/g,'');
+const st={get(k,d){try{const v=localStorage.getItem('shch-'+k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem('shch-'+k,JSON.stringify(v))}catch{}}};
+const pad=n=>String(n).padStart(2,'0'),ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate()),today=()=>ymd(new Date());
+const at=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(s,n)=>{const d=at(s);d.setDate(d.getDate()+n);return ymd(d)};
+const nice=(s,o)=>at(s).toLocaleDateString('en-GB',o||{weekday:'long',day:'numeric',month:'long'}),short=s=>nice(s,{weekday:'short',day:'numeric',month:'short'});
+const okDate=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s);
+const SLOT={morning:'Morning',afternoon:'Afternoon',evening:'Evening'};
+const NEXT={morning:'The afternoon lesson comes at about 1 pm',afternoon:'The evening lesson comes at about 7 pm',evening:'The next lesson comes tomorrow at about 7 am'};
+
+/* P[lesson] = {d: date finished, p: his choices, one character for each question (0-3, "-" none), m: questions still to try again} */
+let P=st.get('p',{}),key=st.get('key',''),wait=new Set(st.get('wait',[])),L=[],cur=0,got={},Q=[],picked=false;
+const has=n=>!!(P[n]&&P[n].d);
+const clean=o=>{const r={};if(o&&okDate(o.d))r.d=o.d;if(o&&typeof o.p==='string'&&/^[0-9-]{1,40}$/.test(o.p))r.p=o.p;if(o&&Array.isArray(o.m))r.m=o.m.filter(Number.isInteger);return r};
+
+/* ---------- the private link: #me=<code, progress> ---------- */
+const pack=o=>btoa(JSON.stringify(o)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+function takeLink(){
+  const m=location.hash.match(/^#me=([\w-]+)$/);if(!m)return;
+  try{
+    const o=JSON.parse(atob(m[1].replace(/-/g,'+').replace(/_/g,'/')));
+    if(typeof o.k==='string'&&/^[a-z0-9]{6,20}$/.test(o.k)){key=o.k;st.set('key',key)}
+    Object.keys(o.p||{}).forEach(n=>{if(!/^\d+$/.test(n))return;const a=clean(o.p[n]),b=P[n]||{};
+      P[n]={...a,...b};if(a.d&&b.d&&a.d<b.d)P[n].d=a.d});
+    st.set('p',P);
+  }catch{}
+  history.replaceState(null,'',location.pathname);
+}
+let timer=0,busy=false;
+async function flush(){
+  clearTimeout(timer);if(!key||busy||!wait.size||!FORM.startsWith('https'))return;busy=true;
+  const ns=[...wait],stop=new AbortController(),t=setTimeout(()=>stop.abort(),15000);
+  const sent=JSON.stringify(ns.map(n=>P[n]));
+  try{
+    await fetch(FORM,{method:'POST',mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',keepalive:true,signal:stop.signal,
+      body:new URLSearchParams({['entry.'+ENTRY]:JSON.stringify({k:key,t:new Date().toISOString(),p:Object.fromEntries(ns.map(n=>[n,P[n]]))})})});
+    if(JSON.stringify(ns.map(n=>P[n]))===sent)ns.forEach(n=>wait.delete(n));st.set('wait',[...wait]);
+  }catch{}finally{clearTimeout(t);busy=false;state();if(wait.size&&navigator.onLine)timer=setTimeout(flush,20000)}
+}
+function touch(n,now){st.set('p',P);if(key){wait.add(String(n));st.set('wait',[...wait]);clearTimeout(timer);timer=setTimeout(flush,now?0:8000)}state()}
+function state(){$('#sync').textContent=!key?'Your answers are saved in this browser only.':wait.size?'Saved in this browser. Waiting to send your progress to your lesson writer.':'Saved in this browser, and your lesson writer knows what you have done.'}
+addEventListener('online',flush);document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
+
+/* ---------- sound: Lesya (Enhanced) only; plain Lesya stands in where it isn't installed ---------- */
+const HOW='To fix it, download Lesya (Enhanced) and reload the page. Mac: System Settings → Accessibility → Read & Speak → the ⓘ next to System voice → Ukrainian. iPhone: Settings → Accessibility → Spoken Content → Voices → Ukrainian.';
+let voice=null,booted=false;
+const enh=v=>/lesya/i.test(v.name)&&/enhanced|premium/i.test(v.name);
+function pickVoice(){
+  let vs=[];try{vs=speechSynthesis.getVoices().filter(v=>/^uk([-_]|$)/i.test(v.lang))}catch{}
+  voice=vs.find(enh)||vs.find(v=>/lesya/i.test(v.name))||vs[0]||null;
+  $('#voice').textContent=voice?'Voice: '+voice.name:booted?'Voice: none.':'';
+  const w=$('#novoice');w.hidden=!booted||!!(voice&&enh(voice));
+  w.textContent=(voice?'Lesya (Enhanced) is not installed on this device, so a lower-quality voice is reading. ':'No Ukrainian voice was found here, so the words stay silent. ')+HOW;
+}
+function speak(t){if(!voice)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(plain(t));u.lang=voice.lang;u.voice=voice;u.rate=.9;speechSynthesis.speak(u)}catch{}}
+
+/* ---------- lessons ---------- */
+const load=n=>got[n]??=fetch(`lessons/${n}.json`).then(r=>{if(!r.ok)throw 0;return r.json()}).catch(e=>{delete got[n];throw e});
+const startAt=()=>{const t=today(),i=L.findIndex(l=>l.date===t&&!has(l.day)),j=L.findIndex(l=>!has(l.day));return i>=0?i:j>=0?j:L.length-1};
+function lists(){
+  const p=$('#pick');
+  p.innerHTML=L.map((l,i)=>`<option value="${i}">${has(l.day)?'✅':'⬜'} Lesson ${l.day} · ${esc(short(l.date))} · ${esc(l.title)}</option>`).join('');p.value=String(cur);
+  const td=L.map((l,i)=>[l,i]).filter(([l])=>!has(l.day)),box=$('#todo');box.hidden=false;
+  box.innerHTML=td.length?`<p class="todoh">Not done yet (${td.length}). Tap one to open it:</p><div class="row">${td.slice(-12).map(([l,i])=>`<button data-go="${i}" class="${i===cur?'on':''}">Lesson ${l.day} · ${esc(short(l.date))}</button>`).join('')}</div>`:'<p class="todoh all">✅ Every lesson is done. Молодець!</p>';
+  const ds=new Set(Object.values(P).map(x=>x.d).filter(Boolean)),t=today();let s=0,d=ds.has(t)?t:addDays(t,-1);while(ds.has(d)){s++;d=addDays(d,-1)}
+  const n=L.filter(l=>has(l.day)).length;
+  $('#streak').textContent=[s?`${s}-day streak`:'',n?`${n} lesson${n>1?'s':''} done`:''].filter(Boolean).join(' · ');
+}
+function mcq(item,day,i,redo){
+  const n=Q.push({item,day,i,redo})-1;
+  return `<div class="q" data-q="${n}"><div class="uk" lang="uk">${esc(item.q)}</div><div class="opts" lang="uk">${item.opts.map((o,k)=>`<button data-k="${k}">${esc(o)}</button>`).join('')}</div><div class="fb"></div></div>`;
+}
+function mark(el,k){
+  const {item}=Q[+el.dataset.q],ok=item.opts[k]===item.a;el.dataset.ok=ok?1:0;
+  el.querySelectorAll('.opts button').forEach((b,j)=>{b.disabled=true;b.classList.toggle('right',item.opts[j]===item.a);b.classList.toggle('wrong',j===k&&!ok)});
+  el.querySelector('.fb').textContent=(ok?'Right. ':`It's ${item.a}. `)+item.en;return ok;
+}
+function score(){const a=[...document.querySelectorAll('.q[data-ok]')].filter(x=>!Q[+x.dataset.q].redo);$('#score').textContent=a.length?` · ${a.filter(x=>x.dataset.ok==='1').length} of ${a.length} right`:''}
+function answer(el,k){
+  const e=Q[+el.dataset.q],p=P[e.day]||(P[e.day]={}),ok=mark(el,k);speak(e.item.a);
+  if(e.redo){if(ok){p.m=(p.m||[]).filter(x=>x!==e.i);touch(e.day)}return}
+  const c=(p.p||'').padEnd(L[cur].n,'-').split('');c[e.i]=String(k);p.p=c.join('');
+  p.m=(p.m||[]).filter(x=>x!==e.i);if(!ok)p.m.push(e.i);
+  touch(e.day);score();
+}
+let turn=0;
+async function open(i){
+  cur=i;const me=++turn,l=L[i],prev=L[i-1];hide();lists();
+  $('#sub').textContent=`Lesson ${l.day} · ${SLOT[l.slot]||'Morning'}, ${nice(l.date)} · A1 → A2${has(l.day)?' · ✅ done':''}`;
+  let d,pd=null;
+  try{d=await load(l.day);const m=prev&&(P[prev.day]||{}).m;if(m&&m.length)pd=await load(prev.day).catch(()=>null)}
+  catch{if(me===turn)$('#lesson').innerHTML='<section><p>This lesson could not load. Check the internet and try again.</p><button class="btn" data-go="'+i+'">Try again</button></section>';return}
+  if(me!==turn)return;
+  G={...(pd?pd.gloss:{}),...d.gloss};Q=[];const g=d.grammar,again=pd?P[prev.day].m.filter(x=>pd.grammar.drill[x]):[];
+  $('#lesson').innerHTML=`<section><h2>${esc(g.title)}</h2><p>${esc(g.intro)}</p>
+  <table><thead><tr><th>Word</th><th>Form</th><th>Change</th></tr></thead><tbody>${g.table.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="en">${esc(r[2])}</td></tr>`).join('')}</tbody></table>
+  <ul>${g.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+  <h3>Quick drill<span class="en" id="score" role="status"></span></h3>${g.drill.map((q,k)=>mcq(q,l.day,k)).join('')}
+  ${again.length?`<h3>Second try from lesson ${prev.day}</h3>`+again.map(k=>mcq(pd.grammar.drill[k],prev.day,k,true)).join(''):''}</section>
+  <section class="done" id="end"></section>`;
+  end();
+  const p=(P[l.day]||{}).p||'';document.querySelectorAll('.q').forEach(el=>{const e=Q[+el.dataset.q],c=p[e.i];if(!e.redo&&c>='0'&&e.item.opts[+c]!==undefined)mark(el,+c)});score();
+}
+function end(){const l=L[cur],n=`${NEXT[l.slot]||NEXT.morning}, as long as one of your last two lessons is done.`;
+  $('#end').innerHTML=has(l.day)?`<p>Lesson ${l.day} is done. Молодець!</p><p>${n}</p>`:`<button class="btn" id="fin">Mark lesson ${l.day} done</button><p>${n}</p>`}
+
+/* ---------- tap a word: hear it, see what it means ---------- */
+const CY=/[\u0400-\u04FF\u0301]+(?:['ʼ’\-][\u0400-\u04FF\u0301]+)*/g;
+const UI={'українська':'Ukrainian (the language)','щодня':'every day, daily','молодець':'well done!'};
+let G={};
+function wrap(root){
+  const tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:n=>/[\u0400-\u04FF]/.test(n.nodeValue)&&n.parentElement&&!n.parentElement.closest('button,select,script,style,.w')?1:2}),ns=[];
+  while(tw.nextNode())ns.push(tw.currentNode);
+  ns.forEach(n=>{const f=document.createDocumentFragment(),s=n.nodeValue;let last=0;
+    for(const m of s.matchAll(CY)){f.append(s.slice(last,m.index));const w=document.createElement('span');w.className='w';w.lang='uk';w.textContent=m[0];f.append(w);last=m.index+m[0].length}
+    f.append(s.slice(last));n.replaceWith(f)});
+}
+new MutationObserver(()=>wrap(document.body)).observe(document.body,{childList:true,subtree:true});
+const hide=()=>{$('#tip').hidden=true};
+function define(w){
+  const k=plain(w.textContent).toLowerCase().replace(/[ʼ’]/g,"'"),tip=$('#tip'),inside=w.closest('#tip'),r=w.getBoundingClientRect();
+  if(inside&&!G[k])return;
+  $('#tipw').textContent=w.textContent;$('#tipd').textContent=G[k]||UI[k]||'No meaning is saved for this word yet.';tip.hidden=false;
+  if(inside)return;
+  tip.style.left=tip.style.top='0px';
+  tip.style.left=Math.max(8,Math.min(r.left,document.documentElement.clientWidth-tip.offsetWidth-8))+scrollX+'px';tip.style.top=r.bottom+scrollY+8+'px';
+}
+document.addEventListener('click',async e=>{
+  const w=e.target.closest('.w');
+  if(w){speak(w.textContent);w.classList.add('hit');setTimeout(()=>w.classList.remove('hit'),500);define(w);return}
+  if(!e.target.closest('#tip'))hide();
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.say)return speak(b.dataset.say);
+  if(b.dataset.go!==undefined){open(+b.dataset.go);scrollTo(0,0);return}
+  if(b.id==='fin'){const n=L[cur].day;(P[n]||(P[n]={})).d=today();touch(n,true);lists();end();$('#sub').textContent+=' · ✅ done';return}
+  if(b.id==='copy'){
+    const url=location.origin+location.pathname+'#me='+pack({k:key||undefined,p:P});
+    try{await navigator.clipboard.writeText(url);$('#copied').textContent='Copied. Open it once on the other device.'}catch{$('#copied').textContent='This browser did not allow copying.'}
+    return}
+  const q=b.closest('.q');if(q&&b.dataset.k!==undefined&&!q.dataset.ok)answer(q,+b.dataset.k);
+});
+$('#pick').addEventListener('change',e=>{open(+e.target.value);scrollTo(0,0)});
+
+takeLink();state();flush();wrap(document.body);
+addEventListener('hashchange',()=>{if(/^#me=/.test(location.hash)){takeLink();state();if(L.length)open(startAt())}});
+try{speechSynthesis.onvoiceschanged=pickVoice}catch{}
+pickVoice();setTimeout(()=>{booted=true;pickVoice()},3000);
+fetch('lessons/index.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{L=d;open(startAt())}).catch(()=>{$('#sub').textContent='The lessons could not load. Check the internet and reload the page.'});
+}
+</script>
+</body></html>

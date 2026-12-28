@@ -1,0 +1,267 @@
+{
+ "day": 22,
+ "date": "2026-12-21",
+ "slot": "evening",
+ "title": "How did you celebrate Christmas last year? (святкували, народився, прийшли)",
+ "grammar": {
+  "title": "Past tense 3/3: mixed practice with verbs of motion and the genitive",
+  "intro": "In parts 1 and 2 you learned the regular past (святкував, святкувала, святкували) and the irregular past (ішов, приніс, їв, міг). Today you put it all together, the way you will on Thursday at the Christmas Eve celebration, when people ask: Як ви святкували Різдво минулого року? You will also use -ся verbs in the past (народився, народилася), the past of motion verbs (прийшов, ходили, їхали) and the genitive after до and з (до церкви, з офісу).",
+  "table": [
+   [
+    "святкувати (ми)",
+    "святкували",
+    "Минулого року ми святкували Різдво в церкві."
+   ],
+   [
+    "запросити (він / вона)",
+    "запросив / запросила",
+    "Андрій запросив сусіда на Різдво."
+   ],
+   [
+    "народитися (він / вона)",
+    "народився / народилася",
+    "-ся verbs: -вся, -лася, -лися. Ісус народився у Вифлеємі."
+   ],
+   [
+    "прийти (він / вони)",
+    "прийшов / прийшли",
+    "Гості прийшли до церкви о п'ятій."
+   ],
+   [
+    "принести (вона / він)",
+    "принесла / приніс",
+    "Оксана принесла подарунок для дітей."
+   ],
+   [
+    "їсти (ми)",
+    "їли",
+    "Ввечері ми їли рибу і салат."
+   ],
+   [
+    "застрягти (він)",
+    "застряг",
+    "Андрій застряг у заторі і прийшов пізно."
+   ],
+   [
+    "ходити vs іти (ми)",
+    "ходили vs ішли",
+    "Ми ходили в церкву. Ми ішли з офісу пішки."
+   ],
+   [
+    "їздити vs їхати (ми)",
+    "їздили vs їхали",
+    "Ми їхали до церкви на таксі."
+   ]
+  ],
+  "tips": [
+   "-ся verbs keep -ся in the past: after -в it is -вся (він народився, втомився), after -ла and -ли it is -ся (вона народилася, ми зібралися). Russian родился is wrong; say народився.",
+   "Past of motion: ходили / їздили = went and came back (a round trip or a habit); ішли / їхали = were on the way. Куди? still takes в / на + accusative (в церкву) or до + genitive (до церкви); Звідки? takes з + genitive (з офісу, з роботи).",
+   "The masculine past of принести, могти, застрягти has no -в: приніс, міг, застряг (їсти keeps it: їв). The feminine and plural are regular: принесла, могла, застрягла, їла; принесли, могли, їли."
+  ],
+  "drill": [
+   {
+    "q": "Минулого року ми уперше ___ Різдво в Одесі. (святкувати)",
+    "opts": [
+     "святкувала",
+     "святкували",
+     "святковали",
+     "праздновали"
+    ],
+    "a": "святкували",
+    "en": "Last year we celebrated Christmas in Odesa for the first time. (ми: -ли; праздновали is Russian)"
+   },
+   {
+    "q": "Оксана ___ подарунок для дітей. (принести)",
+    "opts": [
+     "приніс",
+     "принісла",
+     "принесла",
+     "принесли"
+    ],
+    "a": "принесла",
+    "en": "Oksana brought a gift for the children. (a woman: принесла; і only in the masculine приніс)"
+   },
+   {
+    "q": "Ввечері ми ___ рибу і салат. (їсти)",
+    "opts": [
+     "їдили",
+     "їсли",
+     "ели",
+     "їли"
+    ],
+    "a": "їли",
+    "en": "In the evening we ate fish and salad. (ми: їли; ели is Russian)"
+   },
+   {
+    "q": "Андрій, мабуть, застряг у заторі, бо ___ пізно. (прийти)",
+    "opts": [
+     "прийшов",
+     "прийшол",
+     "прийшла",
+     "пришёл"
+    ],
+    "a": "прийшов",
+    "en": "Andriy probably got stuck in a traffic jam, because he came late. (a man: прийшов; пришёл is Russian)"
+   },
+   {
+    "q": "Ісус ___ у Вифлеємі. (народитися)",
+    "opts": [
+     "народилася",
+     "народився",
+     "родился",
+     "народилося"
+    ],
+    "a": "народився",
+    "en": "Jesus was born in Bethlehem. (a man: -вся; родился is Russian)"
+   },
+   {
+    "q": "У четвер ми ___ на Різдво в церкву на таксі. (їхати)",
+    "opts": [
+     "їздимо",
+     "їхаємо",
+     "їдемо",
+     "едем"
+    ],
+    "a": "їдемо",
+    "en": "On Thursday we are going to church for Christmas by taxi. (one trip by transport: ми їдемо)"
+   },
+   {
+    "q": "Приходьте до ___ о п'ятій! (церква)",
+    "opts": [
+     "церкві",
+     "церкву",
+     "церкви",
+     "церква"
+    ],
+    "a": "церкви",
+    "en": "Come to the church at five! (до + genitive: церкви)"
+   },
+   {
+    "q": "Вчора я прийшов з ___ дуже пізно. (офіс)",
+    "opts": [
+     "офісі",
+     "офісу",
+     "офіса",
+     "офіс"
+    ],
+    "a": "офісу",
+    "en": "Yesterday I came from the office very late. (з + genitive; a masculine place takes -у)"
+   }
+  ]
+ },
+ "gloss": {
+  "андрій": "Andriy (a man's name)",
+  "бо": "because, for",
+  "в": "in, to (= у); also the masculine past ending -в",
+  "ввечері": "in the evening",
+  "ви": "you (plural or polite)",
+  "вифлеємі": "Bethlehem · from Вифлеє́м, locative (у Вифлеємі = in Bethlehem)",
+  "вона": "she",
+  "вони": "they",
+  "вся": "the past ending -вся (he, of a -ся verb: народився)",
+  "втомився": "got tired · from втоми́тися, past, he / I (a man)",
+  "вчора": "yesterday",
+  "він": "he",
+  "гості": "guests · from гість, plural",
+  "для": "for (+ genitive)",
+  "до": "to (+ genitive)",
+  "дуже": "very",
+  "дітей": "children · from ді́ти, genitive (для дітей = for the children)",
+  "едем": "wrong: Russian for 'we are going'; Ukrainian ми їдемо",
+  "ели": "wrong: Russian for 'ate'; Ukrainian ми їли",
+  "з": "from, out of (+ genitive)",
+  "запросив": "invited · from запроси́ти, past, he / I (a man)",
+  "запросила": "invited · from запроси́ти, past, she",
+  "запросити": "to invite (one time)",
+  "застряг": "got stuck · from застря́гти, past, he (no -в)",
+  "застрягла": "got stuck · from застря́гти, past, she",
+  "застрягти": "to get stuck",
+  "заторі": "traffic jam · from зато́р, locative (у заторі = in a traffic jam)",
+  "звідки": "where from?",
+  "зібралися": "gathered · from зібра́тися, past, we / they",
+  "куди": "where to?",
+  "ла": "the past ending -ла (she: святкувала)",
+  "лася": "the past ending -лася (she, of a -ся verb: народилася)",
+  "ли": "the past ending -ли (we / they: святкували)",
+  "лися": "the past ending -лися (we / they, of a -ся verb: зібралися)",
+  "мабуть": "probably",
+  "ми": "we",
+  "минулого": "last · from мину́лий, genitive (минулого року = last year)",
+  "могла": "could · from могти́, past, she",
+  "могли": "could · from могти́, past, we / they",
+  "могти": "to be able, can",
+  "міг": "could · from могти́, past, he (no -в)",
+  "на": "on, at, to; for (на Різдво = for Christmas)",
+  "народився": "was born · from народи́тися, past, he",
+  "народилася": "was born · from народи́тися, past, she",
+  "народилося": "wrong here: neuter past (it was born); for Jesus say народився",
+  "народитися": "to be born",
+  "о": "at (о п'ятій = at five)",
+  "одесі": "Odesa · from Оде́са, locative (в Одесі = in Odesa)",
+  "оксана": "Oksana (a woman's name)",
+  "офіс": "wrong here: after з use the genitive офісу",
+  "офіса": "wrong: a masculine place takes -у; say з офісу",
+  "офісу": "office · from о́фіс, genitive (з офісу = from the office)",
+  "офісі": "wrong here: locative (в офісі = in the office); after з say офісу",
+  "п'ятій": "five · from п'я́та, locative (о п'ятій = at five o'clock)",
+  "подарунок": "gift, present",
+  "праздновали": "wrong: Russian; Ukrainian ми святкували",
+  "прийти": "to come, arrive",
+  "прийшла": "wrong here: feminine (she came); for Андрій say прийшов",
+  "прийшли": "came · from прийти́, past, we / they",
+  "прийшов": "came · from прийти́, past, he / I (a man)",
+  "прийшол": "wrong spelling; say прийшов",
+  "принесла": "brought · from принести́, past, she",
+  "принесли": "brought · from принести́, past, we / they",
+  "принести": "to bring",
+  "приніс": "brought · from принести́, past, he (no -в)",
+  "принісла": "wrong: і only in the masculine приніс; she принесла",
+  "приходьте": "come! · from прихо́дити, imperative, polite / plural",
+  "пришёл": "wrong: Russian; Ukrainian прийшов",
+  "пізно": "late",
+  "пішки": "on foot",
+  "рибу": "fish · from ри́ба, accusative",
+  "роботи": "work · from робо́та, genitive (з роботи = from work)",
+  "родился": "wrong: Russian; Ukrainian народився",
+  "року": "year · from рік, genitive (минулого року = last year)",
+  "різдво": "Christmas",
+  "салат": "salad",
+  "святковали": "wrong spelling; say святкували",
+  "святкував": "celebrated · from святкува́ти, past, he / I (a man)",
+  "святкувала": "celebrated · from святкува́ти, past, she (here wrong: ми needs святкували)",
+  "святкували": "celebrated · from святкува́ти, past, we / they",
+  "святкувати": "to celebrate",
+  "сусіда": "neighbor · from сусі́д, accusative (animate: -а)",
+  "ся": "the reflexive ending -ся",
+  "таксі": "taxi (never changes)",
+  "у": "in, at (= в)",
+  "уперше": "for the first time",
+  "ходили": "went (and came back) · from ходи́ти, past, we / they",
+  "ходити": "to go (on foot, habit or round trip)",
+  "церква": "church (here wrong: after до use the genitive церкви)",
+  "церкви": "church · from це́рква, genitive (до церкви = to the church)",
+  "церкву": "church · from це́рква, accusative (в церкву = to church; here wrong after до)",
+  "церкві": "church · from це́рква, locative (в церкві = in church; here wrong after до)",
+  "четвер": "Thursday (у четвер = on Thursday)",
+  "я": "I",
+  "як": "how",
+  "і": "and",
+  "ісус": "Jesus",
+  "іти": "to go (on foot, one trip)",
+  "ішли": "were going · from іти́, past, we / they",
+  "ішов": "was going · from іти́, past, he",
+  "їв": "ate · from ї́сти, past, he (drop -сти, add -в)",
+  "їдемо": "are going (by transport) · from ї́хати, present, we",
+  "їдили": "wrong: not a word; say ми їли",
+  "їздили": "went (by transport, round trip) · from ї́здити, past, we / they",
+  "їздимо": "go (by transport, habit) · from ї́здити, present, we (here wrong: one trip = їдемо)",
+  "їздити": "to go by transport (habit, round trip)",
+  "їла": "ate · from ї́сти, past, she",
+  "їли": "ate · from ї́сти, past, we / they",
+  "їсли": "wrong: say ми їли",
+  "їсти": "to eat",
+  "їхали": "were going (by transport) · from ї́хати, past, we / they",
+  "їхати": "to go by transport (one trip)",
+  "їхаємо": "wrong: ї́хати goes ї́ду, ї́деш… we їдемо"
+ }
+}

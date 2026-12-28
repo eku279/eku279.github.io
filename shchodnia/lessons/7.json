@@ -1,0 +1,226 @@
+{
+ "day": 7,
+ "date": "2026-12-11",
+ "slot": "morning",
+ "title": "Catch-up at Privoz: buying fish and inviting a friend",
+ "grammar": {
+  "title": "Catch-up: the accusative in review (Куди? and what or whom?)",
+  "intro": "No new grammar today: this lesson reviews the accusative from lessons 4, 5 and 6, so you can catch up. The accusative answers Що? / Кого? (what or whom: the object) and Куди? (where to: в/у or на + accusative). Feminine nouns change: -а → -у, -я → -ю (рибу, картоплю). Masculine things and neuter nouns do not change (хліб, богослужіння). Masculine people add -а or -я (брата, Андрія). For a place (Де?) you still use the locative: в аптеці, на ринку.",
+  "table": [
+   [
+    "риба (що?)",
+    "рибу",
+    "feminine: -а → -у"
+   ],
+   [
+    "картопля (що?)",
+    "картоплю",
+    "feminine: -я → -ю"
+   ],
+   [
+    "хліб (що?)",
+    "хліб",
+    "masculine thing: no change"
+   ],
+   [
+    "богослужіння (Куди? на)",
+    "на богослужіння",
+    "neuter: no change"
+   ],
+   [
+    "брат (кого?)",
+    "брата",
+    "masculine person: + а"
+   ],
+   [
+    "Андрій (кого?)",
+    "Андрія",
+    "masculine person in -й: й → я"
+   ],
+   [
+    "ви (кого?)",
+    "вас",
+    "pronoun: ви → вас"
+   ],
+   [
+    "аптека (Куди?)",
+    "в аптеку",
+    "accusative -у; but Де? в аптеці (к → ц)"
+   ],
+   [
+    "ринок (Де?)",
+    "на ринку",
+    "locative: о drops, + у (like у ліхтарику)"
+   ]
+  ],
+  "tips": [
+   "Ask the question first: Що? or Кого? (the object) and Куди? take the accusative; Де? takes the locative.",
+   "Adjectives and possessives follow the noun: свіжа риба → свіжу рибу; ваш брат → вашого брата.",
+   "Many masculine nouns in -ок and -ик take -у in the locative: на ринку, у ліхтарику."
+  ],
+  "drill": [
+   {
+    "q": "Я шукаю свіжу ___. (риба)",
+    "opts": [
+     "риба",
+     "рибу",
+     "рибі",
+     "рыбу"
+    ],
+    "a": "рибу",
+    "en": "I'm looking for fresh fish."
+   },
+   {
+    "q": "Дайте, будь ласка, ___. (картопля)",
+    "opts": [
+     "картоплю",
+     "картопля",
+     "картоплі",
+     "картошку"
+    ],
+    "a": "картоплю",
+    "en": "Give me potatoes, please."
+   },
+   {
+    "q": "Я часто бачу ___ тут. (ви)",
+    "opts": [
+     "ви",
+     "вам",
+     "вас",
+     "вами"
+    ],
+    "a": "вас",
+    "en": "I often see you here."
+   },
+   {
+    "q": "Я запрошую ___ в церкву. (брат)",
+    "opts": [
+     "брат",
+     "брату",
+     "браті",
+     "брата"
+    ],
+    "a": "брата",
+    "en": "I'm inviting my brother to church."
+   },
+   {
+    "q": "В аптеці він бачить ___. (Андрій)",
+    "opts": [
+     "Андрій",
+     "Андрія",
+     "Андрію",
+     "Андрея"
+    ],
+    "a": "Андрія",
+    "en": "At the pharmacy he sees Andriy."
+   },
+   {
+    "q": "Увечері я йду в ___. (церква)",
+    "opts": [
+     "церкву",
+     "церкві",
+     "церква",
+     "церковь"
+    ],
+    "a": "церкву",
+    "en": "In the evening I'm going to church."
+   },
+   {
+    "q": "Ліки є в ___. (аптека)",
+    "opts": [
+     "аптекі",
+     "аптеку",
+     "аптеці",
+     "аптеке"
+    ],
+    "a": "аптеці",
+    "en": "There is medicine at the pharmacy."
+   },
+   {
+    "q": "Тамара працює на ___. (ринок)",
+    "opts": [
+     "ринок",
+     "ринку",
+     "ринкі",
+     "рынке"
+    ],
+    "a": "ринку",
+    "en": "Tamara works at the market."
+   }
+  ]
+ },
+ "gloss": {
+  "а": "and, but; also the ending -а in the grammar notes",
+  "андрея": "not Ukrainian (a Russian form) · the correct accusative is Андрія",
+  "андрій": "Andriy (a man's name) · А́ндрій, nominative; wrong after бачить: say Андрія",
+  "андрію": "to Andriy; also 'Andriy!' when calling him · from А́ндрій, dative/vocative; wrong after бачить: say Андрія",
+  "андрія": "Andriy · from А́ндрій, accusative (object, й → я)",
+  "аптека": "pharmacy · noun апте́ка",
+  "аптеке": "not Ukrainian (a Russian form) · the correct locative is в аптеці",
+  "аптеку": "to the pharmacy · from апте́ка, accusative (Куди?); wrong after є в: say в аптеці",
+  "аптекі": "wrong ending: к must change to ц before -і · the correct locative is в аптеці",
+  "аптеці": "at the pharmacy · from апте́ка, locative (Де?), к → ц",
+  "бачить": "(he/she) sees · from ба́чити",
+  "бачу": "I see · from ба́чити",
+  "богослужіння": "church service · богослужі́ння (neuter: same form in the accusative)",
+  "брат": "brother · брат, nominative; wrong after запрошую: say брата",
+  "брата": "brother · from брат, accusative (a masculine person adds -а)",
+  "брату": "to the brother · from брат, dative; wrong here: say брата",
+  "браті": "(on/in) the brother · from брат, locative; wrong here: say брата",
+  "будь": "be · from бу́ти, imperative; будь ласка = please",
+  "в": "in, at (Де?); into, to (Куди?)",
+  "вам": "to you · from ви, dative; wrong after бачу: say вас",
+  "вами": "(with) you · from ви, instrumental; wrong after бачу: say вас",
+  "вас": "you · from ви, accusative (object)",
+  "ваш": "your · ваш (masculine)",
+  "вашого": "your · from ваш, accusative masculine animate (вашого брата)",
+  "ви": "you (polite or plural) · nominative; wrong after бачу: say вас",
+  "він": "he",
+  "дайте": "give (please) · from да́ти, polite imperative",
+  "де": "where (at what place)",
+  "запрошую": "I invite · from запро́шувати",
+  "ик": "the ending -ик (as in ліхтарик)",
+  "й": "the letter й (in Андрій)",
+  "йду": "I am going · from іти́ / йти",
+  "к": "the letter к",
+  "картоплю": "potatoes · from карто́пля, accusative (-я → -ю)",
+  "картопля": "potatoes · карто́пля, nominative; wrong after дайте: say картоплю",
+  "картоплі": "(of/in) potatoes · from карто́пля, genitive or locative; wrong here: say картоплю",
+  "картошку": "not Ukrainian (Russian / surzhyk) · the Ukrainian word is картоплю",
+  "кого": "whom · from хто, accusative",
+  "куди": "where to · куди́",
+  "ласка": "kindness · бу́дь ла́ска = please",
+  "ліки": "medicine · лі́ки",
+  "ліхтарику": "in the flashlight · from ліхта́рик, locative (-ик → -у)",
+  "на": "on, at (Де?); to (Куди?)",
+  "о": "oh; also the letter о (it drops in ринок → ринку)",
+  "ок": "the ending -ок (as in ринок)",
+  "працює": "(he/she) works · from працюва́ти",
+  "риба": "fish · ри́ба, nominative; wrong after шукаю: say рибу",
+  "рибу": "fish · from ри́ба, accusative (-а → -у)",
+  "рибі": "(on/in) the fish · from ри́ба, locative or dative; wrong here: say рибу",
+  "ринку": "at the market · from ри́нок, locative (о drops, + у)",
+  "ринкі": "wrong ending: ринок takes -у · the correct locative is на ринку",
+  "ринок": "market · ри́нок, nominative; wrong after працює на: say на ринку",
+  "рыбу": "not Ukrainian (Russian spelling with ы) · the correct form is рибу",
+  "рынке": "not Ukrainian (a Russian form) · the correct locative is на ринку",
+  "свіжа": "fresh · from сві́жий, feminine",
+  "свіжу": "fresh · from сві́жий, accusative feminine",
+  "тамара": "Tamara (a woman's name) · Тама́ра",
+  "тут": "here",
+  "у": "in, at (Де?); into, to (Куди?); also the ending -у",
+  "увечері": "in the evening · уве́чері",
+  "хліб": "bread · хліб (masculine thing: same in the accusative)",
+  "ц": "the letter ц (к → ц before -і)",
+  "церква": "church · це́рква, nominative; wrong after йду в: say церкву",
+  "церкву": "to church · from це́рква, accusative (Куди?)",
+  "церкві": "in church · from це́рква, locative (Де?); wrong after йду в: say церкву",
+  "церковь": "not Ukrainian (a Russian word) · the Ukrainian is церква, accusative церкву",
+  "часто": "often · ча́сто",
+  "шукаю": "I look for · from шука́ти",
+  "що": "what",
+  "ю": "the letter ю (ending -ю, as in картоплю)",
+  "я": "I; also the letter я (ending -я)",
+  "є": "there is, there are"
+ }
+}

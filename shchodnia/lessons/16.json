@@ -1,0 +1,226 @@
+{
+ "day": 16,
+ "date": "2026-12-14",
+ "slot": "morning",
+ "title": "Catch-up review: teaching English at church (no board, no textbook)",
+ "grammar": {
+  "title": "Catch-up review: the genitive (-у or -а, quantities) with Де? and Куди?",
+  "intro": "This is a light catch-up lesson (lessons 11-15 are not done yet): no new grammar and only 4 new words. We review the genitive from lessons 10-12. Use the genitive after немає, без, до, після, з, біля and quantity words like трохи: немає дошки, трохи кави, до уроку. Masculine things take -у or -а: substances and many events take -у (цукру, чаю, уроку), countable objects and people take -а or -я (підручника, лікаря). The same noun changes with the question: Де? на уроці (locative), Куди? на урок (accusative), Коли? до уроку, після уроку (genitive).",
+  "table": [
+   [
+    "урок",
+    "до уроку",
+    "genitive: masculine -у (before the lesson)"
+   ],
+   [
+    "урок",
+    "на уроці",
+    "Де? locative: к → ц, ending -і"
+   ],
+   [
+    "урок",
+    "на урок",
+    "Куди? accusative: a thing does not change"
+   ],
+   [
+    "цукор",
+    "без цукру",
+    "genitive -у, and the о drops: цукор → цукру"
+   ],
+   [
+    "кава",
+    "трохи кави",
+    "genitive after трохи: -а → -и"
+   ],
+   [
+    "підручник",
+    "немає підручника",
+    "genitive of a countable thing: -а"
+   ],
+   [
+    "дошка",
+    "немає дошки",
+    "genitive: -а → -и, к stays"
+   ],
+   [
+    "дошка",
+    "на дошці",
+    "Де? locative: к → ц, ending -і"
+   ],
+   [
+    "лікар",
+    "до лікаря",
+    "genitive of a person: -я"
+   ]
+  ],
+  "tips": [
+   "-у or -а? Learn it with the word, but a good guide: substances and events take -у (цукру, чаю, уроку), countable things and people take -а/-я (підручника, лікаря, брата).",
+   "к → ц happens only in the locative: на дошці, в аптеці. In the genitive the к stays: немає дошки, біля аптеки.",
+   "до + genitive means 'to' a person or place, or 'before' a time: до лікаря, до уроку. після + genitive means 'after': після уроку."
+  ],
+  "drill": [
+   {
+    "q": "У мене немає ___. (підручник)",
+    "opts": [
+     "підручник",
+     "підручника",
+     "підручнику",
+     "учебника"
+    ],
+    "a": "підручника",
+    "en": "I don't have a textbook. (genitive after немає: -а)"
+   },
+   {
+    "q": "Кава без ___, будь ласка. (цукор)",
+    "opts": [
+     "цукор",
+     "цукора",
+     "цукру",
+     "сахару"
+    ],
+    "a": "цукру",
+    "en": "Coffee without sugar, please. (genitive -у, о drops)"
+   },
+   {
+    "q": "Хочеш трохи ___? (кава)",
+    "opts": [
+     "кави",
+     "каву",
+     "каві",
+     "кофе"
+    ],
+    "a": "кави",
+    "en": "Do you want a little coffee? (genitive after трохи)"
+   },
+   {
+    "q": "Мей іде до ___. (лікар)",
+    "opts": [
+     "лікаря",
+     "лікарю",
+     "лікара",
+     "лікар"
+    ],
+    "a": "лікаря",
+    "en": "Mei is going to the doctor. (до + genitive of a person)"
+   },
+   {
+    "q": "Слово на ___. (дошка)",
+    "opts": [
+     "дошкі",
+     "дошці",
+     "дошку",
+     "доске"
+    ],
+    "a": "дошці",
+    "en": "The word is on the board. (Де? locative, к → ц)"
+   },
+   {
+    "q": "Едісон запрошує ___ на урок. (Олена)",
+    "opts": [
+     "Олена",
+     "Олени",
+     "Олену",
+     "Олені"
+    ],
+    "a": "Олену",
+    "en": "Edison invites Olena to the lesson. (accusative of a person: -а → -у)"
+   },
+   {
+    "q": "У неї немає ___. (температура)",
+    "opts": [
+     "температура",
+     "температуру",
+     "температурі",
+     "температури"
+    ],
+    "a": "температури",
+    "en": "She doesn't have a temperature. (genitive after немає: -а → -и)"
+   },
+   {
+    "q": "Після ___ ми п'ємо чай. (урок)",
+    "opts": [
+     "урока",
+     "уроці",
+     "урок",
+     "уроку"
+    ],
+    "a": "уроку",
+    "en": "After the lesson we drink tea. (після + genitive: -у)"
+   }
+  ]
+ },
+ "gloss": {
+  "а": "and, but (contrast)",
+  "аптеки": "of the pharmacy · from апте́ка, genitive (біля аптеки: к stays)",
+  "аптеці": "in the pharmacy · from апте́ка, locative (к → ц)",
+  "без": "without (+ genitive)",
+  "брата": "brother · from брат, genitive/accusative (-а)",
+  "будь": "be · from бу́ти, imperative (будь ласка = please)",
+  "біля": "near, by (+ genitive)",
+  "в": "in, to (в before or after a vowel)",
+  "де": "where? (location)",
+  "до": "to; before (+ genitive)",
+  "доске": "not Ukrainian (a Russian form) · the correct locative is на дошці",
+  "дошка": "board · from до́шка, nominative (dictionary form)",
+  "дошки": "of the board · from до́шка, genitive (немає дошки: к stays)",
+  "дошку": "board · from до́шка, accusative (wrong here: Де? needs на дошці)",
+  "дошкі": "wrong form · the locative of до́шка is на дошці (к → ц)",
+  "дошці": "on the board · from до́шка, locative (к → ц)",
+  "едісон": "Edison (name), nominative",
+  "з": "from, out of (+ genitive)",
+  "запрошує": "invites · from запро́шувати, he/she invites",
+  "и": "the ending -и (genitive of -а nouns: кава → кави)",
+  "к": "the letter к (к → ц in the locative: дошка → на дошці)",
+  "кава": "coffee · from ка́ва, nominative (dictionary form)",
+  "кави": "of coffee · from ка́ва, genitive (трохи кави)",
+  "каву": "coffee · from ка́ва, accusative (wrong after трохи: needs кави)",
+  "каві": "coffee · from ка́ва, locative/dative (wrong here: трохи needs кави)",
+  "коли": "when?",
+  "кофе": "not Ukrainian (a Russian word) · the Ukrainian is кава, here трохи кави",
+  "куди": "where to?",
+  "ласка": "kindness · from ла́ска (будь ласка = please)",
+  "лікар": "doctor · from лі́кар, nominative (wrong after до: needs лікаря)",
+  "лікара": "wrong form · the genitive of лі́кар is лікаря",
+  "лікарю": "doctor · from лі́кар, dative or vocative (wrong after до: needs лікаря)",
+  "лікаря": "(to) the doctor · from лі́кар, genitive (до лікаря)",
+  "мей": "Mei (name; does not change)",
+  "мене": "me · from я, genitive (у мене = I have)",
+  "ми": "we",
+  "на": "on, at; to (+ locative for Де?, + accusative for Куди?)",
+  "немає": "there is no (+ genitive)",
+  "неї": "her · from вона, genitive (у неї = she has)",
+  "о": "the letter о (it drops in цукор → цукру)",
+  "олена": "Olena (name), nominative",
+  "олени": "Olena · genitive (wrong here: the object needs Олену)",
+  "олену": "Olena · accusative (-а → -у)",
+  "олені": "Olena · dative/locative (wrong here: the object needs Олену)",
+  "п'ємо": "we drink · from пи́ти",
+  "підручник": "textbook · from підру́чник, nominative / accusative",
+  "підручника": "of the textbook · from підру́чник, genitive (-а)",
+  "підручнику": "textbook · from підру́чник, dative/locative (wrong after немає: needs підручника)",
+  "після": "after (+ genitive)",
+  "сахару": "not Ukrainian (a Russian word) · the Ukrainian is цукор, here без цукру",
+  "слово": "word · from сло́во, nominative",
+  "температура": "temperature · from температу́ра, nominative (wrong after немає)",
+  "температури": "of temperature · from температу́ра, genitive (немає температури)",
+  "температуру": "temperature · from температу́ра, accusative (wrong after немає)",
+  "температурі": "temperature · from температу́ра, locative/dative (wrong after немає)",
+  "трохи": "a little (+ genitive)",
+  "у": "in; at (у мене = I have)",
+  "урок": "lesson · from уро́к, nominative / accusative (на урок = to the lesson)",
+  "урока": "wrong form · the genitive of уро́к is уроку",
+  "уроку": "of the lesson · from уро́к, genitive (до уроку, після уроку)",
+  "уроці": "at the lesson · from уро́к, locative (к → ц: на уроці)",
+  "учебника": "not Ukrainian (a Russian word) · the Ukrainian is немає підручника",
+  "хочеш": "you want · from хоті́ти",
+  "ц": "the letter ц (к → ц in the locative: на дошці)",
+  "цукор": "sugar · from цу́кор, nominative (wrong after без)",
+  "цукора": "wrong form · the genitive of цу́кор is цукру",
+  "цукру": "of sugar · from цу́кор, genitive (-у, о drops)",
+  "чай": "tea · from чай, accusative (same as nominative)",
+  "чаю": "of tea · from чай, genitive (-ю)",
+  "я": "I",
+  "і": "and; also, too (і його = him too)",
+  "іде": "goes (on foot) · from іти́, he/she goes"
+ }
+}

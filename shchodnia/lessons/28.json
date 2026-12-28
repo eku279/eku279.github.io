@@ -1,0 +1,275 @@
+{
+ "day": 28,
+ "date": "2026-12-26",
+ "slot": "morning",
+ "title": "Таксі до ресторану: meeting the students, and choosing the right verb",
+ "grammar": {
+  "title": "Verb aspect 3/3: choosing the right verb (вибирали / вибрали, замовляв / замовив, приїжджало / приїхало)",
+  "intro": "This is the last lesson on verb pairs, so now you practice choosing. Ask two questions about the sentence. Does it say how long or how often (довго, часто, завжди)? Use the process verb: Ми довго вибирали. Does it show one finished result (уже, нарешті, now it is done)? Use the result verb: Ми вибрали! Verbs of motion have pairs like this too: приходити / прийти, приїжджати / приїхати. In the table, the first word is the process or habit and the second is the result.",
+  "table": [
+   [
+    "приходити · to come (on foot)",
+    "прийти",
+    "Лі часто приходила пізно. Сьогодні вона прийшла вчасно."
+   ],
+   [
+    "приїжджати · to come (by transport)",
+    "приїхати",
+    "Автобус часто приїжджав пізно. Таксі приїхало вчасно."
+   ],
+   [
+    "виходити · to go out",
+    "вийти",
+    "Андрій завжди виходив вчасно. Сьогодні він вийшов пізно."
+   ],
+   [
+    "їхати · to be on the way (by transport; the habit is їздити)",
+    "поїхати",
+    "Ми їхали довго. Студенти вже поїхали додому."
+   ],
+   [
+    "зустрічати · to meet",
+    "зустріти",
+    "Я часто зустрічав друзів тут. Учора я зустрів Мей."
+   ],
+   [
+    "вибирати · to choose",
+    "вибрати",
+    "Ми довго вибирали ресторан. Нарешті ми вибрали!"
+   ],
+   [
+    "замовляти · to order",
+    "замовити",
+    "Я часто замовляв таксі. Сьогодні я замовив велику машину."
+   ],
+   [
+    "забувати · to forget",
+    "забути",
+    "Андрій часто забував ключ. Сьогодні він забув телефон."
+   ],
+   [
+    "обідати · to have lunch",
+    "пообідати",
+    "Ми довго обідали. Ми пообідали і поїхали додому."
+   ]
+  ],
+  "tips": [
+   "A length of time also needs the process verb: Ми їхали двадцять хвилин. Ми чекали довго.",
+   "Three verbs, three moments of one trip: ми поїхали = we set off, ми їхали = we were on the way, ми приїхали = we arrived.",
+   "The ending still depends on who did it. Таксі is neuter, so it takes -ло: таксі приїхало. Машина is feminine: машина приїхала."
+  ],
+  "drill": [
+   {
+    "q": "Спочатку ми довго ___ ресторан, а потім поїхали. (вибирати / вибрати)",
+    "opts": [
+     "вибрали",
+     "вибирав",
+     "вибирали",
+     "вибирати"
+    ],
+    "a": "вибирали",
+    "en": "First we spent a long time choosing a restaurant, and then we set off. (довго = process, ми: вибирали)"
+   },
+   {
+    "q": "Едісон уже ___ таксі. Можна виходити! (замовляти / замовити)",
+    "opts": [
+     "замовив",
+     "замовляв",
+     "замовила",
+     "замовил"
+    ],
+    "a": "замовив",
+    "en": "Edison has already ordered a taxi. We can go out! (уже + result, a man: замовив; -л is a Russian ending)"
+   },
+   {
+    "q": "Минулого року Лі часто ___ пізно. (приходити / прийти)",
+    "opts": [
+     "прийшла",
+     "приходила",
+     "приходив",
+     "приходити"
+    ],
+    "a": "приходила",
+    "en": "Last year Li often came late. (часто = a habit, a woman: приходила)"
+   },
+   {
+    "q": "Я чую машину. Мабуть, таксі вже ___! (приїжджати / приїхати)",
+    "opts": [
+     "приїжджало",
+     "приїхав",
+     "приїхала",
+     "приїхало"
+    ],
+    "a": "приїхало",
+    "en": "I hear a car. The taxi has probably arrived! (вже + result; таксі is neuter: приїхало)"
+   },
+   {
+    "q": "Студенти ___ всю рибу. Більше немає! (їсти / з'їсти)",
+    "opts": [
+     "їли",
+     "з'їли",
+     "з'їв",
+     "їдили"
+    ],
+    "a": "з'їли",
+    "en": "The students ate all the fish. There is no more! (all gone = result, many people: з'їли)"
+   },
+   {
+    "q": "Ми часто ___ в центр на таксі. (їхати / їздити)",
+    "opts": [
+     "їдемо",
+     "їздять",
+     "їздимо",
+     "їздим"
+    ],
+    "a": "їздимо",
+    "en": "We often go to the center by taxi. (a habit, by transport, ми: їздимо; їздим is not the standard form)"
+   },
+   {
+    "q": "Я чекаю студентів біля ___. (гуртожиток)",
+    "opts": [
+     "гуртожитку",
+     "гуртожиток",
+     "гуртожитком",
+     "гуртожиті"
+    ],
+    "a": "гуртожитку",
+    "en": "I am waiting for the students near the dorm. (біля + genitive: гуртожитку; the last о drops out)"
+   },
+   {
+    "q": "Учора я зустрів ___ біля церкви. (Андрій)",
+    "opts": [
+     "Андрій",
+     "Андрію",
+     "Андрієм",
+     "Андрія"
+    ],
+    "a": "Андрія",
+    "en": "Yesterday I met Andriy near the church. (Кого? accusative: Андрій → Андрія)"
+   }
+  ]
+ },
+ "gloss": {
+  "а": "and, but",
+  "автобус": "bus · авто́бус",
+  "андрій": "Andriy (a man's name)",
+  "андрію": "to Andriy · from Андрі́й, dative (also used to call him); wrong here: after зустрів say Андрія",
+  "андрія": "Andriy · from Андрі́й, accusative (a person: Кого?)",
+  "андрієм": "with Andriy · from Андрі́й, instrumental; wrong here: after зустрів say Андрія",
+  "більше": "more (більше немає = there is no more)",
+  "біля": "near, by (+ genitive)",
+  "в": "in, at (+ locative); to, into, on (+ accusative: в центр, в четвер)",
+  "велику": "big · from вели́кий, accusative feminine (with машину)",
+  "вже": "already (= уже, after a vowel)",
+  "вибирав": "was choosing · from вибира́ти, past, he / I (a man); with ми say вибирали",
+  "вибирали": "were choosing, used to choose · from вибира́ти, past, we / they; process or habit",
+  "вибирати": "to choose (process or habit; its pair is вибрати)",
+  "вибрали": "chose · from ви́брати, past, we / they; result",
+  "вибрати": "to choose (one finished choice; its pair is вибирати)",
+  "вийти": "to go out, to come out (one finished action; its pair is виходити)",
+  "вийшов": "went out, came out · from ви́йти, past, he / I (a man); result",
+  "виходив": "used to go out, was going out · from вихо́дити, past, he / I (a man); process or habit",
+  "виходити": "to go out (process or habit; its pair is вийти)",
+  "вона": "she",
+  "всю": "all, the whole · from весь, accusative feminine (всю рибу = all the fish)",
+  "вчасно": "on time",
+  "він": "he",
+  "гуртожитком": "dormitory · from гурто́житок, instrumental; wrong here: after біля say гуртожитку",
+  "гуртожитку": "dormitory · from гурто́житок, genitive (біля, до, з гуртожитку)",
+  "гуртожиток": "dormitory, dorm (біля гуртожитку = near the dorm)",
+  "гуртожиті": "wrong: there is no such form; say гуртожитку",
+  "двадцять": "twenty",
+  "до": "to, as far as (+ genitive)",
+  "довго": "for a long time (a clue for the process verb)",
+  "додому": "home, to home (Куди?)",
+  "друзів": "friends · from дру́зі, accusative plural (Кого?)",
+  "едісон": "Edison",
+  "з'їв": "ate (it all) · from з'ї́сти, past, he / I (a man); for many people say з'їли",
+  "з'їли": "ate (it all) · from з'ї́сти, past, we / they; result",
+  "з'їсти": "to eat up (one finished result; its pair is їсти)",
+  "забув": "forgot · from забу́ти, past, he / I (a man); result",
+  "забував": "used to forget · from забува́ти, past, he / I (a man); habit",
+  "забувати": "to forget (often, a habit; its pair is забути)",
+  "забути": "to forget (once, a result; its pair is забувати)",
+  "завжди": "always (a clue for the habit verb)",
+  "замовив": "ordered · from замо́вити, past, he / I (a man); result",
+  "замовил": "wrong: -л is a Russian ending; say замовив",
+  "замовила": "ordered · from замо́вити, past, she (for a man say замовив)",
+  "замовити": "to order (one finished order; its pair is замовляти)",
+  "замовляв": "was ordering, used to order · from замовля́ти, past, he / I (a man); process or habit",
+  "замовляти": "to order (process or habit; its pair is замовити)",
+  "зустрів": "met · from зустрі́ти, past, he / I (a man); result",
+  "зустріти": "to meet (one finished meeting; its pair is зустрічати)",
+  "зустрічав": "used to meet, was meeting · from зустріча́ти, past, he / I (a man); process or habit",
+  "зустрічати": "to meet (process or habit; its pair is зустріти)",
+  "ключ": "key",
+  "кого": "whom · from хто, accusative (the question for a person)",
+  "л": "the letter л (-л is a Russian past ending; Ukrainian uses -в)",
+  "ло": "the past ending -ло (for neuter words: таксі приїхало)",
+  "лі": "Li (a Chinese student's name)",
+  "мабуть": "probably, maybe",
+  "машина": "car; machine",
+  "машину": "car · from маши́на, accusative",
+  "мей": "Mei (a Chinese student's name)",
+  "ми": "we",
+  "минулого": "last · from мину́лий, genitive (минулого року = last year)",
+  "можна": "may I, one can (можна виходити = we can go out)",
+  "на": "by, on (на таксі = by taxi)",
+  "нарешті": "finally, at last (a clue for the result verb)",
+  "немає": "there is no, there isn't (більше немає = there is no more)",
+  "о": "the vowel о (it drops out: гуртожиток → гуртожитку)",
+  "обідали": "were having lunch, had lunch · from обі́дати, past, we / they; process",
+  "обідати": "to have lunch (process or habit; its pair is пообідати)",
+  "пообідали": "had lunch, finished lunch · from пообі́дати, past, we / they; result",
+  "пообідати": "to have lunch (finished; its pair is обідати)",
+  "потім": "then, afterwards",
+  "поїхали": "set off, left (by transport) · from пої́хати, past, we / they; result",
+  "поїхати": "to set off, to leave by transport (result; its pair is їхати)",
+  "прийти": "to come, to arrive on foot (result; its pair is приходити)",
+  "прийшла": "came · from прийти́, past, she; result",
+  "приходив": "used to come · from прихо́дити, past, he / I (a man); for a woman say приходила",
+  "приходила": "used to come, was coming · from прихо́дити, past, she; process or habit",
+  "приходити": "to come on foot (process or habit; its pair is прийти)",
+  "приїжджав": "used to come (by transport) · from приїжджа́ти, past, he / it (автобус); process or habit",
+  "приїжджало": "used to come (by transport) · from приїжджа́ти, past, it (таксі); process or habit",
+  "приїжджати": "to come by transport (process or habit; its pair is приїхати)",
+  "приїхав": "arrived (by transport) · from приї́хати, past, he / I (a man); with таксі say приїхало",
+  "приїхала": "arrived (by transport) · from приї́хати, past, she / it (машина); with таксі say приїхало",
+  "приїхали": "arrived (by transport) · from приї́хати, past, we / they; result",
+  "приїхало": "arrived (by transport) · from приї́хати, past, it (таксі); result",
+  "приїхати": "to come, to arrive by transport (result; its pair is приїжджати)",
+  "пізно": "late",
+  "ресторан": "restaurant · рестора́н, nominative = accusative",
+  "ресторану": "restaurant · from рестора́н, genitive (до ресторану = to the restaurant)",
+  "рибу": "fish · from ри́ба, accusative",
+  "року": "year · from рік, genitive (минулого року = last year)",
+  "спочатку": "first, at first",
+  "студенти": "students · from студе́нт, nominative plural",
+  "студентів": "students · from студе́нт, accusative plural (Кого?)",
+  "сьогодні": "today",
+  "таксі": "taxi (neuter; it never changes its form)",
+  "телефон": "phone",
+  "тут": "here",
+  "уже": "already (a clue for the result verb)",
+  "учора": "yesterday",
+  "хвилин": "minutes · from хвили́на, genitive plural (двадцять хвилин = twenty minutes)",
+  "центр": "center, downtown (в центр = to the center)",
+  "церкви": "church · from це́рква, genitive (біля церкви = near the church)",
+  "часто": "often (a clue for the habit verb)",
+  "чекали": "were waiting, waited · from чека́ти, past, we / they; process",
+  "чекаю": "am waiting for · from чека́ти, present, I",
+  "чую": "hear · from чу́ти, present, I",
+  "я": "I",
+  "і": "and",
+  "їдемо": "are going (by transport, now) · from ї́хати, present, we; for a habit say їздимо",
+  "їдили": "wrong: there is no such form; say їли or з'їли",
+  "їздим": "not the standard form; say їздимо",
+  "їздимо": "go (by transport, often) · from ї́здити, present, we",
+  "їздити": "to go by transport (often, a habit)",
+  "їздять": "go (by transport, often) · from ї́здити, present, they (with ми say їздимо)",
+  "їли": "were eating, ate · from ї́сти, past, we / they; process",
+  "їсти": "to eat (process or habit; its pair is з'їсти)",
+  "їхали": "were going, were on the way (by transport) · from ї́хати, past, we / they; process",
+  "їхати": "to go by transport (one trip, on the way)"
+ }
+}

@@ -1,0 +1,229 @@
+{
+ "day": 11,
+ "date": "2026-12-12",
+ "slot": "afternoon",
+ "title": "Guests are coming: a little sugar, a cup of tea",
+ "grammar": {
+  "title": "A cup of tea, a little sugar: the genitive, part 2 (-у/-ю and quantities)",
+  "intro": "This morning you met the genitive after у мене є / немає, без, до and від. Now the second facet: masculine nouns. In the genitive they end in -а/-я OR in -у/-ю. People and countable things take -а/-я: брата, лікаря, лимона. Substances, materials and ideas usually take -у/-ю: чаю, цукру, меду, сиру, часу. Хліб is a common exception: хліба. And words of quantity always take the genitive: багато (a lot), мало (not much), трохи (a little), скільки (how much), and containers like чашка (cup), склянка (glass), ложка (spoon), шматок (piece). Note цукор → цукру: the о drops out.",
+  "table": [
+   [
+    "чай",
+    "чашка чаю",
+    "masc substance: -й → -ю"
+   ],
+   [
+    "цукор",
+    "трохи цукру",
+    "masc substance: -у, and the о drops out"
+   ],
+   [
+    "мед",
+    "ложка меду",
+    "masc substance: -у"
+   ],
+   [
+    "сир",
+    "шматок сиру",
+    "masc substance: -у"
+   ],
+   [
+    "час",
+    "немає часу",
+    "masc idea: -у"
+   ],
+   [
+    "хліб",
+    "без хліба",
+    "masc, but -а (a common exception)"
+   ],
+   [
+    "лікар",
+    "до лікаря",
+    "masc person: -я (review from this morning)"
+   ],
+   [
+    "кава",
+    "чашка кави",
+    "fem -а → -и (review: not каві, that is locative)"
+   ],
+   [
+    "вода",
+    "склянка води",
+    "fem -а → -и after a container word"
+   ]
+  ],
+  "tips": [
+   "Quantity words take the genitive: багато чаю, мало часу, трохи цукру, скільки кави? Never трохи цукор or багато чай.",
+   "-а or -у? People and countable things: -а/-я (брата, лікаря, лимона). Things you can't count, like substances and ideas: -у/-ю (чаю, цукру, меду, часу). A dictionary always lists the genitive form, so check there when unsure.",
+   "Russian says чая and сахара; Ukrainian says чаю and цукру. And remember this morning: кава → кави (genitive), not каві (locative)."
+  ],
+  "drill": [
+   {
+    "q": "Можна трохи ___? (цукор)",
+    "opts": [
+     "цукор",
+     "цукру",
+     "сахару",
+     "цукора"
+    ],
+    "a": "цукру",
+    "en": "May I have a little sugar?"
+   },
+   {
+    "q": "Я п'ю чашку ___. (чай)",
+    "opts": [
+     "чай",
+     "чая",
+     "чаю",
+     "чаї"
+    ],
+    "a": "чаю",
+    "en": "I'm drinking a cup of tea."
+   },
+   {
+    "q": "На жаль, у мене немає ___. (час)",
+    "opts": [
+     "часу",
+     "часа",
+     "час",
+     "времени"
+    ],
+    "a": "часу",
+    "en": "Unfortunately, I don't have time."
+   },
+   {
+    "q": "Візьміть шматок ___. (сир)",
+    "opts": [
+     "сира",
+     "сир",
+     "сиром",
+     "сиру"
+    ],
+    "a": "сиру",
+    "en": "Take a piece of cheese."
+   },
+   {
+    "q": "Ложка ___, і горло не болить. (мед)",
+    "opts": [
+     "меду",
+     "мед",
+     "меда",
+     "медом"
+    ],
+    "a": "меду",
+    "en": "A spoon of honey, and your throat doesn't hurt."
+   },
+   {
+    "q": "У нас немає ___. (хліб)",
+    "opts": [
+     "хлібу",
+     "хліба",
+     "хліб",
+     "хлеба"
+    ],
+    "a": "хліба",
+    "en": "We don't have any bread."
+   },
+   {
+    "q": "Склянку води і чашку ___, будь ласка. (кава)",
+    "opts": [
+     "каву",
+     "каві",
+     "кави",
+     "кофе"
+    ],
+    "a": "кави",
+    "en": "A glass of water and a cup of coffee, please."
+   },
+   {
+    "q": "Андрій іде до ___. (лікар)",
+    "opts": [
+     "лікарю",
+     "лікар",
+     "врача",
+     "лікаря"
+    ],
+    "a": "лікаря",
+    "en": "Andriy is going to the doctor."
+   }
+  ]
+ },
+ "gloss": {
+  "а": "and, but · also the ending -а",
+  "андрій": "Andriy (a man's name) · Андрі́й",
+  "багато": "a lot (of), many · бага́то, takes the genitive",
+  "без": "without · takes the genitive",
+  "болить": "hurts · from болі́ти, it",
+  "брата": "(of the) brother · from брат, genitive or accusative (за брата = for the brother)",
+  "будь": "be · from бу́ти, imperative (будь ласка = please)",
+  "вода": "water · вода́",
+  "води": "(of) water · from вода́, genitive",
+  "врача": "not Ukrainian (Russian 'doctor') · the correct form is до лікаря",
+  "времени": "not Ukrainian (Russian 'time') · the correct form is немає часу",
+  "від": "from · takes the genitive (недалеко від = not far from)",
+  "візьміть": "take · from взя́ти, imperative, polite",
+  "горло": "throat · го́рло",
+  "до": "to, as far as · takes the genitive",
+  "жаль": "pity · жаль (на жаль = unfortunately)",
+  "и": "the ending -и",
+  "й": "and (a short form of і)",
+  "кава": "coffee · ка́ва",
+  "кави": "(of) coffee · from ка́ва, genitive",
+  "каву": "coffee · from ка́ва, accusative (wrong here: after чашку use the genitive кави)",
+  "каві": "in the coffee · from ка́ва, locative (wrong here: the genitive is кави)",
+  "кофе": "not Ukrainian (Russian 'coffee') · the correct form is чашку кави",
+  "ласка": "kindness · from ла́ска (будь ласка = please)",
+  "лимона": "(of a) lemon · from лимо́н, genitive (countable thing: -а)",
+  "ложка": "spoon · ло́жка",
+  "лікар": "doctor · лі́кар",
+  "лікарю": "doctor! · from лі́кар, vocative or dative (wrong here: after до use the genitive лікаря)",
+  "лікаря": "(of the) doctor · from лі́кар, genitive",
+  "мало": "little, not much · ма́ло, takes the genitive",
+  "мед": "honey · мед",
+  "меда": "wrong ending · the genitive of мед is меду (a substance takes -у)",
+  "медом": "(with) honey · from мед, instrumental (wrong here: the genitive is меду)",
+  "меду": "(of) honey · from мед, genitive",
+  "мене": "me · from я, genitive or accusative (у мене = I have; до Мене = to me)",
+  "можна": "may I?, it is allowed",
+  "на": "to, for, on · на + accusative (на чай = for tea)",
+  "нас": "us · from ми, genitive or accusative (у нас = we have)",
+  "не": "not",
+  "немає": "there is no, (I) don't have · нема́є, takes the genitive",
+  "о": "the ending -о",
+  "п'ю": "I drink · from пи́ти, I",
+  "сахара": "not Ukrainian (Russian 'sugar') · the correct form is цукру",
+  "сахару": "not Ukrainian (Russian 'sugar') · the correct form is трохи цукру",
+  "сир": "cheese · сир",
+  "сира": "wrong ending · the genitive of сир is сиру (a substance takes -у)",
+  "сиром": "(with) cheese · from сир, instrumental (wrong here: the genitive is сиру)",
+  "сиру": "(of) cheese · from сир, genitive",
+  "склянка": "glass (for drinking) · скля́нка",
+  "склянку": "a glass · from скля́нка, accusative (I'd like a glass)",
+  "скільки": "how much, how many · скі́льки",
+  "трохи": "a little · тро́хи",
+  "у": "in, at; у мене = I have · у + genitive for 'has'",
+  "хлеба": "not Ukrainian (Russian 'bread') · the correct form is хліба",
+  "хліб": "bread · хліб (masculine thing: same in the accusative)",
+  "хліба": "(of) bread · from хліб, genitive (an exception: -а)",
+  "хлібу": "wrong ending · the genitive of хліб is хліба",
+  "цукор": "sugar · цу́кор",
+  "цукора": "wrong ending · the genitive of цукор is цукру (the о drops out)",
+  "цукру": "(of) sugar · from цу́кор, genitive (без цукру)",
+  "чай": "tea · чай",
+  "час": "time · час",
+  "часа": "wrong ending · the genitive of час is часу",
+  "часу": "(of) time · from час, genitive (немає часу = no time)",
+  "чашка": "cup · ча́шка",
+  "чашку": "a cup · from ча́шка, accusative (п'ю чашку чаю)",
+  "чаю": "(of) tea · from чай, genitive",
+  "чая": "not Ukrainian (a Russian form) · the correct genitive is чаю",
+  "чаї": "teas · from чай, plural (wrong here: the genitive is чаю)",
+  "шматок": "piece · шмато́к",
+  "ю": "the ending -ю",
+  "я": "I · also the ending -я",
+  "є": "there is, (I) have · from бу́ти (у мене є = I have)",
+  "і": "and · also the ending -і",
+  "іде": "goes (on foot) · from іти́, he/she"
+ }
+}

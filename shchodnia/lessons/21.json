@@ -1,0 +1,271 @@
+{
+ "day": 21,
+ "date": "2026-12-20",
+ "slot": "evening",
+ "title": "Last night without power: what happened? (ішов, міг, ніс, їв)",
+ "grammar": {
+  "title": "Past tense 2/3: irregular past (ішов, міг, ніс, їв) and ходив vs ішов",
+  "intro": "Part 1 gave you the regular past: drop -ти and add -в, -ла, -ло, -ли (читав, читала, читали). Today come the verbs that break the pattern, and you need them to tell a story: іти → ішов, могти → міг, нести → ніс, їсти → їв. Only the masculine is strange; the feminine and plural stay regular: ішла, могла, несла, їла; ішли, могли, несли, їли. You will also see the difference between ходив (went and came back) and ішов (was on the way). Last night the light went out, and Edison tells Андрій what happened.",
+  "table": [
+   [
+    "іти (він / вона / вони)",
+    "ішов / ішла / ішли",
+    "stem ш, not ід; after a vowel also йшов, йшла, йшли"
+   ],
+   [
+    "прийти, знайти (він)",
+    "прийшов, знайшов",
+    "every -йти verb works like іти: прийшла, знайшла, прийшли"
+   ],
+   [
+    "могти (він / вона / вони)",
+    "міг / могла / могли",
+    "masculine: no -в, and о → і. Я не міг працювати."
+   ],
+   [
+    "допомогти (він / вона)",
+    "допоміг / допомогла",
+    "like могти: Оксана мені допомогла."
+   ],
+   [
+    "нести, принести (він / вона)",
+    "ніс, приніс / несла, принесла",
+    "masculine: no -в, and е → і"
+   ],
+   [
+    "їсти (він / вона / вони)",
+    "їв / їла / їли",
+    "drop -сти, add -в: Ми їли рибу і сир."
+   ],
+   [
+    "застрягти (він / вона)",
+    "застряг / застрягла",
+    "-гти verbs: the masculine ends in -г"
+   ],
+   [
+    "заснути (він / вона)",
+    "заснув / заснула",
+    "regular: Я заснув дуже рано."
+   ],
+   [
+    "ходити vs іти (він)",
+    "ходив vs ішов",
+    "Я ішов з офісу пішки, коли не стало світла."
+   ]
+  ],
+  "tips": [
+   "When the infinitive has a consonant before -ти (могти, нести, їсти, застрягти), the masculine past has no -в: міг, ніс, їв, застряг. The feminine and plural are regular: могла, несла, їла, застрягла; могли, несли, їли.",
+   "іти and its whole family (прийти, знайти, вийти) use ш in the past: ішов, прийшов, знайшов; ішла, прийшла, знайшла. Russian шёл and нашёл are wrong in Ukrainian.",
+   "ходив = went and came back, or used to go: Вчора я ходив в аптеку. ішов = was going, on the way: Я ішов додому, коли не стало світла. With transport it is the same: їздив (round trip, habit) vs їхав (on the way)."
+  ],
+  "drill": [
+   {
+    "q": "Вчора ввечері я ___ додому пішки. (іти)",
+    "opts": [
+     "ішов",
+     "ішав",
+     "йшла",
+     "шёл"
+    ],
+    "a": "ішов",
+    "en": "Last night I was walking home on foot. (a man: ішов; шёл is Russian)"
+   },
+   {
+    "q": "Оксана теж ___ додому пішки. (іти)",
+    "opts": [
+     "ішов",
+     "ішла",
+     "ішала",
+     "шла"
+    ],
+    "a": "ішла",
+    "en": "Oksana was walking home on foot too. (a woman: ішла)"
+   },
+   {
+    "q": "Без світла я не ___ працювати. (могти)",
+    "opts": [
+     "мог",
+     "могв",
+     "міг",
+     "могла"
+    ],
+    "a": "міг",
+    "en": "Without power I couldn't work. (a man: міг, no -в; мог is Russian)"
+   },
+   {
+    "q": "Андрій ___ у заторі. (застрягти)",
+    "opts": [
+     "застрягв",
+     "застряг",
+     "застрягла",
+     "застрял"
+    ],
+    "a": "застряг",
+    "en": "Andriy got stuck in a traffic jam. (masculine ends in -г; застрял is Russian)"
+   },
+   {
+    "q": "Оксана ___ мені гарячий чай. (принести)",
+    "opts": [
+     "приніс",
+     "принісла",
+     "принесла",
+     "принесли"
+    ],
+    "a": "принесла",
+    "en": "Oksana brought me hot tea. (a woman: принесла; і only in the masculine приніс)"
+   },
+   {
+    "q": "Ввечері ми ___ рибу і сир. (їсти)",
+    "opts": [
+     "їсли",
+     "їли",
+     "їдили",
+     "ели"
+    ],
+    "a": "їли",
+    "en": "In the evening we ate fish and cheese. (ми: їли; ели is Russian)"
+   },
+   {
+    "q": "Вчора я їхав додому з ___ на таксі. (офіс)",
+    "opts": [
+     "офіса",
+     "офісі",
+     "офісу",
+     "офіс"
+    ],
+    "a": "офісу",
+    "en": "Yesterday I was going home from the office by taxi. (з + genitive; a masculine place takes -у)"
+   },
+   {
+    "q": "Ви часто ___ на роботу на таксі? (їздити)",
+    "opts": [
+     "їдете",
+     "їздите",
+     "ездите",
+     "їздете"
+    ],
+    "a": "їздите",
+    "en": "Do you often go to work by taxi? (a habit by transport: ви їздите)"
+   }
+  ]
+ },
+ "gloss": {
+  "андрій": "Andriy (a man's name)",
+  "аптеку": "pharmacy · from апте́ка, accusative (в аптеку = to the pharmacy)",
+  "без": "without (+ genitive)",
+  "в": "in, to (= у); also the masculine past ending -в",
+  "ввечері": "in the evening",
+  "ви": "you (plural or polite)",
+  "вийти": "to go out · from ви́йти; past ви́йшов, ви́йшла",
+  "вона": "she",
+  "вони": "they",
+  "вчора": "yesterday",
+  "він": "he",
+  "г": "the letter г (застряг ends in -г)",
+  "гарячий": "hot · from гаря́чий",
+  "гти": "the infinitive ending -гти (застрягти, могти)",
+  "додому": "home (direction: to home)",
+  "допомогла": "helped · from допомогти́, past, she",
+  "допомогти": "to help · from допомогти́",
+  "допоміг": "helped · from допомогти́, past, he (no -в)",
+  "дуже": "very",
+  "е": "the letter е (е → і in ніс)",
+  "ездите": "wrong: Russian; Ukrainian is їздите",
+  "ели": "wrong: Russian; Ukrainian is їли",
+  "з": "from, out of (+ genitive)",
+  "заснув": "fell asleep · from засну́ти, past, he",
+  "заснула": "fell asleep · from засну́ти, past, she",
+  "заснути": "to fall asleep · from засну́ти",
+  "застряг": "got stuck · from застря́гти, past, he (no -в)",
+  "застрягв": "wrong: no -в after г; the right form is застряг",
+  "застрягла": "got stuck · from застря́гти, past, she",
+  "застрягти": "to get stuck · from застря́гти",
+  "застрял": "wrong: Russian; Ukrainian is застряг",
+  "заторі": "traffic jam · from зато́р, locative (у заторі = in a traffic jam)",
+  "знайти": "to find · from знайти́",
+  "знайшла": "found · from знайти́, past, she",
+  "знайшов": "found · from знайти́, past, he",
+  "йти": "to go (on foot) · from іти́/йти́",
+  "йшла": "was going, went · from іти́, past, she (after a vowel)",
+  "йшли": "were going, went · from іти́, past, plural (after a vowel)",
+  "йшов": "was going, went · from іти́, past, he (after a vowel)",
+  "коли": "when",
+  "ла": "the feminine past ending -ла",
+  "ли": "the plural past ending -ли",
+  "ло": "the neuter past ending -ло",
+  "мені": "(to) me · from я, dative",
+  "ми": "we",
+  "мог": "wrong: Russian; Ukrainian is міг",
+  "могв": "wrong: no -в here; the right form is міг",
+  "могла": "could · from могти́, past, she",
+  "могли": "could · from могти́, past, plural",
+  "могти": "can, to be able · from могти́",
+  "міг": "could · from могти́, past, he (no -в, о → і)",
+  "на": "on, at, to; by (на таксі = by taxi)",
+  "нашёл": "wrong: Russian; Ukrainian is знайшов",
+  "не": "not",
+  "несла": "carried · from нести́, past, she",
+  "несли": "carried · from нести́, past, plural",
+  "нести": "to carry · from нести́",
+  "ніс": "carried · from нести́, past, he (no -в, е → і)",
+  "о": "the letter о (о → і in міг)",
+  "оксана": "Oksana (a woman's name)",
+  "офіс": "office · from о́фіс; wrong here: after з use офісу",
+  "офіса": "wrong here: a place takes -у; the right form is офісу",
+  "офісу": "office · from о́фіс, genitive (з офісу = from the office)",
+  "офісі": "wrong here: that is the locative (в офісі = in the office); after з use офісу",
+  "працювати": "to work · from працюва́ти",
+  "прийти": "to come · from прийти́",
+  "прийшла": "came · from прийти́, past, she",
+  "прийшли": "came · from прийти́, past, plural",
+  "прийшов": "came · from прийти́, past, he",
+  "принесла": "brought · from принести́, past, she",
+  "принесли": "brought · from принести́, past, plural; wrong in the drill (Оксана is one woman: принесла)",
+  "принести": "to bring · from принести́",
+  "приніс": "brought · from принести́, past, he; wrong in the drill (Оксана: принесла)",
+  "принісла": "wrong: і is only in the masculine приніс; the right form is принесла",
+  "пішки": "on foot",
+  "рано": "early",
+  "рибу": "fish · from ри́ба, accusative",
+  "роботу": "work · from робо́та, accusative (на роботу = to work)",
+  "світла": "light, electricity · from сві́тло, genitive (без світла, не стало світла)",
+  "сир": "cheese · from си́р, accusative",
+  "стало": "became, there was · from ста́ти, past, it (не стало світла = the power went out)",
+  "сти": "the infinitive ending -сти (їсти, нести)",
+  "таксі": "taxi (never changes)",
+  "теж": "also, too",
+  "ти": "you (one person, informal); also the infinitive ending -ти",
+  "у": "in, to (= в)",
+  "ходив": "went (and came back), used to go · from ходи́ти, past, he",
+  "ходити": "to go (on foot, habit or round trip) · from ходи́ти",
+  "чай": "tea",
+  "часто": "often",
+  "читав": "read · from чита́ти, past, he",
+  "читала": "read · from чита́ти, past, she",
+  "читали": "read · from чита́ти, past, plural",
+  "ш": "the letter ш (іти → ішов)",
+  "шла": "wrong: Russian; Ukrainian is ішла",
+  "шёл": "wrong: Russian; Ukrainian is ішов",
+  "я": "I",
+  "і": "and; also the letter і (о → і, е → і)",
+  "ід": "the present stem ід- (іду); not used in the past",
+  "іти": "to go (on foot, one trip) · from іти́",
+  "ішав": "wrong: іти has an irregular past; the right form is ішов",
+  "ішала": "wrong: the right form is ішла",
+  "ішла": "was going, went · from іти́, past, she",
+  "ішли": "were going, went · from іти́, past, plural",
+  "ішов": "was going, went · from іти́, past, he",
+  "їв": "ate · from ї́сти, past, he",
+  "їдете": "you are going (one trip) · from ї́хати, present, ви; wrong in the drill (a habit: їздите)",
+  "їдили": "wrong: the right form is їли",
+  "їздете": "wrong: the right form is їздите",
+  "їздив": "went (by transport, round trip or habit) · from ї́здити, past, he",
+  "їздите": "you go (by transport, habit) · from ї́здити, present, ви",
+  "їздити": "to go by transport (habit) · from ї́здити",
+  "їла": "ate · from ї́сти, past, she",
+  "їли": "ate · from ї́сти, past, plural",
+  "їсли": "wrong: drop -сти; the right form is їли",
+  "їсти": "to eat · from ї́сти",
+  "їхав": "was going (by transport) · from ї́хати, past, he"
+ }
+}

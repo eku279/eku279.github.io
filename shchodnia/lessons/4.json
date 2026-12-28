@@ -1,0 +1,235 @@
+{
+ "day": 4,
+ "date": "2026-12-10",
+ "slot": "morning",
+ "title": "Coffee before the day: where are you going?",
+ "grammar": {
+  "title": "Where to? The accusative: direction (Куди?) and objects",
+  "intro": "Де? (where) takes the locative: я в аптеці. Куди? (where to) takes the accusative: я йду в аптеку. The same case also marks the thing you drink, buy, take or read: я п'ю каву. This morning learn the core rule: feminine nouns in -а change to -у, and in -я to -ю. Masculine things and neuter nouns do not change.",
+  "table": [
+   [
+    "кава",
+    "каву",
+    "feminine -а → -у (object: я п'ю каву)"
+   ],
+   [
+    "риба",
+    "рибу",
+    "-а → -у (object: я купую рибу)"
+   ],
+   [
+    "аптека",
+    "в аптеку",
+    "Куди? -а → -у (compare Де? в аптеці)"
+   ],
+   [
+    "робота",
+    "на роботу",
+    "на + accusative = to (compare на роботі = at work)"
+   ],
+   [
+    "кухня",
+    "на кухню",
+    "feminine -я → -ю"
+   ],
+   [
+    "Біблія",
+    "Біблію",
+    "-ія → -ію"
+   ],
+   [
+    "чай",
+    "чай",
+    "masculine thing: no change"
+   ],
+   [
+    "Привоз",
+    "на Привоз",
+    "masculine place: no change"
+   ],
+   [
+    "місто",
+    "у місто",
+    "neuter: no change"
+   ]
+  ],
+  "tips": [
+   "Ask the question first. Де? → locative: я в церкві (I'm at church). Куди? → accusative: я йду в церкву (I'm going to church). Same preposition, different ending.",
+   "In the singular only feminine nouns in -а or -я change: кава → каву, кухня → кухню. Masculine things (чай, хліб, зошит, Привоз) and neuter nouns (місто, какао, кафе, Євангеліє) stay the same.",
+   "Verbs that take an object in the accusative: пити (п'ю каву), брати (беру воду), купувати (купую рибу), читати (читаю Біблію)."
+  ],
+  "drill": [
+   {
+    "q": "Я п'ю ___ з молоком. (кава)",
+    "opts": [
+     "кава",
+     "каву",
+     "каві",
+     "кофе"
+    ],
+    "a": "каву",
+    "en": "I drink coffee with milk."
+   },
+   {
+    "q": "Андрій іде в ___. (аптека)",
+    "opts": [
+     "аптеці",
+     "аптека",
+     "аптеку",
+     "аптеке"
+    ],
+    "a": "аптеку",
+    "en": "Andriy is going to the pharmacy."
+   },
+   {
+    "q": "Увечері ми йдемо в ___. (церква)",
+    "opts": [
+     "церкві",
+     "церковь",
+     "церква",
+     "церкву"
+    ],
+    "a": "церкву",
+    "en": "In the evening we are going to church."
+   },
+   {
+    "q": "На Привозі я купую ___. (риба)",
+    "opts": [
+     "рибу",
+     "риба",
+     "рибі",
+     "рибою"
+    ],
+    "a": "рибу",
+    "en": "At Privoz I buy fish."
+   },
+   {
+    "q": "Едісон читає ___. (Біблія)",
+    "opts": [
+     "Біблія",
+     "Біблії",
+     "Библию",
+     "Біблію"
+    ],
+    "a": "Біблію",
+    "en": "Edison reads the Bible."
+   },
+   {
+    "q": "Після кафе я йду на ___. (зупинка)",
+    "opts": [
+     "зупинці",
+     "зупинку",
+     "остановку",
+     "зупинка"
+    ],
+    "a": "зупинку",
+    "en": "After the café I'm going to the stop."
+   },
+   {
+    "q": "Андрій уже в ___. (аптека)",
+    "opts": [
+     "аптеку",
+     "аптекі",
+     "аптеці",
+     "аптеке"
+    ],
+    "a": "аптеці",
+    "en": "Andriy is already at the pharmacy. (Де? review: к → ц)"
+   },
+   {
+    "q": "Моя квартира на третьому ___. (поверх)",
+    "opts": [
+     "поверхі",
+     "поверх",
+     "поверху",
+     "поверсі"
+    ],
+    "a": "поверсі",
+    "en": "My apartment is on the third floor. (Де? review: х → с)"
+   }
+  ]
+ },
+ "gloss": {
+  "а": "and, but (mild contrast); also the ending -а in the grammar notes",
+  "андрій": "Andriy (a man's name)",
+  "аптека": "pharmacy · noun апте́ка",
+  "аптеке": "not Ukrainian (a Russian form) · say в аптеку (going) or в аптеці (being there)",
+  "аптеку": "to the pharmacy · from апте́ка, accusative (Куди?)",
+  "аптекі": "not a correct form · к changes to ц: в аптеці",
+  "аптеці": "at the pharmacy · from апте́ка, locative (Де?; к → ц)",
+  "беру": "I take, I'm getting · from бра́ти",
+  "библию": "not Ukrainian (Russian spelling) · the correct form is Біблію",
+  "брати": "to take, to get · бра́ти (я беру́, ти бере́ш)",
+  "біблію": "the Bible · from Бі́блія, accusative (-ія → -ію)",
+  "біблія": "the Bible · noun Бі́блія",
+  "біблії": "the Bible · from Бі́блія, genitive/locative (wrong here: you read Біблію)",
+  "в": "in, at; into, to (with Куди?)",
+  "воду": "water · from вода́, accusative (-а → -у)",
+  "де": "where (at what place)",
+  "едісон": "Edison",
+  "з": "with",
+  "зошит": "notebook · noun зо́шит (accusative is the same)",
+  "зупинка": "stop (bus or маршрутка) · noun зупи́нка",
+  "зупинку": "to the stop · from зупи́нка, accusative (Куди?)",
+  "зупинці": "at the stop · from зупи́нка, locative (Де?; wrong here)",
+  "йдемо": "we are going (on foot) · from йти, ми",
+  "йду": "I am going (on foot) · from йти",
+  "к": "the letter к (к → ц before -і)",
+  "кава": "coffee · noun ка́ва",
+  "каву": "coffee · from ка́ва, accusative (-а → -у)",
+  "каві": "coffee · from ка́ва, locative (wrong here: you drink каву)",
+  "какао": "cocoa (never changes)",
+  "кафе": "café (never changes)",
+  "квартира": "apartment",
+  "кофе": "not Ukrainian (a Russian word) · say кава, accusative каву",
+  "куди": "where to · куди́",
+  "купувати": "to buy · купува́ти (я купу́ю)",
+  "купую": "I buy · from купува́ти",
+  "кухню": "to the kitchen · from ку́хня, accusative (-я → -ю)",
+  "кухня": "kitchen",
+  "ми": "we",
+  "молоком": "milk · from молоко́, instrumental (з молоком = with milk)",
+  "моя": "my (feminine)",
+  "місто": "city (neuter; accusative is the same)",
+  "на": "on, at; to (with Куди?)",
+  "остановку": "not Ukrainian (a Russian word) · say зупинку",
+  "п'ю": "I drink · from пи́ти",
+  "пити": "to drink · пи́ти (я п'ю)",
+  "поверсі": "on the floor · from по́верх, locative (х → с)",
+  "поверх": "floor, storey · noun по́верх",
+  "поверху": "floor · from по́верх, genitive (wrong here) · locative is на поверсі",
+  "поверхі": "not a correct form · х changes to с: на поверсі",
+  "привоз": "Privoz (Odesa's big market; accusative is the same)",
+  "привозі": "at Privoz · from Привоз, locative",
+  "після": "after (+ genitive)",
+  "риба": "fish · ри́ба",
+  "рибою": "fish · from ри́ба, instrumental (wrong here)",
+  "рибу": "fish · from ри́ба, accusative (-а → -у)",
+  "рибі": "fish · from ри́ба, locative/dative (wrong here)",
+  "робота": "work, job",
+  "роботу": "to work · from робо́та, accusative (на роботу)",
+  "роботі": "at work · from робо́та, locative (на роботі)",
+  "с": "the letter с (х → с before -і)",
+  "третьому": "third · from тре́тій, locative masculine (with поверсі)",
+  "у": "in, at; into, to (same as в)",
+  "увечері": "in the evening",
+  "уже": "already",
+  "х": "the letter х (х → с before -і)",
+  "хліб": "bread (accusative is the same)",
+  "ц": "the letter ц",
+  "церква": "church · noun це́рква",
+  "церкву": "to church · from це́рква, accusative (Куди?)",
+  "церкві": "at church · from це́рква, locative (Де?; wrong here)",
+  "церковь": "not Ukrainian (a Russian word) · say церкву",
+  "чай": "tea (accusative is the same)",
+  "читати": "to read · чита́ти",
+  "читаю": "I read · from чита́ти",
+  "читає": "reads · from чита́ти, he/she",
+  "ю": "the ending -ю (кухня → кухню)",
+  "я": "I; also the ending -я",
+  "євангеліє": "Gospel (neuter; accusative is the same)",
+  "іде": "is going (on foot) · from йти, he/she (іде = йде)",
+  "ію": "the ending -ію (Біблія → Біблію)",
+  "ія": "the ending -ія"
+ }
+}

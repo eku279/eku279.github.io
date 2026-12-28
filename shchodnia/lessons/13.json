@@ -1,0 +1,255 @@
+{
+ "day": 13,
+ "date": "2026-12-13",
+ "slot": "morning",
+ "title": "Sunday review: Де? and Куди? (locative and accusative)",
+ "grammar": {
+  "title": "Review: Де? (locative) or Куди? (accusative)",
+  "intro": "Sunday is review day. This morning: the first two cases of the week. Де? (where, location) takes the locative: у церкві, на зупинці. Куди? (where to, direction) and the object of a verb (Що? Кого?) take the accusative: у церкву, на зупинку, бачу Андрія. The preposition в/у or на is the same; the verb decides the ending.",
+  "table": [
+   [
+    "церква",
+    "у церкві · у церкву",
+    "Де? -а → -і · Куди? -а → -у"
+   ],
+   [
+    "аптека",
+    "в аптеці · в аптеку",
+    "Де? к → ц · Куди? no sound change"
+   ],
+   [
+    "зупинка",
+    "на зупинці · на зупинку",
+    "Де? к → ц · Куди? -а → -у"
+   ],
+   [
+    "поверх",
+    "на поверсі · на поверх",
+    "Де? х → с · Куди? no change (a thing)"
+   ],
+   [
+    "Привоз",
+    "на Привозі · на Привоз",
+    "Де? -і · Куди? no change"
+   ],
+   [
+    "ліхтарик",
+    "у ліхтарику",
+    "Де? words in -ик take -у"
+   ],
+   [
+    "Біблія",
+    "у Біблії · читаю Біблію",
+    "Де? -ія → -ії · object -ія → -ію"
+   ],
+   [
+    "подруга",
+    "запрошую подругу",
+    "object, a person: -а → -у"
+   ],
+   [
+    "Андрій",
+    "бачу Андрія",
+    "object, a man: -й → -я (друг → друга)"
+   ]
+  ],
+  "tips": [
+   "Verbs of being (бути, жити, працювати, чекати там) → Де? → locative. Verbs of going (іти, їхати, запрошувати на) → Куди? → accusative.",
+   "The sound changes к → ц, г → з, х → с happen only in the locative: в аптеці, на поверсі. In the accusative the word keeps its к: в аптеку.",
+   "A man as the object adds -а/-я: бачу брата, Андрія (not Андрій). A woman: -а → -у: запрошую подругу (not подруга)."
+  ],
+  "drill": [
+   {
+    "q": "Я не бачив тебе на ___. (богослужіння)",
+    "opts": [
+     "богослужіння",
+     "богослужінню",
+     "богослужінні",
+     "богослуженні"
+    ],
+    "a": "богослужінні",
+    "en": "I didn't see you at the service."
+   },
+   {
+    "q": "Спочатку я йду в ___. (аптека)",
+    "opts": [
+     "аптеці",
+     "аптеку",
+     "аптека",
+     "аптекі"
+    ],
+    "a": "аптеку",
+    "en": "First I'm going to the pharmacy."
+   },
+   {
+    "q": "Ми вже в ___. Що ти купуєш? (аптека)",
+    "opts": [
+     "аптекі",
+     "аптеку",
+     "аптеке",
+     "аптеці"
+    ],
+    "a": "аптеці",
+    "en": "We're already in the pharmacy. What are you buying?"
+   },
+   {
+    "q": "Я запрошую Лі та її ___ на вечерю. (подруга)",
+    "opts": [
+     "подругу",
+     "подруга",
+     "подрузі",
+     "подруги"
+    ],
+    "a": "подругу",
+    "en": "I'm inviting Li and her friend to supper."
+   },
+   {
+    "q": "Світло є тільки в ___. (ліхтарик)",
+    "opts": [
+     "ліхтариці",
+     "ліхтарикі",
+     "ліхтарику",
+     "ліхтарике"
+    ],
+    "a": "ліхтарику",
+    "en": "There is light only in the flashlight."
+   },
+   {
+    "q": "Лі та Мей живуть на третьому ___. (поверх)",
+    "opts": [
+     "поверхі",
+     "поверсі",
+     "поверх",
+     "поверхові"
+    ],
+    "a": "поверсі",
+    "en": "Li and Mei live on the third floor."
+   },
+   {
+    "q": "Едісон шукає ключ у ___. (сумка)",
+    "opts": [
+     "сумку",
+     "сумкі",
+     "сумке",
+     "сумці"
+    ],
+    "a": "сумці",
+    "en": "Edison is looking for the key in his bag."
+   },
+   {
+    "q": "Біля церкви я бачу ___. (Андрій)",
+    "opts": [
+     "Андрія",
+     "Андрій",
+     "Андрію",
+     "Андрея"
+    ],
+    "a": "Андрія",
+    "en": "Near the church I see Andrii."
+   }
+  ]
+ },
+ "gloss": {
+  "а": "and, but; also the ending -а · here -а → -і / -у",
+  "андрея": "not Ukrainian (a Russian form) · the correct accusative is Андрія",
+  "андрій": "Andrii (a man's name) · from Андрі́й; here the base form (not the object form)",
+  "андрію": "Andrii · from Андрі́й, vocative (calling him); not the object form",
+  "андрія": "Andrii · from Андрі́й, accusative (object: бачу Андрія)",
+  "аптека": "pharmacy · from апте́ка",
+  "аптеке": "not Ukrainian (a Russian form) · the correct locative is в аптеці",
+  "аптеку": "(to the) pharmacy · from апте́ка, accusative (Куди?)",
+  "аптекі": "not a correct form · locative needs к → ц: в аптеці",
+  "аптеці": "(in the) pharmacy · from апте́ка, locative (Де?), к → ц",
+  "бачив": "saw (he/I, past) · from ба́чити",
+  "бачу": "I see · from ба́чити",
+  "богослуженні": "not Ukrainian (a Russian-style form) · the correct locative is на богослужінні",
+  "богослужінню": "to the service · from богослужі́ння, dative (wrong here: use на богослужінні)",
+  "богослужіння": "church service · from богослужі́ння",
+  "богослужінні": "(at the) service · from богослужі́ння, locative (Де?)",
+  "брата": "brother · from брат, accusative (object)",
+  "бути": "to be",
+  "біблію": "the Bible · from Бі́блія, accusative (object)",
+  "біблія": "the Bible · from Бі́блія",
+  "біблії": "(in the) Bible · from Бі́блія, locative",
+  "біля": "near, next to (+ genitive)",
+  "в": "in, into, to (= у)",
+  "вечерю": "supper · from вече́ря, accusative (на вечерю = to supper)",
+  "вже": "already",
+  "г": "the letter г · г → з in the locative",
+  "де": "where? (location)",
+  "друг": "friend (male) · from друг",
+  "друга": "friend · from друг, accusative (object)",
+  "едісон": "Edison",
+  "живуть": "they live · from жи́ти",
+  "жити": "to live",
+  "з": "from, out of (+ genitive)",
+  "запрошувати": "to invite",
+  "запрошую": "I invite · from запро́шувати",
+  "зупинка": "(bus) stop · from зупи́нка",
+  "зупинку": "(to the) stop · from зупи́нка, accusative (Куди?)",
+  "зупинці": "(at the) stop · from зупи́нка, locative (Де?), к → ц",
+  "ик": "the ending -ик (ліхтарик)",
+  "й": "the letter й · Андрій → Андрія",
+  "йду": "I go (on foot) · from іти́",
+  "к": "the letter к · к → ц in the locative",
+  "ключ": "key",
+  "кого": "whom? · from хто, accusative",
+  "куди": "where to? (direction)",
+  "купуєш": "you buy · from купува́ти",
+  "лі": "Li (a Chinese name; it does not change)",
+  "ліхтарик": "flashlight · from ліхта́рик",
+  "ліхтарике": "not Ukrainian (a Russian form) · the correct locative is у ліхтарику",
+  "ліхтарику": "(in the) flashlight · from ліхта́рик, locative (-ик → -у)",
+  "ліхтарикі": "not a correct form · the locative is у ліхтарику",
+  "ліхтариці": "not a correct form · -ик words take -у: у ліхтарику",
+  "мей": "Mei (a Chinese name)",
+  "ми": "we",
+  "на": "on, at; to (на + accusative = direction)",
+  "не": "not",
+  "поверсі": "(on the) floor · from по́верх, locative (Де?), х → с",
+  "поверх": "floor, storey · from по́верх; also accusative (на поверх = to the floor)",
+  "поверхові": "floor · from по́верх, dative (wrong here: use на поверсі)",
+  "поверхі": "not a correct form · locative needs х → с: на поверсі",
+  "подруга": "(female) friend · from по́друга, base form (not the object form)",
+  "подруги": "friend · from по́друга, genitive (wrong here: use подругу)",
+  "подругу": "(female) friend · from по́друга, accusative (object)",
+  "подрузі": "friend · from по́друга, locative/dative (wrong here: use подругу)",
+  "працювати": "to work",
+  "привоз": "Pryvoz (Odesa's big market); also accusative (на Привоз)",
+  "привозі": "(at) Pryvoz · from При́воз, locative (на Привозі)",
+  "с": "the letter с · х → с in the locative",
+  "світло": "light, electricity · from сві́тло",
+  "спочатку": "first, at first",
+  "сумка": "bag · from су́мка",
+  "сумке": "not Ukrainian (a Russian form) · the correct locative is у сумці",
+  "сумку": "bag · from су́мка, accusative (object/Куди?)",
+  "сумкі": "not a correct form · locative needs к → ц: у сумці",
+  "сумці": "(in the) bag · from су́мка, locative (Де?), к → ц",
+  "та": "and",
+  "там": "there",
+  "тебе": "you · from ти, accusative (object)",
+  "ти": "you (informal)",
+  "третьому": "third · from тре́тій, locative (на третьому поверсі)",
+  "тільки": "only",
+  "у": "in, into, at (= в)",
+  "х": "the letter х · х → с in the locative",
+  "ц": "the letter ц (к → ц)",
+  "церква": "church · from це́рква",
+  "церкви": "church · from це́рква, genitive (біля церкви)",
+  "церкву": "(to the) church · from це́рква, accusative (Куди?)",
+  "церкві": "(in) church · from це́рква, locative (Де?)",
+  "чекати": "to wait",
+  "читаю": "I read · from чита́ти",
+  "шукає": "is looking for · from шука́ти, he/she",
+  "що": "what?",
+  "я": "I; also the ending -я (Андрія)",
+  "є": "there is, has (у нього є)",
+  "і": "and; also the ending -і (у церкві)",
+  "іти": "to go (on foot)",
+  "ію": "the ending -ію (Біблію)",
+  "ія": "the ending -ія (Біблія)",
+  "ії": "the ending -ії (у Біблії)",
+  "їхати": "to go (by vehicle)",
+  "її": "her (possessive); her (object)"
+ }
+}

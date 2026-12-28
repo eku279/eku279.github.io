@@ -1,0 +1,228 @@
+{
+ "day": 8,
+ "date": "2026-12-11",
+ "slot": "afternoon",
+ "title": "Catch-up at the university: a new student from China",
+ "grammar": {
+  "title": "Catch-up: the accusative and the locative together (Що? Кого? Куди? or Де?)",
+  "intro": "No new grammar today: you haven't marked lessons 5, 6 and 7 as done yet, so this lesson reviews them. The accusative answers Що? / Кого? (the object: what or whom) and Куди? (where to: в/у or на + accusative). Feminine nouns and their adjectives change -а → -у and -я → -ю (англійську мову, Біблію). Masculine things do not change (урок), masculine people add -а (друга). Pronouns: ви → вас. For a place (Де?) use the locative: в університеті, на поверсі, у ліхтарику.",
+  "table": [
+   [
+    "англійська мова (що?)",
+    "англійську мову",
+    "feminine adjective + noun: -а → -у"
+   ],
+   [
+    "подруга (кого?)",
+    "подругу",
+    "feminine person: -а → -у"
+   ],
+   [
+    "Біблія (що?)",
+    "Біблію",
+    "-ія → -ію"
+   ],
+   [
+    "друг (кого?)",
+    "друга",
+    "masculine person: + а"
+   ],
+   [
+    "урок (що?)",
+    "урок",
+    "masculine thing: no change"
+   ],
+   [
+    "ви (кого?)",
+    "вас",
+    "pronoun: ви → вас"
+   ],
+   [
+    "університет (Куди?)",
+    "в університет",
+    "direction: accusative, no change"
+   ],
+   [
+    "університет (Де?)",
+    "в університеті",
+    "place: locative -і"
+   ],
+   [
+    "поверх (Де?)",
+    "на поверсі",
+    "locative: х → с"
+   ]
+  ],
+  "tips": [
+   "Ask the question first: Що? Кого? Куди? take the accusative; Де? takes the locative.",
+   "Adjectives follow their noun: нова студентка → нову студентку, ваша подруга → вашу подругу.",
+   "Two traps from lesson 3: на поверсі (х → с, not поверхі) and у ліхтарику (-ик nouns take -у, not ліхтариці)."
+  ],
+  "drill": [
+   {
+    "q": "Я викладаю ___ мову. (англійська)",
+    "opts": [
+     "англійська",
+     "англійську",
+     "английскую",
+     "англійської"
+    ],
+    "a": "англійську",
+    "en": "I teach English."
+   },
+   {
+    "q": "Я запрошую ___ на урок. (подруга)",
+    "opts": [
+     "подрузі",
+     "подруга",
+     "подругу",
+     "подругою"
+    ],
+    "a": "подругу",
+    "en": "I invite my friend to the lesson."
+   },
+   {
+    "q": "Ми читаємо ___ англійською. (Біблія)",
+    "opts": [
+     "Библию",
+     "Біблію",
+     "Біблії",
+     "Біблія"
+    ],
+    "a": "Біблію",
+    "en": "We read the Bible in English."
+   },
+   {
+    "q": "Я чекаю ___ у четвер. (ви)",
+    "opts": [
+     "вам",
+     "ви",
+     "вами",
+     "вас"
+    ],
+    "a": "вас",
+    "en": "I'm expecting you on Thursday."
+   },
+   {
+    "q": "Я часто бачу ___ Андрія. (друг)",
+    "opts": [
+     "друга",
+     "друг",
+     "другу",
+     "друге"
+    ],
+    "a": "друга",
+    "en": "I often see my friend Andriy."
+   },
+   {
+    "q": "Лі йде в ___. (університет)",
+    "opts": [
+     "університеті",
+     "университет",
+     "університет",
+     "університета"
+    ],
+    "a": "університет",
+    "en": "Li is going to the university."
+   },
+   {
+    "q": "Клуб на третьому ___. (поверх)",
+    "opts": [
+     "поверхі",
+     "поверсі",
+     "этаже",
+     "поверх"
+    ],
+    "a": "поверсі",
+    "en": "The club is on the third floor."
+   },
+   {
+    "q": "Світло є тільки в ___. (ліхтарик)",
+    "opts": [
+     "ліхтариці",
+     "ліхтарикі",
+     "ліхтарик",
+     "ліхтарику"
+    ],
+    "a": "ліхтарику",
+    "en": "There is light only in the flashlight."
+   }
+  ]
+ },
+ "gloss": {
+  "а": "and, but; also the ending -а in the grammar notes",
+  "английскую": "not Ukrainian (a Russian form) · the correct accusative is англійську",
+  "англійська": "English (feminine) · англі́йська, nominative; wrong after викладаю: say англійську",
+  "англійською": "in English · from англі́йська (мо́ва), instrumental",
+  "англійської": "of English · from англі́йська, genitive; wrong after викладаю: say англійську",
+  "англійську": "English (the language) · from англі́йська, accusative (object), -а → -у",
+  "андрія": "Andriy · from А́ндрій, accusative (object, й → я)",
+  "бачу": "I see · from ба́чити",
+  "библию": "not Ukrainian (a Russian spelling) · the correct accusative is Біблію",
+  "біблію": "the Bible · from Бі́блія, accusative (object), -ія → -ію",
+  "біблія": "the Bible · Бі́блія, nominative; wrong after читаємо: say Біблію",
+  "біблії": "of the Bible · from Бі́блія, genitive/locative; wrong after читаємо: say Біблію",
+  "в": "in, at; into, to (в + locative = where, в + accusative = where to)",
+  "вам": "to you · from ви, dative; wrong after чекаю: say вас",
+  "вами": "with you · from ви, instrumental; wrong after чекаю: say вас",
+  "вас": "you · from ви, accusative (object)",
+  "ваша": "your · ва́ша, feminine nominative",
+  "вашу": "your · from ва́ша, feminine accusative",
+  "ви": "you (polite or plural)",
+  "викладаю": "I teach · from виклада́ти",
+  "де": "where (location)",
+  "друг": "friend · дру́г, nominative; wrong after бачу: say друга",
+  "друга": "friend · from дру́г, accusative (masculine person + а)",
+  "друге": "not the right form (друге means 'second') · the correct accusative is друга",
+  "другу": "to a friend · from дру́г, dative; wrong after бачу: say друга",
+  "запрошую": "I invite · from запрошува́ти",
+  "ик": "the ending -ик in the grammar notes (ліхтарик)",
+  "йде": "(he/she) goes · from іти́",
+  "клуб": "club · клу́б",
+  "кого": "whom? · from хто, accusative",
+  "куди": "where to?",
+  "лі": "Li (a Chinese name; does not change)",
+  "ліхтарик": "flashlight · ліхта́рик, nominative; wrong after в (Де?): say у ліхтарику",
+  "ліхтарику": "in the flashlight · from ліхта́рик, locative (-ик nouns take -у)",
+  "ліхтарикі": "wrong ending · the correct locative is у ліхтарику",
+  "ліхтариці": "wrong ending (к → ц is not used with -ик nouns) · the correct locative is у ліхтарику",
+  "ми": "we",
+  "мова": "language · мо́ва, nominative",
+  "мову": "language · from мо́ва, accusative (object)",
+  "на": "on, at; to (на + locative = where, на + accusative = where to)",
+  "нова": "new · нова́, feminine nominative",
+  "нову": "new · from нова́, feminine accusative",
+  "поверсі": "on the floor · from по́верх, locative, х → с",
+  "поверх": "floor, storey · по́верх, nominative; wrong after на (Де?): say на поверсі",
+  "поверхі": "wrong ending: х must change to с before -і · the correct locative is на поверсі",
+  "подруга": "(female) friend · по́друга, nominative; wrong after запрошую: say подругу",
+  "подругою": "with a friend · from по́друга, instrumental; wrong after запрошую: say подругу",
+  "подругу": "(female) friend · from по́друга, accusative (object), -а → -у",
+  "подрузі": "to a friend · from по́друга, dative/locative (г → з); wrong after запрошую: say подругу",
+  "с": "the letter с (х → с in the grammar notes)",
+  "світло": "light · сві́тло",
+  "студентка": "(female) student · студе́нтка",
+  "студентку": "(female) student · from студе́нтка, accusative",
+  "третьому": "third · from тре́тій, locative",
+  "тільки": "only · ті́льки",
+  "у": "in, at; into, to (same as в)",
+  "университет": "not Ukrainian (a Russian spelling) · the correct form is університет",
+  "університет": "university · університе́т; after в (Куди?) the accusative = nominative",
+  "університета": "wrong ending (things don't add -а in the accusative) · the correct form is в університет",
+  "університеті": "at the university · from університе́т, locative (Де?); wrong after йде в: say в університет",
+  "урок": "lesson, class · уро́к",
+  "х": "the letter х (х → с in the grammar notes)",
+  "часто": "often · ча́сто",
+  "чекаю": "I wait for, I'm expecting · from чека́ти",
+  "четвер": "Thursday · четве́р (у четвер = on Thursday)",
+  "читаємо": "we read · from чита́ти",
+  "що": "what",
+  "этаже": "not Ukrainian (a Russian word) · the correct form is на поверсі",
+  "ю": "the ending -ю in the grammar notes",
+  "я": "I; also the ending -я in the grammar notes",
+  "є": "there is, is",
+  "і": "and; also the ending -і in the grammar notes",
+  "ію": "the ending -ію in the grammar notes (Біблію)",
+  "ія": "the ending -ія in the grammar notes (Біблія)"
+ }
+}

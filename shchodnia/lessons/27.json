@@ -1,0 +1,268 @@
+{
+ "day": 27,
+ "date": "2026-12-23",
+ "slot": "afternoon",
+ "title": "Що сталося? The washing machine broke, and more verb pairs",
+ "grammar": {
+  "title": "Verb aspect 2/3: more pairs (починав / почав, ламався / зламався), and what follows почати and закінчити",
+  "intro": "Last time you met pairs like готував / приготував: the first verb is a process or a habit, the second is one finished result. Here are more pairs you need at home. Many of them change inside the word instead of adding a prefix: -ати becomes -ити (закінчувати → закінчити), or -увати becomes -ати (показувати → показати). There is also one firm rule: after почати (to begin) and закінчити (to finish), the next verb is always the process verb. In the table, the first word is the process and the second is the result.",
+  "table": [
+   [
+    "починати · to begin",
+    "почати",
+    "Майстер почав працювати о п'ятій."
+   ],
+   [
+    "закінчувати · to finish",
+    "закінчити",
+    "Він закінчив працювати о шостій."
+   ],
+   [
+    "показувати · to show",
+    "показати",
+    "Господиня довго показувала квартиру. Вона показала кухню."
+   ],
+   [
+    "перевіряти · to check",
+    "перевірити",
+    "Майстер довго перевіряв кран. Він перевірив усе."
+   ],
+   [
+    "прати · to wash clothes",
+    "випрати",
+    "Я часто прав одяг у суботу. Учора я виправ одяг."
+   ],
+   [
+    "ламатися · to break down",
+    "зламатися",
+    "Машина часто ламалася. Учора вона зламалася."
+   ],
+   [
+    "говорити · to speak",
+    "сказати",
+    "Ми довго говорили. Господиня сказала: «Добре!»"
+   ],
+   [
+    "допомагати · to help",
+    "допомогти",
+    "Оксана часто допомагала. Учора вона допомогла знову."
+   ],
+   [
+    "дзвонити · to call",
+    "подзвонити",
+    "Вона часто дзвонила. Учора я подзвонив."
+   ]
+  ],
+  "tips": [
+   "After почати and закінчити use only the process verb: Я почав прати. Він закінчив мити посуд. Never put випрати or помити there.",
+   "After треба and хочу, choose by meaning. One job to finish: Треба помити посуд. A regular habit: Треба мити посуд щодня.",
+   "Говорити and сказати are a pair with two different words. Говорити = to talk, to speak (for some time). Сказати = to say (one thing, once)."
+  ],
+  "drill": [
+   {
+    "q": "Майстер почав ___ кран о п'ятій. (перевіряти / перевірити)",
+    "opts": [
+     "перевірити",
+     "перевіряти",
+     "перевірив",
+     "перевіряв"
+    ],
+    "a": "перевіряти",
+    "en": "The repairman began to check the tap at five. (after почав: the process verb, in its basic form)"
+   },
+   {
+    "q": "Учора пральна машина ___ і більше не працює. (ламатися / зламатися)",
+    "opts": [
+     "ламалася",
+     "зламався",
+     "зламалася",
+     "зламатися"
+    ],
+    "a": "зламалася",
+    "en": "Yesterday the washing machine broke and it doesn't work any more. (one result; машина is feminine: зламалася)"
+   },
+   {
+    "q": "Андрій уже ___ одяг. Одяг чистий! (прати / випрати)",
+    "opts": [
+     "виправ",
+     "прав",
+     "випрала",
+     "випрати"
+    ],
+    "a": "виправ",
+    "en": "Andriy has already washed the clothes. The clothes are clean! (уже + result, a man: виправ)"
+   },
+   {
+    "q": "Оксана закінчила ___ посуд і пішла додому. (мити / помити)",
+    "opts": [
+     "помити",
+     "помила",
+     "мила",
+     "мити"
+    ],
+    "a": "мити",
+    "en": "Oksana finished washing the dishes and went home. (after закінчила: the process verb мити)"
+   },
+   {
+    "q": "Господиня довго ___ по телефону. (говорити / сказати)",
+    "opts": [
+     "сказала",
+     "говорила",
+     "говорив",
+     "говорити"
+    ],
+    "a": "говорила",
+    "en": "The landlady talked on the phone for a long time. (довго = process, a woman: говорила)"
+   },
+   {
+    "q": "Майстер подивився на машину і ___: «Усе готово!» (говорити / сказати)",
+    "opts": [
+     "говорив",
+     "сказал",
+     "сказав",
+     "сказала"
+    ],
+    "a": "сказав",
+    "en": "The repairman looked at the machine and said: \"All done!\" (said once, a man: сказав; сказал is Russian)"
+   },
+   {
+    "q": "Ми часто ___ в магазин пішки. (ходити)",
+    "opts": [
+     "йдемо",
+     "ходять",
+     "ходим",
+     "ходимо"
+    ],
+    "a": "ходимо",
+    "en": "We often walk to the shop. (a habit, ми: ходимо; ходим is Russian)"
+   },
+   {
+    "q": "Коли ми ___ додому на таксі, господиня подзвонила. (їхати)",
+    "opts": [
+     "їхали",
+     "їдемо",
+     "ехали",
+     "їхав"
+    ],
+    "a": "їхали",
+    "en": "When we were on the way home by taxi, the landlady called. (a process in the past, ми: їхали; ехали is Russian)"
+   }
+  ]
+ },
+ "gloss": {
+  "андрій": "Andriy (a man's name)",
+  "ати": "the verb ending -ати (починати, прати)",
+  "більше": "more (більше немає = there is no more)",
+  "в": "in, at (+ locative); to (+ accusative: в магазин)",
+  "виправ": "washed (clothes) · from ви́прати, past, he / I (a man); result",
+  "випрала": "washed (clothes) · from ви́прати, past, she (for a man say виправ)",
+  "випрати": "to wash clothes (one finished job; its pair is прати)",
+  "вона": "she; it (for a feminine noun)",
+  "він": "he",
+  "говорив": "was talking, spoke · from говори́ти, past, he (for a woman say говорила)",
+  "говорила": "was talking, spoke · from говори́ти, past, she; process",
+  "говорили": "were talking, spoke · from говори́ти, past, we / they; process",
+  "говорити": "to talk, to speak (process or habit; its pair is сказати)",
+  "господиня": "landlady; hostess · господи́ня",
+  "готово": "ready, done (усе готово = all done)",
+  "готував": "was cooking, cooked · from готува́ти, past, he / I (a man); process",
+  "дзвонила": "called, used to call · from дзвони́ти, past, she; process or habit",
+  "дзвонити": "to call (on the phone) (process or habit; its pair is подзвонити)",
+  "добре": "good, OK",
+  "довго": "for a long time",
+  "додому": "home, to home (Куди?)",
+  "допомагала": "helped, used to help · from допомага́ти, past, she; process or habit",
+  "допомагати": "to help (process or habit; its pair is допомогти)",
+  "допомогла": "helped · from допомогти́, past, she; result",
+  "допомогти": "to help (one finished action; its pair is допомагати)",
+  "ехали": "wrong: Russian for 'were going'; Ukrainian ми їхали",
+  "закінчив": "finished · from закінчи́ти, past, he; result",
+  "закінчила": "finished · from закінчи́ти, past, she; result",
+  "закінчити": "to finish (result; its pair is закінчувати)",
+  "закінчувати": "to finish (process or habit; its pair is закінчити)",
+  "зламався": "broke, broke down · from злама́тися, past, he (with машина say зламалася)",
+  "зламалася": "broke, broke down · from злама́тися, past, she / it (машина); result",
+  "зламатися": "to break, to break down (result; its pair is ламатися)",
+  "знову": "again",
+  "ити": "the verb ending -ити (закінчити)",
+  "йдемо": "are going (on foot) · from йти, present, we (one trip; for a habit say ходимо)",
+  "квартиру": "apartment · from кварти́ра, accusative",
+  "коли": "when",
+  "кран": "tap, faucet · кран",
+  "кухню": "kitchen · from ку́хня, accusative",
+  "ламався": "was breaking down, kept breaking · from лама́тися, past, he; process or habit",
+  "ламалася": "was breaking down, kept breaking · from лама́тися, past, she / it (машина); process or habit",
+  "ламатися": "to break down (process or habit; its pair is зламатися)",
+  "магазин": "shop, store · from магази́н, accusative = nominative (в магазин)",
+  "майстер": "handyman, repairman · ма́йстер",
+  "машина": "machine; car (пральна машина = washing machine)",
+  "машину": "machine; car · from маши́на, accusative",
+  "ми": "we",
+  "мила": "was washing · from ми́ти, past, she; process",
+  "мити": "to wash (process or habit; its pair is помити)",
+  "на": "on, at (+ locative: на таксі, на початку); at (+ accusative: подивився на машину)",
+  "не": "not",
+  "о": "at (time: о четвертій = at four o'clock)",
+  "одяг": "clothes (always singular)",
+  "оксана": "Oksana (a woman's name)",
+  "п'ятій": "five · from п'я́та, locative (о п'ятій = at five o'clock)",
+  "перевірив": "checked · from переві́рити, past, he; result",
+  "перевірити": "to check (one finished action; its pair is перевіряти)",
+  "перевіряв": "was checking · from перевіря́ти, past, he; process",
+  "перевіряти": "to check (process or habit; its pair is перевірити)",
+  "по": "on, by (по телефону = on the phone)",
+  "подзвонив": "called · from подзвони́ти, past, he / I (a man); result",
+  "подзвонила": "called · from подзвони́ти, past, she; result",
+  "подзвонити": "to call (one call; its pair is дзвонити)",
+  "подивився": "looked · from подиви́тися, past, he",
+  "показала": "showed · from показа́ти, past, she; result",
+  "показати": "to show (one finished action; its pair is показувати)",
+  "показувала": "was showing · from пока́зувати, past, she; process",
+  "показувати": "to show (process or habit; its pair is показати)",
+  "помила": "washed · from поми́ти, past, she; result",
+  "помити": "to wash (one finished action; its pair is мити)",
+  "посуд": "dishes (plates and cups; always singular)",
+  "почав": "began · from поча́ти, past, he / I (a man); result",
+  "почати": "to begin (result; its pair is починати)",
+  "починав": "was beginning, used to begin · from почина́ти, past, he; process or habit",
+  "починати": "to begin (process or habit; its pair is почати)",
+  "прав": "was washing (clothes) · from пра́ти, past, he / I (a man); process",
+  "пральна": "washing (feminine; пральна машина = washing machine)",
+  "прати": "to wash clothes (process or habit; its pair is випрати)",
+  "працювати": "to work · from працюва́ти",
+  "працює": "works · from працюва́ти, he/she/it",
+  "приготував": "cooked, prepared · from приготува́ти, past, he / I (a man); result",
+  "пішки": "on foot",
+  "пішла": "went, set off · from піти́, past, she (with ми say пішли)",
+  "сказав": "said · from сказа́ти, past, he; result",
+  "сказал": "wrong: -л is a Russian ending; say сказав",
+  "сказала": "said · from сказа́ти, past, she; result",
+  "сказати": "to say (one thing, once; its pair is говорити)",
+  "сталося": "happened · from ста́тися, past, it (що сталося? = what happened?)",
+  "суботу": "Saturday · from субо́та, accusative (у суботу = on Saturday)",
+  "таксі": "taxi (never changes its form; на таксі = by taxi)",
+  "телефону": "phone · from телефо́н (по телефону = on the phone)",
+  "треба": "(it is) needed · тре́ба (вам треба = you need)",
+  "у": "in, at (+ locative: у квартирі); on (+ accusative: у суботу)",
+  "увати": "the verb ending -увати (показувати)",
+  "уже": "already",
+  "усе": "all · from увесь, neuter",
+  "учора": "yesterday",
+  "ходим": "wrong: Russian for 'we go'; Ukrainian ми ходимо",
+  "ходимо": "go (often, a habit) · from ходи́ти, present, we",
+  "ходити": "to go, to walk (often, or there and back)",
+  "ходять": "go (often) · from ходи́ти, present, they (with ми say ходимо)",
+  "хочу": "want · from хоті́ти, present, I",
+  "часто": "often",
+  "чистий": "clean (masculine)",
+  "шостій": "sixth · from шо́ста, locative (о шостій = at six o'clock)",
+  "що": "what; that; who (людина, що = the person who)",
+  "щодня": "every day",
+  "я": "I",
+  "і": "and; also (взяв і зошит = took a notebook too)",
+  "їдемо": "are going (by transport) · from ї́хати, present, we",
+  "їхав": "was going (by transport) · from ї́хати, past, he (with ми say їхали)",
+  "їхали": "were going, were on the way (by transport) · from ї́хати, past, we / they",
+  "їхати": "to go by transport (one trip)"
+ }
+}

@@ -1,0 +1,241 @@
+{
+ "day": 18,
+ "date": "2026-12-19",
+ "slot": "morning",
+ "title": "Куди їдемо? A taxi ride to church on Sunday",
+ "grammar": {
+  "title": "Verbs of motion 2/3: їхати vs їздити",
+  "intro": "Part 1 was going on foot: йти (one trip) and ходити (habit). For going by car, taxi, bus or маршрутка Ukrainian uses another pair. Їхати is one trip in one direction: right now, or one planned trip. Куди їдемо? Я їду в церкву. Їздити is going many times, as a habit, or there and back. Я їжджу туди кожну неділю. Ми часто їздимо на маршрутці. Both answer Куди? with в/на + accusative (в церкву) or до + genitive (до центру). На чому? (by what?) uses на + locative: на таксі, на маршрутці.",
+  "table": [
+   [
+    "я (їхати)",
+    "їду",
+    "one trip now: Я їду в церкву."
+   ],
+   [
+    "ти (їхати)",
+    "їдеш",
+    "Куди ти їдеш?"
+   ],
+   [
+    "він, вона (їхати)",
+    "їде",
+    "Таксі вже їде."
+   ],
+   [
+    "ми, ви, вони (їхати)",
+    "їдемо, їдете, їдуть",
+    "the endings of їхати: -у, -еш, -е, -емо, -ете, -уть"
+   ],
+   [
+    "я (їздити)",
+    "їжджу",
+    "habit: зд → ждж only in the я-form"
+   ],
+   [
+    "ти, він (їздити)",
+    "їздиш, їздить",
+    "Він їздить на роботу на маршрутці."
+   ],
+   [
+    "ми, ви, вони (їздити)",
+    "їздимо, їздите, їздять",
+    "Ви кожну неділю їздите в церкву?"
+   ],
+   [
+    "На чому?",
+    "на таксі, на маршрутці",
+    "на + locative (таксі never changes)"
+   ],
+   [
+    "пішки or by transport?",
+    "йду пішки / їду на таксі",
+    "on foot: йти, ходити; by transport: їхати, їздити"
+   ]
+  ],
+  "tips": [
+   "Same question as in part 1: one trip, one direction, now or on a set day? Use їхати (я їду). A habit, many times, or there and back? Use їздити (я їжджу). Кожну неділю, часто, іноді and завжди usually go with їздити.",
+   "On foot is йти / ходити; by car, taxi, bus or маршрутка is їхати / їздити. So: Іноді я йду пішки, але сьогодні я їду на таксі.",
+   "Russian says еду and езжу; Ukrainian says їду and їжджу, always with ї. Taxi drivers often ask 'Куди їдемо?' (literally: where are we going?)."
+  ],
+  "drill": [
+   {
+    "q": "Куди ви ___? (їхати)",
+    "opts": [
+     "їдете",
+     "їздите",
+     "їдите",
+     "едете"
+    ],
+    "a": "їдете",
+    "en": "Where are you going? (one trip, right now: ви їдете)"
+   },
+   {
+    "q": "Я ___ туди кожну неділю. (їздити)",
+    "opts": [
+     "їзжу",
+     "їжджу",
+     "їздю",
+     "езжу"
+    ],
+    "a": "їжджу",
+    "en": "I go there every Sunday. (a habit: їздити; зд → ждж in the я-form)"
+   },
+   {
+    "q": "Зараз таксі ___ до центру. (їхати)",
+    "opts": [
+     "їде",
+     "їздить",
+     "їдить",
+     "едет"
+    ],
+    "a": "їде",
+    "en": "Right now the taxi is going to the center. (one trip now: воно їде)"
+   },
+   {
+    "q": "Ми часто ___ на маршрутці. (їздити)",
+    "opts": [
+     "їдемо",
+     "їздимо",
+     "їздемо",
+     "ездим"
+    ],
+    "a": "їздимо",
+    "en": "We often go by маршрутка. (a habit: ми їздимо)"
+   },
+   {
+    "q": "Студенти ___ в університет щодня. (їздити)",
+    "opts": [
+     "їздять",
+     "їдуть",
+     "їздют",
+     "ездят"
+    ],
+    "a": "їздять",
+    "en": "The students go to the university every day. (a habit: вони їздять)"
+   },
+   {
+    "q": "Сьогодні холодно, тому я не йду пішки, а ___ на таксі. (їхати)",
+    "opts": [
+     "їду",
+     "їжджу",
+     "йду",
+     "еду"
+    ],
+    "a": "їду",
+    "en": "It's cold today, so I'm not walking but going by taxi. (one trip by transport: я їду)"
+   },
+   {
+    "q": "У мене немає ___. (готівка)",
+    "opts": [
+     "готівки",
+     "готівку",
+     "готівці",
+     "готівка"
+    ],
+    "a": "готівки",
+    "en": "I don't have any cash. (немає + genitive: -а → -и)"
+   },
+   {
+    "q": "До ___, будь ласка. (центр)",
+    "opts": [
+     "центру",
+     "центра",
+     "центрі",
+     "центр"
+    ],
+    "a": "центру",
+    "en": "To the center, please. (до + genitive; a place like центр takes -у)"
+   }
+  ]
+ },
+ "gloss": {
+  "а": "and, but (contrast)",
+  "але": "but",
+  "будь": "be · будь ласка = please",
+  "в": "in, to (в + accusative = where to)",
+  "вже": "already; вже майже тут = almost there now",
+  "ви": "you (formal or plural)",
+  "вона": "she",
+  "вони": "they",
+  "воно": "it (таксі is neuter: воно їде)",
+  "він": "he",
+  "готівка": "cash · from готі́вка; as a drill option: wrong here, after немає say готівки",
+  "готівки": "cash · from готі́вка, genitive after немає (-а → -и)",
+  "готівку": "cash · from готі́вка, accusative; wrong after немає: say готівки",
+  "готівці": "cash · from готі́вка, locative/dative; wrong after немає: say готівки",
+  "до": "to, up to (+ genitive)",
+  "е": "the ending -е (він їде)",
+  "едет": "Russian 'is driving'; wrong in Ukrainian: say їде",
+  "едете": "Russian 'you are driving'; wrong in Ukrainian: say їдете",
+  "еду": "Russian 'I'm driving'; wrong in Ukrainian: say їду",
+  "ездим": "Russian 'we drive'; wrong in Ukrainian: say їздимо",
+  "ездят": "Russian 'they drive'; wrong in Ukrainian: say їздять",
+  "езжу": "Russian 'I drive (habit)'; wrong in Ukrainian: say їжджу",
+  "емо": "the ending -емо (ми їдемо)",
+  "ете": "the ending -ете (ви їдете)",
+  "еш": "the ending -еш (ти їдеш)",
+  "ждж": "the letters ждж in їжджу (зд → ждж)",
+  "завжди": "always",
+  "зараз": "now, right now",
+  "зд": "the letters зд in їздити",
+  "и": "the letter и",
+  "йду": "I am going (on foot) · from йти, я-form; as a drill option: wrong, by taxi say їду",
+  "йти": "to go on foot, one trip",
+  "кожну": "every · from ко́жний, feminine accusative (кожну неділю = every Sunday)",
+  "куди": "where to",
+  "ласка": "kindness · будь ласка = please",
+  "маршрутка": "minibus, маршрутка · from маршру́тка",
+  "маршрутці": "маршрутка · from маршру́тка, locative after на (к → ц: на маршрутці)",
+  "мене": "me · from я, genitive (у мене = I have) or accusative (через Мене = through Me)",
+  "ми": "we",
+  "на": "on, by (на таксі = by taxi); to (на богослужіння)",
+  "не": "not",
+  "неділю": "Sunday · from неді́ля, accusative (кожну неділю = every Sunday)",
+  "немає": "there is no, I don't have (+ genitive)",
+  "пішки": "on foot · from пі́шки",
+  "роботу": "work · from робо́та, accusative after на (на роботу = to work)",
+  "студенти": "students · from студе́нт, plural",
+  "сьогодні": "today",
+  "таксі": "taxi (never changes its ending)",
+  "ти": "you (informal)",
+  "тому": "so, that's why",
+  "туди": "there (to that place)",
+  "у": "at, by; у мене = I have; also the ending -у (я їду)",
+  "університет": "university · from університе́т, accusative after в (same form)",
+  "уть": "the ending -уть (вони їдуть)",
+  "ходити": "to go on foot, habitually (part 1)",
+  "холодно": "(it's) cold",
+  "центр": "center · from центр; as a drill option: wrong after до, say центру",
+  "центра": "wrong (Russian-style ending); after до say центру",
+  "центру": "center · from центр, genitive after до (a place: -у)",
+  "центрі": "center · from центр, locative (у центрі = in the center); wrong after до, say центру",
+  "церкву": "church · from це́рква, accusative after в (where to)",
+  "часто": "often",
+  "чому": "why",
+  "щодня": "every day",
+  "я": "I",
+  "іноді": "sometimes · from і́ноді",
+  "ї": "the letter ї (Ukrainian їду, not Russian еду)",
+  "їде": "is going (by transport) · from ї́хати, він/вона/воно-form",
+  "їдемо": "we are going (by transport) · from ї́хати, ми-form (Куди їдемо? = where to?)",
+  "їдете": "you are going (by transport) · from ї́хати, ви-form",
+  "їдеш": "you are going (by transport) · from ї́хати, ти-form",
+  "їдите": "wrong form; say їдете (from ї́хати)",
+  "їдить": "wrong form; say їде (from ї́хати)",
+  "їду": "I am going (by transport) · from ї́хати, я-form",
+  "їдуть": "they are going (by transport) · from ї́хати, вони-form; as a drill option: wrong, for a habit say їздять",
+  "їжджу": "I go (by transport, regularly) · from ї́здити, я-form (зд → ждж)",
+  "їздемо": "wrong form; say їздимо (from ї́здити)",
+  "їздимо": "we go (by transport, regularly) · from ї́здити, ми-form",
+  "їздите": "you go (by transport, regularly) · from ї́здити, ви-form",
+  "їздити": "to go by transport, regularly",
+  "їздить": "goes (by transport, regularly) · from ї́здити, він-form",
+  "їздиш": "you go (by transport, regularly) · from ї́здити, ти-form",
+  "їздю": "wrong form; say їжджу (зд → ждж)",
+  "їздют": "wrong form; say їздять (from ї́здити)",
+  "їздять": "they go (by transport, regularly) · from ї́здити, вони-form",
+  "їзжу": "wrong spelling; say їжджу (зд → ждж)",
+  "їхати": "to go by transport, one trip (їхати двадцять хвилин = a twenty-minute drive)"
+ }
+}

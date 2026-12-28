@@ -1,0 +1,239 @@
+{
+ "day": 23,
+ "date": "2026-12-22",
+ "slot": "morning",
+ "title": "A concert at the museum: Де? Куди? Звідки? Кого?",
+ "grammar": {
+  "title": "Review 1/3: the three cases (Де? Куди? Звідки? Кого?) with їхати and the past tense",
+  "intro": "No new grammar for the next three lessons: they review the five points you have finished (locative, accusative, genitive, verbs of motion, past tense). Today the three cases do most of the work, and the theme is tomorrow's concert at the museum. Ask the question first, and it tells you the ending. Де? is the locative (у музеї). Куди? is в / на + accusative (в музей) or до + genitive (до церкви). Звідки? is з + genitive (з музею). Кого? is the accusative of a person (подругу, студента). After немає and без you need the genitive (немає квитка).",
+  "table": [
+   [
+    "музей · Де?",
+    "у музеї",
+    "Концерт у середу в музеї."
+   ],
+   [
+    "музей · Куди?",
+    "в музей",
+    "Ми йдемо в музей на концерт."
+   ],
+   [
+    "музей · Звідки?",
+    "з музею",
+    "З музею ми їдемо до церкви."
+   ],
+   [
+    "церква · Де? / Куди?",
+    "у церкві / до церкви",
+    "Лі вже в церкві. Мей іде до церкви."
+   ],
+   [
+    "подруга · Кого?",
+    "подругу",
+    "Лі запросила подругу на концерт."
+   ],
+   [
+    "студент · Кого?",
+    "студента",
+    "Я бачу нашого студента на сцені."
+   ],
+   [
+    "квиток · немає",
+    "немає квитка",
+    "У мене ще немає квитка."
+   ],
+   [
+    "їхати (ми)",
+    "їдемо",
+    "Сьогодні ми їдемо в музей на таксі."
+   ],
+   [
+    "слухати, їсти (ми, past)",
+    "слухали, їли",
+    "Ми слухали пісню, а потім їли піцу."
+   ]
+  ],
+  "tips": [
+   "Do the question test before you choose an ending. бути, жити, чекати ask Де? (locative); іти, їхати ask Куди?. After до it is always the genitive: до церкви, never до церкву.",
+   "In the accusative, living masculine nouns add -а (студента, друга), and things stay the same (музей, концерт). Feminine nouns in -а and -я change: подругу, церкву, пісню.",
+   "With ми the past always ends in -ли: ми слухали, ми святкували, ми їли. Слухала is only for one woman. For one trip by transport say ми їдемо; ми їздимо is a habit."
+  ],
+  "drill": [
+   {
+    "q": "Концерт наших друзів у ___. (музей)",
+    "opts": [
+     "музей",
+     "музею",
+     "музеї",
+     "музея"
+    ],
+    "a": "музеї",
+    "en": "Our friends' concert is at the museum. (Де? locative: у музеї)"
+   },
+   {
+    "q": "Лі запросила ___ на концерт. (подруга)",
+    "opts": [
+     "подругу",
+     "подруга",
+     "подрузі",
+     "подруги"
+    ],
+    "a": "подругу",
+    "en": "Li invited her friend to the concert. (Кого? accusative: -а → -у)"
+   },
+   {
+    "q": "У мене ще немає ___. (квиток)",
+    "opts": [
+     "квиток",
+     "квитку",
+     "квитока",
+     "квитка"
+    ],
+    "a": "квитка",
+    "en": "I don't have a ticket yet. (немає + genitive; the о drops out: квиток → квитка)"
+   },
+   {
+    "q": "Сьогодні ми ___ в музей на таксі. (їхати)",
+    "opts": [
+     "їздимо",
+     "їдемо",
+     "едем",
+     "їхаємо"
+    ],
+    "a": "їдемо",
+    "en": "Today we are going to the museum by taxi. (one trip: їдемо; їздимо is a habit; едем is Russian)"
+   },
+   {
+    "q": "Після концерту ми йдемо з ___ пішки. (музей)",
+    "opts": [
+     "музея",
+     "музеї",
+     "музею",
+     "музей"
+    ],
+    "a": "музею",
+    "en": "After the concert we are walking from the museum. (Звідки? з + genitive: музею)"
+   },
+   {
+    "q": "Увечері ми їдемо до ___ на вивчення Біблії. (церква)",
+    "opts": [
+     "церкву",
+     "церкви",
+     "церкві",
+     "церква"
+    ],
+    "a": "церкви",
+    "en": "In the evening we are going to church for the Bible study. (до + genitive: церкви)"
+   },
+   {
+    "q": "Минулого року ми ___ цю пісню в церкві. (слухати)",
+    "opts": [
+     "слухали",
+     "слухала",
+     "слухав",
+     "слушали"
+    ],
+    "a": "слухали",
+    "en": "Last year we listened to this song at church. (ми: -ли; слушали is Russian)"
+   },
+   {
+    "q": "Учора після концерту ми ___ піцу. (їсти)",
+    "opts": [
+     "їдили",
+     "їсли",
+     "ели",
+     "їли"
+    ],
+    "a": "їли",
+    "en": "Yesterday after the concert we ate pizza. (ми: їли; ели is Russian)"
+   }
+  ]
+ },
+ "gloss": {
+  "а": "and, but; also the ending -а",
+  "бачу": "see · from ба́чити, present, I",
+  "без": "without (+ genitive)",
+  "бути": "to be",
+  "біблії": "the Bible · from Бі́блія, genitive (вивчення Біблії = Bible study)",
+  "в": "in, at (+ locative); to (+ accusative)",
+  "вже": "already",
+  "вивчення": "study, studying (вивчення Біблії = Bible study)",
+  "де": "where?",
+  "до": "to (+ genitive)",
+  "друга": "friend · from друг, accusative or genitive",
+  "друзів": "friends · from друг, genitive plural (концерт друзів = the friends' concert)",
+  "едем": "wrong: Russian for 'we are going'; Ukrainian ми їдемо",
+  "ели": "wrong: Russian for 'ate'; Ukrainian ми їли",
+  "жити": "to live",
+  "з": "from (+ genitive); with (з нами = with us)",
+  "запросила": "invited · from запроси́ти, past, she",
+  "звідки": "where from?",
+  "йдемо": "go, walk · from йти, present, we (one trip on foot)",
+  "квитка": "ticket · from квито́к, genitive (немає квитка = there is no ticket)",
+  "квитку": "wrong here: locative (у квитку = on the ticket); after немає say квитка",
+  "квиток": "ticket (after немає use the genitive квитка)",
+  "квитока": "wrong: the о drops out; say квитка",
+  "кого": "whom? · from хто, accusative or genitive",
+  "концерт": "concert",
+  "концерту": "concert · from конце́рт, genitive (після концерту = after the concert)",
+  "куди": "where to?",
+  "ли": "the past ending -ли (we / they: слухали)",
+  "лі": "Li (a Chinese name)",
+  "мей": "Mei (a Chinese name)",
+  "мене": "me · from я, genitive (у мене = I have)",
+  "ми": "we",
+  "минулого": "last · from мину́лий, genitive (минулого року = last year)",
+  "музей": "museum (nominative or accusative: в музей = to the museum)",
+  "музею": "museum · from музе́й, genitive (з музею = from the museum)",
+  "музея": "wrong form; say з музею, у музеї",
+  "музеї": "museum · from музе́й, locative (у музеї = at the museum)",
+  "на": "on, at (+ locative); to, for (+ accusative: на концерт)",
+  "наших": "our · from наш, genitive plural",
+  "нашого": "our · from наш, accusative of a person (masculine)",
+  "немає": "there is no, don't have (+ genitive)",
+  "о": "the letter о",
+  "подруга": "friend (a woman); after запросила use the accusative подругу",
+  "подруги": "wrong here: genitive (без подруги = without a friend); say запросила подругу",
+  "подругу": "friend (a woman) · from по́друга, accusative",
+  "подрузі": "wrong here: dative / locative; say запросила подругу",
+  "потім": "then, afterwards",
+  "після": "after (+ genitive)",
+  "пісню": "song · from пі́сня, accusative",
+  "піцу": "pizza · from пі́ца, accusative",
+  "пішки": "on foot",
+  "року": "year · from рік, genitive (минулого року = last year)",
+  "святкували": "celebrated · from святкува́ти, past, we / they",
+  "середу": "Wednesday · from середа́, accusative (у середу = on Wednesday)",
+  "слухав": "listened · from слу́хати, past, he / I (a man); wrong with ми: say слухали",
+  "слухала": "listened · from слу́хати, past, she; wrong with ми: say слухали",
+  "слухали": "listened · from слу́хати, past, we / they",
+  "слухати": "to listen to",
+  "слушали": "wrong: Russian; Ukrainian ми слухали",
+  "студент": "student",
+  "студента": "student · from студе́нт, accusative of a person",
+  "сцені": "stage · from сце́на, locative (на сцені = on stage)",
+  "сьогодні": "today",
+  "таксі": "taxi (never changes: на таксі = by taxi)",
+  "у": "in, at (= в); у мене = I have; also the ending -у",
+  "увечері": "in the evening",
+  "учора": "yesterday",
+  "церква": "church (after до use the genitive церкви)",
+  "церкви": "church · from це́рква, genitive (до церкви = to church)",
+  "церкву": "church · from це́рква, accusative (в церкву = to church; after до say церкви)",
+  "церкві": "church · from це́рква, locative (у церкві = at church; after до say церкви)",
+  "цю": "this · from цей, accusative feminine",
+  "чекати": "to wait",
+  "ще": "still, yet (ще немає = not yet)",
+  "я": "I",
+  "іде": "goes, is going · from іти́, present, he / she (one trip on foot)",
+  "іти": "to go on foot (one trip)",
+  "їдемо": "go, are going (by transport) · from ї́хати, present, we (one trip)",
+  "їдили": "wrong; the past of їсти is їли",
+  "їздимо": "go by transport (a habit) · from ї́здити, present, we; for one trip say їдемо",
+  "їли": "ate · from ї́сти, past, we / they",
+  "їсли": "wrong; the past of їсти is їли",
+  "їсти": "to eat",
+  "їхати": "to go by transport (one trip)",
+  "їхаємо": "wrong: ї́хати goes ї́ду, ї́деш… we їдемо"
+ }
+}

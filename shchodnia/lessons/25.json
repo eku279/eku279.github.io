@@ -1,0 +1,248 @@
+{
+ "day": 25,
+ "date": "2026-12-22",
+ "slot": "evening",
+ "title": "Обід у кафе: ordering food, and all five points together",
+ "grammar": {
+  "title": "Review 3/3: cases, motion and the past tense together (у музеї, без цукру, друга, ходимо, замовив)",
+  "intro": "This is the last of the three review lessons, and all five points are mixed: locative, accusative, genitive, verbs of motion and the past tense. First look at what the gap needs. If it is a noun, ask the question: Де? (на кухні), Куди? (в ресторан), Кого? (друга), or look for без and немає (без цукру, немає квитка). If it is a verb, ask: now, a habit, or the past? Then ask who is doing it.",
+  "table": [
+   [
+    "музей · Де?",
+    "у музеї",
+    "Андрій був у музеї."
+   ],
+   [
+    "кухня · Де?",
+    "на кухні",
+    "Кухар зараз на кухні."
+   ],
+   [
+    "ресторан · Куди?",
+    "в ресторан",
+    "Сьогодні ми йдемо в ресторан."
+   ],
+   [
+    "друг, подруга · Кого?",
+    "друга, подругу",
+    "Я запросив друга, а Оксана запросила подругу."
+   ],
+   [
+    "цукор · без",
+    "без цукру",
+    "Чай без цукру, будь ласка."
+   ],
+   [
+    "квиток · немає",
+    "немає квитка",
+    "У мене немає квитка."
+   ],
+   [
+    "ходити · a habit (ми)",
+    "ходимо",
+    "Ми часто ходимо в ресторан."
+   ],
+   [
+    "їхати · now, by transport (ми)",
+    "їдемо",
+    "Зараз ми їдемо в ресторан на таксі."
+   ],
+   [
+    "замовити · past (він / вона)",
+    "замовив / замовила",
+    "Андрій замовив суп, а Лі замовила рибу."
+   ]
+  ],
+  "tips": [
+   "Two nouns lose their о when an ending is added: квиток → квитка, цукор → цукру. So say без квитка and без цукру.",
+   "Музей has two endings that are easy to mix up. Де? у музеї (with ї). Звідки? з музею (with ю).",
+   "The past ending depends on who did it: він замовив, вона замовила, ми замовили. The past of їсти with ми is short: ми їли."
+  ],
+  "drill": [
+   {
+    "q": "Ми їли суп у кафе в ___. (музей)",
+    "opts": [
+     "музею",
+     "музей",
+     "музеї",
+     "музея"
+    ],
+    "a": "музеї",
+    "en": "We ate soup in the café at the museum. (Де? locative: в музеї)"
+   },
+   {
+    "q": "Без ___ в музей не можна, тому ми чекаємо в кафе. (квиток)",
+    "opts": [
+     "квитка",
+     "квиток",
+     "квитку",
+     "квитока"
+    ],
+    "a": "квитка",
+    "en": "You can't go into the museum without a ticket, so we are waiting in the café. (без + genitive; the о drops out)"
+   },
+   {
+    "q": "Мені каву без ___, будь ласка. (цукор)",
+    "opts": [
+     "цукор",
+     "цукора",
+     "сахара",
+     "цукру"
+    ],
+    "a": "цукру",
+    "en": "Coffee without sugar for me, please. (без + genitive: цукру; сахара is Russian)"
+   },
+   {
+    "q": "Кухар зараз на ___. (кухня)",
+    "opts": [
+     "кухню",
+     "кухні",
+     "кухня",
+     "кухне"
+    ],
+    "a": "кухні",
+    "en": "The cook is in the kitchen now. (Де? locative: на кухні; кухне is a Russian form)"
+   },
+   {
+    "q": "Я запросив ___ на каву. (друг)",
+    "opts": [
+     "друг",
+     "другу",
+     "друга",
+     "друже"
+    ],
+    "a": "друга",
+    "en": "I invited a friend for coffee. (Кого? accusative: a person adds -а)"
+   },
+   {
+    "q": "Ми часто ___ в це кафе. (ходити)",
+    "opts": [
+     "ходимо",
+     "йдемо",
+     "ходим",
+     "ходять"
+    ],
+    "a": "ходимо",
+    "en": "We often go to this café. (a habit, ми: ходимо; ходим is Russian)"
+   },
+   {
+    "q": "Спочатку Андрій ___ гарячий суп. (замовити)",
+    "opts": [
+     "замовила",
+     "замовили",
+     "замовил",
+     "замовив"
+    ],
+    "a": "замовив",
+    "en": "First Andriy ordered hot soup. (a man: -в; -л is a Russian ending)"
+   },
+   {
+    "q": "Після обіду ми ___ додому пішки. (піти)",
+    "opts": [
+     "пішов",
+     "пішли",
+     "пошли",
+     "пішла"
+    ],
+    "a": "пішли",
+    "en": "After lunch we went home on foot. (ми: -ли; пошли is Russian)"
+   }
+  ]
+ },
+ "gloss": {
+  "а": "and, but; also the ending -а",
+  "андрій": "Andriy (a man's name)",
+  "без": "without (+ genitive)",
+  "був": "was · from бу́ти, past, he / I (a man)",
+  "будь": "be (будь ласка = please)",
+  "в": "in, at (+ locative); to (+ accusative); also the masculine past ending -в",
+  "вона": "she",
+  "він": "he",
+  "гарячий": "hot",
+  "де": "where (at what place?)",
+  "додому": "home, to home (Куди?)",
+  "друг": "friend (after запросив you need друга)",
+  "друга": "friend · from друг, accusative (a living masculine noun adds -а)",
+  "другу": "to a friend · from друг, dative; wrong here: after запросив say друга",
+  "друже": "friend! · from друг, vocative (used to call a friend); wrong here: say друга",
+  "з": "with (+ instrumental: з нами); from (+ genitive: з музею)",
+  "замовив": "ordered · from замо́вити, past, he / I (a man)",
+  "замовил": "wrong: -л is a Russian ending; say замовив",
+  "замовила": "ordered · from замо́вити, past, she (for a man say замовив)",
+  "замовили": "ordered · from замо́вити, past, we / they (for one man say замовив)",
+  "замовити": "to order (one time)",
+  "запросив": "invited · from запроси́ти, past, he / I (a man)",
+  "запросила": "invited · from запроси́ти, past, she",
+  "зараз": "now, right now",
+  "звідки": "from where",
+  "йдемо": "are going (on foot) · from йти, present, we (one trip; for a habit say ходимо)",
+  "каву": "coffee · from ка́ва, accusative (на каву = for coffee)",
+  "кафе": "café (never changes its form)",
+  "квитка": "ticket · from квито́к, genitive (без квитка, немає квитка)",
+  "квитку": "ticket · from квито́к, locative; wrong here: after без say квитка",
+  "квиток": "ticket (after без and немає say квитка)",
+  "квитока": "wrong: the о drops out; say квитка",
+  "кого": "whom · from хто, accusative",
+  "куди": "where to",
+  "кухар": "cook, chef",
+  "кухне": "wrong: a Russian form; say на кухні",
+  "кухню": "kitchen · from ку́хня, accusative (Куди? на кухню); for Де? say на кухні",
+  "кухня": "kitchen (after на, Де? say на кухні)",
+  "кухні": "kitchen · from ку́хня, locative (на кухні = in the kitchen)",
+  "л": "the Russian past ending -л (Ukrainian has -в)",
+  "ласка": "kindness (будь ласка = please)",
+  "ли": "the past ending -ли (we / they: їли)",
+  "лі": "Li (a Chinese name)",
+  "мене": "me · from я, genitive (у мене = I have)",
+  "мені": "to me, for me · from я, dative",
+  "ми": "we",
+  "можна": "it is allowed (не можна = you can't, not allowed)",
+  "музей": "museum (nominative or accusative: в музей = to the museum)",
+  "музею": "museum · from музе́й, genitive (з музею = from the museum); for Де? say у музеї",
+  "музея": "wrong form; say у музеї, з музею",
+  "музеї": "museum · from музе́й, locative (у музеї = at the museum)",
+  "на": "in, on, at (на кухні = in the kitchen); for (на каву); by (на таксі)",
+  "не": "not",
+  "немає": "there is no, don't have (+ genitive)",
+  "о": "the letter о",
+  "обід": "lunch",
+  "обіду": "lunch · from обі́д, genitive (після обіду = after lunch)",
+  "оксана": "Oksana (a woman's name)",
+  "подруга": "friend (a woman)",
+  "подругу": "friend (a woman) · from по́друга, accusative (-а → -у)",
+  "пошли": "wrong: Russian for 'went'; Ukrainian ми пішли",
+  "після": "after (+ genitive)",
+  "піти": "to go, to set off (one time)",
+  "пішки": "on foot",
+  "пішла": "went, set off · from піти́, past, she (with ми say пішли)",
+  "пішли": "went, set off · from піти́, past, we / they",
+  "пішов": "went, set off · from піти́, past, he (with ми say пішли)",
+  "ресторан": "restaurant (в ресторан = to the restaurant)",
+  "рибу": "fish · from ри́ба, accusative",
+  "сахара": "wrong: Russian for 'sugar'; Ukrainian без цукру",
+  "спочатку": "first, at first",
+  "суп": "soup",
+  "сьогодні": "today",
+  "таксі": "taxi (never changes its form; на таксі = by taxi)",
+  "тому": "so, that's why",
+  "у": "in, at (+ locative); у мене = I have; also the ending -у",
+  "ходим": "wrong: Russian for 'we go'; Ukrainian ми ходимо",
+  "ходимо": "go (often, a habit) · from ходи́ти, present, we",
+  "ходити": "to go, to walk (often, or there and back)",
+  "ходять": "go (often) · from ходи́ти, present, they (with ми say ходимо)",
+  "це": "this · from цей, neuter (це кафе = this café)",
+  "цукор": "sugar (after без say цукру)",
+  "цукора": "wrong: the о drops out; say цукру",
+  "цукру": "sugar · from цу́кор, genitive (без цукру)",
+  "чай": "tea",
+  "часто": "often",
+  "чекаємо": "are waiting · from чека́ти, present, we",
+  "ю": "the letter ю (yu)",
+  "я": "I",
+  "ї": "the letter ї (yi)",
+  "їдемо": "are going (by transport) · from ї́хати, present, we",
+  "їли": "ate · from ї́сти, past, we / they",
+  "їсти": "to eat",
+  "їхати": "to go by transport (one trip)"
+ }
+}

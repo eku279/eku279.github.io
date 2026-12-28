@@ -1,0 +1,289 @@
+{
+ "day": 26,
+ "date": "2026-12-23",
+ "slot": "morning",
+ "title": "Різдвяна вечеря: a Christmas dinner, and verb pairs",
+ "grammar": {
+  "title": "Verb aspect 1/3: process or result (готував / приготував, їв / з'їв, брав / взяв)",
+  "intro": "Most Ukrainian verbs come in pairs. Both verbs have the same basic meaning, but they look at the action in different ways. The first one (imperfective) is about the process or a habit: Я довго готував = I was cooking for a long time. The second one (perfective) is about one finished result: Я приготував рибу = I cooked the fish, and it is ready. The past endings are the ones you know: -в, -ла, -ло, -ли. In the table, the first word is the process and the second is the result.",
+  "table": [
+   [
+    "готувати · to cook",
+    "приготувати",
+    "Я довго готував. Я приготував рибу."
+   ],
+   [
+    "робити · to do, make",
+    "зробити",
+    "Що ти робив? Я зробив чай."
+   ],
+   [
+    "читати · to read",
+    "прочитати",
+    "Ми читали Біблію. Ми прочитали один розділ."
+   ],
+   [
+    "писати · to write",
+    "написати",
+    "Лі довго писала. Вона написала повідомлення."
+   ],
+   [
+    "мити · to wash",
+    "помити",
+    "Андрій мив посуд. Він помив чашки."
+   ],
+   [
+    "пити · to drink",
+    "випити",
+    "Я пив каву щодня. Сьогодні я випив чай без цукру."
+   ],
+   [
+    "їсти · to eat",
+    "з'їсти",
+    "Ми їли довго. Ми з'їли всю рибу."
+   ],
+   [
+    "купувати · to buy",
+    "купити",
+    "Оксана часто купувала хліб тут. Учора вона купила сир."
+   ],
+   [
+    "брати · to take",
+    "взяти",
+    "Я завжди брав Біблію з собою. Сьогодні я взяв і зошит."
+   ]
+  ],
+  "tips": [
+   "Look for clue words. Довго, часто, завжди and щодня usually go with the process verb (готував). Уже and a clear result (it is ready, it is all gone) usually go with the result verb (приготував).",
+   "Many result verbs are the process verb plus a short prefix: при-, з-, про-, на-, по-, ви-. Some pairs change inside (купувати → купити), and a few are different words (брати → взяти). Learn the two together.",
+   "A result verb has no present tense. For something happening now, use only the process verb: Зараз я готую вечерю."
+  ],
+  "drill": [
+   {
+    "q": "Учора Андрій довго ___ вечерю. (готувати / приготувати)",
+    "opts": [
+     "приготував",
+     "готував",
+     "готувала",
+     "готувати"
+    ],
+    "a": "готував",
+    "en": "Yesterday Andriy was cooking dinner for a long time. (довго = process: готував)"
+   },
+   {
+    "q": "Оксана вже ___ рибу, можна їсти! (готувати / приготувати)",
+    "opts": [
+     "готувала",
+     "приготував",
+     "приготувала",
+     "приготувати"
+    ],
+    "a": "приготувала",
+    "en": "Oksana has already cooked the fish, we can eat! (a finished result, a woman: приготувала)"
+   },
+   {
+    "q": "Ми ___ весь суп. Більше немає! (їсти / з'їсти)",
+    "opts": [
+     "їли",
+     "з'їла",
+     "їдили",
+     "з'їли"
+    ],
+    "a": "з'їли",
+    "en": "We ate all the soup. There is no more! (all gone = result, ми: з'їли)"
+   },
+   {
+    "q": "Минулого року Андрій часто ___ рибу на цьому ринку. (купувати / купити)",
+    "opts": [
+     "купував",
+     "купив",
+     "покупав",
+     "купувала"
+    ],
+    "a": "купував",
+    "en": "Last year Andriy often bought fish at this market. (часто = a habit: купував; покупав is a Russian form)"
+   },
+   {
+    "q": "Можна йти! Андрій уже ___ подарунок. (брати / взяти)",
+    "opts": [
+     "брав",
+     "взяв",
+     "взяла",
+     "взял"
+    ],
+    "a": "взяв",
+    "en": "We can go! Andriy has already taken the gift. (уже + result, a man: взяв; взял is Russian)"
+   },
+   {
+    "q": "Едісон ___ китайську їжу. Вона буде готова о четвертій. (замовляти / замовити)",
+    "opts": [
+     "замовил",
+     "замовила",
+     "замовляв",
+     "замовив"
+    ],
+    "a": "замовив",
+    "en": "Edison ordered Chinese food. It will be ready at four. (one finished order, a man: замовив; -л is a Russian ending)"
+   },
+   {
+    "q": "Після вечері Андрій випив чай без ___. (цукор)",
+    "opts": [
+     "цукор",
+     "цукру",
+     "цукра",
+     "сахару"
+    ],
+    "a": "цукру",
+    "en": "After dinner Andriy drank tea without sugar. (без + genitive: цукру; сахару is Russian)"
+   },
+   {
+    "q": "Я запросив ___ на різдвяну вечерю. (друг)",
+    "opts": [
+     "друг",
+     "другу",
+     "друга",
+     "друже"
+    ],
+    "a": "друга",
+    "en": "I invited a friend to the Christmas dinner. (Кого? accusative: a person adds -а)"
+   }
+  ]
+ },
+ "gloss": {
+  "а": "and, but; also the ending -а",
+  "андрій": "Andriy (a man's name)",
+  "без": "without (+ genitive)",
+  "брав": "was taking, used to take · from бра́ти, past, he / I (a man); for one finished result say взяв",
+  "брати": "to take (process or habit; its pair is взяти)",
+  "буде": "will be · from бу́ти, future, he / she / it",
+  "біблію": "Bible · from Бі́блія, accusative",
+  "більше": "more (більше немає = there is no more)",
+  "в": "in, at (+ locative); to (+ accusative); also the masculine past ending -в",
+  "весь": "all, the whole (masculine)",
+  "вечерю": "dinner · from вече́ря, accusative",
+  "вечеря": "dinner, supper",
+  "вечері": "dinner · from вече́ря, genitive (після вечері = after dinner)",
+  "вже": "already (= уже, after a vowel)",
+  "взяв": "took · from взя́ти, past, he / I (a man)",
+  "взял": "wrong: -л is a Russian ending; say взяв",
+  "взяла": "took · from взя́ти, past, she (for a man say взяв)",
+  "взяти": "to take (one finished action; its pair is брати)",
+  "ви": "you (plural or polite); here the prefix ви- (пити → випити)",
+  "випив": "drank (it all) · from ви́пити, past, he / I (a man)",
+  "випити": "to drink (up) (one finished action; its pair is пити)",
+  "вона": "she; it (for a feminine noun)",
+  "всю": "all, the whole · from весь, feminine accusative (всю рибу)",
+  "він": "he",
+  "готова": "ready (feminine)",
+  "готував": "was cooking, cooked · from готува́ти, past, he / I (a man); process",
+  "готувала": "was cooking, cooked · from готува́ти, past, she; process",
+  "готувати": "to cook, to prepare (process or habit; its pair is приготувати)",
+  "готую": "am cooking, cook · from готува́ти, present, I",
+  "довго": "for a long time",
+  "друг": "friend (after запросив you need друга)",
+  "друга": "friend · from друг, accusative (a living masculine noun adds -а)",
+  "другу": "to a friend · from друг, dative; wrong here: after запросив say друга",
+  "друже": "friend! · from друг, vocative (used to call a friend); wrong here: say друга",
+  "едісон": "Edison",
+  "з": "with (+ instrumental: з собою); also the prefix з- (робити → зробити)",
+  "з'їв": "ate (it all) · from з'ї́сти, past, he / I (a man)",
+  "з'їла": "ate (it all) · from з'ї́сти, past, she (for ми say з'їли)",
+  "з'їли": "ate (it all) · from з'ї́сти, past, we / they",
+  "з'їсти": "to eat (up) (one finished action; its pair is їсти)",
+  "завжди": "always",
+  "замовив": "ordered · from замо́вити, past, he / I (a man)",
+  "замовил": "wrong: -л is a Russian ending; say замовив",
+  "замовила": "ordered · from замо́вити, past, she (for a man say замовив)",
+  "замовити": "to order (one finished order; its pair is замовляти)",
+  "замовляв": "was ordering, used to order · from замовля́ти, past, he / I (a man); for one finished order say замовив",
+  "замовляти": "to order (process or habit; its pair is замовити)",
+  "запросив": "invited · from запроси́ти, past, he / I (a man)",
+  "зараз": "now, right now",
+  "зошит": "notebook",
+  "зробив": "did, made · from зроби́ти, past, he / I (a man)",
+  "зробити": "to do, to make (one finished action; its pair is робити)",
+  "йти": "to go (on foot)",
+  "каву": "coffee · from ка́ва, accusative",
+  "китайську": "Chinese · from кита́йський, feminine accusative (китайську їжу)",
+  "кого": "whom · from хто, accusative",
+  "купив": "bought · from купи́ти, past, he / I (a man); one time, a result",
+  "купила": "bought · from купи́ти, past, she; one time, a result",
+  "купити": "to buy (one finished action; its pair is купувати)",
+  "купував": "was buying, used to buy · from купува́ти, past, he / I (a man); process or habit",
+  "купувала": "was buying, used to buy · from купува́ти, past, she; process or habit",
+  "купувати": "to buy (process or habit; its pair is купити)",
+  "л": "the Russian past ending -л (Ukrainian has -в)",
+  "ла": "the past ending -ла (she)",
+  "ли": "the past ending -ли (we / you / they)",
+  "ло": "the past ending -ло (it)",
+  "лі": "Li (a Chinese student's name)",
+  "ми": "we",
+  "мив": "was washing, washed · from ми́ти, past, he / I (a man); process",
+  "минулого": "last · from мину́лий, genitive (минулого року = last year)",
+  "мити": "to wash (process or habit; its pair is помити)",
+  "можна": "it is possible, may I, you can",
+  "на": "on, at (+ locative); to, for (+ accusative: на вечерю); also the prefix на- (писати → написати)",
+  "написала": "wrote · from написа́ти, past, she; result",
+  "написати": "to write (one finished action; its pair is писати)",
+  "немає": "there is no, there isn't (+ genitive)",
+  "о": "at (time: о четвертій = at four o'clock)",
+  "один": "one (masculine)",
+  "оксана": "Oksana (a woman's name)",
+  "пив": "was drinking, used to drink · from пи́ти, past, he / I (a man); process or habit",
+  "писала": "was writing, wrote · from писа́ти, past, she; process",
+  "писати": "to write (process or habit; its pair is написати)",
+  "пити": "to drink (process or habit; its pair is випити)",
+  "по": "around, along; here the prefix по- (мити → помити)",
+  "повідомлення": "message",
+  "подарунок": "gift, present",
+  "покупав": "wrong: a Russian form; say купував",
+  "помив": "washed · from поми́ти, past, he / I (a man); result",
+  "помити": "to wash (one finished action; its pair is мити)",
+  "посуд": "dishes (plates and cups; always singular)",
+  "при": "at, near; here the prefix при- (готувати → приготувати)",
+  "приготував": "cooked, prepared · from приготува́ти, past, he / I (a man); result",
+  "приготувала": "cooked, prepared · from приготува́ти, past, she; result",
+  "приготувати": "to cook, to prepare (one finished action; its pair is готувати)",
+  "про": "about; here the prefix про- (читати → прочитати)",
+  "прочитали": "read, finished reading · from прочита́ти, past, we / they; result",
+  "прочитати": "to read (to the end) (one finished action; its pair is читати)",
+  "після": "after (+ genitive)",
+  "рибу": "fish · from ри́ба, accusative",
+  "ринку": "market · from ри́нок, locative (на ринку = at the market)",
+  "робив": "was doing · from роби́ти, past, he / you (a man); process",
+  "робити": "to do, to make (process or habit; its pair is зробити)",
+  "розділ": "chapter",
+  "року": "year · from рік, genitive (минулого року = last year)",
+  "різдвяна": "Christmas (feminine: різдвяна вечеря)",
+  "різдвяну": "Christmas · from різдвя́ний, feminine accusative (різдвяну вечерю)",
+  "сахару": "wrong: a Russian word; say цукру",
+  "сир": "cheese",
+  "собою": "oneself · from себе, instrumental (з собою = with me, along)",
+  "суп": "soup",
+  "сьогодні": "today",
+  "ти": "you (one friend)",
+  "тут": "here",
+  "уже": "already",
+  "учора": "yesterday",
+  "хліб": "bread",
+  "цукор": "sugar (after без say цукру)",
+  "цукра": "wrong: this noun takes -у; say цукру",
+  "цукру": "sugar · from цу́кор, genitive (без цукру; the о drops out)",
+  "цьому": "this · from цей, locative (на цьому ринку = at this market)",
+  "чай": "tea",
+  "часто": "often",
+  "чашки": "cups · from ча́шка, accusative plural",
+  "четвертій": "four o'clock · from четве́рта, locative (о четвертій = at four)",
+  "читали": "were reading, read · from чита́ти, past, we / they; process",
+  "читати": "to read (process or habit; its pair is прочитати)",
+  "що": "what; that; who (людина, що = the person who)",
+  "щодня": "every day",
+  "я": "I",
+  "і": "and; also (взяв і зошит = took a notebook too)",
+  "їв": "was eating, ate · from ї́сти, past, he / I (a man); process",
+  "їдили": "wrong: this form does not exist; say їли or з'їли",
+  "їжу": "food · from ї́жа, accusative",
+  "їли": "were eating, ate · from ї́сти, past, we / they; process",
+  "їсти": "to eat (process or habit; its pair is з'їсти)"
+ }
+}

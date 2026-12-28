@@ -1,0 +1,246 @@
+{
+ "day": 17,
+ "date": "2026-12-18",
+ "slot": "evening",
+ "title": "Where are you going? Walking in Odesa and Saturday's English club",
+ "grammar": {
+  "title": "Verbs of motion 1/3: йти vs ходити",
+  "intro": "Ukrainian has two verbs for 'to go on foot'. Йти (іти) is one trip in one direction: right now, or one planned trip. Куди ти йдеш? Я йду в магазин. Завтра він іде до лікаря. Ходити is going many times, as a habit, there and back, or walking in general. Я ходжу пішки щодня. Щосуботи я ходжу на англійський клуб. Both verbs answer Куди? with в/на + accusative (в церкву, на клуб) or до + genitive (до моря, до лікаря). Part 2 adds їхати vs їздити (going by transport).",
+  "table": [
+   [
+    "я (йти)",
+    "іду / йду",
+    "one trip now: Я йду в магазин."
+   ],
+   [
+    "ти (йти)",
+    "ідеш / йдеш",
+    "Куди ти йдеш так пізно?"
+   ],
+   [
+    "він, вона (йти)",
+    "іде / йде",
+    "Завтра він іде до лікаря."
+   ],
+   [
+    "ми, ви, вони (йти)",
+    "ідемо, ідете, ідуть",
+    "the endings of йти: -у, -еш, -е, -емо, -ете, -уть"
+   ],
+   [
+    "я (ходити)",
+    "ходжу",
+    "habit: д → дж only in the я-form"
+   ],
+   [
+    "ти (ходити)",
+    "ходиш",
+    "Ти багато ходиш пішки?"
+   ],
+   [
+    "він, вона (ходити)",
+    "ходить",
+    "Брат ходить до вашої церкви. (= attends)"
+   ],
+   [
+    "ми, ви, вони (ходити)",
+    "ходимо, ходите, ходять",
+    "the endings of ходити: -иш, -ить, -имо, -ите, -ять"
+   ],
+   [
+    "Куди?",
+    "в церкву / до лікаря",
+    "both verbs: в/на + accusative or до + genitive"
+   ]
+  ],
+  "tips": [
+   "Ask yourself: one trip, one direction, now or on a set day? Use йти (я йду). A habit, many times, or there and back? Use ходити (я ходжу). Words like щодня, щосуботи, іноді and завжди usually go with ходити.",
+   "іду or йду? Both are right. After a vowel Ukrainians usually say йду (я йду, ти йдеш); after a consonant іду (він іде). Same with йти / іти.",
+   "Russian says иду and хожу; Ukrainian says іду (йду) and ходжу, not хожу. Ходити до церкви also means 'to attend church'."
+  ],
+  "drill": [
+   {
+    "q": "Куди ти ___ так пізно? (йти)",
+    "opts": [
+     "йдеш",
+     "ходиш",
+     "ходить",
+     "идешь"
+    ],
+    "a": "йдеш",
+    "en": "Where are you going so late? (one trip, right now: йти)"
+   },
+   {
+    "q": "Я ___ пішки щодня. (ходити)",
+    "opts": [
+     "хожу",
+     "ходжу",
+     "ходю",
+     "йду"
+    ],
+    "a": "ходжу",
+    "en": "I walk every day. (a habit: ходити; д → дж in the я-form)"
+   },
+   {
+    "q": "Щосуботи Едісон ___ в церкву. (ходити)",
+    "opts": [
+     "йде",
+     "ходе",
+     "ходить",
+     "ходит"
+    ],
+    "a": "ходить",
+    "en": "Every Saturday Edison goes to church. (habit: він ходить)"
+   },
+   {
+    "q": "Зараз ми ___ в магазин. (йти)",
+    "opts": [
+     "ідемо",
+     "ходимо",
+     "ідуть",
+     "идём"
+    ],
+    "a": "ідемо",
+    "en": "Right now we are going to the shop. (one trip now: ми ідемо)"
+   },
+   {
+    "q": "Студенти ___ на клуб кожну суботу. (ходити)",
+    "opts": [
+     "ходют",
+     "йдуть",
+     "ходять",
+     "ходить"
+    ],
+    "a": "ходять",
+    "en": "The students go to the club every Saturday. (habit: вони ходять)"
+   },
+   {
+    "q": "Ось Лі ___ до нас! (йти)",
+    "opts": [
+     "ходить",
+     "іде",
+     "иде",
+     "ідуть"
+    ],
+    "a": "іде",
+    "en": "Here comes Li to us! (one trip, right now: вона іде)"
+   },
+   {
+    "q": "Завтра брат іде до ___. (лікар)",
+    "opts": [
+     "лікаря",
+     "лікарю",
+     "лікара",
+     "лікар"
+    ],
+    "a": "лікаря",
+    "en": "Tomorrow my brother is going to the doctor. (до + genitive of a person: -я)"
+   },
+   {
+    "q": "Удома немає ___. (кава)",
+    "opts": [
+     "каву",
+     "кави",
+     "каві",
+     "кофе"
+    ],
+    "a": "кави",
+    "en": "There's no coffee at home. (немає + genitive: -а → -и)"
+   }
+  ]
+ },
+ "gloss": {
+  "а": "and, but (contrast)",
+  "англійський": "English · from англі́йський, masculine adjective (англійський клуб = English club)",
+  "багато": "a lot, much",
+  "брат": "brother",
+  "в": "in, to (в магазин = to the shop)",
+  "вашої": "your (plural/polite) · from ваш, feminine genitive (до вашої церкви)",
+  "ви": "you (plural/polite)",
+  "вона": "she",
+  "вони": "they",
+  "він": "he",
+  "д": "the letter д (д → дж in ходжу)",
+  "дж": "the sound дж (ходити → я ходжу)",
+  "до": "to, as far as (+ genitive: до моря, до лікаря)",
+  "е": "the ending -е (він іде)",
+  "едісон": "Edison (name)",
+  "емо": "the ending -емо (ми ідемо)",
+  "ете": "the ending -ете (ви ідете)",
+  "еш": "the ending -еш (ти ідеш)",
+  "завжди": "always",
+  "завтра": "tomorrow (до завтра = see you tomorrow)",
+  "зараз": "now, right now",
+  "и": "the ending -и (Russian spelling: Ukrainian uses і/е here)",
+  "иде": "wrong: Russian spelling (идёт); Ukrainian is іде / йде",
+  "идешь": "wrong: Russian (you go); Ukrainian is йдеш / ідеш",
+  "иду": "Russian 'I go' · Ukrainian is іду / йду",
+  "идём": "wrong: Russian (we go); Ukrainian is ідемо",
+  "имо": "the ending -имо (ми ходимо)",
+  "ите": "the ending -ите (ви ходите)",
+  "ить": "the ending -ить (він ходить)",
+  "иш": "the ending -иш (ти ходиш)",
+  "йде": "goes (one trip, one direction) · from йти, він/вона form (= іде)",
+  "йдеш": "you are going · from йти, ти-form (= ідеш)",
+  "йду": "I am going · from йти, я-form (= іду)",
+  "йдуть": "they are going · from йти, вони-form (= ідуть)",
+  "йти": "to go on foot, one trip, one direction (= іти)",
+  "кава": "coffee · from ка́ва, nominative",
+  "кави": "of coffee · from ка́ва, genitive (немає кави = there's no coffee)",
+  "каву": "wrong here: accusative of кава; after немає use the genitive кави",
+  "каві": "wrong here: locative/dative of кава; after немає use the genitive кави",
+  "клуб": "club · from клуб, accusative = nominative (на клуб = to the club)",
+  "кожну": "every · from ко́жний, feminine accusative (кожну суботу = every Saturday)",
+  "кофе": "wrong: Russian кофе; Ukrainian is кава (here: кави)",
+  "куди": "where to?",
+  "лі": "Li (name of a Chinese student)",
+  "лікар": "doctor · from лі́кар, nominative (wrong after до: use лікаря)",
+  "лікара": "wrong: the genitive of лікар is лікаря (soft ending -я)",
+  "лікарю": "wrong here: dative/vocative of лікар; after до use the genitive лікаря",
+  "лікаря": "doctor · from лі́кар, genitive after до (до лікаря = to the doctor)",
+  "магазин": "shop, store · from магази́н, accusative = nominative (в магазин)",
+  "ми": "we",
+  "моря": "the sea · from мо́ре, genitive (біля моря, до моря)",
+  "на": "to, on (на клуб = to the club)",
+  "нас": "us · from ми, genitive (до нас = to us)",
+  "немає": "there is no (+ genitive)",
+  "ось": "here (is), look (Ось Лі іде = Here comes Li)",
+  "пізно": "late",
+  "пішки": "on foot",
+  "студенти": "students · from студе́нт, plural",
+  "суботу": "Saturday · from субо́та, accusative (у суботу = on Saturday; кожну суботу = every Saturday)",
+  "так": "yes; so (так пізно = so late)",
+  "ти": "you (informal)",
+  "у": "in, to; on (у суботу = on Saturday)",
+  "удома": "at home",
+  "уть": "the ending -уть (вони ідуть)",
+  "ходе": "wrong: not a Ukrainian form; він/вона form is ходить",
+  "ходжу": "I go (regularly), I walk · from ходи́ти, я-form (д → дж)",
+  "ходимо": "we go (regularly) · from ходи́ти, ми-form",
+  "ходит": "wrong: Russian spelling; Ukrainian is ходить",
+  "ходите": "you go (regularly) · from ходи́ти, ви-form",
+  "ходити": "to go on foot many times, as a habit; to walk; to attend",
+  "ходить": "goes (regularly), attends · from ходи́ти, він/вона form",
+  "ходиш": "you go (regularly), you walk · from ходи́ти, ти-form",
+  "ходю": "wrong: the я-form of ходити is ходжу (д → дж)",
+  "ходют": "wrong: not a Ukrainian form; вони-form is ходять",
+  "ходять": "they go (regularly) · from ходи́ти, вони-form",
+  "хожу": "wrong: Russian хожу; Ukrainian is ходжу",
+  "церкви": "of the church · from це́рква, genitive (до вашої церкви)",
+  "церкву": "church · from це́рква, accusative (в церкву = to church)",
+  "щодня": "every day",
+  "щосуботи": "every Saturday",
+  "я": "I",
+  "ять": "the ending -ять (вони ходять)",
+  "іде": "goes (one trip, one direction) · from іти́, він/вона form (= йде)",
+  "ідемо": "we are going · from іти́, ми-form",
+  "ідете": "you are going · from іти́, ви-form",
+  "ідеш": "you are going · from іти́, ти-form (= йдеш)",
+  "іду": "I am going · from іти́, я-form (= йду)",
+  "ідуть": "they are going · from іти́, вони-form",
+  "іноді": "sometimes",
+  "іти": "to go on foot, one trip (= йти)",
+  "їздити": "to go by transport, regularly (part 2)",
+  "їхати": "to go by transport, one trip (part 2)"
+ }
+}

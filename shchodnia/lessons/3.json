@@ -1,0 +1,235 @@
+{
+ "day": 3,
+ "date": "2026-12-09",
+ "slot": "evening",
+ "title": "An evening without power: a flashlight, a generator and the locative",
+ "grammar": {
+  "title": "Where? Locative mixed practice: в or у, and all the endings together",
+  "intro": "Today you met the locative after в/у and на (Де?) and the sound changes к → ц, г → з, х → с. Tonight put it all together in one evening at home without power. One new small rule: в and у mean the same thing, and Ukrainians simply pick the one that sounds smoother.",
+  "table": [
+   [
+    "під'їзд",
+    "у під'їзді",
+    "consonant + -і"
+   ],
+   [
+    "балкон",
+    "на балконі",
+    "на for an open place; consonant + -і"
+   ],
+   [
+    "кухня",
+    "на кухні",
+    "-я → -і; кухня takes на"
+   ],
+   [
+    "темрява",
+    "у темряві",
+    "-а → -і"
+   ],
+   [
+    "ліхтарик",
+    "у ліхтарику",
+    "nouns in -ик take -у"
+   ],
+   [
+    "свічка",
+    "при свічці",
+    "при + locative = by (a light); к → ц"
+   ],
+   [
+    "аптека",
+    "в аптеці",
+    "review: к → ц before -і"
+   ],
+   [
+    "поверх",
+    "на поверсі",
+    "review: х → с before -і"
+   ],
+   [
+    "кафе",
+    "у кафе",
+    "review: loanword, never changes"
+   ]
+  ],
+  "tips": [
+   "в or у: after a vowel say в (живу в Одесі, не в церкві); after a consonant or at the start of a sentence say у (як у квартирі, У під'їзді темно). Both mean the same; this just keeps speech smooth.",
+   "Nouns ending in -ик or -ок usually take -у: у ліхтарику, на столику. Most other nouns take -і: на балконі, у під'їзді.",
+   "при + locative means 'by' or 'with' a light: при свічці = by candlelight. The verse tonight says у темряві, 'in the darkness'."
+  ],
+  "drill": [
+   {
+    "q": "Коли немає світла, ми сидимо в ___. (темрява)",
+    "opts": [
+     "темряву",
+     "темряві",
+     "темряве",
+     "темрява"
+    ],
+    "a": "темряві",
+    "en": "When there is no power, we sit in the dark."
+   },
+   {
+    "q": "Генератор стоїть на ___. (балкон)",
+    "opts": [
+     "балконі",
+     "балконе",
+     "балкону",
+     "балкон"
+    ],
+    "a": "балконі",
+    "en": "The generator stands on the balcony."
+   },
+   {
+    "q": "Батарейки в ___. (ліхтарик)",
+    "opts": [
+     "ліхтарике",
+     "ліхтариці",
+     "ліхтарик",
+     "ліхтарику"
+    ],
+    "a": "ліхтарику",
+    "en": "The batteries are in the flashlight."
+   },
+   {
+    "q": "Сусідка чекає в ___. (під'їзд)",
+    "opts": [
+     "під'їзде",
+     "під'їзд",
+     "під'їзді",
+     "під'їзду"
+    ],
+    "a": "під'їзді",
+    "en": "The neighbor (f.) is waiting in the stairwell."
+   },
+   {
+    "q": "Ми п'ємо чай на ___. (кухня)",
+    "opts": [
+     "кухню",
+     "кухні",
+     "кухне",
+     "кухня"
+    ],
+    "a": "кухні",
+    "en": "We drink tea in the kitchen."
+   },
+   {
+    "q": "Я купую ліки в ___. (аптека)",
+    "opts": [
+     "аптеці",
+     "аптеке",
+     "аптекі",
+     "аптеку"
+    ],
+    "a": "аптеці",
+    "en": "I buy medicine at the pharmacy."
+   },
+   {
+    "q": "Моя квартира на дев'ятому ___. (поверх)",
+    "opts": [
+     "поверхі",
+     "поверхе",
+     "поверх",
+     "поверсі"
+    ],
+    "a": "поверсі",
+    "en": "My apartment is on the ninth floor."
+   },
+   {
+    "q": "Едісон до шостої на ___. (робота)",
+    "opts": [
+     "роботу",
+     "роботі",
+     "работі",
+     "роботе"
+    ],
+    "a": "роботі",
+    "en": "Edison is at work until six."
+   }
+  ]
+ },
+ "gloss": {
+  "а": "and, but (mild contrast)",
+  "аптека": "pharmacy · noun апте́ка",
+  "аптеке": "not Ukrainian (a Russian form) · the correct locative is в аптеці",
+  "аптеку": "pharmacy · from апте́ка, accusative (a direction or object, not a location)",
+  "аптекі": "not a correct form · к changes to ц: в аптеці",
+  "аптеці": "at the pharmacy · from апте́ка, locative (к → ц)",
+  "балкон": "balcony · noun балко́н",
+  "балконе": "not Ukrainian (a Russian form) · the correct locative is на балконі",
+  "балкону": "wrong ending here · балкон takes -і: на балконі",
+  "балконі": "on the balcony · from балко́н, locative",
+  "батарейки": "batteries · from батаре́йка, plural",
+  "в": "in, at (same as у; used after a vowel)",
+  "г": "the letter г (it changes to з before the locative -і)",
+  "генератор": "generator · noun генера́тор",
+  "де": "where (at what place?)",
+  "дев'ятому": "ninth · from дев'я́тий, locative masculine (на дев'ятому поверсі)",
+  "до": "to, until (takes the genitive: до нас, до шостої)",
+  "едісон": "Edison (name)",
+  "живу": "I live · from жи́ти",
+  "з": "with (+ instrumental: з нами) or from (+ genitive: з роботи)",
+  "ик": "the noun ending -ик (such nouns take -у in the locative: у ліхтарику)",
+  "к": "the letter к (it changes to ц before the locative -і)",
+  "кафе": "café · кафе́, never changes its form",
+  "квартира": "apartment · noun кварти́ра",
+  "квартирі": "in the apartment · from кварти́ра, locative",
+  "коли": "when",
+  "купую": "I buy · from купува́ти",
+  "кухне": "not Ukrainian (a Russian form) · the correct locative is на кухні",
+  "кухню": "kitchen · from ку́хня, accusative (direction: приходьте на кухню = come to the kitchen)",
+  "кухня": "kitchen · noun ку́хня",
+  "кухні": "in the kitchen · from ку́хня, locative (на кухні)",
+  "ліки": "medicine · лі́ки (plural noun)",
+  "ліхтарик": "flashlight · noun ліхта́рик",
+  "ліхтарике": "not Ukrainian (a Russian form) · the correct locative is у ліхтарику",
+  "ліхтарику": "in the flashlight · from ліхта́рик, locative (-ик nouns take -у)",
+  "ліхтариці": "not a correct form · -ик nouns take -у: у ліхтарику",
+  "ми": "we",
+  "моя": "my · from мій, feminine",
+  "на": "on, at (+ locative for where: на кухні; + accusative for where to: на кухню)",
+  "не": "not",
+  "немає": "there is no, there isn't · (takes the genitive: немає світла)",
+  "одесі": "in Odesa · from Оде́са, locative",
+  "ок": "the noun ending -ок (such nouns often take -у in the locative)",
+  "п'ємо": "we drink · from пи́ти",
+  "поверсі": "on the floor · from по́верх, locative (х → с)",
+  "поверх": "floor, storey · noun по́верх",
+  "поверхе": "not Ukrainian (a Russian form) · the correct locative is на поверсі",
+  "поверхі": "not a correct form · х changes to с: на поверсі",
+  "при": "by, with (a light) · takes the locative (при свічці = by candlelight)",
+  "під'їзд": "entrance hall, stairwell · noun під'ї́зд",
+  "під'їзде": "not Ukrainian (a Russian form) · the correct locative is у під'їзді",
+  "під'їзду": "wrong ending here · під'їзд takes -і: у під'їзді",
+  "під'їзді": "in the stairwell · from під'ї́зд, locative",
+  "работі": "not Ukrainian (from Russian работа) · the correct form is на роботі",
+  "робота": "work, job · noun робо́та",
+  "роботе": "not Ukrainian (a Russian form) · the correct locative is на роботі",
+  "роботу": "work · from робо́та, accusative (direction: на роботу = to work)",
+  "роботі": "at work · from робо́та, locative (на роботі)",
+  "с": "the letter с (х changes to с before the locative -і)",
+  "світла": "light, power · from сві́тло, genitive (немає світла = there is no power)",
+  "свічка": "candle · noun сві́чка",
+  "свічці": "by the candle · from сві́чка, locative (при свічці = by candlelight; к → ц)",
+  "сидимо": "we sit · from сиді́ти",
+  "столику": "on the little table · from сто́лик, locative (-ик nouns take -у)",
+  "стоїть": "stands · from стоя́ти, he/she/it",
+  "сусідка": "neighbor (woman) · сусі́дка",
+  "темно": "(it is) dark",
+  "темрява": "darkness · noun те́мрява",
+  "темряве": "not Ukrainian (a Russian-style ending) · the correct locative is в темряві",
+  "темряву": "darkness · from те́мрява, accusative (not for location)",
+  "темряві": "in the dark · from те́мрява, locative",
+  "у": "in, at (same as в; used after a consonant or at the start)",
+  "х": "the letter х (it changes to с before the locative -і)",
+  "ц": "the letter ц (к becomes ц before the locative -і)",
+  "церкві": "at church · from це́рква, locative",
+  "чай": "tea",
+  "чекає": "waits · from чека́ти, he/she",
+  "шостої": "six o'clock · from шо́ста (годи́на), genitive (до шостої = until six)",
+  "я": "I",
+  "як": "how",
+  "і": "and"
+ }
+}

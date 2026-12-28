@@ -1,0 +1,238 @@
+{
+ "day": 5,
+ "date": "2026-12-10",
+ "slot": "afternoon",
+ "title": "A phone call: inviting a friend and his brother",
+ "grammar": {
+  "title": "Whom? The accusative, part 2: people and pronouns",
+  "intro": "This morning you learned the accusative for things: я п'ю каву, я беру чай. Now people. A masculine noun for a person or an animal takes -а or -я: брат → брата, Андрій → Андрія, учитель → учителя. A feminine person follows the same rule as things: мама → маму. Pronouns have their own forms: мене, тебе, його, її, нас, вас, їх. Feminine nouns in -ь do not change: сіль → сіль.",
+  "table": [
+   [
+    "брат",
+    "брата",
+    "masculine person: + а (Можна взяти брата?)"
+   ],
+   [
+    "Андрій",
+    "Андрія",
+    "masculine person in -й → -я"
+   ],
+   [
+    "учитель",
+    "учителя",
+    "masculine person in -ь → -я"
+   ],
+   [
+    "мама",
+    "маму",
+    "feminine person: -а → -у, like things"
+   ],
+   [
+    "я",
+    "мене",
+    "Ти мене чуєш?"
+   ],
+   [
+    "ти",
+    "тебе",
+    "Я тебе запрошую."
+   ],
+   [
+    "він / вона",
+    "його / її",
+    "after a preposition: за нього / за неї"
+   ],
+   [
+    "ми / ви / вони",
+    "нас / вас / їх",
+    "after a preposition: за нас / за вас / за них"
+   ],
+   [
+    "сіль",
+    "сіль",
+    "feminine in -ь: no change"
+   ]
+  ],
+  "tips": [
+   "Is it alive? A masculine thing does not change: я бачу автобус. A masculine person or animal takes -а or -я: я бачу брата, я бачу Андрія.",
+   "After a preposition, його, її and їх get н-: молитися за нього, за неї, за них. Without a preposition: я бачу його, я знаю її.",
+   "молитися за + accusative: я молюся за тебе, за маму, за Андрія. Days of the week also take в or у + accusative: в суботу, у неділю."
+  ],
+  "drill": [
+   {
+    "q": "Ти ___ чуєш? (я)",
+    "opts": [
+     "мені",
+     "мене",
+     "меня",
+     "я"
+    ],
+    "a": "мене",
+    "en": "Can you hear me?"
+   },
+   {
+    "q": "Можна взяти ___? (брат)",
+    "opts": [
+     "брат",
+     "брату",
+     "брата",
+     "братом"
+    ],
+    "a": "брата",
+    "en": "Can I bring my brother?"
+   },
+   {
+    "q": "Я знаю ___. (Андрій)",
+    "opts": [
+     "Андрія",
+     "Андрій",
+     "Андрея",
+     "Андрію"
+    ],
+    "a": "Андрія",
+    "en": "I know Andriy."
+   },
+   {
+    "q": "Ми молимося за ___. (мама)",
+    "opts": [
+     "мамі",
+     "мама",
+     "мамою",
+     "маму"
+    ],
+    "a": "маму",
+    "en": "We are praying for Mom."
+   },
+   {
+    "q": "Я запрошую ___ на вивчення Біблії. (ви)",
+    "opts": [
+     "вам",
+     "вас",
+     "ви",
+     "вами"
+    ],
+    "a": "вас",
+    "en": "I'm inviting you to Bible study."
+   },
+   {
+    "q": "Увечері ми молимося за ___. (вона)",
+    "opts": [
+     "її",
+     "нею",
+     "ней",
+     "неї"
+    ],
+    "a": "неї",
+    "en": "In the evening we pray for her."
+   },
+   {
+    "q": "Нова батарейка вже в ___. (ліхтарик)",
+    "opts": [
+     "ліхтарику",
+     "ліхтариці",
+     "ліхтарик",
+     "ліхтарике"
+    ],
+    "a": "ліхтарику",
+    "en": "The new battery is already in the flashlight. (Де? review: -ик → -ику)"
+   },
+   {
+    "q": "Ліки лежать у ___. (сумка)",
+    "opts": [
+     "сумку",
+     "сумкі",
+     "сумці",
+     "сумке"
+    ],
+    "a": "сумці",
+    "en": "The medicine is in the bag. (Де? review: к → ц)"
+   }
+  ]
+ },
+ "gloss": {
+  "а": "and, but; also the ending -а in the grammar notes",
+  "автобус": "bus · noun авто́бус (accusative is the same: я бачу автобус)",
+  "андрея": "not Ukrainian (a Russian form) · the correct accusative is Андрія",
+  "андрій": "Andriy (a man's name)",
+  "андрію": "Andriy · from Андрі́й, dative (to Andriy: дзвонить Андрію); wrong in the drill",
+  "андрія": "Andriy · from Андрі́й, accusative (a person: -й → -я)",
+  "батарейка": "battery · noun батаре́йка",
+  "бачу": "I see · from ба́чити",
+  "беру": "I take, I'm getting · from бра́ти",
+  "брат": "brother",
+  "брата": "brother · from брат, accusative (a person: + а)",
+  "братом": "wrong here: instrumental (with a brother) · the accusative is брата",
+  "брату": "wrong here: dative (to a brother) · the accusative is брата",
+  "біблії": "of the Bible · from Бі́блія, genitive (вивчення Біблії = Bible study)",
+  "в": "in, at; into, to (with Куди?)",
+  "вам": "wrong here: dative (to you) · the accusative is вас",
+  "вами": "wrong here: instrumental (with you) · the accusative is вас",
+  "вас": "you · from ви, accusative",
+  "вже": "already",
+  "взяти": "to take, to bring · взя́ти (perfective of бра́ти)",
+  "ви": "you (plural or polite)",
+  "вивчення": "study, studying · noun ви́вчення (вивчення Біблії = Bible study)",
+  "вона": "she",
+  "вони": "they",
+  "він": "he",
+  "де": "where? (location; takes the locative)",
+  "за": "for (+ accusative: молитися за маму)",
+  "запрошую": "I invite · from запрошува́ти",
+  "знаю": "I know · from зна́ти",
+  "ик": "the ending -ик (ліхтарик)",
+  "ику": "the locative ending -ику (у ліхтарику)",
+  "й": "the letter й (Андрій → Андрія: -й → -я)",
+  "його": "him; his · from він, accusative (я бачу його); as his it never changes (його мама)",
+  "к": "the letter к (changes to ц before -і: сумка → у сумці)",
+  "каву": "coffee · from ка́ва, accusative (-а → -у)",
+  "лежать": "lie, are lying · from лежа́ти, they",
+  "ліки": "medicine (plural noun ліки)",
+  "ліхтарик": "flashlight · noun ліхта́рик",
+  "ліхтарике": "not Ukrainian (a Russian form) · the correct locative is у ліхтарику",
+  "ліхтарику": "in the flashlight · from ліхта́рик, locative (-ик nouns take -у)",
+  "ліхтариці": "not a correct form · -ик nouns take -у: у ліхтарику",
+  "мама": "mom · ма́ма",
+  "мамою": "wrong here: instrumental (with mom) · the accusative is маму",
+  "маму": "mom · from ма́ма, accusative (-а → -у)",
+  "мамі": "to mom · from ма́ма, dative (дзвоню мамі); wrong in the drill",
+  "мене": "me · from я, accusative (від мене = from me, genitive, same form)",
+  "меня": "not Ukrainian (a Russian form) · the correct form is мене",
+  "мені": "wrong here: dative (to me) · the accusative is мене",
+  "ми": "we",
+  "можна": "may, can (it is allowed) · мо́жна",
+  "молимося": "we pray · from моли́тися",
+  "молитися": "to pray · моли́тися",
+  "молюся": "I pray · from моли́тися",
+  "н": "the letter н (added after a preposition: за неї, за нього)",
+  "на": "on, at; to (with Куди?)",
+  "нас": "us · from ми, accusative (Він нас полюбив)",
+  "неділю": "Sunday · from неді́ля, accusative (у неділю = on Sunday)",
+  "ней": "not Ukrainian (a Russian form) · the correct form is за неї",
+  "нею": "wrong here: instrumental (with her) · after за (for) say за неї",
+  "неї": "her · from вона, accusative after a preposition (за неї)",
+  "них": "them · from вони, after a preposition (за них)",
+  "нова": "new · from нови́й, feminine",
+  "нього": "him · from він, after a preposition (за нього)",
+  "п'ю": "I drink · from пи́ти",
+  "суботу": "Saturday · from субо́та, accusative (в суботу = on Saturday)",
+  "сумка": "bag · noun су́мка",
+  "сумке": "not Ukrainian (a Russian form) · the correct locative is у сумці",
+  "сумку": "wrong here: accusative (Куди?) · Де? needs у сумці",
+  "сумкі": "not a correct form · к changes to ц: у сумці",
+  "сумці": "in the bag · from су́мка, locative (к → ц)",
+  "сіль": "salt · noun сіль (feminine in -ь; accusative is the same)",
+  "тебе": "you · from ти, accusative",
+  "ти": "you (one friend)",
+  "у": "in, at; into, to (same as в)",
+  "увечері": "in the evening",
+  "учитель": "teacher · noun учи́тель",
+  "учителя": "teacher · from учи́тель, accusative (a person: -ь → -я)",
+  "ц": "the letter ц (сумка → у сумці)",
+  "чай": "tea (accusative is the same)",
+  "чуєш": "you hear · from чу́ти, ти",
+  "ь": "the soft sign ь (учитель → учителя; сіль does not change)",
+  "я": "I; also the ending -я",
+  "їх": "them · from вони, accusative (за них after a preposition)",
+  "її": "her · from вона, accusative without a preposition; wrong after за: say за неї"
+ }
+}

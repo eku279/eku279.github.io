@@ -1,0 +1,226 @@
+{
+ "day": 6,
+ "date": "2026-12-10",
+ "slot": "evening",
+ "title": "The landlady's visit: where it is and where it goes",
+ "grammar": {
+  "title": "Where or where to? The accusative and the locative together",
+  "intro": "Today you put both cases side by side. Де? (where) asks about a place where something is or happens, and takes the locative: у церкві, на кухні, у дворі. Куди? (where to) asks about direction, and takes the accusative: у церкву, на кухню, у двір. The prepositions в/у and на are the same; only the ending tells you which question it answers. The accusative also marks the object: я запрошую майстра, я плачу за воду.",
+  "table": [
+   [
+    "церква (Куди?)",
+    "у церкву",
+    "accusative: -а → -у (direction)"
+   ],
+   [
+    "церква (Де?)",
+    "у церкві",
+    "locative: -а → -і (place)"
+   ],
+   [
+    "двір (Куди?)",
+    "у двір",
+    "accusative: a masculine thing does not change"
+   ],
+   [
+    "двір (Де?)",
+    "у дворі",
+    "locative: + і, and і → о inside the word"
+   ],
+   [
+    "аптека (Куди?)",
+    "в аптеку",
+    "accusative: -а → -у"
+   ],
+   [
+    "аптека (Де?)",
+    "в аптеці",
+    "locative: к → ц before -і"
+   ],
+   [
+    "поверх (Де?)",
+    "на поверсі",
+    "locative: х → с before -і"
+   ],
+   [
+    "майстер (кого?)",
+    "майстра",
+    "accusative of a person: + а, and the е drops"
+   ]
+  ],
+  "tips": [
+   "Ask the question first. Verbs of being and doing in a place (жити, працювати, стояти, бути) go with Де? and the locative. Verbs of going, carrying and putting (іти, нести, виносити) go with Куди? and the accusative.",
+   "A masculine thing looks the same in the accusative: у двір, у контейнер. A masculine person changes: я запрошую майстра.",
+   "платити за + accusative, like молитися за: я плачу за світло, за воду, за квартиру."
+  ],
+  "drill": [
+   {
+    "q": "Сміття несіть у ___. (контейнер)",
+    "opts": [
+     "контейнер",
+     "контейнері",
+     "контейнеру",
+     "контейнера"
+    ],
+    "a": "контейнер",
+    "en": "Take the trash to the container."
+   },
+   {
+    "q": "Контейнер стоїть у ___. (двір)",
+    "opts": [
+     "двір",
+     "дворі",
+     "дворе",
+     "двірі"
+    ],
+    "a": "дворі",
+    "en": "The container is in the yard."
+   },
+   {
+    "q": "Я плачу за ___. (квартира)",
+    "opts": [
+     "квартира",
+     "квартирі",
+     "квартиру",
+     "квартиры"
+    ],
+    "a": "квартиру",
+    "en": "I pay for the apartment."
+   },
+   {
+    "q": "Лічильник на ___. (стіна)",
+    "opts": [
+     "стіну",
+     "стене",
+     "стіна",
+     "стіні"
+    ],
+    "a": "стіні",
+    "en": "The meter is on the wall."
+   },
+   {
+    "q": "Завтра я запрошую ___. (майстер)",
+    "opts": [
+     "майстер",
+     "майстра",
+     "майстеру",
+     "мастера"
+    ],
+    "a": "майстра",
+    "en": "Tomorrow I'm inviting the handyman."
+   },
+   {
+    "q": "У неділю ми йдемо в ___. (церква)",
+    "opts": [
+     "церкві",
+     "церква",
+     "церкву",
+     "церковь"
+    ],
+    "a": "церкву",
+    "en": "On Sunday we go to church."
+   },
+   {
+    "q": "Оксана працює в ___. (аптека)",
+    "opts": [
+     "аптеці",
+     "аптекі",
+     "аптеку",
+     "аптеке"
+    ],
+    "a": "аптеці",
+    "en": "Oksana works at a pharmacy."
+   },
+   {
+    "q": "Едісон живе на третьому ___. (поверх)",
+    "opts": [
+     "поверху",
+     "поверх",
+     "поверхі",
+     "поверсі"
+    ],
+    "a": "поверсі",
+    "en": "Edison lives on the third floor."
+   }
+  ]
+ },
+ "gloss": {
+  "а": "and, but; also the ending -а in the grammar notes",
+  "аптека": "pharmacy · noun апте́ка",
+  "аптеке": "not Ukrainian (a Russian form) · the correct locative is в аптеці",
+  "аптеку": "to the pharmacy · from апте́ка, accusative (Куди?); wrong after працює: say в аптеці",
+  "аптекі": "wrong ending: к must change to ц before -і · the correct locative is в аптеці",
+  "аптеці": "at the pharmacy · from апте́ка, locative (Де?), к → ц",
+  "бути": "to be · бу́ти",
+  "в": "in, at (Де?); into, to (Куди?)",
+  "виносити": "to take out, to carry out · виноси́ти",
+  "воду": "water · from вода́, accusative (платити за воду)",
+  "дворе": "not Ukrainian (a Russian form) · the correct locative is у дворі",
+  "дворі": "in the yard · from двір, locative (Де?), і → о",
+  "двір": "yard, courtyard · двір; also accusative (Куди? у двір)",
+  "двірі": "wrong form: the і changes to о · the correct locative is у дворі",
+  "де": "where (Де? location)",
+  "е": "the letter е (it drops in майстер → майстра)",
+  "едісон": "Edison",
+  "живе": "lives · from жи́ти, he/she",
+  "жити": "to live · жи́ти",
+  "за": "for (+ accusative: платити за, молитися за)",
+  "завтра": "tomorrow · за́втра",
+  "запрошую": "I invite · from запрошува́ти, я",
+  "йдемо": "we go, we are going · from іти́, ми",
+  "к": "the letter к (it changes to ц before -і)",
+  "квартира": "apartment · кварти́ра",
+  "квартиру": "apartment · from кварти́ра, accusative (платити за квартиру)",
+  "квартиры": "not Ukrainian (a Russian form) · the correct accusative is квартиру",
+  "квартирі": "in the apartment · from кварти́ра, locative (Де?); wrong after за: say за квартиру",
+  "кого": "whom · from хто, accusative",
+  "контейнер": "container, dumpster · контейне́р; accusative is the same (у контейнер)",
+  "контейнера": "wrong here: a thing does not take -а in the accusative · say у контейнер",
+  "контейнеру": "wrong here · Куди? takes the accusative: у контейнер",
+  "контейнері": "in the container · from контейне́р, locative (Де?); wrong with несіть: say у контейнер",
+  "куди": "where to · куди́ (Куди? direction)",
+  "кухню": "kitchen · from ку́хня, accusative (Куди? на кухню)",
+  "кухні": "in the kitchen · from ку́хня, locative (Де? на кухні)",
+  "лічильник": "meter · лічи́льник",
+  "майстер": "handyman, repairman · ма́йстер",
+  "майстеру": "to the handyman · from ма́йстер, dative; wrong after запрошую: say майстра",
+  "майстра": "the handyman · from ма́йстер, accusative (a person: + а, е drops)",
+  "мастера": "not Ukrainian (a Russian word) · the correct form is майстра",
+  "ми": "we",
+  "молитися": "to pray · моли́тися",
+  "на": "on, at (Де?); onto, to (Куди?)",
+  "неділю": "Sunday · from неді́ля, accusative (в неділю = on Sunday)",
+  "нести": "to carry · нести́",
+  "несіть": "carry, take (please) · from нести́, imperative (ви)",
+  "о": "the letter о (і → о in двір → дворі)",
+  "оксана": "Oksana (a woman's name)",
+  "платити": "to pay · плати́ти",
+  "плачу": "I pay · from плати́ти, я (т → ч)",
+  "поверсі": "on the floor · from по́верх, locative (Де?), х → с",
+  "поверх": "floor, storey · по́верх",
+  "поверху": "wrong ending here · the locative of поверх is на поверсі",
+  "поверхі": "wrong: х must change to с · the correct locative is на поверсі",
+  "працювати": "to work · працюва́ти",
+  "працює": "works · from працюва́ти, he/she/it",
+  "с": "the letter с (х → с in поверх → поверсі)",
+  "світло": "light; electricity · сві́тло, accusative is the same (за світло)",
+  "сміття": "trash, garbage · сміття́",
+  "стене": "not Ukrainian (a Russian form) · the correct locative is на стіні",
+  "стояти": "to stand · стоя́ти",
+  "стоїть": "stands, is (located) · from стоя́ти, he/she/it",
+  "стіна": "wall · стіна́",
+  "стіну": "wall · from стіна́, accusative (Куди? на стіну); wrong here: say на стіні",
+  "стіні": "on the wall · from стіна́, locative (Де?)",
+  "третьому": "third · from тре́тій, locative (на третьому поверсі)",
+  "у": "in, at (Де?); into, to (Куди?)",
+  "х": "the letter х (it changes to с before -і)",
+  "ц": "the letter ц (к → ц before -і)",
+  "церква": "church · це́рква",
+  "церкву": "to church · from це́рква, accusative (Куди?)",
+  "церкві": "in church · from це́рква, locative (Де?); wrong after йдемо в: say в церкву",
+  "церковь": "not Ukrainian (a Russian word) · say церкву",
+  "я": "I",
+  "і": "and; also the ending -і in the grammar notes",
+  "іти": "to go (on foot) · іти́"
+ }
+}

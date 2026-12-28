@@ -1,0 +1,237 @@
+{
+ "day": 24,
+ "date": "2026-12-22",
+ "slot": "afternoon",
+ "title": "Андрій застудився: a trip to the doctor and the pharmacy",
+ "grammar": {
+  "title": "Review 2/3: verbs of motion and the past tense (йду, ходжу, їдемо, ходив, пішла, їхали)",
+  "intro": "This is the second of three review lessons, so there is no new grammar point. Before you choose a verb of motion, ask two questions. On foot or by transport? One trip or a habit? Now, on foot: я йду. Often: я ходжу. Now, by taxi: ми їдемо. In the past, ходив means he went and came back, їхали means we were on the way, and пішла means she set off. The past ending shows who: -в for a man, -ла for a woman, -ли for ми and вони.",
+  "table": [
+   [
+    "йти · now, on foot (я)",
+    "йду",
+    "Зараз я йду до лікаря пішки."
+   ],
+   [
+    "ходити · a habit (я)",
+    "ходжу",
+    "Я часто ходжу до лікаря."
+   ],
+   [
+    "їхати · now, by transport (ми)",
+    "їдемо",
+    "Зараз ми їдемо до лікаря на таксі."
+   ],
+   [
+    "їхати · past, on the way (ми)",
+    "їхали",
+    "Коли ми їхали до лікаря, ми застрягли у заторі."
+   ],
+   [
+    "ходити · past, there and back (він)",
+    "ходив",
+    "Вчора Андрій ходив до лікаря."
+   ],
+   [
+    "піти · past, set off (він / вона)",
+    "пішов / пішла",
+    "Оксана пішла в аптеку. Зараз вона в аптеці."
+   ],
+   [
+    "застудитися · past (він / вона)",
+    "застудився / застудилася",
+    "Мей застудилася і не прийшла на урок."
+   ],
+   [
+    "слухати · past (ми)",
+    "слухали",
+    "Ми слухали лікаря."
+   ],
+   [
+    "їсти · past (ми)",
+    "їли",
+    "Після аптеки ми їли суп у кафе."
+   ]
+  ],
+  "tips": [
+   "With ми the past always ends in -ли. Learn two of them as whole words: ми слухали (with х; слушали is Russian) and ми їли (short; їдили is not a word).",
+   "Watch the time word. Зараз goes with йду or їдемо. Часто goes with ходжу, and in the past with ходив.",
+   "-ся verbs show the person before -ся: він застудився, вона застудилася, вони застудилися."
+  ],
+  "drill": [
+   {
+    "q": "Андрій застудився, тому вчора ми ___ гарячий суп. (їсти)",
+    "opts": [
+     "їдили",
+     "їли",
+     "ели",
+     "їсли"
+    ],
+    "a": "їли",
+    "en": "Andriy caught a cold, so yesterday we ate hot soup. (ми: їли; ели is Russian)"
+   },
+   {
+    "q": "Зараз я ___ до лікаря пішки. (йти)",
+    "opts": [
+     "ходжу",
+     "їду",
+     "йду",
+     "иду"
+    ],
+    "a": "йду",
+    "en": "Right now I am walking to the doctor. (one trip on foot, now: йду; иду is Russian)"
+   },
+   {
+    "q": "Я часто ___ в аптеку. (ходити)",
+    "opts": [
+     "ходжу",
+     "йду",
+     "ходю",
+     "хожу"
+    ],
+    "a": "ходжу",
+    "en": "I often go to the pharmacy. (a habit: ходжу; хожу is Russian)"
+   },
+   {
+    "q": "Коли ми ___ до лікаря на таксі, ми застрягли у заторі. (їхати)",
+    "opts": [
+     "їхав",
+     "їдемо",
+     "ехали",
+     "їхали"
+    ],
+    "a": "їхали",
+    "en": "When we were on the way to the doctor by taxi, we got stuck in a traffic jam. (past, ми: їхали; ехали is Russian)"
+   },
+   {
+    "q": "Лікар довго говорив, а ми ___. (слухати)",
+    "opts": [
+     "слушали",
+     "слухала",
+     "слухали",
+     "слухав"
+    ],
+    "a": "слухали",
+    "en": "The doctor talked for a long time, and we listened. (ми: -ли; слушали is Russian)"
+   },
+   {
+    "q": "Оксана ___ в аптеку і скоро принесе ліки. (піти)",
+    "opts": [
+     "пішла",
+     "пішов",
+     "пошла",
+     "пішли"
+    ],
+    "a": "пішла",
+    "en": "Oksana has gone to the pharmacy and will soon bring the medicine. (a woman: пішла; пошла is Russian)"
+   },
+   {
+    "q": "Мей ___ і не прийшла на урок. (застудитися)",
+    "opts": [
+     "застудився",
+     "застудилися",
+     "застудила",
+     "застудилася"
+    ],
+    "a": "застудилася",
+    "en": "Mei caught a cold and did not come to the lesson. (a woman: -лася)"
+   },
+   {
+    "q": "Минулого року Андрій часто ___ до лікаря. (ходити)",
+    "opts": [
+     "ходил",
+     "ходив",
+     "ходила",
+     "ходжу"
+    ],
+    "a": "ходив",
+    "en": "Last year Andriy often went to the doctor. (a man: -в; ходил is Russian)"
+   }
+  ]
+ },
+ "gloss": {
+  "а": "and, but",
+  "андрій": "Andriy (a man's name)",
+  "аптеки": "pharmacy · from апте́ка, genitive (після аптеки = after the pharmacy)",
+  "аптеку": "pharmacy · from апте́ка, accusative (в аптеку = to the pharmacy)",
+  "аптеці": "pharmacy · from апте́ка, locative (в аптеці = at the pharmacy; к → ц)",
+  "в": "in, at (+ locative); to (+ accusative); also the masculine past ending -в",
+  "вона": "she",
+  "вони": "they",
+  "вчора": "yesterday (= учора)",
+  "він": "he",
+  "гарячий": "hot",
+  "говорив": "talked, spoke · from говори́ти, past, he",
+  "до": "to (+ genitive)",
+  "довго": "for a long time",
+  "ели": "wrong: Russian for 'ate'; Ukrainian ми їли",
+  "ехали": "wrong: Russian for 'were going'; Ukrainian ми їхали",
+  "зараз": "now, right now",
+  "застрягли": "got stuck · from застря́гти, past, we / they",
+  "застудився": "caught a cold · from застуди́тися, past, he / I (a man)",
+  "застудила": "wrong here: the -ся is missing; say застудилася",
+  "застудилася": "caught a cold · from застуди́тися, past, she",
+  "застудилися": "caught a cold · from застуди́тися, past, we / they (for one woman say застудилася)",
+  "застудитися": "to catch a cold",
+  "заторі": "traffic jam · from зато́р, locative (у заторі = in a traffic jam)",
+  "иду": "wrong: Russian for 'I am going'; Ukrainian я йду",
+  "йду": "am going, am walking · from йти, present, I (one trip on foot)",
+  "йти": "to go, to walk (one trip on foot)",
+  "кафе": "café (never changes its form)",
+  "коли": "when",
+  "ла": "the past ending -ла (she: пішла)",
+  "лася": "the past ending -лася (she, of a -ся verb: застудилася)",
+  "ли": "the past ending -ли (we / they: слухали)",
+  "лікар": "doctor",
+  "лікаря": "doctor · from лі́кар, genitive (до лікаря = to the doctor) or accusative (слухали лікаря = listened to the doctor)",
+  "ліки": "medicine (always plural)",
+  "мей": "Mei (a Chinese name)",
+  "ми": "we",
+  "минулого": "last · from мину́лий, genitive (минулого року = last year)",
+  "на": "to, on (на урок = to the lesson; на таксі = by taxi); to (алергія на = allergy to)",
+  "не": "not",
+  "оксана": "Oksana (a woman's name)",
+  "пошла": "wrong: Russian for 'she went'; Ukrainian вона пішла",
+  "прийшла": "came · from прийти́, past, she",
+  "принесе": "will bring · from принести́, future, he / she",
+  "після": "after (+ genitive)",
+  "піти": "to go, to set off (one time, on foot)",
+  "пішки": "on foot",
+  "пішла": "went, set off · from піти́, past, she",
+  "пішли": "went, set off · from піти́, past, we / they (for one woman say пішла)",
+  "пішов": "went, set off · from піти́, past, he (for a woman say пішла)",
+  "року": "year · from рік, genitive (минулого року = last year)",
+  "скоро": "soon",
+  "слухав": "listened · from слу́хати, past, he (with ми say слухали)",
+  "слухала": "listened · from слу́хати, past, she (with ми say слухали)",
+  "слухали": "listened, listened to · from слу́хати, past, we / they",
+  "слухати": "to listen (to)",
+  "слушали": "wrong: Russian for 'listened'; Ukrainian ми слухали",
+  "суп": "soup",
+  "ся": "the ending -ся, 'oneself' (застудитися, почуватися)",
+  "таксі": "taxi (never changes its form; на таксі = by taxi)",
+  "тому": "so, that's why",
+  "у": "in, at (+ locative); on (у вівторок); у мене = I have",
+  "урок": "lesson (на урок = to the lesson)",
+  "х": "the letter х (kh)",
+  "ходжу": "go (often, a habit) · from ходи́ти, present, I",
+  "ходив": "went (there and back, or often) · from ходи́ти, past, he / I (a man)",
+  "ходил": "wrong: Russian for 'he went'; Ukrainian він ходив",
+  "ходила": "went · from ходи́ти, past, she (for a man say ходив)",
+  "ходити": "to go, to walk (often, or there and back)",
+  "ходю": "wrong; я ходжу (д → дж)",
+  "хожу": "wrong: Russian for 'I go'; Ukrainian я ходжу",
+  "часто": "often",
+  "я": "I",
+  "і": "and",
+  "їдемо": "are going (by transport) · from ї́хати, present, we",
+  "їдили": "wrong; the past of їсти is їли",
+  "їду": "am going (by transport) · from ї́хати, present, I; on foot say йду",
+  "їли": "ate · from ї́сти, past, we / they",
+  "їсли": "wrong; the past of їсти is їли",
+  "їсти": "to eat",
+  "їхав": "was going (by transport) · from ї́хати, past, he; with ми say їхали",
+  "їхали": "were going, were on the way (by transport) · from ї́хати, past, we / they",
+  "їхати": "to go by transport (one trip)"
+ }
+}

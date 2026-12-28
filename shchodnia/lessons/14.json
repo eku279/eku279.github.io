@@ -1,0 +1,242 @@
+{
+ "day": 14,
+ "date": "2026-12-13",
+ "slot": "afternoon",
+ "title": "Catch-up review: the genitive at the ЦНАП",
+ "grammar": {
+  "title": "Catch-up review: the genitive (немає, без, до, біля, з, від, трохи)",
+  "intro": "This is a light catch-up lesson: no new grammar, only 4 new words. It is also Sunday review, and this afternoon is the genitive. The genitive answers Чого? Кого? Звідки? It comes after немає, без, до, біля, з, від, для and after quantity words like багато, мало, трохи, скільки. Feminine -а becomes -и, -я and -ія become -і and -ії. Masculine adds -а for people and countable things (паспорта, лікаря) and often -у or -ю for substances and places (чаю, ЦНАПу, університету).",
+  "table": [
+   [
+    "паспорт",
+    "копія паспорта",
+    "masc thing: + -а"
+   ],
+   [
+    "копія",
+    "немає копії",
+    "-ія → -ії"
+   ],
+   [
+    "кава",
+    "трохи кави",
+    "-а → -и after трохи"
+   ],
+   [
+    "аптека",
+    "біля аптеки",
+    "-а → -и (no к → ц in the genitive)"
+   ],
+   [
+    "зупинка",
+    "від зупинки",
+    "-а → -и"
+   ],
+   [
+    "лікар",
+    "до лікаря",
+    "masc person: + -я"
+   ],
+   [
+    "чай",
+    "чашка чаю",
+    "masc substance: -й → -ю"
+   ],
+   [
+    "університет",
+    "з університету",
+    "masc place: + -у"
+   ],
+   [
+    "подруга",
+    "без подруги",
+    "-а → -и (accusative would be подругу)"
+   ]
+  ],
+  "tips": [
+   "Genitive or locative? До аптеки and біля аптеки are genitive (к stays к). В аптеці is locative (к → ц). Ask: Де? (locative) or Звідки? / До чого? (genitive).",
+   "Object or quantity? Я п'ю каву (accusative, the whole thing). Я п'ю трохи кави (genitive, some of it). After немає it is always genitive: немає часу, немає копії.",
+   "Masculine -а or -у? People and countable things usually take -а (брата, лікаря, паспорта). Substances, institutions and places often take -у (чаю, цукру, банку, ЦНАПу)."
+  ],
+  "drill": [
+   {
+    "q": "У мене немає ___ паспорта. (копія)",
+    "opts": [
+     "копію",
+     "копії",
+     "копии",
+     "копія"
+    ],
+    "a": "копії",
+    "en": "I don't have a copy of the passport."
+   },
+   {
+    "q": "Візьми трохи ___ з собою. (кава)",
+    "opts": [
+     "каву",
+     "каві",
+     "кави",
+     "кофе"
+    ],
+    "a": "кави",
+    "en": "Take a little coffee with you."
+   },
+   {
+    "q": "Завтра я йду до ___. (лікар)",
+    "opts": [
+     "лікарю",
+     "лікара",
+     "лікар",
+     "лікаря"
+    ],
+    "a": "лікаря",
+    "en": "Tomorrow I'm going to the doctor."
+   },
+   {
+    "q": "Магазин біля ___. (аптека)",
+    "opts": [
+     "аптеки",
+     "аптеці",
+     "аптеку",
+     "аптекі"
+    ],
+    "a": "аптеки",
+    "en": "The shop is near the pharmacy."
+   },
+   {
+    "q": "Лі повертається з ___. (університет)",
+    "opts": [
+     "університета",
+     "университету",
+     "університету",
+     "університеті"
+    ],
+    "a": "університету",
+    "en": "Li is coming back from the university."
+   },
+   {
+    "q": "Паспорт у ___. (сумка)",
+    "opts": [
+     "сумки",
+     "сумці",
+     "сумку",
+     "сумкі"
+    ],
+    "a": "сумці",
+    "en": "The passport is in the bag."
+   },
+   {
+    "q": "Едісон іде на ___. (зупинка)",
+    "opts": [
+     "зупинці",
+     "зупинки",
+     "зупинка",
+     "зупинку"
+    ],
+    "a": "зупинку",
+    "en": "Edison is going to the stop."
+   },
+   {
+    "q": "Я запрошую ___ на вечерю. (подруга)",
+    "opts": [
+     "подругу",
+     "подруга",
+     "подруги",
+     "подрузі"
+    ],
+    "a": "подругу",
+    "en": "I'm inviting a friend to supper."
+   }
+  ]
+ },
+ "gloss": {
+  "а": "and, but · conjunction; also the letter/ending -а",
+  "аптека": "pharmacy · from апте́ка, nominative",
+  "аптеки": "pharmacy · from апте́ка, genitive (біля аптеки)",
+  "аптеку": "pharmacy · from апте́ка, accusative (в аптеку = to the pharmacy)",
+  "аптекі": "not a correct form · genitive is біля аптеки, locative is в аптеці",
+  "аптеці": "pharmacy · from апте́ка, locative (в аптеці, к → ц)",
+  "багато": "a lot, many (+ genitive)",
+  "банку": "bank · from банк, genitive (masc place, -у)",
+  "без": "without (+ genitive)",
+  "брата": "brother · from брат, genitive / accusative",
+  "біля": "near, next to (+ genitive)",
+  "в": "in, at; to (into) · same as у",
+  "вечерю": "supper · from вече́ря, accusative (на вечерю = for supper)",
+  "від": "from (a person or place, + genitive)",
+  "візьми": "take! · from взя́ти, imperative (ти)",
+  "де": "where? (location)",
+  "для": "for (+ genitive)",
+  "до": "to, up to (+ genitive)",
+  "едісон": "Edison (name)",
+  "з": "from, out of (+ genitive); with (+ instrumental)",
+  "завтра": "tomorrow",
+  "запрошую": "I invite · from запро́шувати",
+  "звідки": "where from?",
+  "зупинка": "stop (bus stop) · from зупи́нка, nominative",
+  "зупинки": "stop · from зупи́нка, genitive (біля зупинки, від зупинки)",
+  "зупинку": "stop · from зупи́нка, accusative (на зупинку = to the stop)",
+  "зупинці": "stop · from зупи́нка, locative (на зупинці = at the stop, к → ц)",
+  "и": "the letter и (genitive ending -и)",
+  "й": "the letter й (чай ends in -й)",
+  "йду": "I go (on foot) · from іти́ / йти",
+  "к": "the letter к (к → ц in the locative)",
+  "кава": "coffee · from ка́ва, nominative",
+  "кави": "coffee · from ка́ва, genitive (трохи кави = a little coffee)",
+  "каву": "coffee · from ка́ва, accusative",
+  "каві": "coffee · from ка́ва, locative/dative (wrong after трохи; say трохи кави)",
+  "кого": "whom? whose? · from хто, genitive/accusative",
+  "копии": "not Ukrainian (a Russian form) · the correct genitive is копії",
+  "копію": "copy · from ко́пія, accusative",
+  "копія": "copy (of a document) · from ко́пія, nominative",
+  "копії": "copy · from ко́пія, genitive (немає копії)",
+  "кофе": "not Ukrainian (Russian) · Ukrainian is ка́ва, here трохи кави",
+  "лі": "Li (name of the Chinese student)",
+  "лікар": "doctor · from лі́кар, nominative",
+  "лікара": "not a correct form · the genitive is до лікаря",
+  "лікарю": "doctor · from лі́кар, dative / vocative (wrong after до; say до лікаря)",
+  "лікаря": "doctor · from лі́кар, genitive (до лікаря)",
+  "магазин": "shop, store · from магази́н",
+  "мало": "little, few (+ genitive)",
+  "мене": "me · from я, genitive (у мене = I have)",
+  "на": "on, at; to (+ accusative for direction); for",
+  "немає": "there is no, there isn't (+ genitive)",
+  "п'ю": "I drink · from пи́ти",
+  "паспорт": "passport · from па́спорт",
+  "паспорта": "passport · from па́спорт, genitive (копія паспорта)",
+  "повертається": "comes back, returns · from поверта́тися, 3rd person",
+  "подруга": "(female) friend · from по́друга, nominative",
+  "подруги": "friend · from по́друга, genitive (без подруги)",
+  "подругу": "friend · from по́друга, accusative (запрошую подругу)",
+  "подрузі": "friend · from по́друга, dative/locative (wrong here; say запрошую подругу)",
+  "скільки": "how much, how many (+ genitive)",
+  "собою": "oneself · from себе́, instrumental (з собою = with you)",
+  "сумка": "bag · from су́мка, nominative",
+  "сумки": "bag · from су́мка, genitive (wrong after у for location; say у сумці)",
+  "сумку": "bag · from су́мка, accusative (у сумку = into the bag)",
+  "сумкі": "not a correct form · the locative is у сумці (к → ц)",
+  "сумці": "bag · from су́мка, locative (у сумці = in the bag, к → ц)",
+  "трохи": "a little, some (+ genitive)",
+  "у": "in, at; to (into); у мене = I have",
+  "университету": "not Ukrainian (Russian spelling) · the correct form is з університету",
+  "університет": "university · from університе́т",
+  "університета": "not a correct form · the genitive is з університету (-у)",
+  "університету": "university · from університе́т, genitive (з університету)",
+  "університеті": "university · from університе́т, locative (wrong after з; say з університету)",
+  "ц": "the letter ц (к → ц in the locative)",
+  "цнап": "ЦНАП: city administrative services centre (documents, registration)",
+  "цнапу": "ЦНАП · genitive (до ЦНАПу, з ЦНАПу)",
+  "цукру": "sugar · from цу́кор, genitive",
+  "чай": "tea · from чай (на чай = for tea, accusative)",
+  "часу": "time · from час, genitive (немає часу)",
+  "чашка": "cup · from ча́шка",
+  "чаю": "tea · from чай, genitive (чашка чаю)",
+  "чого": "of what? · from що, genitive",
+  "ю": "the letter ю (ending -ю)",
+  "я": "I; also the letter/ending -я",
+  "і": "and; also the letter/ending -і",
+  "іде": "goes (on foot) · from іти́, 3rd person",
+  "ія": "the ending -ія (копія)",
+  "ії": "the ending -ії (genitive of -ія nouns: копії)"
+ }
+}

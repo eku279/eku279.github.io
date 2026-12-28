@@ -1,0 +1,230 @@
+{
+ "day": 9,
+ "date": "2026-12-11",
+ "slot": "evening",
+ "title": "Texting on the way to prayer: where are you, and where are you going?",
+ "grammar": {
+  "title": "Де? or Куди? Place words and direction words together",
+  "intro": "Tonight you mix the accusative with the locative and add small words that also split into place and direction. Де? (where) is for being somewhere: у церкві, в аптеці, тут, там, вдома. Куди? (where to) is for going somewhere: у церкву, в аптеку, сюди, туди, додому. The verb tells you the question: іти, їхати and запрошувати ask Куди?; бути, жити, чекати and молитися ask Де? The accusative also marks the object: я чекаю Ірину.",
+  "table": [
+   [
+    "церква (Куди?)",
+    "у церкву",
+    "accusative: -а → -у (direction)"
+   ],
+   [
+    "церква (Де?)",
+    "у церкві",
+    "locative: -а → -і (place)"
+   ],
+   [
+    "квартира (Куди?)",
+    "у квартиру",
+    "accusative: -а → -у"
+   ],
+   [
+    "аптека (Де?)",
+    "в аптеці",
+    "locative: к → ц before -і"
+   ],
+   [
+    "поверх (Де?)",
+    "на поверсі",
+    "locative: х → с before -і"
+   ],
+   [
+    "тут (Куди?)",
+    "сюди",
+    "here (place) → here (direction): іди сюди"
+   ],
+   [
+    "там (Куди?)",
+    "туди",
+    "there (place) → there (direction): я йду туди"
+   ],
+   [
+    "вдома (Куди?)",
+    "додому",
+    "at home → (to) home: я йду додому"
+   ],
+   [
+    "Ірина (кого?)",
+    "Ірину",
+    "accusative object: чекати кого? -а → -у"
+   ]
+  ],
+  "tips": [
+   "Ask first: is someone moving? Іти, їхати, запрошувати → Куди? (accusative, сюди, туди, додому). Бути, жити, чекати, молитися, стояти → Де? (locative, тут, там, вдома).",
+   "Home has two words: я йду додому (I'm going home), but я вдома (I'm at home). Don't say в дім for going home.",
+   "Чекати takes the accusative: я чекаю Ірину, ми чекаємо тебе. You can also say чекати на + accusative: я чекаю на Ірину."
+  ],
+  "drill": [
+   {
+    "q": "Уже пізно, я йду ___. (дім)",
+    "opts": [
+     "вдома",
+     "додому",
+     "в дім",
+     "домой"
+    ],
+    "a": "додому",
+    "en": "It's already late, I'm going home."
+   },
+   {
+    "q": "Ми чекаємо ___. (Ірина)",
+    "opts": [
+     "Ірина",
+     "Ірині",
+     "Ірину",
+     "Ирину"
+    ],
+    "a": "Ірину",
+    "en": "We're waiting for Iryna."
+   },
+   {
+    "q": "Увечері ми йдемо на молитовне ___. (зібрання)",
+    "opts": [
+     "зібранні",
+     "собрание",
+     "зібранню",
+     "зібрання"
+    ],
+    "a": "зібрання",
+    "en": "In the evening we're going to the prayer meeting."
+   },
+   {
+    "q": "Ідіть ___, ми на кухні! (тут)",
+    "opts": [
+     "сюди",
+     "тут",
+     "туди",
+     "сюда"
+    ],
+    "a": "сюди",
+    "en": "Come here, we're in the kitchen!"
+   },
+   {
+    "q": "У неділю Едісон іде в ___. (церква)",
+    "opts": [
+     "церкві",
+     "церква",
+     "церковь",
+     "церкву"
+    ],
+    "a": "церкву",
+    "en": "On Sunday Edison goes to church."
+   },
+   {
+    "q": "Ми молимося в ___ на третьому поверсі. (квартира)",
+    "opts": [
+     "квартиру",
+     "квартирі",
+     "квартира",
+     "квартире"
+    ],
+    "a": "квартирі",
+    "en": "We pray in an apartment on the third floor."
+   },
+   {
+    "q": "Оксана зараз в ___. (аптека)",
+    "opts": [
+     "аптеку",
+     "аптекі",
+     "аптеке",
+     "аптеці"
+    ],
+    "a": "аптеці",
+    "en": "Oksana is at the pharmacy right now."
+   },
+   {
+    "q": "Ірина живе на третьому ___. (поверх)",
+    "opts": [
+     "поверсі",
+     "поверху",
+     "поверхі",
+     "поверх"
+    ],
+    "a": "поверсі",
+    "en": "Iryna lives on the third floor."
+   }
+  ]
+ },
+ "gloss": {
+  "а": "and, but (contrast); also the ending -а in the grammar notes",
+  "аптека": "pharmacy · noun апте́ка",
+  "аптеке": "not Ukrainian (a Russian form) · the correct locative is в аптеці",
+  "аптеку": "to the pharmacy · from апте́ка, accusative (Куди?); wrong after зараз в: say в аптеці",
+  "аптекі": "wrong ending: к must change to ц before -і · the correct locative is в аптеці",
+  "аптеці": "at the pharmacy · from апте́ка, locative (Де?), к → ц",
+  "бути": "to be · бу́ти",
+  "в": "in, at (Де?); into, to (Куди?)",
+  "вдома": "at home (Де?) · вдо́ма; direction is додому",
+  "де": "where? (place; asks for the locative)",
+  "додому": "(to) home (Куди?) · додо́му; at home is вдома",
+  "домой": "not Ukrainian (a Russian word) · the correct form is додому",
+  "дім": "house, home · дім; for going home say додому",
+  "едісон": "Edison (name)",
+  "живе": "lives · from жи́ти, he/she",
+  "жити": "to live · жи́ти",
+  "запрошувати": "to invite · запрошува́ти",
+  "зараз": "now, right now · за́раз",
+  "зібранню": "wrong case (dative) · after на + going use the accusative зібрання",
+  "зібрання": "meeting, gathering · зібра́ння; neuter, the same in the accusative (на зібрання = to the meeting)",
+  "зібранні": "at the meeting · from зібра́ння, locative (Де?)",
+  "ирину": "not Ukrainian spelling (Russian и at the start) · the correct form is Ірину",
+  "йдемо": "we go, we're going · from іти́, we",
+  "йду": "I go, I'm going · from іти́, I (= іду)",
+  "к": "the letter к (changes to ц before -і)",
+  "квартира": "apartment, flat · кварти́ра",
+  "квартире": "not Ukrainian (a Russian form) · the correct locative is в квартирі",
+  "квартиру": "to/into the apartment · from кварти́ра, accusative (Куди?)",
+  "квартирі": "in the apartment · from кварти́ра, locative (Де?)",
+  "кого": "whom? · from хто, accusative",
+  "куди": "where to? (direction; asks for the accusative) · куди́",
+  "кухні": "in the kitchen · from ку́хня, locative (Де?)",
+  "ми": "we",
+  "молимося": "we pray · from моли́тися, we",
+  "молитися": "to pray · моли́тися",
+  "молитовне": "prayer (adjective) · from моли́товний, neuter (молитовне зібрання)",
+  "на": "on, at (Де?); onto, to (Куди?)",
+  "неділю": "Sunday · from неді́ля, accusative (у неділю = on Sunday)",
+  "оксана": "Oksana (name)",
+  "поверсі": "floor · from по́верх, locative (Де?), х → с",
+  "поверх": "floor, story · по́верх; also the accusative (на третій поверх = up to the third floor)",
+  "поверху": "wrong ending here · the locative is на поверсі",
+  "поверхі": "wrong ending: х must change to с before -і · the correct locative is на поверсі",
+  "пізно": "late · пі́зно",
+  "с": "the letter с (х changes to с before -і)",
+  "собрание": "not Ukrainian (a Russian word) · the correct form is зібрання",
+  "стояти": "to stand · стоя́ти",
+  "сюда": "not Ukrainian (a Russian word) · the correct form is сюди",
+  "сюди": "(to) here, this way (Куди?) · сюди́",
+  "там": "there (Де?); direction is туди",
+  "тебе": "you · from ти, accusative",
+  "третьому": "third · from тре́тій, masculine locative (на третьому поверсі)",
+  "туди": "(to) there, that way (Куди?) · туди́",
+  "тут": "here (Де?); direction is сюди",
+  "у": "in, at (Де?); into, to (Куди?)",
+  "увечері": "in the evening · уве́чері",
+  "уже": "already · = вже",
+  "х": "the letter х (changes to с before -і)",
+  "ц": "the letter ц (к changes to ц before -і)",
+  "церква": "church · це́рква",
+  "церкву": "(to) church · from це́рква, accusative (Куди?)",
+  "церкві": "in/at church · from це́рква, locative (Де?)",
+  "церковь": "not Ukrainian (a Russian word) · the correct accusative is в церкву",
+  "чекати": "to wait (for) · чека́ти",
+  "чекаю": "I wait, I'm waiting · from чека́ти, I",
+  "чекаємо": "we wait, we're waiting · from чека́ти, we",
+  "я": "I",
+  "і": "and",
+  "іде": "goes, is going · from іти́, he/she",
+  "іди": "go! come! (informal) · from іти́, imperative",
+  "ідіть": "go! come! (plural or polite) · from іти́, imperative",
+  "ірина": "Iryna (name)",
+  "ірину": "Iryna · from Іри́на, accusative (object of чекати)",
+  "ірині": "wrong case here (dative/locative) · after чекаємо use the accusative Ірину",
+  "іти": "to go (on foot) · іти́",
+  "їхати": "to go (by vehicle) · ї́хати"
+ }
+}

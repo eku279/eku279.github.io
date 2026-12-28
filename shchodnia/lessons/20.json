@@ -1,0 +1,255 @@
+{
+ "day": 20,
+ "date": "2026-12-20",
+ "slot": "afternoon",
+ "title": "What did you do yesterday? Small talk in the past tense",
+ "grammar": {
+  "title": "Past tense 1/3: був, була, було, були (-в, -ла, -ло, -ли)",
+  "intro": "The Ukrainian past tense is easy: take the infinitive, drop -ти, and add an ending for gender and number, not for person. A man (or він) adds -в: читав, ходив, був. A woman (or вона) adds -ла: читала, була. It (воно) adds -ло: було. Plural (ми, ви, вони) adds -ли: читали, були. So Edison says я був, я втомився, and Олена says я була, я втомилася. Words like вчора, увечері and вночі often go with the past.",
+  "table": [
+   [
+    "читати (він; я, a man)",
+    "читав",
+    "drop -ти, add -в"
+   ],
+   [
+    "читати (вона; я, a woman)",
+    "читала",
+    "drop -ти, add -ла"
+   ],
+   [
+    "читати (ми, ви, вони)",
+    "читали",
+    "drop -ти, add -ли"
+   ],
+   [
+    "бути (він / вона / воно)",
+    "був / була / було",
+    "masc -в (був, not был); fem -ла; neuter -ло"
+   ],
+   [
+    "бути (ми, ви, вони)",
+    "були",
+    "-ли"
+   ],
+   [
+    "ходити (він)",
+    "ходив",
+    "-ити → -ив: ходив, робив, говорив"
+   ],
+   [
+    "працювати (вона)",
+    "працювала",
+    "-вати → -вала"
+   ],
+   [
+    "втомитися (він / вона)",
+    "втомився / втомилася",
+    "-ся stays at the end: -вся, -лася, -лися"
+   ],
+   [
+    "спати (він)",
+    "спав",
+    "Учора я погано спав."
+   ]
+  ],
+  "tips": [
+   "The past agrees with the speaker's gender, not with the person: a man says я був, ти був, він був; a woman says я була, ти була, вона була. All plurals end in -ли: ми, ви, вони були.",
+   "There are no person endings in the past, so keep the pronoun: я ходив, ти ходив, він ходив. A ти-question to a woman: А ти що робила вчора?",
+   "Russian has -л in the masculine (был, читал, ходил); Ukrainian has -в: був, читав, ходив. Було гарно! means It was nice!"
+  ],
+  "drill": [
+   {
+    "q": "Учора Едісон ___ на уроці англійської. (бути)",
+    "opts": [
+     "був",
+     "була",
+     "был",
+     "бул"
+    ],
+    "a": "був",
+    "en": "Yesterday Edison was at the English class. (a man: -в; был is Russian)"
+   },
+   {
+    "q": "Олена вчора ___ до вечора. (працювати)",
+    "opts": [
+     "працював",
+     "працювала",
+     "працювали",
+     "работала"
+    ],
+    "a": "працювала",
+    "en": "Olena worked until evening yesterday. (a woman: -ла; работала is Russian)"
+   },
+   {
+    "q": "Спочатку ми ___ Біблію. (читати)",
+    "opts": [
+     "читав",
+     "читала",
+     "читали",
+     "читаємо"
+    ],
+    "a": "читали",
+    "en": "First we read the Bible. (ми: -ли; читаємо is the present)"
+   },
+   {
+    "q": "Мей ___ і була вдома. (хворіти)",
+    "opts": [
+     "хворів",
+     "хворіла",
+     "хворіли",
+     "болела"
+    ],
+    "a": "хворіла",
+    "en": "Mei was sick and stayed at home. (вона: -ла)"
+   },
+   {
+    "q": "Увечері Едісон дуже ___. (втомитися)",
+    "opts": [
+     "втомився",
+     "втомилася",
+     "втомивс",
+     "устал"
+    ],
+    "a": "втомився",
+    "en": "In the evening Edison got very tired. (він: -вся; -ся stays at the end)"
+   },
+   {
+    "q": "Учора біля моря ___ холодний вітер. (бути)",
+    "opts": [
+     "було",
+     "була",
+     "був",
+     "були"
+    ],
+    "a": "був",
+    "en": "Yesterday there was a cold wind by the sea. (вітер is masculine, so був)"
+   },
+   {
+    "q": "Я ___ туди на маршрутці щосуботи. (їздити)",
+    "opts": [
+     "їзжу",
+     "їжджу",
+     "їздю",
+     "езжу"
+    ],
+    "a": "їжджу",
+    "en": "I go there by маршрутка every Saturday. (a habit by transport; я-form: зд → ждж)"
+   },
+   {
+    "q": "Зараз вони ___ в центр на таксі. (їхати)",
+    "opts": [
+     "їздять",
+     "їдуть",
+     "їхають",
+     "едут"
+    ],
+    "a": "їдуть",
+    "en": "They are going to the centre by taxi right now. (one trip by transport: вони їдуть)"
+   }
+  ]
+ },
+ "gloss": {
+  "а": "and, but (also the ending -а)",
+  "англійської": "of English · from англі́йська (мо́ва), genitive (урок англійської = English class)",
+  "болела": "wrong: Russian; Ukrainian is хворіла",
+  "був": "was (he; I/you said by a man) · from бу́ти, past masculine",
+  "бул": "wrong: not a word; the right form is був",
+  "була": "was (she; I/you said by a woman) · from бу́ти, past feminine",
+  "були": "were · from бу́ти, past plural (ми, ви, вони)",
+  "було": "was (it) · from бу́ти, past neuter (Було гарно! = It was nice!)",
+  "бути": "to be",
+  "был": "wrong: Russian; Ukrainian is був",
+  "біблію": "the Bible · from Бі́блія, accusative",
+  "біля": "near, by (+ genitive)",
+  "в": "in, to",
+  "вала": "the ending -вала (працювала)",
+  "вати": "the ending -вати (працювати)",
+  "вдома": "at home",
+  "вечора": "evening · from ве́чір, genitive (до вечора = until evening)",
+  "ви": "you (formal/plural)",
+  "вночі": "at night",
+  "вона": "she",
+  "вони": "they",
+  "воно": "it",
+  "вся": "the ending -вся (втомився)",
+  "втомивс": "wrong: the ending is -вся: втомився",
+  "втомився": "got tired (he; I said by a man) · from втоми́тися, past masculine",
+  "втомилася": "got tired (she; I said by a woman) · from втоми́тися, past feminine",
+  "втомитися": "to get tired",
+  "вчора": "yesterday (вчора after a vowel, учора after a consonant or at the start)",
+  "він": "he",
+  "вітер": "wind",
+  "гарно": "nicely, nice",
+  "говорив": "talked, spoke (he) · from говори́ти, past masculine",
+  "до": "to, until (+ genitive)",
+  "дуже": "very",
+  "едут": "wrong: Russian; Ukrainian is їдуть",
+  "едісон": "Edison",
+  "езжу": "wrong: Russian; Ukrainian is їжджу",
+  "ждж": "the letters ждж (їжджу)",
+  "зараз": "now, right now",
+  "зд": "the letters зд (їздити)",
+  "ив": "the ending -ив (ходив)",
+  "ити": "the ending -ити (ходити)",
+  "л": "the letter л (Russian past ending)",
+  "ла": "the ending -ла (feminine past)",
+  "лася": "the ending -лася (втомилася)",
+  "ли": "the ending -ли (plural past)",
+  "лися": "the ending -лися (молилися)",
+  "ло": "the ending -ло (neuter past)",
+  "маршрутка": "minibus (shared taxi-bus)",
+  "маршрутці": "minibus · from маршру́тка, locative (на маршрутці = by minibus; к → ц)",
+  "мей": "Mei (a Chinese student's name)",
+  "ми": "we",
+  "моря": "the sea · from мо́ре, genitive (біля моря)",
+  "на": "on, at, to",
+  "олена": "Olena (a woman's name)",
+  "погано": "badly",
+  "працював": "worked (he) · from працюва́ти, past masculine (in the drill, wrong for Олена: працювала)",
+  "працювала": "worked (she; I said by a woman) · from працюва́ти, past feminine",
+  "працювали": "worked (we/they) · from працюва́ти, past plural (in the drill, wrong for Олена: працювала)",
+  "працювати": "to work",
+  "работала": "wrong: Russian; Ukrainian is працювала",
+  "робив": "did, was doing (he) · from роби́ти, past masculine",
+  "робила": "did (she; you said to a woman) · from роби́ти, past feminine",
+  "спав": "slept (he; I said by a man) · from спа́ти, past masculine",
+  "спати": "to sleep",
+  "спочатку": "first, at first",
+  "ся": "the ending -ся (reflexive)",
+  "таксі": "taxi (never changes)",
+  "ти": "you (informal)",
+  "туди": "there (to there)",
+  "увечері": "in the evening",
+  "уроці": "class, lesson · from уро́к, locative (на уроці; к → ц)",
+  "устал": "wrong: Russian; Ukrainian is втомився",
+  "учора": "yesterday",
+  "хворів": "was sick (he) · from хворі́ти, past masculine (in the drill, wrong for Мей: хворіла)",
+  "хворіла": "was sick (she) · from хворі́ти, past feminine",
+  "хворіли": "were sick (we/they) · from хворі́ти, past plural (in the drill, wrong for Мей: хворіла)",
+  "хворіти": "to be sick",
+  "ходив": "went (on foot, there and back) (he; I said by a man) · from ходи́ти, past masculine",
+  "ходил": "wrong: Russian; Ukrainian is ходив",
+  "ходити": "to go (on foot, often / there and back)",
+  "холодний": "cold (masculine)",
+  "центр": "the centre · from центр, accusative (в центр = to the centre)",
+  "читав": "read (he; I said by a man) · from чита́ти, past masculine",
+  "читал": "wrong: Russian; Ukrainian is читав",
+  "читала": "read (she; I said by a woman) · from чита́ти, past feminine (in the drill, wrong for ми: читали)",
+  "читали": "read (we/they) · from чита́ти, past plural",
+  "читати": "to read",
+  "читаємо": "wrong here: present (we read); yesterday needs the past читали",
+  "що": "that; what",
+  "щосуботи": "every Saturday",
+  "я": "I",
+  "і": "and",
+  "їдуть": "they are going (by transport, one trip) · from ї́хати, вони-form",
+  "їжджу": "I go (by transport, regularly) · from ї́здити, я-form (зд → ждж)",
+  "їздити": "to go by transport (often, regularly)",
+  "їздю": "wrong: the я-form is їжджу (зд → ждж)",
+  "їздять": "wrong here: a habit; right now, one trip needs їдуть (їздять = they go regularly)",
+  "їзжу": "wrong: the я-form is їжджу (with д)",
+  "їхати": "to go by transport (one trip)",
+  "їхають": "wrong: a common mistake; the вони-form of їхати is їдуть"
+ }
+}

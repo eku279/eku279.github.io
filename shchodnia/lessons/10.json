@@ -1,0 +1,250 @@
+{
+ "day": 10,
+ "date": "2026-12-12",
+ "slot": "morning",
+ "title": "At the pharmacy: a sore throat and the genitive",
+ "grammar": {
+  "title": "Of what? Without what? The genitive, part 1: у мене є / немає, без, до, від",
+  "intro": "Today a new case: the genitive. It answers Кого? Чого? (of whom? of what?). You use it after у мене є and немає, after small words like без (without), до (to), від (from), з (out of), для (for), біля (near), after багато (a lot of), and to show whose something is. Feminine -а becomes -и (вода → води), -я becomes -і (кухня → кухні), -ія becomes -ії (Марія → Марії). Masculine people take -а or -я (брат → брата, лікар → лікаря), and neuter -о becomes -а (молоко → молока). Masculine things often take -у or -ю (чаю, цукру, кашлю): more on that this afternoon.",
+  "table": [
+   [
+    "аптека",
+    "до аптеки",
+    "fem -а → -и: до + genitive (to, as far as)"
+   ],
+   [
+    "вода",
+    "без води",
+    "fem -а → -и: без + genitive (without)"
+   ],
+   [
+    "температура",
+    "немає температури",
+    "немає + genitive (there is no, I don't have)"
+   ],
+   [
+    "кухня",
+    "з кухні",
+    "fem -я → -і: з + genitive (out of, from)"
+   ],
+   [
+    "Марія",
+    "Біблія Марії",
+    "fem -ія → -ії: whose? (Maria's Bible)"
+   ],
+   [
+    "брат",
+    "у брата є",
+    "masc person: + -а (my brother has)"
+   ],
+   [
+    "лікар",
+    "до лікаря",
+    "masc soft ending: + -я"
+   ],
+   [
+    "молоко",
+    "без молока",
+    "neuter -о → -а"
+   ],
+   [
+    "я",
+    "у мене є",
+    "the genitive of я is мене: у мене, у тебе, у нього, у неї, у нас, у вас"
+   ]
+  ],
+  "tips": [
+   "To say you have something, use у + genitive + є: у мене є кава. To say you don't, use немає + genitive: у мене немає кави. Never нет: that is Russian.",
+   "No sound change in the genitive: в аптеці (locative, к → ц) but до аптеки (genitive, just -и). After к, г, х and most hard consonants, -а → -и; after a soft consonant, -я → -і.",
+   "Before a vowel, у often becomes в: в Оксани є генератор, в Едісона немає світла. Both mean the same as у."
+  ],
+  "drill": [
+   {
+    "q": "У мене немає ___. (температура)",
+    "opts": [
+     "температура",
+     "температури",
+     "температуры",
+     "температурі"
+    ],
+    "a": "температури",
+    "en": "I don't have a temperature."
+   },
+   {
+    "q": "Сьогодні я без ___. (кава)",
+    "opts": [
+     "кави",
+     "каву",
+     "кофе",
+     "каві"
+    ],
+    "a": "кави",
+    "en": "Today I'm without coffee."
+   },
+   {
+    "q": "Аптека недалеко від ___. (зупинка)",
+    "opts": [
+     "зупинці",
+     "зупинки",
+     "зупинку",
+     "остановки"
+    ],
+    "a": "зупинки",
+    "en": "The pharmacy isn't far from the stop."
+   },
+   {
+    "q": "Завтра я йду до ___. (лікар)",
+    "opts": [
+     "лікаря",
+     "лікар",
+     "лікарю",
+     "врача"
+    ],
+    "a": "лікаря",
+    "en": "Tomorrow I'm going to the doctor."
+   },
+   {
+    "q": "Це Біблія ___. (Марія)",
+    "opts": [
+     "Марія",
+     "Марии",
+     "Марії",
+     "Марію"
+    ],
+    "a": "Марії",
+    "en": "This is Maria's Bible."
+   },
+   {
+    "q": "Пийте багато ___. (вода)",
+    "opts": [
+     "воду",
+     "воды",
+     "воді",
+     "води"
+    ],
+    "a": "води",
+    "en": "Drink a lot of water."
+   },
+   {
+    "q": "Оксана запрошує ___ на чай. (подруга)",
+    "opts": [
+     "подруга",
+     "подругу",
+     "подруги",
+     "подрузі"
+    ],
+    "a": "подругу",
+    "en": "Oksana invites her friend to tea."
+   },
+   {
+    "q": "Батарейка в ___. (ліхтарик)",
+    "opts": [
+     "ліхтарика",
+     "ліхтариці",
+     "ліхтарикі",
+     "ліхтарику"
+    ],
+    "a": "ліхтарику",
+    "en": "The battery is in the flashlight."
+   }
+  ]
+ },
+ "gloss": {
+  "а": "and, but · also the ending -а",
+  "аптека": "pharmacy · апте́ка",
+  "аптеки": "(of the) pharmacy · from апте́ка, genitive",
+  "аптеці": "in the pharmacy · from апте́ка, locative (к → ц)",
+  "багато": "a lot (of), many · бага́то, takes the genitive",
+  "батарейка": "battery · батаре́йка",
+  "без": "without · takes the genitive",
+  "брат": "brother · брат",
+  "брата": "(of the) brother · from брат, genitive or accusative (за брата = for the brother)",
+  "біблія": "the Bible · Бі́блія",
+  "біля": "near, next to · бі́ля, takes the genitive",
+  "в": "in, at, to (form of у before or after a vowel)",
+  "вас": "you · from ви, accusative or genitive (у вас = you have)",
+  "вода": "water · вода́",
+  "води": "(of) water · from вода́, genitive",
+  "воду": "water · from вода́, accusative (wrong here: after багато use the genitive води)",
+  "воды": "not Ukrainian (a Russian form) · the correct genitive is води",
+  "воді": "in the water · from вода́, locative (wrong here: the genitive is води)",
+  "врача": "not Ukrainian (Russian 'doctor') · the correct form is до лікаря",
+  "від": "from · takes the genitive (недалеко від = not far from)",
+  "г": "the letter г",
+  "генератор": "generator · генера́тор",
+  "для": "for · takes the genitive",
+  "до": "to, as far as · takes the genitive",
+  "едісона": "Edison · from Еді́сон, genitive (в Едісона = Edison has) or accusative (запрошує Едісона)",
+  "з": "out of, from · takes the genitive",
+  "завтра": "tomorrow · за́втра",
+  "запрошує": "invites · from запро́шувати, he/she",
+  "зупинка": "(bus) stop · зупи́нка",
+  "зупинки": "(of the) stop · from зупи́нка, genitive",
+  "зупинку": "stop · from зупи́нка, accusative (wrong here: after від use the genitive зупинки)",
+  "зупинці": "at the stop · from зупи́нка, locative (wrong here: after від use the genitive зупинки)",
+  "и": "the ending -и",
+  "йду": "I go, I'm going (on foot) · from іти́ / йти, I",
+  "к": "the letter к",
+  "кава": "coffee · ка́ва",
+  "кави": "(of) coffee · from ка́ва, genitive",
+  "каву": "coffee · from ка́ва, accusative (wrong here: after без use the genitive кави)",
+  "каві": "in the coffee · from ка́ва, locative (wrong here: the genitive is кави)",
+  "кашлю": "(of a) cough · from ка́шель, genitive (сироп від кашлю = cough syrup)",
+  "кого": "whom? of whom? · from хто, genitive or accusative",
+  "кофе": "not Ukrainian (Russian 'coffee') · the correct form is без кави",
+  "кухня": "kitchen · ку́хня",
+  "кухні": "(of the) kitchen · from ку́хня, genitive (з кухні) or locative (на кухні)",
+  "лікар": "doctor · лі́кар",
+  "лікарю": "doctor! · from лі́кар, vocative or dative (wrong here: after до use the genitive лікаря)",
+  "лікаря": "(of the) doctor · from лі́кар, genitive",
+  "ліхтарик": "flashlight · ліхта́рик",
+  "ліхтарика": "(of the) flashlight · from ліхта́рик, genitive (wrong here: for 'in the flashlight' use the locative в ліхтарику)",
+  "ліхтарику": "in the flashlight · from ліхта́рик, locative (-ик nouns take -у)",
+  "ліхтарикі": "not a real form · the correct locative is в ліхтарику",
+  "ліхтариці": "not a real form (no к → ц after -ик) · the correct locative is в ліхтарику",
+  "марии": "not Ukrainian (a Russian form) · the correct genitive is Марії",
+  "марію": "Maria · from Марі́я, accusative (запрошує Марію; wrong for 'Maria's')",
+  "марія": "Maria (a woman's name) · Марі́я",
+  "марії": "(of) Maria, Maria's · from Марі́я, genitive",
+  "мене": "me · from я, genitive or accusative (у мене = I have; до Мене = to me)",
+  "молока": "(of) milk · from молоко́, genitive",
+  "молоко": "milk · молоко́",
+  "на": "to, for, on · на + accusative (на чай = for tea)",
+  "нас": "us · from ми, genitive or accusative (у нас = we have)",
+  "недалеко": "not far · недалеко́ (недалеко від = not far from)",
+  "немає": "there is no, (I) don't have · нема́є, takes the genitive",
+  "нет": "not Ukrainian (Russian 'no, there is no') · say немає or ні",
+  "неї": "her · from вона́, genitive after a preposition (у неї = she has)",
+  "нього": "him · from він, genitive after a preposition (у нього = he has)",
+  "о": "the ending -о",
+  "оксана": "Oksana (a woman's name) · Окса́на",
+  "оксани": "(of) Oksana, Oksana's · from Окса́на, genitive",
+  "остановки": "not Ukrainian (Russian 'stop') · the correct form is від зупинки",
+  "пийте": "drink · from пи́ти, imperative, polite",
+  "подруга": "friend (female) · по́друга (wrong here: the object takes the accusative подругу)",
+  "подруги": "(of a) friend · from по́друга, genitive (wrong here: the object takes the accusative подругу)",
+  "подругу": "friend (female) · from по́друга, accusative",
+  "подрузі": "to a friend · from по́друга, dative/locative (г → з; wrong here: use the accusative подругу)",
+  "світла": "(of) light, power · from сві́тло, genitive (немає світла = there's no power)",
+  "сьогодні": "today · сього́дні",
+  "тебе": "you · from ти, genitive or accusative (у тебе = you have)",
+  "температура": "temperature, fever · температу́ра",
+  "температури": "(of a) temperature · from температу́ра, genitive",
+  "температуры": "not Ukrainian (a Russian form) · the correct genitive is температури",
+  "температурі": "in the temperature · from температу́ра, locative (wrong here: after немає use температури)",
+  "у": "in, at; у мене = I have · у + genitive for 'has'",
+  "х": "the letter х",
+  "ц": "the letter ц",
+  "це": "this, it is",
+  "цукру": "(of) sugar · from цу́кор, genitive (без цукру)",
+  "чай": "tea · чай",
+  "чаю": "(of) tea · from чай, genitive",
+  "чого": "of what? · from що, genitive",
+  "ю": "the ending -ю",
+  "я": "I · also the ending -я",
+  "є": "there is, (I) have · from бу́ти (у мене є = I have)",
+  "і": "and · also the ending -і",
+  "ія": "the ending -ія",
+  "ії": "the ending -ії"
+ }
+}

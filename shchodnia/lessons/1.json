@@ -1,0 +1,226 @@
+{
+ "day": 1,
+ "date": "2026-12-09",
+ "slot": "morning",
+ "title": "After the service: where you live and work",
+ "grammar": {
+  "title": "Where? The locative case after в/у and на",
+  "intro": "To say where something is (Де?), put the noun in the locative case (місцевий відмінок) after в/у (in) or на (on, at). Most nouns simply end in -і, but watch the sound changes.",
+  "table": [
+   [
+    "Одеса",
+    "в Одесі",
+    "-а → -і"
+   ],
+   [
+    "церква",
+    "у церкві",
+    "-а → -і"
+   ],
+   [
+    "Америка",
+    "в Америці",
+    "к → ц before -і"
+   ],
+   [
+    "книга",
+    "у книзі",
+    "г → з before -і"
+   ],
+   [
+    "Каліфорнія",
+    "у Каліфорнії",
+    "-ія → -ії"
+   ],
+   [
+    "місто",
+    "у місті",
+    "-о → -і"
+   ],
+   [
+    "магазин",
+    "у магазині",
+    "consonant + -і"
+   ],
+   [
+    "стіл",
+    "на столі",
+    "і → о once an ending is added"
+   ],
+   [
+    "парк",
+    "у парку",
+    "some short masculine nouns take -у"
+   ]
+  ],
+  "tips": [
+   "в and у mean the same thing. Use в after a vowel (Я живу в Одесі) and у after a consonant (Він у церкві), so the sentence flows.",
+   "на goes with open places, events and set phrases: на роботі (at work), на вулиці (outside), на ринку (at the market), на богослужінні (at the service), на уроці (in class).",
+   "Де? (where) takes the locative: Я в церкві. Куди? (where to) takes the accusative: Я йду в церкву."
+  ],
+  "drill": [
+   {
+    "q": "Я живу в ___. (Одеса)",
+    "opts": [
+     "Одеса",
+     "Одесу",
+     "Одесі",
+     "Одесою"
+    ],
+    "a": "Одесі",
+    "en": "I live in Odesa."
+   },
+   {
+    "q": "Ми зараз у ___. (церква)",
+    "opts": [
+     "церкві",
+     "церкву",
+     "церкви",
+     "церква"
+    ],
+    "a": "церкві",
+    "en": "We're in church now."
+   },
+   {
+    "q": "Мій друг живе в ___. (Америка)",
+    "opts": [
+     "Америкі",
+     "Америці",
+     "Америку",
+     "Америка"
+    ],
+    "a": "Америці",
+    "en": "My friend lives in America."
+   },
+   {
+    "q": "Сьогодні я на ___. (робота)",
+    "opts": [
+     "роботу",
+     "роботі",
+     "робота",
+     "роботи"
+    ],
+    "a": "роботі",
+    "en": "Today I'm at work."
+   },
+   {
+    "q": "Біблія на ___. (стіл)",
+    "opts": [
+     "стілі",
+     "столі",
+     "стола",
+     "стіл"
+    ],
+    "a": "столі",
+    "en": "The Bible is on the table."
+   },
+   {
+    "q": "Діти в ___. (школа)",
+    "opts": [
+     "школу",
+     "школа",
+     "школі",
+     "школи"
+    ],
+    "a": "школі",
+    "en": "The children are at school."
+   },
+   {
+    "q": "Я народився в ___. (Каліфорнія)",
+    "opts": [
+     "Каліфорнію",
+     "Каліфорнії",
+     "Каліфорнія",
+     "Каліфорніі"
+    ],
+    "a": "Каліфорнії",
+    "en": "I was born in California."
+   },
+   {
+    "q": "Ми гуляємо в ___. (парк)",
+    "opts": [
+     "парке",
+     "парк",
+     "парку",
+     "парком"
+    ],
+    "a": "парку",
+    "en": "We're walking in the park."
+   }
+  ]
+ },
+ "gloss": {
+  "а": "and, but (mild contrast)",
+  "америка": "America",
+  "америку": "America · from Аме́рика, accusative",
+  "америкі": "not a correct form · the locative is Америці (к → ц)",
+  "америці": "in America · from Аме́рика, locative",
+  "богослужінні": "at the service · from богослужі́ння, locative",
+  "біблія": "the Bible · feminine noun Бі́блія",
+  "в": "in, at · preposition (same as у)",
+  "вулиці": "outside, on the street · from ву́лиця, locative (на вулиці)",
+  "відмінок": "grammatical case · відмі́нок",
+  "він": "he",
+  "г": "the letter г (it changes to з before -і)",
+  "гуляємо": "we are walking · from гуля́ти",
+  "де": "where",
+  "друг": "friend (male)",
+  "діти": "children · plural of дити́на",
+  "живе": "lives · from жи́ти, he/she form",
+  "живу": "I live · from жи́ти",
+  "з": "from; with · preposition (з Америки = from America; з друзями = with friends)",
+  "зараз": "now, right now",
+  "йду": "I am going (on foot) · from йти",
+  "к": "the letter к (it changes to ц before -і)",
+  "каліфорнію": "California · from Каліфо́рнія, accusative",
+  "каліфорнія": "California",
+  "каліфорніі": "misspelling · the correct locative is Каліфорнії",
+  "каліфорнії": "in or from California · from Каліфо́рнія, locative or genitive",
+  "книга": "book",
+  "книзі": "in the book · from кни́га, locative (г → з)",
+  "куди": "where to",
+  "магазин": "shop, store",
+  "магазині": "in the shop · from магази́н, locative",
+  "ми": "we",
+  "мій": "my (masculine)",
+  "місто": "city, town",
+  "місті": "in the city · from мі́сто, locative",
+  "місцевий": "local · місцевий відмінок = the locative case",
+  "на": "on, at · preposition",
+  "народився": "was born · from народи́тися, past masculine",
+  "о": "the letter о",
+  "одеса": "Odesa",
+  "одесою": "Odesa · from Оде́са, instrumental",
+  "одесу": "Odesa · from Оде́са, accusative (to Odesa)",
+  "одесі": "in Odesa · from Оде́са, locative",
+  "парк": "park",
+  "парке": "not Ukrainian (a Russian form) · the correct locative is у парку",
+  "парком": "park · from парк, instrumental",
+  "парку": "in the park, of the park · from парк, locative or genitive",
+  "ринку": "at the market · from ри́нок, locative (на ринку)",
+  "робота": "work, job",
+  "роботи": "work · from робо́та, genitive",
+  "роботу": "work · from робо́та, accusative (to work)",
+  "роботі": "at work · from робо́та, locative",
+  "стола": "table · from стіл, genitive",
+  "столі": "on the table · from стіл, locative (і → о)",
+  "стіл": "table",
+  "стілі": "not a correct form · the locative is столі (і → о)",
+  "сьогодні": "today",
+  "у": "in, at · preposition (same as в)",
+  "уроці": "in class, at the lesson · from уро́к, locative (на уроці)",
+  "ц": "the letter ц",
+  "церква": "church",
+  "церкви": "church · from це́рква, genitive (до церкви = to church)",
+  "церкву": "church · from це́рква, accusative (у церкву = to church)",
+  "церкві": "in church · from це́рква, locative",
+  "школа": "school",
+  "школи": "school · from шко́ла, genitive",
+  "школу": "school · from шко́ла, accusative (to school)",
+  "школі": "at school · from шко́ла, locative",
+  "я": "I",
+  "і": "and",
+  "ія": "the noun ending -ія, as in Каліфорнія",
+  "ії": "the ending -ії · how -ія nouns look in the locative"
+ }
+}

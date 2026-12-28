@@ -1,0 +1,234 @@
+{
+ "day": 19,
+ "date": "2026-12-20",
+ "slot": "morning",
+ "title": "A busy Wednesday: the office, prayer and Bible study",
+ "grammar": {
+  "title": "Verbs of motion 3/3: йти, ходити, їхати, їздити together (with Куди? and Звідки?)",
+  "intro": "This is the last part on verbs of motion: all four verbs come together in one busy Wednesday. Ask two questions. First: on foot (йти / ходити) or by transport (їхати / їздити)? Second: one trip, now or on one set day (іду, їду), or a habit, many times (ходжу, їжджу)? Where to? takes в/на + accusative (в офіс, на зустріч) or до + genitive (до церкви). Where from? takes з + genitive (з офісу).",
+  "table": [
+   [
+    "я (йти): one trip on foot",
+    "іду / йду",
+    "Потім я йду пішки на зібрання."
+   ],
+   [
+    "він, вона (ходити): habit",
+    "ходить",
+    "Лі ходить завжди. (not ходит)"
+   ],
+   [
+    "вони (ходити): habit",
+    "ходять",
+    "Студенти ходять кожну середу. (not ходют)"
+   ],
+   [
+    "я (їхати): one trip by transport",
+    "їду",
+    "О четвертій я їду в офіс."
+   ],
+   [
+    "я (їздити): habit by transport",
+    "їжджу",
+    "Я їжджу туди кожну середу. (зд → ждж)"
+   ],
+   [
+    "ти (їздити)",
+    "їздиш",
+    "Ти часто їздиш туди?"
+   ],
+   [
+    "Куди? в/на + accusative",
+    "в офіс, на зустріч, у середу",
+    "fem -ь stays: зустріч; days: у середу"
+   ],
+   [
+    "Куди? до + genitive",
+    "до церкви, до середи",
+    "-а → -и"
+   ],
+   [
+    "Звідки? з + genitive",
+    "з офісу, з роботи",
+    "masc places often take -у"
+   ]
+  ],
+  "tips": [
+   "Two questions every time: on foot or by transport? One trip or a habit? Кожну середу, завжди, часто and іноді point to ходити / їздити: я ходжу, я їжджу.",
+   "Watch the він and вони forms of ходити: він ходить, вони ходять (Russian says ходит, ходят; ходют is a common mistake). The я-forms change: ходжу (д → дж), їжджу (зд → ждж).",
+   "A day with в/у takes the accusative: у середу, у неділю. До середи! means See you on Wednesday! (до + genitive)."
+  ],
+  "drill": [
+   {
+    "q": "Лі ___ на вивчення Біблії кожну середу. (ходити)",
+    "opts": [
+     "ходить",
+     "ходит",
+     "іде",
+     "ходе"
+    ],
+    "a": "ходить",
+    "en": "Li goes to Bible study every Wednesday. (a habit: вона ходить)"
+   },
+   {
+    "q": "Студенти ___ до нас кожну середу. (ходити)",
+    "opts": [
+     "ходют",
+     "ходять",
+     "ідуть",
+     "ходить"
+    ],
+    "a": "ходять",
+    "en": "The students come to us every Wednesday. (a habit: вони ходять)"
+   },
+   {
+    "q": "О четвертій я ___ в офіс на таксі. (їхати)",
+    "opts": [
+     "їжджу",
+     "йду",
+     "їду",
+     "еду"
+    ],
+    "a": "їду",
+    "en": "At four I'm going to the office by taxi. (one trip by transport: я їду)"
+   },
+   {
+    "q": "Ти часто ___ туди? (їздити)",
+    "opts": [
+     "їдеш",
+     "їздиш",
+     "ездишь",
+     "їздеш"
+    ],
+    "a": "їздиш",
+    "en": "Do you often go there? (a habit by transport: ти їздиш)"
+   },
+   {
+    "q": "У цю середу Мей ___ вперше. (йти)",
+    "opts": [
+     "ходить",
+     "іде",
+     "идёт",
+     "йдуть"
+    ],
+    "a": "іде",
+    "en": "This Wednesday Mei is coming for the first time. (one trip: вона іде)"
+   },
+   {
+    "q": "Потім я йду пішки до ___. (церква)",
+    "opts": [
+     "церкву",
+     "церкві",
+     "церкви",
+     "церква"
+    ],
+    "a": "церкви",
+    "en": "Then I walk to church. (до + genitive: -а → -и)"
+   },
+   {
+    "q": "О четвертій я їду на ___. (зустріч)",
+    "opts": [
+     "зустрічу",
+     "зустріч",
+     "зустрічі",
+     "встречу"
+    ],
+    "a": "зустріч",
+    "en": "At four I'm going to a meeting. (на + accusative; a feminine noun in -ь does not change)"
+   },
+   {
+    "q": "Увечері я їду з ___ додому. (офіс)",
+    "opts": [
+     "офіса",
+     "офісі",
+     "офіс",
+     "офісу"
+    ],
+    "a": "офісу",
+    "en": "In the evening I go home from the office. (з + genitive; a masculine place takes -у)"
+   }
+  ]
+ },
+ "gloss": {
+  "а": "and, but (also the ending -а)",
+  "біблії": "of the Bible · from Бі́блія, genitive",
+  "в": "in, to",
+  "вивчення": "study (вивчення Біблії = Bible study)",
+  "вона": "she",
+  "вони": "they",
+  "вперше": "for the first time",
+  "встречу": "wrong: Russian; Ukrainian is зустріч",
+  "він": "he",
+  "д": "the letter д",
+  "дж": "the letters дж (ходжу)",
+  "до": "to, until (+ genitive; до середи = see you on Wednesday)",
+  "додому": "home (direction)",
+  "еду": "wrong: Russian; Ukrainian is їду",
+  "ездишь": "wrong: Russian; Ukrainian is їздиш",
+  "ждж": "the letters ждж (їжджу)",
+  "з": "from, with (з + genitive = from)",
+  "завжди": "always",
+  "звідки": "where from?",
+  "зд": "the letters зд (їздити)",
+  "зустріч": "meeting (accusative = nominative: на зустріч)",
+  "зустрічу": "wrong ending; на + accusative of зустріч is зустріч",
+  "зустрічі": "meeting · from зу́стріч, genitive/locative (here wrong; на зустріч)",
+  "зібрання": "meeting, gathering (молитовне зібрання = prayer meeting)",
+  "и": "the ending -и",
+  "идёт": "wrong: Russian; Ukrainian is іде / йде",
+  "йду": "I go, I'm going (on foot, one trip) · from йти́, я-form",
+  "йдуть": "they are going (one trip) · from йти́, вони-form (here wrong; Мей іде)",
+  "йти": "to go on foot (one trip)",
+  "кожну": "every · from ко́жна, accusative (кожну середу = every Wednesday)",
+  "куди": "where to?",
+  "лі": "Li (a Chinese student)",
+  "мей": "Mei (Li's friend)",
+  "на": "on, to, for (+ accusative = direction)",
+  "нас": "us · from ми, accusative/genitive",
+  "неділю": "Sunday · from неді́ля, accusative (у неділю = on Sunday)",
+  "о": "at (о четвертій = at four o'clock)",
+  "офіс": "office (в офіс = to the office)",
+  "офіса": "wrong ending; з + genitive of офіс is офісу",
+  "офісу": "office · from о́фіс, genitive (з офісу = from the office)",
+  "офісі": "office · from о́фіс, locative (here wrong; з офісу)",
+  "потім": "then, afterwards",
+  "пішки": "on foot",
+  "роботи": "work · from робо́та, genitive (з роботи = from work)",
+  "середи": "Wednesday · from се́реда, genitive (до середи = see you Wednesday)",
+  "середу": "Wednesday · from се́реда, accusative (у середу = on Wednesday)",
+  "студенти": "students · from студе́нт, plural",
+  "таксі": "taxi (never changes)",
+  "ти": "you (informal)",
+  "туди": "there (direction)",
+  "у": "in, to, on (also the ending -у)",
+  "увечері": "in the evening",
+  "ходе": "wrong form; він ходить",
+  "ходжу": "I go (habit, on foot) · from ходи́ти, я-form (д → дж)",
+  "ходит": "wrong: Russian; Ukrainian is ходить",
+  "ходити": "to go on foot (habit, many times)",
+  "ходить": "he/she goes (habit) · from ходи́ти, він/вона-form",
+  "ходют": "wrong form (common mistake); вони ходять",
+  "ходят": "Russian form; Ukrainian is ходять",
+  "ходять": "they go (habit) · from ходи́ти, вони-form",
+  "церква": "church",
+  "церкви": "church · from це́рква, genitive (до церкви = to church)",
+  "церкву": "church · from це́рква, accusative (here wrong; до + genitive церкви)",
+  "церкві": "church · from це́рква, locative (here wrong; до церкви)",
+  "цю": "this · from ця, accusative (в цю середу = this Wednesday)",
+  "часто": "often",
+  "четвертій": "fourth · from четве́рта, locative (о четвертій = at four o'clock)",
+  "ь": "the soft sign ь",
+  "я": "I",
+  "іде": "he/she is going (one trip, on foot) · from іти́, вона-form",
+  "іду": "I'm going (one trip, on foot) · from іти́, я-form",
+  "ідуть": "they are going (one trip) · from іти́, вони-form (here wrong; вони ходять, habit)",
+  "іноді": "sometimes",
+  "їдеш": "you are going (one trip, by transport) · from ї́хати, ти-form",
+  "їду": "I'm going (one trip, by transport) · from ї́хати, я-form",
+  "їжджу": "I go (habit, by transport) · from ї́здити, я-form (зд → ждж)",
+  "їздеш": "wrong ending; ти їздиш",
+  "їздити": "to go by transport (habit, many times)",
+  "їздиш": "you go (habit, by transport) · from ї́здити, ти-form",
+  "їхати": "to go by transport (one trip)"
+ }
+}

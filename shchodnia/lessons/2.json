@@ -1,0 +1,221 @@
+{
+ "day": 2,
+ "date": "2026-12-09",
+ "slot": "afternoon",
+ "title": "In the маршрутка to Privoz: stops, floors and sound changes",
+ "grammar": {
+  "title": "Where? Locative part 2: на or в, and the sound changes к → ц, г → з, х → с",
+  "intro": "This morning you met the locative after в/у and на. Now two more things you hear all over town: which places take на, and how к, г and х change before the ending -і. That is why Odesans say на зупинці, у маршрутці and в аптеці.",
+  "table": [
+   [
+    "зупинка",
+    "на зупинці",
+    "к → ц before -і"
+   ],
+   [
+    "маршрутка",
+    "у маршрутці",
+    "к → ц before -і"
+   ],
+   [
+    "аптека",
+    "в аптеці",
+    "к → ц before -і"
+   ],
+   [
+    "дорога",
+    "на дорозі",
+    "г → з before -і"
+   ],
+   [
+    "поверх",
+    "на поверсі",
+    "х → с before -і"
+   ],
+   [
+    "вулиця",
+    "на вулиці",
+    "-я → -і"
+   ],
+   [
+    "Привоз",
+    "на Привозі",
+    "markets take на; consonant + -і"
+   ],
+   [
+    "банк",
+    "у банку",
+    "short masculine noun: -у"
+   ],
+   [
+    "таксі",
+    "у таксі",
+    "loanword: never changes"
+   ]
+  ],
+  "tips": [
+   "Before the locative ending -і, three consonants change: к → ц (зупинка → на зупинці), г → з (дорога → на дорозі), х → с (поверх → на поверсі). So never say «зупинкі» or «Америкі».",
+   "Use на for stops, stations, streets, markets, squares and floors: на зупинці, на вокзалі, на вулиці, на Привозі, на площі, на поверсі. Use в/у for places you go inside: в аптеці, у маршрутці, у банку, у квартирі.",
+   "Loanwords that end in a vowel, like таксі, метро and кафе, never change: у таксі, у метро, в кафе."
+  ],
+  "drill": [
+   {
+    "q": "Я чекаю на ___. (зупинка)",
+    "opts": [
+     "зупинці",
+     "зупинкі",
+     "зупинку",
+     "зупинке"
+    ],
+    "a": "зупинці",
+    "en": "I'm waiting at the stop."
+   },
+   {
+    "q": "Я сиджу в ___. (маршрутка)",
+    "opts": [
+     "маршрутку",
+     "маршруткі",
+     "маршрутці",
+     "маршрутке"
+    ],
+    "a": "маршрутці",
+    "en": "I'm sitting in the minibus."
+   },
+   {
+    "q": "Машина стоїть на ___. (дорога)",
+    "opts": [
+     "дорогі",
+     "дорогу",
+     "дороге",
+     "дорозі"
+    ],
+    "a": "дорозі",
+    "en": "The car is standing on the road."
+   },
+   {
+    "q": "Я живу на третьому ___. (поверх)",
+    "opts": [
+     "поверхом",
+     "поверсі",
+     "поверхі",
+     "поверх"
+    ],
+    "a": "поверсі",
+    "en": "I live on the third floor."
+   },
+   {
+    "q": "Ми купуємо рибу на ___. (Привоз)",
+    "opts": [
+     "Привозі",
+     "Привозу",
+     "Привоз",
+     "Привозе"
+    ],
+    "a": "Привозі",
+    "en": "We buy fish at Privoz."
+   },
+   {
+    "q": "Таксі чекає на ___. (вулиця)",
+    "opts": [
+     "вулицю",
+     "улице",
+     "вулиці",
+     "вулиця"
+    ],
+    "a": "вулиці",
+    "en": "The taxi is waiting on the street."
+   },
+   {
+    "q": "Ми розмовляємо в ___. (таксі)",
+    "opts": [
+     "таксії",
+     "таксу",
+     "такси",
+     "таксі"
+    ],
+    "a": "таксі",
+    "en": "We're talking in the taxi."
+   },
+   {
+    "q": "Мої гроші в ___. (банк)",
+    "opts": [
+     "банкі",
+     "банку",
+     "банці",
+     "банк"
+    ],
+    "a": "банку",
+    "en": "My money is in the bank."
+   }
+  ]
+ },
+ "gloss": {
+  "америкі": "not a correct form · the locative is в Америці (к → ц)",
+  "аптека": "pharmacy · noun апте́ка",
+  "аптеці": "at the pharmacy · from апте́ка, locative (к → ц)",
+  "банк": "bank · noun банк",
+  "банку": "in the bank · from банк, locative (-у ending)",
+  "банкі": "not a correct form · the locative is у банку",
+  "банці": "in a jar · from ба́нка (jar), locative; for the bank say у банку",
+  "в": "in, at · preposition (same as у)",
+  "вокзалі": "at the station · from вокза́л, locative (на вокзалі)",
+  "вулицю": "street · from ву́лиця, accusative (wrong here: Де? needs на вулиці)",
+  "вулиця": "street · noun ву́лиця",
+  "вулиці": "on the street · from ву́лиця, locative",
+  "г": "the letter г (it changes to з before -і)",
+  "гроші": "money (always plural) · гро́ші",
+  "дорога": "road · noun доро́га",
+  "дороге": "not Ukrainian (a Russian-style ending) · the correct locative is на дорозі",
+  "дорогу": "road · from доро́га, accusative (wrong here: Де? needs на дорозі)",
+  "дорогі": "dear, expensive (plural adjective) · not the locative; on the road is на дорозі",
+  "дорозі": "on the road · from доро́га, locative (г → з)",
+  "живу": "I live · from жи́ти",
+  "з": "the letter з (г changes to з before -і)",
+  "зупинка": "(bus) stop · noun зупи́нка",
+  "зупинке": "not Ukrainian (a Russian form) · the correct locative is на зупинці",
+  "зупинку": "stop · from зупи́нка, accusative (wrong here: Де? needs на зупинці)",
+  "зупинкі": "not a correct form · к changes to ц: на зупинці",
+  "зупинці": "at the stop · from зупи́нка, locative (к → ц)",
+  "к": "the letter к (it changes to ц before -і)",
+  "кафе": "café · never changes (в кафе)",
+  "квартирі": "in the apartment · from кварти́ра, locative",
+  "купуємо": "we buy · from купува́ти",
+  "маршрутка": "minibus (marshrutka) · noun маршру́тка",
+  "маршрутке": "not Ukrainian (a Russian form) · the correct locative is у маршрутці",
+  "маршрутку": "minibus · from маршру́тка, accusative (чекає маршрутку = waits for a minibus)",
+  "маршруткі": "not a correct form · к changes to ц: у маршрутці",
+  "маршрутці": "in the minibus · from маршру́тка, locative (к → ц)",
+  "машина": "car · noun маши́на",
+  "метро": "metro, subway · never changes (у метро)",
+  "ми": "we",
+  "мої": "my (plural) · from мій",
+  "на": "on, at · preposition (with the locative for Де?, the accusative for Куди?)",
+  "площі": "on the square · from пло́ща, locative (на площі)",
+  "поверсі": "on the floor · from по́верх, locative (х → с)",
+  "поверх": "floor, storey · noun по́верх",
+  "поверхом": "floor · from по́верх, instrumental (wrong here: Де? needs на поверсі)",
+  "поверхі": "not a correct form · х changes to с: на поверсі",
+  "привоз": "Privoz (Odesa's big market) · noun При́воз (accusative looks the same: на Привоз = to Privoz)",
+  "привозе": "not Ukrainian (a Russian form) · the correct locative is на Привозі",
+  "привозу": "Privoz · from При́воз, genitive (wrong here: Де? needs на Привозі)",
+  "привозі": "at Privoz · from При́воз, locative",
+  "рибу": "fish · from ри́ба, accusative",
+  "розмовляємо": "we talk · from розмовля́ти",
+  "с": "the letter с (х changes to с before -і)",
+  "сиджу": "I sit, I'm sitting · from сиді́ти",
+  "стоїть": "stands, is standing · from стоя́ти, he/she form",
+  "такси": "not Ukrainian (Russian spelling) · the Ukrainian word is таксі",
+  "таксу": "dachshund · from та́кса, accusative; for the taxi say у таксі",
+  "таксі": "taxi · never changes (у таксі)",
+  "таксії": "not a word · таксі never changes: у таксі",
+  "третьому": "third · from тре́тій, locative masculine (with поверсі)",
+  "у": "in, at · preposition (same as в)",
+  "улице": "not Ukrainian (a Russian form) · the correct form is на вулиці",
+  "х": "the letter х (it changes to с before -і)",
+  "ц": "the letter ц (к changes to ц before -і)",
+  "чекаю": "I wait · from чека́ти",
+  "чекає": "he/she/it waits · from чека́ти",
+  "я": "I · also the ending -я, as in вулиця",
+  "і": "and · also the locative ending -і"
+ }
+}

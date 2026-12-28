@@ -1,0 +1,233 @@
+{
+ "day": 15,
+ "date": "2026-12-13",
+ "slot": "evening",
+ "title": "Catch-up review: a windy evening by the sea (Де? Куди? Чого?)",
+ "grammar": {
+  "title": "Catch-up review: Де? Куди? Чого? All three cases together",
+  "intro": "This is a light catch-up lesson (lessons 12-14 are not done yet): no new grammar and only 4 new words. It is also the last Sunday review, so all three cases come together. Ask the question first. Де? (where) → locative: в аптеці, на вулиці. Куди? (where to) → accusative after в or на: в аптеку, на молитву, or genitive after до: до аптеки. Чого? (of what, without what) → genitive after немає, без, біля, трохи: немає світла, біля моря. Що? Кого? (what, whom) as the object of a verb → accusative: Біблію, подругу, друга.",
+  "table": [
+   [
+    "аптека",
+    "в аптеці",
+    "Де? locative: к → ц, ending -і"
+   ],
+   [
+    "аптека",
+    "в аптеку",
+    "Куди? accusative: -а → -у"
+   ],
+   [
+    "аптека",
+    "до аптеки",
+    "Куди? with до: genitive -а → -и, no к → ц"
+   ],
+   [
+    "море",
+    "біля моря",
+    "genitive after біля: neuter -е → -я"
+   ],
+   [
+    "світло",
+    "немає світла",
+    "genitive after немає: neuter -о → -а"
+   ],
+   [
+    "кава",
+    "трохи кави",
+    "genitive after трохи: -а → -и"
+   ],
+   [
+    "Біблія",
+    "Біблію",
+    "accusative object: -ія → -ію (never Библию)"
+   ],
+   [
+    "подруга",
+    "подругу",
+    "accusative of a person: -а → -у"
+   ],
+   [
+    "друг",
+    "друга",
+    "accusative of a living masculine noun: add -а"
+   ]
+  ],
+  "tips": [
+   "One noun, three questions: Де? в аптеці, Куди? в аптеку or до аптеки, Звідки? з аптеки.",
+   "к → ц and г → з happen only in the locative: в аптеці, на дорозі. In the genitive the letter stays: біля аптеки, без подруги.",
+   "Living masculine nouns add -а as objects: Я бачу друга, лікаря, Олега. Things stay the same: Я бачу університет."
+  ],
+  "drill": [
+   {
+    "q": "Едісон іде в ___. (університет)",
+    "opts": [
+     "університеті",
+     "университет",
+     "університет",
+     "університета"
+    ],
+    "a": "університет",
+    "en": "Edison is going to the university. (Куди? a thing: no change)"
+   },
+   {
+    "q": "Я чекаю тебе в ___. (аптека)",
+    "opts": [
+     "аптекі",
+     "аптеці",
+     "аптеку",
+     "аптеке"
+    ],
+    "a": "аптеці",
+    "en": "I'm waiting for you in the pharmacy. (Де? к → ц)"
+   },
+   {
+    "q": "Едісон читає ___. (Біблія)",
+    "opts": [
+     "Библию",
+     "Біблії",
+     "Біблія",
+     "Біблію"
+    ],
+    "a": "Біблію",
+    "en": "Edison reads the Bible. (accusative: -ія → -ію)"
+   },
+   {
+    "q": "Лі приводить ___. (подруга)",
+    "opts": [
+     "подругу",
+     "подруга",
+     "подруги",
+     "подрузі"
+    ],
+    "a": "подругу",
+    "en": "Li brings her friend. (accusative of a person)"
+   },
+   {
+    "q": "Я бачу ___ біля моря. (друг)",
+    "opts": [
+     "друг",
+     "другу",
+     "друга",
+     "друзі"
+    ],
+    "a": "друга",
+    "en": "I see a friend by the sea. (living masculine: -а)"
+   },
+   {
+    "q": "Удома немає ___. (світло)",
+    "opts": [
+     "світло",
+     "світлу",
+     "світлі",
+     "світла"
+    ],
+    "a": "світла",
+    "en": "There's no power at home. (genitive after немає)"
+   },
+   {
+    "q": "Візьми трохи ___. (кава)",
+    "opts": [
+     "кави",
+     "каву",
+     "каві",
+     "кава"
+    ],
+    "a": "кави",
+    "en": "Take a little coffee. (genitive after трохи)"
+   },
+   {
+    "q": "Олег хворіє, і я йду до ___. (лікар)",
+    "opts": [
+     "лікар",
+     "лікаря",
+     "лікарю",
+     "лікара"
+    ],
+    "a": "лікаря",
+    "en": "Oleh is sick, and I'm going to the doctor. (до + genitive)"
+   }
+  ]
+ },
+ "gloss": {
+  "а": "and, but (contrast)",
+  "аптека": "pharmacy · from апте́ка, nominative (dictionary form)",
+  "аптеке": "not Ukrainian (a Russian form) · the correct locative is в аптеці",
+  "аптеки": "of the pharmacy · from апте́ка, genitive (до аптеки, біля аптеки)",
+  "аптеку": "(to) the pharmacy · from апте́ка, accusative (Куди? в аптеку)",
+  "аптекі": "wrong form · the locative of апте́ка is в аптеці (к → ц)",
+  "аптеці": "in the pharmacy · from апте́ка, locative (к → ц)",
+  "бачу": "I see · from ба́чити",
+  "без": "without (+ genitive)",
+  "библию": "not Ukrainian (Russian spelling) · the correct accusative is Біблію",
+  "біблію": "the Bible · from Бі́блія, accusative (-ія → -ію)",
+  "біблія": "the Bible · from Бі́блія, nominative (dictionary form)",
+  "біблії": "of the Bible · from Бі́блія, genitive/locative (wrong here: the object needs Біблію)",
+  "біля": "near, by (+ genitive)",
+  "в": "in, to (в before a vowel or after a vowel: в аптеці)",
+  "вулиці": "street · from ву́лиця, locative (на вулиці = outside)",
+  "візьми": "take · from узя́ти, informal imperative",
+  "г": "the letter г (г → з in the locative: дорога → на дорозі)",
+  "де": "where? (location)",
+  "до": "to, until (+ genitive)",
+  "дорозі": "road · from доро́га, locative (г → з: на дорозі)",
+  "друг": "friend · from друг, nominative (wrong here: the object needs друга)",
+  "друга": "friend · from друг, accusative (living masculine: -а)",
+  "другу": "to a friend · from друг, dative (wrong here: the object needs друга)",
+  "друзі": "friends · from друг, nominative plural (wrong here: the answer is друга)",
+  "е": "the letter е (море → біля моря: -е → -я)",
+  "едісон": "Edison · from Еді́сон, nominative",
+  "з": "with; from (+ genitive: з аптеки)",
+  "звідки": "where from?",
+  "и": "the letter и (the genitive ending -и: кави, аптеки)",
+  "йду": "I go, I'm going · from іти́",
+  "к": "the letter к (к → ц in the locative: аптека → в аптеці)",
+  "кава": "coffee · from ка́ва, nominative (dictionary form)",
+  "кави": "of coffee · from ка́ва, genitive (немає кави, трохи кави)",
+  "каву": "coffee · from ка́ва, accusative (wrong after трохи: use кави)",
+  "каві": "coffee · from ка́ва, locative/dative (wrong after трохи: use кави)",
+  "кого": "whom? (accusative/genitive of хто)",
+  "куди": "where to?",
+  "лі": "Li (a Chinese student's name)",
+  "лікар": "doctor · from лі́кар, nominative (wrong after до: use лікаря)",
+  "лікара": "wrong form · the genitive of лі́кар is лікаря",
+  "лікарю": "doctor · from лі́кар, dative/vocative (wrong after до: use лікаря)",
+  "лікаря": "of the doctor · from лі́кар, genitive (до лікаря)",
+  "молитву": "prayer · from моли́тва, accusative (на молитву)",
+  "море": "sea · from мо́ре, nominative",
+  "моря": "of the sea · from мо́ре, genitive (біля моря)",
+  "на": "on, at, to",
+  "немає": "there is no (+ genitive)",
+  "о": "the letter о (світло → світла: -о → -а)",
+  "олег": "Oleh (a man's name), nominative",
+  "олега": "Oleh · from Оле́г, accusative (молитися за Олега)",
+  "подруга": "(female) friend · from подру́га, nominative (wrong here: the object needs подругу)",
+  "подруги": "of a friend · from подру́га, genitive (без подруги)",
+  "подругу": "(female) friend · from подру́га, accusative (-а → -у)",
+  "подрузі": "friend · from подру́га, locative/dative (г → з; wrong here: use подругу)",
+  "приводить": "brings (a person along) · from приво́дити, he/she brings",
+  "світла": "of light, power · from сві́тло, genitive (немає світла)",
+  "світло": "light, power (electricity); also: (it is) bright · from сві́тло, nominative",
+  "світлу": "light · from сві́тло, dative (wrong after немає: use світла)",
+  "світлі": "light · from сві́тло, locative (wrong after немає: use світла)",
+  "тебе": "you · from ти, accusative/genitive (у тебе = you have)",
+  "трохи": "a little (+ genitive)",
+  "у": "in, at (у нас, у тебе = we have, you have)",
+  "удома": "at home (form of вдома after a consonant)",
+  "университет": "not Ukrainian (Russian spelling) · the correct form is університет",
+  "університет": "university · from університе́т, nominative/accusative (things don't change)",
+  "університета": "wrong form · the accusative of a thing stays університет (genitive is університету)",
+  "університеті": "university · from університе́т, locative (Де? в університеті; wrong for Куди?)",
+  "хворіє": "is sick · from хворі́ти, he/she is sick",
+  "ц": "the letter ц (к → ц in the locative: в аптеці)",
+  "чекаю": "I wait (for) · from чека́ти (+ accusative)",
+  "читає": "reads · from чита́ти, he/she reads",
+  "чого": "of what? (genitive of що)",
+  "що": "what; that",
+  "я": "I; also the letter я (море → моря: -е → -я)",
+  "і": "and; also the letter і (the locative ending -і: в аптеці)",
+  "іде": "goes, is going · from іти́, he/she goes",
+  "ію": "the ending -ію (accusative of -ія nouns: Біблію)",
+  "ія": "the ending -ія (Біблія)"
+ }
+}

@@ -1,0 +1,233 @@
+{
+ "day": 12,
+ "date": "2026-12-12",
+ "slot": "evening",
+ "title": "Bible study night: where from, where to, and where",
+ "grammar": {
+  "title": "Де? Куди? Звідки? The genitive mixed with the locative and accusative",
+  "intro": "Today you learned the genitive. Tonight, put it together with the cases you already know. One place, three questions. Де? (where) takes в/у or на + locative: у церкві, на роботі. Куди? (where to) takes в/у or на + accusative: у церкву, на роботу, or до + genitive: до церкви, до лікаря. Звідки? (where from) takes з or від + genitive: з церкви, з роботи, від лікаря. The ending tells you which question you are answering.",
+  "table": [
+   [
+    "церква",
+    "у церкві",
+    "Де? в/у + locative: -а → -і"
+   ],
+   [
+    "церква",
+    "у церкву",
+    "Куди? в/у + accusative: -а → -у"
+   ],
+   [
+    "церква",
+    "з церкви",
+    "Звідки? з + genitive: -а → -и"
+   ],
+   [
+    "робота",
+    "на роботі",
+    "Де? на + locative"
+   ],
+   [
+    "робота",
+    "з роботи",
+    "Звідки? на → з + genitive (not від)"
+   ],
+   [
+    "зупинка",
+    "від зупинки",
+    "from a point: від + genitive; к stays к (not ц)"
+   ],
+   [
+    "лікар",
+    "до лікаря",
+    "Куди? to a person: до + genitive -я"
+   ],
+   [
+    "лікар",
+    "від лікаря",
+    "Звідки? from a person: від + genitive -я"
+   ],
+   [
+    "брат",
+    "без брата",
+    "без + genitive -а (review)"
+   ]
+  ],
+  "tips": [
+   "Pairs: в/у ↔ з (у церкві, з церкви), на ↔ з (на роботі, з роботи), до ↔ від (до лікаря, від лікаря). For places use з; for people use від.",
+   "к → ц and г → з happen only in the locative: в аптеці, на зупинці, but з аптеки, від зупинки, до подруги.",
+   "Russian says из церкви and к врачу; Ukrainian says з церкви and до лікаря."
+  ],
+  "drill": [
+   {
+    "q": "Максим іде з ___. (робота)",
+    "opts": [
+     "роботі",
+     "роботу",
+     "роботи",
+     "работы"
+    ],
+    "a": "роботи",
+    "en": "Maxym is coming from work."
+   },
+   {
+    "q": "Вибачте, у мене немає ___. (кава)",
+    "opts": [
+     "кави",
+     "каву",
+     "каві",
+     "кофе"
+    ],
+    "a": "кави",
+    "en": "Sorry, I don't have any coffee."
+   },
+   {
+    "q": "Від ___ до церкви п'ять хвилин пішки. (зупинка)",
+    "opts": [
+     "зупинці",
+     "зупинки",
+     "зупинку",
+     "остановки"
+    ],
+    "a": "зупинки",
+    "en": "From the stop to the church is five minutes on foot."
+   },
+   {
+    "q": "У ___ немає зошита. (Максим)",
+    "opts": [
+     "Максим",
+     "Максиму",
+     "Максимі",
+     "Максима"
+    ],
+    "a": "Максима",
+    "en": "Maxym doesn't have a notebook."
+   },
+   {
+    "q": "Ми читаємо Євангеліє від ___. (Іван)",
+    "opts": [
+     "Іван",
+     "Івану",
+     "Івана",
+     "Ивана"
+    ],
+    "a": "Івана",
+    "en": "We are reading the Gospel of John."
+   },
+   {
+    "q": "Біблія лежить на ___. (стіл)",
+    "opts": [
+     "столі",
+     "стіл",
+     "стола",
+     "столу"
+    ],
+    "a": "столі",
+    "en": "The Bible is lying on the table."
+   },
+   {
+    "q": "Я запрошую ___ на вивчення Біблії. (подруга)",
+    "opts": [
+     "подруга",
+     "подруги",
+     "подрузі",
+     "подругу"
+    ],
+    "a": "подругу",
+    "en": "I'm inviting a friend to Bible study."
+   },
+   {
+    "q": "Завтра ми йдемо в ___. (церква)",
+    "opts": [
+     "церкві",
+     "церкву",
+     "церкви",
+     "церковь"
+    ],
+    "a": "церкву",
+    "en": "Tomorrow we are going to church."
+   }
+  ]
+ },
+ "gloss": {
+  "а": "and, but; also the ending -а · e.g. церква (nominative), брата (genitive)",
+  "аптеки": "(of the) pharmacy · from апте́ка, genitive (з аптеки, no к → ц)",
+  "аптеці": "(in the) pharmacy · from апте́ка, locative (к → ц)",
+  "без": "without (+ genitive)",
+  "брат": "brother",
+  "брата": "(the) brother · from брат, genitive (без брата)",
+  "біблія": "Bible · from Бі́блія",
+  "біблії": "(of the) Bible · from Бі́блія, genitive (вивчення Біблії = Bible study)",
+  "в": "in, into, at (в/у + locative = where; + accusative = where to)",
+  "вибачте": "sorry, excuse me · from ви́бачити, imperative",
+  "вивчення": "study, studying · from ви́вчення (вивчення Біблії = Bible study)",
+  "врачу": "not Ukrainian (Russian к врачу) · Ukrainian says до лікаря",
+  "від": "from (a person or a point); of (Євангеліє від Івана) (+ genitive)",
+  "г": "the letter г (г → з in the locative: подруга → подрузі)",
+  "де": "where (at what place)",
+  "до": "to, toward (+ genitive): до церкви, до лікаря",
+  "з": "from, out of (+ genitive): з роботи, з церкви",
+  "завтра": "tomorrow",
+  "запрошую": "I invite · from запро́шувати",
+  "звідки": "where from",
+  "зошита": "(a) notebook · from зо́шит, genitive (немає зошита)",
+  "зупинка": "(bus) stop · from зупи́нка",
+  "зупинки": "(the) stop · from зупи́нка, genitive (від зупинки, к stays)",
+  "зупинку": "(the) stop · from зупи́нка, accusative (Куди? на зупинку)",
+  "зупинці": "(at the) stop · from зупи́нка, locative (к → ц)",
+  "и": "the ending -и (genitive of feminine -а nouns: церкви, роботи)",
+  "ивана": "not Ukrainian (Russian spelling) · Ukrainian is Івана",
+  "из": "not Ukrainian (Russian из) · Ukrainian says з",
+  "йдемо": "we go, we are going (on foot) · from іти́/йти, we",
+  "к": "the letter к (к → ц in the locative: зупинка → на зупинці)",
+  "кава": "coffee · from ка́ва",
+  "кави": "(of) coffee · from ка́ва, genitive (немає кави)",
+  "каву": "coffee · from ка́ва, accusative (wrong here: after немає use кави)",
+  "каві": "coffee · from ка́ва, locative (wrong here: after немає use кави)",
+  "кофе": "not Ukrainian (a Russian word) · Ukrainian is кава, genitive кави",
+  "куди": "where to",
+  "лежить": "lies, is lying · from лежа́ти, he/she/it",
+  "лікар": "doctor · from лі́кар",
+  "лікаря": "(the) doctor · from лі́кар, genitive (до лікаря, від лікаря)",
+  "максим": "Maxym (name)",
+  "максима": "Maxym · from Макси́м, genitive (у Максима = Maxym has)",
+  "максиму": "Maxym · from Макси́м, dative (wrong here: after у use Максима)",
+  "максимі": "Maxym · from Макси́м, locative (wrong here: after у use Максима)",
+  "мене": "me · from я, genitive (у мене = I have)",
+  "ми": "we",
+  "на": "on, at (+ locative = where; + accusative = where to)",
+  "немає": "there is no, (I) don't have (+ genitive)",
+  "остановки": "not Ukrainian (Russian word) · Ukrainian is зупинки",
+  "п'ять": "five",
+  "подруга": "(female) friend · from по́друга, nominative (wrong here: after запрошую use подругу)",
+  "подруги": "(a female) friend · from по́друга, genitive (до подруги; wrong in the drill: use подругу)",
+  "подругу": "(a female) friend · from по́друга, accusative (запрошую подругу)",
+  "подрузі": "(a female) friend · from по́друга, dative/locative (г → з; wrong here: use подругу)",
+  "пішки": "on foot",
+  "работы": "not Ukrainian (Russian form) · the correct genitive is з роботи",
+  "робота": "work, job · from робо́та",
+  "роботи": "(from) work · from робо́та, genitive (з роботи)",
+  "роботу": "work · from робо́та, accusative (Куди? на роботу; wrong after з)",
+  "роботі": "(at) work · from робо́та, locative (Де? на роботі; wrong after з)",
+  "стола": "(of the) table · from стіл, genitive (wrong here: on the table is на столі, locative)",
+  "столу": "(to the) table · from стіл, dative (wrong here: use на столі)",
+  "столі": "(on the) table · from стіл, locative (і → о: стіл → на столі)",
+  "стіл": "table",
+  "у": "in, at; (у мене = I have); also the ending -у",
+  "хвилин": "minutes · from хвили́на, genitive plural (п'ять хвилин)",
+  "ц": "the letter ц (к → ц in the locative)",
+  "церква": "church · from це́рква",
+  "церкви": "(of the) church · from це́рква, genitive (з церкви, до церкви)",
+  "церкву": "(to) church · from це́рква, accusative (Куди? у церкву)",
+  "церкві": "(in) church · from це́рква, locative (Де? у церкві)",
+  "церковь": "not Ukrainian (a Russian word) · the correct form is у церкву",
+  "читаємо": "we read, we are reading · from чита́ти, we",
+  "я": "I; also the ending -я (лікаря)",
+  "євангеліє": "Gospel · from Єва́нгеліє",
+  "і": "and; also the ending -і (у церкві)",
+  "іван": "John, Ivan (name)",
+  "івана": "John · from Іва́н, genitive (Євангеліє від Івана = Gospel of John)",
+  "івану": "John · from Іва́н, dative (wrong here: after від use Івана)",
+  "іде": "goes (on foot) · from іти́, he/she"
+ }
+}
