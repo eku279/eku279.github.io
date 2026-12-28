@@ -70,6 +70,11 @@ with sync_playwright() as p:
     site.rules = [("passages.json", "fail")]
     g = new("/bible/"); g.wait_for_timeout(300); ok("/bible/ says when the list doesn't come", "Не вдалося" in g.inner_text("#res"))
 
+    # --- the club registration: what someone typed stays when it can't be sent (new() blocks every outside address)
+    g = new("/skinia/?qr"); g.click("#go"); ok("/skinia/ asks for a name first", g.inner_text("#e-name") and g.evaluate("document.activeElement.name") == "name")
+    g.fill("[name=name]", "Test"); g.fill("[name=contact]", "@test"); g.click("#go"); g.wait_for_selector("#bad a")
+    ok("/skinia/ says that it didn't send and keeps the text", g.input_value("[name=contact]") == "@test" and not g.errs, g.errs)
+
     # --- the interpreter's helper: never the old passage, and a second try works
     site.rules = []
     g = new("/interpreter/"); g.wait_for_selector("#sheet .v"); ok("/interpreter/ shows the sample", "90" in g.inner_text("#sheet") and not g.errs, g.errs)

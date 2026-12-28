@@ -42,7 +42,7 @@ a{color:#0b5a78;text-underline-offset:3px}button{font:inherit;color:inherit;curs
 .pick{display:flex;flex-wrap:wrap;gap:10px}.pick button[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:none}
 .lv{font:400 clamp(76px,20vw,150px)/.9 "Yeseva One",Georgia,serif;margin:0}
 .send{display:grid;gap:12px;margin-top:10px}.send h2{font-size:24px}
-.acts{display:flex;flex-wrap:wrap;gap:10px}
+[hidden]{display:none!important}.acts{display:flex;flex-wrap:wrap;gap:10px}
 @media(max-width:640px){#app.q{grid-template-columns:44px minmax(0,1fr);gap:16px}#app.start{gap:18px}}
 @media(max-width:520px){.acts .btn{flex:1 1 100%}.opts button,.pick button{padding-inline:14px}}
 </style>
@@ -56,6 +56,7 @@ a{color:#0b5a78;text-underline-offset:3px}button{font:inherit;color:inherit;curs
 details{width:100%}summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font-weight:600}summary::before{content:"+";font-size:24px;width:28px}[open]>summary::before{content:"–"}
 footer{padding-block:28px 48px;font-size:15px;color:var(--soft);border-top:1px solid var(--line)}footer .in{display:grid;gap:12px}
 </style>
+<script src="/skinia/send.js"></script>
 <div class="more" id="more"></div>
 <footer><div class="in" id="foot"></div></footer>
 <script>
@@ -78,6 +79,7 @@ const T = {
     speaks: 'Ти вже розмовляєш', speaksWhy: 'Рівень показує, що ти розумієш на слух. Ієрогліфи можна вчити окремо, з перших уроків.',
     send: 'Надішли результат учителю', sendSub: 'Або просто покажи цей екран.', share: 'Поділитися', tg: 'Telegram', copy: 'Скопіювати', copied: 'Скопійовано', hold: 'Виділи й скопіюй текст',
     msg: { english: 'Мій рівень англійської', chinese: 'Мій рівень китайської' }, zero: 'з нуля', mspeaks: 'розмовляю, але не читаю ієрогліфів', mwant: 'Хочу практикувати: ', mright: (r, n) => `правильно ${r} із ${n}`, mstart: a => `початок з ${a}`, mtodo: 'Варто повторити: ', mskip: 'не перевіряли',
+    reg: { h: 'Додай результат до реєстрації', p: n => `Англійський клуб «Скинія», реєстрація на ім’я ${n}. Едісон отримає твій рівень і теми, які варто повторити.`, b: 'Надіслати Едісону', wait: 'Надсилаю…', ok: 'Надіслано. До зустрічі в клубі!', bad: 'Не надіслалося. Перевір інтернет і спробуй ще раз.', h0: 'Живеш в Одесі?', p0: 'Приходь в англійський клуб у церкві «Скинія»: щосуботи, 13:00–14:00, безкоштовно.', b0: 'Зареєструватися' },
     voice: 'Додай голосове повідомлення', voiceSub: { english: 'Тест не чує, як ти говориш. Запиши 30 секунд англійською, без підготовки:', chinese: 'Тест не чує, як ти говориш. Запиши 30 секунд китайською, без підготовки:' },
     say: ['Привітайся. Якщо можеш, скажи, як тебе звати.', 'Розкажи про свою родину або свій день.', 'Розкажи про свої минулі вихідні.', 'Розкажи про фільм чи книжку, які тобі подобаються, і поясни чому.', 'Де краще жити: у великому місті чи в маленькому? Поясни свою думку.', 'Як змінилося життя студентів за останні десять років?', 'Розкажи коротку історію, яка змусить слухача засміятися або замислитися.'],
     todo: 'Почни із цих уроків', todoSub: 'Тут були помилки в темах, які варто знати на твоєму рівні.',
@@ -101,6 +103,7 @@ const T = {
     speaks: 'You already speak it', speaksWhy: 'This level shows what you understand by ear. You can learn the characters separately, from the first lessons.',
     send: 'Send your teacher the result', sendSub: 'Or just show this screen.', share: 'Share', tg: 'Telegram', copy: 'Copy', copied: 'Copied', hold: 'Select the text and copy it',
     msg: { english: 'My English level', chinese: 'My Chinese level' }, zero: 'from zero', mspeaks: 'I speak it but don’t read characters', mwant: 'I want to practice: ', mright: (r, n) => `${r} of ${n} right`, mstart: a => `started at ${a}`, mtodo: 'To review: ', mskip: 'not checked',
+    reg: { h: 'Add your result to your registration', p: n => `Skinia English Club, registered as ${n}. Edison will get your level and the topics to review.`, b: 'Send to Edison', wait: 'Sending…', ok: 'Sent. See you at the club!', bad: 'It didn’t send. Check your internet and try again.', h0: 'Do you live in Odesa?', p0: 'Come to the English club at Skinia Church: every Saturday, 1–2 pm, free.', b0: 'Sign up' },
     voice: 'Add a voice message', voiceSub: { english: 'This check can’t hear you speak. Record 30 seconds in English, without preparing:', chinese: 'This check can’t hear you speak. Record 30 seconds in Chinese, without preparing:' },
     say: ['Say hello. If you can, say your name.', 'Talk about your family or your day.', 'Talk about your last weekend.', 'Talk about a movie or book you like, and say why.', 'Is it better to live in a big city or a small town? Explain your opinion.', 'How has student life changed in the last ten years?', 'Tell a short story that makes the listener laugh or think.'],
     todo: 'Start with these lessons', todoSub: 'You made mistakes in these topics, and they matter at your level.',
@@ -124,6 +127,7 @@ const T = {
     speaks: '你已经会说了', speaksWhy: '这个级别表示你能听懂多少。汉字可以从最前面的几课开始单独学。',
     send: '把结果发给老师', sendSub: '也可以直接给老师看这个页面。', share: '分享', tg: 'Telegram', copy: '复制', copied: '已复制', hold: '请选中文字后复制',
     msg: { english: '我的英语水平', chinese: '我的中文水平' }, zero: '从零开始', mspeaks: '会说，但不认识汉字', mwant: '我想练习：', mright: (r, n) => `${n} 题答对 ${r} 题`, mstart: a => `从 ${a} 开始测`, mtodo: '需要复习：', mskip: '没有测',
+    reg: { h: '把结果加到你的报名信息里', p: n => `Skinia 英语俱乐部，报名姓名：${n}。Edison 会收到你的水平和需要复习的内容。`, b: '发给 Edison', wait: '正在发送…', ok: '已发送。俱乐部见！', bad: '没有发送成功。请检查网络，然后再试一次。', h0: '你住在敖德萨吗？', p0: '欢迎参加 Skinia 教会的英语俱乐部：每周六 13:00–14:00，免费。', b0: '报名' },
     voice: '再发一段语音', voiceSub: { english: '这个测试听不到你说话。请用英语录 30 秒，不用准备：', chinese: '这个测试听不到你说话。请用中文录 30 秒，不用准备：' },
     say: ['打个招呼。如果可以，说说你叫什么名字。', '说说你的家人，或者你的一天。', '说说你上个周末做了什么。', '说说你喜欢的一部电影或一本书，为什么喜欢？', '住在大城市好，还是小城市好？说说你的看法。', '这十年来，学生的生活有什么变化？', '讲一个小故事，让听的人发笑或者思考。'],
     todo: '先学这几课', todoSub: '这些内容你答错了，而它们在你的级别很重要。',
@@ -287,6 +291,12 @@ const draw = () => {
     talks && `${t.wants.hanzi[0]}${col}A0${dot}`,
     todo.length && `${t.mtodo}${todo.map(q => `${say(q.n)} [${q.l.toUpperCase()}]`).join('; ')}${dot}`,
     wish && `${t.mwant}${wish}${dot}`].filter(Boolean).join('\n');
+  // the Skinia English Club: the result can go to a registration made at /skinia/, or be taken along to a new one
+  const K = S.lang === 'english' && window.skinia, me = K && K.reg.get(), c = t.reg, short = heard ? `${L} (${t.hearing.toLowerCase()}${col}${E})` : L;
+  const full = [`${L}`, `listening ${heard ? E : 'not checked'}`, asked ? `${run.right} of ${S.ans.length} right, started at ${LV[S.start]}` : 'starts from zero', heard && `listening ${ears.right} of ${S.heard.length} right`,
+    S.want.length && 'wants ' + ways.filter(k => S.want.includes(k)).map(k => T.en.wants[k][1]).join(', '), todo.length && 'review ' + todo.map(q => q.l.toUpperCase()).join(', ')].filter(Boolean).join('; ');
+  const clubBox = !K ? '' : me ? `<section class="send"><h2>${c.h}</h2><p>${esc(c.p(me.name))}</p><div class="acts"><button type="button" class="btn" id="reg">${c.b}</button></div><p id="regsay" role="status"></p></section>`
+    : `<section class="send"><h2>${c.h0}</h2><p>${c.p0}</p><div class="acts"><a class="btn two" id="join" href="/skinia/">${c.b0}</a></div></section>`;
   const course = S.lang === 'english' ? `${HOME}english/${l === 'uk' ? '' : 'en/'}${book.toLowerCase()}.html` : `${HOME}chinese/#${book.toLowerCase()}-01`;
   mark = [...asked ? [lv] : [], ...heard ? [ears.level] : []]; if (!mark.length) mark = talks ? null : 0;
   const big = (name, x) => `<div><b>${name}</b><p class="lv">${x}</p></div>`;
@@ -296,11 +306,18 @@ const draw = () => {
     return q.a ? item(q, q.q, q.a[0], a.r ? null : a.v, '', 'en') : item(q, say(q.q), q.w.join('') + q.e, a.r ? null : a.v === -1 ? -1 : a.v.join('') + q.e, '', 'zh'); }),
   ...(heard ? ears.log : []).map(([c, i, a]) => { const q = clip(c, i); return item(q, q.s, say(q.q).replace('___', '…') + ' ' + say(q.o[0]), a.r ? null : a.v < 0 ? -1 : say(q.o[a.v]), '', code(say(q.o[0]))); })];
   const right = run.right + (heard ? ears.right : 0);
-  view('start', `<p><b>${t.your[S.lang]}</b></p>${talks ? `<h1>${t.speaks}</h1><div class="two-lv">${heard ? big(t.hearing, E) : ''}${big(t.wants.hanzi[0], 'A0')}</div>` : heard ? `<h1 class="two-lv">${big(t.part[S.lang], L)}${big(t.hearing, E)}</h1>` : `<h1 class="lv">${L}</h1>`}${talks && !heard ? '' : `<p><b>${t.can[lv]}</b></p>`}<p>${why}</p><section class="send"><h2>${t.send}</h2><p>${t.sendSub}</p><p class="msg" id="msg">${esc(msg)}</p><div class="acts">${navigator.share ? `<button type="button" class="btn" id="share">${t.share}</button>` : ''}<a class="btn${navigator.share ? ' two' : ''}" target="_blank" rel="noopener" href="https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(msg)}">${t.tg}</a><button type="button" class="btn two" id="copy">${t.copy}</button></div></section>`,
+  view('start', `<p><b>${t.your[S.lang]}</b></p>${talks ? `<h1>${t.speaks}</h1><div class="two-lv">${heard ? big(t.hearing, E) : ''}${big(t.wants.hanzi[0], 'A0')}</div>` : heard ? `<h1 class="two-lv">${big(t.part[S.lang], L)}${big(t.hearing, E)}</h1>` : `<h1 class="lv">${L}</h1>`}${talks && !heard ? '' : `<p><b>${t.can[lv]}</b></p>`}<p>${why}</p>${me ? clubBox : ''}<section class="send"><h2>${t.send}</h2><p>${t.sendSub}</p><p class="msg" id="msg">${esc(msg)}</p><div class="acts">${navigator.share ? `<button type="button" class="btn" id="share">${t.share}</button>` : ''}<a class="btn${navigator.share ? ' two' : ''}" target="_blank" rel="noopener" href="https://t.me/share/url?url=${encodeURIComponent(url)}&text=${encodeURIComponent(msg)}">${t.tg}</a><button type="button" class="btn two" id="copy">${t.copy}</button></div></section>${me ? '' : clubBox}`,
     `<div class="in">${todo.length ? `<section><h2>${t.todo}</h2><p>${t.todoSub}</p><ul class="todo">${todo.map(q => `<li><a href="${lessonUrl(q.l)}"><b>${q.l.toUpperCase()}</b><span>${esc(say(q.n))}</span></a></li>`).join('')}</ul></section>` : ''}
     <section><h2>${t.voice}</h2><p>${t.voiceSub[S.lang]}</p><p><b>${t.say[talks && !heard ? 1 : lv]}</b></p></section>
     <section><h2>${t.learn}</h2><p>${t.learnSub(book)}${S.lang === 'english' && t.ukonly || ''}</p><a class="btn two" href="${course}">${t.go(book)}</a></section>
     ${log.length ? `<details><summary>${t.log(right, log.length)}</summary><ol class="log">${log.join('')}</ol></details>` : ''}<button type="button" class="link" id="again">${t.again}</button></div>`);
+  on('#join', () => { K.level.set({ short, full }); location.href = '/skinia/'; });
+  on('#reg', async b => {
+    b.disabled = true; b.textContent = c.wait; $('#regsay').textContent = '';
+    let ok = true; try { await K.send({ name: me.name, level: full, code: me.id }); K.reg.set({ ...me, level: short }); } catch { ok = false; }
+    if (!b.isConnected) return;
+    b.disabled = ok; b.textContent = c.b; b.hidden = ok; $('#regsay').textContent = ok ? c.ok : c.bad;
+  });
   on('#again', () => move(() => S = {}));
   on('#share', () => navigator.share({ text: msg, url }).catch(e => { if (e.name !== 'AbortError') $('#copy').click(); }));
   on('#copy', b => { const tell = x => { b.textContent = x; setTimeout(() => b.textContent = t.copy, 2500); }; try { navigator.clipboard.writeText(msg).then(() => tell(t.copied), () => tell(t.hold)); } catch { tell(t.hold); } });
