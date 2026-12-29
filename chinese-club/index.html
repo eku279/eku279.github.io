@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="uk" translate="no"><head><meta charset="utf-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Китайський клуб: реєстрація</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Безкоштовний китайський клуб в Одесі, з нуля. Зареєструйся й познач, коли тобі зручно. · A free Chinese club in Odesa for beginners.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://eku279.github.io/chinese-club/"><meta property="og:title" content="Китайський клуб: реєстрація"><meta property="og:description" content="Китайська з нуля в Одесі. Участь безкоштовна. Познач, коли тобі зручно."><meta property="og:image" content="https://eku279.github.io/chinese-club/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b5345'/%3E%3Cpath d='M7 7h18v18H7zM16 7v18M7 16h18' fill='none' stroke='%23ff9a62' stroke-width='2.4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/fonts/unbounded.css"><link rel="stylesheet" href="/fonts/golos-text.css"><link rel="stylesheet" href="/fonts/noto-sans.css">
+<style>
+/* The look of the printed flyer: green, two squares from a Chinese writing book, an orange band */
+:root{color-scheme:light;--green:#0b5345;--sun:#ff9a62;--ink:#10251f;--soft:#4a5f58;--line:#c6d3ce;--red:#b3261e}
+*{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%}[hidden]{display:none!important}
+body{margin:0;background:#fff;color:var(--ink);font:500 18px/1.5 "Golos Text",system-ui,sans-serif}
+h1,h2,p,fieldset{margin:0;text-wrap:pretty}h1,h2,.when b{font-family:Unbounded,"Arial Black",sans-serif;font-weight:700;letter-spacing:-.03em}
+h1{font-size:clamp(38px,11.4vw,76px);line-height:1.04;margin-top:22px}h2{font-size:clamp(25px,6.6vw,34px);line-height:1.15;text-wrap:balance}h2:focus{outline:0}
+a{color:var(--green);text-underline-offset:3px}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:8px}
+.in{max-width:680px;margin:auto;padding-inline:max(20px,4vw)}
+header{background:var(--green);color:#fff;padding-block:12px 32px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px;font-size:16px}.bar a{color:#fff;display:flex;align-items:center;min-height:44px}
+.lang{display:flex;gap:4px}.lang button{background:none;border:0;color:#fff;border-radius:999px;min-height:44px;padding:0 14px}.lang [aria-pressed=true]{background:#fff;color:var(--ink);font-weight:600}
+.squares{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:440px;text-align:center}.squares span{display:block;font:600 27px/1.3 "Noto Sans",sans-serif}.squares svg{display:block;width:100%;height:auto}
+.first{margin-top:12px;font-size:18px}.first i{white-space:nowrap;font:600 1em "Noto Sans",sans-serif}
+.lead{margin-top:16px;font-size:21px;line-height:1.4;max-width:34ch}
+.s{fill:none;stroke:var(--ink);stroke-width:200;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:no-preference){.s{stroke-dasharray:var(--n) 2000;animation:write var(--d) linear var(--w) backwards}@keyframes write{from{stroke-dashoffset:var(--n)}to{stroke-dashoffset:0}}}
+.when{background:var(--sun);padding-block:20px}.when b{display:block;font-size:clamp(22px,6.2vw,34px);line-height:1.18}.when p{margin-top:8px;font-weight:600}.when a{color:inherit}
+main{padding-block:34px 44px;display:grid;gap:18px}
+form{display:grid;gap:22px}label{display:grid;gap:4px;font-weight:600}small{font-size:16px;font-weight:500;color:var(--soft)}
+input:not([type=checkbox]),textarea{width:100%;min-height:54px;padding:13px 16px;margin-top:4px;border:2px solid var(--ink);border-radius:14px;background:#fff;font-size:18px;font-weight:500}textarea{min-height:92px;resize:vertical}
+fieldset{border:0;padding:0}legend{padding:0;font-weight:600}legend small{display:block}
+.days{display:grid;gap:8px;margin-top:10px}.days label{display:flex;align-items:center;gap:14px;min-height:54px;padding:8px 16px;border:2px solid var(--line);border-radius:14px;cursor:pointer}.days label:has(:checked){border-color:var(--green);background:#e7f1ed}.days span{flex:1}.days small{color:var(--ink)}
+input[type=checkbox]{width:24px;height:24px;margin:0;accent-color:var(--green);flex:none}
+[aria-invalid=true]{border-color:var(--red)!important}.err{color:var(--red);font-weight:600;font-size:16px}.err:empty{display:none}
+.trap{position:absolute;left:-9999px}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;padding:12px 24px;border:2px solid var(--green);border-radius:999px;background:var(--green);color:#fff;font-weight:700;font-size:19px;text-align:center;text-decoration:none}
+.btn.two{background:none;color:var(--green)}.btn:disabled{opacity:.6;cursor:default}
+.soft{font-size:16px;color:var(--soft)}
+.level{margin-top:14px;padding:24px 22px 26px;border-radius:24px;background:#e7f1ed;display:grid;gap:12px}.level h2{font-size:23px}.level .btn{margin-top:4px}
+.link{justify-self:start;background:none;border:0;padding:0;min-height:44px;color:var(--green);text-decoration:underline;text-underline-offset:3px;font-size:16px}
+footer{border-top:1px solid var(--line);padding-block:24px 44px;font-size:16px;color:var(--soft)}
+</style></head><body>
+<header><div class="in"><div class="bar"><a href="/" id="home"></a><div class="lang" role="group" aria-label="Мова / Language"><button type="button" data-l="uk" lang="uk">Укр</button><button type="button" data-l="en" lang="en">Eng</button></div></div>
+<div class="squares" role="img" aria-label="你好"><div><span lang="zh-Latn">nǐ</span><svg viewBox="0 0 1024 1024" aria-hidden="true"><rect x="8" y="8" width="1008" height="1008" rx="30" fill="#fff" stroke="#ff9a62" stroke-width="16"/><path d="M512 24V1000M24 512H1000M36 36l952 952M988 36L36 988" fill="none" stroke="#ff9a62" stroke-width="6" stroke-dasharray="28 22"/><g transform="translate(66 846) scale(.872 -.872)"><clipPath id="ni-0"><path d="M 272 567 Q 306 613 342 669 Q 370 718 395 743 Q 405 753 400 769 Q 396 782 365 808 Q 337 827 316 828 Q 297 827 305 802 Q 318 769 306 741 Q 267 647 207 560 Q 150 476 72 385 Q 60 375 58 367 Q 54 355 70 358 Q 82 359 109 384 Q 155 421 213 493 Q 226 509 241 527 L 272 567 Z"/></clipPath><path class="s" clip-path="url(#ni-0)" d="M317 812L342 786L353 759L303 663L249 577L181 485L93 386L68 367" style="--n:783;--d:0.47s;--w:0.3s"/><clipPath id="ni-1"><path d="M 241 527 Q 262 506 258 375 Q 258 374 258 370 Q 254 253 221 135 Q 215 114 224 80 Q 236 44 248 32 Q 267 16 279 44 Q 294 86 294 134 Q 303 420 314 485 Q 321 515 295 543 Q 289 549 272 567 C 251 589 227 553 241 527 Z"/></clipPath><path class="s" clip-path="url(#ni-1)" d="M273 558L274 525L285 495L284 441L273 243L256 123L260 41" style="--n:751;--d:0.46s;--w:0.85s"/><clipPath id="ni-2"><path d="M 521 560 Q 561 621 602 708 Q 620 751 638 773 Q 645 786 639 799 Q 633 811 602 830 Q 572 846 554 843 Q 535 839 546 817 Q 561 795 552 757 Q 513 619 407 448 Q 398 436 397 430 Q 394 418 409 423 Q 439 432 503 532 L 521 560 Z"/></clipPath><path class="s" clip-path="url(#ni-2)" d="M556 828L574 817L595 783L584 746L539 640L481 531L428 453L406 431" style="--n:694;--d:0.44s;--w:1.39s"/><clipPath id="ni-3"><path d="M 503 532 Q 527 510 555 520 Q 795 608 782 549 Q 783 543 743 468 Q 736 458 741 453 Q 745 447 756 459 Q 852 532 894 549 Q 904 552 905 561 Q 906 574 876 592 Q 852 605 828 621 Q 800 637 783 630 Q 686 590 521 560 C 492 555 479 550 503 532 Z"/></clipPath><path class="s" clip-path="url(#ni-3)" d="M513 532L704 585L796 597L813 585L827 563L798 519L746 460" style="--n:699;--d:0.44s;--w:1.91s"/><clipPath id="ni-4"><path d="M 568 72 Q 531 81 494 91 Q 482 94 483 86 Q 484 79 494 71 Q 569 7 596 -33 Q 611 -49 626 -36 Q 659 -3 661 82 Q 655 149 655 345 Q 656 382 667 407 Q 676 426 659 439 Q 634 461 604 470 Q 585 477 577 469 Q 571 462 582 447 Q 619 384 603 127 Q 597 82 589 74 Q 582 67 568 72 Z"/></clipPath><path class="s" clip-path="url(#ni-4)" d="M586 463L615 438L632 412L627 73L616 41L604 30L558 47L490 85" style="--n:815;--d:0.48s;--w:2.43s"/><clipPath id="ni-5"><path d="M 444 320 Q 419 262 385 208 Q 364 180 381 144 Q 388 128 409 139 Q 460 181 468 264 Q 472 295 467 319 Q 463 328 456 328 Q 449 327 444 320 Z"/></clipPath><path class="s" clip-path="url(#ni-5)" d="M455 316L437 243L397 151" style="--n:406;--d:0.33s;--w:2.99s"/><clipPath id="ni-6"><path d="M 738 307 Q 789 249 847 168 Q 860 146 876 139 Q 885 138 893 146 Q 908 159 900 204 Q 891 264 743 338 Q 734 345 731 332 Q 728 319 738 307 Z"/></clipPath><path class="s" clip-path="url(#ni-6)" d="M742 326L812 265L856 216L871 190L878 154" style="--n:455;--d:0.35s;--w:3.4s"/></g></svg></div><div><span lang="zh-Latn">hǎo</span><svg viewBox="0 0 1024 1024" aria-hidden="true"><rect x="8" y="8" width="1008" height="1008" rx="30" fill="#fff" stroke="#ff9a62" stroke-width="16"/><path d="M512 24V1000M24 512H1000M36 36l952 952M988 36L36 988" fill="none" stroke="#ff9a62" stroke-width="6" stroke-dasharray="28 22"/><g transform="translate(66 846) scale(.872 -.872)"><clipPath id="hao-0"><path d="M 330 202 Q 361 175 399 134 Q 415 119 424 118 Q 433 118 439 128 Q 446 138 442 170 Q 435 206 361 247 L 319 270 Q 292 286 258 304 Q 237 314 240 335 Q 261 393 281 453 L 293 492 Q 317 568 337 644 Q 347 690 366 715 Q 379 737 373 750 Q 360 769 313 797 Q 294 810 276 801 Q 263 794 273 778 Q 303 733 247 486 L 236 442 Q 218 373 195 336 Q 185 314 206 296 Q 254 268 294 233 L 330 202 Z"/></clipPath><path class="s" clip-path="url(#hao-0)" d="M282 788L307 769L327 733L264 465L216 321L235 298L386 194L411 166L424 133" style="--n:1016;--d:0.56s;--w:4.03s"/><clipPath id="hao-1"><path d="M 294 233 Q 287 226 281 217 Q 250 180 196 143 Q 183 134 165 124 Q 149 114 133 104 Q 120 95 131 92 Q 212 86 327 199 Q 328 200 330 202 L 361 247 Q 406 322 421 385 Q 449 488 463 510 Q 473 526 458 537 Q 416 576 387 569 Q 374 565 378 550 Q 387 531 387 507 L 385 481 Q 384 469 382 455 Q 375 376 319 270 L 294 233 Z"/></clipPath><path class="s" clip-path="url(#hao-1)" d="M390 556L417 530L424 516L422 504L387 361L338 255L304 207L260 165L206 127L137 97" style="--n:820;--d:0.48s;--w:4.67s"/><clipPath id="hao-2"><path d="M 387 507 Q 341 501 293 492 L 247 486 Q 183 479 115 468 Q 94 465 61 471 Q 48 471 45 462 Q 41 450 49 441 Q 68 422 96 400 Q 106 396 118 402 Q 190 436 236 442 L 281 453 Q 320 463 362 474 Q 372 478 385 481 C 414 489 417 511 387 507 Z"/></clipPath><path class="s" clip-path="url(#hao-2)" d="M59 457L107 434L373 491L380 501" style="--n:567;--d:0.39s;--w:5.23s"/><clipPath id="hao-3"><path d="M 671 521 Q 788 635 822 648 Q 843 655 835 672 Q 831 688 760 725 Q 739 735 716 725 Q 661 703 575 676 Q 553 669 498 669 Q 473 669 482 648 Q 491 635 511 623 Q 544 605 578 627 Q 597 636 691 676 Q 706 682 719 673 Q 732 664 726 649 Q 693 595 655 531 C 640 505 649 500 671 521 Z"/></clipPath><path class="s" clip-path="url(#hao-3)" d="M493 656L517 646L550 644L680 692L706 699L743 696L771 669L765 657L677 546L674 535L663 536" style="--n:708;--d:0.44s;--w:5.7s"/><clipPath id="hao-4"><path d="M 717 430 Q 702 497 671 521 L 655 531 Q 648 535 640 538 Q 618 547 608 540 Q 595 533 608 519 Q 645 491 653 444 Q 656 434 659 421 L 668 384 Q 701 204 658 103 Q 643 76 607 83 Q 576 89 548 94 Q 536 97 542 85 Q 546 78 564 65 Q 604 31 618 5 Q 628 -14 645 -11 Q 660 -10 687 17 Q 775 107 726 391 L 717 430 Z"/></clipPath><path class="s" clip-path="url(#hao-4)" d="M613 530L637 519L659 499L674 474L687 432L711 289L709 166L692 92L672 59L648 41L551 85" style="--n:878;--d:0.51s;--w:6.22s"/><clipPath id="hao-5"><path d="M 726 391 Q 783 397 947 397 Q 966 398 971 406 Q 977 416 960 430 Q 909 467 848 454 Q 793 445 717 430 L 659 421 Q 562 409 452 393 Q 431 392 447 375 Q 460 362 478 357 Q 497 351 514 356 Q 586 375 668 384 L 726 391 Z"/></clipPath><path class="s" clip-path="url(#hao-5)" d="M449 384L504 377L860 427L906 426L960 412" style="--n:747;--d:0.46s;--w:6.81s"/></g></svg></div></div>
+<p class="first" id="first"></p><h1 id="h1"></h1><p class="lead" id="lead"></p></div></header>
+<div class="when"><div class="in"><b id="time"></b><p><span id="place"></span><br><a id="where" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%B2%D1%83%D0%BB%D0%B8%D1%86%D1%8F%20%D0%93%D0%BE%D0%B3%D0%BE%D0%BB%D1%8F%2C%206%2C%20%D0%9E%D0%B4%D0%B5%D1%81%D0%B0"></a></p></div></div>
+<main class="in" id="main"></main>
+<footer><div class="in"><p id="note"></p></div></footer>
+<script src="send.js"></script>
+<script>
+{
+const R = document.documentElement, $ = s => document.querySelector(s), K = window.chineseClub;
+/* WHEN THE DAY AND TIME ARE SET: put them in "time" (both languages), take out "place", take the days out of draw() and DAYS, and change "see" and the flyer. */
+const DAYS = [['Monday', 'Понеділок', '17:00', '5 pm'], ['Tuesday', 'Вівторок', '17:00', '5 pm'], ['Wednesday', 'Середа', '17:30', '5:30 pm'], ['Friday', 'П’ятниця', '16:00', '4 pm'], ['Saturday', 'Субота', '15:00', '3 pm']];
+const T = {
+  uk: {
+    home: 'Усі сторінки', title: 'Китайський клуб: реєстрація', h1: 'Китайський клуб', first: 'Твоє перше слово китайською: <i lang="zh-Latn">nǐ hǎo</i>, «привіт»', lead: 'Вчимо китайську з нуля: говоримо, пишемо ієрогліфи, граємо в Kahoot і дивимося короткі історії з Біблії.',
+    time: 'День і час оберемо разом', place: 'Познач нижче, коли тобі зручно.', where: 'Зустрічатимемося в церкві, вул. Гоголя, 6, Одеса',
+    h: 'Зареєструйся', free: 'Участь безкоштовна. Раді всім, незалежно від віри. Викладає досвідчена вчителька з Китаю.', name: 'Як тебе звати?', contact: 'Як із тобою зв’язатися?', contactSub: 'Telegram, Instagram або номер телефону', when: 'Коли тобі зручно?', whenSub: 'Обери все, що підходить. Зустріч триватиме приблизно півтори години.', from: (h) => `після ${h}`, msg: 'Хочеш щось запитати чи додати?', msgSub: 'Необов’язково. Можеш написати й інший зручний час.', go: 'Зареєструватися', wait: 'Надсилаю…',
+    needName: 'Напиши своє ім’я.', needContact: 'Напиши Telegram, Instagram або номер телефону.', needTimes: 'Обери хоча б один день або напиши свій час у полі нижче.', bad: 'Не надіслалося. Перевір інтернет і спробуй ще раз або напиши в Instagram: ',
+    has: x => `Разом із реєстрацією ми отримаємо твій результат перевірки рівня: ${x}.`,
+    data: 'Твою відповідь і результат перевірки рівня побачать лише ведучі клубу: Едісон і вчителька китайської. Едісон напише тобі, коли оберемо день і час. Дані зберігаються в закритій таблиці Google. Щоб їх видалити, напиши Едісону в Instagram: ',
+    done: 'Готово, тебе записано!', see: 'Щойно оберемо день і час, Едісон тобі напише. Зустрінемося в церкві на вул. Гоголя, 6.',
+    lvH: 'Уже трохи знаєш китайську?', lvP: 'Пройди перевірку рівня, приблизно 10\u00a0хвилин. Якщо починаєш із нуля, пропусти її. Можна зробити це й пізніше на цій самій сторінці.', lvGo: 'Перевірити рівень',
+    sent: x => `Твій рівень: ${x}`, sentP: 'Едісон уже отримав результат.', start: 'Хочеш почати вже сьогодні?', startP: 'Перший урок безкоштовного курсу «Китайська з нуля»: чотири тони й перше вітання.', startGo: 'Відкрити перший урок', again: 'Зареєструвати ще когось',
+    ask: 'Маєш питання? Пиши в Instagram: ', credit: 'Форма ієрогліфів: ',
+  },
+  en: {
+    home: 'All pages', title: 'Chinese Club: registration', h1: 'Chinese Club', first: 'Your first word in Chinese: <i lang="zh-Latn">nǐ hǎo</i>, “hello”', lead: 'Learn Chinese from zero: we speak, write characters, play Kahoot, and watch short stories from the Bible.',
+    time: 'We’ll choose the day and time together', place: 'Mark what suits you below.', where: 'We’ll meet at the church at 6 Hoholia Street (вул. Гоголя, 6), Odesa',
+    h: 'Sign up', free: 'It’s free, and everyone is welcome, whatever you believe. Your teacher is from China and has a lot of experience.', name: 'What’s your name?', contact: 'How can we reach you?', contactSub: 'Telegram, Instagram, or phone number', when: 'When are you free?', whenSub: 'Choose everything that suits you. A meeting will take about an hour and a half.', from: (h, e) => `after ${e}`, msg: 'Is there anything you’d like to ask or add?', msgSub: 'Optional. You can also suggest another time.', go: 'Sign up', wait: 'Sending…',
+    needName: 'Please write your name.', needContact: 'Please write your Telegram, Instagram, or phone number.', needTimes: 'Please choose at least one day, or write your own time in the box below.', bad: 'It didn’t send. Check your internet and try again, or write on Instagram: ',
+    has: x => `Your level check result goes with your registration: ${x}.`,
+    data: 'Only the club’s leaders, Edison and the Chinese teacher, will see your answer and your level check result. Edison will write to you once the day and time are chosen. Everything is kept in a private Google Sheet. To have yours deleted, write to Edison on Instagram: ',
+    done: 'Done. You’re on the list!', see: 'Once we choose the day and time, Edison will write to you. We’ll meet at the church at 6 Hoholia Street.',
+    lvH: 'Do you already know some Chinese?', lvP: 'Take the level check, about 10 minutes. If you’re starting from zero, skip it. You can also do it later on this same page.', lvGo: 'Check my level',
+    sent: x => `Your level: ${x}`, sentP: 'Edison has your result.', start: 'Want to start today?', startP: 'The first lesson of the free course “Chinese from zero”: the four tones and a first greeting.', startGo: 'Open the first lesson', again: 'Sign up someone else',
+    ask: 'Do you have a question? Write on Instagram: ', credit: 'Shapes of the characters: ',
+  },
+};
+const IG = '<a href="https://www.instagram.com/edi2730/" target="_blank" rel="noopener">@edi2730</a>';
+const saved = () => { try { return new URLSearchParams(location.search).get('l') || localStorage.getItem('site-lang'); } catch { return null; } };
+let l = T[saved()] ? saved() : saved() || !/^(uk|ru)/i.test(navigator.language) && !/[?&]qr/.test(location.search) ? 'en' : 'uk';
+const form = { name: '', contact: '', message: '' }, days = new Set();
+function draw() {
+  const t = T[l], me = K.reg.get(), had = K.level.get();
+  R.lang = l; document.title = t.title; $('#home').textContent = t.home; $('#h1').textContent = t.h1; $('#first').innerHTML = t.first; $('#lead').textContent = t.lead; $('#time').textContent = t.time; $('#place').textContent = t.place; $('#where').textContent = t.where;
+  $('#note').innerHTML = t.ask + IG + `<br>${t.credit}<a href="https://github.com/skishore/makemeahanzi" target="_blank" rel="noopener">Make Me a Hanzi</a> (<a href="/chinese/lib/ARPHICPL.TXT">Arphic Public License</a>)`;
+  document.querySelectorAll('[data-l]').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
+  if (me) {
+    $('#main').innerHTML = `<h2 tabindex="-1">${t.done}</h2><p>${t.see}</p>
+      <section class="level">${me.level ? `<h2>${t.sent('<span id="lv"></span>')}</h2><p>${t.sentP}</p>` : `<h2>${t.lvH}</h2><p>${t.lvP}</p><a class="btn" href="/level/#chinese">${t.lvGo}</a>`}</section>
+      ${me.level ? '' : `<section class="level"><h2>${t.start}</h2><p>${t.startP}</p><a class="btn two" href="/chinese/#a0-01">${t.startGo}</a></section>`}
+      <button type="button" class="link" id="again">${t.again}</button>`;
+    if (me.level) $('#lv').textContent = me.level;
+    $('#again').onclick = () => { K.reg.set(null); K.level.set(null); draw(); $('main h2').focus(); };
+    return;
+  }
+  $('#main').innerHTML = `<h2 tabindex="-1">${t.h}</h2><p>${t.free}${had ? ` <span id="had"></span>` : ''}</p>
+    <form id="form" novalidate>
+      <div><label>${t.name}<input name="name" autocomplete="name" maxlength="80" aria-describedby="e-name"></label><p class="err" id="e-name"></p></div>
+      <div><label>${t.contact}<small>${t.contactSub}</small><input name="contact" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120" aria-describedby="e-contact"></label><p class="err" id="e-contact"></p></div>
+      <fieldset aria-describedby="e-times"><legend>${t.when}<small>${t.whenSub}</small></legend><div class="days">${DAYS.map(([en, uk, h, e]) => `<label><input type="checkbox" value="${en}"${days.has(en) ? ' checked' : ''}><span>${l === 'uk' ? uk : en}</span><small>${t.from(h, e)}</small></label>`).join('')}</div><p class="err" id="e-times"></p></fieldset>
+      <label>${t.msg}<small>${t.msgSub}</small><textarea name="message" maxlength="800"></textarea></label>
+      <div class="trap" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+      <button class="btn" id="go">${t.go}</button><p class="err" id="bad" role="alert"></p>
+    </form><p class="soft">${t.data}${IG}</p>`;
+  if (had) $('#had').textContent = t.has(had.short);
+  const f = $('#form').elements, boxes = [...document.querySelectorAll('.days input')];
+  for (const k in form) { f[k].value = form[k]; f[k].oninput = () => { form[k] = f[k].value; f[k].removeAttribute('aria-invalid'); const e = $('#e-' + (k === 'message' ? 'times' : k)); if (e) e.textContent = ''; }; }
+  boxes.forEach(b => b.onchange = () => { b.checked ? days.add(b.value) : days.delete(b.value); $('#e-times').textContent = ''; });
+  $('#form').onsubmit = async e => {
+    e.preventDefault();
+    const miss = [['name', t.needName], ['contact', t.needContact]].filter(([k]) => !form[k].trim());
+    miss.forEach(([k, x]) => { $('#e-' + k).textContent = x; f[k].setAttribute('aria-invalid', 'true'); });
+    const noDay = !days.size && !form.message.trim(); if (noDay) $('#e-times').textContent = t.needTimes;
+    if (miss.length || noDay) return (miss.length ? f[miss[0][0]] : boxes[0]).focus();
+    const go = $('#go'), code = K.code(), times = DAYS.filter(d => days.has(d[0])).map(d => `${d[0]} after ${d[2]}`).join(', ') || 'none of the days, see the message';
+    const done = () => { K.reg.set({ id: code, name: form.name.trim(), level: had?.short || '' }); K.level.set(null); for (const k in form) form[k] = ''; days.clear(); draw(); $('main h2').focus({ preventScroll: true }); $('.when').scrollIntoView(); };
+    if (f.website.value) return done();   // only a robot fills in the field nobody sees
+    go.disabled = true; go.textContent = t.wait; $('#bad').textContent = '';
+    try { await K.send({ name: form.name.trim(), contact: form.contact.trim(), message: form.message.trim(), times, level: had?.full, code }); done(); }
+    catch { if ($('#bad')) { go.disabled = false; go.textContent = t.go; $('#bad').innerHTML = t.bad + IG; } }
+  };
+}
+document.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { l = b.dataset.l; try { localStorage.setItem('site-lang', l); } catch {} draw(); });
+addEventListener('pageshow', e => { if (e.persisted) draw(); });
+draw();
+}
+</script>
+<script src="/next.js" data-page="chinese-club" defer></script>
+</body></html>

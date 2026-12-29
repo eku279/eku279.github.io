@@ -75,6 +75,11 @@ with sync_playwright() as p:
     g.fill("[name=name]", "Test"); g.fill("[name=contact]", "@test"); g.click("#go"); g.wait_for_selector("#bad a")
     ok("/skinia/ says that it didn't send and keeps the text", g.input_value("[name=contact]") == "@test" and not g.errs, g.errs)
 
+    g = new("/chinese-club/?qr"); ok("/chinese-club/ has its title", "Китайський" in g.inner_text("h1"), g.inner_text("h1"))
+    g.fill("[name=name]", "Test"); g.fill("[name=contact]", "@test"); g.click("#go"); ok("/chinese-club/ asks for a day", bool(g.inner_text("#e-times")))
+    g.check("[value=Tuesday]"); g.click("#go"); g.wait_for_selector("#bad a")
+    ok("/chinese-club/ says that it didn't send and keeps the answers", g.input_value("[name=contact]") == "@test" and g.is_checked("[value=Tuesday]") and not g.errs, g.errs)
+
     # --- the interpreter's helper: never the old passage, and a second try works
     site.rules = []
     g = new("/interpreter/"); g.wait_for_selector("#sheet .v"); ok("/interpreter/ shows the sample", "90" in g.inner_text("#sheet") and not g.errs, g.errs)
