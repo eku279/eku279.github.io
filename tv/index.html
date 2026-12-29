@@ -280,7 +280,7 @@ const line = t => `<span lang="en">${t[0]}</span> · <span lang="uk">${t[1]}</sp
      music('play', 1)   music()               a tune from TUNE at a level, or silence. It steps back by itself for the sounds in DUCK
    The bell notes are only D, A and E, which fit all three tunes. No sirens, alarms, bangs or fireworks: many guests live with air raids.
    The choice is the one of the whole site, "game-sound" in localStorage: { m: music, s: sounds }. Nothing plays before the first tap. */
-const FX = { start: .7, card: .55, right: .6, less: .4, show: .65, pop: .7, tick: .6, mix: .9, gone: .6, bell: .6, clap: .5, count: .55, last: .65, new: .75 };
+const FX = { start: .7, card: .55, right: .6, less: .4, show: .65, pop: .7, tick: .8, mix: .9, gone: .6, bell: .5, clap: .5, count: .55, last: .65, new: .75 };
 const MANY = { right: 3, card: 3 }, DUCK = { show: 1.6, bell: 2.6, right: .5, gone: .6 }, FEEL = { start: 'tap', card: 'tap', right: 'good', less: 'tap', show: 'pick', bell: 'win', new: 'win' };
 const TUNE = { play: ['/tv/audio/play.mp3', .5, .5, 69.66], tea: ['/tv/audio/tea.mp3', .5, .5, 47.9074], puzzle: ['/audio/no-reason.mp3', 1.1] };   // file, loudness, where the loop starts and ends
 const PLAYS = { back: ['play', .9], riddles: ['puzzle', .8], hiding: ['puzzle', .9], missing: ['puzzle', .9], either: ['play', .9], lineup: ['play', 1], talk: ['tea', .6] }, LOW = .45;   // LOW: while somebody reads the rules out
