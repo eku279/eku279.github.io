@@ -298,15 +298,16 @@ const tri = (t, c = '') => `<div class="tri ${c}"><b lang="en">${t[0]}</b><span 
 const line = t => `<span lang="en">${t[0]}</span> · <span lang="uk">${t[1]}</span> · <span lang="zh">${t[2]}</span>`;
 
 /* ---------- music and sounds ----------
-   Files: /tv/audio (tunes made with Google Gemini, sounds cut from free recordings) and one tune of the site, /audio/no-reason.mp3.
+   Files: /tv/audio (tunes made with Google Gemini, sounds cut from free recordings) and one tune of the site, /audio/no-reason.mp3. Every game has its own tune; the countdown has two, for the wait and for midnight.
      sound('right')   sound('pop', .8, 1.3)   by name in FX, quieter, faster and so higher
      music('play', 1)   music()               a tune from TUNE at a level, or silence. It steps back by itself for the sounds in DUCK
-   The bell notes are only D, A and E, which fit all three tunes. No sirens, alarms, bangs or fireworks: many guests live with air raids.
+   The bell notes are only D, A and E, which fit all the tunes. No sirens, alarms, bangs or fireworks: many guests live with air raids.
    The choice is the one of the whole site, "game-sound" in localStorage: { m: music, s: sounds }. Nothing plays before the first tap. */
-const FX = { start: .7, card: .55, right: .6, less: .4, show: .65, pop: .7, tick: .8, mix: .9, gone: .6, bell: .5, clap: .5, count: .55, last: .65, new: .75 };
-const MANY = { right: 3, card: 3 }, DUCK = { show: 1.6, bell: 2.6, right: .5, gone: .6 }, FEEL = { start: 'tap', card: 'tap', right: 'good', less: 'tap', show: 'pick', bell: 'win', new: 'win' };
-const TUNE = { play: ['/tv/audio/play.mp3', .5, .5, 69.66], tea: ['/tv/audio/tea.mp3', .5, .5, 47.9074], puzzle: ['/audio/no-reason.mp3', 1.1] };   // file, loudness, where the loop starts and ends
-const PLAYS = { back: ['play', .9], riddles: ['puzzle', .8], hiding: ['puzzle', .9], missing: ['puzzle', .9], either: ['play', .9], lineup: ['play', 1], talk: ['tea', .6] }, LOW = .45;   // LOW: while somebody reads the rules out
+const FX = { start: .7, card: .55, right: .6, less: .4, show: .65, pop: .7, tick: .8, mix: .9, gone: .6, bell: .5, clap: .5, count: .55, last: .65, new: .75, flap: .5 };
+const MANY = { right: 3, card: 3, flap: 3 }, DUCK = { show: 1.6, bell: 2.6, right: .5, gone: .6 }, FEEL = { start: 'tap', card: 'tap', right: 'good', less: 'tap', show: 'pick', bell: 'win', new: 'win' };
+const TUNE = { play: ['/tv/audio/play.mp3', .5, .5, 69.66], tea: ['/tv/audio/tea.mp3', .5, .5, 47.9074], puzzle: ['/audio/no-reason.mp3', 1.1],
+  clues: ['/tv/audio/clues.mp3', .5, .5, 73.5466], pairs: ['/tv/audio/pairs.mp3', .5, .5, 64.50088], stroll: ['/tv/audio/stroll.mp3', .5, .5, 61.99678], dance: ['/tv/audio/dance.mp3', .5, .5, 50.58694], evening: ['/tv/audio/evening.mp3', .5, .5, 48.5], cheers: ['/tv/audio/cheers.mp3', .5, .5, 60.25859] };   // file, loudness, where the loop starts and ends
+const PLAYS = { back: ['play', .9], riddles: ['puzzle', .8], hiding: ['clues', .9], missing: ['pairs', .8], either: ['stroll', .9], lineup: ['dance', .9], talk: ['tea', .6], newyear: ['evening', .9], party: ['cheers', 1.35] }, LOW = .45;   // LOW: while somebody reads the rules out
 const STEP = [0, .5, 1, 1.7]; let vol = store('tv-music'); if (![1, 2, 3].includes(vol)) vol = 2;   // how loud the music is: low, medium, high
 const heard = { m: true, s: true }; Object.assign(heard, store('game-sound'));
 let AC = null, tune = null, want = null, still = 0, turnOf = {}; const BUF = {};
@@ -343,6 +344,7 @@ const music = (name, level = 1) => {
     g.gain.value = 0; g.gain.setTargetAtTime(lv, t, .5); s.connect(g).connect(AC.destination); s.start(t, a || 0); tune = { name, s, g, v: lv };
   });
 };
+const ready = name => { if (AC && heard.m) get(TUNE[name][0]); };   // so that it starts at once
 const hear = (k, v) => {
   heard[k] = v; store('game-sound', { ...store('game-sound'), [k]: v }); if (v) wake(); music(...want || []); marks(); if (k === 's' && v) sound('right');
 };
@@ -477,7 +479,7 @@ const PLAY = {
   newyear() {
     let city = store('tv-city'); if (!CITIES.some(c => c[0] === city)) city = 'dubai'; let test = 0, party = false;
     const box = document.createElement('div'); box.className = 'set';
-    CITIES.forEach(([id, , t]) => { const b = button(t[{ en: 0, uk: 1, zh: 2 }[lang]], () => { city = id; test = 0; store('tv-city', id); mark(); start(); }); b.dataset.c = id; box.append(b); });
+    CITIES.forEach(([id, , t]) => { const b = button(t[{ en: 0, uk: 1, zh: 2 }[lang]], () => { city = id; test = 0; sound('card'); store('tv-city', id); mark(); start(); }); b.dataset.c = id; box.append(b); });
     const mark = () => box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === city));
     side(false, box); mark();
     const moment = () => {   // the New Year of that city that comes next; for five hours after midnight, the one that has just come: at 7 PM in Odesa it is already New Year in Beijing
@@ -485,12 +487,14 @@ const PLAY = {
       return Date.now() - just < 18e6 ? just : Date.UTC(y + 1, 0, 1) - h * 36e5;
     };
     const start = () => {
-      quiet(); music(); party = false; acts(['tryit', () => { test = Date.now() + 10400; start(); }]);
+      quiet(); party = false; acts(['tryit', () => { test = Date.now() + 10400; start(); }]);
       const at = test || moment(), t = CITIES.find(c => c[0] === city)[2]; let old = null, board = '';
       const put = (signs, cls, wrap) => { const b = cls + signs.length; if (b === board && document.querySelector('.flaps')) turn(signs); else { board = b; show(wrap(flaps(signs, cls))); } };
       const tick = () => {
         const s = Math.ceil((at - Date.now()) / 1000); if (s === old) return; old = s;
-        if (s <= 0) { if (!party) { party = true; if (s > -3) { sound('new'); later(1500, () => sound('clap')); } later(3200, () => music('play', 1)); cheer(new Date((test ? moment() : at) + CITIES.find(c => c[0] === city)[1] * 36e5).getUTCFullYear(), s < -60 ? SAY.here.map((x, i) => x.replace('$', t[i])) : null); } return; }
+        if (s <= 0) { if (!party) { party = true; music(); if (s > -3) { later(250, () => sound('flap', 1.6)); later(700, () => sound('new')); later(2200, () => sound('clap')); } later(3200, () => music(...PLAYS.party)); cheer(new Date((test ? moment() : at) + CITIES.find(c => c[0] === city)[1] * 36e5).getUTCFullYear(), s < -60 ? SAY.here.map((x, i) => x.replace('$', t[i])) : null); } return; }
+        if (s > 11) music(...PLAYS.newyear); else { music(); ready(PLAYS.party[0]); }   // the last ten seconds belong to the beats and to the voices in the room
+        if (s > 10 && (s <= 30 || s % 60 === 59)) sound('flap', s <= 30 ? .5 : .8);   // not every second: an hour of clacking is too much
         const p = n => String(n).padStart(2, '0'), h = Math.floor(s / 3600);
         if (s <= 10) { put([String(s)], 'last', x => x); sound(s > 3 ? 'count' : 'last'); return; }
         put([...`${p(h)}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}`], '', x => `<div class="fill">${tri(SAY.ny.map((n, i) => n.replace('$', t[i])), 'small')}${x}</div>`);
@@ -500,7 +504,7 @@ const PLAY = {
     const cheer = (year, late) => {   // the board still shows the old year, then its last flap turns
       const c = ['#FFC93C', '#D9381E', '#8CC4FF', '#FFF9EC', '#25A898'], r = (a, b) => (a + Math.random() * (b - a)).toFixed(2);
       show(Array.from({ length: 70 }, (_, i) => `<i class="bit" style="left:${i % 2 ? r(0, 13) : r(84, 97)}%;background:${c[i % 5]};--d:${r(4, 8)}s;--w:${r(0, 5)}s;--x:${r(-2, 2)}cqw;--a:${r(200, 900)}deg"></i>`).join('') + `<div class="fill">${flaps([...String(late ? year : year - 1)], late ? 'year late' : 'year')}${tri(SAY.happy)}${late ? `<div class="kind">${line(late)}</div>` : ''}</div>`);
-      if (!late) later(900, () => turn([...String(year)]));
+      if (!late) later(250, () => turn([...String(year)]));
       if (test) acts(['go', () => { test = 0; start(); }, 'big']); else acts();
     };
     start();

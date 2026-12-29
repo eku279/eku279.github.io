@@ -16,7 +16,7 @@ const FILES = {
   '/chytannia/en/': ['/buzz.js', '/chytannia/en/texts.js', '/chytannia/en/texts.pdf'],
   '/ukryttia/': [],
   '/de-tse/': ['/de-tse/places.js'],
-  '/tv/': ['/buzz.js', '/audio/no-reason.mp3', ...'bell card1 card2 card3 clap count gone last less mix new play pop right1 right2 right3 show start tea tick'.split(' ').map(n => `/tv/audio/${n}.mp3`)],
+  '/tv/': ['/buzz.js', '/audio/no-reason.mp3', ...'bell card1 card2 card3 cheers clap clues count dance evening flap1 flap2 flap3 gone last less mix new pairs play pop right1 right2 right3 show start stroll tea tick'.split(' ').map(n => `/tv/audio/${n}.mp3`)],
 };
 const PAGE = new URL(self.registration.scope).pathname, NAME = 'offline ' + PAGE;
 const SHARED = ['/next.js', '/offline.js', '/report.js', '/twin.js'], MORE = FILES[PAGE] || [];
