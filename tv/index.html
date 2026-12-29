@@ -45,6 +45,8 @@ footer{border-top:1px solid #34436A;margin-top:26px;padding-top:16px;font-size:1
 .stage{container-type:size;position:relative;overflow:hidden;display:grid;place-items:center;text-align:center}
 .side{background:var(--deep);padding:8px max(8px,env(safe-area-inset-right)) 8px 8px;display:flex;flex-direction:column;gap:7px;overflow:auto}
 .side button{border:0;border-radius:11px;min-height:44px;padding:4px 8px;font-weight:600;line-height:1.15;font-size:clamp(16px,1.6vw,24px)}
+.side .bar{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:7px}.side .note{background:none;border:2px solid #6E7C9E;padding:0;font-size:22px;position:relative}.side .note[aria-pressed=false]{color:#8D99B8}.side .note[aria-pressed=false]::after{content:"";position:absolute;left:9px;right:9px;top:50%;height:3px;margin-top:-1px;border-radius:2px;background:currentColor;transform:rotate(-45deg)}
+button.sfx{display:inline-flex;align-items:center;gap:10px;font-weight:600;border:2px solid #6E7C9E;background:none;border-radius:999px;min-height:44px;padding:6px 16px}.sfx i{flex:none;width:44px;height:24px;border:2px solid currentColor;border-radius:999px;background:radial-gradient(circle at 10px 50%,currentColor 7px,transparent 7.6px)}.sfx[aria-checked=true] i{background:radial-gradient(circle at calc(100% - 10px) 50%,transparent 7px,currentColor 7.6px)}.sfx em{font-style:normal}
 .side .home{background:none;border:2px solid #6E7C9E;font-weight:500}
 .score{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;border-radius:11px;color:var(--navy);align-items:center}.score output{text-align:center;font:700 clamp(21px,2.4vw,36px)/1 var(--head)}.score button{background:none;font-size:25px;padding:0}
 .t0{background:var(--sun)}.t1{background:var(--blue)}
@@ -73,20 +75,20 @@ footer{border-top:1px solid #34436A;margin-top:26px;padding-top:16px;font-size:1
 @media (min-width:1500px){.menu,#offline,.side{zoom:1.45}}
 #turn{display:none}@media (orientation:portrait){#turn{display:block;color:var(--sun)!important}.intro .rule{font-size:min(4cqh,4.7cqw)}.intro .name{flex-direction:column;text-align:center;gap:1cqh}
 .board,.more{grid-template-columns:repeat(2,minmax(0,1fr))!important}.more a{grid-template-columns:minmax(0,1fr);align-content:start}.board button{grid-template-columns:minmax(0,1fr);align-content:start}
-.play{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}.side{padding:10px;display:grid;grid-template-columns:1fr 1fr;overflow:visible}.side .home{grid-column:1/-1}.acts,.side .set{grid-column:1/-1}.acts .big{flex:none;min-height:66px}.side .set{flex-direction:row}.side .set button{flex:1}
+.play{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}.side{padding:10px;display:grid;grid-template-columns:1fr 1fr;overflow:visible}.side .bar{grid-column:1/-1}.acts,.side .set{grid-column:1/-1}.acts .big{flex:none;min-height:66px}.side .set{flex-direction:row}.side .set button{flex:1}
 .tri b{font-size:min(9cqh,9.4cqw)}.tri span{font-size:min(6.6cqh,7.4cqw)}.rule{font-size:min(4cqh,5cqw)}.small.tri b{font-size:min(6cqh,8cqw)}.small.tri span{font-size:min(5cqh,6.4cqw)}.badge,.kind{font-size:min(4.4cqh,5.6cqw)}.hide{height:min(92cqh,94cqw)}.grid{gap:3cqh 5cqw}}
 @media (max-height:360px) and (orientation:landscape){.side{padding-block:6px;gap:5px}.acts{gap:5px}.side button{min-height:42px}.board button{min-height:92px}}
 @media (prefers-reduced-motion:reduce){.sq i{transition:none}.bit{display:none}}
 </style></head><body>
 <header class="menu" id="head"><div class="top"><div><h1 id="h"></h1><p id="lead"></p><p id="turn"></p></div><div class="lang" role="group" aria-label="Мова / Language / 语言"><button type="button" lang="en">English</button><button type="button" lang="uk">Українська</button><button type="button" lang="zh">中文</button></div></div></header>
 <main class="menu" id="menu" style="padding-top:0"><h2 id="h-tv"></h2><ul class="board" id="board"></ul>
-<div class="row"><div class="sum" id="sum"></div><button type="button" id="reset"></button><span id="snd"></span></div>
+<div class="row"><div class="sum" id="sum"></div><button type="button" id="reset"></button><button type="button" class="sfx" role="switch" data-k="m"><span></span><i></i><em></em></button><button type="button" class="sfx" role="switch" data-k="s"><span></span><i></i><em></em></button></div>
 <h2 id="h-more"></h2><ul class="board more" id="more"></ul>
 <details id="how"><summary></summary><ul></ul></details>
 <footer><p id="foot"></p></footer></main>
 <section class="play" id="play" hidden><div class="stage" id="stage" aria-live="polite"></div><div class="side" id="side"></div></section>
 <!-- Words and games stand in this file on purpose: the saved copy (sw.js) hands out separate script files one visit late, so a new page would meet old scripts. -->
-<script src="/sounds.js"></script>
+<script src="/buzz.js"></script>
 <script id="words">
 /* All the words of /tv/. Every line shown to the room stands in three languages: [English, Ukrainian, Chinese].
    To add a word, a riddle or a pair, add a line here; nothing else needs to change. */
@@ -231,30 +233,33 @@ const SAY = {   // shown to the whole room
   ny: ['New Year in $', 'Новий рік: $', '$新年'],
 };
 const UI = {   // buttons and help, in the language the leader chose
-  en: { title: 'Big Screen Games', lead: 'The TV shows your phone. You tap, and everyone plays.', start: 'Start', got: 'Got it!', skip: 'Skip', next: 'Next', show: 'Show answer', stop: 'Stop', go: 'Go on', menu: 'All games', tv: 'Play on the TV', more: 'More for the evening', prev: 'Back',
+  en: { title: 'Big Screen Games', lead: 'The TV shows your phone. You tap, and everyone plays.', start: 'Start', got: 'Got it!', skip: 'Skip', next: 'Next', show: 'Show answer', stop: 'Stop', go: 'Go on', menu: 'All games', tv: 'Play on the TV', more: 'More for the evening', prev: 'Back', m: 'Music', s: 'Sounds', on: 'On', off: 'Off',
     next2: 'Next team', reset: 'Set scores to 0', tryit: 'Try it (10 seconds)', turn: 'Turn your phone sideways to fill the TV.', plus: 'One point for: ', minus: 'Take one point from: ', how: 'How to connect the TV',
     help: ['<b>Cable:</b> an adapter from your phone to HDMI. An iPhone 14 or older needs a Lightning Digital AV adapter. Most newer iPhones and a Pixel 8 or newer need USB-C to HDMI.',
       '<b>iPhone without a cable:</b> open Control Center, tap Screen Mirroring and choose the TV. The TV needs AirPlay or an Apple TV box, on the same Wi-Fi.',
       '<b>Android without a cable:</b> look for “Cast” in the quick settings. A Pixel needs a TV with Google TV or Chromecast, on the same Wi-Fi.',
+      '<b>Sound:</b> it comes out of the TV, so turn up the volume on both the phone and the TV. During a game, the ♪ button turns the music off and on.',
       '<b>If nothing works:</b> connect a laptop to the TV and open <b>eku279.github.io/tv</b> there. The space bar works as the big button.',
       '<b>Before you start:</b> unlock screen rotation, turn the phone sideways and switch on Do Not Disturb, so your messages don’t appear on the TV.'],
-    foot: 'Made with AI (Claude). No native speaker has checked the Ukrainian and Chinese yet. The scores stay in your own browser.' },
-  uk: { title: 'Ігри на великому екрані', lead: 'Телевізор показує ваш телефон. Ви натискаєте, а грають усі.', start: 'Почати', got: 'Вгадали!', skip: 'Пропустити', next: 'Далі', show: 'Показати відповідь', stop: 'Стоп', go: 'Продовжити', menu: 'Усі ігри', tv: 'Ігри на телевізорі', more: 'Ще ідеї на вечір', prev: 'Назад',
+    foot: 'Made with AI: the games with Claude, the music with Google Gemini. No native speaker has checked the Ukrainian and Chinese yet. The scores stay in your own browser.' },
+  uk: { title: 'Ігри на великому екрані', lead: 'Телевізор показує ваш телефон. Ви натискаєте, а грають усі.', start: 'Почати', got: 'Вгадали!', skip: 'Пропустити', next: 'Далі', show: 'Показати відповідь', stop: 'Стоп', go: 'Продовжити', menu: 'Усі ігри', tv: 'Ігри на телевізорі', more: 'Ще ідеї на вечір', prev: 'Назад', m: 'Музика', s: 'Звуки', on: 'Увімкнено', off: 'Вимкнено',
     next2: 'Наступна команда', reset: 'Скинути рахунок', tryit: 'Спробувати (10 секунд)', turn: 'Поверніть телефон горизонтально, щоб заповнити екран телевізора.', plus: 'Один бал: ', minus: 'Мінус один бал: ', how: 'Як під’єднати телевізор',
     help: ['<b>Кабель:</b> потрібен перехідник з телефона на HDMI. Для iPhone 14 і старіших це Lightning Digital AV, для більшості новіших iPhone та для Pixel 8 і новіших це USB-C на HDMI.',
       '<b>iPhone без кабелю:</b> відкрийте Центр керування, торкніться «Дублювання екрана» й виберіть телевізор. Телевізор має підтримувати AirPlay або мати приставку Apple TV, а Wi-Fi має бути спільний.',
       '<b>Android без кабелю:</b> знайдіть у швидких налаштуваннях трансляцію екрана. Для Pixel потрібен телевізор із Google TV або Chromecast у тій самій мережі Wi-Fi.',
+      '<b>Звук:</b> він лунає з телевізора, тож додайте гучності і на телефоні, і на телевізорі. Під час гри кнопка ♪ вимикає й вмикає музику.',
       '<b>Якщо нічого не вийшло:</b> під’єднайте до телевізора ноутбук і відкрийте на ньому <b>eku279.github.io/tv</b>. Пробіл працює як велика кнопка.',
       '<b>Перед початком:</b> вимкніть блокування повороту екрана, поверніть телефон горизонтально й увімкніть режим «Не турбувати», щоб ваші повідомлення не з’явилися на телевізорі.'],
-    foot: 'Створено за допомогою ШІ (Claude). Український і китайський текст ще не перевіряв носій мови. Рахунок зберігається лише у вашому браузері.' },
-  zh: { title: '大屏幕游戏', lead: '电视显示你的手机画面。你来点，大家一起玩。', start: '开始', got: '猜对了！', skip: '跳过', next: '下一个', show: '看答案', stop: '停', go: '继续', menu: '所有游戏', tv: '在电视上玩', more: '今晚还可以玩', prev: '上一个',
+    foot: 'Створено за допомогою ШІ: ігри (Claude), музика (Google Gemini). Український і китайський текст ще не перевіряв носій мови. Рахунок зберігається лише у вашому браузері.' },
+  zh: { title: '大屏幕游戏', lead: '电视显示你的手机画面。你来点，大家一起玩。', start: '开始', got: '猜对了！', skip: '跳过', next: '下一个', show: '看答案', stop: '停', go: '继续', menu: '所有游戏', tv: '在电视上玩', more: '今晚还可以玩', prev: '上一个', m: '音乐', s: '音效', on: '开', off: '关',
     next2: '换另一队', reset: '分数清零', tryit: '试一试（10秒）', turn: '把手机横过来，画面就能占满电视。', plus: '加一分：', minus: '减一分：', how: '怎么连接电视',
     help: ['<b>用线连接：</b>需要手机转HDMI的转接头。iPhone 14及更早的机型用Lightning数字影音转换器，之后的大多数iPhone和Pixel 8及以后的机型用USB-C转HDMI。',
       '<b>iPhone无线连接：</b>打开控制中心，点“屏幕镜像”，选择电视。电视要支持AirPlay或接有Apple TV，并且连同一个Wi-Fi。',
       '<b>安卓无线连接：</b>在快捷设置里找“投屏”。Pixel需要带Google TV或Chromecast的电视，并且连同一个Wi-Fi。',
+      '<b>声音：</b>声音从电视里出来，所以手机和电视的音量都要调大。玩的时候，点 ♪ 可以关掉或打开音乐。',
       '<b>都不行的话：</b>把笔记本电脑接到电视上，打开 <b>eku279.github.io/tv</b>。按空格键就等于按大按钮。',
       '<b>开始之前：</b>关闭屏幕方向锁定，把手机横过来，再打开勿扰模式，免得你的消息出现在电视上。'],
-    foot: '由人工智能（Claude）制作。乌克兰语和中文还没有母语者检查过。分数只保存在你自己的浏览器里。' },
+    foot: '由人工智能制作：游戏用Claude，音乐用Google Gemini。乌克兰语和中文还没有母语者检查过。分数只保存在你自己的浏览器里。' },
 };
 </script>
 <script id="games">
@@ -268,7 +273,61 @@ if (!UI[lang]) lang = /^zh/.test(navigator.language) ? 'zh' : /^(uk|ru)/.test(na
 const ui = k => UI[lang][k], pic = (e, c = '') => `<i class="e ${c}">${e}</i>`;
 const tri = (t, c = '') => `<div class="tri ${c}"><b lang="en">${t[0]}</b><span lang="uk">${t[1]}</span><span lang="zh">${t[2]}</span></div>`;
 const line = t => `<span lang="en">${t[0]}</span> · <span lang="uk">${t[1]}</span> · <span lang="zh">${t[2]}</span>`;
-const sound = (n, v) => window.Sounds?.play(n, v);
+
+/* ---------- music and sounds ----------
+   Files: /tv/audio (tunes made with Google Gemini, sounds cut from free recordings) and one tune of the site, /audio/no-reason.mp3.
+     sound('right')   sound('pop', .8, 1.3)   by name in FX, quieter, faster and so higher
+     music('play', 1)   music()               a tune from TUNE at a level, or silence. It steps back by itself for the sounds in DUCK
+   The bell notes are only D, A and E, which fit all three tunes. No sirens, alarms, bangs or fireworks: many guests live with air raids.
+   The choice is the one of the whole site, "game-sound" in localStorage: { m: music, s: sounds }. Nothing plays before the first tap. */
+const FX = { start: .7, card: .55, right: .6, less: .4, show: .65, pop: .7, tick: .6, mix: .9, gone: .6, bell: .6, clap: .5, count: .55, last: .65, new: .75 };
+const MANY = { right: 3, card: 3 }, DUCK = { show: 1.6, bell: 2.6, right: .5, gone: .6 }, FEEL = { start: 'tap', card: 'tap', right: 'good', less: 'tap', show: 'pick', bell: 'win', new: 'win' };
+const TUNE = { play: ['/tv/audio/play.mp3', .5, .5, 69.66], tea: ['/tv/audio/tea.mp3', .5, .5, 47.9074], puzzle: ['/audio/no-reason.mp3', 1.1] };   // file, loudness, where the loop starts and ends
+const PLAYS = { back: ['play', .9], riddles: ['puzzle', .8], hiding: ['puzzle', .9], missing: ['puzzle', .9], either: ['play', .9], lineup: ['play', 1], talk: ['tea', .6] }, LOW = .45;   // LOW: while somebody reads the rules out
+const heard = { m: true, s: true }; Object.assign(heard, store('game-sound'));
+let AC = null, tune = null, want = null, still = 0, turnOf = {}; const BUF = {};
+const get = url => (BUF[url] ||= fetch(url).then(r => (r.ok ? r.arrayBuffer() : Promise.reject())).then(b => AC.decodeAudioData(b)).catch(() => { delete BUF[url]; return null; }));
+const files = n => (MANY[n] ? Array.from({ length: MANY[n] }, (_, i) => `/tv/audio/${n}${i + 1}.mp3`) : [`/tv/audio/${n}.mp3`]);
+const wake = () => {   // has to run inside a real tap
+  if (!heard.m && !heard.s) return false;
+  try {
+    if (!AC) { AC = new (window.AudioContext || window.webkitAudioContext)(); if (heard.s) Object.keys(FX).flatMap(files).forEach(get); music(...want || []); }
+    try { navigator.audioSession.type = 'playback'; } catch {}   // an iPhone set to silent plays it all the same
+    if (AC.state !== 'running' && !document.hidden) AC.resume().catch(() => {});
+  } catch { return false; } return true;
+};
+const sound = (n, v = 1, rate = 1) => {
+  const now = performance.now(); if (now < still) return; if (n === 'start') still = now + 200;   // the first card of a game comes with the sound of the start button
+  window.Buzz?.(FEEL[n]); if (!heard.s || !wake()) return;
+  const all = files(n), i = turnOf[n] = ((turnOf[n] ?? -1) + 1) % all.length;
+  get(all[i]).then(b => {
+    if (!b || !heard.s || performance.now() - now > 400) return;   // a sound that comes too late only confuses
+    const s = AC.createBufferSource(), g = AC.createGain(); s.buffer = b; s.playbackRate.value = rate; g.gain.value = FX[n] * v; s.connect(g).connect(AC.destination); s.start();
+    if (DUCK[n] && tune) { const t = AC.currentTime, p = tune.g.gain; p.cancelScheduledValues(t); p.setTargetAtTime(tune.v * .3, t, .06); p.setTargetAtTime(tune.v, t + DUCK[n], .35); }
+  });
+};
+const music = (name, level = 1) => {
+  want = name ? [name, level] : null; if (!AC) return;
+  const end = () => { if (!tune) return; const { s, g } = tune, t = AC.currentTime; tune = null; g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0, t, .18); s.stop(t + 1.2); };
+  if (!name || !heard.m) return end();
+  const [url, loud, a, z] = TUNE[name], v = loud * level;
+  if (tune?.name === name) { if (tune.v !== v) { tune.v = v; const t = AC.currentTime; tune.g.gain.cancelScheduledValues(t); tune.g.gain.setTargetAtTime(v, t, .4); } return; }
+  end(); Object.values(TUNE).forEach(x => { if (x[0] !== url) delete BUF[x[0]]; });   // an opened tune is big: keep one in memory
+  get(url).then(b => {
+    if (!b || tune || want?.[0] !== name || !heard.m) return;
+    const s = AC.createBufferSource(), g = AC.createGain(), t = AC.currentTime, lv = loud * want[1]; s.buffer = b; s.loop = true; if (z) { s.loopStart = a; s.loopEnd = z; }
+    g.gain.value = 0; g.gain.setTargetAtTime(lv, t, .5); s.connect(g).connect(AC.destination); s.start(t, a || 0); tune = { name, s, g, v: lv };
+  });
+};
+const hear = (k, v) => {
+  heard[k] = v; store('game-sound', { ...store('game-sound'), [k]: v }); if (v) wake(); music(...want || []); marks(); if (k === 's' && v) sound('right');
+};
+const marks = () => {
+  document.querySelectorAll('.sfx').forEach(b => { const k = b.dataset.k; b.children[0].textContent = (k === 'm' ? '♪ ' : '') + ui(k); b.children[2].textContent = ui(heard[k] ? 'on' : 'off'); b.setAttribute('aria-label', ui(k)); b.setAttribute('aria-checked', heard[k]); });
+  document.querySelector('.note')?.setAttribute('aria-pressed', heard.m);
+};
+for (const e of ['pointerup', 'touchend', 'click', 'keydown']) addEventListener(e, wake, true);
+document.addEventListener('visibilitychange', () => { if (AC) document.hidden ? AC.suspend().catch(() => {}) : AC.resume().catch(() => {}); });
 
 /* a new order each time, and nothing comes twice before everything has been seen, also on another evening */
 const deck = (name, list) => () => {
@@ -290,10 +349,11 @@ const button = (text, f, cls = '') => { const b = document.createElement('button
 let tapped = -1e9; const once = f => () => { const t = performance.now(); if (t - tapped < 350) return; tapped = t; f(); };
 const acts = (...list) => { const box = document.querySelector('.acts'); box.replaceChildren(...list.map(([text, f, cls]) => button(ui(text), once(f), cls))); };
 const side = (scores, extra) => {
-  const out = [button('☰ ' + ui('menu'), leave, 'home')];
+  const bar = document.createElement('div'), note = button('♪', () => hear('m', !heard.m), 'note'), out = [bar]; bar.className = 'bar'; bar.append(button('☰ ' + ui('menu'), leave, 'home'), note);
+  note.setAttribute('aria-label', ui('m')); note.setAttribute('aria-pressed', heard.m);
   if (scores) SAY.team.forEach((t, i) => {
     const d = document.createElement('div'), o = document.createElement('output'), name = t[{ en: 0, uk: 1, zh: 2 }[lang]]; d.className = 'score t' + i; o.dataset.score = i; o.textContent = score[i];
-    const less = button('−', () => point(i, -1)), more = button('+', () => { point(i, 1); sound('right'); });
+    const less = button('−', () => { if (score[i]) sound('less'); point(i, -1); }), more = button('+', () => { point(i, 1); sound('right'); });
     less.setAttribute('aria-label', ui('minus') + name); more.setAttribute('aria-label', ui('plus') + name); d.append(less, o, more); out.push(d);
   });
   if (extra) out.push(extra);
@@ -302,24 +362,24 @@ const side = (scores, extra) => {
 
 const cards = (take, html) => {
   const seen = []; let at = -1;
-  const draw = () => { show(html(seen[at])); acts(...(at ? [['prev', () => { at--; draw(); }]] : []), ['next', go, 'big']); };
-  const go = () => { if (++at === seen.length) seen.push(take()); sound('page'); draw(); };
+  const draw = () => { show(html(seen[at])); acts(...(at ? [['prev', () => { at--; sound('card', .8); draw(); }]] : []), ['next', go, 'big']); };
+  const go = () => { if (++at === seen.length) seen.push(take()); sound('card'); draw(); };
   go();
 };
 
 const PLAY = {
   back() {
     let team = 0;
-    const ready = () => { quiet(); show(`<div class="fill">${pic('🙈', 'pic')}<div class="badge t${team}">${line(SAY.team[team])}</div>${tri(SAY.turn, 'small')}</div>`); acts(['next2', () => { team = 1 - team; ready(); }], ['start', run, 'big']); };
+    const ready = () => { quiet(); music('play', .9 * LOW); show(`<div class="fill">${pic('🙈', 'pic')}<div class="badge t${team}">${line(SAY.team[team])}</div>${tri(SAY.turn, 'small')}</div>`); acts(['next2', () => { team = 1 - team; sound('card'); ready(); }], ['start', run, 'big']); };
     const run = () => {
-      const LONG = 60000, end = performance.now() + LONG; let n = 0;
+      const LONG = 60000, end = performance.now() + LONG; let n = 0, was = 60; sound('start'); music('play', .9);
       show(`<div class="clock"><i></i></div><div class="secs">60</div><div class="fill"></div>`);
       const box = document.querySelector('.fill'), bar = document.querySelector('.clock i'), secs = document.querySelector('.secs');
       const word = () => { const w = next.word(); box.innerHTML = pic(w[0], 'pic') + tri(w.slice(1)); };
-      word(); acts(['skip', () => { sound('page'); word(); }], ['got', () => { n++; point(team, 1); sound('right'); word(); }, 'big']);
+      word(); acts(['skip', () => { sound('card'); word(); }], ['got', () => { n++; point(team, 1); sound('right'); word(); }, 'big']);
       every(100, () => {
-        const left = Math.max(0, end - performance.now()); bar.style.transform = `scaleX(${left / LONG})`; secs.textContent = Math.ceil(left / 1000); if (left) return;
-        quiet(); sound('done'); show(`<div class="fill">${tri(SAY.time)}<div class="badge t${team}">${line(SAY.team[team])}</div><div class="big-time">+${n}</div></div>`);
+        const left = Math.max(0, end - performance.now()); bar.style.transform = `scaleX(${left / LONG})`; const sec = Math.ceil(left / 1000); if (sec !== was) { was = sec; secs.textContent = sec; if (sec && sec <= 10) sound('tick', sec > 5 ? .7 : 1); } if (left) return;
+        quiet(); sound('bell'); if (n) later(700, () => sound('clap')); music('play', .9 * LOW); show(`<div class="fill">${tri(SAY.time)}<div class="badge t${team}">${line(SAY.team[team])}</div><div class="big-time">+${n}</div></div>`);
         team = 1 - team; acts();
         later(1200, () => acts(['next2', ready, 'big']));   // so that a late tap on "Got it" doesn't skip the result
       });
@@ -330,8 +390,8 @@ const PLAY = {
     const go = () => {
       const [k, p, ...t] = next.riddle(), n = [...new Intl.Segmenter('en', { granularity: 'grapheme' }).segment(p)].length;
       show(`<div class="fill"><div class="kind">${line(KIND[k])}</div>${pic(p, 'rid')}<div class="slot"></div></div>`); document.querySelector('.rid').style.setProperty('--n', n * 1.32);
-      acts(['skip', go], ['show', () => { document.querySelector('.slot').innerHTML = tri(t, 'small'); sound('flame'); acts(['next', go, 'big']); }, 'big']);
-    };
+      acts(['skip', more], ['show', () => { document.querySelector('.slot').innerHTML = tri(t, 'small'); sound('show'); acts(['next', more, 'big']); }, 'big']);
+    }, more = () => { sound('card'); go(); };
     go();
   },
   hiding() {
@@ -339,8 +399,8 @@ const PLAY = {
     const go = () => {
       quiet(); const w = next.thing(); show(`<div class="hide">${pic(w[0])}<div class="sq">${Array.from({ length: 24 }, (_, i) => `<i style="background:${COL[(i + Math.floor(i / 6) * 2) % 4]}"></i>`).join('')}</div></div>`);
       const left = shuffle([...document.querySelectorAll('.sq i')]);
-      const run = () => { every(1700, () => { left.pop()?.classList.add('o'); if (!left.length) quiet(); else sound('tap', .7); }); acts(['show', end], ['stop', () => { quiet(); acts(['show', end], ['go', run, 'big']); }, 'big']); };
-      const end = () => { quiet(); left.splice(0).forEach(x => x.classList.add('o')); $('stage').classList.add('ans'); $('stage').insertAdjacentHTML('beforeend', `<div class="cap">${tri(w.slice(1), 'small')}</div>`); sound('flame'); acts(['next', go, 'big']); };
+      const run = () => { every(1700, () => { left.pop()?.classList.add('o'); sound('pop', .9, 1 + (24 - left.length) / 40); if (!left.length) quiet(); }); acts(['show', end], ['stop', () => { quiet(); acts(['show', end], ['go', run, 'big']); }, 'big']); };
+      const end = () => { quiet(); left.splice(0).forEach(x => x.classList.add('o')); $('stage').classList.add('ans'); $('stage').insertAdjacentHTML('beforeend', `<div class="cap">${tri(w.slice(1), 'small')}</div>`); sound('show'); acts(['next', () => { sound('card'); go(); }, 'big']); };
       later(500, () => left.pop().classList.add('o')); run();
     };
     go();
@@ -349,14 +409,14 @@ const PLAY = {
     let round = 0;
     const draw = list => { const k = innerWidth > innerHeight ? Math.ceil(list.length / (list.length > 10 ? 3 : 2)) : 3; return `<div class="grid" style="--k:${k};--r:${Math.ceil(list.length / k) + .7}">${list.map(w => pic(w[0])).join('')}</div>`; };
     const go = () => {
-      quiet(); const size = [6, 8, 10, 12][Math.min(3, Math.floor(round / 2))], list = shuffle(THINGS).slice(0, size), LONG = 6000 + size * 500, end = performance.now() + LONG; round++;
+      quiet(); const size = [6, 8, 10, 12][Math.min(3, Math.floor(round / 2))], list = shuffle(THINGS).slice(0, size), LONG = 6000 + size * 500, end = performance.now() + LONG; let was = 99; round++; later(220, () => sound('mix', .8));
       show(`<div class="clock"><i></i></div><div class="fill"><div class="kind">${line(SAY.look)}</div>${draw(list)}</div>`); acts();
       every(100, () => {
-        const left = Math.max(0, end - performance.now()); document.querySelector('.clock i').style.transform = `scaleX(${left / LONG})`; if (left) return;
-        quiet(); const [gone, ...rest] = list; sound('page'); show(`<div class="fill"><div class="kind">${line(SAY.miss)}</div></div>`);
+        const left = Math.max(0, end - performance.now()); document.querySelector('.clock i').style.transform = `scaleX(${left / LONG})`; const sec = Math.ceil(left / 1000); if (sec !== was) { was = sec; if (sec && sec <= 3) sound('tick'); } if (left) return;
+        quiet(); const [gone, ...rest] = list; sound('gone'); show(`<div class="fill"><div class="kind">${line(SAY.miss)}</div></div>`);
         later(1300, () => {
-          show(`<div class="fill"><div class="kind">${line(SAY.miss)}</div>${draw(shuffle(rest))}</div>`);
-          acts(['show', () => { show(`<div class="fill">${pic(gone[0], 'pic')}${tri(gone.slice(1))}</div>`); sound('flame'); acts(['next', go, 'big']); }, 'big']);
+          sound('card'); show(`<div class="fill"><div class="kind">${line(SAY.miss)}</div>${draw(shuffle(rest))}</div>`);
+          acts(['show', () => { show(`<div class="fill">${pic(gone[0], 'pic')}${tri(gone.slice(1))}</div>`); sound('show'); acts(['next', go, 'big']); }, 'big']);
         });
       });
     };
@@ -382,13 +442,13 @@ const PLAY = {
       return Date.now() - just < 36e5 ? just : Date.UTC(y + 1, 0, 1) - h * 36e5;
     };
     const start = () => {
-      quiet(); party = false; acts(['tryit', () => { test = Date.now() + 10400; start(); }]);
+      quiet(); music(); party = false; acts(['tryit', () => { test = Date.now() + 10400; start(); }]);
       const at = test || moment(), t = CITIES.find(c => c[0] === city)[2]; let old = null;
       const tick = () => {
         const s = Math.ceil((at - Date.now()) / 1000); if (s === old) return; old = s;
-        if (s <= 0) { if (!party) { party = true; sound('done', s > -3 ? 1 : 0); cheer(); } return; }
+        if (s <= 0) { if (!party) { party = true; if (s > -3) { sound('new'); later(1500, () => sound('clap')); } later(3200, () => music('play', 1)); cheer(); } return; }
         const p = n => String(n).padStart(2, '0'), h = Math.floor(s / 3600);
-        if (s <= 10) { show(`<div class="big-time last">${s}</div>`); sound('tap', 1.5); return; }
+        if (s <= 10) { show(`<div class="big-time last">${s}</div>`); sound(s > 3 ? 'count' : 'last'); return; }
         show(`<div class="fill">${tri(SAY.ny.map((x, i) => x.replace('$', t[i])), 'small')}<div class="big-time">${p(h)}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}</div></div>`);
       };
       tick(); every(100, tick);
@@ -410,13 +470,13 @@ const enter = g => {
   quiet(); open = g[0]; const [id, e, , name, rule] = g; $('head').hidden = $('menu').hidden = true; $('play').hidden = false; awake();
   if (!rule) return PLAY[id]();
   side(!['either', 'lineup', 'talk'].includes(id)); show(`<div class="fill intro"><div class="name">${pic(e)}${tri(name, 'small')}</div><div class="rule"><span lang="en">${rule[0]}</span><span lang="uk">${rule[1]}</span><span lang="zh">${rule[2]}</span></div></div>`);
-  acts(['start', () => { sound('page'); full(); PLAY[id](); }, 'big']);
+  const [t, v] = PLAYS[id]; music(t, v * LOW); acts(['start', () => { sound('start'); full(); music(t, v); PLAY[id](); }, 'big']);
 };
 const leave = () => { location.hash = ''; };
 const full = () => { if (matchMedia('(pointer:coarse)').matches && !document.fullscreenElement) R.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {}); };   // Android; an iPhone has it only for videos
 const route = () => {
   const g = GAMES.find(x => '#' + x[0] === location.hash); if (g) return enter(g);
-  quiet(); open = null; lock?.release?.().catch(() => {}); lock = null; $('play').hidden = true; $('head').hidden = $('menu').hidden = false; $('stage').textContent = ''; $('side').textContent = ''; draw();
+  quiet(); music(); open = null; lock?.release?.().catch(() => {}); lock = null; $('play').hidden = true; $('head').hidden = $('menu').hidden = false; $('stage').textContent = ''; $('side').textContent = ''; draw();
 };
 const draw = () => {
   R.lang = lang; document.title = ui('title'); $('h').textContent = ui('title'); $('lead').textContent = ui('lead'); $('turn').textContent = ui('turn');
@@ -426,14 +486,14 @@ const draw = () => {
   $('h-tv').textContent = ui('tv'); $('h-more').textContent = ui('more');
   $('more').innerHTML = MORE.map(([to, e, n, t]) => `<li><a href="${to.replace('$', lang === 'uk' ? 'uk/' : '?l=en')}">${pic(e)}<div><b>${n[first]}</b><span>${t[first]}</span></div></a></li>`).join('');
   $('sum').innerHTML = SAY.team.map((t, i) => `<span class="t${i}">${t[first]}: <output data-score="${i}">${score[i]}</output></span>`).join('');
-  $('reset').textContent = ui('reset'); $('how').firstElementChild.textContent = ui('how'); $('how').lastElementChild.innerHTML = ui('help').map(x => `<li>${x}</li>`).join(''); $('foot').textContent = ui('foot');
+  $('reset').textContent = ui('reset'); $('how').firstElementChild.textContent = ui('how'); $('how').lastElementChild.innerHTML = ui('help').map(x => `<li>${x}</li>`).join(''); $('foot').textContent = ui('foot'); marks();
 };
-$('board').onclick = e => { const b = e.target.closest('[data-g]'); if (b) location.hash = b.dataset.g; };
+$('board').onclick = e => { const b = e.target.closest('[data-g]'); if (b) { sound('card'); location.hash = b.dataset.g; } };
 $('reset').onclick = () => { score = [0, 0]; store('tv-score', score); draw(); };
 document.querySelector('.lang').onclick = e => { const b = e.target.closest('button'); if (!b) return; lang = b.lang; try { localStorage.setItem('site-lang', lang); } catch {} draw(); };
 addEventListener('keydown', e => { if (!open || e.repeat || e.target.closest?.('button') && e.key !== ' ' || ![' ', 'ArrowRight', 'Enter', 'PageDown'].includes(e.key)) return; const b = document.querySelector('.acts .big') || document.querySelector('.acts button'); if (b) { e.preventDefault(); b.click(); } });
 addEventListener('hashchange', () => { scrollTo(0, 0); route(); });
-if (window.Sounds) $('snd').replaceWith(Sounds.button());
+document.querySelectorAll('.sfx').forEach(b => { b.onclick = () => hear(b.dataset.k, !heard[b.dataset.k]); });
 route();
 </script>
 <script src="/next.js" data-page="tv" defer></script><script src="/offline.js" defer></script><script src="/report.js" defer></script>
