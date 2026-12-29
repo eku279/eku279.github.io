@@ -43,6 +43,9 @@ jobs:
       - name: What help am I entitled to
         if: ${{ !cancelled() }}
         run: /tmp/venv/bin/python dopomoha/tests/test_page.py
+      - name: Teeth and eyes
+        if: ${{ !cancelled() }}
+        run: /tmp/venv/bin/python zuby-ochi/tests/test_page.py
       - name: A slow or broken connection, the keyboard, and what leaves the browser
         if: ${{ !cancelled() }}
         run: /tmp/venv/bin/python tools/test_pages.py

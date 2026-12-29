@@ -51,12 +51,13 @@ The videos and podcast behind many of these pages have their own index, the [Ref
 | [`napriam`](https://eku279.github.io/napriam/) | Find your direction: for Ukrainian university students, what AI changes in 15 fields and a plan for one month |
 | [`dokazy`](https://eku279.github.io/dokazy/) | Evidence folder: claims to the Register of Damage for Ukraine (not checked by a lawyer) |
 | [`dopomoha`](https://eku279.github.io/dopomoha/) | What help am I entitled to: payments, subsidies and other help for people on low incomes |
+| [`zuby-ochi`](https://eku279.github.io/zuby-ochi/) | Зуби й очі: що безоплатно? / Teeth and eyes: what is free? Three taps show whether dental or eye care is free, what to say, and what to do if a clinic asks for money; addresses in Odesa; an A4 sheet to print. The rules and their sources are in `rules.json`, the addresses and the sheet in `template.html`; `python3 zuby-ochi/build.py` writes `index.html` and both PDFs, `tests/test_page.py` checks every answer. The yearly amounts and the rules change on 1 January: check them, then update `checked` and the dates in the footer and on the sheet. Until then the page itself says that a new year has begun. No doctor or dentist has checked it: keep the notice. It promises to store and send nothing |
 | [`shahrai`](https://eku279.github.io/shahrai/) | Це шахраї? / Is this a scam? Ten practice messages and calls, a sheet to print and a ten-minute group plan. The messages are in `Q`, in the page's script; links in them are never real addresses |
 | [`dorosle`](https://eku279.github.io/dorosle/) | Adult life: a manual for Ukrainian university students, with a budget calculator, renting, first job, health and food. Figures and ticks stay in the reader's own browser |
 | [`chytannia`](https://eku279.github.io/chytannia/) | Вчитайся / Read closely: a reading trainer for Ukrainian teenagers, six texts on three levels with a PDF for teachers. English: `chytannia/en`. The texts and questions are in `texts.js`. Answers stay in the reader's own browser |
 | [`uroky`](https://eku279.github.io/uroky/) | Чверть години / A quarter of an hour: twelve 15-minute lessons for teachers in school shelters, with a PDF. English: `uroky/en`. They are in `lessons.js`. Keep the subjects calm |
 | [`klub`](https://eku279.github.io/klub/) | Після уроків / After class: a kit for a church homework club, six sessions, safety rules and forms, with a PDF. English: `klub/en`. The sessions are in `sessions.js`. Keep the notice that no child protection specialist has checked the safety rules |
-| [`plakaty`](https://eku279.github.io/plakaty/) | Плакати з QR-кодами / Posters with QR codes: twelve A4 posters with cards to cut out, for churches, shelters and dorms. The words are in `plakaty/posters.json`; `tools/posters.py` makes the PDFs, the previews and the list on the page. Printed codes can't be changed: never move or delete a page that has a poster. Before printing many, check the helpline number on the `koly` poster |
+| [`plakaty`](https://eku279.github.io/plakaty/) | Плакати з QR-кодами / Posters with QR codes: thirteen A4 posters with cards to cut out, for churches, shelters and dorms. The words are in `plakaty/posters.json`; `tools/posters.py` makes the PDFs, the previews and the list on the page. Printed codes can't be changed: never move or delete a page that has a poster. Before printing many, check the helpline number on the `koly` poster |
 | [`doma`](https://eku279.github.io/doma/) | Школа вдома / School at home: a homeschool page for parents, ages 3 to 18 (not checked by a teacher). All the words (32 lessons, library, week) are in `lessons.js`, each as [Ukrainian, English]. Bible is its own subject; every other lesson has one optional note, `f`, on faith. Verses are paraphrased, not quoted; psalm numbers in the Ukrainian text follow Ohienko. The steps for registering home education come from Ministry order No. 8: check its newest version. Ticks stay in the reader’s own browser |
 | [`books`](https://eku279.github.io/books/) | Bible picture books, in English and Ukrainian (`books/uk`). A new book needs both PDFs. The Ukrainian pages and books quote Ohienko and leave out the giving line |
 | [`styles`](https://eku279.github.io/styles/) | Style menu: looks for Bible videos, slides and covers, in English and Ukrainian (`styles/uk`; its descriptions are in `styles/uk/styles.json`, the names stay in English). A public copy of Edison’s private page. His scheduled task “Style scout” brings it up to date after each run with `tools/styles.py`, whose first lines explain how: new styles need a description in both languages, a picture from a post that isn’t out yet waits, and his own marks and notes stay private. `styles.json` has one style per line, the pictures are in `img` (400 × 500). The list a visitor makes stays in their own browser. Linked from `church`. The footer names the Bible translations and the photographer whose work is in the pictures: keep it |
@@ -90,7 +91,7 @@ The videos and podcast behind many of these pages have their own index, the [Ref
 
 After every change GitHub also runs the tests in `.github/workflows/tests.yml`. If one fails, it sends an email.
 
-- `dokazy` and `dopomoha`: do they still give the right answers?
+- `dokazy`, `dopomoha` and `zuby-ochi`: do they still give the right answers?
 - `tools/test_pages.py`: slow and broken connections, the keyboard, screen reader lines, links that ask for a language, and what leaves the browser.
 - `tools/test_offline.py`: the pages that open without internet.
 - `tools/check_meta.py`: the address, the languages and the share picture of every page in the sitemap.
@@ -158,7 +159,7 @@ Almost every page ends with `<script src="/next.js" data-page="..." defer></scri
 - **Bible passages:** `tools/passages.py` reads the references on every page and writes `bible/passages.json` for the passage page. Run it after adding lessons, or leave it to the Monday check.
 - **Topics:** `<p data-topic="/counsel/#anger" hidden></p>` turns into links to the topic pages, from `topics/map.json`. Kitchen Talk, Ready to answer and «Коли болить» get such a line under each article by themselves.
 - **Words:** `glossary/glossary.json` is the one word list. After changing it, run `python3 tools/words.py`. That updates the glossary page, the table files and the interpreter's helper, and checks the words in Growing in Christ.
-- The résumé helper, the evidence folder and `dopomoha` promise to store nothing, so they don't load `next.js`: their links are in their own HTML, and `?l=en` opens them in English.
+- The résumé helper, the evidence folder, `dopomoha` and `zuby-ochi` promise to store nothing, so they don't load `next.js`: their links are in their own HTML, and `?l=en` opens them in English.
 - Those three, `napriam`, `chytannia`, `klub`, `uroky` and the Odesa guide link only to practical pages, not to Bible pages.
 
 - **A reading path** stands after `#` (`/chapters/john-11/#path=grief`), never after `?`: a browser doesn't send that part to anybody. `pick.js` then takes it out of the address too, so that a copied link doesn't tell what someone is going through; the tab itself remembers it. Older links with `?path=` still work. Keep it that way.
@@ -180,7 +181,7 @@ Every page exists in Ukrainian and English. Most pages hold both and have a swit
 
 `svitlo`, `den`, `susidy`, `ukryttia`, `de-tse` and `odesa/power` are needed most when the power and the internet are gone, so they load `/offline.js`. So does `tv`, for a hall with poor internet; its sounds are saved with it. `chytannia`, `uroky` and `klub` do too, for lessons without internet. After one visit in Chrome or Safari the browser keeps a copy (`/sw.js` does it), and a line under the header says so. The page and its scripts are saved together or not at all, and the line appears only when all of them are there. With internet the reader always gets the newest page. The day planner also keeps the last schedule it loaded and shows when that was. Hours that somebody typed by hand stay until they press “Show the schedule for group …”: only they know what their own house has.
 
-- To add a page: a line in `FILES` in `sw.js`, and `<script src="/offline.js" defer></script>` in the page. Don't add `rezume`, `dokazy` or `dopomoha`: they promise to store nothing.
+- To add a page: a line in `FILES` in `sw.js`, and `<script src="/offline.js" defer></script>` in the page. Don't add `rezume`, `dokazy`, `dopomoha` or `zuby-ochi`: they promise to store nothing.
 - To switch it off: replace the whole of `sw.js` with `self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('offline ')).map(n=>caches.delete(n)))).then(()=>self.registration.unregister())));` and take the `offline.js` line out of the pages. Don't just delete `sw.js`: phones that saved a page would keep the old keeper.
 - `python3 tools/test_offline.py` opens each page, takes the site away and opens it again. GitHub runs it after every change.
 
@@ -211,7 +212,7 @@ The home page starts with six buttons (`#need` in `index.html`). Each opens a sh
 
 `count.js` counts how often a page is opened, without cookies, through [GoatCounter](https://www.goatcounter.com/). `next.js` loads it. It has been on since 27 December 2026; the numbers are at https://edi2730.goatcounter.com. Emptying `CODE` in that file turns it off. It sends the page's address without anything after `#` or `?`, and "poster" if someone came from a printed code (`?qr`). The topics that say something about the reader, such as grief, doubt or temptation (`QUIET` in `count.js`), are all counted as `/topics/`: a new topic of that kind belongs in that list.
 
-- Never add it to `rezume`, `dokazy` or `dopomoha`: they promise to send nothing. `istoria` and `games/bible` are left out in `SKIP`.
+- Never add it to `rezume`, `dokazy`, `dopomoha` or `zuby-ochi`: they promise to send nothing. `istoria` and `games/bible` are left out in `SKIP`.
 - Not counting your own visits: open https://eku279.github.io/#nocount once in each browser you use (`#count` undoes it).
 - The lessons of the English course don't load `next.js`, so only its menu, unit and tool pages are counted.
 
@@ -221,7 +222,7 @@ See `LICENSE`: the code is MIT, folders with their own license file follow that 
 
 ## "Found a mistake?"
 
-The newer pages load `/report.js`. It adds one line with a link to Instagram and one to a new GitHub issue; a tap on Instagram copies a first line that names the page. `<p data-report></p>` decides where the line goes; without it, it goes to the end of the footer. `dokazy` and `dopomoha` may not load scripts, so their links are written in `template.html`.
+The newer pages load `/report.js`. It adds one line with a link to Instagram and one to a new GitHub issue; a tap on Instagram copies a first line that names the page. `<p data-report></p>` decides where the line goes; without it, it goes to the end of the footer. `dokazy`, `dopomoha` and `zuby-ochi` may not load scripts, so their links are written in `template.html`.
 
 A report sent on GitHub wakes an AI agent, which prepares a correction for Edison to approve. It never publishes anything by itself. How it works and how to switch it off: `.github/agent/README.md`.
 

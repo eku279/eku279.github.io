@@ -1,0 +1,472 @@
+{
+ "checked": "2026-12-29",
+ "note": "Unofficial. Which dental and eye care is free in Ukraine. Every text is [Ukrainian, English]. No personal data.",
+ "cards": {
+  "pain": {
+   "v": "free",
+   "name": [
+    "Гострий зубний біль, зламаний зуб",
+    "Severe toothache or a broken tooth"
+   ],
+   "get": [
+    "Стоматолог огляне, знеболить і надасть невідкладну допомогу. Дорослим і дітям це безоплатно. Подальше планове лікування дорослого вже може бути платним.",
+    "The dentist examines you, numbs the pain and gives urgent treatment. This is free for adults and children. Further planned treatment for an adult may cost money."
+   ],
+   "how": [
+    "Направлення не потрібне. Подзвоніть на 16-77 і спитайте, де поруч є стоматологія з договором НСЗУ (Національної служби здоров'я). Приватна клініка без такого договору візьме гроші.",
+    "You don't need a referral. Call 16-77 and ask where the nearest dental clinic with a National Health Service (НСЗУ) contract is. A private clinic without one will charge you."
+   ],
+   "say": [
+    "У мене гострий зубний біль. Мені потрібна невідкладна допомога за Програмою медичних гарантій.",
+    "I have severe toothache. I need urgent care under the Medical Guarantees Programme."
+   ],
+   "src": [
+    "moz599",
+    "moznoref",
+    "kmu2026"
+   ]
+  },
+  "plan_child": {
+   "v": "free",
+   "name": [
+    "Огляд і лікування зубів дитини",
+    "Check-ups and dental treatment for a child"
+   ],
+   "get": [
+    "До 18 років безоплатні огляди, лікування карієсу, потрібний рентген і місцеве знеболення. Лікування під загальним наркозом, брекети й протези сюди не входять.",
+    "Until the age of 18, check-ups, treatment of tooth decay, any X-rays needed and local anaesthetic are free. General anaesthetic, braces and dentures are not included."
+   ],
+   "how": [
+    "Направлення не потрібне. Подзвоніть на 16-77 і спитайте, де поруч безоплатно лікують зуби дітям планово.",
+    "You don't need a referral. Call 16-77 and ask where children nearby get planned dental treatment free of charge."
+   ],
+   "say": [
+    "Моїй дитині треба полікувати карієс. Чи є у вас договір із НСЗУ на планову стоматологічну допомогу дітям?",
+    "My child needs a cavity treated. Do you have an НСЗУ contract for planned dental care for children?"
+   ],
+   "src": [
+    "moz599",
+    "medplat",
+    "kmu2026"
+   ]
+  },
+  "plan_adult": {
+   "v": "paid",
+   "name": [
+    "Планове лікування зубів дорослого",
+    "Planned dental treatment for an adult"
+   ],
+   "get": [
+    "Держава не оплачує дорослим планове лікування карієсу, чистку чи профілактичний огляд. Комунальна поліклініка бере оплату за своїм прейскурантом.",
+    "The state doesn't pay for planned treatment of cavities, cleaning or routine check-ups for adults. A public clinic charges according to its own price list."
+   ],
+   "how": [
+    "Порівняйте ціни в кількох поліклініках і попросіть назвати всю суму до початку лікування. Спитайте й у міському відділі охорони здоров'я: деякі громади оплачують лікування пільговикам. Якщо зуб раптом сильно розболівся, це вже невідкладна допомога: у закладі з договором НСЗУ вона безоплатна.",
+    "Compare prices at a few clinics and ask for the full cost before treatment starts. Ask the city health department too: some communities pay for people in certain groups. If a tooth suddenly starts to hurt badly, that is urgent care, and it is free at a clinic with an НСЗУ contract."
+   ],
+   "say": [
+    "Скільки коштуватиме все лікування разом із рентгеном і знеболенням? Чи є у вас місцева програма для пільговиків?",
+    "How much will the whole treatment cost, with X-rays and anaesthetic? Do you have a local programme for people in certain groups?"
+   ],
+   "src": [
+    "moz599",
+    "medplat"
+   ]
+  },
+  "plan_def": {
+   "v": "free",
+   "name": [
+    "Лікування зубів для захисників і ветеранів",
+    "Dental treatment for service members and veterans"
+   ],
+   "get": [
+    "Огляд, рентген, лікування карієсу, видалення, чистка і знеболення. У 2026 році держава оплачує до 24 952 грн на рік на людину.",
+    "Examination, X-rays, treatment of cavities, extractions, cleaning and anaesthetic. In 2026 the state pays up to UAH 24,952 a year for each person."
+   ],
+   "who": [
+    "Для військовослужбовців, учасників бойових дій, людей з інвалідністю внаслідок війни та людей, звільнених з полону.",
+    "For service members, combat veterans, people disabled by the war and people who were held captive."
+   ],
+   "how": [
+    "Знайдіть заклад за номером 16-77. Візьміть паспорт, податковий номер і посвідчення, оригінали й копії. Заяву напишете на місці, а направлення на лікування дасть стоматолог після огляду. Якщо ви зараз на службі, спитайте в частині, чи потрібне направлення від командира.",
+    "Call 16-77 to find a clinic. Bring your passport, tax number and certificate, originals and copies. You fill in the application there, and the dentist gives you a referral for treatment after the examination. If you are serving now, ask your unit whether you need a referral from your commander."
+   ],
+   "say": [
+    "Я ветеран. Чи маєте ви договір із НСЗУ на планову стоматологічну допомогу для військових і ветеранів? Коли можна прийти?",
+    "I am a veteran. Do you have an НСЗУ contract for planned dental care for service members and veterans? When can I come?"
+   ],
+   "src": [
+    "moz155",
+    "odaod"
+   ]
+  },
+  "plan_chor": {
+   "v": "free",
+   "name": [
+    "Лікування зубів для постраждалих від Чорнобиля",
+    "Dental treatment for people affected by Chornobyl"
+   ],
+   "get": [
+    "Огляд, рентген, лікування карієсу, видалення, чистка і знеболення. У 2026 році держава оплачує до 24 952 грн на рік на людину.",
+    "Examination, X-rays, treatment of cavities, extractions, cleaning and anaesthetic. In 2026 the state pays up to UAH 24,952 a year for each person."
+   ],
+   "who": [
+    "З 2026 року для людей 1 категорії: з інвалідністю внаслідок Чорнобильської катастрофи або з променевою хворобою. Якщо у вас інша категорія, спитайте на 16-77.",
+    "Since 2026, for people in category 1: disabled as a result of the Chornobyl disaster or with radiation sickness. If you are in another category, call 16-77 and ask."
+   ],
+   "how": [
+    "Знайдіть заклад за номером 16-77. Візьміть паспорт, податковий номер і посвідчення, оригінали й копії. Направлення на лікування дасть стоматолог після огляду.",
+    "Call 16-77 to find a clinic. Bring your passport, tax number and certificate, originals and copies. The dentist gives you a referral for treatment after the examination."
+   ],
+   "say": [
+    "У мене посвідчення постраждалого від Чорнобильської катастрофи 1 категорії. Чи можна у вас безоплатно полікувати зуби за програмою НСЗУ?",
+    "I have a category 1 Chornobyl certificate. Can I have my teeth treated free of charge here under the НСЗУ programme?"
+   ],
+   "src": [
+    "moz155"
+   ]
+  },
+  "prosth_child": {
+   "v": "paid",
+   "name": [
+    "Брекети й протези для дитини",
+    "Braces and dentures for a child"
+   ],
+   "get": [
+    "Державна програма не оплачує брекетів та іншої ортодонтії, навіть дітям. Огляди й лікування карієсу для дитини безоплатні.",
+    "The state programme doesn't pay for braces or other orthodontic treatment, even for children. Check-ups and treatment of cavities are free for a child."
+   ],
+   "how": [
+    "Спитайте в міському відділі охорони здоров'я, чи є місцева програма: інколи громади допомагають дітям з інвалідністю або з багатодітних родин.",
+    "Ask the city health department whether there is a local programme: communities sometimes help children with disabilities or from large families."
+   ],
+   "say": [
+    "Чи оплачує наша громада ортодонтичне лікування дітям? Які документи потрібні?",
+    "Does our community pay for orthodontic treatment for children? Which documents do we need?"
+   ],
+   "src": [
+    "medplat",
+    "kmu2026"
+   ]
+  },
+  "prosth_adult": {
+   "v": "paid",
+   "name": [
+    "Коронки й зубні протези",
+    "Crowns and dentures"
+   ],
+   "get": [
+    "Для більшості дорослих протезування платне. Безоплатне воно для військових, ветеранів, людей з інвалідністю внаслідок війни, людей, звільнених з полону, та чорнобильців 1 категорії.",
+    "Most adults pay for crowns and dentures. They are free for service members, veterans, people disabled by the war, people who were held captive and people in Chornobyl category 1."
+   ],
+   "how": [
+    "Спитайте у відділі соціального захисту або охорони здоров'я своєї громади, чи є місцева програма протезування для пенсіонерів і пільговиків. У різних містах по-різному.",
+    "Ask the social protection or health department of your community whether it has a local denture programme for pensioners and other groups. It differs from town to town."
+   ],
+   "say": [
+    "Чи є в нашій громаді безоплатне зубопротезування для пенсіонерів? Як стати в чергу?",
+    "Does our community offer free dentures for pensioners? How do I join the waiting list?"
+   ],
+   "src": [
+    "medplat",
+    "moz155"
+   ]
+  },
+  "prosth_def": {
+   "v": "free",
+   "name": [
+    "Зубні протези для захисників і ветеранів",
+    "Dentures for service members and veterans"
+   ],
+   "get": [
+    "Усі етапи: підготовка, коронки, знімні й незнімні протези, корекція. У 2026 році держава оплачує до 34 966 грн на рік на людину. Лікування зубів має окрему суму.",
+    "Every stage: preparation, crowns, removable and fixed dentures, adjustments. In 2026 the state pays up to UAH 34,966 a year for each person. Dental treatment has a separate limit."
+   ],
+   "who": [
+    "Для військовослужбовців, учасників бойових дій, людей з інвалідністю внаслідок війни та людей, звільнених з полону.",
+    "For service members, combat veterans, people disabled by the war and people who were held captive."
+   ],
+   "how": [
+    "Спершу стоматолог оглядає вас і дає направлення на протезування. Заклад підкажуть за номером 16-77. Візьміть паспорт, податковий номер і посвідчення, оригінали й копії.",
+    "First a dentist examines you and gives you a referral for dentures. The 16-77 line will tell you which clinic to go to. Bring your passport, tax number and certificate, originals and copies."
+   ],
+   "say": [
+    "Я ветеран. Чи маєте ви договір із НСЗУ на зубопротезування? Хто дасть направлення?",
+    "I am a veteran. Do you have an НСЗУ contract for dentures? Who gives me the referral?"
+   ],
+   "src": [
+    "moz155",
+    "odaod"
+   ]
+  },
+  "prosth_chor": {
+   "v": "free",
+   "name": [
+    "Зубні протези для постраждалих від Чорнобиля",
+    "Dentures for people affected by Chornobyl"
+   ],
+   "get": [
+    "Усі етапи: підготовка, коронки, знімні й незнімні протези, корекція. У 2026 році держава оплачує до 34 966 грн на рік на людину.",
+    "Every stage: preparation, crowns, removable and fixed dentures, adjustments. In 2026 the state pays up to UAH 34,966 a year for each person."
+   ],
+   "who": [
+    "З 2026 року для людей 1 категорії: з інвалідністю внаслідок Чорнобильської катастрофи або з променевою хворобою. Якщо у вас інша категорія, спитайте на 16-77.",
+    "Since 2026, for people in category 1: disabled as a result of the Chornobyl disaster or with radiation sickness. If you are in another category, call 16-77 and ask."
+   ],
+   "how": [
+    "Спершу стоматолог оглядає вас і дає направлення. Заклад підкажуть за номером 16-77. Візьміть паспорт, податковий номер і посвідчення, оригінали й копії.",
+    "First a dentist examines you and gives you a referral. The 16-77 line will tell you which clinic to go to. Bring your passport, tax number and certificate, originals and copies."
+   ],
+   "say": [
+    "У мене посвідчення постраждалого від Чорнобильської катастрофи 1 категорії. Де можна безоплатно зробити протези за програмою НСЗУ?",
+    "I have a category 1 Chornobyl certificate. Where can I get dentures free of charge under the НСЗУ programme?"
+   ],
+   "src": [
+    "moz155"
+   ]
+  },
+  "eyenow": {
+   "v": "free",
+   "name": [
+    "Травма ока або раптова зміна зору",
+    "Eye injury or a sudden change in sight"
+   ],
+   "get": [
+    "Невідкладна допомога безоплатна всім.",
+    "Emergency care is free for everyone."
+   ],
+   "how": [
+    "Не чекайте направлення. Їдьте до найближчої лікарні або дзвоніть 103. Самі за кермо не сідайте.",
+    "Don't wait for a referral. Go to the nearest hospital or call 103. Don't drive yourself."
+   ],
+   "say": [
+    "У людини травма ока. Куди нас повезуть або куди їхати самим?",
+    "Someone has an eye injury. Where will you take us, or where should we go ourselves?"
+   ],
+   "src": [
+    "eyensz",
+    "eyedef",
+    "nhseye",
+    "clev"
+   ]
+  },
+  "check_adult": {
+   "v": "free",
+   "name": [
+    "Перевірка зору й лікування очей",
+    "Eye tests and treatment of eye disease"
+   ],
+   "get": [
+    "Огляд офтальмолога (окуліста), перевірка зору, очного дна й поля зору, лікування хвороб очей, зокрема операції при глаукомі. З електронним направленням у закладі з договором НСЗУ це безоплатно.",
+    "An eye doctor's examination, a sight test, a check of the back of the eye and the field of vision, and treatment of eye disease, including glaucoma surgery. With an electronic referral it is free at a clinic with an НСЗУ contract."
+   ],
+   "how": [
+    "Спершу сходіть до сімейного лікаря або терапевта. Він може сам перевірити гостроту зору, а за потреби дасть електронне направлення. Воно діє рік у будь-якому місті. Без направлення планова консультація може бути платною.",
+    "See your family doctor first. They can test your sight themselves and, if needed, give you an electronic referral. It is valid for a year in any town. Without a referral you may have to pay for a planned appointment."
+   ],
+   "say": [
+    "Я погано бачу. Дайте, будь ласка, електронне направлення до офтальмолога.",
+    "I can't see well. Could you please give me an electronic referral to an ophthalmologist?"
+   ],
+   "src": [
+    "eyensz",
+    "eyedef",
+    "moznoref"
+   ]
+  },
+  "check_child": {
+   "v": "free",
+   "name": [
+    "Перевірка зору дитини",
+    "Eye tests for a child"
+   ],
+   "get": [
+    "Огляд дитячого офтальмолога й обстеження зору. Консультації лікарів для профілактичного медогляду дитини теж безоплатні.",
+    "An examination by a children's eye doctor and sight tests. Doctors' appointments for a child's preventive check-up are free too."
+   ],
+   "how": [
+    "Попросіть у педіатра або сімейного лікаря електронне направлення до дитячого офтальмолога. Воно діє рік у будь-якому місті. Можна просити, щоб кількох лікарів призначили на один день.",
+    "Ask the paediatrician or family doctor for an electronic referral to a children's eye doctor. It is valid for a year in any town. You can ask to see several doctors on the same day."
+   ],
+   "say": [
+    "Дитина мружиться й погано бачить дошку. Дайте, будь ласка, направлення до офтальмолога.",
+    "My child squints and can't see the board well. Could you please refer us to an ophthalmologist?"
+   ],
+   "src": [
+    "childcheck",
+    "eyensz"
+   ]
+  },
+  "cataract": {
+   "v": "free",
+   "name": [
+    "Операція з видалення катаракти",
+    "Cataract surgery"
+   ],
+   "get": [
+    "Безоплатні консультація, обстеження, операція, сам штучний кришталик і спостереження після неї. За перші дев'ять місяців 2026 року зробили понад 36 тисяч таких операцій.",
+    "The consultation, tests, operation, the artificial lens itself and the follow-up are free. More than 36,000 of these operations were done in the first nine months of 2026."
+   ],
+   "how": [
+    "Візьміть у сімейного лікаря електронне направлення до офтальмолога. Потім виберіть лікарню зі списку МОЗ: їх понад сто, і місце реєстрації не має значення. Якщо просять доплатити за кришталик, подзвоніть на 16-77, перш ніж погоджуватися.",
+    "Get an electronic referral to an ophthalmologist from your family doctor. Then choose a hospital from the Ministry of Health list: there are more than a hundred, and it doesn't matter where you are registered. If you are asked to pay extra for the lens, call 16-77 before you agree."
+   ],
+   "say": [
+    "У мене катаракта і є електронне направлення. Чи роблять у вас операцію за Програмою медичних гарантій? Яка черга?",
+    "I have a cataract and an electronic referral. Do you operate under the Medical Guarantees Programme? How long is the wait?"
+   ],
+   "src": [
+    "cat112",
+    "eyedef",
+    "cat36",
+    "catlist"
+   ]
+  },
+  "glasses_adult": {
+   "v": "part",
+   "name": [
+    "Окуляри для дорослого",
+    "Glasses for an adult"
+   ],
+   "get": [
+    "Огляд офтальмолога з направленням безоплатний. Підбір окулярів, рецепт на них і самі окуляри держава зазвичай не оплачує.",
+    "With a referral, the eye doctor's examination is free. The state doesn't usually pay for fitting glasses, for the prescription or for the glasses themselves."
+   ],
+   "how": [
+    "Спершу пройдіть безоплатний огляд: погано бачити можна й через катаракту чи глаукому, а їх окулярами не вилікувати. Далі порівняйте ціни в кількох оптиках. Спитайте в Червоному Хресті, у центрі для переселенців і в церкві, чи не роздають зараз окулярів: такі акції бувають короткими.",
+    "Have the free examination first: poor sight can also come from cataracts or glaucoma, and glasses won't cure those. Then compare prices at a few opticians. Ask the Red Cross, a centre for displaced people and a church whether anyone is giving out glasses now: such offers are often short."
+   ],
+   "say": [
+    "Що входить до безоплатного огляду за направленням, а за що доведеться платити?",
+    "What does the free examination with a referral include, and what will I have to pay for?"
+   ],
+   "src": [
+    "glasses",
+    "eyelist"
+   ]
+  },
+  "glasses_child": {
+   "v": "part",
+   "name": [
+    "Окуляри для дитини",
+    "Glasses for a child"
+   ],
+   "get": [
+    "Огляд офтальмолога з направленням безоплатний, а самі окуляри зазвичай купують батьки. Про підбір окулярів спитайте окремо: у проєкті правил на 2027 рік для дітей зроблено виняток, тож він може бути безоплатним.",
+    "With a referral, the eye doctor's examination is free, but parents usually buy the glasses. Ask separately about the fitting: the draft rules for 2027 make an exception for children, so it may be free."
+   ],
+   "how": [
+    "Візьміть направлення в педіатра. Перед візитом подзвоніть на 16-77 і спитайте, чи платний для дитини підбір окулярів.",
+    "Get a referral from the paediatrician. Before the visit call 16-77 and ask whether fitting glasses for a child costs money."
+   ],
+   "say": [
+    "Дитині потрібні окуляри. Чи безоплатний для дітей їх підбір і рецепт?",
+    "My child needs glasses. Are the fitting and the prescription free for children?"
+   ],
+   "src": [
+    "glasses",
+    "draft27",
+    "eyelist"
+   ]
+  },
+  "glasses_def": {
+   "v": "part",
+   "name": [
+    "Окуляри для захисників і ветеранів",
+    "Glasses for service members and veterans"
+   ],
+   "get": [
+    "Огляд офтальмолога з направленням безоплатний. Підбір окулярів і самі окуляри держава зазвичай не оплачує. У проєкті правил на 2027 рік для людей після військових травм зроблено виняток. Після втрати ока очний протез безоплатний.",
+    "With a referral, the eye doctor's examination is free. The state doesn't usually pay for fitting glasses or for the glasses. The draft rules for 2027 make an exception for people with war injuries. After the loss of an eye, an artificial eye is free."
+   ],
+   "how": [
+    "Візьміть направлення в сімейного або лікаря, який вас лікує. Спитайте на 16-77 про підбір окулярів після поранення. Деякі оптики роблять військовим окуляри безоплатно: спитайте, чи діє така програма зараз.",
+    "Get a referral from your family doctor or the doctor treating you. Call 16-77 and ask about fitting glasses after an injury. Some opticians make glasses for service members free of charge: ask whether they are doing it now."
+   ],
+   "say": [
+    "Після поранення я погано бачу. Де мені безоплатно перевірять зір і підберуть окуляри?",
+    "I have had poor sight since I was wounded. Where can I have my sight tested and glasses fitted free of charge?"
+   ],
+   "src": [
+    "eyedef",
+    "glasses",
+    "draft27",
+    "eyepros"
+   ]
+  }
+ },
+ "src": {
+  "moz599": [
+   "МОЗ",
+   "https://moz.gov.ua/uk/ponad-pivtisjachi-medichnih-zakladiv-v-ukraini-mozhut-nadavati-bezoplatnu-stomatologichnu-dopomogu"
+  ],
+  "moznoref": [
+   "МОЗ: до кого без направлення",
+   "https://moz.gov.ua/uk/dlja-konsultacii-jakih-likariv-ne-potribni-e-napravlennja"
+  ],
+  "kmu2026": [
+   "Постанова № 1808 на 2026 рік",
+   "https://www.kmu.gov.ua/storage/app/uploads/public/695/feb/f18/695febf187d00595360005.pdf"
+  ],
+  "medplat": [
+   "МЕДплатформа",
+   "https://medplatforma.com.ua/article/18760-yaki-stomatologichni-poslugy-peredbachaie-programa-medychnykh-garantii-u-2026-rotsi"
+  ],
+  "moz155": [
+   "МОЗ, грудень 2026",
+   "https://moz.gov.ua/uk/ponad-155-tisyach-paciyentiv-vid-pochatku-roku-skoristalisya-programoyu-bezoplatnogo-zubolikuvannya-ta-zuboprotezuvannya-dlya-vijskovih-i-veteraniv"
+  ],
+  "odaod": [
+   "Одеська ОВА",
+   "https://oda.od.gov.ua/ua/news/bezkoshtovna-stomatologiya-dlya-zahisnikiv-na-odeshhini"
+  ],
+  "eyensz": [
+   "Роз'яснення НСЗУ",
+   "https://medicine.rayon.in.ua/news/730989-yak-potrapiti-na-bezoplatnu-konsultatsiyu-do-oftalmologa-rozyasnennya-nszu"
+  ],
+  "eyelist": [
+   "НСЗУ про обстеження зору",
+   "https://nszu.gov.ua/news/pmg-2024-shho-garantujetsia-pacijentam-bezplatno-za-p"
+  ],
+  "nhseye": [
+   "NHS про травми ока",
+   "https://www.nhs.uk/conditions/eye-injuries/"
+  ],
+  "childcheck": [
+   "НСЗУ, травень 2026",
+   "https://nszu.gov.ua/news/medohliad-dytyny-pytannia-batkiv-vidpovidi-nszu"
+  ],
+  "cat112": [
+   "МОЗ, березень 2026",
+   "https://moz.gov.ua/uk/ponad-100-ukrayinskih-medzakladiv-vikonuyut-bezoplatni-operaciyi-z-implantaciyi-shtuchnogo-krishtalika-yak-skoristatisya-poslugoyu"
+  ],
+  "cat36": [
+   "МОЗ, листопад 2026",
+   "https://moz.gov.ua/uk/za-9-misyaciv-2026-roku-ukrayincyam-bezoplatno-vikonali-ponad-36-tisyach-operacij-iz-zamini-krishtalika-bilshe-nizh-za-ves-minulij-rik"
+  ],
+  "catlist": [
+   "Список лікарень МОЗ",
+   "https://moz.gov.ua/uk/news/vstanovlennya-shtuchnogo-krishtalika-ta-stacionarna-oftalmologichna-dopomoga-perelik-zakladiv-sho-nadayut-poslugu-bezoplatno-2"
+  ],
+  "glasses": [
+   "Відповідь НСЗУ про окуляри",
+   "https://xn--b1agiafesgcb2axg7bd0a4e.xn--d1apij.xn--j1amh/novyny/oftalmolohichni-doslidzhennia-u-medychnykh-zakladakh/"
+  ],
+  "draft27": [
+   "Проєкт правил на 2027 рік",
+   "https://moz.gov.ua/storage/uploads/e3cf5ec0-2a52-4d5a-b676-9ea43d86bc22/%D0%9F%D0%BE%D1%80%D1%8F%D0%B4%D0%BE%D0%BA-(1).pdf"
+  ],
+  "eyepros": [
+   "МОЗ про очне протезування",
+   "https://www.kmu.gov.ua/news/bezoplatne-ochne-protezuvannia-dlia-postrazhdalykh-vnaslidok-viiny-marshrut-patsiienta"
+  ],
+  "eyedef": [
+   "НСЗУ, травень 2026",
+   "https://nszu.gov.ua/news/porushennia-abo-vtrata-zoru-pid-chas-sluzhby-shcho-vazhly"
+  ],
+  "clev": [
+   "Cleveland Clinic",
+   "https://my.clevelandclinic.org/health/articles/8569-first-aid-for-eyes"
+  ]
+ }
+}

@@ -367,6 +367,41 @@
    ]
   },
   {
+   "id": "care",
+   "tel": "16-77",
+   "name": [
+    "Стоматолог і окуліст",
+    "Dentist and eye doctor"
+   ],
+   "get": [
+    "Безоплатні невідкладна допомога при зубному болю, лікування зубів дітям, огляд офтальмолога з направленням та операція при катаракті.",
+    "Free urgent care for toothache, dental treatment for children, an eye doctor's examination with a referral, and cataract surgery."
+   ],
+   "who": [
+    "Для всіх, незалежно від доходів. Військовим, ветеранам і чорнобильцям 1 категорії безоплатно ще й лікують зуби та роблять протези.",
+    "For everyone, whatever their income. Service members, veterans and people in Chornobyl category 1 also get free dental treatment and dentures."
+   ],
+   "how": [
+    "Спитайте за номером 16-77, який заклад поруч має договір із Національною службою здоров'я. Що робити далі, підкаже окрема сторінка.",
+    "Call 16-77 and ask which clinic nearby has a contract with the National Health Service. A separate page shows what to do next."
+   ],
+   "link": [
+    "/zuby-ochi/",
+    "Зуби й очі: що безоплатно?",
+    "Teeth and eyes: what is free?"
+   ],
+   "src": [
+    [
+     "МОЗ про стоматологію",
+     "https://moz.gov.ua/uk/ponad-pivtisjachi-medichnih-zakladiv-v-ukraini-mozhut-nadavati-bezoplatnu-stomatologichnu-dopomogu"
+    ],
+    [
+     "НСЗУ про очі",
+     "https://nszu.gov.ua/news/porushennia-abo-vtrata-zoru-pid-chas-sluzhby-shcho-vazhly"
+    ]
+   ]
+  },
+  {
    "id": "law",
    "tel": "0 800 213 103",
    "name": [
