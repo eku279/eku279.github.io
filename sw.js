@@ -15,6 +15,7 @@ const FILES = {
   '/uroky/en/': ['/uroky/en/lessons.js', '/uroky/en/lessons.pdf'],
   '/chytannia/en/': ['/buzz.js', '/chytannia/en/texts.js', '/chytannia/en/texts.pdf'],
   '/ukryttia/': [],
+  '/de-tse/': ['/de-tse/places.js'],
   '/tv/': ['/buzz.js', '/audio/no-reason.mp3', ...'bell card1 card2 card3 clap count gone last less mix new play pop right1 right2 right3 show start tea tick'.split(' ').map(n => `/tv/audio/${n}.mp3`)],
 };
 const PAGE = new URL(self.registration.scope).pathname, NAME = 'offline ' + PAGE;
