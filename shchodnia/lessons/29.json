@@ -1,0 +1,221 @@
+{
+ "day": 29,
+ "date": "2026-12-28",
+ "slot": "afternoon",
+ "title": "Що ти будеш робити? Plans for a game night with friends",
+ "grammar": {
+  "title": "Future 1/3: буду + basic verb (буду грати, будемо співати)",
+  "intro": "To talk about plans, take the future of бути (to be) and add the basic form of a verb: я буду грати = I will play, I will be playing. Only the first word changes with the person: буду, будеш, буде, будемо, будете, будуть. The second word always stays the same, for a man, a woman or a group. This future says what you will be doing or will do often, so the second word is always a process verb. The table shows each person.",
+  "table": [
+   [
+    "я · I",
+    "буду грати",
+    "Увечері я буду грати з друзями."
+   ],
+   [
+    "ти · you (one friend)",
+    "будеш робити",
+    "Що ти будеш робити завтра?"
+   ],
+   [
+    "він, вона · he, she",
+    "буде готувати",
+    "Оксана буде готувати чай і каву."
+   ],
+   [
+    "ми · we",
+    "будемо співати",
+    "Спочатку ми будемо грати, а потім будемо співати."
+   ],
+   [
+    "ви · you (plural or polite)",
+    "будете пити",
+    "Ви будете пити чай?"
+   ],
+   [
+    "вони · they",
+    "будуть чекати",
+    "Друзі будуть чекати біля кафе."
+   ],
+   [
+    "не · not",
+    "не буду працювати",
+    "Завтра я не буду працювати."
+   ],
+   [
+    "бути · to be",
+    "буду вдома",
+    "Увечері я буду вдома. (no second verb: буду = I will be)"
+   ]
+  ],
+  "tips": [
+   "After буду use only the process verb: Я буду готувати чай. Never put приготувати there. Result verbs make their future without буду, and that comes in part 3.",
+   "In your LingQ stories you also see the future in one word: гратиму = буду грати, гратимемо = будемо грати. The meaning is the same. That form is next, in part 2.",
+   "With a place, буду needs no second verb: Увечері я буду вдома = I will be at home in the evening. Ви будете вдома? = Will you be at home?"
+  ],
+  "drill": [
+   {
+    "q": "Що ти ___ робити увечері? (бути)",
+    "opts": [
+     "буде",
+     "будеш",
+     "будешь",
+     "буду"
+    ],
+    "a": "будеш",
+    "en": "What will you be doing this evening? (ти: будеш; будешь is Russian)"
+   },
+   {
+    "q": "Спочатку ми ___ грати, а потім пити чай. (бути)",
+    "opts": [
+     "будемо",
+     "будуть",
+     "будем",
+     "будете"
+    ],
+    "a": "будемо",
+    "en": "First we will play, and then drink tea. (ми: будемо; будем is not the standard form)"
+   },
+   {
+    "q": "Студенти ___ співати пісні. (бути)",
+    "opts": [
+     "буде",
+     "будемо",
+     "будут",
+     "будуть"
+    ],
+    "a": "будуть",
+    "en": "The students will sing songs. (вони: будуть; будут is Russian)"
+   },
+   {
+    "q": "Оксана буде ___ чай і каву. (готувати / приготувати)",
+    "opts": [
+     "приготувати",
+     "готує",
+     "готувати",
+     "готувала"
+    ],
+    "a": "готувати",
+    "en": "Oksana will be making tea and coffee. (after буде: the process verb in its basic form)"
+   },
+   {
+    "q": "Завтра я не ___ працювати. (бути)",
+    "opts": [
+     "був",
+     "буду",
+     "буде",
+     "є"
+    ],
+    "a": "буду",
+    "en": "Tomorrow I will not work. (я: буду; не stands before it)"
+   },
+   {
+    "q": "Друзі, ви ___ грати по черзі. (бути)",
+    "opts": [
+     "будете",
+     "будеш",
+     "будуть",
+     "будемо"
+    ],
+    "a": "будете",
+    "en": "Friends, you will take turns playing. (ви: будете)"
+   },
+   {
+    "q": "Андрій закінчив ___ посуд. Тепер можна грати! (мити / помити)",
+    "opts": [
+     "помити",
+     "мив",
+     "помив",
+     "мити"
+    ],
+    "a": "мити",
+    "en": "Andriy has finished washing the dishes. Now we can play! (after закінчив, just as after буду: the process verb мити)"
+   },
+   {
+    "q": "Ірина подивилася на стіл і ___: «Усе готово!» (говорити / сказати)",
+    "opts": [
+     "говорила",
+     "сказав",
+     "сказала",
+     "сказати"
+    ],
+    "a": "сказала",
+    "en": "Iryna looked at the table and said: \"All done!\" (said once = result, a woman: сказала)"
+   }
+  ]
+ },
+ "gloss": {
+  "а": "and, but",
+  "андрій": "Andriy (a man's name)",
+  "був": "was · from бу́ти, past, he / I (a man); for tomorrow say буду",
+  "буде": "will, will be · from бу́ти, future, he / she / it",
+  "будем": "not the standard form; say будемо",
+  "будемо": "will, will be · from бу́ти, future, we",
+  "будете": "will, will be · from бу́ти, future, you (plural or polite)",
+  "будеш": "will, will be · from бу́ти, future, you (one friend)",
+  "будешь": "wrong: this is Russian; say будеш",
+  "буду": "will, will be · from бу́ти, future, I",
+  "будут": "wrong: this is Russian; say будуть",
+  "будуть": "will, will be · from бу́ти, future, they",
+  "бути": "to be (its future буду, будеш… helps other verbs)",
+  "біля": "near, by (+ genitive)",
+  "вдома": "at home",
+  "ви": "you (plural or polite)",
+  "вона": "she",
+  "вони": "they",
+  "він": "he",
+  "говорила": "was talking, spoke · from говори́ти, past, she; process; for one short remark say сказала",
+  "говорити": "to speak, to talk (process; its pair is сказати)",
+  "готово": "ready, done (усе готово = all done)",
+  "готувала": "was making, cooked · from готува́ти, past, she; wrong here: after буде say готувати",
+  "готувати": "to cook, to make food or drink (process; its pair is приготувати)",
+  "готує": "cooks, is making · from готува́ти, present, he / she; wrong here: after буде say готувати",
+  "грати": "to play (process)",
+  "гратимемо": "we will play (one-word future) · from гра́ти, future, we; = будемо грати",
+  "гратиму": "I will play (one-word future) · from гра́ти, future, I; = буду грати",
+  "друзями": "friends · from друг, instrumental plural (з друзями = with friends)",
+  "друзі": "friends · from друг, nominative plural",
+  "з": "with (+ instrumental)",
+  "завтра": "tomorrow",
+  "закінчив": "finished · from закінчи́ти, past, he / I (a man); the next verb is a process verb",
+  "каву": "coffee · from ка́ва, accusative",
+  "кафе": "café (it never changes its form)",
+  "ми": "we",
+  "мив": "was washing · from ми́ти, past, he / I (a man); wrong here: after закінчив say мити",
+  "мити": "to wash (process; its pair is помити)",
+  "можна": "may I, one can (можна грати = we can play)",
+  "на": "at, on; to (+ accusative: на вечірку = to a party)",
+  "не": "not (it stands before буду: не буду)",
+  "оксана": "Oksana (a woman's name)",
+  "пити": "to drink (process)",
+  "по": "in, by (по черзі = in turn)",
+  "подивилася": "looked · from подиви́тися, past, she; result",
+  "помив": "washed · from поми́ти, past, he / I (a man); wrong here: after закінчив say мити",
+  "помити": "to wash (one finished job; its pair is мити); not after закінчив",
+  "посуд": "dishes (always singular in Ukrainian)",
+  "потім": "then, afterwards",
+  "працювати": "to work (process)",
+  "приготувати": "to cook, to make (one finished result; its pair is готувати); never after буду",
+  "пісні": "songs · from пі́сня, accusative plural",
+  "робити": "to do (process)",
+  "сказав": "said · from сказа́ти, past, he / I (a man); for a woman say сказала",
+  "сказала": "said · from сказа́ти, past, she; result",
+  "сказати": "to say (one thing, once; its pair is говорити)",
+  "спочатку": "first, at first",
+  "співати": "to sing (process)",
+  "студенти": "students · from студе́нт, nominative plural",
+  "стіл": "table · nominative = accusative (на стіл = at the table)",
+  "тепер": "now",
+  "ти": "you (one friend)",
+  "увечері": "in the evening",
+  "усе": "everything, all",
+  "чай": "tea · nominative = accusative",
+  "чекати": "to wait (process)",
+  "черзі": "turn · from че́рга, locative (по черзі = in turn)",
+  "що": "what",
+  "я": "I",
+  "є": "is, there is · from бу́ти, present; for tomorrow say буду",
+  "і": "and",
+  "ірина": "Iryna (a woman's name)"
+ }
+}
