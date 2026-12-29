@@ -15,7 +15,7 @@ const FILES = {
   '/uroky/en/': ['/uroky/en/lessons.js', '/uroky/en/lessons.pdf'],
   '/chytannia/en/': ['/buzz.js', '/chytannia/en/texts.js', '/chytannia/en/texts.pdf'],
   '/ukryttia/': [],
-  '/tv/': ['/sounds.js', '/buzz.js', '/tv/words.js', '/tv/game.js', '/games/audio/tap.mp3', '/games/audio/right.mp3', '/games/audio/page.mp3', '/games/audio/flame.mp3', '/games/audio/done.mp3'],
+  '/tv/': ['/sounds.js', '/buzz.js', '/games/audio/tap.mp3', '/games/audio/right.mp3', '/games/audio/page.mp3', '/games/audio/flame.mp3', '/games/audio/done.mp3'],
 };
 const PAGE = new URL(self.registration.scope).pathname, NAME = 'offline ' + PAGE;
 const SHARED = ['/next.js', '/offline.js', '/report.js', '/twin.js'], MORE = FILES[PAGE] || [];

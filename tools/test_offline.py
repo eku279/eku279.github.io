@@ -6,7 +6,8 @@ from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SHOTS = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else None
 PAGES = re.findall(r"^  '(/[^']+/)':", (ROOT / "sw.js").read_text("utf-8"), re.M)
-SCRIPTS = re.findall(r"^  '(/[^']+/)': \[.*\.js'", (ROOT / "sw.js").read_text("utf-8"), re.M)   # pages with a script file of their own
+SCRIPTS = [m[1] for m in re.finditer(r"^  '(/[^']+/)': \[.*'\1[\w-]+\.js'", (ROOT / "sw.js").read_text("utf-8"), re.M)]   # pages with a script file of their own
+MANY = re.findall(r"^  '(/[^']+/)': \[.*\.js'", (ROOT / "sw.js").read_text("utf-8"), re.M)   # pages that load more scripts than the shared ones
 mode = {"now": "on"}; fails = []; second = {}   # second: an address -> how often it was asked; its second request (the one for the saved copy) fails
 
 class Site(http.server.SimpleHTTPRequestHandler):
@@ -64,7 +65,7 @@ with sync_playwright() as p:
             if SHOTS: g.screenshot(path=SHOTS / (path.strip("/").replace("/", "-") + f"-{m}.png"))
         if path == "/susidy/":
             mode["now"] = "off"; ok(path + " PDFs are saved", g.evaluate("Promise.all(['arkushi.pdf','sheets.pdf'].map(f=>fetch(f).then(r=>r.blob()).then(x=>x.size))).then(a=>Math.min(...a))") > 50000)
-        if path in SCRIPTS: g.wait_for_timeout(10000)   # the slow requests above must end first: a browser opens only six at a time
+        if path in MANY: g.wait_for_timeout(10000)   # the slow requests above must end first: a browser opens only six at a time
         mode["now"] = "on"; net["up"] = True; g.goto(SITE + path); g.wait_for_selector("#offline:not([hidden])"); ok(path + " back online: a new page, not the copy", not re.search("copy saved|копія, збережена", g.inner_text("#offline")), g.inner_text("#offline"))
         ok(path + " no script errors", not errs, str(errs)); c.close()
     # A page never says that it is saved when a script it needs is missing, and it is saved the next time.

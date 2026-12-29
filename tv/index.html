@@ -85,6 +85,354 @@ footer{border-top:1px solid #34436A;margin-top:26px;padding-top:16px;font-size:1
 <details id="how"><summary></summary><ul></ul></details>
 <footer><p id="foot"></p></footer></main>
 <section class="play" id="play" hidden><div class="stage" id="stage" aria-live="polite"></div><div class="side" id="side"></div></section>
-<script src="/sounds.js"></script><script src="words.js"></script><script src="game.js"></script>
+<!-- Words and games stand in this file on purpose: the saved copy (sw.js) hands out separate script files one visit late, so a new page would meet old scripts. -->
+<script src="/sounds.js"></script>
+<script id="words">
+/* All the words of /tv/. Every line shown to the room stands in three languages: [English, Ukrainian, Chinese].
+   To add a word, a riddle or a pair, add a line here; nothing else needs to change. */
+const THINGS = [   // picture, English, Ukrainian, Chinese: for "Back to the Screen", "What's Hiding?" and "What's Missing?"
+  ['🐘', 'elephant', 'слон', '大象'], ['🐒', 'monkey', 'мавпа', '猴子'], ['🐧', 'penguin', 'пінгвін', '企鹅'], ['🦒', 'giraffe', 'жираф', '长颈鹿'],
+  ['🐢', 'turtle', 'черепаха', '乌龟'], ['🦆', 'duck', 'качка', '鸭子'], ['🐝', 'bee', 'бджола', '蜜蜂'], ['🦋', 'butterfly', 'метелик', '蝴蝶'],
+  ['🐓', 'rooster', 'півень', '公鸡'], ['🦔', 'hedgehog', 'їжак', '刺猬'], ['🐙', 'octopus', 'восьминіг', '章鱼'], ['🐫', 'camel', 'верблюд', '骆驼'],
+  ['🍕', 'pizza', 'піца', '披萨'], ['🍌', 'banana', 'банан', '香蕉'], ['🍉', 'watermelon', 'кавун', '西瓜'], ['🍦', 'ice cream', 'морозиво', '冰淇淋'],
+  ['🥚', 'egg', 'яйце', '鸡蛋'], ['🍯', 'honey', 'мед', '蜂蜜'], ['🌽', 'corn', 'кукурудза', '玉米'], ['🧄', 'garlic', 'часник', '大蒜'],
+  ['🥟', 'dumplings', 'вареники', '饺子'], ['🍞', 'bread', 'хліб', '面包'], ['🍜', 'noodles', 'локшина', '面条'], ['☂️', 'umbrella', 'парасолька', '雨伞'],
+  ['👓', 'glasses', 'окуляри', '眼镜'], ['🔑', 'key', 'ключ', '钥匙'], ['⏰', 'alarm clock', 'будильник', '闹钟'], ['🪥', 'toothbrush', 'зубна щітка', '牙刷'],
+  ['🧦', 'socks', 'шкарпетки', '袜子'], ['🧢', 'cap', 'кепка', '棒球帽'], ['🎒', 'backpack', 'рюкзак', '背包'], ['📷', 'camera', 'фотоапарат', '照相机'],
+  ['🕯️', 'candle', 'свічка', '蜡烛'], ['🪑', 'chair', 'стілець', '椅子'], ['🧹', 'broom', 'мітла', '扫帚'], ['✂️', 'scissors', 'ножиці', '剪刀'],
+  ['🎈', 'balloon', 'повітряна кулька', '气球'], ['🎁', 'gift', 'подарунок', '礼物'], ['🪞', 'mirror', 'дзеркало', '镜子'], ['🛏️', 'bed', 'ліжко', '床'],
+  ['🎹', 'piano', 'піаніно', '钢琴'], ['🎻', 'violin', 'скрипка', '小提琴'], ['🥁', 'drum', 'барабан', '鼓'], ['🎸', 'guitar', 'гітара', '吉他'],
+  ['🚲', 'bicycle', 'велосипед', '自行车'], ['🚋', 'tram', 'трамвай', '有轨电车'], ['🚂', 'train', 'потяг', '火车'], ['⛵', 'sailboat', 'вітрильник', '帆船'],
+  ['🚜', 'tractor', 'трактор', '拖拉机'], ['⛄', 'snowman', 'сніговик', '雪人'], ['🌈', 'rainbow', 'веселка', '彩虹'], ['🌙', 'moon', 'місяць', '月亮'],
+  ['🌵', 'cactus', 'кактус', '仙人掌'], ['🌻', 'sunflower', 'соняшник', '向日葵'], ['⚓', 'anchor', 'якір', '锚'], ['🚪', 'door', 'двері', '门'], ['👑', 'crown', 'корона', '王冠'],
+];
+const PEOPLE = [   // only for "Back to the Screen"
+  ['🧑‍🍳', 'cook', 'кухар', '厨师'], ['🧑‍⚕️', 'doctor', 'лікар', '医生'], ['🧑‍🏫', 'teacher', 'вчитель', '老师'], ['🧑‍🚀', 'astronaut', 'космонавт', '宇航员'],
+  ['👶', 'baby', 'немовля', '婴儿'], ['⚽', 'football', 'футбол', '足球'], ['🏊', 'swimming', 'плавання', '游泳'], ['⛸️', 'ice skating', 'катання на ковзанах', '滑冰'],
+  ['🎣', 'fishing', 'риболовля', '钓鱼'], ['😴', 'sleep', 'спати', '睡觉'], ['🤧', 'sneeze', 'чхати', '打喷嚏'], ['🤳', 'selfie', 'селфі', '自拍'], ['🏖️', 'beach', 'пляж', '海滩'],
+];
+const KIND = { b: ['Bible', 'Біблія', '圣经'], t: ['Old tale', 'Казка', '故事'], l: ['Everyday life', 'Щоденне життя', '日常生活'] };
+const RIDDLES = [   // kind, pictures, English, Ukrainian, Chinese. God is never pictured
+  ['b', '🌧️🚢🦁🦁🐘🐘🌈', 'Noah’s ark', 'Ноїв ковчег', '挪亚方舟'],
+  ['l', '🥕🥔🥬🧅🍲', 'Borshch', 'Борщ', '乌克兰红菜汤'],
+  ['t', '🐷🐷🐷🏠💨🐺', 'The three little pigs', 'Троє поросят', '三只小猪'],
+  ['b', '🚢⛈️🐋3️⃣🏖️', 'Jonah and the great fish', 'Йона і велика риба', '约拿与大鱼'],
+  ['l', '🎂🕯️🎈🎁', 'A birthday', 'День народження', '生日'],
+  ['b', '👦🪨➡️🧔‍♂️💪', 'David and Goliath', 'Давид і Голіаф', '大卫和歌利亚'],
+  ['t', '👴👵👧🐶🐱🐭', 'The giant turnip', 'Ріпка', '拔萝卜'],
+  ['b', '🙏🦁🦁🦁🤐', 'Daniel in the lions’ den', 'Даниїл у лев’ячій ямі', '但以理在狮子坑'],
+  ['l', '🎻🎹🎼👏', 'A concert', 'Концерт', '音乐会'],
+  ['b', '👶🧺🌾👸', 'Baby Moses in the basket', 'Немовля Мойсей у кошику', '蒲草箱里的婴儿摩西'],
+  ['t', '👧🔴🧺👵🐺', 'Little Red Riding Hood', 'Червона Шапочка', '小红帽'],
+  ['b', '🌊🚶🚶‍♀️🚶🌊', 'Crossing the Red Sea', 'Перехід через Червоне море', '过红海'],
+  ['l', '🧳🛂✈️🪟', 'A trip by plane', 'Подорож літаком', '坐飞机旅行'],
+  ['b', '⭐🐪🐪🎁🎁🎁', 'The wise men from the east', 'Мудреці зі сходу', '东方来的博士'],
+  ['t', '🐢🐇😴🏁', 'The tortoise and the hare', 'Черепаха і заєць', '龟兔赛跑'],
+  ['b', '👦🌈🧥😠😠', 'Joseph and his coat', 'Йосип і його барвистий одяг', '约瑟和他的彩衣'],
+  ['l', '🌅🍳☕🥖', 'Breakfast', 'Сніданок', '早餐'],
+  ['b', '5️⃣🍞2️⃣🐟👨‍👩‍👧‍👦👨‍👩‍👧‍👦', 'Five loaves and two fish', 'П’ять хлібів і дві риби', '五饼二鱼'],
+  ['t', '👧🧹🎃👠🕛', 'Cinderella', 'Попелюшка', '灰姑娘'],
+  ['b', '🧱🏗️☁️🗣️❓', 'The tower of Babel', 'Вавилонська вежа', '巴别塔'],
+  ['l', '🌧️🏃💦❌☂️', 'Someone forgot an umbrella', 'Хтось забув парасольку', '忘了带伞'],
+  ['b', '🐑🐑🐑🔍🐑❤️', 'The lost sheep', 'Загублена вівця', '迷失的羊'],
+  ['b', '🌳🧔‍♂️👀🚶🚶‍♀️🚶💰', 'Zacchaeus in the tree', 'Закхей на дереві', '爬树的撒该'],
+  ['l', '🎄🕛🎉📅', 'New Year’s Eve', 'Новорічна ніч', '跨年夜'],
+  ['b', '🛣️🤕🚶🚶🩹🏨', 'The good Samaritan', 'Добрий самарянин', '好撒玛利亚人'],
+  ['l', '☀️🌊🏖️🍉', 'A day at the beach', 'День на пляжі', '海滩上的一天'],
+  ['b', '🌳👨👩🐍', 'Adam and Eve in the garden', 'Адам і Єва в саду', '伊甸园里的亚当和夏娃'],
+];
+const PAIRS = [   // [picture, English, Ukrainian, Chinese] on the left and on the right
+  [['🍵', 'tea', 'чай', '茶'], ['☕', 'coffee', 'кава', '咖啡']],
+  [['🌊', 'sea', 'море', '大海'], ['⛰️', 'mountains', 'гори', '高山']],
+  [['☀️', 'summer', 'літо', '夏天'], ['❄️', 'winter', 'зима', '冬天']],
+  [['🐱', 'cats', 'коти', '猫'], ['🐶', 'dogs', 'собаки', '狗']],
+  [['🌅', 'get up early', 'рано вставати', '早起'], ['🌙', 'go to bed late', 'пізно лягати', '晚睡']],
+  [['🍫', 'sweet', 'солодке', '甜的'], ['🥨', 'salty', 'солоне', '咸的']],
+  [['🏙️', 'big city', 'велике місто', '大城市'], ['🏡', 'small village', 'маленьке село', '小村庄']],
+  [['🧑‍🍳', 'cook', 'готувати', '做饭'], ['🧽', 'wash the dishes', 'мити посуд', '洗碗']],
+  [['🍲', 'borshch', 'борщ', '红菜汤'], ['🥟', 'dumplings', 'вареники', '饺子']],
+  [['📖', 'a book', 'книжка', '看书'], ['🎬', 'a film', 'фільм', '看电影']],
+  [['🎹', 'piano', 'піаніно', '钢琴'], ['🎻', 'violin', 'скрипка', '小提琴']],
+  [['📞', 'call', 'телефонувати', '打电话'], ['💬', 'text', 'писати повідомлення', '发消息']],
+  [['🚂', 'train', 'потяг', '火车'], ['🚗', 'car', 'автомобіль', '汽车']],
+  [['🗓️', 'a clear plan', 'чіткий план', '有计划'], ['🎲', 'a surprise', 'несподіванка', '有惊喜']],
+  [['🎁', 'give a gift', 'дарувати подарунок', '送礼物'], ['🎀', 'get a gift', 'отримувати подарунок', '收礼物']],
+  [['🎤', 'sing', 'співати', '唱歌'], ['🎸', 'play an instrument', 'грати на інструменті', '弹奏乐器']],
+  [['🌶️', 'spicy', 'гостре', '辣的'], ['🥛', 'not spicy', 'не гостре', '不辣的']],
+  [['🗣️', 'speak every language', 'говорити всіма мовами', '会说所有语言'], ['🎼', 'play every instrument', 'грати на всіх інструментах', '会演奏所有乐器']],
+  [['⏪', 'visit the past', 'побувати в минулому', '回到过去'], ['⏩', 'visit the future', 'побувати в майбутньому', '去看未来']],
+  [['📵', 'a week without a phone', 'тиждень без телефона', '一周不用手机'], ['🍬', 'a month without sweets', 'місяць без солодкого', '一个月不吃甜食']],
+  [['🚶', 'walk', 'іти пішки', '走路'], ['🚌', 'take the bus', 'їхати автобусом', '坐公交车']],
+  [['🪟', 'window seat', 'місце біля вікна', '靠窗的座位'], ['🚪', 'aisle seat', 'місце біля проходу', '靠过道的座位']],
+];
+const LINEUPS = [   // picture, what to line up by, and the two ends of the line
+  ['🎂', ['Your birthday', 'День народження', '生日'], ['January → December', 'січень → грудень', '一月 → 十二月']],
+  ['⏰', ['When you got up today', 'Коли ви сьогодні встали', '今天几点起床'], ['early → late', 'рано → пізно', '早 → 晚']],
+  ['🚶', ['How long it took to get here', 'Скільки часу ви сюди добиралися', '今天来这里花了多长时间'], ['short → long', 'швидко → довго', '短 → 长']],
+  ['👟', ['Your shoe size', 'Розмір взуття', '鞋码'], ['small → big', 'малий → великий', '小 → 大']],
+];
+const TALKS = [   // for groups of four with a cup of tea. No questions about loss, war or money
+  ['🍲', 'What food does your family eat at New Year?', 'Що у вашій родині їдять на Новий рік?', '你们家过新年吃什么？'],
+  ['🔁', 'What does your family do every New Year?', 'Що ваша родина робить щороку на Новий рік?', '你们家每年过年都会做什么？'],
+  ['🌱', 'What new thing do you want to try in the new year?', 'Що нове ви хочете спробувати в новому році?', '新的一年你想尝试什么新事物？'],
+  ['🎧', 'Which song should everyone here listen to?', 'Яку пісню ви порадили б послухати всім?', '你想推荐大家听哪首歌？'],
+  ['🗣️', 'Teach us a beautiful word in your language.', 'Навчіть нас гарного слова своєю мовою.', '教我们一个你们语言里好听的词。'],
+  ['📍', 'What is your favorite place in Odesa?', 'Яке ваше улюблене місце в Одесі?', '你最喜欢敖德萨的哪个地方？'],
+  ['🧑‍🍳', 'What can you cook really well?', 'Яка страва вам вдається найкраще?', '你最拿手的菜是什么？'],
+  ['😄', 'What always makes you laugh?', 'Що завжди вас смішить?', '什么事总能让你笑？'],
+];
+const MORE = [   // the rest of the menu: address, picture, name, one line about it. $ in an address is replaced by the leader's language
+  ['https://create.kahoot.it/details/bca19b97-1463-4bc9-ba3d-c3b1b5455441', '❓', ['New Year Kahoot', 'Новорічний Kahoot', '新年Kahoot'], ['12 questions. The host signs in to Kahoot', '12 запитань. Ведучий входить у свій Kahoot', '12道题，主持人要登录Kahoot']],
+  ['/tv/bingo/', '🖨️', ['People Bingo', 'Бінго знайомств', '找人宾果'], ['Print four cards before the evening', 'Надрукуйте чотири картки заздалегідь', '提前打印四张卡片']],
+  ['/silly/is-it-soup/$', '🥣', ['Is It Soup?', 'Чи це суп?', '这算汤吗？'], ['Argue, then hear the judge. No Chinese', 'Посперечайтеся й послухайте суддю', '一起争论，再听法官怎么说。英文或乌克兰文']],
+  ['/silly/is-this-a-chair/$', '🪑', ['Is This a Chair?', 'Це стілець?', '这是椅子吗？'], ['It starts easy. No Chinese', 'Спочатку легко', '开头很简单。英文或乌克兰文']],
+  ['/silly/apology-simulator/$', '🙇', ['Apology Simulator', 'Симулятор вибачень', '道歉模拟器'], ['Say sorry to a lamp post. No Chinese', 'Вибачтеся перед ліхтарем', '向路灯道歉。英文或乌克兰文']],
+  ['/ukryttia/', '🔦', ['Games for the shelter', 'Ігри в укритті', '掩蔽所里的游戏'], ['Quiet games, no TV or internet. No Chinese', 'Тихі ігри без телевізора та інтернету', '安静的游戏，不用电视和网络。英文或乌克兰文']],
+];
+const CITIES = [   // hours ahead of UTC on 31 December
+  ['beijing', 8, ['Beijing', 'Пекін', '北京']], ['dubai', 4, ['Dubai', 'Дубай', '迪拜']], ['odesa', 2, ['Odesa', 'Одеса', '敖德萨']],
+];
+const GAMES = [   // address, picture, colour, name, rule
+  ['back', '🙈', 'red', ['Back to the Screen', 'Спиною до екрана', '背对屏幕猜词'],
+    ['One player sits with their back to the screen. The team explains or acts out the word. Nobody may say the word in any language!',
+     'Один гравець сідає спиною до екрана. Команда пояснює або показує слово. Саме слово не можна називати жодною мовою!',
+     '一个人背对屏幕坐。队友解释或表演这个词。用哪种语言都不能直接说出来！']],
+  ['riddles', '🧩', 'sun', ['Picture Riddles', 'Загадки в картинках', '看图猜一猜'],
+    ['The pictures tell a story or show something you know. Which team says it first?',
+     'Картинки розповідають історію або показують щось знайоме. Яка команда відгадає першою?',
+     '这些图片讲一个故事，或者表示一样东西。哪一队先猜出来？']],
+  ['hiding', '🔎', 'teal', ['What’s Hiding?', 'Що тут сховалося?', '藏着什么？'],
+    ['The squares open one by one. Shout when you know what it is!',
+     'Квадрати відкриваються один за одним. Щойно впізнаєте, кричіть!',
+     '方块一个一个打开。看出来了就大声喊！']],
+  ['missing', '👀', 'blue', ['What’s Missing?', 'Чого бракує?', '少了什么？'],
+    ['Look at the pictures for a few seconds. Then one of them disappears. Which one?',
+     'Кілька секунд дивіться на картинки. Потім одна з них зникне. Яка?',
+     '先看几秒钟，然后会少一张图。少了哪一张？']],
+  ['either', '↔️', 'red', ['This or That?', 'Те чи інше?', '二选一'],
+    ['Walk to the left or the right side of the room. Then ask someone there why they chose it.',
+     'Станьте в лівій або правій частині кімнати. Потім запитайте когось поруч, чому саме цей вибір.',
+     '走到房间的左边或右边，然后问问旁边的人为什么这样选。']],
+  ['lineup', '🧍', 'teal', ['Line Up!', 'Станьте в ряд!', '排排队'],
+    ['Make one line in the right order. No talking, only hands! Then check it together.',
+     'Станьте в один ряд у правильному порядку. Без слів, лише жестами! Потім перевірте разом.',
+     '按顺序排成一队。不能说话，只能用手势！排好后一起检查。']],
+  ['talk', '🫖', 'blue', ['Tea Talk', 'Розмова за чаєм', '茶话会'],
+    ['Sit in groups of four with a cup of tea. Everyone answers the question. You may always pass.',
+     'Сядьте по четверо з чаєм. Кожен відповідає на запитання. Можна й пропустити.',
+     '四个人一组，喝着茶聊。每个人都回答问题，不想说也可以跳过。']],
+  ['newyear', '🎉', 'sun', ['New Year Countdown', 'Відлік до Нового року', '新年倒计时'], null],
+];
+const SAY = {   // shown to the whole room
+  team: [['Yellow team', 'Жовта команда', '黄队'], ['Blue team', 'Синя команда', '蓝队']],
+  turn: ['Your turn!', 'Ваша черга!', '轮到你们了！'],
+  time: ['Time!', 'Час!', '时间到！'], look: ['Look!', 'Дивіться!', '看！'], miss: ['What’s missing?', 'Чого бракує?', '少了什么？'],
+  happy: ['Happy New Year!', 'З Новим роком!', '新年快乐！'],
+  ny: ['New Year in $', 'Новий рік: $', '$新年'],
+};
+const UI = {   // buttons and help, in the language the leader chose
+  en: { title: 'Big Screen Games', lead: 'The TV shows your phone. You tap, and everyone plays.', start: 'Start', got: 'Got it!', skip: 'Skip', next: 'Next', show: 'Show answer', stop: 'Stop', go: 'Go on', menu: 'All games', tv: 'Play on the TV', more: 'More for the evening', prev: 'Back',
+    next2: 'Next team', reset: 'Set scores to 0', tryit: 'Try it (10 seconds)', turn: 'Turn your phone sideways to fill the TV.', plus: 'One point for: ', minus: 'Take one point from: ', how: 'How to connect the TV',
+    help: ['<b>Cable:</b> an adapter from your phone to HDMI. An iPhone 14 or older needs a Lightning Digital AV adapter. Most newer iPhones and a Pixel 8 or newer need USB-C to HDMI.',
+      '<b>iPhone without a cable:</b> open Control Center, tap Screen Mirroring and choose the TV. The TV needs AirPlay or an Apple TV box, on the same Wi-Fi.',
+      '<b>Android without a cable:</b> look for “Cast” in the quick settings. A Pixel needs a TV with Google TV or Chromecast, on the same Wi-Fi.',
+      '<b>If nothing works:</b> connect a laptop to the TV and open <b>eku279.github.io/tv</b> there. The space bar works as the big button.',
+      '<b>Before you start:</b> unlock screen rotation, turn the phone sideways and switch on Do Not Disturb, so your messages don’t appear on the TV.'],
+    foot: 'Made with AI (Claude). No native speaker has checked the Ukrainian and Chinese yet. The scores stay in your own browser.' },
+  uk: { title: 'Ігри на великому екрані', lead: 'Телевізор показує ваш телефон. Ви натискаєте, а грають усі.', start: 'Почати', got: 'Вгадали!', skip: 'Пропустити', next: 'Далі', show: 'Показати відповідь', stop: 'Стоп', go: 'Продовжити', menu: 'Усі ігри', tv: 'Ігри на телевізорі', more: 'Ще ідеї на вечір', prev: 'Назад',
+    next2: 'Наступна команда', reset: 'Скинути рахунок', tryit: 'Спробувати (10 секунд)', turn: 'Поверніть телефон горизонтально, щоб заповнити екран телевізора.', plus: 'Один бал: ', minus: 'Мінус один бал: ', how: 'Як під’єднати телевізор',
+    help: ['<b>Кабель:</b> потрібен перехідник з телефона на HDMI. Для iPhone 14 і старіших це Lightning Digital AV, для більшості новіших iPhone та для Pixel 8 і новіших це USB-C на HDMI.',
+      '<b>iPhone без кабелю:</b> відкрийте Центр керування, торкніться «Дублювання екрана» й виберіть телевізор. Телевізор має підтримувати AirPlay або мати приставку Apple TV, а Wi-Fi має бути спільний.',
+      '<b>Android без кабелю:</b> знайдіть у швидких налаштуваннях трансляцію екрана. Для Pixel потрібен телевізор із Google TV або Chromecast у тій самій мережі Wi-Fi.',
+      '<b>Якщо нічого не вийшло:</b> під’єднайте до телевізора ноутбук і відкрийте на ньому <b>eku279.github.io/tv</b>. Пробіл працює як велика кнопка.',
+      '<b>Перед початком:</b> вимкніть блокування повороту екрана, поверніть телефон горизонтально й увімкніть режим «Не турбувати», щоб ваші повідомлення не з’явилися на телевізорі.'],
+    foot: 'Створено за допомогою ШІ (Claude). Український і китайський текст ще не перевіряв носій мови. Рахунок зберігається лише у вашому браузері.' },
+  zh: { title: '大屏幕游戏', lead: '电视显示你的手机画面。你来点，大家一起玩。', start: '开始', got: '猜对了！', skip: '跳过', next: '下一个', show: '看答案', stop: '停', go: '继续', menu: '所有游戏', tv: '在电视上玩', more: '今晚还可以玩', prev: '上一个',
+    next2: '换另一队', reset: '分数清零', tryit: '试一试（10秒）', turn: '把手机横过来，画面就能占满电视。', plus: '加一分：', minus: '减一分：', how: '怎么连接电视',
+    help: ['<b>用线连接：</b>需要手机转HDMI的转接头。iPhone 14及更早的机型用Lightning数字影音转换器，之后的大多数iPhone和Pixel 8及以后的机型用USB-C转HDMI。',
+      '<b>iPhone无线连接：</b>打开控制中心，点“屏幕镜像”，选择电视。电视要支持AirPlay或接有Apple TV，并且连同一个Wi-Fi。',
+      '<b>安卓无线连接：</b>在快捷设置里找“投屏”。Pixel需要带Google TV或Chromecast的电视，并且连同一个Wi-Fi。',
+      '<b>都不行的话：</b>把笔记本电脑接到电视上，打开 <b>eku279.github.io/tv</b>。按空格键就等于按大按钮。',
+      '<b>开始之前：</b>关闭屏幕方向锁定，把手机横过来，再打开勿扰模式，免得你的消息出现在电视上。'],
+    foot: '由人工智能（Claude）制作。乌克兰语和中文还没有母语者检查过。分数只保存在你自己的浏览器里。' },
+};
+</script>
+<script id="games">
+/* Big Screen Games. The TV shows the phone (cable, AirPlay or cast), so nothing here is secret: in "Back to the Screen" the guesser simply looks away.
+   Each game is a function in PLAY. It draws the stage with show() and its buttons with acts(); the first button with "big" is also the space bar.
+   The address says which game is open (#back, #riddles…), so the phone's own Back leads to the menu. */
+const $ = id => document.getElementById(id), R = document.documentElement;
+const store = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem(k)); localStorage.setItem(k, JSON.stringify(v)); } catch { return null; } };
+let lang = (location.search.match(/[?&]l=(en|uk|zh)/) || [])[1]; try { lang ||= localStorage.getItem('site-lang'); } catch {}
+if (!UI[lang]) lang = /^zh/.test(navigator.language) ? 'zh' : /^(uk|ru)/.test(navigator.language) ? 'uk' : 'en';
+const ui = k => UI[lang][k], pic = (e, c = '') => `<i class="e ${c}">${e}</i>`;
+const tri = (t, c = '') => `<div class="tri ${c}"><b lang="en">${t[0]}</b><span lang="uk">${t[1]}</span><span lang="zh">${t[2]}</span></div>`;
+const line = t => `<span lang="en">${t[0]}</span> · <span lang="uk">${t[1]}</span> · <span lang="zh">${t[2]}</span>`;
+const sound = (n, v) => window.Sounds?.play(n, v);
+
+/* a new order each time, and nothing comes twice before everything has been seen, also on another evening */
+const deck = (name, list) => () => {
+  let left = store('tv-' + name); if (!Array.isArray(left) || !left.length || left.some(i => !(i < list.length))) left = shuffle(list.map((_, i) => i));
+  const i = left.pop(); store('tv-' + name, left); return list[i];
+};
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const next = { word: deck('words', [...THINGS, ...PEOPLE]), thing: deck('things', THINGS), riddle: deck('riddles', RIDDLES), pair: deck('pairs', PAIRS), line: deck('lines', LINEUPS), talk: deck('talks', TALKS) };
+
+let score = store('tv-score'); if (!Array.isArray(score) || score.length !== 2 || !score.every(Number.isInteger)) score = [0, 0];
+let timers = [], open = null;
+const every = (ms, f) => { const t = setInterval(f, ms); timers.push(t); return t; }, later = (ms, f) => { const t = setTimeout(f, ms); timers.push(t); return t; };
+const quiet = () => { timers.forEach(t => { clearInterval(t); clearTimeout(t); }); timers = []; };
+const point = (t, n) => { score[t] = Math.max(0, score[t] + n); store('tv-score', score); document.querySelectorAll('[data-score="' + t + '"]').forEach(o => { o.textContent = score[t]; }); };
+
+const show = html => { $('stage').className = 'stage'; $('stage').innerHTML = html; };
+const button = (text, f, cls = '') => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.append(text); b.onclick = f; return b; };
+const acts = (...list) => { const box = document.querySelector('.acts'); box.replaceChildren(...list.map(([text, f, cls]) => button(ui(text), f, cls))); };
+const side = (scores, extra) => {
+  const out = [button('☰ ' + ui('menu'), leave, 'home')];
+  if (scores) SAY.team.forEach((t, i) => {
+    const d = document.createElement('div'), o = document.createElement('output'), name = t[{ en: 0, uk: 1, zh: 2 }[lang]]; d.className = 'score t' + i; o.dataset.score = i; o.textContent = score[i];
+    const less = button('−', () => point(i, -1)), more = button('+', () => { point(i, 1); sound('right'); });
+    less.setAttribute('aria-label', ui('minus') + name); more.setAttribute('aria-label', ui('plus') + name); d.append(less, o, more); out.push(d);
+  });
+  if (extra) out.push(extra);
+  out.push(Object.assign(document.createElement('div'), { className: 'acts' })); $('side').replaceChildren(...out);
+};
+
+const cards = (take, html) => {
+  const seen = []; let at = -1;
+  const draw = () => { show(html(seen[at])); acts(...(at ? [['prev', () => { at--; draw(); }]] : []), ['next', go, 'big']); };
+  const go = () => { if (++at === seen.length) seen.push(take()); sound('page'); draw(); };
+  go();
+};
+
+const PLAY = {
+  back() {
+    let team = 0;
+    const ready = () => { quiet(); show(`<div class="fill">${pic('🙈', 'pic')}<div class="badge t${team}">${line(SAY.team[team])}</div>${tri(SAY.turn, 'small')}</div>`); acts(['next2', () => { team = 1 - team; ready(); }], ['start', run, 'big']); };
+    const run = () => {
+      const LONG = 60000, end = performance.now() + LONG; let n = 0;
+      show(`<div class="clock"><i></i></div><div class="secs">60</div><div class="fill"></div>`);
+      const box = document.querySelector('.fill'), bar = document.querySelector('.clock i'), secs = document.querySelector('.secs');
+      const word = () => { const w = next.word(); box.innerHTML = pic(w[0], 'pic') + tri(w.slice(1)); };
+      word(); acts(['skip', () => { sound('page'); word(); }], ['got', () => { n++; point(team, 1); sound('right'); word(); }, 'big']);
+      every(100, () => {
+        const left = Math.max(0, end - performance.now()); bar.style.transform = `scaleX(${left / LONG})`; secs.textContent = Math.ceil(left / 1000); if (left) return;
+        quiet(); sound('done'); show(`<div class="fill">${tri(SAY.time)}<div class="badge t${team}">${line(SAY.team[team])}</div><div class="big-time">+${n}</div></div>`);
+        team = 1 - team; acts();
+        later(1200, () => acts(['next2', ready, 'big']));   // so that a late tap on "Got it" doesn't skip the result
+      });
+    };
+    ready();
+  },
+  riddles() {
+    const go = () => {
+      const [k, p, ...t] = next.riddle(), n = [...new Intl.Segmenter('en', { granularity: 'grapheme' }).segment(p)].length;
+      show(`<div class="fill"><div class="kind">${line(KIND[k])}</div>${pic(p, 'rid')}<div class="slot"></div></div>`); document.querySelector('.rid').style.setProperty('--n', n * 1.32);
+      acts(['skip', go], ['show', () => { document.querySelector('.slot').innerHTML = tri(t, 'small'); sound('flame'); acts(['next', go, 'big']); }, 'big']);
+    };
+    go();
+  },
+  hiding() {
+    const COL = ['#D9381E', '#0B7A70', '#2F7FD0', '#FFC93C'];
+    const go = () => {
+      quiet(); const w = next.thing(); show(`<div class="hide">${pic(w[0])}<div class="sq">${Array.from({ length: 24 }, (_, i) => `<i style="background:${COL[(i + Math.floor(i / 6) * 2) % 4]}"></i>`).join('')}</div></div>`);
+      const left = shuffle([...document.querySelectorAll('.sq i')]);
+      const run = () => { every(1700, () => { left.pop()?.classList.add('o'); if (!left.length) quiet(); else sound('tap', .7); }); acts(['show', end], ['stop', () => { quiet(); acts(['show', end], ['go', run, 'big']); }, 'big']); };
+      const end = () => { quiet(); left.splice(0).forEach(x => x.classList.add('o')); $('stage').classList.add('ans'); $('stage').insertAdjacentHTML('beforeend', `<div class="cap">${tri(w.slice(1), 'small')}</div>`); sound('flame'); acts(['next', go, 'big']); };
+      later(500, () => left.pop().classList.add('o')); run();
+    };
+    go();
+  },
+  missing() {
+    let round = 0;
+    const draw = list => { const k = innerWidth > innerHeight ? Math.ceil(list.length / (list.length > 10 ? 3 : 2)) : 3; return `<div class="grid" style="--k:${k};--r:${Math.ceil(list.length / k) + .7}">${list.map(w => pic(w[0])).join('')}</div>`; };
+    const go = () => {
+      quiet(); const size = [6, 8, 10, 12][Math.min(3, Math.floor(round / 2))], list = shuffle(THINGS).slice(0, size), LONG = 6000 + size * 500, end = performance.now() + LONG; round++;
+      show(`<div class="clock"><i></i></div><div class="fill"><div class="kind">${line(SAY.look)}</div>${draw(list)}</div>`); acts();
+      every(100, () => {
+        const left = Math.max(0, end - performance.now()); document.querySelector('.clock i').style.transform = `scaleX(${left / LONG})`; if (left) return;
+        quiet(); const [gone, ...rest] = list; sound('page'); show(`<div class="fill"><div class="kind">${line(SAY.miss)}</div></div>`);
+        later(1300, () => {
+          show(`<div class="fill"><div class="kind">${line(SAY.miss)}</div>${draw(shuffle(rest))}</div>`);
+          acts(['show', () => { show(`<div class="fill">${pic(gone[0], 'pic')}${tri(gone.slice(1))}</div>`); sound('flame'); acts(['next', go, 'big']); }, 'big']);
+        });
+      });
+    };
+    go();
+  },
+  either() {
+    cards(next.pair, ([a, b]) => {
+      const half = (x, c, arrow) => `<div class="${c}">${pic(x[0])}${tri(x.slice(1))}<div class="ar" aria-hidden="true">${arrow}</div></div>`;
+      return `<div class="halves">${half(a, 'l', '←')}${half(b, 'r', '→')}</div>`;
+    });
+  },
+  /* one screen after another, with a way back */
+  lineup() { cards(next.line, ([e, t, ends]) => `<div class="fill">${pic(e, 'pic')}${tri(t, 'small')}<div class="kind">${line(ends)}</div></div>`); },
+  talk() { cards(next.talk, ([e, ...t]) => `<div class="fill">${pic(e, 'pic')}${tri(t, 'small long')}</div>`); },
+  newyear() {
+    let city = store('tv-city'); if (!CITIES.some(c => c[0] === city)) city = 'dubai'; let test = 0, party = false;
+    const box = document.createElement('div'); box.className = 'set';
+    CITIES.forEach(([id, , t]) => { const b = button(t[{ en: 0, uk: 1, zh: 2 }[lang]], () => { city = id; test = 0; store('tv-city', id); mark(); start(); }); b.dataset.c = id; box.append(b); });
+    const mark = () => box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === city));
+    side(false, box); mark();
+    const moment = () => {   // the New Year of that city that comes next; for an hour after midnight, the one that has just come
+      const [, h] = CITIES.find(c => c[0] === city), y = new Date(Date.now() + h * 36e5).getUTCFullYear(), just = Date.UTC(y, 0, 1) - h * 36e5;
+      return Date.now() - just < 36e5 ? just : Date.UTC(y + 1, 0, 1) - h * 36e5;
+    };
+    const start = () => {
+      quiet(); party = false; acts(['tryit', () => { test = Date.now() + 10400; start(); }]);
+      const at = test || moment(), t = CITIES.find(c => c[0] === city)[2]; let old = null;
+      const tick = () => {
+        const s = Math.ceil((at - Date.now()) / 1000); if (s === old) return; old = s;
+        if (s <= 0) { if (!party) { party = true; sound('done', s > -3 ? 1 : 0); cheer(); } return; }
+        const p = n => String(n).padStart(2, '0'), h = Math.floor(s / 3600);
+        if (s <= 10) { show(`<div class="big-time last">${s}</div>`); sound('tap', 1.5); return; }
+        show(`<div class="fill">${tri(SAY.ny.map((x, i) => x.replace('$', t[i])), 'small')}<div class="big-time">${p(h)}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}</div></div>`);
+      };
+      tick(); every(100, tick);
+    };
+    const cheer = () => {
+      const c = ['#FFC93C', '#D9381E', '#8CC4FF', '#FFF9EC', '#25A898'], r = (a, b) => (a + Math.random() * (b - a)).toFixed(2);
+      show(Array.from({ length: 70 }, (_, i) => `<i class="bit" style="left:${i % 2 ? r(0, 13) : r(84, 97)}%;background:${c[i % 5]};--d:${r(4, 8)}s;--w:${r(0, 5)}s;--x:${r(-2, 2)}cqw;--a:${r(200, 900)}deg"></i>`).join('') + `<div class="fill">${pic('🎉', 'pic')}${tri(SAY.happy)}</div>`);
+      if (test) acts(['go', () => { test = 0; start(); }, 'big']); else acts();
+    };
+    start();
+  },
+};
+
+/* the phone must not go dark in the middle of a game */
+let lock = null; const awake = async () => { try { if (open && !document.hidden && (!lock || lock.released)) lock = await navigator.wakeLock.request('screen'); } catch {} };
+document.addEventListener('visibilitychange', awake);
+
+const enter = g => {
+  quiet(); open = g[0]; const [id, e, , name, rule] = g; $('head').hidden = $('menu').hidden = true; $('play').hidden = false; awake();
+  if (!rule) return PLAY[id]();
+  side(!['either', 'lineup', 'talk'].includes(id)); show(`<div class="fill intro"><div class="name">${pic(e)}${tri(name, 'small')}</div><div class="rule"><span lang="en">${rule[0]}</span><span lang="uk">${rule[1]}</span><span lang="zh">${rule[2]}</span></div></div>`);
+  acts(['start', () => { sound('page'); full(); PLAY[id](); }, 'big']);
+};
+const leave = () => { location.hash = ''; };
+const full = () => { if (matchMedia('(pointer:coarse)').matches && !document.fullscreenElement) R.requestFullscreen?.({ navigationUI: 'hide' }).catch(() => {}); };   // Android; an iPhone has it only for videos
+const route = () => {
+  const g = GAMES.find(x => '#' + x[0] === location.hash); if (g) return enter(g);
+  quiet(); open = null; lock?.release?.().catch(() => {}); lock = null; $('play').hidden = true; $('head').hidden = $('menu').hidden = false; $('stage').textContent = ''; $('side').textContent = ''; draw();
+};
+const draw = () => {
+  R.lang = lang; document.title = ui('title'); $('h').textContent = ui('title'); $('lead').textContent = ui('lead'); $('turn').textContent = ui('turn');
+  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.lang === lang));
+  const first = { en: 0, uk: 1, zh: 2 }[lang], L = ['en', 'uk', 'zh'];
+  $('board').innerHTML = GAMES.map(([id, e, c, n]) => `<li><button type="button" class="${c}" data-g="${id}">${pic(e)}<div><b>${n[first]}</b>${n.map((x, i) => (i === first ? '' : `<span lang="${L[i]}">${x}</span>`)).join('')}</div></button></li>`).join('');
+  $('h-tv').textContent = ui('tv'); $('h-more').textContent = ui('more');
+  $('more').innerHTML = MORE.map(([to, e, n, t]) => `<li><a href="${to.replace('$', lang === 'uk' ? 'uk/' : '?l=en')}">${pic(e)}<div><b>${n[first]}</b><span>${t[first]}</span></div></a></li>`).join('');
+  $('sum').innerHTML = SAY.team.map((t, i) => `<span class="t${i}">${t[first]}: <output data-score="${i}">${score[i]}</output></span>`).join('');
+  $('reset').textContent = ui('reset'); $('how').firstElementChild.textContent = ui('how'); $('how').lastElementChild.innerHTML = ui('help').map(x => `<li>${x}</li>`).join(''); $('foot').textContent = ui('foot');
+};
+$('board').onclick = e => { const b = e.target.closest('[data-g]'); if (b) location.hash = b.dataset.g; };
+$('reset').onclick = () => { score = [0, 0]; store('tv-score', score); draw(); };
+document.querySelector('.lang').onclick = e => { const b = e.target.closest('button'); if (!b) return; lang = b.lang; try { localStorage.setItem('site-lang', lang); } catch {} draw(); };
+addEventListener('keydown', e => { if (!open || e.repeat || e.target.closest?.('button') && e.key !== ' ' || ![' ', 'ArrowRight', 'Enter', 'PageDown'].includes(e.key)) return; const b = document.querySelector('.acts .big') || document.querySelector('.acts button'); if (b) { e.preventDefault(); b.click(); } });
+addEventListener('hashchange', () => { scrollTo(0, 0); route(); });
+if (window.Sounds) $('snd').replaceWith(Sounds.button());
+route();
+</script>
 <script src="/next.js" data-page="tv" defer></script><script src="/offline.js" defer></script><script src="/report.js" defer></script>
 </body></html>
