@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="uk" translate="no"><head><meta charset="utf-8"><meta name="google" content="notranslate">
+<title>Бінго знайомств</title><meta name="robots" content="noindex">
+<meta name="description" content="Чотири картки для знайомства, щоб надрукувати: українською, англійською та китайською. · Four people bingo cards to print.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><link rel="canonical" href="https://eku279.github.io/tv/bingo/">
+<link rel="stylesheet" href="/fonts/unbounded.css"><link rel="stylesheet" href="/fonts/rubik.css">
+<style>
+@page{size:A4 landscape;margin:0}*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:#14213D;color:#14213D;font:500 16px/1.3 Rubik,"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+header{color:#FFF9EC;padding:16px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;max-width:297mm;margin:auto}header a{color:#FFC93C}header p{margin:0;flex:1 1 300px}
+button{font:inherit;font-weight:600;border:0;border-radius:11px;background:#D9381E;color:#fff;min-height:48px;padding:6px 22px;cursor:pointer}:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.view{overflow-x:auto;padding:0 12px 20px}.sheet{width:297mm;height:209.5mm;background:#fff;display:grid;grid-template-columns:1fr 1fr;margin:0 auto 14px;overflow:hidden}
+.card{padding:10mm 9mm;display:flex;flex-direction:column;gap:3.4mm}.card:first-child{border-right:1px dashed #8A8F9C}
+h2{margin:0;font:700 10mm/1 Unbounded,sans-serif;letter-spacing:-.04em}h2 span{color:#B92C15}.how{line-height:1.25}.how b{display:block;font-size:4mm}.how span{display:block;font-size:3.7mm;margin-top:.8mm}
+.g{flex:1;display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(3,minmax(0,1fr));gap:2mm}.g div{border:.5mm solid #14213D;border-top:2.4mm solid var(--c);border-radius:2.6mm;padding:2.2mm;display:flex;flex-direction:column;gap:1.1mm;min-width:0}.g b{font-size:4.2mm;line-height:1.15}.g span{font-size:3.7mm;line-height:1.2}.g i{margin-top:auto;height:6.4mm;border-bottom:.5mm solid #14213D}
+@media print{body{background:none}header{display:none}.view{padding:0;overflow:visible}.sheet{margin:0;break-after:page}.sheet:last-child{break-after:auto}}
+</style></head><body>
+<header><a href="/tv/" id="back"></a><p id="say"></p><button type="button" onclick="print()" id="go"></button></header>
+<main class="view" id="view"></main>
+<script>
+/* Four people bingo cards, two on a sheet, in English, Ukrainian and Chinese. To change a square, change its line in S. */
+const S=[['speaks three languages','розмовляє трьома мовами','会说三种语言'],['plays an instrument','грає на музичному інструменті','会演奏一种乐器'],['has been to five countries','побувала в п’яти країнах','去过五个国家'],['was born in winter','народилася взимку','冬天出生'],['has a pet','має домашнього улюбленця','养宠物'],['can cook borshch','вміє варити борщ','会做乌克兰红菜汤'],['likes spicy food','любить гостру їжу','爱吃辣'],['came to Odesa this year','приїхала до Одеси цього року','今年来到敖德萨'],['has never played UNO','ніколи не грала в UNO','从来没玩过 UNO']];
+const SHEETS=[[[0,1,2,3,4,5,6,7,8],[3,4,0,5,8,7,6,2,1]],[[4,8,5,6,2,0,7,1,3],[7,2,1,8,5,0,3,4,6]]],K=['#D9381E','#FFC93C','#0B7A70'];
+document.getElementById('view').innerHTML=SHEETS.map(p=>`<section class="sheet">${p.map(o=>`<div class="card"><h2>People <span>Bingo</span></h2><div class="how"><b lang="en">Find someone who… Write a different name in each square. Three in a row wins!</b><span lang="uk">Знайди людину, яка… У кожну клітинку впиши інше ім’я. Три в ряд перемагає!</span><span lang="zh">找一个这样的人……每格写一个不同的名字，三格连成一线就赢！</span></div><div class="g">${o.map((n,i)=>`<div style="--c:${K[(i+Math.floor(i/3))%3]}"><b lang="en">${S[n][0]}</b><span lang="uk">${S[n][1]}</span><span lang="zh">${S[n][2]}</span><i></i></div>`).join('')}</div></div>`).join('')}</section>`).join('');
+let l;try{l=localStorage.getItem('site-lang')}catch{}const T={uk:['← Меню ігор','Два аркуші A4, по дві картки на кожному. Розріжте їх посередині. Для 20 людей надрукуйте обидва аркуші п’ять разів.','Друкувати','Бінго знайомств'],en:['← Game menu','Two A4 sheets with two cards on each. Cut them down the middle. For 20 people, print both sheets five times.','Print','People Bingo'],zh:['← 游戏菜单','两张A4纸，每张两张卡片，从中间剪开。20个人的话，两张各打印5份。','打印','找人宾果']}[l]||null;
+const t=T||['← Game menu · Меню ігор','Two A4 sheets, two cards on each. · Два аркуші A4, по дві картки на кожному.','Print · Друкувати','People Bingo · Бінго знайомств'];if(T)document.documentElement.lang=l;
+back.textContent=t[0];say.textContent=t[1];go.textContent=t[2];document.title=t[3];
+</script></body></html>

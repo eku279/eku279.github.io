@@ -16,7 +16,7 @@ const deck = (name, list) => () => {
   const i = left.pop(); store('tv-' + name, left); return list[i];
 };
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const next = { word: deck('words', [...THINGS, ...PEOPLE]), thing: deck('things', THINGS), riddle: deck('riddles', RIDDLES), pair: deck('pairs', PAIRS) };
+const next = { word: deck('words', [...THINGS, ...PEOPLE]), thing: deck('things', THINGS), riddle: deck('riddles', RIDDLES), pair: deck('pairs', PAIRS), line: deck('lines', LINEUPS), talk: deck('talks', TALKS) };
 
 let score = store('tv-score'); if (!Array.isArray(score) || score.length !== 2 || !score.every(Number.isInteger)) score = [0, 0];
 let timers = [], open = null;
@@ -36,6 +36,13 @@ const side = (scores, extra) => {
   });
   if (extra) out.push(extra);
   out.push(Object.assign(document.createElement('div'), { className: 'acts' })); $('side').replaceChildren(...out);
+};
+
+const cards = (take, html) => {
+  const seen = []; let at = -1;
+  const draw = () => { show(html(seen[at])); acts(...(at ? [['prev', () => { at--; draw(); }]] : []), ['next', go, 'big']); };
+  const go = () => { if (++at === seen.length) seen.push(take()); sound('page'); draw(); };
+  go();
 };
 
 const PLAY = {
@@ -94,14 +101,14 @@ const PLAY = {
     go();
   },
   either() {
-    const seen = []; let at = -1;
-    const draw = () => {
-      const [a, b] = seen[at], half = (x, c, arrow) => `<div class="${c}">${pic(x[0])}${tri(x.slice(1))}<div class="ar" aria-hidden="true">${arrow}</div></div>`;
-      show(`<div class="halves">${half(a, 'l', '←')}${half(b, 'r', '→')}</div>`); acts(...(at ? [['prev', () => { at--; draw(); }]] : []), ['next', go, 'big']);
-    };
-    const go = () => { if (++at === seen.length) seen.push(next.pair()); sound('page'); draw(); };
-    go();
+    cards(next.pair, ([a, b]) => {
+      const half = (x, c, arrow) => `<div class="${c}">${pic(x[0])}${tri(x.slice(1))}<div class="ar" aria-hidden="true">${arrow}</div></div>`;
+      return `<div class="halves">${half(a, 'l', '←')}${half(b, 'r', '→')}</div>`;
+    });
   },
+  /* one screen after another, with a way back */
+  lineup() { cards(next.line, ([e, t, ends]) => `<div class="fill">${pic(e, 'pic')}${tri(t, 'small')}<div class="kind">${line(ends)}</div></div>`); },
+  talk() { cards(next.talk, ([e, ...t]) => `<div class="fill">${pic(e, 'pic')}${tri(t, 'small long')}</div>`); },
   newyear() {
     let city = store('tv-city'); if (!CITIES.some(c => c[0] === city)) city = 'dubai'; let test = 0, party = false;
     const box = document.createElement('div'); box.className = 'set';
@@ -140,7 +147,7 @@ document.addEventListener('visibilitychange', awake);
 const enter = g => {
   quiet(); open = g[0]; const [id, e, , name, rule] = g; $('head').hidden = $('menu').hidden = true; $('play').hidden = false; awake();
   if (!rule) return PLAY[id]();
-  side(id !== 'either'); show(`<div class="fill intro"><div class="name">${pic(e)}${tri(name, 'small')}</div><div class="rule"><span lang="en">${rule[0]}</span><span lang="uk">${rule[1]}</span><span lang="zh">${rule[2]}</span></div></div>`);
+  side(!['either', 'lineup', 'talk'].includes(id)); show(`<div class="fill intro"><div class="name">${pic(e)}${tri(name, 'small')}</div><div class="rule"><span lang="en">${rule[0]}</span><span lang="uk">${rule[1]}</span><span lang="zh">${rule[2]}</span></div></div>`);
   acts(['start', () => { sound('page'); full(); PLAY[id](); }, 'big']);
 };
 const leave = () => { location.hash = ''; };
@@ -154,6 +161,8 @@ const draw = () => {
   document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.lang === lang));
   const first = { en: 0, uk: 1, zh: 2 }[lang], L = ['en', 'uk', 'zh'];
   $('board').innerHTML = GAMES.map(([id, e, c, n]) => `<li><button type="button" class="${c}" data-g="${id}">${pic(e)}<div><b>${n[first]}</b>${n.map((x, i) => (i === first ? '' : `<span lang="${L[i]}">${x}</span>`)).join('')}</div></button></li>`).join('');
+  $('h-tv').textContent = ui('tv'); $('h-more').textContent = ui('more');
+  $('more').innerHTML = MORE.map(([to, e, n, t]) => `<li><a href="${to.replace('$', lang === 'uk' ? 'uk/' : '?l=en')}">${pic(e)}<div><b>${n[first]}</b><span>${t[first]}</span></div></a></li>`).join('');
   $('sum').innerHTML = SAY.team.map((t, i) => `<span class="t${i}">${t[first]}: <output data-score="${i}">${score[i]}</output></span>`).join('');
   $('reset').textContent = ui('reset'); $('how').firstElementChild.textContent = ui('how'); $('how').lastElementChild.innerHTML = ui('help').map(x => `<li>${x}</li>`).join(''); $('foot').textContent = ui('foot');
 };

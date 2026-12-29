@@ -75,6 +75,30 @@ const PAIRS = [   // [picture, English, Ukrainian, Chinese] on the left and on t
   [['🚶', 'walk', 'іти пішки', '走路'], ['🚌', 'take the bus', 'їхати автобусом', '坐公交车']],
   [['🪟', 'window seat', 'місце біля вікна', '靠窗的座位'], ['🚪', 'aisle seat', 'місце біля проходу', '靠过道的座位']],
 ];
+const LINEUPS = [   // picture, what to line up by, and the two ends of the line
+  ['🎂', ['Your birthday', 'День народження', '生日'], ['January → December', 'січень → грудень', '一月 → 十二月']],
+  ['⏰', ['When you got up today', 'Коли ви сьогодні встали', '今天几点起床'], ['early → late', 'рано → пізно', '早 → 晚']],
+  ['🚶', ['How long it took to get here', 'Скільки часу ви сюди добиралися', '今天来这里花了多长时间'], ['short → long', 'швидко → довго', '短 → 长']],
+  ['👟', ['Your shoe size', 'Розмір взуття', '鞋码'], ['small → big', 'малий → великий', '小 → 大']],
+];
+const TALKS = [   // for groups of four with a cup of tea. No questions about loss, war or money
+  ['🍲', 'What food does your family eat at New Year?', 'Що у вашій родині їдять на Новий рік?', '你们家过新年吃什么？'],
+  ['🔁', 'What does your family do every New Year?', 'Що ваша родина робить щороку на Новий рік?', '你们家每年过年都会做什么？'],
+  ['🌱', 'What new thing do you want to try in the new year?', 'Що нове ви хочете спробувати в новому році?', '新的一年你想尝试什么新事物？'],
+  ['🎧', 'Which song should everyone here listen to?', 'Яку пісню ви порадили б послухати всім?', '你想推荐大家听哪首歌？'],
+  ['🗣️', 'Teach us a beautiful word in your language.', 'Навчіть нас гарного слова своєю мовою.', '教我们一个你们语言里好听的词。'],
+  ['📍', 'What is your favorite place in Odesa?', 'Яке ваше улюблене місце в Одесі?', '你最喜欢敖德萨的哪个地方？'],
+  ['🧑‍🍳', 'What can you cook really well?', 'Яка страва вам вдається найкраще?', '你最拿手的菜是什么？'],
+  ['😄', 'What always makes you laugh?', 'Що завжди вас смішить?', '什么事总能让你笑？'],
+];
+const MORE = [   // the rest of the menu: address, picture, name, one line about it. $ in an address is replaced by the leader's language
+  ['https://create.kahoot.it/details/bca19b97-1463-4bc9-ba3d-c3b1b5455441', '❓', ['New Year Kahoot', 'Новорічний Kahoot', '新年Kahoot'], ['12 questions. The host signs in to Kahoot', '12 запитань. Ведучий входить у свій Kahoot', '12道题，主持人要登录Kahoot']],
+  ['/tv/bingo/', '🖨️', ['People Bingo', 'Бінго знайомств', '找人宾果'], ['Print four cards before the evening', 'Надрукуйте чотири картки заздалегідь', '提前打印四张卡片']],
+  ['/silly/is-it-soup/$', '🥣', ['Is It Soup?', 'Чи це суп?', '这算汤吗？'], ['Argue, then hear the judge. No Chinese', 'Посперечайтеся й послухайте суддю', '一起争论，再听法官怎么说。英文或乌克兰文']],
+  ['/silly/is-this-a-chair/$', '🪑', ['Is This a Chair?', 'Це стілець?', '这是椅子吗？'], ['It starts easy. No Chinese', 'Спочатку легко', '开头很简单。英文或乌克兰文']],
+  ['/silly/apology-simulator/$', '🙇', ['Apology Simulator', 'Симулятор вибачень', '道歉模拟器'], ['Say sorry to a lamp post. No Chinese', 'Вибачтеся перед ліхтарем', '向路灯道歉。英文或乌克兰文']],
+  ['/ukryttia/', '🔦', ['Games for the shelter', 'Ігри в укритті', '掩蔽所里的游戏'], ['Quiet games, no TV or internet. No Chinese', 'Тихі ігри без телевізора та інтернету', '安静的游戏，不用电视和网络。英文或乌克兰文']],
+];
 const CITIES = [   // hours ahead of UTC on 31 December
   ['beijing', 8, ['Beijing', 'Пекін', '北京']], ['dubai', 4, ['Dubai', 'Дубай', '迪拜']], ['odesa', 2, ['Odesa', 'Одеса', '敖德萨']],
 ];
@@ -99,6 +123,14 @@ const GAMES = [   // address, picture, colour, name, rule
     ['Walk to the left or the right side of the room. Then ask someone there why they chose it.',
      'Станьте в лівій або правій частині кімнати. Потім запитайте когось поруч, чому саме цей вибір.',
      '走到房间的左边或右边，然后问问旁边的人为什么这样选。']],
+  ['lineup', '🧍', 'teal', ['Line Up!', 'Станьте в ряд!', '排排队'],
+    ['Make one line in the right order. No talking, only hands! Then check it together.',
+     'Станьте в один ряд у правильному порядку. Без слів, лише жестами! Потім перевірте разом.',
+     '按顺序排成一队。不能说话，只能用手势！排好后一起检查。']],
+  ['talk', '🫖', 'blue', ['Tea Talk', 'Розмова за чаєм', '茶话会'],
+    ['Sit in groups of four with a cup of tea. Everyone answers the question. You may always pass.',
+     'Сядьте по четверо з чаєм. Кожен відповідає на запитання. Можна й пропустити.',
+     '四个人一组，喝着茶聊。每个人都回答问题，不想说也可以跳过。']],
   ['newyear', '🎉', 'sun', ['New Year Countdown', 'Відлік до Нового року', '新年倒计时'], null],
 ];
 const SAY = {   // shown to the whole room
@@ -109,7 +141,7 @@ const SAY = {   // shown to the whole room
   ny: ['New Year in $', 'Новий рік: $', '$新年'],
 };
 const UI = {   // buttons and help, in the language the leader chose
-  en: { title: 'Big Screen Games', lead: 'The TV shows your phone. You tap, and everyone plays.', start: 'Start', got: 'Got it!', skip: 'Skip', next: 'Next', show: 'Show answer', stop: 'Stop', go: 'Go on', menu: 'All games', prev: 'Back',
+  en: { title: 'Big Screen Games', lead: 'The TV shows your phone. You tap, and everyone plays.', start: 'Start', got: 'Got it!', skip: 'Skip', next: 'Next', show: 'Show answer', stop: 'Stop', go: 'Go on', menu: 'All games', tv: 'Play on the TV', more: 'More for the evening', prev: 'Back',
     next2: 'Next team', reset: 'Set scores to 0', tryit: 'Try it (10 seconds)', turn: 'Turn your phone sideways to fill the TV.', plus: 'One point for: ', minus: 'Take one point from: ', how: 'How to connect the TV',
     help: ['<b>Cable:</b> an adapter from your phone to HDMI. An iPhone 14 or older needs a Lightning Digital AV adapter. Most newer iPhones and a Pixel 8 or newer need USB-C to HDMI.',
       '<b>iPhone without a cable:</b> open Control Center, tap Screen Mirroring and choose the TV. The TV needs AirPlay or an Apple TV box, on the same Wi-Fi.',
@@ -117,7 +149,7 @@ const UI = {   // buttons and help, in the language the leader chose
       '<b>If nothing works:</b> connect a laptop to the TV and open <b>eku279.github.io/tv</b> there. The space bar works as the big button.',
       '<b>Before you start:</b> unlock screen rotation, turn the phone sideways and switch on Do Not Disturb, so your messages don’t appear on the TV.'],
     foot: 'Made with AI (Claude). No native speaker has checked the Ukrainian and Chinese yet. The scores stay in your own browser.' },
-  uk: { title: 'Ігри на великому екрані', lead: 'Телевізор показує ваш телефон. Ви натискаєте, а грають усі.', start: 'Почати', got: 'Вгадали!', skip: 'Пропустити', next: 'Далі', show: 'Показати відповідь', stop: 'Стоп', go: 'Продовжити', menu: 'Усі ігри', prev: 'Назад',
+  uk: { title: 'Ігри на великому екрані', lead: 'Телевізор показує ваш телефон. Ви натискаєте, а грають усі.', start: 'Почати', got: 'Вгадали!', skip: 'Пропустити', next: 'Далі', show: 'Показати відповідь', stop: 'Стоп', go: 'Продовжити', menu: 'Усі ігри', tv: 'Ігри на телевізорі', more: 'Ще ідеї на вечір', prev: 'Назад',
     next2: 'Наступна команда', reset: 'Скинути рахунок', tryit: 'Спробувати (10 секунд)', turn: 'Поверніть телефон горизонтально, щоб заповнити екран телевізора.', plus: 'Один бал: ', minus: 'Мінус один бал: ', how: 'Як під’єднати телевізор',
     help: ['<b>Кабель:</b> потрібен перехідник з телефона на HDMI. Для iPhone 14 і старіших це Lightning Digital AV, для більшості новіших iPhone та для Pixel 8 і новіших це USB-C на HDMI.',
       '<b>iPhone без кабелю:</b> відкрийте Центр керування, торкніться «Дублювання екрана» й виберіть телевізор. Телевізор має підтримувати AirPlay або мати приставку Apple TV, а Wi-Fi має бути спільний.',
@@ -125,7 +157,7 @@ const UI = {   // buttons and help, in the language the leader chose
       '<b>Якщо нічого не вийшло:</b> під’єднайте до телевізора ноутбук і відкрийте на ньому <b>eku279.github.io/tv</b>. Пробіл працює як велика кнопка.',
       '<b>Перед початком:</b> вимкніть блокування повороту екрана, поверніть телефон горизонтально й увімкніть режим «Не турбувати», щоб ваші повідомлення не з’явилися на телевізорі.'],
     foot: 'Створено за допомогою ШІ (Claude). Український і китайський текст ще не перевіряв носій мови. Рахунок зберігається лише у вашому браузері.' },
-  zh: { title: '大屏幕游戏', lead: '电视显示你的手机画面。你来点，大家一起玩。', start: '开始', got: '猜对了！', skip: '跳过', next: '下一个', show: '看答案', stop: '停', go: '继续', menu: '所有游戏', prev: '上一个',
+  zh: { title: '大屏幕游戏', lead: '电视显示你的手机画面。你来点，大家一起玩。', start: '开始', got: '猜对了！', skip: '跳过', next: '下一个', show: '看答案', stop: '停', go: '继续', menu: '所有游戏', tv: '在电视上玩', more: '今晚还可以玩', prev: '上一个',
     next2: '换另一队', reset: '分数清零', tryit: '试一试（10秒）', turn: '把手机横过来，画面就能占满电视。', plus: '加一分：', minus: '减一分：', how: '怎么连接电视',
     help: ['<b>用线连接：</b>需要手机转HDMI的转接头。iPhone 14及更早的机型用Lightning数字影音转换器，之后的大多数iPhone和Pixel 8及以后的机型用USB-C转HDMI。',
       '<b>iPhone无线连接：</b>打开控制中心，点“屏幕镜像”，选择电视。电视要支持AirPlay或接有Apple TV，并且连同一个Wi-Fi。',
