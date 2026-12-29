@@ -205,7 +205,7 @@ const W=[
 $('w').innerHTML=W.map(([u,l,m,d])=>`<li><div><b lang="uk">${u}</b><i>${l}</i></div><div><h3>${t(m)}</h3><p>${t(d)}</p></div></li>`).join('');
 const D=Array(48).fill('');for(let i=16;i<23;i++)D[i]='x';for(let i=35;i<42;i++)D[i]='x';D[42]=D[43]='m';
 $('d').innerHTML=Array.from({length:24},(_,h)=>`<i><u class="${D[h*2]}"></u><u class="${D[h*2+1]}"></u></i>`).join('');
-$('leg').innerHTML=[['','','Світло є',['有电','Power on']],['x','x','Світла немає',['停电','Power off']],['x','','Світла не буде перші 30 хв.',['前30分钟停电','Off for the first 30 minutes']],['','x','Світла не буде другі 30 хв.',['后30分钟停电','Off for the last 30 minutes']],['m','m','Можливе відключення',['可能停电，先当会停来准备','Possibly off, so plan as if it will be']]].map(([a,b,u,m])=>`<li class="day" style="margin:0;gap:12px;grid-template-columns:40px 1fr"><span class="sq"><u class="${a}"></u><u class="${b}"></u></span><span><b lang="uk">${u}</b>${t(m)}</span></li>`).join('');
+$('leg').innerHTML=[['','','Світло є',['有电','Power on']],['x','x','Світла немає',['停电','Power off']],['x','','Світла не буде перші 30 хв.',['前30分钟停电','Off for the first 30 minutes']],['','x','Світла не буде другі 30 хв.',['后30分钟停电','Off for the last 30 minutes']],['m','m','Можливе відключення',['可能停电，请提前做好准备','Possibly off, so plan as if it will be']]].map(([a,b,u,m])=>`<li class="day" style="margin:0;gap:12px;grid-template-columns:40px 1fr"><span class="sq"><u class="${a}"></u><u class="${b}"></u></span><span><b lang="uk">${u}</b>${t(m)}</span></li>`).join('');
 const ST=[
 [['停电前','Before a cut'],1,[
 ['手机、充电宝、电脑、手电筒充满电','Charge your phone, power bank, laptop and torch'],
