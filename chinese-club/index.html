@@ -29,8 +29,7 @@ main{padding-block:34px 44px;display:grid;gap:18px}
 form{display:grid;gap:22px}label{display:grid;gap:4px;font-weight:600}small{font-size:16px;font-weight:500;color:var(--soft)}
 input:not([type=checkbox]),textarea{width:100%;min-height:54px;padding:13px 16px;margin-top:4px;border:2px solid var(--ink);border-radius:14px;background:#fff;font-size:18px;font-weight:500}textarea{min-height:92px;resize:vertical}
 fieldset{border:0;padding:0}legend{padding:0;font-weight:600}legend small{display:block}
-.days{display:grid;gap:8px;margin-top:10px}.days label{display:flex;align-items:center;gap:14px;min-height:54px;padding:8px 16px;border:2px solid var(--line);border-radius:14px;cursor:pointer}.days label:has(:checked){border-color:var(--green);background:#e7f1ed}.days span{flex:1}.days small{color:var(--ink)}
-input[type=checkbox]{width:24px;height:24px;margin:0;accent-color:var(--green);flex:none}
+.days{display:grid;gap:14px;margin-top:12px}.day b{display:block;margin-bottom:6px}.day div{display:grid;grid-template-columns:repeat(4,minmax(max-content,1fr));gap:8px}.day label{position:relative;padding:0 5px;display:grid;place-items:center;min-height:52px;border:2px solid var(--line);border-radius:14px;white-space:nowrap;font-size:clamp(16px,4.6vw,18px)}.day label input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.day label:has(:checked){border-color:var(--green);background:var(--green);color:#fff}.day label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
 [aria-invalid=true]{border-color:var(--red)!important}.err{color:var(--red);font-weight:600;font-size:16px}.err:empty{display:none}
 .trap{position:absolute;left:-9999px}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;padding:12px 24px;border:2px solid var(--green);border-radius:999px;background:var(--green);color:#fff;font-weight:700;font-size:19px;text-align:center;text-decoration:none}
@@ -51,13 +50,14 @@ footer{border-top:1px solid var(--line);padding-block:24px 44px;font-size:16px;c
 {
 const R = document.documentElement, $ = s => document.querySelector(s), K = window.chineseClub;
 /* WHEN THE DAY AND TIME ARE SET: put them in "time" (both languages), take out "place", take the days out of draw() and DAYS, and change "see" and the flyer. */
-const DAYS = [['Monday', 'Понеділок', '17:00', '5 pm'], ['Tuesday', 'Вівторок', '17:00', '5 pm'], ['Wednesday', 'Середа', '17:30', '5:30 pm'], ['Friday', 'П’ятниця', '16:00', '4 pm'], ['Saturday', 'Субота', '15:00', '3 pm']];
+const DAYS = [['Monday', 'Понеділок', '11:00', '13:00', '15:00', '17:00'], ['Tuesday', 'Вівторок', '11:00', '13:00', '15:00', '17:00'], ['Wednesday', 'Середа', '11:00', '13:00', '17:30'], ['Thursday', 'Четвер', '13:00', '15:00', '17:00'], ['Friday', 'П’ятниця', '11:00', '15:00', '17:00'], ['Saturday', 'Субота', '15:00']];   // start times that fit Edison's calendar; the sheet's tab "Best time" has one row for each, so change both together
+const h12 = h => { const [a, m] = h.split(':'); return `${a % 12 || 12}${m === '00' ? '' : ':' + m} ${a < 12 ? 'am' : 'pm'}`; };
 const T = {
   uk: {
     home: 'Усі сторінки', title: 'Китайський клуб: реєстрація', h1: 'Китайський клуб', first: 'Твоє перше слово китайською: <i lang="zh-Latn">nǐ hǎo</i>, «привіт»', lead: 'Вчимо китайську з нуля: говоримо, пишемо ієрогліфи, граємо в Kahoot і дивимося короткі історії з Біблії.',
     time: 'День і час оберемо разом', place: 'Познач нижче, коли тобі зручно.', where: 'Зустрічатимемося в церкві, вул. Гоголя, 6, Одеса',
-    h: 'Зареєструйся', free: 'Участь безкоштовна. Раді всім, незалежно від віри. Викладає досвідчена вчителька з Китаю.', name: 'Як тебе звати?', contact: 'Як із тобою зв’язатися?', contactSub: 'Telegram, Instagram або номер телефону', when: 'Коли тобі зручно?', whenSub: 'Обери все, що підходить. Зустріч триватиме приблизно півтори години.', from: (h) => `після ${h}`, msg: 'Хочеш щось запитати чи додати?', msgSub: 'Необов’язково. Можеш написати й інший зручний час.', go: 'Зареєструватися', wait: 'Надсилаю…',
-    needName: 'Напиши своє ім’я.', needContact: 'Напиши Telegram, Instagram або номер телефону.', needTimes: 'Обери хоча б один день або напиши свій час у полі нижче.', bad: 'Не надіслалося. Перевір інтернет і спробуй ще раз або напиши в Instagram: ',
+    h: 'Зареєструйся', free: 'Участь безкоштовна. Раді всім, незалежно від віри. Викладає досвідчена вчителька з Китаю.', name: 'Як тебе звати?', contact: 'Як із тобою зв’язатися?', contactSub: 'Telegram, Instagram або номер телефону', when: 'Коли тобі зручно?', whenSub: 'Обери всі години початку, які тобі підходять. Зустріч триватиме приблизно півтори години.', msg: 'Хочеш щось запитати чи додати?', msgSub: 'Необов’язково. Можеш написати й інший зручний час.', go: 'Зареєструватися', wait: 'Надсилаю…',
+    needName: 'Напиши своє ім’я.', needContact: 'Напиши Telegram, Instagram або номер телефону.', needTimes: 'Обери хоча б один час або напиши свій у полі нижче.', bad: 'Не надіслалося. Перевір інтернет і спробуй ще раз або напиши в Instagram: ',
     has: x => `Разом із реєстрацією ми отримаємо твій результат перевірки рівня: ${x}.`,
     data: 'Твою відповідь і результат перевірки рівня побачать лише ведучі клубу: Едісон і вчителька китайської. Едісон напише тобі, коли оберемо день і час. Дані зберігаються в закритій таблиці Google. Щоб їх видалити, напиши Едісону в Instagram: ',
     done: 'Готово, тебе записано!', see: 'Щойно оберемо день і час, Едісон тобі напише. Зустрінемося в церкві на вул. Гоголя, 6.',
@@ -68,8 +68,8 @@ const T = {
   en: {
     home: 'All pages', title: 'Chinese Club: registration', h1: 'Chinese Club', first: 'Your first word in Chinese: <i lang="zh-Latn">nǐ hǎo</i>, “hello”', lead: 'Learn Chinese from zero: we speak, write characters, play Kahoot, and watch short stories from the Bible.',
     time: 'We’ll choose the day and time together', place: 'Mark what suits you below.', where: 'We’ll meet at the church at 6 Hoholia Street (вул. Гоголя, 6), Odesa',
-    h: 'Sign up', free: 'It’s free, and everyone is welcome, whatever you believe. Your teacher is from China and has a lot of experience.', name: 'What’s your name?', contact: 'How can we reach you?', contactSub: 'Telegram, Instagram, or phone number', when: 'When are you free?', whenSub: 'Choose everything that suits you. A meeting will take about an hour and a half.', from: (h, e) => `after ${e}`, msg: 'Is there anything you’d like to ask or add?', msgSub: 'Optional. You can also suggest another time.', go: 'Sign up', wait: 'Sending…',
-    needName: 'Please write your name.', needContact: 'Please write your Telegram, Instagram, or phone number.', needTimes: 'Please choose at least one day, or write your own time in the box below.', bad: 'It didn’t send. Check your internet and try again, or write on Instagram: ',
+    h: 'Sign up', free: 'It’s free, and everyone is welcome, whatever you believe. Your teacher is from China and has a lot of experience.', name: 'What’s your name?', contact: 'How can we reach you?', contactSub: 'Telegram, Instagram, or phone number', when: 'When are you free?', whenSub: 'Choose every start time that suits you. A meeting will take about an hour and a half.', msg: 'Is there anything you’d like to ask or add?', msgSub: 'Optional. You can also suggest another time.', go: 'Sign up', wait: 'Sending…',
+    needName: 'Please write your name.', needContact: 'Please write your Telegram, Instagram, or phone number.', needTimes: 'Please choose at least one time, or write your own in the box below.', bad: 'It didn’t send. Check your internet and try again, or write on Instagram: ',
     has: x => `Your level check result goes with your registration: ${x}.`,
     data: 'Only the club’s leaders, Edison and the Chinese teacher, will see your answer and your level check result. Edison will write to you once the day and time are chosen. Everything is kept in a private Google Sheet. To have yours deleted, write to Edison on Instagram: ',
     done: 'Done. You’re on the list!', see: 'Once we choose the day and time, Edison will write to you. We’ll meet at the church at 6 Hoholia Street.',
@@ -100,7 +100,7 @@ function draw() {
     <form id="form" novalidate>
       <div><label>${t.name}<input name="name" autocomplete="name" maxlength="80" aria-describedby="e-name"></label><p class="err" id="e-name"></p></div>
       <div><label>${t.contact}<small>${t.contactSub}</small><input name="contact" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120" aria-describedby="e-contact"></label><p class="err" id="e-contact"></p></div>
-      <fieldset aria-describedby="e-times"><legend>${t.when}<small>${t.whenSub}</small></legend><div class="days">${DAYS.map(([en, uk, h, e]) => `<label><input type="checkbox" value="${en}"${days.has(en) ? ' checked' : ''}><span>${l === 'uk' ? uk : en}</span><small>${t.from(h, e)}</small></label>`).join('')}</div><p class="err" id="e-times"></p></fieldset>
+      <fieldset aria-describedby="e-times"><legend>${t.when}<small>${t.whenSub}</small></legend><div class="days">${DAYS.map(([en, uk, ...hs]) => `<div class="day" role="group" aria-label="${l === 'uk' ? uk : en}"><b aria-hidden="true">${l === 'uk' ? uk : en}</b><div>${hs.map(h => `<label><input type="checkbox" value="${en} ${h}"${days.has(en + ' ' + h) ? ' checked' : ''}>${l === 'uk' ? h : h12(h)}</label>`).join('')}</div></div>`).join('')}</div><p class="err" id="e-times"></p></fieldset>
       <label>${t.msg}<small>${t.msgSub}</small><textarea name="message" maxlength="800"></textarea></label>
       <div class="trap" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
       <button class="btn" id="go">${t.go}</button><p class="err" id="bad" role="alert"></p>
@@ -115,7 +115,7 @@ function draw() {
     miss.forEach(([k, x]) => { $('#e-' + k).textContent = x; f[k].setAttribute('aria-invalid', 'true'); });
     const noDay = !days.size && !form.message.trim(); if (noDay) $('#e-times').textContent = t.needTimes;
     if (miss.length || noDay) return (miss.length ? f[miss[0][0]] : boxes[0]).focus();
-    const go = $('#go'), code = K.code(), times = DAYS.filter(d => days.has(d[0])).map(d => `${d[0]} after ${d[2]}`).join(', ') || 'none of the days, see the message';
+    const go = $('#go'), code = K.code(), times = DAYS.flatMap(([d, , ...hs]) => hs.map(h => `${d} ${h}`)).filter(x => days.has(x)).join(', ') || 'none of these times, see the message';
     const done = () => { K.reg.set({ id: code, name: form.name.trim(), level: had?.short || '' }); K.level.set(null); for (const k in form) form[k] = ''; days.clear(); draw(); $('main h2').focus({ preventScroll: true }); $('.when').scrollIntoView(); };
     if (f.website.value) return done();   // only a robot fills in the field nobody sees
     go.disabled = true; go.textContent = t.wait; $('#bad').textContent = '';
