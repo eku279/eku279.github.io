@@ -45,7 +45,10 @@ footer{border-top:1px solid #34436A;margin-top:26px;padding-top:16px;font-size:1
 .stage{container-type:size;position:relative;overflow:hidden;display:grid;place-items:center;text-align:center}
 .side{background:var(--deep);padding:8px max(8px,env(safe-area-inset-right)) 8px 8px;display:flex;flex-direction:column;gap:7px;overflow:auto}
 .side button{border:0;border-radius:11px;min-height:44px;padding:4px 8px;font-weight:600;line-height:1.15;font-size:clamp(16px,1.6vw,24px)}
-.side .bar{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:7px}.side .note{background:none;border:2px solid #6E7C9E;padding:0;font-size:22px;position:relative}.side .note[aria-pressed=false]{color:#8D99B8}.side .note[aria-pressed=false]::after{content:"";position:absolute;left:9px;right:9px;top:50%;height:3px;margin-top:-1px;border-radius:2px;background:currentColor;transform:rotate(-45deg)}
+.side .bar{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:7px}.side .note{background:none;border:2px solid #6E7C9E;padding:0;font-size:22px;position:relative}.side .note{display:grid;place-items:center;align-content:center;gap:3px;line-height:1}.side .note i{display:flex;align-items:flex-end;gap:2px;height:10px}.side .note i b{width:5px;border-radius:1px;background:#4A5A85}.side .note i b:nth-child(1){height:4px}.side .note i b:nth-child(2){height:7px}.side .note i b:nth-child(3){height:10px}.side .note[data-v="1"] b:nth-child(-n+1),.side .note[data-v="2"] b:nth-child(-n+2),.side .note[data-v="3"] b{background:var(--sun)}
+.vol{display:inline-flex;align-items:center;gap:3px;border:2px solid #6E7C9E;border-radius:999px;padding:0 4px 0 16px;font-weight:600}.vol span{margin-right:7px}.vol button{border:0;background:none;border-radius:999px;min-height:40px;min-width:44px;padding:4px 11px}.vol [aria-pressed=true]{background:var(--paper);color:var(--navy)}
+.side .len{display:grid;grid-template-columns:repeat(3,1fr);gap:4px 5px}.side .len span{grid-column:1/-1;font-size:clamp(14px,1.3vw,19px);color:var(--mut);text-align:center;line-height:1.2}.side .len button{background:#24325A;padding:0}.side .len [aria-pressed=true]{background:var(--paper);color:var(--navy)}
+.side .note[aria-pressed=false]{color:#8D99B8}.side .note[aria-pressed=false]::after{content:"";position:absolute;left:9px;right:9px;top:50%;height:3px;margin-top:-1px;border-radius:2px;background:currentColor;transform:rotate(-45deg)}
 button.sfx{display:inline-flex;align-items:center;gap:10px;font-weight:600;border:2px solid #6E7C9E;background:none;border-radius:999px;min-height:44px;padding:6px 16px}.sfx i{flex:none;width:44px;height:24px;border:2px solid currentColor;border-radius:999px;background:radial-gradient(circle at 10px 50%,currentColor 7px,transparent 7.6px)}.sfx[aria-checked=true] i{background:radial-gradient(circle at calc(100% - 10px) 50%,transparent 7px,currentColor 7.6px)}.sfx em{font-style:normal}
 .side .home{background:none;border:2px solid #6E7C9E;font-weight:500}
 .score{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;border-radius:11px;color:var(--navy);align-items:center}.score output{text-align:center;font:700 clamp(21px,2.4vw,36px)/1 var(--head)}.score button{background:none;font-size:25px;padding:0}
@@ -75,14 +78,14 @@ button.sfx{display:inline-flex;align-items:center;gap:10px;font-weight:600;borde
 @media (min-width:1500px){.menu,#offline,.side{zoom:1.45}}
 #turn{display:none}@media (orientation:portrait){#turn{display:block;color:var(--sun)!important}.intro .rule{font-size:min(4cqh,4.7cqw)}.intro .name{flex-direction:column;text-align:center;gap:1cqh}
 .board,.more{grid-template-columns:repeat(2,minmax(0,1fr))!important}.more a{grid-template-columns:minmax(0,1fr);align-content:start}.board button{grid-template-columns:minmax(0,1fr);align-content:start}
-.play{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}.side{padding:10px;display:grid;grid-template-columns:1fr 1fr;overflow:visible}.side .bar{grid-column:1/-1}.acts,.side .set{grid-column:1/-1}.acts .big{flex:none;min-height:66px}.side .set{flex-direction:row}.side .set button{flex:1}
+.play{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}.side{padding:10px;display:grid;grid-template-columns:1fr 1fr;overflow:visible}.side .bar,.side .len{grid-column:1/-1}.acts,.side .set{grid-column:1/-1}.acts .big{flex:none;min-height:66px}.side .set{flex-direction:row}.side .set button{flex:1}
 .tri b{font-size:min(9cqh,9.4cqw)}.tri span{font-size:min(6.6cqh,7.4cqw)}.rule{font-size:min(4cqh,5cqw)}.small.tri b{font-size:min(6cqh,8cqw)}.small.tri span{font-size:min(5cqh,6.4cqw)}.badge,.kind{font-size:min(4.4cqh,5.6cqw)}.hide{height:min(92cqh,94cqw)}.grid{gap:3cqh 5cqw}}
-@media (max-height:360px) and (orientation:landscape){.side{padding-block:6px;gap:5px}.acts{gap:5px}.side button{min-height:42px}.board button{min-height:92px}}
+@media (max-height:360px) and (orientation:landscape){.side{padding-block:6px;gap:5px}.acts{gap:5px}.side button{min-height:42px}.board button{min-height:92px}.side .len{row-gap:2px}.side .len button{min-height:38px}.side .len+.acts .big{flex-basis:42px}}
 @media (prefers-reduced-motion:reduce){.sq i{transition:none}.bit{display:none}}
 </style></head><body>
 <header class="menu" id="head"><div class="top"><div><h1 id="h"></h1><p id="lead"></p><p id="turn"></p></div><div class="lang" role="group" aria-label="Мова / Language / 语言"><button type="button" lang="en">English</button><button type="button" lang="uk">Українська</button><button type="button" lang="zh">中文</button></div></div></header>
 <main class="menu" id="menu" style="padding-top:0"><h2 id="h-tv"></h2><ul class="board" id="board"></ul>
-<div class="row"><div class="sum" id="sum"></div><button type="button" id="reset"></button><button type="button" class="sfx" role="switch" data-k="m"><span></span><i></i><em></em></button><button type="button" class="sfx" role="switch" data-k="s"><span></span><i></i><em></em></button></div>
+<div class="row"><div class="sum" id="sum"></div><button type="button" id="reset"></button><div class="vol" role="group" id="vol"><span></span><button type="button"></button><button type="button"></button><button type="button"></button><button type="button"></button></div><button type="button" class="sfx" role="switch" data-k="s"><span></span><i></i><em></em></button></div>
 <h2 id="h-more"></h2><ul class="board more" id="more"></ul>
 <details id="how"><summary></summary><ul></ul></details>
 <footer><p id="foot"></p></footer></main>
@@ -141,6 +144,12 @@ const RIDDLES = [   // kind, pictures, English, Ukrainian, Chinese. God is never
   ['l', '🎄🕛🎉📅', 'New Year’s Eve', 'Новорічна ніч', '跨年夜'],
   ['b', '🛣️🤕🚶🚶🩹🏨', 'The good Samaritan', 'Добрий самарянин', '好撒玛利亚人'],
   ['l', '☀️🌊🏖️🍉', 'A day at the beach', 'День на пляжі', '海滩上的一天'],
+  ['l', '🧧🏮🥟👵👨👩👧🐉', 'Chinese New Year', 'Китайський Новий рік', '春节'],
+  ['t', '🐦🪨🪨🪨🏺💧', 'The crow and the pitcher', 'Ворона і глечик', '乌鸦喝水'],
+  ['l', '📚☕😴📝😰', 'Exam week', 'Сесія', '考试周'],
+  ['t', '🦊👀🍇😒', 'The fox and the grapes', 'Лисиця і виноград', '狐狸和葡萄'],
+  ['l', '🌕🏮🥮👵👨👩👧', 'The Mid-Autumn Festival', 'Свято середини осені', '中秋节'],
+  ['l', '🔥🍲🥬🥩🥢', 'Hot pot', 'Китайський хот-пот', '火锅'],
   ['b', '🌳👨👩🐍', 'Adam and Eve in the garden', 'Адам і Єва в саду', '伊甸园里的亚当和夏娃'],
 ];
 const PAIRS = [   // [picture, English, Ukrainian, Chinese] on the left and on the right
@@ -164,6 +173,8 @@ const PAIRS = [   // [picture, English, Ukrainian, Chinese] on the left and on t
   [['🗣️', 'speak every language', 'говорити всіма мовами', '会说所有语言'], ['🎼', 'play every instrument', 'грати на всіх інструментах', '会演奏所有乐器']],
   [['⏪', 'visit the past', 'побувати в минулому', '回到过去'], ['⏩', 'visit the future', 'побувати в майбутньому', '去看未来']],
   [['📵', 'a week without a phone', 'тиждень без телефона', '一周不用手机'], ['🍬', 'a month without sweets', 'місяць без солодкого', '一个月不吃甜食']],
+  [['🥢', 'chopsticks', 'палички', '筷子'], ['🍴', 'knife and fork', 'ніж і виделка', '刀叉']],
+  [['🧋', 'bubble tea', 'бабл-ті', '珍珠奶茶'], ['🍫', 'hot chocolate', 'гарячий шоколад', '热巧克力']],
   [['🚶', 'walk', 'іти пішки', '走路'], ['🚌', 'take the bus', 'їхати автобусом', '坐公交车']],
   [['🪟', 'window seat', 'місце біля вікна', '靠窗的座位'], ['🚪', 'aisle seat', 'місце біля проходу', '靠过道的座位']],
 ];
@@ -230,33 +241,33 @@ const SAY = {   // shown to the whole room
   turn: ['Your turn!', 'Ваша черга!', '轮到你们了！'],
   time: ['Time!', 'Час!', '时间到！'], look: ['Look!', 'Дивіться!', '看！'], miss: ['What’s missing?', 'Чого бракує?', '少了什么？'],
   happy: ['Happy New Year!', 'З Новим роком!', '新年快乐！'],
-  ny: ['New Year in $', 'Новий рік: $', '$新年'],
+  ny: ['New Year in $', 'Новий рік: $', '$新年'], here: ['It’s already New Year in $!', '$: Новий рік уже настав!', '$已经进入新年了！'],
 };
 const UI = {   // buttons and help, in the language the leader chose
-  en: { title: 'Big Screen Games', lead: 'The TV shows your phone. You tap, and everyone plays.', start: 'Start', got: 'Got it!', skip: 'Skip', next: 'Next', show: 'Show answer', stop: 'Stop', go: 'Go on', menu: 'All games', tv: 'Play on the TV', more: 'More for the evening', prev: 'Back', m: 'Music', s: 'Sounds', on: 'On', off: 'Off',
+  en: { title: 'Big Screen Games', lead: 'The TV shows your phone. You tap, and everyone plays.', start: 'Start', got: 'Got it!', skip: 'Skip', next: 'Next', show: 'Show answer', stop: 'Stop', go: 'Go on', menu: 'All games', tv: 'Play on the TV', more: 'More for the evening', prev: 'Back', m: 'Music', s: 'Sounds', on: 'On', off: 'Off', loud: ['Off', 'Low', 'Medium', 'High'], secs: 'Seconds per turn',
     next2: 'Next team', reset: 'Set scores to 0', tryit: 'Try it (10 seconds)', turn: 'Turn your phone sideways to fill the TV.', plus: 'One point for: ', minus: 'Take one point from: ', how: 'How to connect the TV',
     help: ['<b>Cable:</b> an adapter from your phone to HDMI. An iPhone 14 or older needs a Lightning Digital AV adapter. Most newer iPhones and a Pixel 8 or newer need USB-C to HDMI.',
       '<b>iPhone without a cable:</b> open Control Center, tap Screen Mirroring and choose the TV. The TV needs AirPlay or an Apple TV box, on the same Wi-Fi.',
       '<b>Android without a cable:</b> look for “Cast” in the quick settings. A Pixel needs a TV with Google TV or Chromecast, on the same Wi-Fi.',
-      '<b>Sound:</b> it comes out of the TV, so turn up the volume on both the phone and the TV. During a game, the ♪ button turns the music off and on.',
+      '<b>Sound:</b> it comes out of the TV, so turn up the volume on both the phone and the TV. During a game, each tap on ♪ makes the music quieter, then off, then loud again.',
       '<b>If nothing works:</b> connect a laptop to the TV and open <b>eku279.github.io/tv</b> there. The space bar works as the big button.',
       '<b>Before you start:</b> unlock screen rotation, turn the phone sideways and switch on Do Not Disturb, so your messages don’t appear on the TV.'],
     foot: 'Made with AI: the games with Claude, the music with Google Gemini. No native speaker has checked the Ukrainian and Chinese yet. The scores stay in your own browser.' },
-  uk: { title: 'Ігри на великому екрані', lead: 'Телевізор показує ваш телефон. Ви натискаєте, а грають усі.', start: 'Почати', got: 'Вгадали!', skip: 'Пропустити', next: 'Далі', show: 'Показати відповідь', stop: 'Стоп', go: 'Продовжити', menu: 'Усі ігри', tv: 'Ігри на телевізорі', more: 'Ще ідеї на вечір', prev: 'Назад', m: 'Музика', s: 'Звуки', on: 'Увімкнено', off: 'Вимкнено',
+  uk: { title: 'Ігри на великому екрані', lead: 'Телевізор показує ваш телефон. Ви натискаєте, а грають усі.', start: 'Почати', got: 'Вгадали!', skip: 'Пропустити', next: 'Далі', show: 'Показати відповідь', stop: 'Стоп', go: 'Продовжити', menu: 'Усі ігри', tv: 'Ігри на телевізорі', more: 'Ще ідеї на вечір', prev: 'Назад', m: 'Музика', s: 'Звуки', on: 'Увімкнено', off: 'Вимкнено', loud: ['Вимк.', 'Тихо', 'Середньо', 'Гучно'], secs: 'Секунд на хід',
     next2: 'Наступна команда', reset: 'Скинути рахунок', tryit: 'Спробувати (10 секунд)', turn: 'Поверніть телефон горизонтально, щоб заповнити екран телевізора.', plus: 'Один бал: ', minus: 'Мінус один бал: ', how: 'Як під’єднати телевізор',
     help: ['<b>Кабель:</b> потрібен перехідник з телефона на HDMI. Для iPhone 14 і старіших це Lightning Digital AV, для більшості новіших iPhone та для Pixel 8 і новіших це USB-C на HDMI.',
       '<b>iPhone без кабелю:</b> відкрийте Центр керування, торкніться «Дублювання екрана» й виберіть телевізор. Телевізор має підтримувати AirPlay або мати приставку Apple TV, а Wi-Fi має бути спільний.',
       '<b>Android без кабелю:</b> знайдіть у швидких налаштуваннях трансляцію екрана. Для Pixel потрібен телевізор із Google TV або Chromecast у тій самій мережі Wi-Fi.',
-      '<b>Звук:</b> він лунає з телевізора, тож додайте гучності і на телефоні, і на телевізорі. Під час гри кнопка ♪ вимикає й вмикає музику.',
+      '<b>Звук:</b> він лунає з телевізора, тож додайте гучності і на телефоні, і на телевізорі. Під час гри кожен дотик до ♪ робить музику тихішою, а потім вимикає її. Торкніться ще раз, і вона знову буде гучною.',
       '<b>Якщо нічого не вийшло:</b> під’єднайте до телевізора ноутбук і відкрийте на ньому <b>eku279.github.io/tv</b>. Пробіл працює як велика кнопка.',
       '<b>Перед початком:</b> вимкніть блокування повороту екрана, поверніть телефон горизонтально й увімкніть режим «Не турбувати», щоб ваші повідомлення не з’явилися на телевізорі.'],
     foot: 'Створено за допомогою ШІ: ігри (Claude), музика (Google Gemini). Український і китайський текст ще не перевіряв носій мови. Рахунок зберігається лише у вашому браузері.' },
-  zh: { title: '大屏幕游戏', lead: '电视显示你的手机画面。你来点，大家一起玩。', start: '开始', got: '猜对了！', skip: '跳过', next: '下一个', show: '看答案', stop: '停', go: '继续', menu: '所有游戏', tv: '在电视上玩', more: '今晚还可以玩', prev: '上一个', m: '音乐', s: '音效', on: '开', off: '关',
+  zh: { title: '大屏幕游戏', lead: '电视显示你的手机画面。你来点，大家一起玩。', start: '开始', got: '猜对了！', skip: '跳过', next: '下一个', show: '看答案', stop: '停', go: '继续', menu: '所有游戏', tv: '在电视上玩', more: '今晚还可以玩', prev: '上一个', m: '音乐', s: '音效', on: '开', off: '关', loud: ['关', '小', '中', '大'], secs: '每轮几秒',
     next2: '换另一队', reset: '分数清零', tryit: '试一试（10秒）', turn: '把手机横过来，画面就能占满电视。', plus: '加一分：', minus: '减一分：', how: '怎么连接电视',
     help: ['<b>用线连接：</b>需要手机转HDMI的转接头。iPhone 14及更早的机型用Lightning数字影音转换器，之后的大多数iPhone和Pixel 8及以后的机型用USB-C转HDMI。',
       '<b>iPhone无线连接：</b>打开控制中心，点“屏幕镜像”，选择电视。电视要支持AirPlay或接有Apple TV，并且连同一个Wi-Fi。',
       '<b>安卓无线连接：</b>在快捷设置里找“投屏”。Pixel需要带Google TV或Chromecast的电视，并且连同一个Wi-Fi。',
-      '<b>声音：</b>声音从电视里出来，所以手机和电视的音量都要调大。玩的时候，点 ♪ 可以关掉或打开音乐。',
+      '<b>声音：</b>声音从电视里出来，所以手机和电视的音量都要调大。玩的时候，每点一下 ♪，音乐就小一点，然后关掉，再点又变大。',
       '<b>都不行的话：</b>把笔记本电脑接到电视上，打开 <b>eku279.github.io/tv</b>。按空格键就等于按大按钮。',
       '<b>开始之前：</b>关闭屏幕方向锁定，把手机横过来，再打开勿扰模式，免得你的消息出现在电视上。'],
     foot: '由人工智能制作：游戏用Claude，音乐用Google Gemini。乌克兰语和中文还没有母语者检查过。分数只保存在你自己的浏览器里。' },
@@ -284,6 +295,7 @@ const FX = { start: .7, card: .55, right: .6, less: .4, show: .65, pop: .7, tick
 const MANY = { right: 3, card: 3 }, DUCK = { show: 1.6, bell: 2.6, right: .5, gone: .6 }, FEEL = { start: 'tap', card: 'tap', right: 'good', less: 'tap', show: 'pick', bell: 'win', new: 'win' };
 const TUNE = { play: ['/tv/audio/play.mp3', .5, .5, 69.66], tea: ['/tv/audio/tea.mp3', .5, .5, 47.9074], puzzle: ['/audio/no-reason.mp3', 1.1] };   // file, loudness, where the loop starts and ends
 const PLAYS = { back: ['play', .9], riddles: ['puzzle', .8], hiding: ['puzzle', .9], missing: ['puzzle', .9], either: ['play', .9], lineup: ['play', 1], talk: ['tea', .6] }, LOW = .45;   // LOW: while somebody reads the rules out
+const STEP = [0, .5, 1, 1.7]; let vol = store('tv-music'); if (![1, 2, 3].includes(vol)) vol = 2;   // how loud the music is: low, medium, high
 const heard = { m: true, s: true }; Object.assign(heard, store('game-sound'));
 let AC = null, tune = null, want = null, still = 0, turnOf = {}; const BUF = {};
 const get = url => (BUF[url] ||= fetch(url).then(r => (r.ok ? r.arrayBuffer() : Promise.reject())).then(b => AC.decodeAudioData(b)).catch(() => { delete BUF[url]; return null; }));
@@ -310,21 +322,24 @@ const music = (name, level = 1) => {
   want = name ? [name, level] : null; if (!AC) return;
   const end = () => { if (!tune) return; const { s, g } = tune, t = AC.currentTime; tune = null; g.gain.cancelScheduledValues(t); g.gain.setTargetAtTime(0, t, .18); s.stop(t + 1.2); };
   if (!name || !heard.m) return end();
-  const [url, loud, a, z] = TUNE[name], v = loud * level;
+  const [url, loud, a, z] = TUNE[name], v = loud * level * STEP[vol];
   if (tune?.name === name) { if (tune.v !== v) { tune.v = v; const t = AC.currentTime; tune.g.gain.cancelScheduledValues(t); tune.g.gain.setTargetAtTime(v, t, .4); } return; }
   end(); Object.values(TUNE).forEach(x => { if (x[0] !== url) delete BUF[x[0]]; });   // an opened tune is big: keep one in memory
   get(url).then(b => {
     if (!b || tune || want?.[0] !== name || !heard.m) return;
-    const s = AC.createBufferSource(), g = AC.createGain(), t = AC.currentTime, lv = loud * want[1]; s.buffer = b; s.loop = true; if (z) { s.loopStart = a; s.loopEnd = z; }
+    const s = AC.createBufferSource(), g = AC.createGain(), t = AC.currentTime, lv = loud * want[1] * STEP[vol]; s.buffer = b; s.loop = true; if (z) { s.loopStart = a; s.loopEnd = z; }
     g.gain.value = 0; g.gain.setTargetAtTime(lv, t, .5); s.connect(g).connect(AC.destination); s.start(t, a || 0); tune = { name, s, g, v: lv };
   });
 };
 const hear = (k, v) => {
   heard[k] = v; store('game-sound', { ...store('game-sound'), [k]: v }); if (v) wake(); music(...want || []); marks(); if (k === 's' && v) sound('right');
 };
+const louder = n => { if (n) { vol = n; store('tv-music', n); } hear('m', n > 0); };   // 0 is off
 const marks = () => {
-  document.querySelectorAll('.sfx').forEach(b => { const k = b.dataset.k; b.children[0].textContent = (k === 'm' ? '♪ ' : '') + ui(k); b.children[2].textContent = ui(heard[k] ? 'on' : 'off'); b.setAttribute('aria-label', ui(k)); b.setAttribute('aria-checked', heard[k]); });
-  document.querySelector('.note')?.setAttribute('aria-pressed', heard.m);
+  const now = heard.m ? vol : 0; $('vol').firstElementChild.textContent = '♪ ' + ui('m'); $('vol').setAttribute('aria-label', ui('m'));
+  $('vol').querySelectorAll('button').forEach((b, i) => { b.textContent = ui('loud')[i]; b.setAttribute('aria-pressed', i === now); });
+  document.querySelectorAll('.sfx').forEach(b => { const k = b.dataset.k; b.children[0].textContent = ui(k); b.children[2].textContent = ui(heard[k] ? 'on' : 'off'); b.setAttribute('aria-label', ui(k)); b.setAttribute('aria-checked', heard[k]); });
+  const o = document.querySelector('.note'); if (o) { o.dataset.v = now; o.setAttribute('aria-pressed', heard.m); o.setAttribute('aria-label', ui('m') + ': ' + ui('loud')[now]); }
 };
 for (const e of ['pointerup', 'touchend', 'click', 'keydown']) addEventListener(e, wake, true);
 document.addEventListener('visibilitychange', () => { if (AC) document.hidden ? AC.suspend().catch(() => {}) : AC.resume().catch(() => {}); });
@@ -349,15 +364,15 @@ const button = (text, f, cls = '') => { const b = document.createElement('button
 let tapped = -1e9; const once = f => () => { const t = performance.now(); if (t - tapped < 350) return; tapped = t; f(); };
 const acts = (...list) => { const box = document.querySelector('.acts'); box.replaceChildren(...list.map(([text, f, cls]) => button(ui(text), once(f), cls))); };
 const side = (scores, extra) => {
-  const bar = document.createElement('div'), note = button('♪', () => hear('m', !heard.m), 'note'), out = [bar]; bar.className = 'bar'; bar.append(button('☰ ' + ui('menu'), leave, 'home'), note);
-  note.setAttribute('aria-label', ui('m')); note.setAttribute('aria-pressed', heard.m);
+  const bar = document.createElement('div'), note = button('♪', () => louder(heard.m ? vol - 1 : 3), 'note'), out = [bar]; bar.className = 'bar'; bar.append(button('☰ ' + ui('menu'), leave, 'home'), note);
+  note.insertAdjacentHTML('beforeend', '<i aria-hidden="true"><b></b><b></b><b></b></i>');
   if (scores) SAY.team.forEach((t, i) => {
     const d = document.createElement('div'), o = document.createElement('output'), name = t[{ en: 0, uk: 1, zh: 2 }[lang]]; d.className = 'score t' + i; o.dataset.score = i; o.textContent = score[i];
     const less = button('−', () => { if (score[i]) sound('less'); point(i, -1); }), more = button('+', () => { point(i, 1); sound('right'); });
     less.setAttribute('aria-label', ui('minus') + name); more.setAttribute('aria-label', ui('plus') + name); d.append(less, o, more); out.push(d);
   });
   if (extra) out.push(extra);
-  out.push(Object.assign(document.createElement('div'), { className: 'acts' })); $('side').replaceChildren(...out);
+  out.push(Object.assign(document.createElement('div'), { className: 'acts' })); $('side').replaceChildren(...out); marks();
 };
 
 const cards = (take, html) => {
@@ -367,13 +382,21 @@ const cards = (take, html) => {
   go();
 };
 
+/* how long a turn lasts in "Back to the Screen": chosen beside the rules, kept for next time */
+const LENGTHS = [60, 90, 120]; let turnLength = store('tv-turn'); if (!LENGTHS.includes(turnLength)) turnLength = 60;
+const lengths = () => {
+  const box = document.createElement('div'), t = document.createElement('span'); box.className = 'len'; box.setAttribute('role', 'group'); box.setAttribute('aria-label', ui('secs')); t.textContent = ui('secs'); box.append(t);
+  LENGTHS.forEach(n => { const b = button(String(n), () => { turnLength = n; store('tv-turn', n); sound('card'); box.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); }); b.setAttribute('aria-pressed', n === turnLength); box.append(b); });
+  return box;
+};
+
 const PLAY = {
   back() {
     let team = 0;
     const ready = () => { quiet(); music('play', .9 * LOW); show(`<div class="fill">${pic('🙈', 'pic')}<div class="badge t${team}">${line(SAY.team[team])}</div>${tri(SAY.turn, 'small')}</div>`); acts(['next2', () => { team = 1 - team; sound('card'); ready(); }], ['start', run, 'big']); };
     const run = () => {
-      const LONG = 60000, end = performance.now() + LONG; let n = 0, was = 60; sound('start'); music('play', .9);
-      show(`<div class="clock"><i></i></div><div class="secs">60</div><div class="fill"></div>`);
+      const LONG = turnLength * 1000, end = performance.now() + LONG; let n = 0, was = turnLength; sound('start'); music('play', .9);
+      show(`<div class="clock"><i></i></div><div class="secs">${turnLength}</div><div class="fill"></div>`);
       const box = document.querySelector('.fill'), bar = document.querySelector('.clock i'), secs = document.querySelector('.secs');
       const word = () => { const w = next.word(); box.innerHTML = pic(w[0], 'pic') + tri(w.slice(1)); };
       word(); acts(['skip', () => { sound('card'); word(); }], ['got', () => { n++; point(team, 1); sound('right'); word(); }, 'big']);
@@ -437,25 +460,25 @@ const PLAY = {
     CITIES.forEach(([id, , t]) => { const b = button(t[{ en: 0, uk: 1, zh: 2 }[lang]], () => { city = id; test = 0; store('tv-city', id); mark(); start(); }); b.dataset.c = id; box.append(b); });
     const mark = () => box.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === city));
     side(false, box); mark();
-    const moment = () => {   // the New Year of that city that comes next; for an hour after midnight, the one that has just come
+    const moment = () => {   // the New Year of that city that comes next; for five hours after midnight, the one that has just come: at 7 PM in Odesa it is already New Year in Beijing
       const [, h] = CITIES.find(c => c[0] === city), y = new Date(Date.now() + h * 36e5).getUTCFullYear(), just = Date.UTC(y, 0, 1) - h * 36e5;
-      return Date.now() - just < 36e5 ? just : Date.UTC(y + 1, 0, 1) - h * 36e5;
+      return Date.now() - just < 18e6 ? just : Date.UTC(y + 1, 0, 1) - h * 36e5;
     };
     const start = () => {
       quiet(); music(); party = false; acts(['tryit', () => { test = Date.now() + 10400; start(); }]);
       const at = test || moment(), t = CITIES.find(c => c[0] === city)[2]; let old = null;
       const tick = () => {
         const s = Math.ceil((at - Date.now()) / 1000); if (s === old) return; old = s;
-        if (s <= 0) { if (!party) { party = true; if (s > -3) { sound('new'); later(1500, () => sound('clap')); } later(3200, () => music('play', 1)); cheer(); } return; }
+        if (s <= 0) { if (!party) { party = true; if (s > -3) { sound('new'); later(1500, () => sound('clap')); } later(3200, () => music('play', 1)); cheer(s < -60 ? SAY.here.map((x, i) => x.replace('$', t[i])) : null); } return; }
         const p = n => String(n).padStart(2, '0'), h = Math.floor(s / 3600);
         if (s <= 10) { show(`<div class="big-time last">${s}</div>`); sound(s > 3 ? 'count' : 'last'); return; }
         show(`<div class="fill">${tri(SAY.ny.map((x, i) => x.replace('$', t[i])), 'small')}<div class="big-time">${p(h)}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}</div></div>`);
       };
       tick(); every(100, tick);
     };
-    const cheer = () => {
+    const cheer = late => {
       const c = ['#FFC93C', '#D9381E', '#8CC4FF', '#FFF9EC', '#25A898'], r = (a, b) => (a + Math.random() * (b - a)).toFixed(2);
-      show(Array.from({ length: 70 }, (_, i) => `<i class="bit" style="left:${i % 2 ? r(0, 13) : r(84, 97)}%;background:${c[i % 5]};--d:${r(4, 8)}s;--w:${r(0, 5)}s;--x:${r(-2, 2)}cqw;--a:${r(200, 900)}deg"></i>`).join('') + `<div class="fill">${pic('🎉', 'pic')}${tri(SAY.happy)}</div>`);
+      show(Array.from({ length: 70 }, (_, i) => `<i class="bit" style="left:${i % 2 ? r(0, 13) : r(84, 97)}%;background:${c[i % 5]};--d:${r(4, 8)}s;--w:${r(0, 5)}s;--x:${r(-2, 2)}cqw;--a:${r(200, 900)}deg"></i>`).join('') + `<div class="fill">${pic('🎉', 'pic')}${tri(SAY.happy)}${late ? `<div class="kind">${line(late)}</div>` : ''}</div>`);
       if (test) acts(['go', () => { test = 0; start(); }, 'big']); else acts();
     };
     start();
@@ -469,7 +492,7 @@ document.addEventListener('visibilitychange', awake);
 const enter = g => {
   quiet(); open = g[0]; const [id, e, , name, rule] = g; $('head').hidden = $('menu').hidden = true; $('play').hidden = false; awake();
   if (!rule) return PLAY[id]();
-  side(!['either', 'lineup', 'talk'].includes(id)); show(`<div class="fill intro"><div class="name">${pic(e)}${tri(name, 'small')}</div><div class="rule"><span lang="en">${rule[0]}</span><span lang="uk">${rule[1]}</span><span lang="zh">${rule[2]}</span></div></div>`);
+  side(!['either', 'lineup', 'talk'].includes(id), id === 'back' ? lengths() : null); show(`<div class="fill intro"><div class="name">${pic(e)}${tri(name, 'small')}</div><div class="rule"><span lang="en">${rule[0]}</span><span lang="uk">${rule[1]}</span><span lang="zh">${rule[2]}</span></div></div>`);
   const [t, v] = PLAYS[id]; music(t, v * LOW); acts(['start', () => { sound('start'); full(); music(t, v); PLAY[id](); }, 'big']);
 };
 const leave = () => { location.hash = ''; };
@@ -493,6 +516,7 @@ $('reset').onclick = () => { score = [0, 0]; store('tv-score', score); draw(); }
 document.querySelector('.lang').onclick = e => { const b = e.target.closest('button'); if (!b) return; lang = b.lang; try { localStorage.setItem('site-lang', lang); } catch {} draw(); };
 addEventListener('keydown', e => { if (!open || e.repeat || e.target.closest?.('button') && e.key !== ' ' || ![' ', 'ArrowRight', 'Enter', 'PageDown'].includes(e.key)) return; const b = document.querySelector('.acts .big') || document.querySelector('.acts button'); if (b) { e.preventDefault(); b.click(); } });
 addEventListener('hashchange', () => { scrollTo(0, 0); route(); });
+$('vol').querySelectorAll('button').forEach((b, i) => { b.onclick = () => louder(i); });
 document.querySelectorAll('.sfx').forEach(b => { b.onclick = () => hear(b.dataset.k, !heard[b.dataset.k]); });
 route();
 </script>
