@@ -97,6 +97,8 @@ After every change GitHub also runs the tests in `.github/workflows/tests.yml`. 
 - `tools/check_meta.py`: the address, the languages and the share picture of every page in the sitemap.
 - `tools/check_links.py --here` and `tools/fonts.py --check`.
 
+**Before anything is pushed:** this repository is public, and a pushed line stays in its history even if it is deleted later. So run `python3 tools/privacy.py <word list> --hook` once in every fresh copy. It checks all commits that aren't on GitHub yet, and then again by itself before every push: private words, keys, private links, folders on a computer, photo locations and the email address of the commit, also inside PDF and Office files. The word list stays outside this repository. If it stops, take the detail out of the commits themselves; never skip it with `--no-verify`. `.github/workflows/privacy.yml` looks a second time after a push, without the private words.
+
 The jobs that write pages by themselves stop without saving if a step fails, so half a refresh is never published.
 
 ## Bible texts and pictures

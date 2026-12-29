@@ -1,0 +1,27 @@
+name: Privacy
+
+# A second look after every change: keys, private links, folders on a computer, photo locations and private email addresses.
+# The real check runs before a change is published: tools/privacy.py. This one doesn't know the private words and never prints what it found.
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 30
+      - run: pip install --quiet pillow
+      - name: Is anything private in the newest changes?
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          N=$(git rev-list --count "$BEFORE..HEAD" 2>/dev/null || echo 1)
+          [ "$N" -gt 0 ] || N=1
+          python3 tools/privacy.py --newest "$N"
