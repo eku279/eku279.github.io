@@ -1,10 +1,11 @@
 """Puts Edison's daily Ukrainian lessons on /shchodnia/.
 
-    python3 tools/shchodnia.py lessons.json      a list of lessons, or one lesson
+    python3 tools/shchodnia.py lessons.json words.txt      a list of lessons, or one lesson; and the words that must not appear
 
 Takes only what the page shows (title, grammar, drill and the meanings of the words in them) and writes shchodnia/lessons/<number>.json
 and shchodnia/lessons/index.json. Everything else in a lesson, such as its theme, stays private: this repository is public.
-Stops without writing anything if a lesson isn't complete or holds something from PRIVATE.
+words.txt has one word, or the beginning of one, on each line. It is never kept in this repository.
+Stops without writing anything if that file is missing or empty, if a lesson isn't complete, or if it holds one of the words or a phone number.
 """
 import json
 import re
@@ -13,15 +14,22 @@ from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "shchodnia" / "lessons"
 WORD = re.compile(r"[\u0400-\u04FF\u0301]+(?:['ʼ’\-][\u0400-\u04FF\u0301]+)*")
-# where he lives and people he really knows don't belong on a public page, and neither do phone numbers
-PRIVATE = re.compile(r"Калеб|Caleb|Суко|Suko|Стефан|Stefan|Новосельськ|Novosel|\+?380\d", re.I)
+PHONE = r"\+?380\d"
+
+
+def private(path):
+    path = Path(path).resolve()
+    assert OUT.parent.parent not in path.parents, "keep the word list outside this repository"
+    words = [w.strip() for w in path.read_text(encoding="utf-8").splitlines() if w.strip()]
+    assert words, "the word list is empty"
+    return re.compile("|".join([*map(re.escape, words), PHONE]), re.I)
 
 
 def key(word):
     return re.sub("[ʼ’]", "'", word.replace("\u0301", "").lower())
 
 
-def public(les):
+def public(les, stop):
     g = les["grammar"]
     new = {"day": les["day"], "date": les["date"], "slot": les.get("slot", "morning"), "title": les["title"],
            "grammar": {k: g[k] for k in ("title", "intro", "table", "tips")}
@@ -37,14 +45,17 @@ def public(les):
     for q in g["drill"]:
         assert q["a"] in q["opts"] and len(set(q["opts"])) == len(q["opts"]) <= 10, f"{where}: {q['q']}"
     assert not (missing := words - gloss.keys()), f"{where}: no meaning for {sorted(missing)}"
-    hit = PRIVATE.search(json.dumps(new, ensure_ascii=False))
+    hit = stop.search(json.dumps(new, ensure_ascii=False))
     assert not hit, f"{where}: private detail: {hit and hit[0]}"
     return new
 
 
 def main():
+    if len(sys.argv) != 3:
+        sys.exit("needs two files: the lessons, and the private word list (Daily Ukrainian log, PRIVATE WORDS)")
+    stop = private(sys.argv[2])
     data = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
-    done = [public(x) for x in (data if isinstance(data, list) else [data])]
+    done = [public(x, stop) for x in (data if isinstance(data, list) else [data])]
     OUT.mkdir(parents=True, exist_ok=True)
     for x in done:
         (OUT / f"{x['day']}.json").write_text(json.dumps(x, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
