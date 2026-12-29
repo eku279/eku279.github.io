@@ -9,7 +9,7 @@
 <meta property="og:type" content="website"><meta property="og:url" content="https://eku279.github.io/tv/"><meta property="og:title" content="Ігри на великому екрані · Big Screen Games · 大屏幕游戏"><meta property="og:description" content="Шість ігор для компанії: телевізор показує ваш телефон."><meta property="og:image" content="https://eku279.github.io/games/share.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23D9381E'/%3E%3Cg fill='%23fff'%3E%3Ccircle cx='10' cy='10' r='3'/%3E%3Ccircle cx='22' cy='10' r='3'/%3E%3Ccircle cx='16' cy='16' r='3'/%3E%3Ccircle cx='10' cy='22' r='3'/%3E%3Ccircle cx='22' cy='22' r='3'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="icon.png">
-<link rel="stylesheet" href="/fonts/unbounded.css"><link rel="stylesheet" href="/fonts/rubik.css">
+<link rel="stylesheet" href="/fonts/unbounded.css"><link rel="stylesheet" href="/fonts/rubik.css"><link rel="stylesheet" href="/fonts/fira-sans-extra-condensed.css">
 <style>
 .more{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 #head{padding-bottom:0}
@@ -72,7 +72,19 @@ button.sfx{display:inline-flex;align-items:center;gap:10px;font-weight:600;borde
 .grid{display:grid;grid-template-columns:repeat(var(--k),auto);gap:2cqh 4.5cqw;font-size:min(calc(64cqh / var(--r)),calc(66cqw / var(--k)))}
 .halves{width:100%;height:100%;display:grid;grid-template-columns:1fr 1fr}.halves>div{container-type:size;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqh;padding:3cqw}
 .halves .l{background:var(--teal)}.halves .r{background:#5B3FA0}.halves .e{font-size:min(30cqh,44cqw)}.halves .tri b{font-size:min(10.5cqh,10.4cqw)}.halves .tri span{font-size:min(8.4cqh,8.8cqw)}.halves .ar{font-size:min(13cqh,16cqw);line-height:1;font-weight:700}
-.big-time{font:700 min(34cqh,15.5cqw)/1 var(--head);font-variant-numeric:tabular-nums;letter-spacing:-.03em}.big-time.last{font-size:min(74cqh,46cqw);color:var(--sun)}
+.big-time{font:700 min(34cqh,15.5cqw)/1 var(--head);font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+/* the countdown: a split-flap board from the Style Library. --n is the number of flaps, --h the height of one */
+.flaps{--h:min(43cqh,calc(88cqw / (var(--n) * .72 + .9)));display:flex;align-items:center;gap:calc(var(--h) * .045);background:#15181C;border:max(2px,.5cqh) solid #3B4148;border-radius:calc(var(--h) * .12);padding:calc(var(--h) * .09) calc(var(--h) * .11)}
+.flap{position:relative;width:calc(var(--h) * .67);height:var(--h);perspective:calc(var(--h) * 4);font:700 calc(var(--h) * .98)/1 "Fira Sans Extra Condensed",Rubik,sans-serif;color:#F4EFE2}
+.flap i{position:absolute;left:0;right:0;height:50%;overflow:hidden;font-style:normal;backface-visibility:hidden}.flap b{position:absolute;left:0;right:0;height:var(--h);line-height:var(--h);font-weight:700;text-align:center}
+.flap .up{top:0;background:#2B2E33;border-radius:calc(var(--h) * .07) calc(var(--h) * .07) 0 0;border-bottom:max(1px,calc(var(--h) * .009)) solid #08090A;transform-origin:50% 100%}.flap .up b{top:0}
+.flap .dn{bottom:0;background:#222429;border-radius:0 0 calc(var(--h) * .07) calc(var(--h) * .07);border-top:max(1px,calc(var(--h) * .009)) solid #08090A;transform-origin:50% 0}.flap .dn b{bottom:0}
+.flap .new{transform:rotateX(90deg)}.flap .old{transform:rotateX(-90deg)}
+.flap.go .old{animation:fold var(--t,.17s) ease-in both}.flap.go .new{animation:land var(--t,.17s) var(--t,.17s) ease-out both}
+@keyframes fold{from{transform:none}to{transform:rotateX(-90deg)}}@keyframes land{from{transform:rotateX(90deg)}to{transform:none}}
+.dots{display:grid;gap:calc(var(--h) * .2)}.dots::before,.dots::after{content:"";width:calc(var(--h) * .09);aspect-ratio:1;border-radius:50%;background:#F4EFE2}
+.flaps.last{--h:min(78cqh,60cqw)}.last .flap{width:calc(var(--h) * .98);color:#F2C14E;--t:.2s}
+.flaps.year{--h:min(40cqh,19cqw)}.flaps.late{--h:min(25cqh,19cqw)}.year .flap{color:#F2C14E;--t:.4s}
 .bit{position:absolute;top:-10%;width:2.2cqw;height:3.4cqw;border-radius:3px;animation:fall var(--d) linear var(--w) both}@keyframes fall{to{transform:translate(var(--x),118cqh) rotate(var(--a))}}
 .side .set{display:flex;flex-direction:column;gap:6px}.side .set button{background:#24325A}.side .set [aria-pressed=true]{background:var(--paper);color:var(--navy)}
 @media (min-width:1500px){.menu,#offline,.side{zoom:1.45}}
@@ -81,7 +93,7 @@ button.sfx{display:inline-flex;align-items:center;gap:10px;font-weight:600;borde
 .play{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}.side{padding:10px;display:grid;grid-template-columns:1fr 1fr;overflow:visible}.side .bar,.side .len{grid-column:1/-1}.acts,.side .set{grid-column:1/-1}.acts .big{flex:none;min-height:66px}.side .set{flex-direction:row}.side .set button{flex:1}
 .tri b{font-size:min(9cqh,9.4cqw)}.tri span{font-size:min(6.6cqh,7.4cqw)}.rule{font-size:min(4cqh,5cqw)}.small.tri b{font-size:min(6cqh,8cqw)}.small.tri span{font-size:min(5cqh,6.4cqw)}.badge,.kind{font-size:min(4.4cqh,5.6cqw)}.hide{height:min(92cqh,94cqw)}.grid{gap:3cqh 5cqw}}
 @media (max-height:360px) and (orientation:landscape){.side{padding-block:6px;gap:5px}.acts{gap:5px}.side button{min-height:42px}.board button{min-height:92px}.side .len{row-gap:2px}.side .len button{min-height:38px}.side .len+.acts .big{flex-basis:42px}}
-@media (prefers-reduced-motion:reduce){.sq i{transition:none}.bit{display:none}}
+@media (prefers-reduced-motion:reduce){.sq i{transition:none}.bit{display:none}.flap.go .old,.flap.go .new{animation-duration:.01s;animation-delay:0s}}
 </style></head><body>
 <header class="menu" id="head"><div class="top"><div><h1 id="h"></h1><p id="lead"></p><p id="turn"></p></div><div class="lang" role="group" aria-label="Мова / Language / 语言"><button type="button" lang="en">English</button><button type="button" lang="uk">Українська</button><button type="button" lang="zh">中文</button></div></div></header>
 <main class="menu" id="menu" style="padding-top:0"><h2 id="h-tv"></h2><ul class="board" id="board"></ul>
@@ -359,6 +371,14 @@ const quiet = () => { timers.forEach(t => { clearInterval(t); clearTimeout(t); }
 const point = (t, n) => { score[t] = Math.max(0, score[t] + n); store('tv-score', score); document.querySelectorAll('[data-score="' + t + '"]').forEach(o => { o.textContent = score[t]; }); };
 
 const show = html => { $('stage').className = 'stage'; $('stage').innerHTML = html; };
+/* a split-flap board: flaps('12:34:56') is its HTML, turn(…) turns only the flaps whose sign has changed */
+const flap = c => `<span class="flap" data-v="${c}"><i class="up"><b>${c}</b></i><i class="dn"><b>${c}</b></i><i class="up old"><b>${c}</b></i><i class="dn new"><b>${c}</b></i></span>`;
+const flaps = (signs, cls = '') => `<div class="flaps ${cls}" aria-hidden="true" style="--n:${signs.filter(c => c !== ':').length}">${signs.map(c => (c === ':' ? '<span class="dots"></span>' : flap(c))).join('')}</div>`;
+const turn = signs => document.querySelectorAll('.flap').forEach((f, i) => {
+  const now = signs.filter(c => c !== ':')[i], was = f.dataset.v; if (now === was) return;
+  const [up, dn, old, fresh] = [...f.children].map(x => x.firstChild); f.dataset.v = now; up.textContent = fresh.textContent = now; dn.textContent = old.textContent = was;
+  f.classList.remove('go'); f.offsetWidth; f.classList.add('go');
+});
 const button = (text, f, cls = '') => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.append(text); b.onclick = f; return b; };
 /* a second tap within a third of a second is a slip of the finger, or somebody waiting for a slow TV: it doesn't count */
 let tapped = -1e9; const once = f => () => { const t = performance.now(); if (t - tapped < 350) return; tapped = t; f(); };
@@ -466,19 +486,21 @@ const PLAY = {
     };
     const start = () => {
       quiet(); music(); party = false; acts(['tryit', () => { test = Date.now() + 10400; start(); }]);
-      const at = test || moment(), t = CITIES.find(c => c[0] === city)[2]; let old = null;
+      const at = test || moment(), t = CITIES.find(c => c[0] === city)[2]; let old = null, board = '';
+      const put = (signs, cls, wrap) => { const b = cls + signs.length; if (b === board && document.querySelector('.flaps')) turn(signs); else { board = b; show(wrap(flaps(signs, cls))); } };
       const tick = () => {
         const s = Math.ceil((at - Date.now()) / 1000); if (s === old) return; old = s;
-        if (s <= 0) { if (!party) { party = true; if (s > -3) { sound('new'); later(1500, () => sound('clap')); } later(3200, () => music('play', 1)); cheer(s < -60 ? SAY.here.map((x, i) => x.replace('$', t[i])) : null); } return; }
+        if (s <= 0) { if (!party) { party = true; if (s > -3) { sound('new'); later(1500, () => sound('clap')); } later(3200, () => music('play', 1)); cheer(new Date((test ? moment() : at) + CITIES.find(c => c[0] === city)[1] * 36e5).getUTCFullYear(), s < -60 ? SAY.here.map((x, i) => x.replace('$', t[i])) : null); } return; }
         const p = n => String(n).padStart(2, '0'), h = Math.floor(s / 3600);
-        if (s <= 10) { show(`<div class="big-time last">${s}</div>`); sound(s > 3 ? 'count' : 'last'); return; }
-        show(`<div class="fill">${tri(SAY.ny.map((x, i) => x.replace('$', t[i])), 'small')}<div class="big-time">${p(h)}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}</div></div>`);
+        if (s <= 10) { put([String(s)], 'last', x => x); sound(s > 3 ? 'count' : 'last'); return; }
+        put([...`${p(h)}:${p(Math.floor(s / 60) % 60)}:${p(s % 60)}`], '', x => `<div class="fill">${tri(SAY.ny.map((n, i) => n.replace('$', t[i])), 'small')}${x}</div>`);
       };
       tick(); every(100, tick);
     };
-    const cheer = late => {
+    const cheer = (year, late) => {   // the board still shows the old year, then its last flap turns
       const c = ['#FFC93C', '#D9381E', '#8CC4FF', '#FFF9EC', '#25A898'], r = (a, b) => (a + Math.random() * (b - a)).toFixed(2);
-      show(Array.from({ length: 70 }, (_, i) => `<i class="bit" style="left:${i % 2 ? r(0, 13) : r(84, 97)}%;background:${c[i % 5]};--d:${r(4, 8)}s;--w:${r(0, 5)}s;--x:${r(-2, 2)}cqw;--a:${r(200, 900)}deg"></i>`).join('') + `<div class="fill">${pic('🎉', 'pic')}${tri(SAY.happy)}${late ? `<div class="kind">${line(late)}</div>` : ''}</div>`);
+      show(Array.from({ length: 70 }, (_, i) => `<i class="bit" style="left:${i % 2 ? r(0, 13) : r(84, 97)}%;background:${c[i % 5]};--d:${r(4, 8)}s;--w:${r(0, 5)}s;--x:${r(-2, 2)}cqw;--a:${r(200, 900)}deg"></i>`).join('') + `<div class="fill">${flaps([...String(late ? year : year - 1)], late ? 'year late' : 'year')}${tri(SAY.happy)}${late ? `<div class="kind">${line(late)}</div>` : ''}</div>`);
+      if (!late) later(900, () => turn([...String(year)]));
       if (test) acts(['go', () => { test = 0; start(); }, 'big']); else acts();
     };
     start();
