@@ -66,7 +66,7 @@ footer{border-top:1px solid #34436A;margin-top:26px;padding-top:16px;font-size:1
 .cap{position:absolute;inset:auto 0 0;background:var(--navy);padding:1.6cqh 2cqw 2.4cqh}
 .grid{display:grid;grid-template-columns:repeat(var(--k),auto);gap:2cqh 4.5cqw;font-size:min(calc(64cqh / var(--r)),calc(66cqw / var(--k)))}
 .halves{width:100%;height:100%;display:grid;grid-template-columns:1fr 1fr}.halves>div{container-type:size;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3cqh;padding:3cqw}
-.halves .l{background:var(--teal)}.halves .r{background:var(--red)}.halves .e{font-size:min(30cqh,44cqw)}.halves .tri b{font-size:min(10.5cqh,10.4cqw)}.halves .tri span{font-size:min(8.4cqh,8.8cqw)}.halves .ar{font-size:min(13cqh,16cqw);line-height:1;font-weight:700}
+.halves .l{background:var(--teal)}.halves .r{background:#5B3FA0}.halves .e{font-size:min(30cqh,44cqw)}.halves .tri b{font-size:min(10.5cqh,10.4cqw)}.halves .tri span{font-size:min(8.4cqh,8.8cqw)}.halves .ar{font-size:min(13cqh,16cqw);line-height:1;font-weight:700}
 .big-time{font:700 min(34cqh,15.5cqw)/1 var(--head);font-variant-numeric:tabular-nums;letter-spacing:-.03em}.big-time.last{font-size:min(74cqh,46cqw);color:var(--sun)}
 .bit{position:absolute;top:-10%;width:2.2cqw;height:3.4cqw;border-radius:3px;animation:fall var(--d) linear var(--w) both}@keyframes fall{to{transform:translate(var(--x),118cqh) rotate(var(--a))}}
 .side .set{display:flex;flex-direction:column;gap:6px}.side .set button{background:#24325A}.side .set [aria-pressed=true]{background:var(--paper);color:var(--navy)}
@@ -286,7 +286,9 @@ const point = (t, n) => { score[t] = Math.max(0, score[t] + n); store('tv-score'
 
 const show = html => { $('stage').className = 'stage'; $('stage').innerHTML = html; };
 const button = (text, f, cls = '') => { const b = document.createElement('button'); b.type = 'button'; b.className = cls; b.append(text); b.onclick = f; return b; };
-const acts = (...list) => { const box = document.querySelector('.acts'); box.replaceChildren(...list.map(([text, f, cls]) => button(ui(text), f, cls))); };
+/* a second tap within a third of a second is a slip of the finger, or somebody waiting for a slow TV: it doesn't count */
+let tapped = -1e9; const once = f => () => { const t = performance.now(); if (t - tapped < 350) return; tapped = t; f(); };
+const acts = (...list) => { const box = document.querySelector('.acts'); box.replaceChildren(...list.map(([text, f, cls]) => button(ui(text), once(f), cls))); };
 const side = (scores, extra) => {
   const out = [button('☰ ' + ui('menu'), leave, 'home')];
   if (scores) SAY.team.forEach((t, i) => {
