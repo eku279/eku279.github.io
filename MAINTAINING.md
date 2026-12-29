@@ -33,7 +33,7 @@ The videos and podcast behind many of these pages have their own index, the [Ref
 | [`catechism`](https://eku279.github.io/catechism/) | Two Reformed catechisms in Ukrainian, as open data. `catechism/en` shows the English originals and can show the Ukrainian beside them |
 | [`glossary`](https://eku279.github.io/glossary/) | Church glossary in English, Ukrainian and Chinese |
 | [`interpreter`](https://eku279.github.io/interpreter/) | Sermon interpreter's helper, English and Ukrainian |
-| [`church`](https://eku279.github.io/church/) | AI helper for churches |
+| [`church`](https://eku279.github.io/church/) | AI helper for churches, with free programs for a registered church (`#free`) and how to get a church onto Google Maps (`#maps`) |
 | [`svitlo`](https://eku279.github.io/svitlo/) | A blackout plan for churches: what to prepare, a service without power, what to power first |
 | [`den`](https://eku279.github.io/den/) | Plan your day around the power: a day planner for families in power cuts |
 | [`susidy`](https://eku279.github.io/susidy/) | Printable neighbour check-in sheets for long power cuts |
@@ -124,7 +124,7 @@ Some pages take their look from Edison's Style Library (a public copy is in `sty
 
 ## Offers with an end date
 
-The student offer from Google (`#aiyear` in `napriam` and `dorosle`) shows only until 31 December 2026; after that both blocks can be deleted. The programs for churches (`#free` in `church`) have no end date: check their rules again when you check the help pages.
+The student offer from Google (`#aiyear` in `napriam` and `dorosle`) shows only until 31 December 2026; after that both blocks can be deleted. The programs for churches (`#free` in `church`) have no end date: check their rules again when you check the help pages. Check `#maps` there too: button names, ways to confirm a profile and where in Ukraine it works. Keep its safety box above the steps.
 
 ## Fonts
 
