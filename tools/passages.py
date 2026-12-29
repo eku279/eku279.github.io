@@ -114,6 +114,7 @@ def first_steps():
             add("start", f"{uk}: {u}", f"{eng}: {e}", f"/{name}/#{i}", en(body), en(main[1]) if main else ())
     add("start", "Моя перша неділя", "My first Sunday", "/nedilia/", en(read("nedilia/index.html")))
     add("start", "Твій дар для церкви", "Your gift for the church", "/dary/", refs(read("dary/data.js")) + en(read("dary/index.html")))
+    add("start", "Справді вільні: допомога в залежності", "Free indeed: help with addiction", "/vilni/", en(read("vilni/index.html")))
     add("start", "Моя історія", "My story", "/istoria/", en(read("istoria/index.html")))
 
 
