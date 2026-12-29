@@ -734,6 +734,107 @@
   ]
  },
  {
+  "id": "approval",
+  "g": 1,
+  "ch": [],
+  "t": {
+   "en": "What will people think?",
+   "uk": "Що скажуть люди?"
+  },
+  "lead": {
+   "en": "You say yes when you mean no, reread a message ten times before you send it, and remember one cold look for a week.",
+   "uk": "Кажеш «так», коли хочеш сказати «ні», десять разів перечитуєш повідомлення, перш ніж надіслати, і тиждень пам’ятаєш чийсь холодний погляд."
+  },
+  "ask": {
+   "en": "Whose face comes to mind before I decide?",
+   "uk": "Чиє обличчя спливає в думках, перш ніж я щось вирішую?"
+  },
+  "pray": {
+   "en": "Father, I have let people’s eyes weigh more than Yours. Forgive me. Thank You that in Christ You have already accepted me. Give me love for people, and free me from the fear of them.",
+   "uk": "Отче, погляди людей важили для мене більше, ніж Твій. Прости. Дякую, що в Христі Ти вже прийняв мене. Дай мені любов до людей і звільни від страху перед ними."
+  },
+  "off": [
+   {
+    "en": "Saying yes out of fear",
+    "uk": "«Так», сказане зі страху"
+   },
+   {
+    "en": "Guessing what they think of me",
+    "uk": "Здогади про те, що вони про мене думають"
+   }
+  ],
+  "on": [
+   {
+    "en": "An honest answer, kindly given",
+    "uk": "Чесна й лагідна відповідь"
+   },
+   {
+    "en": "The good of the other person",
+    "uk": "Добро іншої людини"
+   }
+  ],
+  "week": [
+   {
+    "en": "Once a day, notice a moment when fear of people decides for you. Whose opinion was it?",
+    "uk": "Щодня помічай одну мить, коли замість тебе вирішує страх перед людьми. Чия це була думка?"
+   },
+   {
+    "en": "Give one honest, kind “no”, without a long excuse.",
+    "uk": "Скажи одне чесне й лагідне «ні», без довгих виправдань."
+   },
+   {
+    "en": "Do one good thing that you have been putting off because of what people might say.",
+    "uk": "Зроби одну добру справу, яку відкладаєш через те, що скажуть."
+   }
+  ],
+  "body": [
+   {
+    "en": "Proverbs 29:25 calls the fear of people a trap. We want their praise or dread their anger, and little by little they decide what we say and do. It happened to leaders who had heard Jesus for themselves, and John warns us by their example.",
+    "uk": "У Приповістях 29:25 страх перед людьми названо пасткою. Ми прагнемо їхньої похвали або боїмося їхнього гніву, і потроху вже вони вирішують, що нам казати й робити. Так було з керівниками, які самі чули Ісуса, і Іван застерігає нас їхнім прикладом."
+   },
+   {
+    "en": "Nevertheless, many of the leaders believed in Him; but because of the Pharisees they did not confess Him, for fear that they would be put out of the synagogue. For they loved praise from men more than praise from God.",
+    "uk": "Навіть серед керівників багато хто повірив у Ісуса. Але через фарисеїв вони не визнавали своєї віри, щоб їх не вигнали із синагоги. Адже вони любили людську славу більше за Божу славу.",
+    "ref": {
+     "en": "John 12:42–43",
+     "uk": "Івана 12:42–43"
+    }
+   },
+   {
+    "en": "Paul had once made a name for himself among his own people. After he met Christ, he wrote this:",
+    "uk": "Колись Павло здобув собі ім’я серед свого народу. А після зустрічі з Христом написав:"
+   },
+   {
+    "en": "Am I now seeking the approval of men, or of God? Or am I striving to please men? If I were still trying to please men, I would not be a servant of Christ.",
+    "uk": "Чиє схвалення я намагаюся завоювати: людей чи Бога? Хіба я намагаюся догодити людям? Якби я намагався догодити людям, я б не був рабом Христа.",
+    "ref": {
+     "en": "Galatians 1:10",
+     "uk": "Галатів 1:10"
+    }
+   },
+   {
+    "en": "He still cared about people, and he gave up his own customs to win them for Christ (1 Corinthians 9:19–22). Love asks, “What is good for them?” Fear asks, “What will they think of me?” From outside, the two can look the same.",
+    "uk": "Люди й далі були йому дорогі, і заради них він поступався своїми звичаями, щоб привести їх до Христа (1 Коринтян 9:19–22). Любов питає: «Що для них добре?» Страх питає: «Що вони про мене подумають?» Збоку це буває дуже схоже."
+   },
+   {
+    "en": "If you trust Christ, God has already acquitted you, and no one can overturn that verdict.",
+    "uk": "Якщо ти довіряєш Христові, Бог уже виправдав тебе, і ніхто не може цього скасувати."
+   },
+   {
+    "en": "Who will bring any charge against God’s elect? It is God who justifies.",
+    "uk": "Хто буде обвинувачувати тих, кого Бог обрав? Бо саме Бог їх виправдовує.",
+    "ref": {
+     "en": "Romans 8:33",
+     "uk": "Римлян 8:33"
+    }
+   },
+   {
+    "en": "Sometimes fear of a person is a true warning. If someone hits or threatens you, this lesson is not asking you to be braver with them. Look for help, and read “It was done to me”.",
+    "uk": "Іноді страх перед людиною є справжнім попередженням. Якщо хтось тебе б’є чи погрожує тобі, цей урок не вимагає більше сміливості поруч із ним. Шукай допомоги і прочитай урок «Це зробили зі мною»."
+   }
+  ]
+ },
+ {
   "id": "serve",
   "g": 1,
   "ch": [
@@ -1696,6 +1797,343 @@
      "en": "1 John 4:18–19",
      "uk": "1 Івана 4:18–19"
     }
+   }
+  ]
+ },
+ {
+  "id": "guilt",
+  "g": 3,
+  "ch": [],
+  "t": {
+   "en": "I confessed it, and I still feel guilty",
+   "uk": "Гріх визнано, а провина не відпускає"
+  },
+  "lead": {
+   "en": "You have asked God to forgive this twenty times. At night it comes back as if you had never asked.",
+   "uk": "Ти вже двадцять разів просиш у Бога прощення за те саме. А вночі воно повертається, ніби тієї молитви й не було."
+  },
+  "ask": {
+   "en": "What does this guilt need today: confession, a wrong put right, trust in what God has said, or comfort?",
+   "uk": "Чого ця провина потребує сьогодні: визнання, виправленої кривди, довіри до Божого слова чи втіхи?"
+  },
+  "pray": {
+   "en": "Father, my heart accuses me, and You know all of it. Thank You that Jesus carried my debt to the cross. Where I must put something right, give me courage. Where You have forgiven, teach me to believe You.",
+   "uk": "Отче, серце мене звинувачує, і Ти знаєш про все. Дякую, що Ісус поніс мій борг на хрест. Де треба щось виправити, дай сміливості. Де Ти вже простив, навчи мене вірити Тобі."
+  },
+  "off": [
+   {
+    "en": "Punishing myself",
+    "uk": "Самопокарання"
+   },
+   {
+    "en": "Confessing the same thing every night, as if God had not heard",
+    "uk": "Щонічне визнання того самого, ніби Бог не почув"
+   }
+  ],
+  "on": [
+   {
+    "en": "God’s forgiveness in Christ",
+    "uk": "Боже прощення в Христі"
+   },
+   {
+    "en": "One wrong put right, where I can",
+    "uk": "Одна виправлена кривда, де це можливо"
+   }
+  ],
+  "week": [
+   {
+    "en": "Write the sin down in one line. Read Colossians 2:13–14 over it, and tear up the paper.",
+    "uk": "Запиши цей гріх одним рядком. Прочитай над ним Колосян 2:13–14 і розірви аркуш."
+   },
+   {
+    "en": "If there is something to put right, do it this week. If contact could harm you or the other person, talk to a pastor first.",
+    "uk": "Якщо треба щось виправити, зроби це цього тижня. Якщо зустріч, дзвінок чи повідомлення можуть нашкодити тобі чи іншій людині, спершу порадься з пастором."
+   },
+   {
+    "en": "When the accusation returns, answer it aloud with Romans 8:33.",
+    "uk": "Коли звинувачення повернеться, відповідай уголос словами з Римлян 8:33."
+   }
+  ],
+  "body": [
+   {
+    "en": "First ask whether something is still unfinished. When Zacchaeus met Jesus, he promised to pay back four times over whatever he had taken by fraud (Luke 19:8). If you owe someone the truth, an apology or money, put right what you can. That does not buy forgiveness. It is how forgiven people live.",
+    "uk": "Спершу запитай себе, чи не лишилося чогось незавершеного. Коли Закхей зустрів Ісуса, він пообіцяв учетверо повернути те, що взяв обманом (Луки 19:8). Якщо комусь треба сказати правду, перед кимось вибачитися чи повернути борг, зроби, що можеш. Прощення цим не купують. Так живуть ті, кого вже прощено."
+   },
+   {
+    "en": "Guilt can stay even after that. Then look at what God has done with the debt.",
+    "uk": "Буває, що й після цього провина лишається. Тоді подивися, що Бог зробив із цим боргом."
+   },
+   {
+    "en": "When you were dead in your trespasses and in the uncircumcision of your sinful nature, God made you alive with Christ. He forgave us all our trespasses, having canceled the debt ascribed to us in the decrees that stood against us. He took it away, nailing it to the cross!",
+    "uk": "І вас, які були мертвими в переступах і у вашій плотській необрізаності, Бог оживив разом із Христом, пробачивши нам усі переступи, стерши те, що було проти нас, – список наших боргів, що свідчив проти нас; Він забрав його з-поміж нас, прибивши до хреста.",
+    "ref": {
+     "en": "Colossians 2:13–14",
+     "uk": "Колосян 2:13–14"
+    }
+   },
+   {
+    "en": "People often say, “I can’t forgive myself.” The Bible never asks you to. God is the Judge, and everyone who trusts in Christ has His verdict already: forgiven. Punishing yourself adds nothing to the cross.",
+    "uk": "Часто кажуть: «Не можу пробачити собі». Біблія ніде цього й не вимагає. Судить Бог, і кожен, хто довіряє Христові, уже має Його рішення: прощено. Самопокарання нічого не додасть до хреста."
+   },
+   {
+    "en": "Even if our hearts condemn us, God is greater than our hearts, and He knows all things.",
+    "uk": "Навіть якщо наше серце засуджує нас, Бог величніший за наше серце й знає все.",
+    "ref": {
+     "en": "1 John 3:20",
+     "uk": "1 Івана 3:20"
+    }
+   },
+   {
+    "en": "Some consequences stay. Peter could not undo the night when he denied Jesus. The risen Lord made him breakfast and gave him work to do (John 21).",
+    "uk": "Деякі наслідки лишаються. Петро не міг переписати ту ніч, коли зрікся Ісуса. А воскреслий Господь приготував йому сніданок і доручив справу (Івана 21)."
+   },
+   {
+    "en": "And sometimes we feel guilty where there was no sin. You lived and others died. You had to leave. You could not save them. That is grief, and God does not ask you to repent of it. Tell Him about it, and tell someone who loves you.",
+    "uk": "А буває провина, за якою немає гріха. Ти живеш, а хтось загинув. Довелося виїхати. Не вдалося врятувати. Це горе, і Бог не вимагає в ньому каятися. Розкажи про нього Богові й тому, хто тебе любить."
+   }
+  ],
+  "help": {
+   "en": "If guilt tells you that others would be better off without you, don’t stay alone with that thought. Call the support line «Людина в біді» now: 0 800 210 160, free, day and night. In immediate danger call 103 or 112, and tell someone near you.",
+   "uk": "Якщо через провину здається, що без тебе всім було б краще, не лишайся з цією думкою на самоті. Подзвони зараз на лінію підтримки «Людина в біді»: 0 800 210 160, безкоштовно, цілодобово. Якщо небезпека просто зараз, дзвони 103 або 112 і скажи комусь поруч."
+  }
+ },
+ {
+  "id": "shame",
+  "g": 3,
+  "ch": [],
+  "t": {
+   "en": "If they knew, they would turn away",
+   "uk": "Якби знали, відвернулися б"
+  },
+  "lead": {
+   "en": "You keep your eyes down. It may be something you did, something that was done to you, or the place you come from.",
+   "uk": "Очі опускаються самі. Може, через твій вчинок, а може, через те, що зробили з тобою, або через те, звідки ти."
+  },
+  "ask": {
+   "en": "Whose eyes do I imagine when I feel ashamed?",
+   "uk": "Чиї очі я уявляю, коли мені соромно?"
+  },
+  "pray": {
+   "en": "Lord Jesus, You called a trembling woman “Daughter”. You see what I hide. Forgive what is my sin, and take away the shame that others laid on me. Teach me to lift my face to You.",
+   "uk": "Господи Ісусе, жінку, яка тремтіла від страху, Ти назвав донькою. Ти бачиш те, що я ховаю. Прости те, що є моїм гріхом, і зніми ганьбу, яку поклали на мене інші. Навчи мене підіймати до Тебе обличчя."
+  },
+  "off": [
+   {
+    "en": "Hiding from people who love me",
+    "uk": "Звичка ховатися від тих, хто мене любить"
+   },
+   {
+    "en": "The names that shame gives me",
+    "uk": "Імена, які мені дає сором"
+   }
+  ],
+  "on": [
+   {
+    "en": "The name God gives to His people",
+    "uk": "Ім’я, яке Бог дає Своєму народові"
+   },
+   {
+    "en": "The truth, told to one safe person",
+    "uk": "Правда, сказана одній надійній людині"
+   }
+  ],
+  "week": [
+   {
+    "en": "Read Mark 5:25–34 slowly. Notice what the woman fears and what Jesus does.",
+    "uk": "Повільно прочитай Марка 5:25–34. Поміть, чого боїться жінка і що робить Ісус."
+   },
+   {
+    "en": "Write down the word that shame uses for you. Beside it write what God calls those who trust in Christ, in 1 Peter 2:9–10.",
+    "uk": "Запиши слово, яким тебе називає сором. Поруч напиши, як Бог називає тих, хто довіряє Христові, у 1 Петра 2:9–10."
+   },
+   {
+    "en": "Choose one trustworthy person and tell them a little of what you hide. You decide how much.",
+    "uk": "Вибери одну надійну людину й розкажи їй трохи з того, що ховаєш. Скільки саме, вирішуєш ти."
+   }
+  ],
+  "body": [
+   {
+    "en": "Guilt says, “What I did was wrong.” Shame says, “Something is wrong with me, and everyone can see it.” In the garden Adam and Eve sewed leaves together and hid among the trees. God came looking for them, and later He clothed them Himself (Genesis 3:7–21).",
+    "uk": "Провина каже: «Мій вчинок був поганий». Сором каже: «Зі мною щось не так, і всі це бачать». У саду Адам і Єва зшили собі одяг із листя й сховалися між деревами. Бог прийшов їх шукати, а потім Сам їх одягнув (Буття 3:7–21)."
+   },
+   {
+    "en": "Some shame follows our own sin. When we turn from it and trust Christ, God forgives us. Some was laid on us by another person’s sin. Then there is nothing to confess: that disgrace belongs to the one who did it.",
+    "uk": "Буває сором через власний гріх. Коли ми відвертаємося від гріха й довіряємо Христові, Бог нас прощає. А буває сором, який на нас поклав чужий гріх. Тоді каятися немає в чому: ця ганьба належить тому, хто так вчинив."
+   },
+   {
+    "en": "Mark tells of a woman who had been bleeding for twelve years. The law counted her unclean. She touched Jesus’ cloak from behind and hoped that no one would notice. He stopped, asked who had touched Him, and listened until she had told Him the whole truth. Then He answered in front of the whole crowd.",
+    "uk": "Марк розповідає про жінку, яка дванадцять років страждала від кровотечі. За законом вона вважалася нечистою. Вона доторкнулася до одягу Ісуса ззаду й сподівалася, що ніхто не помітить. Він зупинився, запитав, хто Його торкнувся, і вислухав усю правду. А тоді відповів перед усім натовпом."
+   },
+   {
+    "en": "“Daughter,” said Jesus, “your faith has healed you. Go in peace and be free of your affliction.”",
+    "uk": "Ісус же сказав їй: «Донько, віра твоя врятувала тебе. Іди з миром і будь зцілена від твоєї хвороби».",
+    "ref": {
+     "en": "Mark 5:34",
+     "uk": "Марка 5:34"
+    }
+   },
+   {
+    "en": "Jesus knows public shame from the inside. He was mocked, stripped and nailed up where everyone could stare. He went through it for everyone who trusts Him, and He is there no longer.",
+    "uk": "Ісус знає прилюдну ганьбу зсередини. З Нього глузували, Його роздягли й прибили до хреста в усіх на очах. Він пройшов крізь це заради кожного, хто Йому довіряє, і тепер Він уже не там."
+   },
+   {
+    "en": "Let us fix our eyes on Jesus, the author and perfecter of our faith, who for the joy set before Him endured the cross, scorning its shame, and sat down at the right hand of the throne of God.",
+    "uk": "уважно дивлячись на Ісуса, Засновника та Вдосконалювача віри, Який заради належної Йому радості перетерпів муки хреста, незважаючи на ганьбу, і сів праворуч від Божого престолу.",
+    "ref": {
+     "en": "Hebrews 12:2",
+     "uk": "Євреїв 12:2"
+    }
+   },
+   {
+    "en": "You don’t have to wait until the shame is gone before you come. Look at Him.",
+    "uk": "Не треба чекати, поки сором мине, щоб тоді прийти. Дивися на Нього."
+   },
+   {
+    "en": "Those who look to Him are radiant with joy; their faces shall never be ashamed.",
+    "uk": "Хто погляд свій звертав на Нього, ті засяяли від радості, обличчя їхні не вкриються ганьбою.",
+    "ref": {
+     "en": "Psalm 34:5",
+     "uk": "Псалом 33:6"
+    }
+   }
+  ],
+  "help": {
+   "en": "If shame makes you want to hurt yourself or to disappear, don’t stay alone. Call the support line «Людина в біді» now: 0 800 210 160, free, day and night. In immediate danger call 103 or 112, and tell someone near you.",
+   "uk": "Якщо від сорому хочеться зробити собі боляче чи зникнути, не лишайся на самоті. Подзвони зараз на лінію підтримки «Людина в біді»: 0 800 210 160, безкоштовно, цілодобово. Якщо небезпека просто зараз, дзвони 103 або 112 і скажи комусь поруч."
+  }
+ },
+ {
+  "id": "wronged",
+  "g": 3,
+  "ch": [],
+  "t": {
+   "en": "It was done to me",
+   "uk": "Це зробили зі мною"
+  },
+  "lead": {
+   "en": "Someone hurt you, and you still ask yourself what you did to deserve it.",
+   "uk": "Тебе скривдили, а ти досі шукаєш, у чому твоя провина."
+  },
+  "ask": {
+   "en": "What have I not yet told God about this, because it seemed wrong to say it?",
+   "uk": "Чого я ще не кажу про це Богові, бо здається, що так говорити не можна?"
+  },
+  "pray": {
+   "en": "Father, You saw it. You know what it did to me. I bring You my anger, my tears and my questions. Be my refuge. Judge rightly, as You promised, and don’t let this evil have the last word in my life.",
+   "uk": "Отче, Ти це бачив. Ти знаєш, що це зі мною зробило. Приношу Тобі свій гнів, сльози й запитання. Будь моїм сховищем. Суди справедливо, як обіцяв, і нехай останнє слово в моєму житті буде не за цим злом."
+  },
+  "off": [
+   {
+    "en": "Taking the blame for someone else’s sin",
+    "uk": "Звичка брати на себе провину за чужий гріх"
+   },
+   {
+    "en": "Carrying it in secret",
+    "uk": "Таємниця, яку несу на самоті"
+   }
+  ],
+  "on": [
+   {
+    "en": "Honest lament before God",
+    "uk": "Чесний плач перед Богом"
+   },
+   {
+    "en": "Help from people who can protect me",
+    "uk": "Допомога тих, хто може захистити"
+   }
+  ],
+  "week": [
+   {
+    "en": "Read Psalm 13 aloud. Then make four lines of your own: what happened, how long, what I ask, what I still know about God. If someone might read them, say them to God and don’t write them down.",
+    "uk": "Прочитай уголос Псалом 12. Потім склади чотири свої рядки: що сталося, доки це триватиме, про що прошу, що я й далі знаю про Бога. Якщо хтось може їх прочитати, не записуй, а просто скажи Богові."
+   },
+   {
+    "en": "Tell one person who can help to keep you safe: a pastor, a doctor, a close friend.",
+    "uk": "Розкажи одній людині, яка допоможе тебе захистити: пасторові, лікареві, близькому другові."
+   },
+   {
+    "en": "Each day do one ordinary thing that is good for your body: a warm meal, a walk, an early night.",
+    "uk": "Щодня роби щось одне, звичайне й корисне для тіла: тепла їжа, прогулянка, ранній сон."
+   }
+  ],
+  "body": [
+   {
+    "en": "We all sin, but not every wound comes from our own sin. When someone beats, uses or betrays you, that sin is theirs, and they will answer to God for it. He saw what happened.",
+    "uk": "Грішимо ми всі, але не кожна рана від власного гріха. Коли хтось б’є, використовує чи зраджує, це гріх тієї людини, і вона відповідатиме за нього перед Богом. Він бачив, що сталося."
+   },
+   {
+    "en": "But You have regarded trouble and grief; You see to repay it by Your hand. The victim entrusts himself to You; You are the helper of the fatherless.",
+    "uk": "Але ж Ти бачиш! На утиск і гніт Ти уважно дивишся, щоб рукою Своєю покарати винного. Убогий Тобі ввіряється, Ти помічник сироті.",
+    "ref": {
+     "en": "Psalm 10:14",
+     "uk": "Псалом 9:35"
+    }
+   },
+   {
+    "en": "God has put words for this in the Bible itself. In the psalms people tell Him what was done to them, ask how long it will last, and plead for justice. Most of these psalms find their way to trust. Psalm 88 ends in the dark, and God kept it in His book too. Begin where you are.",
+    "uk": "Слова для цього Бог дав у самій Біблії. У псалмах люди розповідають Йому, що з ними зробили, питають, доки це триватиме, і благають справедливості. Більшість таких псалмів доходить до довіри. Псалом 87 закінчується темрявою, і Бог теж зберіг його у Своїй книзі. Почни там, де ти є."
+   },
+   {
+    "en": "How long, O LORD? Will You forget me forever? How long will You hide Your face from me? How long must I wrestle in my soul, with sorrow in my heart each day? How long will my enemy dominate me?",
+    "uk": "Доки, Господи? Невже Ти забув мене навіки? Доки ховатимеш обличчя Своє від мене? Доки тяжкі роздуми носитиму я в душі своїй і муку в серці своєму день у день? Доки величатиметься ворог мій наді мною?",
+    "ref": {
+     "en": "Psalm 13:1–2",
+     "uk": "Псалом 12:2–3"
+    }
+   },
+   {
+    "en": "Jesus was wronged too, though He had never sinned. Look at what He did with the injustice, and what He did for us through it.",
+    "uk": "Ісуса теж скривдили, хоча Він ніколи не грішив. Подивися, що Він зробив із несправедливістю і що через неї зробив для нас."
+   },
+   {
+    "en": "When they heaped abuse on Him, He did not retaliate; when He suffered, He made no threats, but entrusted Himself to Him who judges justly. He Himself bore our sins in His body on the tree, so that we might die to sin and live to righteousness. “By His stripes you are healed.”",
+    "uk": "Коли Його ображали, Він не ображав; страждаючи, Він не погрожував, але передав Себе Тому, Хто судить справедливо. «Він у Своєму тілі підняв наші гріхи» на хрест, щоб ми, померши для гріхів, жили для праведності; «Його ранами ви зцілені».",
+    "ref": {
+     "en": "1 Peter 2:23–24",
+     "uk": "1 Петра 2:23–24"
+    }
+   },
+   {
+    "en": "Peter is speaking of healing from sin, and it belongs to everyone who trusts Christ.",
+    "uk": "Петро говорить про зцілення від гріха, і воно належить кожному, хто довіряє Христові."
+   },
+   {
+    "en": "Leaving judgment to God does not mean keeping silent. God gave the authorities the task of punishing evil (Romans 13:4), and Paul spoke up when he was about to be flogged unlawfully (Acts 22:25). You may go to the police, to a doctor, to your pastor. You may leave the person who is hurting you and live somewhere safe.",
+    "uk": "Лишити суд Богові не означає мовчати. Карати зло Бог доручив владі (Римлян 13:4), і Павло не промовчав, коли його незаконно хотіли бичувати (Дії 22:25). Ти можеш звернутися до поліції, до лікаря, до пастора. Можеш піти від того, хто тебе кривдить, і жити там, де безпечно."
+   },
+   {
+    "en": "The wounds from what was done to you may take a long time to heal, and nobody can give you a deadline. With God’s help you can refuse bitterness and revenge, one day at a time. Forgiving has a lesson of its own here. It never means hiding a crime or going back into danger.",
+    "uk": "Рани від того, що тобі зробили, можуть гоїтися довго, і ніхто не може призначити тобі термін. З Божою допомогою можна день за днем відмовлятися від гіркоти й помсти. Про прощення тут є окремий урок. Пробачити ніколи не означає приховати злочин чи повернутися в небезпеку."
+   }
+  ],
+  "help": {
+   "en": "If this is still happening, safety comes first. Go somewhere safe. In danger call the police, 102. If you are injured, call 103. The free state line on domestic violence is 15-47, day and night. After rape, see a doctor as soon as you can: some medicines help only in the first 72 hours.",
+   "uk": "Якщо це триває й досі, насамперед подбай про безпеку. Піди туди, де безпечно. Коли є загроза, дзвони в поліцію: 102. Якщо в тебе травми, дзвони 103. Безкоштовна державна лінія щодо домашнього насильства: 15-47, цілодобово. Після зґвалтування якнайшвидше звернися до лікаря: деякі ліки допомагають лише в перші 72 години."
+  },
+  "f": [
+   {
+    "en": "What was done to me?",
+    "uk": "Що зі мною зробили?"
+   },
+   {
+    "en": "What do I want to say to God about it?",
+    "uk": "Що я хочу сказати про це Богові?"
+   },
+   {
+    "en": "Which verse can I hold on to?",
+    "uk": "За який вірш можна триматися?"
+   },
+   {
+    "en": "Who can help or protect me?",
+    "uk": "Хто може мені допомогти або захистити мене?"
+   },
+   {
+    "en": "One step this week, and who will know about it?",
+    "uk": "Один крок цього тижня, і хто про нього знатиме?"
+   },
+   {
+    "en": "A week later: what helped, and what do I still need?",
+    "uk": "Через тиждень: що допомогло і чого ще бракує?"
    }
   ]
  },
