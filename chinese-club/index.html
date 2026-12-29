@@ -59,6 +59,7 @@ const T = {
     h: 'Зареєструйся', free: 'Участь безкоштовна. Раді всім, незалежно від віри. Викладає досвідчена вчителька з Китаю.', name: 'Як тебе звати?', contact: 'Як із тобою зв’язатися?', contactSub: 'Telegram, Instagram або номер телефону', when: 'Коли тобі зручно?', whenSub: 'Обери всі години початку, які тобі підходять. Зустріч триватиме приблизно півтори години.', msg: 'Хочеш щось запитати чи додати?', msgSub: 'Необов’язково. Можеш написати й інший зручний час.', go: 'Зареєструватися', wait: 'Надсилаю…',
     needName: 'Напиши своє ім’я.', needContact: 'Напиши Telegram, Instagram або номер телефону.', needTimes: 'Обери хоча б один час або напиши свій у полі нижче.', bad: 'Не надіслалося. Перевір інтернет і спробуй ще раз або напиши в Instagram: ',
     has: x => `Разом із реєстрацією ми отримаємо твій результат перевірки рівня: ${x}.`,
+    young: 'Якщо тобі менше 18, спершу скажи батькам або опікунам.',
     data: 'Твою відповідь і результат перевірки рівня побачать лише ведучі клубу: Едісон і вчителька китайської. Едісон напише тобі, коли оберемо день і час. Дані зберігаються в закритій таблиці Google. Едісон збереже твій контакт, щоб писати тобі про клуб. Відповіді з таблиці ми видалимо, коли клуб почнеться. Щоб видалити їх раніше, напиши Едісону в Instagram: ',
     done: 'Готово, тебе записано!', see: 'Щойно оберемо день і час, Едісон тобі напише. Зустрінемося в церкві на вул. Гоголя, 6.',
     lvH: 'Уже трохи знаєш китайську?', lvP: 'Пройди перевірку рівня, приблизно 10\u00a0хвилин. Якщо починаєш із нуля, пропусти її. Можна зробити це й пізніше на цій самій сторінці.', lvGo: 'Перевірити рівень',
@@ -71,6 +72,7 @@ const T = {
     h: 'Sign up', free: 'It’s free, and everyone is welcome, whatever you believe. Your teacher is from China and has a lot of experience.', name: 'What’s your name?', contact: 'How can we reach you?', contactSub: 'Telegram, Instagram, or phone number', when: 'When are you free?', whenSub: 'Choose every start time that suits you. A meeting will take about an hour and a half.', msg: 'Is there anything you’d like to ask or add?', msgSub: 'Optional. You can also suggest another time.', go: 'Sign up', wait: 'Sending…',
     needName: 'Please write your name.', needContact: 'Please write your Telegram, Instagram, or phone number.', needTimes: 'Please choose at least one time, or write your own in the box below.', bad: 'It didn’t send. Check your internet and try again, or write on Instagram: ',
     has: x => `Your level check result goes with your registration: ${x}.`,
+    young: 'If you are under 18, tell a parent or guardian first.',
     data: 'Only the club’s leaders, Edison and the Chinese teacher, will see your answer and your level check result. Edison will write to you once the day and time are chosen. Everything is kept in a private Google Sheet. Edison will save your contact so he can write to you about the club. We’ll delete your answers from the sheet once the club starts. To have them deleted sooner, write to Edison on Instagram: ',
     done: 'Done. You’re on the list!', see: 'Once we choose the day and time, Edison will write to you. We’ll meet at the church at 6 Hoholia Street.',
     lvH: 'Do you already know some Chinese?', lvP: 'Take the level check, about 10 minutes. If you’re starting from zero, skip it. You can also do it later on this same page.', lvGo: 'Check my level',
@@ -103,8 +105,9 @@ function draw() {
       <fieldset aria-describedby="e-times"><legend>${t.when}<small>${t.whenSub}</small></legend><div class="days">${DAYS.map(([en, uk, ...hs]) => `<div class="day" role="group" aria-label="${l === 'uk' ? uk : en}"><b aria-hidden="true">${l === 'uk' ? uk : en}</b><div>${hs.map(h => `<label><input type="checkbox" value="${en} ${h}"${days.has(en + ' ' + h) ? ' checked' : ''}>${l === 'uk' ? h : h12(h)}</label>`).join('')}</div></div>`).join('')}</div><p class="err" id="e-times"></p></fieldset>
       <label>${t.msg}<small>${t.msgSub}</small><textarea name="message" maxlength="800"></textarea></label>
       <div class="trap" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+      <p class="soft"><b>${t.young}</b> ${t.data}${IG}</p>
       <button class="btn" id="go">${t.go}</button><p class="err" id="bad" role="alert"></p>
-    </form><p class="soft">${t.data}${IG}</p>`;
+    </form>`;
   if (had) $('#had').textContent = t.has(had.short);
   const f = $('#form').elements, boxes = [...document.querySelectorAll('.days input')];
   for (const k in form) { f[k].value = form[k]; f[k].oninput = () => { form[k] = f[k].value; f[k].removeAttribute('aria-invalid'); const e = $('#e-' + (k === 'message' ? 'times' : k)); if (e) e.textContent = ''; }; }
