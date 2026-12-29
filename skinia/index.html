@@ -49,6 +49,7 @@ const T = {
     h: 'Зареєструйся', free: 'Участь безкоштовна.', name: 'Як тебе звати?', contact: 'Як із тобою зв’язатися?', contactSub: 'Telegram, Instagram або номер телефону', msg: 'Хочеш щось запитати чи додати?', msgSub: 'Необов’язково', go: 'Зареєструватися', wait: 'Надсилаю…',
     needName: 'Напиши своє ім’я.', needContact: 'Напиши Telegram, Instagram або номер телефону.', bad: 'Не надіслалося. Перевір інтернет і спробуй ще раз або напиши в Instagram: ',
     has: x => `Разом із реєстрацією ми отримаємо твій результат перевірки рівня: ${x}.`,
+    young: 'Якщо тобі менше 18, спершу скажи батькам або опікунам.',
     data: 'Твою відповідь і результат перевірки рівня побачать Едісон, ведучий клубу, і церква «Скинія». Едісон напише тобі про зустрічі. Дані зберігаються в закритій таблиці Google. Щоб їх видалити, напиши Едісону в Instagram: ',
     done: 'Готово, чекаємо на тебе!', see: d => `Зустрінемося ${d} о\u00a013:00. Адреса вгорі.`, cal: 'Додати в календар',
     lvH: 'А який у тебе рівень англійської?', lvP: 'Пройди перевірку, приблизно 10\u00a0хвилин. Так Едісон підготує зустріч, на якій тобі буде цікаво. Можна зробити це й пізніше на цій самій сторінці.', lvGo: 'Перевірити рівень',
@@ -61,6 +62,7 @@ const T = {
     h: 'Sign up', free: 'It’s free.', name: 'What’s your name?', contact: 'How can we reach you?', contactSub: 'Telegram, Instagram, or phone number', msg: 'Is there anything you’d like to ask or add?', msgSub: 'Optional', go: 'Sign up', wait: 'Sending…',
     needName: 'Please write your name.', needContact: 'Please write your Telegram, Instagram, or phone number.', bad: 'It didn’t send. Check your internet and try again, or write on Instagram: ',
     has: x => `Your level check result goes with your registration: ${x}.`,
+    young: 'If you are under 18, tell a parent or guardian first.',
     data: 'Edison, who leads the club, and Skinia Church will see your answer and your level check result. Edison will write to you about the meetings. Everything is kept in a private Google Sheet. To have yours deleted, write to Edison on Instagram: ',
     done: 'Done. See you there!', see: d => `We’ll meet on ${d} at 1 pm. The address is above.`, cal: 'Add to calendar',
     lvH: 'What’s your English level?', lvP: 'Take the level check, about 10 minutes. It helps Edison plan a meeting you’ll enjoy. You can also do it later on this same page.', lvGo: 'Check my level',
@@ -100,8 +102,9 @@ function draw() {
       <div><label>${t.contact}<small>${t.contactSub}</small><input name="contact" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120" aria-describedby="e-contact"></label><p class="err" id="e-contact"></p></div>
       <label>${t.msg}<small>${t.msgSub}</small><textarea name="message" maxlength="800"></textarea></label>
       <div class="trap" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
+      <p class="soft"><b>${t.young}</b> ${t.data}${IG('edi2730')}</p>
       <button class="btn" id="go">${t.go}</button><p class="err" id="bad" role="alert"></p>
-    </form><p class="soft">${t.data}${IG('edi2730')}</p>`;
+    </form>`;
   if (had) $('#had').textContent = t.has(had.short);
   const f = $('#form').elements;
   for (const k in form) { f[k].value = form[k]; f[k].oninput = () => { form[k] = f[k].value; f[k].removeAttribute('aria-invalid'); const e = $('#e-' + k); if (e) e.textContent = ''; }; }
