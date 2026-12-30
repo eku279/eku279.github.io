@@ -1,0 +1,253 @@
+{
+ "day": 30,
+ "date": "2026-12-30",
+ "slot": "morning",
+ "title": "Скільки ми чекатимемо? Documents, a line and a little patience",
+ "grammar": {
+  "title": "Future 2/3: the one-word future (чекатиму, чекатимемо)",
+  "intro": "In the last lesson you said я буду чекати = I will wait. Ukrainian can say the same thing in one word: я чекатиму. Take the whole basic form, чекати, and add an ending: -му (я), -меш (ти), -ме (він, вона), -мемо (ми), -мете (ви), -муть (вони). Nothing drops out: the -ти of чекати stays, and the ending comes after it. The table shows each person, with sentences for a visit to an office.",
+  "table": [
+   [
+    "я · I",
+    "чекатиму",
+    "Я чекатиму Андрія біля офісу."
+   ],
+   [
+    "ти · you (one friend)",
+    "говоритимеш",
+    "Ти говоритимеш там українською?"
+   ],
+   [
+    "він, вона · he, she, it",
+    "працюватиме",
+    "Завтра офіс не працюватиме."
+   ],
+   [
+    "ми · we",
+    "стоятимемо",
+    "Мабуть, ми довго стоятимемо в черзі."
+   ],
+   [
+    "ви · you (plural or polite)",
+    "чекатимете",
+    "Ви чекатимете тут чи вдома?"
+   ],
+   [
+    "вони · they",
+    "перевірятимуть",
+    "Спочатку вони перевірятимуть документи."
+   ],
+   [
+    "мати · to have",
+    "матиму",
+    "Скоро я матиму новий документ."
+   ],
+   [
+    "вчитися · to study (-ся)",
+    "вчитимуся",
+    "Я вчитимуся щодня. (-ся stays at the very end)"
+   ]
+  ],
+  "tips": [
+   "Both futures are correct and mean the same: Ми чекатимемо = Ми будемо чекати. Never mix them: after буду use the basic form, чекати.",
+   "Only process verbs have the one-word form: перевіряти → перевірятимуть. The result verb перевірити can't take these endings; its future is the topic of part 3. The verb бути has only буду, будеш, буде and so on.",
+   "With -ся verbs, він and вона get -меться: вона вчитиметься. The stress never moves: чека́ти → чека́тиму, говори́ти → говори́тиму."
+  ],
+  "drill": [
+   {
+    "q": "Завтра я ___ в офісі. (чекати)",
+    "opts": [
+     "чекатиме",
+     "чекаму",
+     "чекатиму",
+     "чекатимеш"
+    ],
+    "a": "чекатиму",
+    "en": "Tomorrow I will wait in the office. (я: чекати + му; keep the whole basic form)"
+   },
+   {
+    "q": "Завтра ти ___ там українською? (говорити)",
+    "opts": [
+     "говоритимеш",
+     "говоритимешь",
+     "говоритиме",
+     "говоритимете"
+    ],
+    "a": "говоритимеш",
+    "en": "Will you speak Ukrainian there tomorrow? (ти: -меш; a soft sign at the end is Russian spelling)"
+   },
+   {
+    "q": "Спочатку ми ___ в черзі, а потім будемо писати заяву. (стояти)",
+    "opts": [
+     "стоятимуть",
+     "стоїтимемо",
+     "стояли",
+     "стоятимемо"
+    ],
+    "a": "стоятимемо",
+    "en": "First we will stand in line, and then we will write the application. (ми: стояти + мемо)"
+   },
+   {
+    "q": "Скоро ви ___ новий документ! (мати)",
+    "opts": [
+     "матиме",
+     "матимете",
+     "маємо",
+     "матимуть"
+    ],
+    "a": "матимете",
+    "en": "Soon you will have a new document! (ви: мати + мете)"
+   },
+   {
+    "q": "Завтра вони довго ___ документи. (перевіряти / перевірити)",
+    "opts": [
+     "перевірятимуть",
+     "перевіритимуть",
+     "перевіряли",
+     "перевірятиме"
+    ],
+    "a": "перевірятимуть",
+    "en": "Tomorrow they will spend a long time checking the documents. (довго = process, вони: перевіряти + муть)"
+   },
+   {
+    "q": "Наступного року Мей ___ в університеті. (вчитися)",
+    "opts": [
+     "вчитимуться",
+     "вчитимеся",
+     "вчитимуся",
+     "вчитиметься"
+    ],
+    "a": "вчитиметься",
+    "en": "Next year Mei will study at the university. (вона: -меться)"
+   },
+   {
+    "q": "Ми щодня ___ на роботу на маршрутці. (їхати / їздити)",
+    "opts": [
+     "їдемо",
+     "їздимо",
+     "їдимо",
+     "їздять"
+    ],
+    "a": "їздимо",
+    "en": "We go to work by minibus every day. (щодня = a habit, by transport, ми: їздимо; їдимо means we eat)"
+   },
+   {
+    "q": "Мей уже ___ заяву. Усе готово! (писати / написати)",
+    "opts": [
+     "писала",
+     "написав",
+     "написала",
+     "написали"
+    ],
+    "a": "написала",
+    "en": "Mei has already written the application. All done! (уже + result, a woman: написала)"
+   }
+  ]
+ },
+ "gloss": {
+  "а": "and, but",
+  "андрія": "Andriy · from Андрі́й, accusative (чекатиму Андрія = I will wait for Andriy)",
+  "буде": "will be · from бу́ти, future, he / she / it",
+  "будемо": "will · from бу́ти, future, we (+ basic form of a verb)",
+  "будеш": "will, will be · from бу́ти, future, you (one friend)",
+  "буду": "will, will be · from бу́ти, future, I",
+  "бути": "to be (its future is only буду, будеш, буде…)",
+  "біля": "near, by (+ genitive)",
+  "в": "in, at (+ locative)",
+  "вдома": "at home",
+  "ви": "you (plural or polite)",
+  "вона": "she",
+  "вони": "they",
+  "вчитимеся": "wrong form; say вчитиметься (he / she)",
+  "вчитиметься": "will study · from вчи́тися, one-word future, he / she",
+  "вчитимуся": "I will study · from вчи́тися, one-word future, I",
+  "вчитимуться": "they will study · from вчи́тися, one-word future, they",
+  "вчитися": "to study, to learn (process)",
+  "він": "he",
+  "говорити": "to speak, to talk (process)",
+  "говоритиме": "will speak · from говори́ти, one-word future, he / she",
+  "говоритимете": "will speak · from говори́ти, one-word future, you (plural or polite)",
+  "говоритимеш": "will speak · from говори́ти, one-word future, you (one friend)",
+  "говоритимешь": "wrong: Russian spelling; say говоритимеш",
+  "говоритиму": "I will speak · from говори́ти, one-word future, I",
+  "готово": "ready, done (усе готово = all done)",
+  "довго": "for a long time",
+  "документ": "document · nominative = accusative",
+  "документи": "documents · from докуме́нт, nominative = accusative plural",
+  "завтра": "tomorrow",
+  "заяву": "application · from зая́ва, accusative",
+  "мабуть": "probably, maybe",
+  "маршрутці": "minibus · from маршру́тка, locative (на маршрутці = by minibus)",
+  "мати": "to have",
+  "матиме": "will have · from ма́ти, one-word future, he / she",
+  "матимете": "will have · from ма́ти, one-word future, you (plural or polite)",
+  "матиму": "I will have · from ма́ти, one-word future, I",
+  "матимуть": "they will have · from ма́ти, one-word future, they",
+  "маємо": "we have · from ма́ти, present, we; wrong here",
+  "ме": "ending for він, вона: чекатиме",
+  "мей": "Mei (a woman's name)",
+  "мемо": "ending for ми: чекатимемо",
+  "мете": "ending for ви: чекатимете",
+  "меться": "ending for він, вона with -ся verbs: вчитиметься",
+  "меш": "ending for ти: чекатимеш",
+  "ми": "we",
+  "му": "ending for я: чекатиму",
+  "муть": "ending for вони: чекатимуть",
+  "на": "on, to, by (на роботу = to work; на маршрутці = by minibus)",
+  "написав": "wrote · from написа́ти, past, he / I (a man); Мей is a woman, so написала",
+  "написала": "wrote, has written · from написа́ти, past, she; one finished result",
+  "написали": "wrote · from написа́ти, past, we / you / they",
+  "написати": "to write (result; its pair is писати)",
+  "наступного": "next · from насту́пний, genitive (наступного року = next year)",
+  "не": "not",
+  "новий": "new",
+  "офіс": "office",
+  "офісу": "office · from о́фіс, genitive (біля офісу = near the office)",
+  "офісі": "office · from о́фіс, locative (в офісі = in the office)",
+  "перевірити": "to check (result; its pair is перевіряти)",
+  "перевіритимуть": "wrong: a result verb has no such form; say перевірятимуть",
+  "перевіряли": "were checking · from перевіря́ти, past, they; for tomorrow say перевірятимуть",
+  "перевіряти": "to check (process; its pair is перевірити)",
+  "перевірятиме": "will check · from перевіря́ти, one-word future, he / she",
+  "перевірятимуть": "they will check · from перевіря́ти, one-word future, they",
+  "писала": "was writing · from писа́ти, past, she; process; for a finished result say написала",
+  "писати": "to write (process; its pair is написати)",
+  "потім": "then, after that",
+  "працюватиме": "will work, will be open · from працюва́ти, one-word future, he / she / it",
+  "роботу": "work · from робо́та, accusative (на роботу = to work)",
+  "року": "year · from рік, genitive (наступного року = next year)",
+  "скоро": "soon",
+  "скільки": "how long, how much, how many",
+  "спочатку": "first, at first",
+  "стояли": "stood, were standing · from стоя́ти, past, we / you / they; for the future say стоятимемо",
+  "стояти": "to stand (process)",
+  "стоятимемо": "we will stand · from стоя́ти, one-word future, we",
+  "стоятимуть": "they will stand · from стоя́ти, one-word future, they",
+  "стоїтимемо": "wrong form; build it from the basic form: стоятимемо",
+  "ся": "ending of verbs such as вчитися; it always stays last",
+  "там": "there",
+  "ти": "you (one friend); also the last letters of a basic verb: чека-ти",
+  "тут": "here",
+  "уже": "already",
+  "українською": "in Ukrainian",
+  "університеті": "university · from університе́т, locative (в університеті = at the university)",
+  "усе": "everything, all",
+  "чекаму": "wrong form; keep the whole basic form: чекатиму",
+  "чекати": "to wait (process)",
+  "чекатиме": "will wait · from чека́ти, one-word future, he / she",
+  "чекатимемо": "we will wait · from чека́ти, one-word future, we",
+  "чекатимете": "will wait · from чека́ти, one-word future, you (plural or polite)",
+  "чекатимеш": "will wait · from чека́ти, one-word future, you (one friend)",
+  "чекатиму": "I will wait · from чека́ти, one-word future, I",
+  "черзі": "line · from че́рга, locative (в черзі = in line)",
+  "чи": "or",
+  "щодня": "every day",
+  "я": "I",
+  "їдемо": "we are going (now, by transport) · from ї́хати, present, we; for a habit say їздимо",
+  "їдимо": "we eat · from ї́сти, present, we; wrong here",
+  "їздимо": "we go (often, by transport) · from ї́здити, present, we",
+  "їздити": "to go often, by transport (process, habit)",
+  "їздять": "they go (often, by transport) · from ї́здити, present, they",
+  "їхати": "to go by transport (now, one way)"
+ }
+}
