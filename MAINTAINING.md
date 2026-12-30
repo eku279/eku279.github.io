@@ -172,6 +172,14 @@ Almost every page ends with `<script src="/next.js" data-page="..." defer></scri
 - **A link that asks for a language:** `?l=en` works on `growing` (also `?l=zh`), `bible`, `chapters`, `sections`, `chinese` and most practical pages, `#en` on the home page, `games` and `pytannia`, `?lang=en` on `glossary`. Use it in links from outside, such as the GitHub profile.
 - **Choosing a reading:** `pick.js` draws the menus «Обери, що читати» (book, chapter, whole chapter or passage) on `today`, `chapters` and `sections`, from the two `data/index.json` files. New readings appear in the menus by themselves. The same script adds the share buttons, the paths of `start` (an address with `?path=john`) and «Продовжити» (Continue), which is kept only in the reader’s own browser. Keep `data-pick`, `data-topick`, `data-resume`, `data-way`, `data-share` and the `pick.js` line when you edit those pages.
 
+## Words for readers without scripts
+
+`growing` and `doctrines` are drawn by their scripts. So that search tools, AI helpers and browsers without scripts find more than an empty page, `tools/plain_text.py` puts the same words into the page as plain HTML, between `<!--plain-->` and `<!--/plain-->` in the element that the script fills. The script replaces them when it starts, and until then they are hidden, so visitors see what they always saw.
+
+- Never edit the text between the two marks, and keep the marks. The tool takes the words from the page’s own data. Run `python3 tools/plain_text.py` after a change; `tools/doctrines.py` does it by itself, and GitHub does it when somebody forgets (`readings.yml`).
+- Ukrainian stands there in full, the other languages as a list of titles, to keep the page light. The notices about the translations and about who has not checked a page belong in it too.
+- For another page, add a function to `PAGES` in that file and put the two marks into the page.
+
 ## Two languages on every page
 
 Every page exists in Ukrainian and English. Most pages hold both and have a switch. Some are written in one language, and `tools/twins.mjs` writes the other version at an address of its own: `klub`, `uroky`, `chytannia`, `catechism`, `koly` (English under `en/`), `books`, `styles`, `games/yellow-cart`, `silly`, `privacy.html` (Ukrainian under `uk/`, `privacy.uk.html`). The English course writes both of its versions itself: `english/course/build.py`.

@@ -12,6 +12,7 @@ Written by this script: doctrines.json and doctrines.csv (open data, references 
 import csv
 import json
 import re
+import subprocess
 import sys
 from pathlib import Path
 
@@ -163,6 +164,7 @@ def main():
     data = "[\n" + ",\n".join(line({**g, "items": []})[:-3] + "[\n" + ",\n".join(line(i) for i in g["items"]) + "\n]}" for g in page) + "\n]"
     (HERE / "index.html").write_text(template.replace("/*GROUPS*/[]", data).replace("/*WORDS*/{}", line(used)), encoding="utf-8")
     print("wrote doctrines.json, doctrines.csv and index.html")
+    subprocess.run([sys.executable, str(ROOT / "tools/plain_text.py")], check=True)
 
 
 if __name__ == "__main__":

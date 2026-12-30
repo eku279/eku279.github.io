@@ -2,6 +2,7 @@ name: Pages for readings and topics
 
 # Each reading and each topic has a page of its own, written by tools/readings.py and tools/topics.py from the texts.
 # The home page has a list of what stands behind its open door, daily.json, written by tools/daily.py.
+# "Growing in Christ" and "What Christians believe" carry their words as plain HTML too, for readers without scripts: tools/plain_text.py.
 # When a text changes, this writes the pages again, so nobody has to think of it.
 on:
   push:
@@ -17,9 +18,12 @@ on:
       - "today/index.html"
       - "games/index.html"
       - "pytannia/index.html"
+      - "growing/index.html"
+      - "doctrines/index.html"
       - "tools/readings.py"
       - "tools/topics.py"
       - "tools/daily.py"
+      - "tools/plain_text.py"
   workflow_dispatch:
 
 permissions: {}
@@ -47,7 +51,8 @@ jobs:
             python3 tools/sitemap.py
             python3 tools/check_links.py --here
             python3 tools/daily.py || echo "::warning::daily.json was not renewed: the home page keeps its last list"
-            git add -A chapters sections topics sitemap.xml daily.json
+            python3 tools/plain_text.py || echo "::warning::the plain text of growing and doctrines was not renewed"
+            git add -A chapters sections topics sitemap.xml daily.json growing/index.html doctrines/index.html
             git diff --cached --quiet && { echo "Everything is up to date."; exit 0; }
             git commit -qm "Rewrite the pages of the readings and topics"
             git push -q && exit 0
