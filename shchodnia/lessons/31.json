@@ -1,0 +1,250 @@
+{
+ "day": 31,
+ "date": "2026-12-30",
+ "slot": "afternoon",
+ "title": "Що ми купимо? A shopping list for the market",
+ "grammar": {
+  "title": "Future 3/3: the result future without буду (куплю, візьму, зроблю)",
+  "intro": "In parts 1 and 2 you used process verbs: я буду купувати = я купуватиму = I will be buying. A result verb makes its future without буду. Take купити and add the endings you know from the present: я куплю, ти купиш. It looks like a present form, but it means I will buy it, and it will be done. A result verb can never be about right now. The table shows купити with every person, and then three more useful verbs.",
+  "table": [
+   [
+    "я · I",
+    "куплю",
+    "Я куплю картоплю і рибу."
+   ],
+   [
+    "ти · you (one friend)",
+    "купиш",
+    "Що ти купиш на ринку?"
+   ],
+   [
+    "він, вона · he, she",
+    "купить",
+    "Оксана купить сир і мед."
+   ],
+   [
+    "ми · we",
+    "купимо",
+    "Ми купимо хліб, а потім підемо додому."
+   ],
+   [
+    "ви · you (plural or polite)",
+    "купите",
+    "Ви купите перець?"
+   ],
+   [
+    "вони · they",
+    "куплять",
+    "Друзі куплять яловичину."
+   ],
+   [
+    "взяти · to take",
+    "візьму",
+    "Я візьму великий кошик."
+   ],
+   [
+    "зробити · to do, to make",
+    "зроблю",
+    "Спочатку я зроблю список."
+   ],
+   [
+    "сказати · to say (he, she)",
+    "скаже",
+    "Продавець скаже ціну."
+   ]
+  ],
+  "tips": [
+   "Compare: Я буду готувати рибу = I will be cooking fish (process). Я приготую рибу = I will cook the fish, and it will be ready (result). Never put a result verb after буду.",
+   "The words довго, часто and щодня point to a process: Ми довго вибиратимемо рибу. One finished thing is a result: Ми виберемо рибу. The pair is вибирати (process) and вибрати (result).",
+   "With купити and зробити, the я and вони forms get an extra л: куплю, куплять, зроблю, зроблять. The stress often moves: я куплю́, but ти ку́пиш; я візьму́, but ти ві́зьмеш; я скажу́, but ти ска́жеш."
+  ],
+  "drill": [
+   {
+    "q": "Завтра я ___ рибу на ринку. (купити)",
+    "opts": [
+     "купю",
+     "куплю",
+     "купиш",
+     "купила"
+    ],
+    "a": "куплю",
+    "en": "Tomorrow I will buy fish at the market. (я: куплю, with an extra л)"
+   },
+   {
+    "q": "Завтра ти ___ великий кошик? (взяти)",
+    "opts": [
+     "взяв",
+     "візьмешь",
+     "візьмеш",
+     "візьме"
+    ],
+    "a": "візьмеш",
+    "en": "Will you take the big basket tomorrow? (ти: візьмеш; a soft sign at the end is Russian spelling)"
+   },
+   {
+    "q": "Скоро Оксана ___ список. (зробити)",
+    "opts": [
+     "зробить",
+     "зробе",
+     "зроблять",
+     "зробиш"
+    ],
+    "a": "зробить",
+    "en": "Oksana will make the list soon. (вона: зробить; зробе is not the standard form)"
+   },
+   {
+    "q": "Завтра ми спочатку ___ перець, а потім підемо додому пішки. (купити)",
+    "opts": [
+     "купимемо",
+     "купите",
+     "купували",
+     "купимо"
+    ],
+    "a": "купимо",
+    "en": "Tomorrow we will first buy pepper, and then we will walk home. (ми: купимо; the ending -мемо is only for process verbs)"
+   },
+   {
+    "q": "Мабуть, завтра друзі ___ рано. (прийти)",
+    "opts": [
+     "прийдут",
+     "прийдуть",
+     "прийшли",
+     "прийде"
+    ],
+    "a": "прийдуть",
+    "en": "Tomorrow our friends will probably come early. (вони: прийдуть; прийдут is Russian spelling)"
+   },
+   {
+    "q": "Завтра ми довго ___ свіжу рибу. (вибирати / вибрати)",
+    "opts": [
+     "виберемо",
+     "вибирали",
+     "вибиратимемо",
+     "вибиратимуть"
+    ],
+    "a": "вибиратимемо",
+    "en": "Tomorrow we will spend a long time choosing fresh fish. (довго = process, ми: вибирати + мемо)"
+   },
+   {
+    "q": "Друзі, що ви ___ купувати? (бути)",
+    "opts": [
+     "будете",
+     "будеш",
+     "будемо",
+     "будуть"
+    ],
+    "a": "будете",
+    "en": "Friends, what will you be buying? (ви: будете; будеш is only for one friend, ти)"
+   },
+   {
+    "q": "Продавець показав нам рибу і ___: «Вона дуже свіжа!» (сказати)",
+    "opts": [
+     "сказати",
+     "сказала",
+     "сказал",
+     "сказав"
+    ],
+    "a": "сказав",
+    "en": "The seller showed us the fish and said: \"It is very fresh!\" (past, a man: сказав; -л is a Russian ending)"
+   }
+  ]
+ },
+ "gloss": {
+  "а": "and, but",
+  "будемо": "will · from бу́ти, future, we",
+  "будете": "will · from бу́ти, future, you (plural or polite)",
+  "будеш": "will · from бу́ти, future, you (one friend)",
+  "буду": "will, will be · from бу́ти, future, I (+ process verb)",
+  "будуть": "will · from бу́ти, future, they",
+  "бути": "to be",
+  "великий": "big · masculine, accusative",
+  "взяв": "took · from взя́ти, past, he; for tomorrow say візьмеш",
+  "взяти": "to take (result)",
+  "ви": "you (plural or polite)",
+  "виберемо": "we will choose · from ви́брати, future, we; one finished result",
+  "вибирали": "were choosing · from вибира́ти, past, we / you / they",
+  "вибирати": "to choose (process; its pair is вибрати)",
+  "вибиратимемо": "we will be choosing · from вибира́ти, one-word future, we",
+  "вибиратимуть": "they will be choosing · from вибира́ти, one-word future, they",
+  "вибрати": "to choose (result; its pair is вибирати)",
+  "вона": "she; it (риба is feminine)",
+  "вони": "they",
+  "візьме": "will take · from взя́ти, future, he / she",
+  "візьмеш": "you will take · from взя́ти, future, you (one friend)",
+  "візьмешь": "wrong: Russian spelling; say візьмеш",
+  "візьму": "I will take · from взя́ти, future, I",
+  "він": "he",
+  "готувати": "to cook, to prepare (process; its pair is приготувати)",
+  "довго": "for a long time",
+  "додому": "home (where to?)",
+  "друзі": "friends · from друг, nominative plural",
+  "дуже": "very",
+  "завтра": "tomorrow",
+  "зробе": "wrong form; say зробить",
+  "зробити": "to do, to make (result; its pair is робити)",
+  "зробить": "will make · from зроби́ти, future, he / she",
+  "зробиш": "you will make · from зроби́ти, future, you (one friend)",
+  "зроблю": "I will make, I will do · from зроби́ти, future, I",
+  "зроблять": "they will make · from зроби́ти, future, they",
+  "картоплю": "potatoes · from карто́пля, accusative",
+  "кошик": "basket · nominative = accusative",
+  "купила": "bought · from купи́ти, past, she; for tomorrow say куплю",
+  "купимемо": "wrong form: -мемо goes only with process verbs; say купимо",
+  "купимо": "we will buy · from купи́ти, future, we",
+  "купите": "you will buy · from купи́ти, future, you (plural or polite)",
+  "купити": "to buy (result; its pair is купувати)",
+  "купить": "will buy · from купи́ти, future, he / she",
+  "купиш": "you will buy · from купи́ти, future, you (one friend)",
+  "куплю": "I will buy · from купи́ти, future, I",
+  "куплять": "they will buy · from купи́ти, future, they",
+  "купували": "were buying · from купува́ти, past, we / you / they; for tomorrow say купимо",
+  "купувати": "to buy (process; its pair is купити)",
+  "купуватиму": "I will be buying · from купува́ти, one-word future, I",
+  "купю": "wrong form; say куплю, with an extra л",
+  "л": "the letter л; as a past ending (-л) it is Russian",
+  "мабуть": "probably, maybe",
+  "мед": "honey",
+  "мемо": "ending for ми in the one-word future: вибиратимемо",
+  "ми": "we",
+  "на": "at, on (на ринку = at the market)",
+  "нам": "to us · from ми, dative",
+  "оксана": "Oksana (a woman's name)",
+  "перець": "pepper · nominative = accusative",
+  "показав": "showed · from показа́ти, past, he",
+  "потім": "then, after that",
+  "приготую": "I will cook · from приготува́ти, future, I",
+  "прийде": "will come · from прийти́, future, he / she",
+  "прийдут": "wrong: Russian spelling; say прийдуть",
+  "прийдуть": "they will come · from прийти́, future, they",
+  "прийти": "to come (result)",
+  "прийшли": "came · from прийти́, past, we / you / they; for tomorrow say прийдуть",
+  "продавець": "seller, salesman",
+  "підемо": "we will go (on foot) · from піти́, future, we",
+  "пішки": "on foot",
+  "рано": "early",
+  "рибу": "fish · from ри́ба, accusative",
+  "ринку": "market · from ри́нок, locative (на ринку = at the market)",
+  "свіжа": "fresh · from сві́жий, feminine",
+  "свіжу": "fresh · from сві́жий, feminine accusative",
+  "сир": "cheese",
+  "скаже": "will say · from сказа́ти, future, he / she",
+  "скажеш": "you will say · from сказа́ти, future, you (one friend)",
+  "скажу": "I will say · from сказа́ти, future, I",
+  "сказав": "said · from сказа́ти, past, he",
+  "сказал": "wrong: Russian; say сказав",
+  "сказала": "said · from сказа́ти, past, she; the seller here is a man, so сказав",
+  "сказати": "to say (result)",
+  "скоро": "soon",
+  "список": "list · nominative = accusative",
+  "спочатку": "first, at first",
+  "ти": "you (one friend)",
+  "хліб": "bread · nominative = accusative",
+  "ціну": "price · from ціна́, accusative",
+  "часто": "often",
+  "що": "what",
+  "щодня": "every day",
+  "я": "I",
+  "яловичину": "beef · from я́ловичина, accusative",
+  "і": "and"
+ }
+}
