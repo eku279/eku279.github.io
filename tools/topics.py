@@ -58,6 +58,7 @@ PAGE = {
     "/dopomoha/": ("Виплати, субсидії та інша допомога", "Payments, subsidies and other help"),
     "/rezume/": ("Скласти резюме й підготуватися до співбесіди", "Write a résumé and prepare for the interview"),
     "/dorosle/": ("Гроші, житло й перша робота", "Money, housing and a first job"),
+    "/oblik/": ("Що змінюється у 17, 18 і 25 років і що зробити заздалегідь", "What changes at 17, 18 and 25, and what to do ahead of time"),
     "/napriam/": ("Професія в час ШІ", "Your profession in the age of AI"),
     "/shahrai/": ("Навчися розпізнавати шахраїв", "Learn to spot a scam"),
     "/dytyna/": ("Для дорослих, поруч із якими сумує дитина", "For adults beside a grieving child"),

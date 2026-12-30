@@ -46,6 +46,9 @@ jobs:
       - name: Teeth and eyes
         if: ${{ !cancelled() }}
         run: /tmp/venv/bin/python zuby-ochi/tests/test_page.py
+      - name: Nearly 18, nearly 25
+        if: ${{ !cancelled() }}
+        run: /tmp/venv/bin/python oblik/tests/test_page.py
       - name: A slow or broken connection, the keyboard, and what leaves the browser
         if: ${{ !cancelled() }}
         run: /tmp/venv/bin/python tools/test_pages.py
