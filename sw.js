@@ -6,6 +6,7 @@
 const FILES = {
   '/svitlo/': [],
   '/den/': [],
+  '/shliakh/': [],
   '/susidy/': ['/susidy/arkushi.pdf', '/susidy/sheets.pdf'],
   '/odesa/power/': [],
   '/chytannia/': ['/buzz.js', '/chytannia/texts.js', '/chytannia/teksty.pdf'],

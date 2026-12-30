@@ -1,0 +1,1063 @@
+[
+{
+  "age": 0,
+  "grade": null,
+  "stage": ["На руках", "On your lap"],
+  "minutes": ["Без уроків", "No lessons"],
+  "heart": ["Коли ви берете маля на руки й відповідаєте на його гуління, воно вже вчиться.", "Your baby is already learning when you hold them and answer a little coo."],
+  "faith": {
+    "goal": ["Маля чує, як ви молитеся й співаєте.", "Let your baby hear you pray and sing."],
+    "how": ["Потримайте дитину на руках під час короткого сімейного богослужіння. Помоліться разом за неї, заспівайте псалом чи гімн.", "Hold your baby through a short time of family worship. Pray together for your little one and sing a psalm or hymn."]
+  },
+  "ukr": {
+    "goal": ["Від перших тижнів говоріть із малям про те, що робите.", "Talk to your baby all through the day from the first weeks."],
+    "how": ["Вдягаючи маля, примовляйте «Ось ніжка, а ось шкарпетка». Зачекайте на звук і відгукніться.", "Name a foot and a sock as you get your baby dressed. Pause for a sound and answer it."]
+  },
+  "eng": {
+    "goal": ["Дайте маляті змалку чути й англійську.", "Make English familiar from the start too."],
+    "how": ["Гортайте разом картонну книжечку. Назвіть англійською те, на чому затримався погляд.", "Turn the pages of a board book together. Name whatever catches your baby’s eye in English."]
+  },
+  "mat": {
+    "goal": ["У грі маля помічає, як речі зникають і з’являються.", "Help your baby notice things coming and going."],
+    "how": ["Зіграйте в «ку-ку». Покладіть великий і малий м’ячі в кошик і дістаньте їх.", "Play peekaboo. Put a big ball and a small ball into a basket and take them out."]
+  },
+  "sci": {
+    "goal": ["Знайдіть нагоду щодня побути надворі.", "Spend time outside each day."],
+    "how": ["Зупиніться під деревом. Послухайте разом, як шелестить листя.", "Pause under a tree. Listen to the rustle of the leaves together."]
+  },
+  "his": {
+    "goal": ["Світ маляти починається з близьких.", "The people close to your baby are their first little world."],
+    "how": ["Називайте тих, хто заходить до кімнати. Помахайте рукою на прощання.", "Name people as they come into the room. Wave as they leave."]
+  },
+  "art": {
+    "goal": ["Нехай у маляти будуть колискові обома мовами.", "Share lullabies in both languages."],
+    "how": ["Сьогодні наспівайте знайому українську мелодію. Завтра перед сном спробуйте англійську колискову.", "Hum a familiar Ukrainian tune today. Try an English lullaby at bedtime tomorrow."]
+  },
+  "lif": {
+    "goal": ["Подбайте про безпечний сон малюка і власний відпочинок.", "Make sleep safe and get some rest yourself."],
+    "how": ["Для сну кладіть маля на спину на тверду рівну поверхню без м’яких речей. Коли не спить, викладайте на животик на підлозі під наглядом, а з екранів залиште лише відеодзвінки рідним. Домовтеся про огляди в педіатра й попросіть когось підмінити вас.", "For sleep, lay your baby on their back on a firm, flat surface with nothing soft in it. Try supervised tummy time on the floor while awake, book well-child visits and ask someone to give you a break. Keep screens for family video calls only."]
+  },
+  "ready": [
+    ["Обертається на голос", "Turns towards a voice"],
+    ["Відгукується звуками", "Makes sounds back"],
+    ["Тягнеться до іграшки", "Reaches for a toy"],
+    ["Долучається до гри в «ку-ку»", "Joins in peekaboo"]
+  ],
+  "minimum": ["Пригорніть маля, поговоріть із ним, заспівайте й помоліться.", "Hold your baby, talk, sing and pray."],
+  "notyet": ["Турбує, як маля чує, дивиться, їсть чи рухається? Зверніться до лікаря зараз.", "Worried about hearing, looking, feeding or movement? See a doctor now."],
+  "ahead": ["Приготуйте кошик, з якого маля зможе діставати іграшки.", "Set out a basket your little one can empty."],
+  "links": [
+    "/today/",
+    "/dytyna/",
+    "/den/"
+  ]
+},
+{
+  "age": 1,
+  "grade": null,
+  "stage": ["Перші кроки", "Little steps"],
+  "minutes": ["Без уроків", "No lessons"],
+  "heart": ["Коли дитина показує на щось пальчиком, назвіть це й дайте їй час відповісти.", "When your little one points, name what they see and give them time to answer."],
+  "faith": {
+    "goal": ["Дякуйте Богові за те, що дитина щойно побачила.", "Thank God for something your child has just seen."],
+    "how": ["Розгляньте сторінку дитячої Біблії без зображень Бога. Коротко подякуйте за щось знайоме, скажімо, за хліб.", "Look at a picture Bible page with no depiction of God. Say a short prayer of thanks for something familiar, like bread."]
+  },
+  "ukr": {
+    "goal": ["Нові слова найкраще запам’ятовуються в розмові.", "Build new words into conversation."],
+    "how": ["Покажіть котика в книжці й почекайте, поки дитина озветься. За день нехай назбирається 10–15 хвилин читання обома мовами разом.", "Point to a cat in a book and wait for a response. Short times with books in both languages can add up to 10–15 minutes a day."]
+  },
+  "eng": {
+    "goal": ["Поєднуйте англійські слова з рухами.", "Pair English words with actions."],
+    "how": ["Співайте й плескайте в долоні на слові «clap». Зробіть паузу, щоб дитина могла вам показати, що далі.", "Sing and clap on the word “clap”. Pause to let your child show you what comes next."]
+  },
+  "mat": {
+    "goal": ["Дайте дитині спробувати, що куди вміщається.", "Let your child discover what fits where."],
+    "how": ["Складіть вежу з кубиків. Разом знайдіть отвір для кожної фігурки в іграшці.", "Build a tower of blocks. Find the hole for each piece in a shape sorter together."]
+  },
+  "sci": {
+    "goal": ["Досліджуйте природу на дотик.", "Explore nature by touch."],
+    "how": ["Дайте торкнутися листочка, снігу чи води. Біля води завжди будьте на відстані витягнутої руки.", "Feel a leaf, snow or water together. Always stay within arm’s reach near water."]
+  },
+  "his": {
+    "goal": ["Знайомі справи допомагають відчути, що за чим іде.", "Familiar routines give a sense of sequence."],
+    "how": ["Перед виходом покажіть черевички. Повернувшись, разом поставте їх на місце.", "Point out the shoes before you go out. Put them away together when you get back."]
+  },
+  "art": {
+    "goal": ["У пісні дитина вже може вам підспівувати чи підтанцьовувати.", "Invite your child to join a song with a sound or a sway."],
+    "how": ["Заспівайте той самий приспів кілька разів. Повторіть рух, який дитина придумає сама.", "Repeat a familiar chorus. Copy a movement your child invents."]
+  },
+  "lif": {
+    "goal": ["Малюк допомагає вам у простих справах.", "Give your little helper a real job."],
+    "how": ["Складіть разом іграшки в коробку. Перед їдою помийте руки й покажіть, як їх витерти. Найкраще поки обійтися без екранів.", "Put toys in a box together. Wash hands before eating and show how to dry them. It’s best to skip screens for now."]
+  },
+  "ready": [
+    ["Показує, чого хоче", "Points to something they want"],
+    ["Каже знайомі слова", "Says familiar words"],
+    ["Ставить кубик на кубик", "Stacks one block on another"],
+    ["Кладе іграшку в коробку", "Puts a toy in a box"]
+  ],
+  "minimum": ["Погортайте книжку, заспівайте пісеньку й вийдіть надвір.", "Share a book, sing a song and go outside."],
+  "notyet": ["Якщо ближче до півтора року дитина ще не каже слів або не показує пальчиком, зверніться до лікаря.", "If your child has no words yet or isn’t pointing by about 18 months, see a doctor."],
+  "ahead": ["Придивіться, які слова дитина скоро зможе поєднати в коротку фразу.", "Listen for words your child might soon put together."],
+  "links": [
+    "/today/",
+    "/ukryttia/",
+    "/dytyna/"
+  ]
+},
+{
+  "age": 2,
+  "grade": null,
+  "stage": ["Перші кроки", "Little steps"],
+  "minutes": ["Без уроків", "No lessons"],
+  "heart": ["Прислухайтеся до перших коротких фраз і підхоплюйте розмову, навіть якщо зрозуміли тільки слово.", "Listen for little phrases and keep the conversation going even if you catch just one word."],
+  "faith": {
+    "goal": ["Перші три-чотири запитання про віру можна вивчити граючись.", "Learn the first three or four faith questions through play."],
+    "how": ["Запитайте під час гри «Хто тебе створив?» і підкажіть відповідь «Бог». Коли завините, попросіть пробачення й покажіть, як прощати.", "Ask “Who made you?” and supply the answer “God”. When you do wrong, say sorry and show how to forgive."]
+  },
+  "ukr": {
+    "goal": ["Допоможіть дитині складати по два-три слова докупи.", "Help two or three words grow into a sentence."],
+    "how": ["Коли почуєте «киця», додайте «киця спить». Повторюйте разом короткі віршики.", "When you hear “киця” (kitty), add “киця спить” (kitty is sleeping). Say short nursery rhymes together."]
+  },
+  "eng": {
+    "goal": ["Говоріть англійською про те, що роблять герої книжки.", "Talk in English about what the people in a book are doing."],
+    "how": ["Запитайте «What’s he doing?» і покажіть рухом. Підхопіть відповідь короткою фразою «He’s running».", "Ask “What’s he doing?” and act it out. Build on the answer with “He’s running”."]
+  },
+  "mat": {
+    "goal": ["Дитина розрізняє «один», «два», «ще» й «більше немає».", "Make “one”, “two”, “more” and “all gone” part of play."],
+    "how": ["Розкладіть шкарпетки парами за кольором. Полічіть останню пару й покажіть порожній кошик.", "Match socks by colour. Count the last pair and show the empty basket."]
+  },
+  "sci": {
+    "goal": ["Познайомтеся з голосами тварин.", "Get to know animal sounds."],
+    "how": ["Послухайте, як гавкає собака. Вдома вгадайте по черзі, хто як озивається.", "Listen to a dog barking. At home take turns making sounds and guessing the animal."]
+  },
+  "his": {
+    "goal": ["Згадайте разом недавню подію.", "Recall a small event together."],
+    "how": ["За вечерею розкажіть, де сьогодні гуляли. Зачекайте, може, дитина додасть, кого бачили.", "Over supper, start telling the story of today’s walk. Leave space for your child to add who was there."]
+  },
+  "art": {
+    "goal": ["Дайте волю рукам і відчуйте ритм.", "Explore marks, shapes and rhythm."],
+    "how": ["Помалюйте восковою крейдою й поліпіть із тіста. Виплескайте в долоні ритм улюбленої пісні.", "Draw with crayons and play with dough. Clap the beat of a favourite song."]
+  },
+  "lif": {
+    "goal": ["Дитина вчиться вибирати й називати свої почуття.", "Help your child make choices and name feelings."],
+    "how": ["Дайте вибрати кофту й допоможіть одягнутися. Назвіть уголос, коли дитина сердиться чи радіє. Екрани вмикайте зрідка й дивіться разом, година на день уже межа.", "Offer a choice of tops and help with dressing. Put anger or delight into words. Use screens rarely and together with an adult, with an hour a day as the outer limit."]
+  },
+  "ready": [
+    ["Поєднує два слова", "Puts two words together"],
+    ["Добирає пару за кольором", "Matches by colour"],
+    ["Наслідує голос тварини", "Copies an animal sound"],
+    ["Допомагає вдягатися", "Helps with dressing"]
+  ],
+  "minimum": ["Прочитайте по книжечці кожною мовою й прогуляйтеся.", "Read a little book in each language and take a walk."],
+  "notyet": ["Якщо у два з половиною роки дитина ще не поєднує двох слів, перевірте слух і зверніться до логопеда.", "If your child isn’t joining two words around two and a half, have hearing checked and see a speech therapist."],
+  "ahead": ["Зберіть кілька коротких історій, які буде весело розіграти.", "Find some short stories you could act out."],
+  "links": [
+    "/today/",
+    "/ukryttia/",
+    "/growing/"
+  ]
+},
+{
+  "age": 3,
+  "grade": null,
+  "stage": ["Гра й відкриття", "Play and wonder"],
+  "minutes": ["10–15 хв у грі", "10–15 minutes, through play"],
+  "heart": ["Якщо дитина просить розповісти ту саму історію ще раз, ось вам і заняття на сьогодні.", "If your child asks for the same story again, there’s today’s lesson."],
+  "faith": {
+    "goal": ["Розкажіть простою мовою десять біблійних історій від створення світу до воскресіння Христа й вивчіть близько десяти запитань із дитячого катехизису.", "Tell ten Bible stories from creation to Christ’s resurrection and learn about ten children’s catechism questions."],
+    "how": ["Почніть зі створення світу. На прогулянці пригадайте одне запитання.", "Begin with creation in your own words. Recall a question on your walk."]
+  },
+  "ukr": {
+    "goal": ["Дослухайтеся до рим і перших звуків.", "Listen for rhymes and initial sounds."],
+    "how": ["Доберіть риму до слова «мишка». Повільно вимовте «мишка» й «мама», протягуючи перший звук.", "Find a rhyme for “мишка”. Stretch out the first sound in “мишка” and “мама”."]
+  },
+  "eng": {
+    "goal": ["Нехай дитина переказує знайому історію за малюнками.", "Retell a familiar story from pictures."],
+    "how": ["Прочитайте англійську римівку й послухайте, як починаються слова. Перегорніть сторінку назад і разом розкажіть, що сталося.", "Read an English rhyme and listen for the first sounds. Turn back a page and tell the story together."]
+  },
+  "mat": {
+    "goal": ["Дитина лічить п’ять предметів, торкаючись кожного.", "Count five objects by touching each one."],
+    "how": ["Розкладіть на столі п’ять ложок і полічіть їх. Пошукайте на кухні круги й квадрати.", "Lay out five spoons and count them. Hunt for circles and squares in the kitchen."]
+  },
+  "sci": {
+    "goal": ["Помічайте, що змінюється з дня на день.", "Notice what changes from day to day."],
+    "how": ["Щоранку дивіться у вікно й малюйте, яка погода. Посійте зернятко й чекайте на паросток.", "Draw the weather you see through the window each morning. Sow a seed and watch for a shoot."]
+  },
+  "his": {
+    "goal": ["Познайомтеся ближче зі своєю вулицею.", "Get to know your street."],
+    "how": ["Покажіть, де ваша родина купує хліб. Поговоріть, хто його пече й хто ще допомагає людям поруч.", "Show where your family buys bread. Talk about the baker and other people who help nearby."]
+  },
+  "art": {
+    "goal": ["Спробуйте підхопити мелодію й зробити щось власноруч.", "Try matching a tune and making something by hand."],
+    "how": ["Наспівайте коротку мелодію по черзі. Розфарбуйте папір і разом виріжте з нього квітку.", "Take turns singing the same little tune. Paint some paper and cut a flower from it together."]
+  },
+  "lif": {
+    "goal": ["Навчіть дитину дбати про свій куточок і кликати на допомогу.", "Teach your child to care for one space and ask for help."],
+    "how": ["Разом приберіть поличку й розіграйте, до кого звернутися, якщо загубишся. Називайте частини тіла правильно й скажіть «Твоє тіло належить тобі». Поясніть, що від мами й тата не тримають таємниць, навіть якщо хтось просить мовчати, і назвіть ще когось із дорослих, кому можна все розповісти.", "Tidy a shelf and practise who to ask for help if lost. Use correct names for body parts and say “Your body is yours”. Explain that we keep no secrets from Mum and Dad, even if someone asks us to, and name another trusted adult they can tell."]
+  },
+  "ready": [
+    ["Переказує епізод за малюнком", "Tells part of a story from a picture"],
+    ["Лічить п’ять предметів", "Counts five objects"],
+    ["Прибирає одну поличку", "Tidies one shelf"],
+    ["Знає, кому сказати, якщо страшно", "Knows whom to tell when frightened"]
+  ],
+  "minimum": ["Розкажіть історію, заспівайте й полічіть сходинки.", "Tell a story, sing and count the stairs."],
+  "notyet": ["Важко всидіти до кінця казки? Читайте на підлозі, беріть коротші історії й розігруйте їх.", "Hard to sit through a story? Read shorter ones on the floor and act them out."],
+  "ahead": ["Підберіть для щоденного читання історії обома мовами.", "Choose stories in both languages for daily reading."],
+  "links": [
+    "/doma/#age-3",
+    "/ukryttia/",
+    "/doma/#week"
+  ]
+},
+{
+  "age": 4,
+  "grade": null,
+  "stage": ["Гра й відкриття", "Play and wonder"],
+  "minutes": ["15–25 хв у грі", "15–25 minutes, through play"],
+  "heart": ["Сьогодні можна знайти перший звук у слові, а завтра впізнати його в пісні.", "A sound your child hears at the start of a word today may turn up in a song tomorrow."],
+  "faith": {
+    "goal": ["Поєднайте двадцять біблійних історій в одну розповідь і вивчіть двадцять запитань та молитву «Отче наш».", "Tell twenty Bible stories in sequence as one story and learn twenty questions and the Lord’s Prayer."],
+    "how": ["Перед новою історією запитайте, що було раніше. Увечері повторіть разом частину молитви.", "Before a new story ask what came before. Repeat part of the prayer together tonight."]
+  },
+  "ukr": {
+    "goal": ["Дитина чує перший і останній звуки в слові й упізнає багато українських літер.", "Listen for first and last sounds and recognise many Ukrainian letters."],
+    "how": ["Після щоденного читання назвіть перший і останній звуки в слові «мак». Знайдіть «м» на сторінці.", "After today’s story, say the first and last sounds in “мак”. Find “м” on the page."]
+  },
+  "eng": {
+    "goal": ["Читайте англійською щодня й учіться чути склади.", "Read in English daily and listen for syllables."],
+    "how": ["Вимовте «rabbit» і плесніть у долоні на кожен склад. Послухайте, який звук чути на початку й наприкінці.", "Clap the syllables of “rabbit”. Listen for the sounds at either end."]
+  },
+  "mat": {
+    "goal": ["Лічіть до десяти, порівнюйте й продовжуйте візерунки.", "Count to ten, compare and continue patterns."],
+    "how": ["Викладіть по черзі ложки й виделки та запитайте, чого більше. Додайте ложку й запитайте «А скільки тепер?»", "Alternate spoons and forks and ask which there are more of. Add a spoon and ask “How many now?”"]
+  },
+  "sci": {
+    "goal": ["Простежте, як виростає метелик і як змінюється дерево за рік.", "Follow a butterfly’s life and a tree through the year."],
+    "how": ["Розкладіть по порядку малюнки від яйця до метелика. Виберіть дерево й замалюйте, який вигляд воно має зараз.", "Put pictures in order from egg to butterfly. Pick a tree and sketch its branches this week."]
+  },
+  "his": {
+    "goal": ["Складіть першу карту дому й подвір’я.", "Make a first map of your home and yard."],
+    "how": ["Позначте двері й доріжку. Покажіть, як до вас на свято прийдуть гості, і пригадайте, що святкуватимете.", "Mark the door and the path. Trace a guest’s route and talk about the holiday you’ll celebrate."]
+  },
+  "art": {
+    "goal": ["Співайте народних пісень обома мовами й ліпіть із глини.", "Sing folk songs in both languages and model with clay."],
+    "how": ["Виберіть по пісні кожною мовою. Виліпіть пташку чи звірятко, про яке співаєте.", "Pick a song in each language. Make a bird or animal from one of them."]
+  },
+  "lif": {
+    "goal": ["Дитина називає своє повне ім’я й чекає своєї черги.", "Practise giving a full name and waiting for a turn."],
+    "how": ["Пограйте в знайомство й представтеся повним іменем. Накривайте на стіл, по черзі розкладаючи серветки.", "Play at introductions using full names. Set the table together, taking turns to lay out napkins."]
+  },
+  "ready": [
+    ["Чує перший звук", "Hears an initial sound"],
+    ["Плескає в долоні по складах", "Claps syllables"],
+    ["Лічить до десяти", "Counts to ten"],
+    ["Називає своє ім’я та прізвище", "Gives a first and last name"],
+    ["Накриває на стіл", "Sets the table"]
+  ],
+  "minimum": ["Біблійна історія, римівка й кілька речей, які можна полічити.", "Share a Bible story and a rhyme, then count something nearby."],
+  "notyet": ["Ще не чує першого звука? Пограйтеся зі звуками ще кілька місяців, а літери відкладіть.", "Can’t pick out the first sound? Play sound games for a few more months and leave letters till later."],
+  "ahead": ["Перед початком читання перевірте слух і зір дитини.", "Have hearing and sight checked before reading lessons begin."],
+  "links": [
+    "/doma/#age-3",
+    "/books/",
+    "/doma/#week",
+    "/ukryttia/"
+  ]
+},
+{
+  "age": 5,
+  "grade": null,
+  "stage": ["Гра й відкриття", "Play and wonder"],
+  "minutes": ["30–40 хв за два-три рази", "30–40 minutes in two or three short stretches"],
+  "heart": ["Почніть із того, що дитина вже чує в слові, і дайте час навчитися зливати звуки в склад.", "Start with the sounds your child can hear and take your time blending them."],
+  "faith": {
+    "goal": ["За рік познайомтеся із сорока біблійними історіями й сорока запитаннями та вивчіть Псалом 22 за Огієнком (23 в англійській Біблії).", "Work towards forty Bible stories, forty questions and Psalm 23 (22 in Ohienko’s Ukrainian numbering)."],
+    "how": ["Цього тижня перекажіть знайому історію за вечерею. Повторюйте псалом потроху.", "Retell a familiar story over supper this week. Learn the psalm a little at a time."]
+  },
+  "ukr": {
+    "goal": ["Познайомтеся з усіма літерами й звуками, а коли дитина готова, читайте склади й короткі слова.", "Learn all the letters and sounds, moving to syllables and short words when ready."],
+    "how": ["Протягніть «м» і плавно перейдіть до «а». Спробуйте прочитати «ма», а тоді «мама».", "Stretch out “м” and glide into “а”. Try “ма” and then “мама”."]
+  },
+  "eng": {
+    "goal": ["Поки що слухайте, співайте й розмовляйте англійською.", "Keep listening, singing and speaking in English."],
+    "how": ["Заспівайте про іграшку й попросіть принести її. Читати по-англійськи беріться, тільки якщо дитині дуже хочеться.", "Sing about a toy and ask your child to fetch it. Leave reading unless your child is eager."]
+  },
+  "mat": {
+    "goal": ["Лічіть до двадцяти й додавайте та віднімайте в межах десяти на предметах.", "Count to twenty and add and subtract within ten using objects."],
+    "how": ["Полічіть яблука, кілька сховайте й полічіть решту. Виміряйте стіл долоньками, а потім мотузкою.", "Count apples, hide some and count what’s left. Measure the table in hand spans and then with string."]
+  },
+  "sci": {
+    "goal": ["Дослідіть п’ять чуттів і зміну дня й ночі.", "Explore the five senses and day and night."],
+    "how": ["Спробуйте впізнати яблуко на дотик або за запахом. Посвітіть ліхтариком на м’яч і поверніть його іншим боком до світла.", "Try recognising an apple by touch or smell. Shine a flashlight on a ball and turn the other side towards the light."]
+  },
+  "his": {
+    "goal": ["Дитина впізнає Україну на карті та її прапор.", "Recognise Ukraine on a map and know its flag."],
+    "how": ["Позначте, де живуть друзі, й намалюйте прапор. Згадайте, на яку пору року припадає улюблене свято.", "Mark where friends live and draw the flag. Recall which season a favourite holiday falls in."]
+  },
+  "art": {
+    "goal": ["Малюйте з натури й тримайте ритм.", "Draw from life and keep a beat."],
+    "how": ["Намалюйте яблуко зі столу. Відбийте ложками ритм пісеньки.", "Draw the apple on the table. Tap the beat of a song with spoons."]
+  },
+  "lif": {
+    "goal": ["Дитина сама одягається, застеляє ліжко й знає, як покликати на допомогу.", "Practise getting dressed, making the bed and calling for help."],
+    "how": ["Вранці дайте час упоратися без вас. Вивчіть напам’ять українські номери 101, 102, 103 або 112 і потренуйтеся на іграшковому телефоні.", "Allow time in the morning to manage alone. Learn Ukraine’s emergency numbers 101, 102, 103 or 112 by heart and practise on a toy phone."]
+  },
+  "ready": [
+    ["Упізнає літери й називає звуки", "Matches letters to sounds"],
+    ["Лічить до двадцяти", "Counts to twenty"],
+    ["Додає на предметах", "Adds with objects"],
+    ["Одягається самостійно", "Gets dressed independently"],
+    ["Пам’ятає, куди дзвонити в разі небезпеки", "Remembers how to call for help"]
+  ],
+  "minimum": ["Десять хвилин пограйтеся зі звуками, почитайте вголос і прогуляйтеся.", "Play with sounds for ten minutes, read aloud and take a walk."],
+  "notyet": ["У п’ять років часто ще важко зливати звуки в склад. Поверніться до ігор на слух і спробуйте ще раз за шість тижнів.", "Blending can still be hard at five. Go back to listening games and try again in six weeks."],
+  "note": ["В Україні останній рік дошкільної освіти обов’язковий. Можна займатися вдома. Уточніть у місцевому відділі освіти, що потрібно показати.", "The last preschool year is compulsory in Ukraine. You can teach at home. Ask your local education office what they need to see."],
+  "ahead": ["Навесні уточніть у школі, як записати дитину до першого класу на сімейну форму навчання.", "In spring, ask the school how to enrol for grade 1 in the family (home) form."],
+  "links": [
+    "/doma/#age-3",
+    "/books/",
+    "/doma/#official",
+    "/doma/#week"
+  ]
+},
+{
+  "age": 6,
+  "grade": 1,
+  "stage": ["Закладаємо основи", "Foundations"],
+  "minutes": ["Близько півтори години", "About 1½ hours"],
+  "heart": ["Кілька рядків, які дитина прочитала й зрозуміла сама, — добра робота на сьогодні.", "A few lines your child reads and understands on their own are a good day’s work."],
+  "faith": {
+    "goal": ["Читайте біблійні історії від Буття до книги Ісуса Навина й вивчіть Десять заповідей.", "Follow the stories from Genesis to Joshua and learn the Ten Commandments."],
+    "how": ["Прочитайте про покликання Аврама у книзі Буття, розділ 12. Щотижня вибирайте вірш для запам’ятовування.", "Read about Abram’s call in Genesis 12. Choose a verse to learn each week."]
+  },
+  "ukr": {
+    "goal": ["Дитина читає короткі тексти вголос і пише від руки літери й прості речення.", "Read short texts aloud and form letters and simple sentences by hand."],
+    "how": ["Прочитайте по черзі кілька рядків. Запропонуйте написати коротку записку для когось із рідних.", "Take turns reading a few lines. Invite your child to write a little note to a relative."]
+  },
+  "eng": {
+    "goal": ["Продовжуйте багато розмовляти, а читати починайте, коли українською вже легко.", "Keep talking and start English phonics once Ukrainian reading comes easily."],
+    "how": ["Пограйте в крамницю англійською. Якщо час братися за літери, складіть зі звуків слово «cat».", "Play shops in English. If your child is ready, blend the sounds in “cat”."]
+  },
+  "mat": {
+    "goal": ["Вивчіть числа до ста й додавайте та віднімайте в межах десяти вже без пальців.", "Learn numbers to 100 and add and subtract within ten without fingers."],
+    "how": ["Зберіть десятки з паличок і полічіть їх. Коли дитина вже легко додає й віднімає в межах десяти, спробуйте додавати й віднімати в межах двадцяти.", "Bundle sticks in tens and count them. Once sums within ten come easily, try adding and subtracting within twenty."]
+  },
+  "sci": {
+    "goal": ["Навчіться відрізняти живе від неживого.", "Distinguish living things from non-living things."],
+    "how": ["Порівняйте камінець і рослину в горщику. Щодня замальовуйте погоду й стежте, як росте рослина.", "Compare a pebble with a potted plant. Draw the weather each day and watch the plant grow."]
+  },
+  "his": {
+    "goal": ["Відкривайте стародавній світ і біблійні краї через розповіді.", "Discover the ancient world and Bible lands through stories."],
+    "how": ["Розкажіть про життя біля Нілу. Знайдіть Єгипет на карті й пригадайте, хто з біблійних героїв там жив.", "Tell a story about life beside the Nile. Find Egypt on a map and recall who lived there in the Bible."]
+  },
+  "art": {
+    "goal": ["Дитина вчиться співати на слух і щомісяця уважно розглядає одну картину.", "Learn songs by ear and study one painting each month."],
+    "how": ["Наспівайте мелодію по черзі. Подивіться на картину, відверніться й розкажіть, що запам’яталося.", "Take turns humming a tune. Look at a picture, turn away and describe what you remember."]
+  },
+  "lif": {
+    "goal": ["Довірте дитині щоденну справу й перші кишенькові гроші.", "Give your child a daily job and some responsibility for pocket money."],
+    "how": ["Домовтеся, хто поливає квіти, а дорогою на прогулянку разом потренуйтеся безпечно переходити вулицю. Покажіть, як частину грошей відкладати, а частиною ділитися.", "Agree who will water the plants and practise crossing the road safely together on your walk. Show how to save some money and give some away."]
+  },
+  "ready": [
+    ["Читає короткий текст уголос", "Reads a short text aloud"],
+    ["Пише речення від руки", "Writes a sentence by hand"],
+    ["Додає й віднімає в межах десяти", "Adds and subtracts within ten"],
+    ["Виконує щоденне доручення", "Does a daily chore"]
+  ],
+  "minimum": ["Почитайте Біблію, відведіть по десять хвилин на читання й математику.", "Read the Bible and give reading and maths ten minutes each."],
+  "notyet": ["Ще повільно читає по складах? Читайте разом по десять хвилин щодня, англійські літери зачекають.", "Still sounding out syllables slowly? Read together for ten minutes daily and let English phonics wait."],
+  "ahead": ["Доберіть на наступний рік легкі тексти, де дитина зможе прочитати кожне слово.", "Set aside easy stories with words your child can sound out."],
+  "links": [
+    "/doma/#age-6",
+    "/books/",
+    "/games/stories/",
+    "/uroky/",
+    "/doma/#official"
+  ]
+},
+{
+  "age": 7,
+  "grade": 2,
+  "stage": ["Закладаємо основи", "Foundations"],
+  "minutes": ["Близько 2 годин", "About 2 hours"],
+  "heart": ["Попросіть дитину переказати найцікавіше й дайте договорити до кінця.", "Ask for the best bit of the story and give your child time to tell it all."],
+  "faith": {
+    "goal": ["Прочитайте історії від суддів до царів і вивчіть Апостольський символ віри.", "Read from the judges to the kings and learn the Apostles’ Creed."],
+    "how": ["Розкажіть, як Бог обрав Давида (1 Самуїла 16). Повторіть разом частину символу віри.", "Tell how God chose David in 1 Samuel 16. Practise part of the creed together."]
+  },
+  "ukr": {
+    "goal": ["Дитина вільно читає прості історії, переказує й охайно пише три-чотири речення.", "Read simple stories fluently, tell them back and write three or four neat sentences."],
+    "how": ["Дочитайте оповідання й закрийте книжку. Дайте спершу розповісти, а тоді записати найцікавіше.", "Finish a story and close the book. Tell the best part aloud before writing it down."]
+  },
+  "eng": {
+    "goal": ["Для перших книжечок опануйте короткі голосні й сполучення приголосних.", "Practise short vowels and consonant blends in early readers."],
+    "how": ["Прочитайте «sit» і «stop», вимовляючи кожен звук. Знайдіть знайомі слова в легкій історії.", "Sound out “sit” and “stop”. Look for familiar words in an easy story."]
+  },
+  "mat": {
+    "goal": ["Додавайте й віднімайте в межах ста з переходом через десяток та вчіть таблицю множення на 2, 3, 4 і 5.", "Add and subtract across tens within 100 and learn the two to five times tables."],
+    "how": ["Поділіть порівну монети між іграшками й порахуйте решту від покупки. Виставте на годиннику час закриття крамниці.", "Share coins equally among toys and work out the change from a purchase. Set a clock to show when the shop closes."]
+  },
+  "sci": {
+    "goal": ["Дослідіть, де живуть тварини, а також воду, світло й тінь.", "Explore animal habitats, water, light and shadow."],
+    "how": ["Поспостерігайте за птахами біля води з безпечного місця. Простежте, як за день зміщується тінь дерева.", "Watch birds near water from a safe spot. Track a tree’s shadow through the day."]
+  },
+  "his": {
+    "goal": ["Познайомтеся з Римом, першими християнами, Київською Руссю та хрещенням Русі.", "Explore Rome, early Christians, Kyivan Rus and the baptism of Rus."],
+    "how": ["Знайдіть Рим і Київ на карті. Перекажіть по одній історії про кожне місто.", "Find Rome and Kyiv on a map. Tell a story about each city."]
+  },
+  "art": {
+    "goal": ["Якщо є змога, почніть грати на сопілці, блокфлейті чи фортепіано.", "Begin sopilka, recorder or piano if possible."],
+    "how": ["Послухайте, як звучить інструмент. Спробуйте відтворити початок знайомої пісні.", "Listen to the instrument together. Try playing the opening of a familiar song."]
+  },
+  "lif": {
+    "goal": ["Дитина допомагає готувати й чемно говорить телефоном.", "Help cook and practise polite phone calls."],
+    "how": ["Разом приготуйте сніданок і зателефонуйте рідним. Підшукайте заняття з плавання.", "Make breakfast together and phone a relative. Look into swimming lessons."]
+  },
+  "ready": [
+    ["Переказує прочитане", "Retells a story"],
+    ["Пише три-чотири речення", "Writes three or four sentences"],
+    ["Читає прості англійські слова", "Sounds out simple English words"],
+    ["Обчислює решту від покупки", "Works out change"],
+    ["Визначає час за годинником", "Tells the time"]
+  ],
+  "minimum": ["Біблія, по десять хвилин читання й математики та одне речення від руки.", "Read the Bible, spend ten minutes each on reading and maths, and write one sentence."],
+  "notyet": ["Вгадує слова? Поверніться до текстів на вже знайомі звуки й літери. Якщо за рік щоденних занять поступ невеликий, попросіть обстежити дитину на дислексію.", "Guessing words? Go back to texts your child can sound out. If a year of daily practice brings little progress, ask for a dyslexia assessment."],
+  "ahead": ["Запитайте в церкві, за яким катехизисом краще займатися.", "Ask your church which catechism to use next year."],
+  "links": [
+    "/doma/#age-6",
+    "/books/",
+    "/games/stories/",
+    "/uroky/"
+  ]
+},
+{
+  "age": 8,
+  "grade": 3,
+  "stage": ["Закладаємо основи", "Foundations"],
+  "minutes": ["Близько 2,5 години", "About 2½ hours"],
+  "heart": ["Дайте дитині щодня прочитати сторінку самостійно й послухайте, що її здивувало.", "Let your child read a page alone each day and listen for what surprised them."],
+  "faith": {
+    "goal": ["Читайте псалми й пророків, зокрема Йону й Даниїла, і почніть повний катехизис.", "Read psalms and prophets, including Jonah and Daniel, and begin a full catechism."],
+    "how": ["З’ясуйте, яким користується ваша церква: Вестмінстерським коротким чи Баптистським 1695 року. Беріть приблизно одне запитання на тиждень.", "Use the one your church follows, either the Westminster Shorter or the Baptist catechism of 1695. Take about one question a week."]
+  },
+  "ukr": {
+    "goal": ["Вивчайте частини мови й учіться писати абзац.", "Learn parts of speech and write a paragraph."],
+    "how": ["На сторінці, яку дитина сьогодні прочитала сама, знайдіть іменники й дієслова. Напишіть абзац про одного героя.", "Find nouns and verbs on the page your child read alone today. Write a paragraph about a character."]
+  },
+  "eng": {
+    "goal": ["Розберіться з довгими голосними й частими словами, що читаються не за правилом.", "Learn long vowels and common irregular words."],
+    "how": ["Порівняйте «cap» і «cape». Знайдіть слово «said» і спишіть речення з ним.", "Compare “cap” with “cape”. Find “said” and copy the sentence it’s in."]
+  },
+  "mat": {
+    "goal": ["Вивчіть таблицю множення до десяти й письмово додавайте та віднімайте в межах тисячі.", "Learn times tables to ten and written addition and subtraction to 1,000."],
+    "how": ["Запишіть у стовпчик, скільки сторінок разом у двох книжках, а тоді знайдіть різницю. Зігніть аркуш навпіл і ще раз навпіл, щоб побачити перші дроби.", "Use columns to add two books’ page counts and find the difference. Fold paper into halves and quarters for a first look at fractions."]
+  },
+  "sci": {
+    "goal": ["Досліджуйте тіло людини, прості механізми й гірські породи.", "Explore the body, simple machines and rocks."],
+    "how": ["Роздивіться, як згинається рука в лікті. Спробуйте зрушити камінець паличкою як важелем.", "Look at how an elbow bends. Use a stick as a lever to move a pebble."]
+  },
+  "his": {
+    "goal": ["Розкажіть про Середньовіччя, Реформацію та козаків.", "Share stories of the Middle Ages, Reformation and Cossacks."],
+    "how": ["Виберіть одну подію з кожної доби. Розкладіть малюнки в тому порядку, у якому відбувалися події.", "Pick an event from each. Put drawings of them in time order."]
+  },
+  "art": {
+    "goal": ["Почніть читати ноти й вивчайте по гімну на місяць.", "Begin reading music and learn a hymn each month."],
+    "how": ["Знайдіть початок мелодії в нотах. Ведіть пальцем за нотами, поки співаєте.", "Find the start of the tune on the score. Follow the notes with a finger as you sing."]
+  },
+  "lif": {
+    "goal": ["Покажіть перші кроки домедичної допомоги й домовтеся виходити в інтернет тільки з дорослим.", "Practise basic first aid and agree to go online only with an adult."],
+    "how": ["Розіграйте виклик допомоги та покажіть, як наклеїти пластир. Нагадайте, що опік охолоджують під прохолодною проточною водою.", "Rehearse calling for help and putting on a plaster. Explain how to cool a burn under cool running water."]
+  },
+  "ready": [
+    ["Читає сторінку самостійно", "Reads a page alone"],
+    ["Пише зв’язний абзац", "Writes a connected paragraph"],
+    ["Множить у межах таблиці", "Uses the times tables"],
+    ["Показує половину й чверть", "Shows a half and a quarter"],
+    ["Може викликати допомогу", "Can call for help"]
+  ],
+  "minimum": ["П’ятнадцять хвилин самостійного читання, трохи таблиці множення й усний переказ.", "Read independently for fifteen minutes, practise times tables and tell back a story."],
+  "notyet": ["Не запам’ятовується таблиця? Беріть по п’ять прикладів на день, викладайте предмети рядами й наспівуйте відповіді. Залиште таблицю під рукою й рухайтеся далі.", "Tables won’t stick? Try five facts a day, arrange objects in rows and sing the answers. Keep a table card handy and carry on."],
+  "ahead": ["Доберіть нескладну книжку англійською з короткими розділами.", "Find an easy English book with short chapters."],
+  "links": [
+    "/doma/#age-6",
+    "/catechism/",
+    "/games/catechism/",
+    "/games/road/",
+    "/pilgrim/",
+    "/uroky/"
+  ]
+},
+{
+  "age": 9,
+  "grade": 4,
+  "stage": ["Закладаємо основи", "Foundations"],
+  "minutes": ["Близько 3 годин", "About 3 hours"],
+  "heart": ["Дайте дитині самій спланувати ранок і залиште час обговорити прочитане.", "Let your child plan the morning and leave time to talk about their reading."],
+  "faith": {
+    "goal": ["Прочитайте про життя Ісуса в Євангелії від Луки, а далі — Дії апостолів.", "Follow Jesus’ life in Luke and go on to Acts."],
+    "how": ["Виберіть короткий уривок для самостійного читання. Запитайте, що дитині хочеться перечитати разом.", "Choose a short passage for your child to read alone. Ask what they’d like to reread together."]
+  },
+  "ukr": {
+    "goal": ["Закріпіть правопис і потренуйтеся писати короткі твори.", "Practise spelling and short compositions."],
+    "how": ["Запропонуйте написати про недавню поїздку й перевірити одне правило. Запитайте в школі, як цьогоріч оцінюватимуть знання наприкінці початкової школи.", "Write about a recent journey and check one spelling rule. Ask the school how it will assess children finishing primary school this year."]
+  },
+  "eng": {
+    "goal": ["Читайте дитячі книжки з розділами й пишіть англійською цілий абзац.", "Read chapter books and write a paragraph in English."],
+    "how": ["Зупиніться наприкінці розділу. Запропонуйте написати, що може статися далі й чому.", "Pause at the end of a chapter. Write what might happen next and why."]
+  },
+  "mat": {
+    "goal": ["Працюйте з числами до мільйона, множте й діліть у стовпчик, знаходьте площу та дріб від числа.", "Use numbers up to a million, long multiplication and division, area and fractions of a number."],
+    "how": ["Намалюйте на папері в клітинку город і обчисліть його площу. Відведіть чверть під моркву.", "Draw a garden on squared paper and find its area. Set aside a quarter for carrots."]
+  },
+  "sci": {
+    "goal": ["Дослідіть екосистеми, електрику й Сонячну систему.", "Explore ecosystems, electricity and the solar system."],
+    "how": ["Намалюйте, хто чим живиться в ставку, а ввечері пошукайте Місяць. Для дослідів з електрикою використовуйте лише батарейки.", "Draw a pond food chain and look for the Moon tonight. Use only batteries for electricity experiments."]
+  },
+  "his": {
+    "goal": ["Доберіть десять-дванадцять історій про Україну від 1700 року та про Америку.", "Choose ten or twelve stories from Ukraine since 1700 and from America."],
+    "how": ["Розкажіть про письменника, винахідницю чи шлях до незалежності. Говоріть правдиво й бережно, а докладне вивчення тяжких подій ХХ століття залиште на 10–11 класи.", "Tell of a writer, an inventor or the road to independence. Be honest and gentle, saving the painful twentieth century for fuller study in grades 10–11."]
+  },
+  "art": {
+    "goal": ["Спробуйте малювати в перспективі та музикувати в гурті.", "Try perspective drawing and making music with others."],
+    "how": ["Намалюйте дорогу, що вдалині здається вужчою. Довідайтеся, де можна співати в хорі чи грати в ансамблі.", "Draw a road narrowing in the distance. Look for a choir or ensemble to join."]
+  },
+  "lif": {
+    "goal": ["Дитина планує свій ранок і готує одну страву.", "Plan a morning and cook one meal."],
+    "how": ["Нехай складе план на завтра й приготує сніданок під вашим наглядом. Проїдьте разом громадським транспортом, доручивши дитині стежити за зупинками.", "Have your child plan tomorrow and make breakfast with you nearby. Ride public transport together and let them watch for the stop."]
+  },
+  "ready": [
+    ["Пише короткий твір", "Writes a short composition"],
+    ["Читає розділ англійською", "Reads a chapter in English"],
+    ["Знаходить частину числа", "Finds a fraction of a number"],
+    ["Планує ранок", "Plans the morning"],
+    ["Готує просту страву", "Cooks a simple meal"]
+  ],
+  "minimum": ["Почитайте, зробіть сторінку з математики й перекажіть прочитане.", "Read, do one page of maths and tell back what you read."],
+  "notyet": ["Писати боляче? Нехай дитина продиктує вам речення й перепише його, коли зможе. Перевірте зір і те, як дитина тримає ручку.", "Does writing hurt? Take down a sentence your child dictates and let them copy it when able. Check pencil grip and eyesight."],
+  "ahead": ["Заведіть зошит, куди дитина зможе записувати хід дослідів.", "Set aside a notebook for experiments."],
+  "links": [
+    "/doma/#age-6",
+    "/games/two-by-two/",
+    "/games/joseph/",
+    "/games/paul/",
+    "/games/timeline/",
+    "/chapters/",
+    "/uroky/"
+  ]
+},
+{
+  "age": 10,
+  "grade": 5,
+  "stage": ["До самостійності", "The bridge to independence"],
+  "minutes": ["Близько 3,5–4 годин", "About 3½–4 hours"],
+  "heart": ["Доручіть дитині невелику частину роботи й домовтеся, коли разом її переглянете.", "Hand over a small piece of work and agree when you’ll look at it together."],
+  "faith": {
+    "goal": ["Простежте, як частини Біблії пов’язані між собою, і закріпіть відповіді на запитання 1–40 катехизису.", "See how the Bible fits together and know catechism answers 1–40 well."],
+    "how": ["Складіть разом одне речення про всю біблійну історію. Покажіть, де в ній місце сьогоднішнього уривка.", "Sum up the Bible story together in one sentence. Find where today’s passage fits."]
+  },
+  "ukr": {
+    "goal": ["Почніть окремо вивчати літературу й систематизуйте знання з граматики.", "Begin literature study and put grammar knowledge in order."],
+    "how": ["Складіть план оповідання. Виберіть речення й поясніть, як у ньому пов’язані слова.", "Outline a story. Choose one sentence and explain how the words fit together."]
+  },
+  "eng": {
+    "goal": ["Перевірте рівень англійської й навчіться називати знайомі граматичні явища.", "Check English level and give familiar grammar patterns their names."],
+    "how": ["Пошукайте в тексті дієслова й назвіть їхні часи. Орієнтир для шкільної англійської — A2–B1, для рідної — читання на рівні свого класу.", "Find verbs in a passage and name their tenses. Aim for roughly A2–B1 in school English or grade-level reading for a native speaker."]
+  },
+  "mat": {
+    "goal": ["Поєднайте звичайні й десяткові дроби та почніть рівняння з одним невідомим.", "Connect fractions with decimals and solve equations with one unknown."],
+    "how": ["Позначте половину смужки паперу дробами ½ і 0,5. Запишіть рівняння, щоб знайти, скільки бракує до цілого.", "Label half a paper strip both ½ and 0.5. Write an equation for the missing part of the whole."]
+  },
+  "sci": {
+    "goal": ["Вивчайте природничі науки й ведіть зошит для дослідів.", "Keep a lab notebook for general science."],
+    "how": ["Порівняйте, як розчиняється цукор у теплій і холодній воді. Спершу запишіть, чого очікуєте, а потім — що побачили.", "Compare sugar dissolving in warm and cold water. Write a prediction first and observations afterwards."]
+  },
+  "his": {
+    "goal": ["Дізнайтеся, звідки ми знаємо про минуле, і зробіть огляд історії України й рідного краю.", "Learn how we know about the past, with an overview of Ukrainian and local history."],
+    "how": ["Знайдіть стару світлину вулиці й з’ясуйте, що тоді відбувалося в Україні. Що з неї можна довідатися, а про що доведеться запитати?", "Place an old street photo on a timeline of Ukraine. What can the photo tell you and what do you still need to ask?"]
+  },
+  "art": {
+    "goal": ["Здійсніть невелику мандрівку історією мистецтва.", "Take a walk through art history."],
+    "how": ["Роздивіться будинки різних часів. Замалюйте два вікна й порівняйте оздоблення.", "Look at buildings from different periods. Sketch two windows and compare the decoration."]
+  },
+  "lif": {
+    "goal": ["Учіться планувати витрати, берегти дружбу й чесно працювати за комп’ютером.", "Practise budgeting, friendship and honest computer use."],
+    "how": ["Наберіть на комп’ютері тижневий бюджет і збережіть файл у своїй папці. Домовтеся, що ШІ може пояснити складне, а роботу дитина пише сама. Знайдіть час удвох поговорити про друзів і завчасно, ще до змін, про статеве дозрівання.", "Type a weekly budget and save the file in a folder. Agree that AI can explain a problem while your child writes their own work. Make time alone to talk about friends and to explain puberty before changes begin."]
+  },
+  "ready": [
+    ["Складає план тексту", "Outlines a text"],
+    ["Записує дріб двома способами", "Writes a fraction two ways"],
+    ["Описує дослід", "Records an experiment"],
+    ["Зберігає й знаходить свій файл", "Saves and finds a file"],
+    ["Планує витрати на тиждень", "Plans a week’s spending"]
+  ],
+  "minimum": ["Біблія, математика, читання й один написаний абзац.", "Read the Bible, do maths, read and write one paragraph."],
+  "notyet": ["Важко працювати без вас? Запишіть три справи й домовтеся за двадцять хвилин разом подивитися, що вдалося.", "Struggling to work alone? List three tasks and check in together after twenty minutes."],
+  "ahead": ["Обговоріть, над чим дитині цікаво було б працювати кілька тижнів.", "Talk about something your child would enjoy working on for several weeks."],
+  "links": [
+    "/doma/#age-10",
+    "/start/",
+    "/level/",
+    "/english/",
+    "/games/nehemiah/",
+    "/games/tyndale/",
+    "/games/voyage/"
+  ]
+},
+{
+  "age": 11,
+  "grade": 6,
+  "stage": ["До самостійності", "The bridge to independence"],
+  "minutes": ["Близько 4 годин", "About 4 hours"],
+  "heart": ["Нехай дитина сама доведе до кінця першу довгу справу, знаючи, що може попросити допомоги.", "Let your child see a first long project through, knowing they can ask for help."],
+  "faith": {
+    "goal": ["Навчіться розбирати уривок Писання, дійдіть до 75-го запитання катехизису й знайдіть невелику справу в церкві.", "Study a Bible passage in context, reach catechism question 75 and take on a small church task."],
+    "how": ["Прочитайте, що було до й після обраного уривка. Запитайте в церкві, де потрібні руки цього тижня.", "Read what comes before and after a passage. Ask where an extra pair of hands would help at church this week."]
+  },
+  "ukr": {
+    "goal": ["Читайте зарубіжну літературу й пишіть твори на сторінку.", "Read world literature and write one-page essays."],
+    "how": ["Виберіть один учинок героя, з яким не згодні. Поясніть чому й наведіть приклад із твору.", "Pick a character’s decision you disagree with. Explain why and give an example from the story."]
+  },
+  "eng": {
+    "goal": ["Об’єднайте кілька абзаців про прочитане англійською в коротке есе.", "Read literature in English and build paragraphs into a short essay."],
+    "how": ["Присвятіть кожен абзац одній думці. За бажанням знайдіть у тексті слова з грецькими чи латинськими коренями.", "Give each paragraph a point of its own. If interested, look for words with Greek or Latin roots."]
+  },
+  "mat": {
+    "goal": ["Розберіться з відношеннями, відсотками, від’ємними числами й координатами.", "Explore ratios, percentages, negative numbers and coordinates."],
+    "how": ["Перерахуйте складники рецепта на меншу порцію та обчисліть, скільки відсотків від початкової кількості це становить. Нанесіть на графік температуру вище й нижче нуля.", "Scale down a recipe and work out what percentage of the original it is. Plot temperatures above and below zero on a graph."]
+  },
+  "sci": {
+    "goal": ["Вивчайте Землю, біологію й географію з картою під рукою.", "Study earth science, biology and geography with maps."],
+    "how": ["Простежте шлях річки від витоку до гирла. Дослідіть, як змінюються береги й рослини вздовж неї.", "Trace a river from source to mouth. Investigate how banks and plants change along it."]
+  },
+  "his": {
+    "goal": ["Розгляньте Стародавній Схід, Грецію й Рим поруч із біблійною історією.", "Study the ancient East, Greece and Rome alongside Bible history."],
+    "how": ["Проведіть дві паралельні лінії часу. На одній позначте події в Римі, на іншій — подорожі Павла.", "Draw parallel timelines. Mark events in Rome on one and Paul’s travels on the other."]
+  },
+  "art": {
+    "goal": ["Дайте дитині обрати одне мистецтво, якому хочеться приділити більше часу.", "Choose one art to explore in depth."],
+    "how": ["Домовтеся, що спробувати цього тижня. Збережіть малюнок чи запис мелодії, щоб потім помітити зміни.", "Agree on something to try this week. Keep a sketch or recording so you can notice changes later."]
+  },
+  "lif": {
+    "goal": ["Першим тривалим проєктом може стати корисна робота вдома.", "A first long project can be a useful job at home."],
+    "how": ["Разом огляньте, що треба полагодити, й розбийте роботу на кроки. Покажіть, як безпечно користуватися інструментом чи зашити розрив.", "Look for something that needs mending and break the task into steps. Demonstrate safe tool use or how to sew up a tear."]
+  },
+  "ready": [
+    ["Читає уривок у контексті", "Reads a passage in context"],
+    ["Пише твір на сторінку", "Writes a one-page essay"],
+    ["Обчислює відсоток", "Works out a percentage"],
+    ["Читає карту", "Reads a map"],
+    ["Завершує тривалий проєкт", "Finishes a long project"]
+  ],
+  "minimum": ["Біблія, двадцять хвилин математики, читання й прогулянка.", "Read the Bible, spend twenty minutes on maths, read and take a walk."],
+  "notyet": ["З дробами ще непевно? Зупиніться й на місяць поверніться до дробів за п’ятий клас. Вони знадобляться майже на кожному наступному кроці.", "Still shaky on fractions? Pause and revisit grade 5 fractions for a month. So much of the maths ahead depends on them."],
+  "ahead": ["Довідайтеся, де можна буде безпечно проводити досліди з фізики й хімії.", "Find out where you can do physics and chemistry experiments safely."],
+  "links": [
+    "/doma/#age-10",
+    "/workbook/",
+    "/games/promise/",
+    "/games/holy-war/",
+    "/english/",
+    "/uroky/"
+  ]
+},
+{
+  "age": 12,
+  "grade": 7,
+  "stage": ["Чому саме так?", "Asking why"],
+  "minutes": ["Близько 4,5 години", "About 4½ hours"],
+  "heart": ["Коли підліток запитує «Чому?», спробуйте разом знайти підстави для відповіді.", "When your teenager asks why, look for the reasons together."],
+  "faith": {
+    "goal": ["Завершіть катехизис і прочитайте Римлян 1–8, думаючи, як відповісти другові.", "Finish the catechism and read Romans 1–8 with a friend’s questions in mind."],
+    "how": ["Виберіть одне запитання друга. Знайдіть потрібний уривок і спробуйте відповісти звичайними словами.", "Pick a question a friend has asked. Find a relevant passage and try an answer in everyday words."]
+  },
+  "ukr": {
+    "goal": ["Вивчайте синтаксис і початки логіки (де міркування хибне) та пишіть есе з аргументами.", "Study sentence structure and basic logic (how arguments go wrong) and argue a case in writing."],
+    "how": ["Розберіть складне речення з есе. Перевірте, чи з наведеного прикладу справді випливає висновок.", "Take apart a complex sentence in an essay. Check whether the conclusion really follows from the example."]
+  },
+  "eng": {
+    "goal": ["Читайте романи й перейдіть від есе з п’яти абзаців до вільнішої форми.", "Read novels and move from the five-paragraph essay to freer forms."],
+    "how": ["Напишіть про вибір героя, почавши з плану на п’ять абзаців. Спробуйте інший початок і порівняйте.", "Write about a character’s choice using a five-paragraph outline. Try a different opening and compare."]
+  },
+  "mat": {
+    "goal": ["Почніть алгебру й геометрію з невідомих величин, прямих і трикутників.", "Begin algebra and geometry with unknowns, lines and triangles."],
+    "how": ["Накресліть трикутник, продовжте одну сторону за вершину й роздивіться суміжні кути. Виміряйте дві сторони, третю позначте буквою й запишіть вираз для периметра.", "Draw a triangle, extend one side past a corner and look at the two angles there. Measure two sides, label the third with a letter and write an expression for the perimeter."]
+  },
+  "sci": {
+    "goal": ["Вивчайте фізику, хімію й біологію окремо, з дослідами, і продовжуйте географію.", "Start separate physics, chemistry and biology courses with experiments and continue geography."],
+    "how": ["Дослідіть, як швидко висихає однакова кількість води в різному посуді. На карті знайдіть посушливі райони й обговоріть випаровування.", "Compare how fast equal amounts of water dry in different dishes. Find dry regions on a map and discuss evaporation."]
+  },
+  "his": {
+    "goal": ["Вивчіть Середньовіччя, Київську Русь і Галицько-Волинську державу.", "Study the Middle Ages, Kyivan Rus and Galicia-Volhynia."],
+    "how": ["Знайдіть на карті Київ і Галич. Порівняйте, про що писали в той час у різних землях.", "Locate Kyiv and Halych on a map. Compare what people in different lands wrote about at the time."]
+  },
+  "art": {
+    "goal": ["Навчіться показувати простір у малюнку.", "Show depth in a drawing."],
+    "how": ["Знайдіть зображення середньовічної вулиці. Замалюйте її, простеживши, куди ведуть лінії дахів.", "Look for a picture of a medieval street. Sketch it, following the lines of the roofs."]
+  },
+  "lif": {
+    "goal": ["Дбайте про безпеку в мережі й розпізнавайте шахрайство, пройдіть курс домедичної допомоги й регулярно займайтеся спортом.", "Practise online safety, recognise scams, take a first aid course and make sport a habit."],
+    "how": ["Обговоріть, що робити з підозрілим посиланням у повідомленні. Знайдіть курс і внесіть тренування до тижневого розкладу.", "Talk through a message with a suspicious link. Find a course and put sport on the weekly calendar."]
+  },
+  "ready": [
+    ["Підкріплює думку прикладом", "Supports a point with an example"],
+    ["Складає план есе англійською", "Outlines an essay in English"],
+    ["Записує вираз зі змінною", "Writes an expression with a variable"],
+    ["Описує результат досліду", "Describes an experimental result"],
+    ["Помічає ознаки шахрайства", "Spots signs of a scam"]
+  ],
+  "minimum": ["Біблія, математика, одна з мов і спорт.", "Read the Bible, do maths, choose one language and get some exercise."],
+  "notyet": ["Алгебра незрозуміла? Розв’яжіть задачу з числами й лише потім підставте букви. Можна на кілька місяців запросити репетитора.", "Algebra a mystery? Work with numbers first and then use letters. A tutor for a term may help."],
+  "ahead": ["Виберіть разом тему для першої дискусії двома мовами.", "Pick a question to debate in both languages."],
+  "links": [
+    "/doma/#age-10",
+    "/growing/",
+    "/chytannia/",
+    "/glossary/",
+    "/shahrai/",
+    "/uroky/"
+  ]
+},
+{
+  "age": 13,
+  "grade": 8,
+  "stage": ["Чому саме так?", "Asking why"],
+  "minutes": ["Близько 5 годин", "About 5 hours"],
+  "heart": ["Послухайте, як підліток обстоює свою думку, і спробуйте разом чесно викласти протилежну.", "Listen to your teenager make a case, then try to do justice to the other side together."],
+  "faith": {
+    "goal": ["Пройдіть історію церкви до Реформації, простежте Божі заповіти в Біблії й учіться розбирати біблійний уривок.", "Study church history up to the Reformation, trace the covenants through Scripture and practise studying a Bible passage."],
+    "how": ["Візьміть уривок із Буття 17 і прочитайте його в контексті. З’ясуйте, хто з ким укладає заповіт і що обіцяє.", "Read a passage from Genesis 17 in context. Identify the parties to the covenant and the promises."]
+  },
+  "ukr": {
+    "goal": ["Ведіть дискусію українською й перекладайте з англійської.", "Debate in Ukrainian and translate from English."],
+    "how": ["Перекладіть короткий виступ і стисло викладіть думку промовця. Дайте відповідь на його найсильніший аргумент.", "Translate a short speech and sum up the speaker’s view. Answer their strongest argument."]
+  },
+  "eng": {
+    "goal": ["Відстоюйте думку англійською й перекладайте з української.", "Debate in English and translate from Ukrainian."],
+    "how": ["Нехай підліток перекладе англійською свою відповідь на виступ. Поміняйтеся ролями й нехай співрозмовник заперечить.", "Have your teen translate their response to the speech into English. Switch roles and invite an objection."]
+  },
+  "mat": {
+    "goal": ["Розв’язуйте квадратні рівняння, застосовуйте теорему Піфагора й ознаки подібності трикутників.", "Solve quadratic equations and use Pythagoras and similar triangles."],
+    "how": ["Знайдіть діагональ прямокутного стола за довжинами сторін. Накресліть подібний трикутник у меншому масштабі.", "Calculate a rectangular table’s diagonal from its sides. Draw a smaller, similar triangle."]
+  },
+  "sci": {
+    "goal": ["Дослідіть теплові й електричні явища, періодичну систему та організм людини.", "Study heat and electricity, the periodic table and the human body."],
+    "how": ["Порівняйте, як холоне вода у відкритій і накритій чашках. Обговоріть, як тіло віддає тепло.", "Compare cooling in covered and uncovered cups of water. Discuss how the body loses heat."]
+  },
+  "his": {
+    "goal": ["Розгляньте Реформацію, козацьку державу й заснування США в історії раннього Нового часу.", "Study the early modern period, the Reformation, the Cossack state and the founding of the US."],
+    "how": ["Позначте події на спільній стрічці часу. Виберіть одну й порівняйте два описи.", "Place events on a shared timeline. Pick one and compare two accounts."]
+  },
+  "art": {
+    "goal": ["Навчіться читати стару гравюру як історичне джерело.", "Read an old print as historical evidence."],
+    "how": ["Виберіть краєвид козацької доби. Спробуйте передати світло й тінь штрихами.", "Pick a landscape from the Cossack era. Try using pen strokes to show light and shade."]
+  },
+  "lif": {
+    "goal": ["Спробуйте чесно заробити перші гроші й щотижня готуйте для родини.", "Earn a little through honest work and cook for the family every week."],
+    "how": ["Разом домовтеся про допомогу літній людині по сусідству, щоб ви знали, де й коли буває підліток. Окремо обговоріть невеликий підробіток у рідних чи знайомих і разом виберіть меню.", "Agree together on help for an older neighbour so you know where and when your teen goes. Separately discuss small paid tasks for family or people you know and choose this week’s menu."]
+  },
+  "ready": [
+    ["Пояснює обидві позиції в дискусії", "Explains both sides of a debate"],
+    ["Перекладає в обидва боки", "Translates both ways"],
+    ["Застосовує теорему Піфагора", "Uses Pythagoras"],
+    ["Готує обід для родини", "Cooks a family meal"]
+  ],
+  "minimum": ["Біблія, математика, одна з мов і спорт.", "Read the Bible, do maths, choose one language and get some exercise."],
+  "notyet": ["Зникло бажання вчитися? Перш ніж міняти підручники, поговоріть про сон, телефон і те, як складаються стосунки з друзями.", "Has motivation faded? Ask about sleep, phone use and friendships before changing the books."],
+  "ahead": ["Підготуйте папку для обліку курсів старшої школи за американською системою.", "Prepare a folder for US high school records."],
+  "links": [
+    "/doma/#age-10",
+    "/line/",
+    "/sections/",
+    "/shahrai/",
+    "/chytannia/"
+  ]
+},
+{
+  "age": 14,
+  "grade": 9,
+  "stage": ["Чому саме так?", "Asking why"],
+  "minutes": ["Близько 5,5 години", "About 5½ hours"],
+  "heart": ["Вибирайте подальший напрям разом і вже цього року ведіть записи, які знадобляться для вступу у США.", "Choose a direction together and start keeping US high school records this year."],
+  "faith": {
+    "goal": ["Почніть вивчати християнське віровчення й підтримайте звичку щодня самостійно читати Біблію.", "Begin studying Christian doctrine and encourage daily personal Bible reading."],
+    "how": ["Запитайте, яке складне питання поставив хтось із друзів. Знайдіть відповідний уривок і чесно скажіть, якщо ще не знаєте відповіді.", "Ask about a hard question from a friend. Find a relevant passage and say honestly if you don’t know the answer yet."]
+  },
+  "ukr": {
+    "goal": ["Підготуйтеся до державної підсумкової атестації за базову школу з урахуванням цьогорічних рішень.", "Prepare for the state assessment at the end of basic school as this year’s rules require."],
+    "how": ["Уточніть у школі, що буде цього року. Перегляньте письмову роботу й виберіть одне правило для повторення.", "Ask the school what applies this year. Review a piece of writing and choose a rule to revisit."]
+  },
+  "eng": {
+    "goal": ["Пройдіть перший курс літератури й письма англійською мовою для американської старшої школи (один кредит).", "Complete the first US high school credit in English literature and composition."],
+    "how": ["Напишіть відгук на оповідання. Збережіть відгук і опис курсу в річній папці.", "Write a response to a short story. File it with the course description."]
+  },
+  "mat": {
+    "goal": ["Завершіть курс алгебри I та планіметрії.", "Finish Algebra I and plane geometry."],
+    "how": ["Накресліть план кімнати в масштабі. Складіть рівняння для невідомої сторони й перевірте відповідь вимірюванням.", "Draw a room to scale. Set up an equation for a missing side and measure to check."]
+  },
+  "sci": {
+    "goal": ["Пройдіть курс біології з лабораторними роботами.", "Study biology with labs."],
+    "how": ["Порівняйте проростання насіння за різних умов. У звіті вкажіть, що змінювали й що залишали однаковим.", "Compare germination under different conditions. Record what changed and what stayed the same."]
+  },
+  "his": {
+    "goal": ["Дослідіть довге XIX століття й життя українців у складі імперій.", "Explore the long nineteenth century and Ukraine under empires."],
+    "how": ["Знайдіть на тогочасній карті українські землі. Порівняйте можливості навчатися рідною мовою по обидва боки кордону.", "Locate Ukrainian lands on a period map. Compare opportunities to study in Ukrainian on both sides of the border between the empires."]
+  },
+  "art": {
+    "goal": ["Дослідіть мистецтво доби через побутові деталі.", "Explore period art through everyday details."],
+    "how": ["Роздивіться сцену з життя XIX століття. Замалюйте один предмет і поясніть, що він розповідає про господарів.", "Look closely at a nineteenth-century scene. Sketch an object and explain what it tells you about its owners."]
+  },
+  "lif": {
+    "goal": ["Виберіть разом напрям старшої школи (академічний чи професійний) і почніть вести американську відомість оцінок.", "Choose an academic or vocational lyceum track together and start a US transcript."],
+    "how": ["Наберіть документ із назвами курсів, роком, оцінками й кредитами. Обговоріть, де на ніч лишати телефон, щоб висипатися.", "Type a document listing courses, year, grades and credits. Discuss where to leave the phone overnight to protect sleep."]
+  },
+  "ready": [
+    ["Редагує власний текст", "Edits a piece of writing"],
+    ["Розв’язує задачу з планіметрії", "Solves a plane geometry problem"],
+    ["Оформлює лабораторну роботу", "Writes a lab report"],
+    ["Зберігає зразки робіт", "Files work samples"],
+    ["Пояснює свій вибір напряму", "Explains a choice of direction"]
+  ],
+  "minimum": ["Виберіть на сьогодні два курси.", "Choose two courses for today."],
+  "notyet": ["Відстали від шкільної програми? Довідайтеся, що оцінюватимуть насамперед, і попросіть учителів про консультації.", "Behind the school programme? Prioritise what will be assessed first and ask teachers for consultations."],
+  "ahead": ["Пошукайте наставника, з яким можна буде спробувати ремесло чи професію.", "Look for a mentor who could offer a taste of a trade or profession."],
+  "links": [
+    "/doma/#age-10",
+    "/pytannia/",
+    "/doctrines/",
+    "/udvoh/",
+    "/chytannia/",
+    "/doma/#official"
+  ]
+},
+{
+  "age": 15,
+  "grade": 10,
+  "stage": ["Говоримо й служимо", "Speaking and serving"],
+  "minutes": ["Близько 6 годин", "About 6 hours"],
+  "heart": ["Дайте підліткові спробувати справжню роботу поруч із наставником і вільно говорити з вами про сумніви.", "Give your teen a chance to work alongside a mentor and room to tell you about doubts."],
+  "faith": {
+    "goal": ["Продовжуйте вивчати віровчення й розберіть п’ять пунктів кальвінізму разом зі складними біблійними текстами.", "Continue doctrine with the five points of Calvinism and the hard passages often raised about them."],
+    "how": ["Вислухайте заперечення до одного пункту й разом прочитайте уривок. Публічне визнання віри чи членство в церкві обговорюйте тільки разом із церквою і лише за щирої віри.", "Listen to an objection and read a passage together. Consider a profession of faith or membership only with the church and only if faith is genuine."]
+  },
+  "ukr": {
+    "goal": ["Порівнюйте українську й зарубіжну літературу та вчіться виступати перед слухачами.", "Compare Ukrainian and world literature and practise public speaking."],
+    "how": ["Виберіть спільну тему двох творів. Підготуйте короткий виступ і запросіть слухачів поставити запитання.", "Find a theme shared by two works. Give a short talk and take questions."]
+  },
+  "eng": {
+    "goal": ["Продовжуйте курс літератури й письма англійською мовою (English II).", "Continue literature and composition in English II."],
+    "how": ["Напишіть, чому оповідачеві можна довіряти чи сумніватися в його словах. Підкріпіть думку деталями з тексту.", "Consider how far you can trust a narrator. Write a case supported by details from the text."]
+  },
+  "mat": {
+    "goal": ["Основний курс — алгебра II з функціями й тригонометрією, а стереометрію вивчайте окремим коротшим блоком.", "Make Algebra II with functions and trigonometry the main course and give solid geometry a shorter separate unit."],
+    "how": ["Побудуйте графік синуса. Для стереометрії розгорніть коробку й обчисліть площу її поверхні.", "Plot a sine curve. For solid geometry, unfold a box and calculate its surface area."]
+  },
+  "sci": {
+    "goal": ["Пройдіть хімію з лабораторними роботами.", "Study chemistry with labs."],
+    "how": ["Разом із викладачем дослідіть розчинність солі. Занотуйте умови, результати й можливі похибки.", "Investigate the solubility of salt with an instructor. Record conditions, results and possible errors."]
+  },
+  "his": {
+    "goal": ["Вивчіть 1900–1945 роки, обидві світові війни, Голодомор і Голокост.", "Study 1900–1945, both world wars, the Holodomor and the Holocaust."],
+    "how": ["Прочитайте одне свідчення очевидця й позначте подію на карті. Дайте час помовчати й поверніться до розмови, коли підліток буде готовий.", "Read one eyewitness account and locate the event on a map. Allow silence and return to the conversation when your teen is ready."]
+  },
+  "art": {
+    "goal": ["Послухайте, як музика зберігає пам’ять про час.", "Listen for ways music preserves memories of an era."],
+    "how": ["Виберіть пісню першої половини ХХ століття. Порівняйте два виконання й обговоріть, як змінюється настрій.", "Pick a song from the first half of the twentieth century. Compare two performances and discuss how the mood changes."]
+  },
+  "lif": {
+    "goal": ["Заплануйте кілька місяців із наставником у ремеслі чи професії й спробуйте завдання на зразок SAT без тиску.", "Spend a term with a mentor in a trade or profession and try an SAT-style test without pressure."],
+    "how": ["Домовтеся з наставником про першу посильну справу. Після пробного тесту обговоріть, що було незвичним.", "Agree on a manageable first job with the mentor. After the practice test, talk about what felt unfamiliar."]
+  },
+  "ready": [
+    ["Виступає перед групою", "Speaks to a group"],
+    ["Обґрунтовує думку в есе", "Defends a point in an essay"],
+    ["Читає графік функції", "Reads a function graph"],
+    ["Пояснює результат досліду", "Explains a lab result"],
+    ["Виконує доручення наставника", "Completes a task for a mentor"]
+  ],
+  "minimum": ["Два курси й трохи руху.", "Choose two courses and make time to move."],
+  "notyet": ["Каже, що не вірить, або сумнівається? Слухайте без погроз, дайте зрозуміти, що завжди можна продовжити розмову, і попросіть пресвітера бути поруч.", "Doubts or no belief? Listen without threats, keep the door open and ask an elder to walk alongside your teen."],
+  "ahead": ["Якщо плануєте складати іспит за кордоном, шукайте центр тестування за рік.", "If testing abroad, look for a test centre a year ahead."],
+  "links": [
+    "/doma/#age-15",
+    "/tulip/",
+    "/interpreter/",
+    "/istoria/",
+    "/doctrines/"
+  ]
+},
+{
+  "age": 16,
+  "grade": 11,
+  "stage": ["Говоримо й служимо", "Speaking and serving"],
+  "minutes": ["Близько 6 годин", "About 6 hours"],
+  "heart": ["Домовтеся про візит на роботу до людини, чия професія цікавить підлітка.", "Help your teen test ideas about future work by spending time where people do it."],
+  "faith": {
+    "goal": ["Вивчайте апологетику й те, що Писання говорить про шлюб, неодружене життя, чистоту й працю.", "Study apologetics and what Scripture says about marriage, singleness, purity and work."],
+    "how": ["Обговоріть складне запитання друга. Домовтеся, у якому служінні в церкві підліток зможе спробувати свої дари.", "Discuss a friend’s hard question. Find a way to try out gifts in church service."]
+  },
+  "ukr": {
+    "goal": ["Підготуйте дослідницьку роботу однією мовою й стислий виклад іншою.", "Write a research paper in one language and a summary in the other."],
+    "how": ["Нехай підліток обере мову основного тексту й сформулює запитання. Перевірте, чи вказані джерела кожного твердження.", "Let your teen choose the main language and frame a question. Check that each claim has a source."]
+  },
+  "eng": {
+    "goal": ["Повправляйтеся в усному перекладі між англійською та українською.", "Practise interpreting between Ukrainian and English."],
+    "how": ["Розкажіть про дослідження невеликими частинами. Попросіть перекласти для гостя й перевірте разом, чи збереглася головна думка.", "Present the research a little at a time. Interpret for a guest and check together that the main point came through."]
+  },
+  "mat": {
+    "goal": ["Вивчайте функції й виберіть підготовку до математичного аналізу або статистику.", "Study functions and choose precalculus or statistics."],
+    "how": ["Візьміть дані про погоду й побудуйте графік. Залежно від курсу дослідіть зміну функції чи розкид значень.", "Graph some weather data. Depending on the course, explore how a function changes or how widely the values vary."]
+  },
+  "sci": {
+    "goal": ["Пройдіть фізику з лабораторними роботами.", "Study physics with labs."],
+    "how": ["Перевірте, як довжина маятника впливає на період коливань. Повторіть вимірювання й поясніть розбіжності.", "Test how a pendulum’s length affects its period. Repeat measurements and explain the differences."]
+  },
+  "his": {
+    "goal": ["Простежте історію від 1945 року до сьогодні, зокрема незалежність України, Майдан і війну, та вивчайте державний устрій і економіку США.", "Study 1945 to today, including Ukrainian independence, Maidan and the war, alongside US government and economics."],
+    "how": ["Зіставте повідомлення про одну подію з двох джерел, зважаючи на те, що родині зараз під силу. Для курсу про США дослідіть, хто ухвалює бюджет.", "Compare two reports of one event, respecting what your family can face today. For US studies, find out who approves a budget."]
+  },
+  "art": {
+    "goal": ["Попрацюйте над візуальною частиною дослідження.", "Work on the visual side of the research."],
+    "how": ["Зробіть ескіз ілюстрації або схеми. Запитайте глядача, що він зрозумів без пояснення.", "Sketch an illustration or diagram. Ask a viewer what it conveys without an explanation."]
+  },
+  "lif": {
+    "goal": ["Відвідайте виші й робочі місця, складіть перше резюме, вивчайте теорію водіння й за потреби складіть SAT, ACT або CLT для США.", "Visit universities and workplaces, write a first CV, study driving theory and take the SAT, ACT or CLT if needed for the US."],
+    "how": ["Цього тижня домовтеся про один візит. Юнакам із громадянством України слід стати на військовий облік з 1 січня до 31 липня року, коли їм виповниться 17. На той час їм ще може бути 16.", "Arrange one visit this week. Young men who are Ukrainian citizens must join the military register between 1 January and 31 July of the year they turn 17, even if still 16."]
+  },
+  "ready": [
+    ["Досліджує питання за джерелами", "Researches a question using sources"],
+    ["Стисло викладає роботу іншою мовою", "Summarises work in the other language"],
+    ["Пояснює дані на графіку", "Explains graphed data"],
+    ["Складає резюме", "Writes a CV"],
+    ["Домовляється про візит", "Arranges a visit"]
+  ],
+  "minimum": ["Два курси й година праці або служіння.", "Do two courses and spend an hour working or serving."],
+  "notyet": ["Ще не знає, куди далі? Це нормально. Домовтеся про три короткі спроби попрацювати в різних місцях.", "No direction yet? That’s normal. Arrange three short trials of real work."],
+  "ahead": ["Занесіть у календар строки подання заяв і подумайте, кому стане в пригоді випускний проєкт.", "Put application deadlines on the calendar and think who could benefit from a final project."],
+  "links": [
+    "/doma/#age-15",
+    "/apologetics/",
+    "/dary/",
+    "/napriam/",
+    "/rezume/",
+    "/oblik/",
+    "/interpreter/"
+  ]
+},
+{
+  "age": 17,
+  "grade": 12,
+  "stage": ["Говоримо й служимо", "Speaking and serving"],
+  "minutes": ["Близько 6 годин", "About 6 hours"],
+  "heart": ["Серед іспитів залиште час на річний проєкт, який комусь допоможе, і представте його двома мовами.", "Leave room among exams for a year-long project that serves someone and can be presented in both languages."],
+  "faith": {
+    "goal": ["Вивчіть одну книгу Біблії так, щоб пояснити її іншим, і складіть список читання для дорослого життя.", "Study a Bible book deeply enough to teach it and choose a reading list for adult life."],
+    "how": ["Підготуйте коротке заняття для охочих. Поговоріть про те, як після переїзду залишатися в церкві.", "Prepare a short study for others. Talk about staying connected to a church after leaving home."]
+  },
+  "ukr": {
+    "goal": ["Готуйтеся до державної підсумкової атестації за чинними правилами й до вступного випробування, яке нині називається НМТ.", "Prepare for the state assessment under current rules and the entrance test currently called the NMT."],
+    "how": ["Уточніть у школі, що потрібно цього року. Виберіть для повторення тему, яка дається найважче.", "Check this year’s arrangements with the school. Pick a difficult topic to review."]
+  },
+  "eng": {
+    "goal": ["Зберіть підсумкове портфоліо з англійської, орієнтуючись на рівень C1.", "Complete an English portfolio with C1 as a goal."],
+    "how": ["Порівняйте ранній і недавній твори. Додайте англомовну частину презентації проєкту.", "Compare an early composition with a recent one. Include the English part of the project presentation."]
+  },
+  "mat": {
+    "goal": ["Виберіть математичний аналіз, статистику або прикладну математику.", "Choose calculus, statistics or applied maths."],
+    "how": ["Знайдіть задачу зі свого проєкту, наприклад розрахунок витрат. Поясніть, яким способом перевірили відповідь.", "Find a problem in the project, such as estimating costs. Explain how the answer was checked."]
+  },
+  "sci": {
+    "goal": ["Завершіть обраний курс із лабораторними роботами або технічний курс.", "Complete a chosen lab science or technical course."],
+    "how": ["Виберіть практичну роботу для портфоліо. Додайте опис, за яким інша людина зможе зрозуміти хід роботи.", "Pick a practical assignment for the portfolio. Explain the process so someone else can follow it."]
+  },
+  "his": {
+    "goal": ["Дослідіть потреби людей, яким послужить випускний проєкт.", "Learn about the community the final project will serve."],
+    "how": ["Поговоріть із тими, для кого його готуєте. Довідайтеся, що вже пробували раніше й чого бракує тепер.", "Talk to the people it’s for. Find out what they tried before and what they still need."]
+  },
+  "art": {
+    "goal": ["Підготуйте проєкт до показу українською й англійською.", "Prepare to present the project in Ukrainian and English."],
+    "how": ["Оберіть кілька виразних ілюстрацій. Проведіть репетицію обома мовами перед знайомими й попросіть відгук.", "Choose a few telling illustrations. Rehearse in both languages with friends and ask for feedback."]
+  },
+  "lif": {
+    "goal": ["Подайте заяви й розберіться з документами, орендою, договорами, здоров’ям і бюджетом.", "Submit applications and work through adult documents, renting, contracts, health and budgeting."],
+    "how": ["Прочитайте зразок договору оренди й порахуйте витрати. Юнаки з громадянством України стають на військовий облік з 1 січня до 31 липня року, коли їм виповнюється 17, тож дехто ще в 16. Подробиці на сторінці «Скоро 18, скоро 25».", "Read a sample lease and add up expenses. Young men who are Ukrainian citizens join the military register from 1 January to 31 July of the year they turn 17, some while still 16. Details are on the page “Nearly 18, nearly 25”."]
+  },
+  "ready": [
+    ["Пояснює уривок із вивченої книги", "Explains a passage from the book studied"],
+    ["Представляє проєкт двома мовами", "Presents a project in both languages"],
+    ["Перевіряє кошторис", "Checks a cost estimate"],
+    ["Читає договір перед підписанням", "Reads a contract before signing"],
+    ["Готує документи для вступу чи роботи", "Prepares application papers"]
+  ],
+  "minimum": ["Зосередьтеся на тому, що потрібно для найближчого іспиту.", "Focus on what the next exam needs."],
+  "notyet": ["До університету ще не готові? Рік праці, вивчення мови чи служіння або навчання ремесла — теж добрий вибір.", "University can wait. A year of work, language study or service, or learning a trade, can be a good next step."],
+  "ahead": ["Перевірте разом, чи зібрані документи для наступного кроку в Україні або США.", "Check the papers for the next step in Ukraine or the US together."],
+  "links": [
+    "/doma/#age-15",
+    "/dorosle/",
+    "/rezume/",
+    "/oblik/",
+    "/napriam/",
+    "/interpreter/"
+  ]
+},
+{
+  "age": 18,
+  "grade": null,
+  "stage": ["У доросле життя", "Ready to go"],
+  "minutes": ["У своєму ритмі", "At your own pace"],
+  "heart": ["Важливо, щоб у доросле життя ваша дитина йшла з певністю, що її люблять і що по допомогу завжди можна звернутися.", "As your child steps into adult life, make sure they know they are loved and can always ask for help."],
+  "faith": {
+    "goal": ["Нехай син чи донька йде за Христом або чесно говорить, що не вірить чи сумнівається, знаючи, що ваша любов незмінна.", "Whether your child walks with Christ, doesn’t believe or still has doubts, let them say so honestly and know they are loved."],
+    "how": ["Вислухайте без тиску. Поговоріть про належність до місцевої церкви й про те, до кого там можна звернутися.", "Listen without pressure. Talk about belonging to a local church and whom to turn to there."]
+  },
+  "ukr": {
+    "goal": ["Молода людина читає, пише й вільно говорить українською в навчанні та на роботі.", "Read, write and speak Ukrainian for study and work."],
+    "how": ["Запропонуйте разом обговорити літературний твір. Нехай пояснить власну думку усно й у короткому есе.", "Discuss a work of literature together. Share a view aloud and in a short essay."]
+  },
+  "eng": {
+    "goal": ["Англійської вистачає для навчання, виступів і допомоги гостеві з перекладом.", "Use English for study, presentations and interpreting for a guest."],
+    "how": ["Прочитайте опис курсу й напишіть запит англійською. Спробуйте усно перекласти відповідь гостеві.", "Read a course description and draft an enquiry in English. Practise interpreting the reply for a guest."]
+  },
+  "mat": {
+    "goal": ["У щоденних рішеннях є місце для розрахунків.", "Use numbers to make everyday decisions."],
+    "how": ["Складіть бюджет першого самостійного місяця. Перевірте, як він зміниться з іншою орендною платою.", "Draft a budget for the first month away. See what a change in rent would mean."]
+  },
+  "sci": {
+    "goal": ["Молода людина зважує докази, перш ніж робити висновок.", "Weigh evidence before drawing conclusions."],
+    "how": ["Оберіть новину про дослідження й знайдіть першоджерело. Перевірте, чи підтверджують дані заголовок.", "Trace a science headline to the original study. Check whether the evidence supports it."]
+  },
+  "his": {
+    "goal": ["Шлях до українського університету, американського коледжу чи ремесла залишається відкритим.", "Keep routes to a Ukrainian university, a US college or a trade open."],
+    "how": ["Зіставте вимоги обраного закладу або роботодавця із вмістом папки. Перевірте, де лежать копії документів.", "Compare the chosen institution’s or employer’s requirements with the folder. Check where copies are kept."]
+  },
+  "art": {
+    "goal": ["Залиште в дорослому житті час на красу й відпочинок.", "Protect time for beauty and rest in adult life."],
+    "how": ["Запитайте, чого з домашніх занять найбільше бракуватиме. Зіграйте разом улюблену мелодію або знову візьміться за малювання.", "Ask what your young adult will miss most about learning at home. Play a favourite tune together or take out the pencils again."]
+  },
+  "lif": {
+    "goal": ["Самостійність охоплює працю, побут, відпочинок і вміння просити пробачення й допомоги.", "Independence includes work, cooking, rest and knowing how to ask for forgiveness and help."],
+    "how": ["Дайте молодій людині спланувати покупки й приготувати вечерю. За столом поговоріть про те, кому можна подзвонити у скрутну хвилину.", "Let your young adult plan the shopping and cook supper. Over the meal, talk about whom to call in a difficult moment."]
+  },
+  "ready": [
+    ["Читає, пише й говорить обома мовами", "Reads, writes and speaks both languages"],
+    ["Перевіряє цифри й джерела", "Checks figures and sources"],
+    ["Планує витрати й готує їжу", "Budgets and cooks"],
+    ["Уміє працювати й відпочивати", "Makes time for work and rest"],
+    ["Просить пробачення й знаходить допомогу", "Asks forgiveness and finds help"],
+    ["Має документи для наступного кроку", "Has papers for the next step"]
+  ],
+  "minimum": ["Поїжте разом, помоліться, відпочиньте й виберіть одну посильну справу.", "Share a meal, pray, rest and choose one manageable task."],
+  "notyet": ["Ще потрібна ваша допомога? Домовтеся, що син чи донька зробить самостійно, а що ви поки зробите вдвох.", "Still needs a hand? Agree on what your young adult will do alone and what you’ll do together for now."],
+  "ahead": ["Домовтеся, як підтримуватимете зв’язок упродовж наступного року.", "Agree on how you’ll keep in touch over the coming year."],
+  "links": [
+    "/doma/#age-15",
+    "/dorosle/",
+    "/rezume/",
+    "/napriam/",
+    "/oblik/",
+    "/dary/"
+  ]
+}
+]
