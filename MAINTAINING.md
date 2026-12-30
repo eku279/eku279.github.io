@@ -122,6 +122,7 @@ The jobs that write pages by themselves stop without saving if a step fails, so 
 
 Some pages take their look from Edison's Style Library (a public copy is in `styles`). Keep to it when you change them.
 
+- **Two Minutes** uses Anti-Beige Hand-Painted, palette 2, with dark green Rubik on lime, pink stickers and tilted Pangolin pills, Rubik Bubbles for the chosen word only, and plain white Rubik on dark green for sensitive cards.
 - **The Bible's own words** stand in one typeface, Literata, on paper with red verse numbers: on every reading, on `today`, and in the verses of `games/paul`, `promise`, `timeline` and `catechism`. Our own words never use it for running text, so that a reader can see at once what is Scripture and what isn't. The font is on the site itself (`chapters/fonts`, 50 KB, OFL). The styles are in `chapters/read.css` (Rubric & Margin); `today/index.html` has a copy, and `games/shelf.css` loads the same font.
 - **`topics`** is set as a contents page (`.toc` in `chapters/read.css`). `tools/topics.py` counts the number beside each topic: what it lists to read, learn, ask and use, without the catechism numbers, the words and the video link.
 - **`glossary`**: each opened word is a dictionary entry (Lexicon Entry), and the name of the topic stays at the top of the screen.
@@ -198,6 +199,17 @@ Every page exists in Ukrainian and English. Most pages hold both and have a swit
 - To add a page: a line in `FILES` in `sw.js`, and `<script src="/offline.js" defer></script>` in the page. Don't add `rezume`, `dokazy`, `dopomoha`, `zuby-ochi` or `oblik`: they promise to store nothing.
 - To switch it off: replace the whole of `sw.js` with `self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('offline ')).map(n=>caches.delete(n)))).then(()=>self.registration.unregister())));` and take the `offline.js` line out of the pages. Don't just delete `sw.js`: phones that saved a page would keep the old keeper.
 - `python3 tools/test_offline.py` opens each page, takes the site away and opens it again. GitHub runs it after every change.
+
+## Two Minutes · Дві хвилини
+
+Edit `dvi-khvylyny/index.html` (layout) and `app.js` (both languages and the card order) directly. The host starts in English unless Ukrainian was chosen. The cards start in Ukrainian each time. The host’s name and completed answer counts stay on this device. Only the host switch changes `site-lang`. Reloading discards the conversation. Keep the page unlisted and noindex during review. Keep the review, copyright, report and offline notices on the start screen only.
+
+- Keep the invitation optional. A refusal at hello ends the conversation without a code. Show the Bible cards only on a separate yes; «Іншим разом» leads to a goodbye without a code. The counts change after the fourth question. «До вас це обрали» counts only the people before this one. Back can correct a count without adding another person. Store no history.
+- The passages in `app.js` are Огієнко and NASB 1995. At `87d56e8`, Genesis 1:27 comes from `doctrines/verses.json` lines 28 and 27 respectively, Romans 6:23 from `chapters/data/romans.json` (Огієнко) and biblehub.com (NASB 1995), 1 Corinthians 15:3–4 from `tools/apologetics.py` line 30 and John 3:16 from `tulip/index.html` line 159. Preserve the punctuation. 1 Corinthians starts in the middle of verse 3, so it opens with an ellipsis.
+- Rubik Bubbles has no accent mark, so the big word shows its stress as a line under the vowel. Stress marks follow the entries and inflections at [Словник.ua](https://slovnyk.ua/). Use only a local Ukrainian voice. The three WOFF2 subsets in this folder come from the Rubik, Pangolin and Rubik Bubbles OFL families in [Google Fonts](https://github.com/google/fonts/tree/main/ofl). Keep the licenses, Ukrainian alphabet and combining acute accent.
+- After «Що буде після смерті?» the code opens `/topics/death/`. The air alert card has no link: `ukryttia` is games for children, not a shelter map.
+- `codes.js` holds static QR paths. For a changed URL, encode it with four clear modules on each side, error correction M, and replace its URL, viewBox size and SVG path together. Check the opened article as well as the code. Keep this page’s script list in `sw.js` free of counters, music and `next.js`.
+- Run `python3 dvi-khvylyny/tests/test_page.py` (Playwright Chromium, Pillow and zxing-cpp) and `python3 tools/test_offline.py`. An optional directory after `test_page.py` saves both sets of 390 × 664 screenshots.
 
 ## Behind the open door
 

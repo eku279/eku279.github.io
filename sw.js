@@ -4,6 +4,7 @@
    The page and all its scripts are saved together or not at all, so a new copy never replaces a working one by halves.
    To add a page: a line in FILES and <script src="/offline.js" defer></script> in the page. To switch this off: see the README. */
 const FILES = {
+  '/dvi-khvylyny/': ['/dvi-khvylyny/app.js', '/dvi-khvylyny/codes.js', '/dvi-khvylyny/icon.png', '/dvi-khvylyny/fonts/rubik.woff2', '/dvi-khvylyny/fonts/pangolin.woff2', '/dvi-khvylyny/fonts/rubikbubbles.woff2'],
   '/svitlo/': [],
   '/den/': [],
   '/shliakh/': [],
@@ -20,7 +21,7 @@ const FILES = {
   '/tv/': ['/buzz.js', '/audio/no-reason.mp3', ...'bell card1 card2 card3 cheers clap clues count dance evening flap1 flap2 flap3 gone last less mix new pairs play pop right1 right2 right3 show start stroll tea tick'.split(' ').map(n => `/tv/audio/${n}.mp3`)],
 };
 const PAGE = new URL(self.registration.scope).pathname, NAME = 'offline ' + PAGE;
-const SHARED = ['/next.js', '/offline.js', '/report.js', '/twin.js'], MORE = FILES[PAGE] || [];
+const SHARED = PAGE === '/dvi-khvylyny/' ? ['/offline.js', '/report.js'] : ['/next.js', '/offline.js', '/report.js', '/twin.js'], MORE = FILES[PAGE] || [];
 const NEED = [PAGE, ...SHARED, ...MORE.filter(u => u.endsWith('.js'))];   // without these the page would open empty
 const FONT = /^\/fonts\//;
 const from = new Map();   // window -> 'saved' or 'new', so the page can say which copy the reader sees
