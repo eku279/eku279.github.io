@@ -127,6 +127,7 @@ def tok(s,li=None,where='',quiet=False):
         if z=='一' and nx and pv!='第' and nz not in('月','号'):
             m[a][1]='yí' if firsttone(nx)==4 else 'yì'
         if len(z)>1 and z[0]=='一' and all(c in NUM for c in z) and z[1] in '百千':m[a][1]='yì'+p[2:]
+        if len(z)>1 and z[0]=='一' and all(c in NUM for c in z) and z[1]=='万':m[a][1]='yí'+p[2:]
     return m
 def pyphr(s):
     """pinyin for verses, sayings and names, with overrides"""
