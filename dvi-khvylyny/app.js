@@ -169,7 +169,9 @@ function hostPage(page) {
       <small id="saved">${me('Ім’я залишається на цьому телефоні.','Your name stays on this phone.')}</small>`;
   }
   const top = title(menuTitle(page));
-  if (page === 'help') return top + '<ul class="help">' + rules.map(r => `<li>${r[host]}</li>`).join('') + '</ul>';
+  if (page === 'help') return top + '<ul class="help">' + rules.map(r => `<li>${r[host]}</li>`).join('') + '</ul>' +
+    link('/istoria/',me('Моя історія','My story')) + link('/apologetics/',me('Готові відповісти','Ready to answer')) +
+    link(me('/topics/witness/','/topics/witness/en/'),me('Розповідати про Христа','Telling others about Christ'));
   if (page === 'phrases') return top + phrases.map((pair,i) => btn('phrase:'+i,i===7 ? me('Для тих, хто сумує за близькою людиною','For someone who is grieving') : pair[host])).join('');
   if (page === 'practice') return top + `<p>${me('Великими літерами позначено наголос. «y» перед голосною читайте як «й», в інших місцях як «и», а «kh» як «х».','Capitals mark the stress. Say y as in “yes” before a vowel, otherwise like the i in “bit”. Say kh like the ch in “loch”.')}</p><p id="voice" role="status"></p>` +
     lines.map(([uk,sound,en],i) => `<section class="entry"><h2 lang="uk">${uk}</h2><p lang="en">${sound}</p><p lang="en">${en}</p>${btn('say:'+i,icon('practice')+me('Послухати','Listen'))}</section>`).join('');

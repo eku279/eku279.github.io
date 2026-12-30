@@ -50,6 +50,7 @@ PAGE = {
     "/dary/": ("З чого почати служити й як розпізнати свій дар", "Where to start serving, and how to recognize your gift"),
     "/vilni/": ("Що робити, коли тягне, як кинути безпечно і як допомогти близькій людині", "What to do when the pull comes, how to quit safely and how to help someone you love"),
     "/today/": ("Уривок і молитви на кожен день", "A passage and prayers for each day"),
+    "/dvi-khvylyny/": ("Картки на телефоні, щоб почати розмову про віру", "Cards on your phone for starting a conversation about faith"),
     "/istoria/": ("П’ять запитань, щоб розповісти свою історію", "Five questions to help you tell your story"),
     "/pytannia/": ("12 чесних запитань, які можна надіслати другові", "12 honest questions you can send to a friend"),
     "/apologetics/": ("21 розмова для тренування", "21 conversations to practice"),
