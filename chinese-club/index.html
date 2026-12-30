@@ -2,8 +2,8 @@
 <html lang="uk" translate="no"><head><meta charset="utf-8"><meta name="google" content="notranslate"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Китайський клуб: реєстрація</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Безкоштовний китайський клуб в Одесі, з нуля. Щовівторка о 17:00, з 26 січня 2027 року. · A free Chinese club in Odesa for beginners. Tuesdays at 5 pm, from January 26, 2027.">
-<meta property="og:type" content="website"><meta property="og:url" content="https://eku279.github.io/chinese-club/"><meta property="og:title" content="Китайський клуб: реєстрація"><meta property="og:description" content="Китайська з нуля в Одесі, безкоштовно. Щовівторка о 17:00, з 26 січня."><meta property="og:image" content="https://eku279.github.io/chinese-club/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="Безкоштовний китайський клуб в Одесі, з нуля. Зареєструйся й познач, коли тобі зручно. · A free Chinese club in Odesa for beginners.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://eku279.github.io/chinese-club/"><meta property="og:title" content="Китайський клуб: реєстрація"><meta property="og:description" content="Китайська з нуля в Одесі. Участь безкоштовна. Познач, коли тобі зручно."><meta property="og:image" content="https://eku279.github.io/chinese-club/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b5345'/%3E%3Cpath d='M7 7h18v18H7zM16 7v18M7 16h18' fill='none' stroke='%23ff9a62' stroke-width='2.4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/fonts/unbounded.css"><link rel="stylesheet" href="/fonts/golos-text.css"><link rel="stylesheet" href="/fonts/noto-sans.css">
 <style>
@@ -11,7 +11,7 @@
 :root{color-scheme:light;--green:#0b5345;--sun:#ff9a62;--ink:#10251f;--soft:#4a5f58;--line:#c6d3ce;--red:#b3261e}
 *{box-sizing:border-box;min-width:0}html{-webkit-text-size-adjust:100%}[hidden]{display:none!important}
 body{margin:0;background:#fff;color:var(--ink);font:500 18px/1.5 "Golos Text",system-ui,sans-serif}
-h1,h2,p{margin:0;text-wrap:pretty}h1,h2,.when b{font-family:Unbounded,"Arial Black",sans-serif;font-weight:700;letter-spacing:-.03em}
+h1,h2,p,fieldset{margin:0;text-wrap:pretty}h1,h2,.when b{font-family:Unbounded,"Arial Black",sans-serif;font-weight:700;letter-spacing:-.03em}
 h1{font-size:clamp(38px,11.4vw,76px);line-height:1.04;margin-top:22px}h2{font-size:clamp(25px,6.6vw,34px);line-height:1.15;text-wrap:balance}h2:focus{outline:0}
 a{color:var(--green);text-underline-offset:3px}button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
 :focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:8px}
@@ -28,6 +28,8 @@ header{background:var(--green);color:#fff;padding-block:12px 32px}
 main{padding-block:34px 44px;display:grid;gap:18px}
 form{display:grid;gap:22px}label{display:grid;gap:4px;font-weight:600}small{font-size:16px;font-weight:500;color:var(--soft)}
 input:not([type=checkbox]),textarea{width:100%;min-height:54px;padding:13px 16px;margin-top:4px;border:2px solid var(--ink);border-radius:14px;background:#fff;font-size:18px;font-weight:500}textarea{min-height:92px;resize:vertical}
+fieldset{border:0;padding:0}legend{padding:0;font-weight:600}legend small{display:block}
+.days{display:grid;gap:14px;margin-top:12px}.day b{display:block;margin-bottom:6px}.day div{display:grid;grid-template-columns:repeat(4,minmax(max-content,1fr));gap:8px}.day label{position:relative;padding:0 5px;display:grid;place-items:center;min-height:52px;border:2px solid var(--line);border-radius:14px;white-space:nowrap;font-size:clamp(16px,4.6vw,18px)}.day label input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.day label:has(:checked){border-color:var(--green);background:var(--green);color:#fff}.day label:has(:focus-visible){outline:3px solid var(--ink);outline-offset:2px}
 [aria-invalid=true]{border-color:var(--red)!important}.err{color:var(--red);font-weight:600;font-size:16px}.err:empty{display:none}
 .trap{position:absolute;left:-9999px}
 .btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:58px;padding:12px 24px;border:2px solid var(--green);border-radius:999px;background:var(--green);color:#fff;font-weight:700;font-size:19px;text-align:center;text-decoration:none}
@@ -47,31 +49,32 @@ footer{border-top:1px solid var(--line);padding-block:24px 44px;font-size:16px;c
 <script>
 {
 const R = document.documentElement, $ = s => document.querySelector(s), K = window.chineseClub;
-/* The day and time stand in "time", "place" and "see" (both languages), in the description at the top, in "p0" of reg2 in /level/ and on the flyer: change them together. */
-const TIME = 'Tuesday 17:00';   // goes into the sheet with every registration, where people used to choose their times
+/* WHEN THE DAY AND TIME ARE SET: put them in "time" (both languages), take out "place", take the days out of draw() and DAYS, and change "see" and the flyer. */
+const DAYS = [['Monday', 'Понеділок', '11:00', '13:00', '15:00', '17:00'], ['Tuesday', 'Вівторок', '11:00', '13:00', '15:00', '17:00'], ['Wednesday', 'Середа', '11:00', '13:00', '17:30'], ['Thursday', 'Четвер', '13:00', '15:00', '17:00'], ['Friday', 'П’ятниця', '11:00', '15:00', '17:00'], ['Saturday', 'Субота', '15:00']];   // start times that fit Edison's calendar; the sheet's tab "Best time" has one row for each, so change both together
+const h12 = h => { const [a, m] = h.split(':'); return `${a % 12 || 12}${m === '00' ? '' : ':' + m} ${a < 12 ? 'am' : 'pm'}`; };
 const T = {
   uk: {
     home: 'Усі сторінки', title: 'Китайський клуб: реєстрація', h1: 'Китайський клуб', first: 'Твоє перше слово китайською: <i lang="zh-Latn">nǐ hǎo</i>, «привіт»', lead: 'Вчимо китайську з нуля: говоримо, пишемо ієрогліфи, граємо в Kahoot і дивимося короткі історії з Біблії.',
-    time: 'Щовівторка, 17:00\u2060–\u206018:30', place: 'Перша зустріч 26 січня 2027 року. Усього десять вівторків, до 30 березня.', where: 'Зустрічатимемося в церкві, вул. Гоголя, 6, Одеса',
-    h: 'Зареєструйся', free: 'Участь безкоштовна. Раді всім, незалежно від віри. Викладає досвідчена вчителька з Китаю.', name: 'Як тебе звати?', contact: 'Як із тобою зв’язатися?', contactSub: 'Telegram, Instagram або номер телефону', msg: 'Хочеш щось запитати чи додати?', msgSub: 'Необов’язково. Напиши й тоді, якщо зможеш приходити не щотижня.', go: 'Зареєструватися', wait: 'Надсилаю…',
-    needName: 'Напиши своє ім’я.', needContact: 'Напиши Telegram, Instagram або номер телефону.', bad: 'Не надіслалося. Перевір інтернет і спробуй ще раз або напиши в Instagram: ',
+    time: 'День і час оберемо разом', place: 'Познач нижче, коли тобі зручно.', where: 'Зустрічатимемося в церкві, вул. Гоголя, 6, Одеса',
+    h: 'Зареєструйся', free: 'Участь безкоштовна. Раді всім, незалежно від віри. Викладає досвідчена вчителька з Китаю.', name: 'Як тебе звати?', contact: 'Як із тобою зв’язатися?', contactSub: 'Telegram, Instagram або номер телефону', when: 'Коли тобі зручно?', whenSub: 'Обери всі години початку, які тобі підходять. Зустріч триватиме приблизно півтори години.', msg: 'Хочеш щось запитати чи додати?', msgSub: 'Необов’язково. Можеш написати й інший зручний час.', go: 'Зареєструватися', wait: 'Надсилаю…',
+    needName: 'Напиши своє ім’я.', needContact: 'Напиши Telegram, Instagram або номер телефону.', needTimes: 'Обери хоча б один час або напиши свій у полі нижче.', bad: 'Не надіслалося. Перевір інтернет і спробуй ще раз або напиши в Instagram: ',
     has: x => `Разом із реєстрацією ми отримаємо твій результат перевірки рівня: ${x}.`,
     young: 'Якщо тобі менше 18, спершу скажи батькам або опікунам.',
-    data: 'Твою відповідь і результат перевірки рівня побачать лише ведучі клубу: Едісон і вчителька китайської. Едісон напише тобі перед першою зустріччю. Дані зберігаються в закритій таблиці Google. Едісон збереже твій контакт, щоб писати тобі про клуб. Відповіді з таблиці ми видалимо, коли клуб почнеться. Щоб видалити їх раніше, напиши Едісону в Instagram: ',
-    done: 'Готово, тебе записано!', see: 'Перша зустріч у вівторок, 26 січня, о 17:00 в церкві на вул. Гоголя, 6. Едісон напише тобі заздалегідь.',
+    data: 'Твою відповідь і результат перевірки рівня побачать лише ведучі клубу: Едісон і вчителька китайської. Едісон напише тобі, коли оберемо день і час. Дані зберігаються в закритій таблиці Google. Едісон збереже твій контакт, щоб писати тобі про клуб. Відповіді з таблиці ми видалимо, коли клуб почнеться. Щоб видалити їх раніше, напиши Едісону в Instagram: ',
+    done: 'Готово, тебе записано!', see: 'Щойно оберемо день і час, Едісон тобі напише. Зустрінемося в церкві на вул. Гоголя, 6.',
     lvH: 'Уже трохи знаєш китайську?', lvP: 'Пройди перевірку рівня, приблизно 10\u00a0хвилин. Якщо починаєш із нуля, пропусти її. Можна зробити це й пізніше на цій самій сторінці.', lvGo: 'Перевірити рівень',
     sent: x => `Твій рівень: ${x}`, sentP: 'Едісон уже отримав результат.', start: 'Хочеш почати вже сьогодні?', startP: 'Перший урок безкоштовного курсу «Китайська з нуля»: чотири тони й перше вітання.', startGo: 'Відкрити перший урок', again: 'Зареєструвати ще когось',
     ask: 'Маєш питання? Пиши в Instagram: ', credit: 'Форма ієрогліфів: ',
   },
   en: {
     home: 'All pages', title: 'Chinese Club: registration', h1: 'Chinese Club', first: 'Your first word in Chinese: <i lang="zh-Latn">nǐ hǎo</i>, “hello”', lead: 'Learn Chinese from zero: we speak, write characters, play Kahoot, and watch short stories from the Bible.',
-    time: 'Tuesdays, 5:00\u2060–\u20606:30\u00a0pm', place: 'The first meeting is on January 26, 2027. Ten Tuesdays in all, until March 30.', where: 'We’ll meet at the church at 6 Hoholia Street (вул. Гоголя, 6), Odesa',
-    h: 'Sign up', free: 'It’s free, and everyone is welcome, whatever you believe. Your teacher is from China and has a lot of experience.', name: 'What’s your name?', contact: 'How can we reach you?', contactSub: 'Telegram, Instagram, or phone number', msg: 'Is there anything you’d like to ask or add?', msgSub: 'Optional. Also tell us if you can’t come every week.', go: 'Sign up', wait: 'Sending…',
-    needName: 'Please write your name.', needContact: 'Please write your Telegram, Instagram, or phone number.', bad: 'It didn’t send. Check your internet and try again, or write on Instagram: ',
+    time: 'We’ll choose the day and time together', place: 'Mark what suits you below.', where: 'We’ll meet at the church at 6 Hoholia Street (вул. Гоголя, 6), Odesa',
+    h: 'Sign up', free: 'It’s free, and everyone is welcome, whatever you believe. Your teacher is from China and has a lot of experience.', name: 'What’s your name?', contact: 'How can we reach you?', contactSub: 'Telegram, Instagram, or phone number', when: 'When are you free?', whenSub: 'Choose every start time that suits you. A meeting will take about an hour and a half.', msg: 'Is there anything you’d like to ask or add?', msgSub: 'Optional. You can also suggest another time.', go: 'Sign up', wait: 'Sending…',
+    needName: 'Please write your name.', needContact: 'Please write your Telegram, Instagram, or phone number.', needTimes: 'Please choose at least one time, or write your own in the box below.', bad: 'It didn’t send. Check your internet and try again, or write on Instagram: ',
     has: x => `Your level check result goes with your registration: ${x}.`,
     young: 'If you are under 18, tell a parent or guardian first.',
-    data: 'Only the club’s leaders, Edison and the Chinese teacher, will see your answer and your level check result. Edison will write to you before the first meeting. Everything is kept in a private Google Sheet. Edison will save your contact so he can write to you about the club. We’ll delete your answers from the sheet once the club starts. To have them deleted sooner, write to Edison on Instagram: ',
-    done: 'Done. You’re on the list!', see: 'The first meeting is on Tuesday, January 26, at 5 pm, at the church at 6 Hoholia Street. Edison will write to you before then.',
+    data: 'Only the club’s leaders, Edison and the Chinese teacher, will see your answer and your level check result. Edison will write to you once the day and time are chosen. Everything is kept in a private Google Sheet. Edison will save your contact so he can write to you about the club. We’ll delete your answers from the sheet once the club starts. To have them deleted sooner, write to Edison on Instagram: ',
+    done: 'Done. You’re on the list!', see: 'Once we choose the day and time, Edison will write to you. We’ll meet at the church at 6 Hoholia Street.',
     lvH: 'Do you already know some Chinese?', lvP: 'Take the level check, about 10 minutes. If you’re starting from zero, skip it. You can also do it later on this same page.', lvGo: 'Check my level',
     sent: x => `Your level: ${x}`, sentP: 'Edison has your result.', start: 'Want to start today?', startP: 'The first lesson of the free course “Chinese from zero”: the four tones and a first greeting.', startGo: 'Open the first lesson', again: 'Sign up someone else',
     ask: 'Do you have a question? Write on Instagram: ', credit: 'Shapes of the characters: ',
@@ -80,7 +83,7 @@ const T = {
 const IG = '<a href="https://www.instagram.com/edi2730/" target="_blank" rel="noopener">@edi2730</a>';
 const saved = () => { try { return new URLSearchParams(location.search).get('l') || localStorage.getItem('site-lang'); } catch { return null; } };
 let l = T[saved()] ? saved() : saved() || !/^(uk|ru)/i.test(navigator.language) && !/[?&]qr/.test(location.search) ? 'en' : 'uk';
-const form = { name: '', contact: '', message: '' };
+const form = { name: '', contact: '', message: '' }, days = new Set();
 function draw() {
   const t = T[l], me = K.reg.get(), had = K.level.get();
   R.lang = l; document.title = t.title; $('#home').textContent = t.home; $('#h1').textContent = t.h1; $('#first').innerHTML = t.first; $('#lead').textContent = t.lead; $('#time').textContent = t.time; $('#place').textContent = t.place; $('#where').textContent = t.where;
@@ -99,24 +102,27 @@ function draw() {
     <form id="form" novalidate>
       <div><label>${t.name}<input name="name" autocomplete="name" maxlength="80" aria-describedby="e-name"></label><p class="err" id="e-name"></p></div>
       <div><label>${t.contact}<small>${t.contactSub}</small><input name="contact" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="120" aria-describedby="e-contact"></label><p class="err" id="e-contact"></p></div>
+      <fieldset aria-describedby="e-times"><legend>${t.when}<small>${t.whenSub}</small></legend><div class="days">${DAYS.map(([en, uk, ...hs]) => `<div class="day" role="group" aria-label="${l === 'uk' ? uk : en}"><b aria-hidden="true">${l === 'uk' ? uk : en}</b><div>${hs.map(h => `<label><input type="checkbox" value="${en} ${h}"${days.has(en + ' ' + h) ? ' checked' : ''}>${l === 'uk' ? h : h12(h)}</label>`).join('')}</div></div>`).join('')}</div><p class="err" id="e-times"></p></fieldset>
       <label>${t.msg}<small>${t.msgSub}</small><textarea name="message" maxlength="800"></textarea></label>
       <div class="trap" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off"></div>
       <p class="soft"><b>${t.young}</b> ${t.data}${IG}</p>
       <button class="btn" id="go">${t.go}</button><p class="err" id="bad" role="alert"></p>
     </form>`;
   if (had) $('#had').textContent = t.has(had.short);
-  const f = $('#form').elements;
-  for (const k in form) { f[k].value = form[k]; f[k].oninput = () => { form[k] = f[k].value; f[k].removeAttribute('aria-invalid'); const e = $('#e-' + k); if (e) e.textContent = ''; }; }
+  const f = $('#form').elements, boxes = [...document.querySelectorAll('.days input')];
+  for (const k in form) { f[k].value = form[k]; f[k].oninput = () => { form[k] = f[k].value; f[k].removeAttribute('aria-invalid'); const e = $('#e-' + (k === 'message' ? 'times' : k)); if (e) e.textContent = ''; }; }
+  boxes.forEach(b => b.onchange = () => { b.checked ? days.add(b.value) : days.delete(b.value); $('#e-times').textContent = ''; });
   $('#form').onsubmit = async e => {
     e.preventDefault();
     const miss = [['name', t.needName], ['contact', t.needContact]].filter(([k]) => !form[k].trim());
     miss.forEach(([k, x]) => { $('#e-' + k).textContent = x; f[k].setAttribute('aria-invalid', 'true'); });
-    if (miss.length) return f[miss[0][0]].focus();
-    const go = $('#go'), code = K.code();
-    const done = () => { K.reg.set({ id: code, name: form.name.trim(), level: had?.short || '' }); K.level.set(null); for (const k in form) form[k] = ''; draw(); $('main h2').focus({ preventScroll: true }); $('.when').scrollIntoView(); };
+    const noDay = !days.size && !form.message.trim(); if (noDay) $('#e-times').textContent = t.needTimes;
+    if (miss.length || noDay) return (miss.length ? f[miss[0][0]] : boxes[0]).focus();
+    const go = $('#go'), code = K.code(), times = DAYS.flatMap(([d, , ...hs]) => hs.map(h => `${d} ${h}`)).filter(x => days.has(x)).join(', ') || 'none of these times, see the message';
+    const done = () => { K.reg.set({ id: code, name: form.name.trim(), level: had?.short || '' }); K.level.set(null); for (const k in form) form[k] = ''; days.clear(); draw(); $('main h2').focus({ preventScroll: true }); $('.when').scrollIntoView(); };
     if (f.website.value) return done();   // only a robot fills in the field nobody sees
     go.disabled = true; go.textContent = t.wait; $('#bad').textContent = '';
-    try { await K.send({ name: form.name.trim(), contact: form.contact.trim(), message: form.message.trim(), times: TIME, level: had?.full, code }); done(); }
+    try { await K.send({ name: form.name.trim(), contact: form.contact.trim(), message: form.message.trim(), times, level: had?.full, code }); done(); }
     catch { if ($('#bad')) { go.disabled = false; go.textContent = t.go; $('#bad').innerHTML = t.bad + IG; } }
   };
 }
