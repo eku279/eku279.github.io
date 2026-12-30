@@ -76,9 +76,9 @@ with sync_playwright() as p:
     ok("/skinia/ says that it didn't send and keeps the text", g.input_value("[name=contact]") == "@test" and not g.errs, g.errs)
 
     g = new("/chinese-club/?qr"); ok("/chinese-club/ has its title", "Китайський" in g.inner_text("h1"), g.inner_text("h1"))
-    g.fill("[name=name]", "Test"); g.fill("[name=contact]", "@test"); g.click("#go"); ok("/chinese-club/ asks for a time", bool(g.inner_text("#e-times")))
-    g.check("[value='Tuesday 17:00']"); g.click("#go"); g.wait_for_selector("#bad a")
-    ok("/chinese-club/ says that it didn't send and keeps the answers", g.input_value("[name=contact]") == "@test" and g.is_checked("[value='Tuesday 17:00']") and not g.errs, g.errs)
+    g.fill("[name=name]", "Test"); g.fill("[name=contact]", "@test"); ok("/chinese-club/ says when the club meets", "17:00" in g.inner_text("#time") and "26 січня" in g.inner_text("#place"))
+    g.click("#go"); g.wait_for_selector("#bad a")
+    ok("/chinese-club/ says that it didn't send and keeps the answers", g.input_value("[name=contact]") == "@test" and not g.errs, g.errs)
 
     # --- the interpreter's helper: never the old passage, and a second try works
     site.rules = []
