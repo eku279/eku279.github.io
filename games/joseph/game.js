@@ -13,7 +13,8 @@ const HARV = [196, 212, 188, 218, 206, 200, 214], SHARE = [.1, .2, .3, .4], TR =
 let G = null;
 const fresh = () => ({ y: 1, store: 0, cap: 50, canal: 0, trust: 60, share: 1, jobs: [3, 2, 3], ra: 1, st: 0, fed: 0, came: 0, helped: 0, snap: null });
 const good = () => G.y <= 7, crop = () => Math.round(HARV[G.y - 1] * (1 + G.canal * .011)), clampT = d => { G.trust = clamp(Math.round(G.trust + d), 0, 100); };
-function harvest() { const L = { crop: crop() }; G.cap += G.jobs[0] * ROOM; let take = Math.round(L.crop * SHARE[G.share]); if (G.trust < 25) { take = Math.round(take * .4); L.hide = 1; } L.took = take; const room = Math.max(0, G.cap - G.store); L.over = Math.max(0, take - room); G.store += Math.min(take, room); L.lost = Math.round(G.store * Math.max(.015, .085 - .022 * G.jobs[2])); G.store -= L.lost; G.canal += G.jobs[1]; clampT(TR[G.share]); L.now = G.store; return L; }
+const takeOf = (c, i) => { const t = Math.round(c * SHARE[i]); return G.trust < 25 ? Math.round(t * .4) : t; };
+function harvest() { const L = { crop: crop() }; G.cap += G.jobs[0] * ROOM; const take = takeOf(L.crop, G.share); if (G.trust < 25) L.hide = 1; L.took = take; const room = Math.max(0, G.cap - G.store); L.over = Math.max(0, take - room); G.store += Math.min(take, room); L.lost = Math.round(G.store * Math.max(.015, .085 - .022 * G.jobs[2])); G.store -= L.lost; G.canal += G.jobs[1]; clampT(TR[G.share]); L.now = G.store; return L; }
 function famine() { const L = {}, want = NEED[G.ra], w2 = STR[G.st]; L.lost = Math.round(G.store * .02); G.store -= L.lost; L.gave = Math.min(want, G.store); G.store -= L.gave; L.away = Math.min(w2, G.store); G.store -= L.away; G.came += ALL; G.helped += L.away; clampT(RTR[G.ra]); if (L.gave < want) { L.empty = 1; clampT(-20); } if (L.gave >= NEED[2]) G.fed++; else L.dead = 1; L.now = G.store; return L; }
 
 /* ---------- the panel ---------- */
@@ -24,7 +25,7 @@ const flat = () => { scene = { s: good() ? 'nile' : 'dry' }; };
 function meters(p) { const d = el('div', null, 'meters', p), one = (t, v, k, cls) => { const m1 = el('div', null, 'm', d), s = el('span', null, '', m1); el('b', t, '', s); el('b', v, '', s); const u = el('div', null, 't ' + cls, m1); el('i', null, '', u).style.width = clamp(k, 0, 1) * 100 + '%'; }; one(T.store, good() ? fill(T.room, { a: G.store, b: G.cap }) : String(G.store), G.store / Math.max(G.cap, 1), ''); one(T.trust, G.trust + '%', G.trust / 100, G.trust < 25 ? 'low' : 'r'); }
 function seg(p, label, opts, cur, set, subs) { el('p', label, 'ask', p); const d = el('div', null, 'seg', p); opts.forEach((t, i) => { const b = btn(t, () => { set(i); snd('tap'); paint(); }, cur === i ? 'on' : '', d); b.setAttribute('aria-pressed', cur === i); if (subs) el('small', subs[i], '', b); }); }
 function goodView(p) {
-  el('h2', fill(T.good, { n: G.y }), '', p); meters(p); if (G.trust < 25) el('p', T.hide, 'ask', p); el('p', fill(T.exp, { n: crop() }), '', p); seg(p, T.share, T.sh, G.share, i => { G.share = i; }, SHARE.map(s => String(Math.round(crop() * s * (G.trust < 25 ? .4 : 1)))));
+  el('h2', fill(T.good, { n: G.y }), '', p); meters(p); if (G.trust < 25) el('p', T.hide, 'ask', p); el('p', fill(T.exp, { n: crop() }), '', p); seg(p, T.share, T.sh, G.share, i => { G.share = i; }, SHARE.map((s, i) => String(takeOf(crop(), i))));
   const free = 8 - G.jobs.reduce((a, b) => a + b, 0); el('p', fill(T.crews, { n: free }), 'ask', p);[[T.build, fill(T.buildS, { n: ROOM })], [T.canal, T.canalS], [T.keep, T.keepS]].forEach(([t, s], i) => { const d = el('div', null, 'job', p), l = el('div', t, '', d); el('small', s, '', l); const a = btn('−', () => { G.jobs[i]--; snd('tap', .8, .9); paint(); }, '', d); el('b', String(G.jobs[i]), '', d); const b = btn('+', () => { G.jobs[i]++; snd('tap'); paint(); }, '', d); a.disabled = !G.jobs[i]; b.disabled = !free; a.setAttribute('aria-label', tr(t) + ' −'); b.setAttribute('aria-label', tr(t) + ' +'); });
   btn(T.harvest, () => { const L = harvest(); snd('right'); result(L); }, 'main', el('div', null, 'row stick', p)).disabled = !!free;
 }
@@ -33,13 +34,13 @@ function badView(p) {
   const y = 7 - n; el('p', after < 0 ? T.short : fill(T.left, { n: after, y: y + ' ' + plural(y, YEARS) }), after < 0 ? 'ask' : '', p); btn(T.open, () => { const L = famine(); snd('gate'); result(L); }, 'main', el('div', null, 'row stick', p));
 }
 function result(L) {
-  const y = G.y, was = good(); G.y++; if (y === 7) G.snap = JSON.stringify(G); if (!L.dead) store.set('joseph1', G); scene = { s: was ? 'nile' : 'dry' };
+  const y = G.y, was = good(); G.y++; G.due = y; if (y === 7) G.snap = JSON.stringify(G); if (!L.dead) store.set('joseph1', G); scene = { s: was ? 'nile' : 'dry' };
   show(p => { el('h2', T.after, '', p); const d = el('dl', null, 'ledger', p), row = (t, v) => { if (v == null) return; const r = el('div', null, '', d); el('dt', t, '', r); el('dd', String(v), '', r); }; if (was) { row(T.crop, L.crop); row(T.took, L.took); if (L.over) row(T.noroom, '−' + L.over); } else { row(T.gave, L.gave); row(T.away, L.away); } if (L.lost) row(T.lost, '−' + L.lost); row(T.now, L.now); if (L.hide) el('p', T.hide, 'ask', p); if (L.empty) el('p', T.empty, 'ask', p); btn(COMMON.next, () => L.dead ? lost() : event(y), 'main', el('div', null, 'row', p)); }, 'story');
 }
 const next = () => { G.ev = 0; flat(); G.y === 15 ? finale() : show(good() ? goodView : badView, 'play'); };
 const Qn = (q, a, b, fa, fb, ra, rb) => ({ ask: q, opts: [{ t: a, do: fa, then: [ra] }, { t: b, do: fb, then: [rb] }] });
 function event(y) { G.ev = y; 
-  const keepS = () => store.set('joseph1', G), fin = () => { keepS(); next(); };
+  const keepS = () => store.set('joseph1', G), fin = () => { G.due = 0; keepS(); next(); };
   if (y === 1) return say(S.y1, fin); if (y === 2) return say([...S.y2, Qn(S.y2q, S.y2a, S.y2b, () => { G.store = Math.round(G.store * .97); clampT(-4); }, () => { G.store = Math.round(G.store * .82); }, S.y2r1, S.y2r2)], fin);
   if (y === 3) return say([...S.y3, Qn(S.y3q, S.y3a, S.y3b, () => clampT(-4), () => { G.store = Math.round(G.store * .8); clampT(7); }, S.y3r1, S.y3r2)], fin); if (y === 4) return say(S.y4, fin);
   if (y === 5) return say([...S.y5, Qn(S.y5q, S.y5a, S.y5b, () => clampT(-5), () => { G.store = Math.round(G.store * .86); clampT(6); }, S.y5r1, S.y5r2)], fin); if (y === 6) return say(S.y6, fin); if (y === 7) return say(S.y7, () => { G.jobs = [0, 0, 8]; fin(); });
@@ -48,7 +49,7 @@ function event(y) { G.ev = y;
   if (y === 10) return say(S.f3, fin); if (y === 11) return say([...S.f4, wonder(T.would, S.f4o, S.f4r)], fin); if (y === 13) return say(S.f6, fin); if (y === 14) return say(S.rise, finale); fin();
 }
 function finale() { say([...S.last, wonder(T.would, S.lasto, S.lastr)], () => { scene = { s: 'title' }; snd('bell'); const g = G; store.set('joseph1', null); show(p => { el('h2', END.h, '', p); for (const t of END.p) el('p', t, '', p); el('p', fill(END.stat, { a: g.fed, b: Math.round(g.helped / Math.max(1, g.came) * 100), c: g.store }), 'fine', p); links(p, END.l); btn(COMMON.leave, title, 'main', el('div', null, 'row', p)); }, 'story'); }); }
-function lost() { snd('wrong'); show(p => { el('h2', T.over, '', p); el('p', T.overT, 'big', p); const o = el('div', null, 'opts', p); if (G.snap) btn(T.again2, () => { const s = G.snap; G = JSON.parse(s); G.snap = s; next(); }, 'opt', o); btn(T.again1, () => { G = fresh(); next(); }, 'opt', o); btn(COMMON.leave, title, 'link', p); }, 'story'); }
+function lost() { snd('wrong'); show(p => { el('h2', T.over, '', p); el('p', T.overT, 'big', p); const o = el('div', null, 'opts', p); if (G.snap) btn(T.again2, () => { const s = G.snap; G = JSON.parse(s); G.snap = s; G.due = 0; store.set('joseph1', G); next(); }, 'opt', o); btn(T.again1, () => { G = fresh(); store.set('joseph1', G); next(); }, 'opt', o); btn(COMMON.leave, title, 'link', p); }, 'story'); }
 GAME.bar = () => { $('#status').textContent = !G || document.body.dataset.mode === 'title' || G.intro ? '' : (y => y <= 7 ? fill(T.good, { n: y }) : y < 15 ? fill(T.bad, { n: y - 7 }) : '')(G.ev || (document.body.dataset.mode === 'story' && G.y > 1 ? G.y - 1 : G.y)); };
 
 /* ---------- drawing ---------- */
@@ -83,6 +84,8 @@ GAME.draw = (g, t) => {
   const s = scene.s; if (s === 'pit') pit(g); else if (s === 'hall') hall(g, t); else if (s === 'road') road(g); else { dryK += ((s === 'dry' ? 1 : 0) - dryK) * (CALM ? 1 : .05); nile(g, t, dryK); if (s === 'title') { shadow(g, 120, 191, 15); put(g, 'joseph', 120, 191, 2); } else if (s === 'dry' && G?.y >= 8) crowd(g, t); }
   for (const [k, x, flip, kneel, dy = 0] of scene.cast || []) { const y = (s === 'pit' ? 178 : 184) + dy; shadow(g, x, y, 13); put(g, k, x, y, scene.cast.length > 5 ? 1.5 : 2, { flip, kneel }); }
 };
-function title() { const old = store.get('joseph1'); G = null; shownS = 330; shownC = 372; dryK = 0; scene = { s: 'title' }; show(p => titleView(p, { lead: GAME.lead, begin: () => { G = fresh(); G.intro = 1; shownS = 0; shownC = 50; say(S.intro, () => { G.intro = 0; next(); }); }, cont: old ? () => { G = old; next(); } : null }), 'title'); }
+/* due: the year whose story has not been answered yet. A save without its numbers is not offered. */
+const usable = o => { const num = Number.isFinite, one = (v, n) => Number.isInteger(v) && v >= 0 && v < n; return o && Number.isInteger(o.y) && o.y >= 1 && o.y <= 15 && [o.store, o.cap, o.canal, o.trust].every(num) && Array.isArray(o.jobs) && o.jobs.length === 3 && o.jobs.every(num) && one(o.share, 4) && one(o.ra, 3) && one(o.st, 3) ? Object.assign(fresh(), o) : null; };
+function title() { const old = usable(store.get('joseph1')); G = null; shownS = 330; shownC = 372; dryK = 0; scene = { s: 'title' }; show(p => titleView(p, { lead: GAME.lead, begin: () => { G = fresh(); G.intro = 1; shownS = 0; shownC = 50; say(S.intro, () => { G.intro = 0; next(); }); }, cont: old ? () => { G = old; G.due ? event(G.due) : next(); } : null }), 'title'); }
 GAME.title_ = title; boot(MW, MH); title();
 window.GA = { get G() { return G; }, set G(v) { G = v; }, fresh, harvest, famine, event, next, finale, S, setScene: v => { scene = v; } }; /* for the automatic tests */

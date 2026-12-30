@@ -70,7 +70,9 @@ const COMMON = {
 let lang = (() => { let l; try { l = localStorage.getItem('site-lang'); } catch {} return l ? (l === 'uk' ? 'uk' : 'en') : /^(uk|ru)/i.test(navigator.language) ? 'uk' : 'en'; })();
 const tr = p => p == null ? '' : typeof p === 'string' ? p : p[lang === 'uk' ? 1 : 0], fill = (p, o) => tr(p).replace(/\{(\w+)\}/g, (_, k) => o[k]);
 const plural = (n, f) => { if (lang !== 'uk') return n === 1 ? f[0][0] : f[0][1]; const a = n % 10, b = n % 100; return a === 1 && b !== 11 ? f[1][0] : a > 1 && a < 5 && (b < 12 || b > 14) ? f[1][1] : f[1][2]; };
-const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+const spare = {}, store = { /* spare: when the browser won't save, choices last until the page is closed */
+  get(k) { let t; try { t = localStorage.getItem(k); } catch { t = spare[k]; } try { return t == null ? null : JSON.parse(t); } catch { return null; } },
+  set(k, v) { const t = v == null ? null : JSON.stringify(v); try { t == null ? localStorage.removeItem(k) : localStorage.setItem(k, t); } catch { spare[k] = t; } } };
 
 /* ---------- sound ---------- */
 let AC = null, master = null, loop = null; const BUF = {}, lastS = {}; let LOUD = {}, LOOP = [0, 0], muted = !!store.get('trio-mute');

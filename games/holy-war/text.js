@@ -13,7 +13,7 @@ const UI = {
   end: ['Hold fast', 'Тримайтеся'], endT: ['Mansoul’s story is the story of a human soul: lost by its own choice, won back by Jesus Christ, and still learning to trust him.', 'Історія Мансоула — це історія людської душі. Вона загинула з власного вибору, її відвоював Ісус Христос, і вона досі вчиться Йому довіряти.'],
   l1: ['Honest questions about God', 'Чесні запитання про Бога'], l2: ['Twelve lessons for new believers', 'Дванадцять уроків для тих, хто повірив'], l3: ['More about the Bible verses', 'Більше про ці біблійні уривки'],
   credit: ['Story: John Bunyan, The Holy War (1682), retold and shortened. English Bible: Berean Standard Bible, public domain. Music made with AI (Gemini). Sound effects: CC0. No voice recordings.', 'Історія: Джон Буньян, «Духовна війна» (1682), переказано скорочено. Біблія: переклад Івана Огієнка. Музику створено за допомогою ШІ (Gemini). Звукові ефекти: CC0. Без озвучення.'],
-  keys: ['Keys: 1 to 6 choose, arrows move, Enter places, Space sends the petition, P pauses.', 'Клавіші: 1–6 вибір, стрілки рух, Enter поставити, пробіл прохання, P пауза.'],
+  keys: ['Keys: 1 to 6 choose, arrows move, Enter places, picks up bread or stops someone in the street, Space sends the petition, P pauses.', 'Клавіші: 1–6 вибір, стрілки рух, Enter поставити, підібрати хліб або зупинити когось на вулиці, пробіл прохання, P пауза.'],
   speed: ['Speed', 'Швидкість'], locked: ['Not reached yet', 'Ще не відкрито'], verseNone: ['Win a battle and its verse will wait for you here.', 'Виграй битву, і тут з’явиться її вірш.'],
 };
 const GATES = [['Nose-gate', 'Брама Нюху'], ['Eye-gate', 'Брама Ока'], ['Ear-gate', 'Брама Вуха'], ['Mouth-gate', 'Брама Уст'], ['Feel-gate', 'Брама Дотику']];

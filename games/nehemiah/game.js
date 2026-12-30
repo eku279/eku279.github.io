@@ -36,8 +36,8 @@ function step(d) { /* d: part of a day */
     if (t.s <= 4) { t.s = 4; t.at = -1; heart(-3); toast(fill(T.tired, { t: tr(TEAMS[k].n) })); }
   });
   if (G.phase >= 1 && G.day >= G.next && G.day < 49 && pct() < 99) { G.next = G.day + rnd(3.4, 5.2) * (G.easy ? 1.35 : 1) * (G.day > 26 ? .82 : 1); spawn(); }
-  for (const f of G.foes) if (G.day >= f.at) { f.gone = 1; const n = tr(GATES[f.g].n); if (have(f) >= f.k) { G.turned++; heart(3); snd('right'); toast(fill(T.turned, { g: n })); } else { G.raids++; const loss = 14 + 5 * (f.k - have(f)); G.secs[f.g].p = Math.max(0, G.secs[f.g].p - loss); for (const t of at(f.g)) t.s = Math.max(5, t.s - 25); heart(-11); snd('slam'); toast(fill(T.raid, { g: n }), 4); } } G.foes = G.foes.filter(f => !f.gone);
-  if (G.courage > 62) G.courage -= 1.1 * d; else if (G.courage < 40 && work) G.courage += .25 * d;
+  for (const f of G.foes) if (G.day >= f.at) { f.gone = 1; const n = tr(GATES[f.g].n); if (have(f) >= f.k) { G.turned++; heart(3); snd('right'); toast(fill(T.turned, { g: n })); } else { G.raids++; const loss = 14 + 5 * (f.k - have(f)); G.secs[f.g].p = Math.max(0, G.secs[f.g].p - loss); for (const t of at(f.g)) t.s = Math.max(5, t.s - 25); heart(-11); snd('slam'); toast(fill(have(f) ? T.raidFew : T.raid, { g: n }), 4); } } G.foes = G.foes.filter(f => !f.gone);
+  if (G.courage > 62) G.courage -= 1.1 * d; else if (G.courage > 0 && G.courage < 40 && work) G.courage += .25 * d;
 }
 const EV = [
   ['mock', () => G.day >= 5, () => tell([...S.mock, { ask: S.mockA, opts: [{ t: S.mock1, do: () => { G.hold = .6; heart(-6); }, then: [S.mockR1] }, { t: S.mock2, do: () => heart(6), then: [S.mockR2] }] }], resume)],
@@ -57,7 +57,7 @@ function resume() { busy = false; paused = true; show(playView, 'play'); }
 let seen = 0;
 function advanceTime(d) { const a = D(); step(d); if (D() !== a) saveDay(); if (pct() >= 100) return win(); if (G.courage <= 0) return lose(); if (events()) return; }
 function win() { busy = true; G.won = 1; const d = Math.min(D(), 999); snd('bell'); store.set('nehemiah1', null); const lines = S.end.map(x => x.h ? { h: x.h, t: fill(x.t, { d: d + ' ' + plural(d, DAYS) }) } : x); tell(lines, () => show(p => { el('h2', END.t, '', p); for (const t of END.p) el('p', t, '', p); el('p', fill(END.stats, { a: G.turned, b: G.raids, c: G.prays }), 'fine', p); el('p', END.read, 'q', p); links(p, END.l); btn(COMMON.leave, title, 'main', el('div', null, 'row', p)); }, 'story')); }
-function lose() { busy = true; snd('slam'); const cps = G.cps, now = D(); show(p => { el('h2', T.lost, '', p); el('p', T.lostT, '', p); const r = el('div', null, 'opts', p), pickd = [...cps].reverse().filter(s => now - s.day >= 4).slice(0, 1).concat(cps[0]); const used = new Set(); for (const s of pickd) { const d = Math.floor(s.day); if (used.has(d)) continue; used.add(d); btn(fill(T.from, { d }), () => { G = JSON.parse(JSON.stringify(s)); G.cps = cps.filter(x => x.day <= s.day); G.courage = Math.max(G.courage, 55); G.teams.forEach(t => { t.s = Math.max(t.s, 50); }); resume(); }, 'opt', r); } btn(COMMON.leave, title, 'link', p); }, 'story'); }
+function lose() { busy = true; snd('slam'); const cps = G.cps, now = D(); show(p => { el('h2', T.lost, '', p); el('p', T.lostT, '', p); const r = el('div', null, 'opts', p), pickd = [...cps].reverse().filter(s => now - s.day >= 4).slice(0, 1).concat(cps[0]); const used = new Set(); for (const s of pickd) { const d = Math.floor(s.day); if (used.has(d)) continue; used.add(d); btn(fill(T.from, { d }), () => { G = JSON.parse(JSON.stringify(s)); G.cps = cps.filter(x => x.day <= s.day); G.courage = Math.max(G.courage, 55); G.teams.forEach(t => { t.s = Math.max(t.s, 50); }); store.set('nehemiah1', G); resume(); }, 'opt', r); } btn(COMMON.leave, title, 'link', p); }, 'story'); }
 
 /* ---------- the panel ---------- */
 const daysLeft = n => { n = Math.max(1, Math.ceil(n)); return n === 1 ? tr(D1[0]) : fill(D1[1], { n: n + ' ' + plural(n, DAYS) }); };
@@ -122,6 +122,8 @@ GAME.over = (x, k) => { if (!G || document.body.dataset.mode === 'title' || (bus
 
 /* ---------- begin ---------- */
 function start(easy) { G = fresh(easy); G.intro = 1; sel = null; busy = true; paused = true; tell(S.intro, () => { G.intro = 0; saveDay(); tell([S.how], resume); }); }
-function title() { G = null; busy = false; const old = store.get('nehemiah1'); show(p => { titleView(p, { lead: GAME.lead, begin: () => start(!!store.get('neh-easy')), cont: old ? () => { G = old; sel = null; resume(); } : null }); btn(store.get('neh-easy') ? COMMON.easy : COMMON.hard, () => { store.set('neh-easy', store.get('neh-easy') ? null : 1); paint(); }, 'link', p); }, 'title'); }
+/* a save can only go on if the wall, the teams and the earlier days are all there */
+const usable = o => { const num = Number.isFinite, whole = s => s && num(s.day) && num(s.courage) && Array.isArray(s.secs) && s.secs.length === 8 && s.secs.every(q => q && num(q.p)) && Array.isArray(s.teams) && s.teams.length === TEAMS.length && s.teams.every(t => t && num(t.s) && num(t.at)) && Array.isArray(s.foes) && s.done && typeof s.done === 'object'; return whole(o) && Array.isArray(o.cps) && o.cps.length && o.cps.every(whole) ? Object.assign(fresh(o.easy), o) : null; };
+function title() { G = null; busy = false; const old = usable(store.get('nehemiah1')); show(p => { titleView(p, { lead: GAME.lead, begin: () => start(!!store.get('neh-easy')), cont: old ? () => { G = old; sel = null; resume(); } : null }); btn(store.get('neh-easy') ? COMMON.easy : COMMON.hard, () => { store.set('neh-easy', store.get('neh-easy') ? null : 1); paint(); }, 'link', p); }, 'title'); }
 GAME.title_ = title; boot(MW, MH); title();
 window.GA = { get G() { return G; }, set G(v) { G = v; }, start, step, advanceTime, send, recall, homeAll, restTired, pray, sound, have, at, pct, fresh, EV, R, get busy() { return busy; }, resume, setSel: i => { sel = i; }, setPause: v => { paused = v; } }; /* for the automatic tests */

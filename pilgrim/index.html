@@ -811,6 +811,10 @@ document.addEventListener('visibilitychange', () => {
 });
 function showPad() { touch = true; $('#pad').hidden = false; $('#keys').hidden = true; fit(); if (S.lv) { padWas = ''; if (S.mode !== 'title') snapCam(); } }
 addEventListener('touchstart', () => { if (!touch || $('#pad').hidden) showPad(); }, { passive: true, once: true });
+// A thumb that was still walking when a page opened must not press what now lies under it.
+{ const walkers = new Set(); let last = false;
+  addEventListener('pointerdown', e => { last = !!e.target.closest('#pad'); last ? walkers.add(e.pointerId) : walkers.delete(e.pointerId); }, true);
+  addEventListener('click', e => { if (e.detail && e.target.closest('.ov') && (e.pointerId > 0 ? walkers.has(e.pointerId) : last)) { e.preventDefault(); e.stopPropagation(); } }, true); }
 // The walking pad is one surface: the thumb can slide from one side to the other without lifting.
 { const d = $('#dpad'), [L, R] = d.children;
   const at = e => { const r = d.getBoundingClientRect(), right = e.clientX > r.left + r.width / 2; keys.left = right ? 0 : 1; keys.right = right ? 1 : 0; L.classList.toggle('dn', !right); R.classList.toggle('dn', right); };
@@ -823,8 +827,8 @@ addEventListener('touchstart', () => { if (!touch || $('#pad').hidden) showPad()
 let padWas = '';
 function syncPad() {
   if (!touch) return; const m = S.lv.actMode, a = S.near ? (S.near.short || 'Act') : { pray: 'Pray', truth: 'Speak', talk: 'Talk' }[m] || 'Strike';
-  const rest = !S.near && (m === 'talk' ? S.lv.talkCd > 0 : (m === 'pray' || m === 'truth') && S.prayCd > 0), now = [lang, P.armor, !P.burden, a, !!S.near, rest].join(); if (now === padWas) return; padWas = now; const q = k => $(`#pad [data-k=${k}]`);
-  q('shield').hidden = !P.armor; q('roll').hidden = P.burden; q('act').textContent = T(a); q('jump').textContent = T('Leap'); q('shield').textContent = T('Shield'); q('roll').textContent = T('Roll'); q('act').classList.toggle('near', !!S.near); q('act').classList.toggle('rest', rest);
+  const rest = !S.near && (m === 'talk' ? !S.lv.awake || S.lv.talkCd > 0 : (m === 'pray' || m === 'truth') && S.prayCd > 0), idle = !S.near && m === 'none' && P.armor, now = [lang, P.armor, !P.burden, a, !!S.near, rest, idle].join(); if (now === padWas) return; padWas = now; const q = k => $(`#pad [data-k=${k}]`);
+  q('shield').hidden = !P.armor; q('roll').hidden = P.burden; q('act').textContent = T(a); q('jump').textContent = T('Leap'); q('shield').textContent = T('Shield'); q('roll').textContent = T('Roll'); q('act').classList.toggle('near', !!S.near); q('act').classList.toggle('rest', rest); q('act').style.visibility = idle ? 'hidden' : '';
 }
 document.querySelectorAll('#pad button').forEach(b => {
   const k = b.dataset.k;
@@ -849,6 +853,8 @@ try {
   const s = JSON.parse(localStorage.getItem('pilgrim.save') || 'null');
   if (s && typeof s.max === 'number') { save = Object.assign({ got: {}, falls: 0 }, s); if (s.v !== 2) { save.v = 2; save.max = OLD9[s.max] || 0; save.cur = OLD9[s.cur] || 0; } }
 } catch (e) {}
+{ const at = v => Number.isInteger(v) && v >= 0 && v < 12 ? v : 0; save.max = at(save.max); save.cur = Math.min(at(save.cur), save.max); if (!(save.falls > 0)) save.falls = 0; // a damaged save must not stop the game
+  if (!save.got || typeof save.got !== 'object' || Array.isArray(save.got)) save.got = {}; for (const k in save.got) if (!Array.isArray(save.got[k])) delete save.got[k]; }
 const persist = () => { try { localStorage.setItem('pilgrim.save', JSON.stringify(save)); } catch (e) {} };
 
 // The promises, King James Version: one for each light in a stage, in the order the stage lays them out.
@@ -884,7 +890,7 @@ const VERSES_UK = {
     ["Направду ж Він немочі наші узяв і наші болі поніс.", "Ісаї 53:4"],
     ["Свої очі я зводжу на гори, звідки прийде мені допомога.", "Псалом 121:1"],
     ["Ті, хто надію складає на Господа, силу відновлять, крила підіймуть, немов ті орли.", "Ісаї 40:31"],
-    ["Немає тепер жодного осуду тим, хто ходить у Христі Ісусі.", "Римлян 8:1"],
+    ["Немає тепер жадного осуду тим, хто ходить у Христі Ісусі.", "Римлян 8:1"],
     ["Справедливий безпечний, немов той левчук.", "Приповістей 28:1"]],
   apollyon: [
     ["Спротивляйтесь дияволові, — то й утече він від вас.", "Якова 4:7"],
@@ -915,7 +921,7 @@ const VERSES_UK = {
     ["Сплячий, вставай, і воскресни із мертвих, — і Христос освітлить тебе!", "Ефесян 5:14"]],
   river: [
     ["Коли переходитимеш через води, Я буду з тобою.", "Ісаї 43:2"],
-    ["Я воскресіння й життя. Хто вірує в Мене, — хоч і вмре, буде жити.", "Івана 11:25"],
+    ["Я воскресення й життя. Хто вірує в Мене, — хоч і вмре, буде жити.", "Івана 11:25"],
     ["Де, смерте, твоя перемога? Де твоє, смерте, жало?", "1 Коринтян 15:55"],
     ["Для мене життя — то Христос, а смерть — то надбання.", "Филип'ян 1:21"],
     ["Буває увечорі плач, а радість на ранок!", "Псалом 30:6"],
@@ -1015,7 +1021,10 @@ function pages(lines) {
   return out;
 }
 
-function openDlg(lines) { $('#dlg').hidden = false; S.dlg = { lines: pages(lines.map(([w, t]) => [w && T(w), T(t)])), i: 0, n: 0, shown: -1 }; document.body.classList.add('talk'); $('#skip').hidden = lines.length < 2; $('#more').textContent = T(touch ? 'Tap' : 'Enter'); drawDlg(); }
+// The pages of a talk in the language of the moment; at says which line each page comes from, so that a change of language keeps the place.
+function dlgPages(src) { const lines = [], at = []; src.forEach(([w, t], k) => { for (const p of pages([[w && T(w), T(t)]])) { lines.push(p); at.push(k); } }); return { lines, at }; }
+function retellDlg() { const d = S.dlg; if (!d) return; const k = d.at[d.i]; Object.assign(d, dlgPages(d.src)); d.i = d.at.indexOf(k); d.n = 1e4; d.shown = -1; $('#more').textContent = T(touch ? 'Tap' : 'Enter'); drawDlg(); }
+function openDlg(lines) { $('#dlg').hidden = false; S.dlg = { src: lines, ...dlgPages(lines), i: 0, n: 0, shown: -1 }; document.body.classList.add('talk'); $('#skip').hidden = lines.length < 2; $('#more').textContent = T(touch ? 'Tap' : 'Enter'); drawDlg(); }
 function drawDlg() {
   const d = S.dlg; if (!d) return; const [who, text] = d.lines[d.i]; const n = Math.floor(d.n);
   if (n === d.shown) return; d.shown = n;
@@ -2521,7 +2530,7 @@ function setLang(l, keep) {
   { const n = $('#title h1').lastChild; n.data = T("The Pilgrim's Progress"); $('#keys span:nth-child(2) kbd').textContent = T('Space'); }
   $('#lang').textContent = $('#mlang').textContent = lang === 'uk' ? 'English' : 'Українська'; $('#lang').lang = $('#mlang').lang = lang === 'uk' ? 'en' : 'uk';
   $('#prom').title = T('Promises gathered in this stage'); $('#dpad').setAttribute('aria-label', T('Walk left or right')); setMute(muted);
-  if (S.lv) { refreshTitle(); nameStage(); if (!$('#chap').hidden) listStages(); }
+  if (S.lv) { retellDlg(); refreshTitle(); nameStage(); if (!$('#chap').hidden) listStages(); }
 }
 let stagesFrom = 'title';
 function toggleStages() {
@@ -2619,9 +2628,11 @@ function render() {
   drawFoes(lv);
   for (const n of lv.npcs) fig(n.x, n.y, Object.assign({}, n.look, { face: n.face || (Math.sign(P.x - n.x) || 1), walk: n.walk }));
   const cm = S.comp; if (cm) { let cy = cm.y; if (lv.river && cm.x > lv.river.x0 && cm.x < lv.river.x1) cy = Math.min(cy, lv.river.surf + 30); fig(cm.x, cy, Object.assign({}, cm.look, { face: cm.face, walk: cm.walk })); }
-  if (!(P.inv > 0 && P.rollT <= 0 && Math.floor(S.t * 16) % 2 && !S.scene)) {
+  const dazed = P.inv > 0 && P.rollT <= 0 && !S.scene; if (!(dazed && !calm && Math.floor(S.t * 16) % 2)) { // just hurt: he blinks, or is only paler for whoever asks for less motion
+    if (dazed && calm) { c.save(); c.globalAlpha = .55; }
     fig(P.x, P.y, { face: P.face, walk: P.walk, air: !P.ground, cloak: P.guise || (P.rags ? '#6f5d4c' : '#d9d0b8'), rags: P.rags, burden: P.burden ? 1 + (lv.load || 0) : 0, lean: P.burden, hat: P.armor ? 'helm' : 'brim',
       armor: P.armor, sword: P.armor, shield: P.armor, raise: P.shield, strike: P.strikeT > 0 ? Math.max(.01, 1 - P.strikeT / P.strikeDur) : 0, thrust: P.armor && P.combo === 3, spin: P.rollT > 0 ? (1 - P.rollT / .36) * 6.283 : null, staff: !P.armor && !P.reading, book: P.reading, mark: !P.rags && !P.guise, rollIn: P.roll && !P.armor, leg: P.rags ? '#1c161c' : '#3a3340' });
+    if (dazed && calm) c.restore();
     if (lv.lightfoot && Math.random() < .4) S.parts.push({ x: P.x + rnd(-8, 8), y: P.y - rnd(0, 40), vx: 0, vy: -20, life: .6, col: '#fff3c4', r: 1.8 });
   }
   if (S.prayT > 0) { const k = 1 - S.prayT / .9; c.strokeStyle = `rgba(255,236,170,${1 - k})`; c.lineWidth = 4; c.beginPath(); c.arc(P.x, P.y - 26, 20 + k * 200, 0, 7); c.stroke(); }

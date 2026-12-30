@@ -4,8 +4,17 @@ const KEY = 'two-by-two', Opt = { fast: 0, mute: 0 };
 let S = null; const World = { t: 0, wipe: null };
 function newGame(who) { return { v: 1, who, map: 'camp', x: 13, y: 10, dir: 'up', parts: 0, built: 0, party: [], fold: [], reg: {}, bag: { figs: 6, barley: 3, honey: 0, balm: 0 }, silver: 60, beat: {}, flags: {}, figs: {}, heal: ['camp', 9, 15], shift: 0, steps: 0 }; }
 let memory = null;
+/* A saved game that lost something it needs is left alone: Continue is only offered for one that can go on. */
+function sound(d) {
+  const obj = o => o && typeof o === 'object' && !Array.isArray(o), beast = a => obj(a) && K[a.k] && a.lv > 0 && Array.isArray(a.mv) && a.mv.every(m => m && M[m.id]);
+  if (!obj(d) || d.v !== 1 || !Object.hasOwn(MAPS, d.map) || !LOOKS[d.who] || !Number.isInteger(d.x) || !Number.isInteger(d.y) || !Array.isArray(d.party) || !d.party.length || !d.party.every(beast)) return null;
+  const f = newGame(d.who), s = { ...f, ...d }; for (const k in f) if (obj(f[k]) && !obj(s[k])) s[k] = f[k];
+  if (!Array.isArray(s.fold) || !s.fold.every(beast)) s.fold = []; if (!Array.isArray(s.heal) || !Object.hasOwn(MAPS, s.heal[0])) s.heal = f.heal;
+  for (const k of ['parts', 'built', 'silver', 'shift', 'steps']) if (typeof s[k] !== 'number') s[k] = f[k];
+  return s;
+}
 function save() { if (!S) return false; memory = JSON.stringify(S); try { localStorage.setItem(KEY, memory); return true; } catch { return false; } }
-function loadSave() { try { const j = memory || localStorage.getItem(KEY); const d = j && JSON.parse(j); return d && d.v === 1 && d.party ? d : null; } catch { return null; } }
+function loadSave() { try { const j = memory || localStorage.getItem(KEY); const d = j && JSON.parse(j); return sound(d); } catch { return null; } }
 function saveOpt() { try { localStorage.setItem(KEY + '-opt', JSON.stringify(Opt)); } catch {} }
 try { Object.assign(Opt, JSON.parse(localStorage.getItem(KEY + '-opt') || '{}')); } catch {}
 
@@ -60,7 +69,7 @@ function arrive() {
 }
 function rollWild() { const w = MAPS[S.map].wild, l = isNight() ? w.night : w.day; let n = Math.random() * l.reduce((s, a) => s + a[3], 0), k = l[0]; for (const a of l) { if ((n -= a[3]) < 0) { k = a; break; } } const lv = k[1] + (Math.random() * (k[2] - k[1] + 1) | 0), r = S.reg[k[0]]; let g; if (r && !r.m !== !r.f && Math.random() < .75) g = r.m ? 'f' : 'm'; return make(k[0], lv, g, { rare: Math.random() < 1 / 90 }); }
 async function wild() { const r = await battle([rollWild()]); if (r === 'lose') await lost(); }
-async function lost() { heal(); const [m, x, y] = S.heal; await go(m, x, y, 'up'); await say('Your animals drink, eat and lie down. In a little while they are on their feet again.'); }
+async function lost() { heal(); save(); const [m, x, y] = S.heal; await go(m, x, y, 'up'); await say('Your animals drink, eat and lie down. In a little while they are on their feet again.'); }
 async function spotted(n, i) { n.bang = 1; Snd.fx('spot'); await wait(620); n.bang = 0; const [a, b] = DIR[n.dir]; const hx = n.x, hy = n.y; for (let k = 1; k < i; k++) { await tween(190, t => { n.ox = a * t; n.oy = b * t; }); n.x += a; n.y += b; n.ox = n.oy = 0; } S.dir = OPP[n.dir]; await contest(n); n.back = [hx, hy]; }
 function rival(n) { const c = { sheep: 'eagle', lion: 'frog', eagle: 'deer' }[S.flags.first] || 'raven', rest = n.size === 3 ? ['raven', 'donkey'] : n.size === 4 ? ['leopard', 'camel', 'horse'] : []; return [...rest.map((k, i) => [k, n.lv - 1 - (i === 0 ? 1 : 0)]), [c, n.lv]]; }
 async function contest(n) {
@@ -121,7 +130,7 @@ function animalList(list, title, ok, cancel = true, sel = 0) {
 const pickAnimal = (t, ok, must) => animalList(S.party, t, ok, !(must && B && B.me && B.me.hp <= 0));
 function card(a) { let pg = 0; const o = { key(k) { if (k === 'a' || k === 'b' || k === 'menu') { Snd.fx('back'); o.done(); } }, tap() { o.key('a'); }, draw() { const s = stats(a), k = K[a.k]; R(0, 0, W, H, '#e8c88c'); R(0, 0, W, 16, '#7a4a2c'); T(cap(nameOf(a)), 6, 3, '#fdf4dc'); mark(a.g, 6 + wide(cap(nameOf(a))) + 4, 4, '#fdf4dc'); T(X.Level(a.lv), 154, 3, '#fdf4dc', 10, 'right'); box(3, 19, 64, 62, '#cfe8d8'); cx.drawImage(art(a), 7, 22, 56, 56); box(70, 19, 87, 62); [['Strength', `${a.hp}/${s.hp}`], ['Force', s.atk], ['Guard', s.def], ['Speed', s.spd]].forEach(([l, v], i) => { T(l, 75, 23 + i * 11, '#6a5444', 9); T(String(v), 152, 23 + i * 11, INK, 9, 'right'); }); R(75, 69, 6, 6, INK); R(76, 70, 4, 4, TONE[k.t]); T(k.t, 84, 67, INK, 9); T(X.next(xpFor(a.lv + 1) - a.xp), 152, 67, '#6a5444', 9, 'right'); box(3, 84, 154, 57); a.mv.forEach((m, i) => { const q = M[m.id]; R(9, 90 + i * 12, 6, 6, INK); R(10, 91 + i * 12, 4, 4, TONE[q.t]); T(q.n, 19, 88 + i * 12); T(q.p ? X.power(q.p) : 'trick', 108, 88 + i * 12, '#6a5444', 9, 'right'); T(`${m.u}/${q.pp}`, 151, 88 + i * 12, '#6a5444', 9, 'right'); }); } }; return open(o); }
 async function partyMenu() { let i = 0; for (;;) { i = await animalList(S.party, 'Animals with you', null, true, Math.max(0, Math.min(i, S.party.length - 1))); if (i < 0) return; const a = S.party[i], c = await choose(['Look', 'Go first', 'Feed'], { x: 94, y: 90, w: 62 }); if (c === 0) await card(a); if (c === 1) { S.party.splice(i, 1); S.party.unshift(a); i = 0; } if (c === 2) { const ids = ['barley', 'balm'].filter(k => S.bag[k] > 0 && canUse(k, a)); if (!ids.length) await say(a.hp >= stats(a).hp ? 'It is not hungry.' : 'You have nothing that would help.'); else { const j = await choose(ids.map(k => ({ l: ITEMS[k].n, r: 'x' + S.bag[k] })), { x: 60, y: 90, w: 96 }); if (j >= 0) useItem(ids[j], a); } } } }
-async function foldMenu(nm) { for (;;) { const c = await choose([{ l: 'Take one along', off: !S.fold.length }, { l: 'Leave one here', off: S.party.length < 2 }, 'Done'], { x: 50, y: 50, w: 106 }); if (c === 0) { const i = await animalList(S.fold, 'In the fold'); if (i < 0) continue; if (S.party.length < 6) S.party.push(S.fold.splice(i, 1)[0]); else { const j = await animalList(S.party, 'Swap with which one?'); if (j < 0) continue; const a = S.fold[i]; S.fold[i] = S.party[j]; S.party[j] = a; } Snd.fx('join'); } else if (c === 1) { const j = await animalList(S.party, 'Leave which one?', a => S.party.some(b => b !== a && b.hp > 0)); if (j < 0) continue; S.fold.push(S.party.splice(j, 1)[0]); Snd.fx('join'); } else break; save(); } await say('Go in peace. They are safe with me.', { name: nm }); }
+async function foldMenu(nm) { for (;;) { const c = await choose([{ l: 'Take one along', off: !S.fold.length }, { l: 'Leave one here', off: S.party.length < 2 }, 'Done'], { x: 50, y: 50, w: 106 }); if (c === 0) { const i = await animalList(S.fold, 'In the fold'); if (i < 0) continue; if (S.party.length < 6) S.party.push(S.fold.splice(i, 1)[0]); else { const j = await animalList(S.party, 'Swap with which one?', a => S.fold[i].hp > 0 || S.party.some(b => b !== a && b.hp > 0)); if (j < 0) continue; const a = S.fold[i]; S.fold[i] = S.party[j]; S.party[j] = a; } Snd.fx('join'); } else if (c === 1) { const j = await animalList(S.party, 'Leave which one?', a => S.party.some(b => b !== a && b.hp > 0)); if (j < 0) continue; S.fold.push(S.party.splice(j, 1)[0]); Snd.fx('join'); } else break; save(); } await say('Go in peace. They are safe with me.', { name: nm }); }
 
 /* ---------- the register of kinds ---------- */
 function register() {
@@ -155,20 +164,21 @@ el('mute').onclick = () => { Snd.start(); mute(!Opt.mute); el('mute').blur(); };
 
 /* ---------- story ---------- */
 let Sc = null; /* the scene being shown: a function that draws it */
-const stars = n => { for (let i = 0; i < n; i++) if ((clock / 900 + i) % 7 > .5) R(rnd(i, 1) * 160 | 0, rnd(i, 2) * 90 | 0, 1, 1, i % 5 ? '#cfd8f8' : '#fff6d0'); };
+const CALM = matchMedia('(prefers-reduced-motion:reduce)').matches, moving = () => CALM ? 8000 : clock; /* the title, the stars and the small animals stand still for whoever asks for less motion */
+const stars = n => { for (let i = 0; i < n; i++) if ((moving() / 900 + i) % 7 > .5) R(rnd(i, 1) * 160 | 0, rnd(i, 2) * 90 | 0, 1, 1, i % 5 ? '#cfd8f8' : '#fff6d0'); };
 const grad = (a, b, h = H, n = 12) => { for (let i = 0; i < n; i++) R(0, Math.floor(i * h / n), W, Math.ceil(h / n) + 1, mix(a, b, i / (n - 1))); };
 const verse = async (t, ref) => { await say(`${_(t)}\n${_(ref)}`, { dark: 1 }); };
-const small = (k, x, y, s = 28, flip = 1) => cx.drawImage(pic(k, 0, 0, flip), Math.round(x), Math.round(y - s + 1 + Math.abs(Math.sin(clock / 130 + x / 9)) * -1.5), s, s);
+const small = (k, x, y, s = 28, flip = 1) => cx.drawImage(pic(k, 0, 0, flip), Math.round(x), Math.round(y - s + 1 + Math.abs(Math.sin(moving() / 130 + x / 9)) * -1.5), s, s);
 function drawTitle() {
   grad('#1c2150', '#e88a5a', 108); stars(40); cx.fillStyle = '#fbe6b0'; cx.beginPath(); cx.arc(20, 62, 8, 0, 7); cx.fill();
   for (let x = 0; x < W; x += 2) { const h = 26 + Math.sin(x / 30 + 1) * 9; R(x, 108 - h, 2, h, '#7a4a78'); } const a = objArt.t ||= OBJ.ark(5); cx.drawImage(a, 0, 0, 160, 92, 76, 58, 80, 46);
   for (let x = 0; x < W; x += 2) { const h = 8 + Math.sin(x / 24 + 4) * 3; R(x, 108 - h, 2, h + 40, '#33224a'); } R(0, 112, W, 32, '#33224a');
-  const p = ['camel', 'lion', 'sheep', 'deer', 'ox', 'ostrich', 'bear', 'horse', 'fox', 'donkey', 'leopard', 'stork']; for (let i = 0; i < 12; i++) { const x = ((clock / 60 + i * 46) % 552) - 60; if (x > -60 && x < 176) { small(p[i], x, 128 - Math.sin(x / 24 + 4) * 1.5); small(p[i], x + 15, 130 - Math.sin(x / 24 + 4) * 1.5); } }
+  const p = ['camel', 'lion', 'sheep', 'deer', 'ox', 'ostrich', 'bear', 'horse', 'fox', 'donkey', 'leopard', 'stork']; for (let i = 0; i < 12; i++) { const x = ((moving() / 60 + i * 46) % 552) - 60; if (x > -60 && x < 176) { small(p[i], x, 128 - Math.sin(x / 24 + 4) * 1.5); small(p[i], x + 15, 130 - Math.sin(x / 24 + 4) * 1.5); } }
   const w = ['Two by Two']; for (const [dx, dy] of [[-1, 0], [1, 0], [0, -1], [0, 1], [0, 2]]) T(w[0], 80 + dx, 14 + dy, '#241a2e', 27, 'center'); T(w[0], 80, 14, '#fdf0c8', 27, 'center'); T('Bring the animals home to the ark', 80, 43, '#fbd8a8', 9, 'center');
 }
 async function title() { scene = 'title'; Snd.music('camp'); const old = loadSave(); const c = await choose([...old ? ['Continue'] : [], 'New game', 'Українською'], { x: 6, y: old ? 66 : 72, w: 70, cancel: false }), i = old ? c : c + 1;
   if (i === 2) { setLang(lang === 'uk' ? 'en' : 'uk'); return title(); }
-  if (i === 0) { S = old; scene = 'world'; World.fade = 1; World.sign = 2600; Snd.music(song()); return run(() => fade(0, 500)); }
+  if (i === 0) { S = old; if (!alive().length) heal(); scene = 'world'; World.fade = 1; World.sign = 2600; Snd.music(song()); return run(() => fade(0, 500)); }
   if (old && !await ask('Start again from the beginning? Your old game will be lost.')) return title(); return run(intro); }
 async function intro() {
   const names = ['Shem', 'Ham', 'Japheth', "Shem's wife", "Ham's wife", "Japheth's wife"]; scene = 'scene'; Sc = () => { grad('#0e0c22', '#2a2450'); stars(46); }; Snd.music('night');
@@ -179,7 +189,7 @@ async function intro() {
 async function start() {
   const N = { name: 'Noah' }; S.x = 13; S.y = 9; S.dir = 'up'; await say('We are building as fast as we can, but there is more work than hands. I need you out on the road.', N); await say('God said that the animals will come to us, two of every kind. Go out and meet them. Be gentle, and lead them home.', N); await say('You should not go alone. Three young ones came to the camp last night. Choose one.', N);
   const ks = ['sheep', 'lion', 'eagle'], words = ['The lamb. Field. Calm and steady.', 'The lion cub. Desert. Strong and bold.', 'The eaglet. Sky. Fast and sharp.'];
-  for (;;) { const i = await choose(ks.map(k => ({ l: cap(kindName(k, 1)), c: TONE[K[k].t] })), { x: 4, y: 24, w: 74, cancel: false, extra: s => { box(82, 14, 74, 70, '#cfe8d8'); cx.drawImage(pic(ks[s], 1), 91, 12, 56, 56); box(0, 100, W, 44); T(words[s], 9, 106); } });
+  for (;;) { const i = await choose(ks.map(k => ({ l: cap(kindName(k, 1)), c: TONE[K[k].t] })), { x: 4, y: 24, w: 74, cancel: false, extra: s => { box(82, 14, 74, 70, '#cfe8d8'); cx.drawImage(pic(ks[s], 1), 91, 12, 56, 56); box(0, 100, W, 44); wrap(words[s], 142).forEach((l, i) => T(l, 9, 106 + i * 12)); } });
     if (await ask(X.want({ k: ks[i], y: 1 }), 'Noah')) { S.flags.first = ks[i]; await join(make(ks[i], 5)); break; } }
   const a = S.party[0]; Snd.fx('join'); await say(X.first(a)); await say(HINT[0], N); await say(X.figs(), N); Snd.fx('coin'); await say('You receive six figs and three barley cakes.'); save();
 }

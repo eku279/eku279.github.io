@@ -6,6 +6,7 @@ const lo = mkc(W, H), c = lo.getContext('2d', { willReadFrequently: true }), dk 
 
 /* ---------- what the player keeps ---------- */
 const save = Object.assign({ cur: 1, won: [], easy: false, mute: false }, (() => { try { return JSON.parse(localStorage.getItem('holywar1')) || {}; } catch { return {}; } })());
+if (!Number.isInteger(save.cur) || save.cur < 1 || save.cur > 7) save.cur = 1; if (!Array.isArray(save.won)) save.won = [];   // a damaged save must not lock the battles
 const keep = () => { try { localStorage.setItem('holywar1', JSON.stringify(save)); } catch {} };
 let lang = (() => { let l; try { l = localStorage.getItem('site-lang'); } catch {} return l === 'uk' || l === 'en' ? l : /^uk/i.test(navigator.language) ? 'uk' : 'en'; })();
 const tr = p => p[lang === 'uk' ? 1 : 0], U = k => tr(UI[k]);
@@ -152,7 +153,7 @@ function drawBattle() {
   if (B.n !== 2) if (L.castle) { const g = B.gates[0]; if (g.hp < g.max * .5) for (const x of [28, 212]) fx('smoke', x, WALL - 16, calm ? 1 : B.t + x); } else for (let i = 0; i < 5; i++) { const g = B.gates[i]; if (g.hp < g.max * .5) fx('smoke', cx(i), WALL + 12, calm ? 1 : B.t + i * .8); }
   /* where a company may stand */
   if (B.sel) for (const l of L.lanes) for (let r = 1; r < 8; r++) if (!unitAt(l, r)) { const x = l * COL + 5, y = TOP + r * ROW + 2, on = B.showCur && B.cur.c === l && B.cur.r === r; c.fillStyle = on ? 'rgba(255,232,170,.42)' : 'rgba(255,232,170,.13)'; c.fillRect(x, y, COL - 10, ROW - 4); }
-  if (B.showCur) { const x = B.cur.c * COL + 4, y = TOP + B.cur.r * ROW + 1; c.fillStyle = '#ffe7a6'; for (const [a, b] of [[0, 0], [COL - 14, 0], [0, ROW - 3], [COL - 14, ROW - 3]]) c.fillRect(x + a, y + b, 6, 1); }
+  if (B.showCur) { const x = B.cur.c * COL + 4, y = B.cur.r > 7 ? STREET - 24 : TOP + B.cur.r * ROW + 1; c.fillStyle = '#ffe7a6'; for (const [a, b] of [[0, 0], [COL - 14, 0], [0, ROW - 3], [COL - 14, ROW - 3]]) c.fillRect(x + a, y + b, 6, 1); }
   if (B.menu) { const u = B.menu; c.fillStyle = 'rgba(255,232,170,.3)'; c.fillRect(u.x - 19, u.y - 24, 38, 27); }
   if (B.loaf) { const l = B.loaf, y = l.y + Math.round(Math.sin(B.t * 3) * 1.5); shadow(c, l.x, l.y + 4, 7); c.fillStyle = '#2b1a10'; c.fillRect(l.x - 7, y - 6, 14, 9); emb(c, l.x - 7, y - 9, 'loaf', '#e3a85a', 2); c.fillStyle = '#fbe0a8'; c.fillRect(l.x - 4, y - 4, 3, 1); c.fillRect(l.x + 1, y - 4, 3, 1); }
   const all = [...B.units.map(u => ({ y: u.y, u })), ...B.foes.map(f => ({ y: f.y, f })), ...B.saviours.map(s => ({ y: s.y, s }))].sort((a, b) => a.y - b.y);
@@ -229,7 +230,7 @@ function closeMenu() { $('#menu').hidden = true; if (B) B.menu = null; }
 function tap(x, y) { /* in picture units */
   if (!B || B.paused || B.over) return; const near = (a, b, r) => Math.hypot(x - a, y - b) < r;
   if (B.loaf && near(B.loaf.x, B.loaf.y - 2, 17)) { B.bread += 40; tag(B.loaf.x, B.loaf.y - 10, '+40'); B.loaf = null; snd('pick'); return; }
-  const w = B.walkers.filter(w => Math.abs(w.x - x) < 26 && y > w.y - 38 && y < w.y + 10).sort((a, b) => Math.hypot(a.x - x, a.y - 12 - y) - Math.hypot(b.x - x, b.y - 12 - y))[0];
+  const w = B.walkers.filter(w => !w.gone && Math.abs(w.x - x) < 26 && y > w.y - 38 && y < w.y + 10).sort((a, b) => Math.hypot(a.x - x, a.y - 12 - y) - Math.hypot(b.x - x, b.y - 12 - y))[0];
   if (w) { w.gone = 1; if (w.bad) { B.bread += 15; say(`${tr(w.bad[0])} ${U('caught')} ${tr(w.bad[1])}. +15`, 3); burst(w.x, w.y - 10, '#a63428', 10); snd('hit', 1, .8); B.caught = (B.caught || 0) + 1; } else { B.bread = Math.max(0, B.bread - 25); say(`${tr(w.name)} ${U('loyal')} −25`, 3); snd('hurt'); } return; }
   if (y > WALL + 6) { closeMenu(); return; } const l = clamp(x / COL | 0, 0, 4), r = clamp((y - TOP) / ROW | 0, 0, 7), u = unitAt(l, r) || B.units.find(v => v.c === l && y > v.y - 28 && y < v.y + 3);
   B.cur = { c: l, r }; if (u && !(B.sel && !unitAt(l, r))) { B.menu === u ? closeMenu() : openMenu(u); return; } if (!$('#menu').hidden) { closeMenu(); return; } if (B.sel) place(B.sel, l, r);
@@ -240,8 +241,9 @@ addEventListener('keydown', e => {
   audio(); if (mode === 'story') { if ((e.key === 'Enter' || e.key === ' ' || e.key === 'ArrowRight') && !e.target.closest?.('button')) { e.preventDefault(); advance(); } return; }
   if (mode !== 'play' || !B) return; const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
   if (/^[pP]$|^Escape$/.test(e.key)) { e.preventDefault(); if (!$('#menu').hidden) closeMenu(); else pause(); return; } if (B.paused) return;
-  if (d) { e.preventDefault(); B.showCur = true; B.cur = { c: clamp(B.cur.c + d[0], 0, 4), r: clamp(B.cur.r + d[1], 1, 7) }; } else if (/^[1-6]$/.test(e.key)) { const k = B.L.cards[e.key - 1]; if (k) choose(k); } else if (e.key === ' ') { e.preventDefault(); petition(); }
-  else if (e.key === 'Enter' && !e.target.closest?.('button')) { e.preventDefault(); const u = unitAt(B.cur.c, B.cur.r); if (u) { openMenu(u); $('#menu button').focus(); } else if (B.sel) place(B.sel, B.cur.c, B.cur.r); }
+  if (d) { e.preventDefault(); B.showCur = true; B.cur = { c: clamp(B.cur.c + d[0], 0, 4), r: clamp(B.cur.r + d[1], 1, B.L.street ? 8 : 7) }; } else if (/^[1-6]$/.test(e.key)) { const k = B.L.cards[e.key - 1]; if (k) choose(k); } else if (e.key === ' ') { e.preventDefault(); petition(); }
+  else if (e.key === 'Enter' && !e.target.closest?.('button')) { e.preventDefault(); const q = B.cur, l = B.loaf, w = q.r > 7 && B.walkers.filter(w => !w.gone && Math.abs(w.x - cx(q.c)) < 26).sort((a, b) => !a.bad - !b.bad || Math.abs(a.x - cx(q.c)) - Math.abs(b.x - cx(q.c)))[0]; if (w) return tap(w.x, w.y - 12); if (q.r > 7) return; if (l && Math.abs(l.x - cx(q.c)) < 24 && Math.abs(l.y + 4 - fy(q.r)) < 4) return tap(l.x, l.y - 2);
+    const u = unitAt(B.cur.c, B.cur.r); if (u) { openMenu(u); $('#menu button').focus(); } else if (B.sel) place(B.sel, B.cur.c, B.cur.r); }
 });
 
 /* story */
@@ -262,8 +264,8 @@ function sheet(build) { const s = $('#sheet'); s.textContent = ''; s.scrollTop =
 const el = (tag, t, cls, to) => { const e = document.createElement(tag); if (t != null) e.textContent = t; if (cls) e.className = cls; to?.append(e); return e; };
 const btn = (t, f, to, main) => { const b = el('button', t, 'btn' + (main ? ' main' : ''), to); b.onclick = () => { audio(); f(); }; return b; };
 function verse(v, to) { const d = el('div', null, 'vs', to); el('p', tr(v.t), '', d); el('cite', tr(v.ref) + (lang === 'uk' ? ', переклад Огієнка' : ', BSB'), '', d); }
-function won() { const n = B.n; save.won[n - 1] = 1; save.cur = Math.max(save.cur, n + 1); keep(); B = null; music(n === 1 ? 'theme' : 'city'); tell('out' + n, () => sheet(s => { s.style.justifyContent = 'center'; el('h2', tr(LEVELNAMES[n - 1]), '', s); verse(VERSES[n - 1], s); const r = el('div', null, 'row', s); r.style.marginTop = '12px'; btn(U('next'), () => n < 6 ? chapter(n + 1) : ending(), r, 1); })); }
-function lost() { const n = B.n, g = B.fell, L = B.L; save.fail = (save.fail || 0) + 1; keep(); B = null; music('theme'); scene = { bg: 'fallen', cast: [] }; sheet(s => { s.style.justifyContent = 'center'; el('h2', L.castle ? U('lostCastle') : n === 2 ? U('lostCamp') : `${tr(GATES[g])} ${U('lost')}`, '', s); el('p', U('lostT'), '', s); const r = el('div', null, 'row', s); r.style.marginTop = '12px'; btn(U('retry'), () => begin(n), r, 1); if (!save.easy) btn(U('gentle'), () => { save.easy = true; keep(); begin(n); }, r); btn(U('quit'), toTitle, r); }); }
+function won() { const n = B.n; save.won[n - 1] = 1; save.cur = Math.max(save.cur, n + 1); keep(); B = null; music(n === 1 ? 'theme' : 'city'); tell('out' + n, () => sheet(s => { s.style.justifyContent = 'safe center'; el('h2', tr(LEVELNAMES[n - 1]), '', s); verse(VERSES[n - 1], s); const r = el('div', null, 'row', s); r.style.marginTop = '12px'; btn(U('next'), () => n < 6 ? chapter(n + 1) : ending(), r, 1); })); }
+function lost() { const n = B.n, g = B.fell, L = B.L; save.fail = (save.fail || 0) + 1; keep(); B = null; music('theme'); scene = { bg: 'fallen', cast: [] }; sheet(s => { s.style.justifyContent = 'safe center'; el('h2', L.castle ? U('lostCastle') : n === 2 ? U('lostCamp') : `${tr(GATES[g])} ${U('lost')}`, '', s); el('p', U('lostT'), '', s); const r = el('div', null, 'row', s); r.style.marginTop = '12px'; btn(U('retry'), () => begin(n), r, 1); if (!save.easy) btn(U('gentle'), () => { save.easy = true; keep(); begin(n); }, r); btn(U('quit'), toTitle, r); }); }
 function chapter(n) { music('theme'); tell('intro' + n, () => begin(n)); }
 function ending() { music('city'); scene = { bg: 'dawn', cast: [] }; sheet(s => { s.style.justifyContent = ''; el('h2', U('end'), '', s); el('p', U('endT'), '', s); verse(VERSES[5], s); const l = el('div', null, 'links', s); for (const [k, u] of [['l1', '/pytannia/'], ['l2', '/growing/'], ['l3', '/bible/']]) { const a = el('a', U(k), '', l); a.href = 'https://eku279.github.io' + u; a.target = '_blank'; a.rel = 'noopener'; } el('p', U('credit'), 'fine', s); btn(U('back'), toTitle, el('div', null, 'row', s), 1); }); }
 function battles() { sheet(s => { s.style.justifyContent = ''; el('h2', U('battles'), '', s); const l = el('div', null, 'list', s); LEVELNAMES.forEach((x, i) => { const b = el('button', null, '', l); el('span', i + 1, '', b); b.append(i < save.cur ? tr(x) : `${tr(x)}. ${U('locked')}`); b.disabled = i >= save.cur; b.onclick = () => { audio(); chapter(i + 1); }; }); btn(U('back'), toTitle, el('div', null, 'row', s)); }); }
@@ -273,7 +275,7 @@ function pause() {
   go(U('resume'), end).id = 'resume'; const n = B.n; go(U('retry'), () => { o.remove(); begin(n); }); const m1 = go(U(save.mute ? 'soundOff' : 'soundOn'), () => { mute(); m1.textContent = U(save.mute ? 'soundOff' : 'soundOn'); }); const g1 = go(U('other'), () => { setLang(); o.remove(); B.paused = false; pause(); }); go(U('quit'), () => { o.remove(); toTitle(); }); el('p', tr(HINTS[n]), '', o); if (matchMedia('(pointer:fine)').matches) el('p', U('keys'), 'fine', o); $('#stage').append(o); $('#resume').focus();
 }
 function mute() { save.mute = !save.mute; keep(); audio(); if (master) master.gain.value = save.mute ? 0 : 1; words(); }
-function setLang() { lang = lang === 'uk' ? 'en' : 'uk'; try { localStorage.setItem('site-lang', lang); } catch {} words(); }
+function setLang() { lang = lang === 'uk' ? 'en' : 'uk'; try { localStorage.setItem('site-lang', lang); } catch {} $('#say').hidden = true; words(); }
 $('#go').onclick = () => { audio(); if (save.cur > 6) save.cur = 7; chapter(save.cur > 6 ? 1 : save.cur); }; $('#bat').onclick = () => { audio(); battles(); }; $('#ver').onclick = () => { audio(); verses(); }; $('#lng').onclick = () => { audio(); setLang(); }; $('#dif').onclick = () => { save.easy = !save.easy; keep(); words(); }; $('#snd').onclick = mute; $('#psb').onclick = pause; $('#spd').onclick = e => { speed = speed === 1 ? 2 : 1; e.currentTarget.textContent = speed + '×'; };
 { const g = $('#bread canvas').getContext('2d'); emb(g, 1, 1, 'loaf', '#e3a85a'); }
 
