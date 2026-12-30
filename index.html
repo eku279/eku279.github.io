@@ -16,9 +16,9 @@ a{color:var(--link)}:focus-visible{outline:3px solid #c4553a;outline-offset:3px;
 .in{max-width:1080px;margin:auto;padding-inline:max(18px,4vw)}
 header{background:var(--sky)}
 .bar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-block:12px;font-weight:600}
-.lang{display:flex;gap:4px}.lang button{font:inherit;font-size:16px;color:inherit;background:none;border:0;border-radius:999px;min-height:44px;padding:0 14px;cursor:pointer}.lang button[aria-pressed=true]{background:#ffffffb8}
+.lang{display:flex;gap:4px}.lang button{font:inherit;color:inherit;background:none;border:0;border-radius:999px;min-height:44px;padding:0 14px;cursor:pointer}.lang button[aria-pressed=true]{background:#ffffffb8}
 .head{padding-block:clamp(16px,4vw,40px) clamp(20px,4vw,36px);display:grid;gap:14px}
-h1{font-size:clamp(42px,9.4vw,88px);line-height:1.02}.head p{font-size:clamp(18px,2.4vw,21px);max-width:46ch}
+h1{font-size:clamp(42px,9.4vw,88px);line-height:1.02}.head p{font-size:clamp(20px,2.4vw,21px);max-width:46ch}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
 .btn{display:inline-flex;align-items:center;min-height:52px;padding:10px 24px;border-radius:999px;background:var(--ink);color:#fff;font-weight:600;text-decoration:none}.btn.two{background:#ffffffb8;color:var(--ink)}
 .wall{border-top:12px solid #c4553a;background:linear-gradient(to top,#d8cdb6 64px,#cfe3cf 0 310px,#b9d3bb 0 338px,#cfe3cf 0)}.yard{display:block;width:100%;max-width:1280px;margin:auto;height:clamp(250px,50vw,620px)}.yard a{cursor:pointer}
@@ -34,7 +34,7 @@ main li b{font-size:20px;line-height:1.3;color:var(--link);text-decoration:under
 .d::before{content:"";position:absolute;inset:7px 7px auto;height:15px;border-radius:15px 15px 0 0;background:var(--l)}.d::after{content:"";position:absolute;right:7px;top:40px;width:5px;height:5px;border-radius:50%;background:var(--l)}
 .d.open{background:var(--l);box-shadow:inset 0 0 0 4px var(--c)}.d.open::before{inset:4px auto 0 4px;width:14px;height:auto;border-radius:16px 0 0 0;background:var(--c)}.d.open::after{left:12px;right:auto}
 .who{margin-top:clamp(40px,7vw,76px);background:#e6f0e6;padding-block:clamp(32px,5vw,56px)}.who .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:28px clamp(24px,5vw,64px)}
-.who h2{font-size:clamp(26px,4vw,34px);line-height:1.15;margin-bottom:10px}.who p+p{margin-top:12px}.who ul{list-style:none;margin:0;padding:0}.who li a{display:inline-block;padding:8px 0;font-weight:600}
+.who h2{font-size:clamp(28px,4vw,34px);line-height:1.15;margin-bottom:10px}.who p+p{margin-top:12px}.who ul{list-style:none;margin:0;padding:0}.who li a{display:inline-block;padding:8px 0;font-weight:600}
 footer{padding-block:28px 48px;font-size:15px;color:var(--soft)}footer .in{display:grid;gap:14px}footer p,footer li{max-width:76ch}footer b{color:var(--ink)}
 details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600;color:var(--ink)}
 /* The yard moves a little: the middle door swings open once, the others stand ajar in turn, the ivy and the cat's tail sway. */
@@ -46,34 +46,34 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 .tail{transform-origin:436px 506px;animation:tail 5s ease-in-out infinite}@keyframes tail{0%,55%,100%{transform:none}68%{transform:rotate(16deg)}80%{transform:rotate(-5deg)}90%{transform:rotate(8deg)}}
 @media (prefers-reduced-motion:reduce){.leaf,.lit{transition:none}.swing,.spill,.spill2,.ivy,.tail{animation:none}}
 /* "What do you need today?": six buttons, each opens a short list of links. Nothing that is tapped here is stored or sent. */
-.need{margin-top:10px}.need h2{font-size:clamp(25px,4vw,34px);line-height:1.15}
+.need{margin-top:10px}.need h2{font-size:clamp(28px,4vw,34px);line-height:1.15}
 .ask{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(46%,210px),1fr));gap:8px;margin-top:12px}
 @media(min-width:760px){.ask{grid-template-columns:repeat(3,1fr)}}
 .ask button{font:600 17px/1.25 Onest,system-ui,sans-serif;color:var(--ink);background:#ffffffb8;border:0;border-radius:14px;min-height:56px;padding:10px 14px;text-align:left;cursor:pointer}
 .ask button:hover{background:#fff}.ask button[aria-expanded=true]{background:var(--ink);color:#fff}
 .ans{background:#fff;border-radius:14px;margin-top:8px;padding:6px 18px 12px;scroll-margin-top:12px}.ans ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:0 36px}
-.ans li a{display:block;padding:13px 0;font-weight:600;border-bottom:1px solid var(--line)}.ans p{margin-top:12px;font-size:16px;max-width:70ch}[data-l=en] .zh{display:none}
+.ans li a{display:block;padding:13px 0;font-weight:600;border-bottom:1px solid var(--line)}.ans p{margin-top:12px;max-width:70ch}[data-l=en] .zh{display:none}
 .tool{border-top:1px solid var(--line);padding-top:18px}.tool summary{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}.tool details>div{padding-bottom:8px}.tool ul{margin:6px 0;padding-left:20px}
 /* The doors stand in groups. A group opens with a tap; "What do you need today?" above is the quick way in. */
 .grp{border-top:1px solid var(--line)}.grp:last-child{border-bottom:1px solid var(--line)}main h2+.grp{margin-top:14px}
 .grp summary{display:grid;grid-template-columns:1fr 28px;gap:2px 14px;padding:15px 0;cursor:pointer;list-style:none;min-height:64px}.grp summary::-webkit-details-marker{display:none}
-.grp summary b{font-size:20px;line-height:1.3;color:var(--ink)}.grp summary .x{grid-column:1;font-size:16px;line-height:1.4}.grp summary::after{content:"+";grid-area:1/2/3/3;align-self:center;justify-self:end;font-size:30px;line-height:1;color:var(--link)}.grp[open] summary::after{content:"–"}.grp[open] summary .x{display:none}.grp ul{margin:0 0 18px}
+.grp summary b{font-size:20px;font-weight:700;line-height:1.3;color:var(--ink)}.grp summary .x{grid-column:1;text-wrap:pretty;line-height:1.4}.grp summary::after{content:"+";grid-area:1/2/3/3;align-self:center;justify-self:end;font-size:30px;line-height:1;color:var(--link)}.grp[open] summary::after{content:"–"}.grp[open] summary .x{display:none}.grp ul{margin:0 0 18px}
 /* Behind the open door: a reading, a question and a game that change every day (daily.json, tools/daily.py). The light on the floor of the yard runs on into this part. */
 .behind{--beam:min(10.8vw,138px);background:#f7dc92;padding-block:0 clamp(32px,5vw,56px);scroll-margin-top:0}
 .beam{height:clamp(38px,6vw,72px);background:#d8cdb6}.beam::before{content:"";display:block;height:100%;background:linear-gradient(#e6c97d,#f7dc92);clip-path:polygon(calc(50% - var(--beam)) 0,calc(50% + var(--beam)) 0,100% 100%,0 100%)}
-.behind h2{font-size:clamp(28px,4.6vw,40px);line-height:1.15}.when{margin-top:4px;font-size:18px}.when::first-letter{text-transform:uppercase}
+.behind h2{font-size:clamp(28px,4.6vw,40px);line-height:1.15}.when{margin-top:4px;font-size:20px}.when::first-letter{text-transform:uppercase}
 .three{display:grid;gap:16px;margin-top:18px}.three a{color:inherit;text-decoration:none;display:block}.three b{font-weight:600;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}.three a:hover b{text-decoration-thickness:3px}
 .three .verse{background:#0b2a1b;color:#fff;display:flex;flex-direction:column;overflow:hidden;border-radius:4px}.verse>span{padding:clamp(22px,3vw,34px) clamp(20px,3vw,34px) 20px;display:grid;gap:12px;align-content:start}
-.verse q{quotes:none;font:400 clamp(24px,3.1vw,35px)/1.25 "Yeseva One",Georgia,serif;text-wrap:pretty}.verse q.long{font-size:clamp(20px,2.4vw,27px)}.verse small{font-size:16px;color:#c9dccb}.verse b{font-size:18px}.verse img{display:block;width:100%;height:auto;aspect-ratio:3/1.25;object-fit:cover;object-position:50% 100%;margin-top:auto}
+.verse q{quotes:none;font:400 clamp(24px,3.1vw,35px)/1.25 "Yeseva One",Georgia,serif;text-wrap:pretty}.verse q.long{font-size:clamp(20px,2.4vw,27px)}.verse small{font-size:17px}.verse b{font-size:20px}.verse img{display:block;width:100%;height:auto;aspect-ratio:3/1.25;object-fit:cover;object-position:50% 100%;margin-top:auto}
 .asks{background:repeating-linear-gradient(90deg,#17807a55 0 22px,#0000 22px 44px),repeating-linear-gradient(#17807a55 0 22px,#0000 22px 44px),#f2f8f5;padding:clamp(22px,3vw,30px);border-radius:4px}
-.asks>span{display:block;background:#fff;padding:18px 20px 16px;rotate:-1.2deg;box-shadow:2px 3px 0 #0f4f4b44}.asks q{quotes:none;display:block;font:700 clamp(27px,3.4vw,33px)/1.12 Caveat,cursive;margin-bottom:12px;text-wrap:balance}
+.asks>span{display:block;background:#fff;padding:18px 20px 16px;rotate:-1.2deg;box-shadow:2px 3px 0 #0f4f4b44}.asks q{quotes:none;display:block;font:700 clamp(28px,3.4vw,33px)/1.12 Caveat,cursive;margin-bottom:12px;text-wrap:balance}
 .plays{background:#fff;border-radius:4px;overflow:hidden}.plays img,.screens img{display:block;width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}.plays>span{display:grid;gap:4px;padding:14px 20px 18px}.plays b{font-size:20px;color:var(--link)}
 .next{margin-top:18px;font-size:17px}
 @media(min-width:760px){.three{grid-template-columns:1.15fr 1fr}.verse{grid-row:1/3}.verse img{flex:1;aspect-ratio:auto;height:200px}}
 /* Picture cards. Pages stand in windows like those above the doors; games stand on screens. */
 .wins,.screens{display:grid;grid-template-columns:repeat(2,1fr);gap:20px 14px;margin-top:20px}.wins a,.screens a{color:var(--link);text-decoration:none}
 .wins img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50% 50% 0 0/38% 38% 0 0;background:#0b2a1b}.wins a::before{content:none}.wins i{display:block;height:8px;margin:0 -5px;background:var(--sill,#c4553a)}
-.wins b,.screens b{display:block;margin-top:9px;font-size:18px;line-height:1.25;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-wrap:balance}.wins a:hover b,.screens a:hover b{text-decoration-thickness:3px}
+.wins b,.screens b{display:block;margin-top:9px;font-size:20px;line-height:1.25;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-wrap:balance}.wins a:hover b,.screens a:hover b{text-decoration-thickness:3px}
 .wins+.grp{margin-top:26px}.all{display:inline-flex;align-items:center;min-height:48px;margin-top:12px;font-weight:600}
 @media(min-width:760px){.wins{grid-template-columns:repeat(4,1fr);gap:22px}.screens{grid-template-columns:repeat(3,1fr);gap:24px 22px}}
 </style></head><body>
