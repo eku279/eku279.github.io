@@ -96,11 +96,11 @@ def walk(browser, site, width, height, en):
         result = zxingcpp.read_barcode(pixels)
         assert result and result.text == expected, (expected, result and result.text)
 
-    def hello():
-        click('hello')
+    def hello(which='long'):
+        click(which)
         if en:
             click('language')
-        check('01-hello')
+        check('01-hello' if which == 'long' else '01-hello-short')
 
     if not en:
         click('language')
@@ -160,7 +160,7 @@ def walk(browser, site, width, height, en):
     click('answer:2')
     page.reload()
     assert page.locator('body.home').count() and totals()[1] == [-3]
-    page.locator('button[data-do=hello]').focus()
+    page.locator('button[data-do=long]').focus()
     page.keyboard.press('Enter')
     page.keyboard.press('Tab')
     assert page.evaluate('document.activeElement.dataset.do') == 'ice'
@@ -214,6 +214,47 @@ def walk(browser, site, width, height, en):
             decode(dest)
             click('back')
         click('home')
+    # The short conversation: two questions, one follow-up, then the offer.
+    save([[0]*5 for _ in range(4)])
+    hello('hello')
+    assert ('two minutes' if en else 'дві хвилини') in page.inner_text('h1')
+    click('question:2')
+    check('20-short-1')
+    assert ('1 of 2' if en else '1 з 2') in page.inner_text('.progress')
+    click('answer:0')
+    check('21-short-2', True)
+    assert ('2 of 2' if en else '2 з 2') in page.inner_text('.progress')
+    click('back')
+    click('answer:1')
+    click('answer:3')
+    check('22-short-follow', True)
+    click('advance')
+    check('23-short-offer', True)
+    assert totals() == [[0]*5, [0]*5, [0,1,0,0,0], [0,0,0,1,0]]
+    click('gospel:0')
+    for i in range(3):
+        click(f'gospel:{i+1}')
+    click('thoughts')
+    click('bye')
+    decode(BASE+'pytannia/#forgive')
+    assert totals() == [[0]*5, [0]*5, [0,1,0,0,0], [0,0,0,1,0]]
+    click('club')
+    check('24-club-calm', True)
+    decode(BASE+'skinia/')
+    click('home')
+    hello('hello')
+    click('question:2')
+    click('skip')
+    click('skip')
+    check('08-permission', True)
+    click('home')
+    click('phrases')
+    click('club')
+    if en:
+        click('language')
+    check('24-club')
+    decode(BASE+'skinia/')
+    click('home')
     # The count of others leaves this person out, also after going back.
     seed = [[0]*5 for _ in range(3)] + [[7,4,3,6,0]]
     save(seed)

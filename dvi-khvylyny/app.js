@@ -40,8 +40,9 @@ const questions = [
   [['Ким ви вважаєте Ісуса?', 'Who do you think Jesus is?'],
    ['Сином Божим','The Son of God'], ['Пророком або добрим учителем','A prophet or a good teacher'], ['Звичайною людиною','An ordinary person'], ['Вигаданим персонажем','A fictional character'], ['Важко сказати','Hard to say']],
   [['Якби ви могли поставити Богові одне запитання, яке б обрали?', 'What one question would you ask God?'],
-   ['Чому йде війна?','Why is there a war?'], ['Чи Ти справді є?','Do You really exist?'], ['Що буде після смерті?','What happens after death?'], ['Чи можеш Ти мені пробачити?','Can You forgive me?'], ['Маю своє запитання','I have my own question']]
+   ['Чому Ти допускаєш війну?','Why do You allow the war?'], ['Чи Ти справді є?','Do You really exist?'], ['Що буде після смерті?','What happens after death?'], ['Чи можеш Ти мені пробачити?','Can You forgive me?'], ['Маю своє запитання','I have my own question']]
 ];
+const whyThis = ['Якщо хочете, розкажіть, чому саме це запитання.', 'If you like, tell me why you chose this question.'];
 const more = ['Розкажете трохи більше?', 'Would you like to say a little more?'];
 const why = ['Чому ви так думаєте?', 'What makes you think so?'];
 const follow = [
@@ -49,7 +50,7 @@ const follow = [
     ['Що вам у цьому найбільше подобається?', 'What do you enjoy most about it?'], ['Що вас останнім часом розсмішило?', 'What made you laugh recently?'], more ],
   [why,why,more,why,why],
   [why,why,why,why,more],
-  [more,more,more,more,['Про що б ви запитали?', 'What would you ask?']]
+  [whyThis,whyThis,whyThis,whyThis,['Про що б ви запитали?', 'What would you ask?']]
 ];
 const words = [
   ['полуни́ця','poh-loo-NY-tsyah','strawberry'],
@@ -97,6 +98,9 @@ const requested = new URLSearchParams(location.search).get('l') || read('site-la
 let host = requested === 'uk' ? 0 : 1, guest = 0;
 let myName = (read(nameKey) || '').trim().slice(0,24);
 let current = {page:'home'}, trail = [], counted = null;
+// Short: who Jesus is and one question for God. Longer: the word game and all four questions.
+let long = false;
+const order = () => long ? [0,1,2,3] : [2,3];
 const totals = () => {
   let rows;
   try { rows = JSON.parse(read(totalKey)); } catch {}
@@ -163,7 +167,8 @@ function hostPage(page) {
   if (page === 'home') {
     document.querySelector('#notice').textContent = me('Сторінку створено за допомогою ШІ (ChatGPT). Її перевірили ще два ШІ (Google Antigravity і Claude). Носій української мови сторінку ще не перевіряв.', 'Built by AI (ChatGPT). Two other AIs (Google Antigravity and Claude) reviewed it. A native Ukrainian speaker hasn’t checked this page yet.');
     return title(me('Дві хвилини','Two Minutes')) +
-      btn('hello',me('Показати привітання','Show the hello card') + icon('next'),'btn primary') +
+      btn('hello',me('Коротка розмова','Short conversation') + icon('next'),'btn primary') +
+      btn('long',me('Довша: гра зі словами й 4 запитання','Longer: word game and 4 questions')) +
       '<div class="grid">' + Object.keys(menu).map(k => btn(k,icon(k)+menuTitle(k))).join('') + '</div>' +
       `<label>${me('Ваше ім’я','Your name')}<input id="name" maxlength="24" autocomplete="off" spellcheck="false" placeholder="${names[host]}" value="${escapeText(myName || names[host])}"></label>
       <small id="saved">${me('Ім’я залишається на цьому телефоні.','Your name stays on this phone.')}</small>`;
@@ -172,7 +177,7 @@ function hostPage(page) {
   if (page === 'help') return top + '<ul class="help">' + rules.map(r => `<li>${r[host]}</li>`).join('') + '</ul>' +
     link('/istoria/',me('Моя історія','My story')) + link('/apologetics/',me('Готові відповісти','Ready to answer')) +
     link(me('/topics/witness/','/topics/witness/en/'),me('Розповідати про Христа','Telling others about Christ'));
-  if (page === 'phrases') return top + phrases.map((pair,i) => btn('phrase:'+i,i===7 ? me('Для тих, хто сумує за близькою людиною','For someone who is grieving') : pair[host])).join('');
+  if (page === 'phrases') return top + phrases.map((pair,i) => btn('phrase:'+i,i===7 ? me('Для тих, хто сумує за близькою людиною','For someone who is grieving') : pair[host])).join('') + btn('club',me('Запросити до англійського клубу','Invite to the English Club'));
   if (page === 'practice') return top + `<p>${me('Великими літерами позначено наголос. «y» перед голосною читайте як «й», в інших місцях як «и», а «kh» як «х».','Capitals mark the stress. Say y as in “yes” before a vowel, otherwise like the i in “bit”. Say kh like the ch in “loch”.')}</p><p id="voice" role="status"></p>` +
     lines.map(([uk,sound,en],i) => `<section class="entry"><h2 lang="uk">${uk}</h2><p lang="en">${sound}</p><p lang="en">${en}</p>${btn('say:'+i,icon('practice')+me('Послухати','Listen'))}</section>`).join('');
   const rows = totals();
@@ -184,18 +189,27 @@ function hostPage(page) {
 const skip = ['Пропустити','Skip'];
 const next = (action,label=['Далі','Next']) => btn(action,both(label));
 const labelled = (id,label) => `<button data-do="${id}" class="only" aria-label="${label}">${icon(id)}</button>`;
-const progress = i => `<div class="progress${document.body.classList.contains('calm') ? '' : ' pill'}">${i+1} ${pick(['з','of'])} 4</div>`;
+const progress = (i,n=4) => `<div class="progress${document.body.classList.contains('calm') ? '' : ' pill'}">${i+1} ${pick(['з','of'])} ${n}</div>`;
+const step = i => progress(order().indexOf(i),order().length);
 const choices = (id,pairs) => '<div class="actions">' + pairs.map((pair,i) => btn(id+':'+i,both(pair))).join('') + '</div>';
 const codesForAnswers = ['war','proof','death','forgive','front'];
+// The one place with the club's time and address. They must match /skinia/.
+const club = {
+  name:['Англійський клуб','English Club'],
+  text:['Хочете попрактикувати англійську? Приходьте до нашого клубу!','Want to practice your English? Come to our club!'],
+  when:['Щосуботи, 13:00–14:00. Безкоштовно, підійде будь-який рівень.','Saturdays, 1–2 pm. Free, any level is fine.'],
+  where:['Церква «Скинія», пров. Футуристів, 7. Граємо в Kahoot, розмовляємо й читаємо коротку історію з Біблії. Скануйте, щоб записатися.','Skinia Church, 7 Futurystiv Lane. We play Kahoot, talk and read a short story from the Bible. Scan to sign up.'],
+  soon:['Починаємо 9 січня.','We start on January 9.'], starts:new Date(2027,0,9,14)
+};
 const write = ['Написати Едісону','Write to Edison'], sunday = ['Моя перша неділя','My first Sunday'];
 function card({page,i,answers}) {
   switch (page) {
     case 'hello': {
       const name = escapeText(myName);
-      return ask([`Вітаю! Мене звати ${name || names[0]}. Я з євангельської церкви у США, живу в Одесі та вчу українську. Запитую людей, у що вони вірять. Маєте дві хвилини?`,
-        `Hi! My name is ${name || names[1]}. I'm from an evangelical church in the US, I live in Odesa and I'm learning Ukrainian. I ask people what they believe. Do you have two minutes?`]) +
+      return ask([`Вітаю! Мене звати ${name || names[0]}. Я з євангельської церкви у США, живу в Одесі та вчу українську. Запитую людей, у що вони вірять. Маєте ${long ? 'п’ять хвилин' : 'дві хвилини'}?`,
+        `Hi! My name is ${name || names[1]}. I'm from an evangelical church in the US, I live in Odesa and I'm learning Ukrainian. I ask people what they believe. Do you have ${long ? 'five' : 'two'} minutes?`]) +
         '<div class="note">'+both(['Якщо захочете щось сказати, скористаємося перекладачем у телефоні.', 'If you want to say something, we can use the translator on my phone.'])+'</div>' +
-        '<div class="row">'+next('ice',['Так, маю','Yes, I do'])+next('no',['Ні, дякую','No, thanks'])+'</div>';
+        '<div class="row">'+next(long ? 'ice' : 'question:2',['Так, маю','Yes, I do'])+next('no',['Ні, дякую','No, thanks'])+'</div>';
     }
     case 'no':
     case 'thanks': return '<div class="center">'+ask(page==='no' ? ['Дякую, що зупинилися. Гарного дня!','Thanks for stopping. Have a good day!'] : ['Дякую за розмову! Бережіть себе!','Thank you for talking! Take care!'])+'</div>'+next('home',['Готово','Done']);
@@ -211,17 +225,17 @@ function card({page,i,answers}) {
     }
     case 'reply': return '<div class="center">'+stickers+ask(replies[i])+'</div>'+next('question:0');
     case 'question':
-      return progress(i) + ask(questions[i][0]) + choices('answer',questions[i].slice(1)) +
-        (i===0 ? '<div class="note">'+both(['Без імен: телефон лише рахує відповіді.', 'No names. This phone only counts answers.'])+'</div>' : '');
+      return step(i) + ask(questions[i][0]) + choices('answer',questions[i].slice(1)) +
+        (i===order()[0] ? '<div class="note">'+both(['Анонімно: телефон лише рахує відповіді, розмова не записується.', 'Anonymous. The phone only counts answers and records nothing.'])+'</div>' : '');
     case 'follow': {
       const j = answers[i], row = totals()[i];
       if (counted?.[i] != null) row[counted[i]]--;   // people before this one only
       const n = row.reduce((a,b)=>a+b,0);
       const same = i===3 && j<4 && n>=20 && row[j]>0 ? '<div class="note">'+both([`До вас це обрали ${row[j]} із ${n}`,`${row[j]} out of ${n} people before you chose this too.`])+'</div>' : '';
-      return progress(i) + '<div class="center">'+ask(follow[i][j])+'</div>'+same+next('advance');
+      return step(i) + '<div class="center">'+ask(follow[i][j])+'</div>'+same+next('advance');
     }
     case 'permission':
-      return ask(['Дякую! Можна, я за хвилину розповім, у що вірю я?', 'Thank you! May I take a minute to tell you what I believe?']) +
+      return ask(['Дякую! Можна коротко розповісти, у що вірю я?', 'Thank you! May I briefly tell you what I believe?']) +
         '<div class="actions">'+next('gospel:0',['Так, цікаво','Yes, I’d like to hear']) + next('thanks',['Іншим разом','Another time'])+'</div>';
     case 'gospel': {
       const v = verses[i];
@@ -234,8 +248,12 @@ function card({page,i,answers}) {
     case 'bye':
       return ask(['Дякую за розмову! Якщо захочете подумати про це пізніше, відскануйте код.', 'Thank you for talking! If you’d like to think about this later, scan the code.']) +
         code(codesForAnswers[answers[3]] || 'front') +
-        '<div class="row">'+btn('extra:0',both(write),'btn minor')+btn('extra:1',both(sunday),'btn minor')+'</div>';
+        '<div class="row">'+btn('club',both(club.name),'btn minor')+btn('extra:0',both(write),'btn minor')+btn('extra:1',both(sunday),'btn minor')+'</div>';
     case 'extra': return ask(i ? sunday : write) + '<div class="note">'+both(i ? ['Що відбувається в церкві, якщо прийти вперше.','What happens at church the first time you go.'] : ['Instagram, @edi2730. Якщо вам немає 18, спершу скажіть батькам або опікунам.','Instagram, @edi2730. If you are under 18, tell a parent or guardian first.'])+'</div>' + code(i ? 'nedilia':'write');
+    case 'club': {
+      const soon = new Date() < club.starts, line = k => (soon ? club.soon[k]+' ' : '') + club.when[k];
+      return ask(club.text) + '<div class="note">'+both([line(0),line(1)])+'</div><div class="note">'+both(club.where)+'</div>' + code('club');
+    }
     case 'phrase':
       return '<div class="center">'+ask(phrases[i])+'</div>' +
         (i===7 ? code(guest ? 'kolyEn':'koly') + link(guest?'/koly/en/':'/koly/',both(['Відкрити сторінку','Open the page'])) : '');
@@ -258,7 +276,7 @@ function render() {
   const {page,i,answers} = current, home = page === 'home', visitor = !home && !(page in menu);
   const calm = ['gospel','thoughts'].includes(page) ||
     (['question','follow'].includes(page) && i===3) || page==='permission' ||
-    (['thanks','bye','extra'].includes(page) && [0,2,3].includes(answers[3])) ||
+    (['thanks','bye','extra','club'].includes(page) && [0,2,3].includes(answers?.[3])) ||
     (page==='phrase' && [0,4,6,7].includes(i));
   document.body.className = home ? 'home' : visitor ? 'card'+(calm?' calm':'') : '';
   document.body.dataset.page = page;
@@ -303,6 +321,8 @@ window.addEventListener('popstate',() => {
   back();
   if (current.page !== 'home') { history.pushState(null,''); inside = true; }
 });
+// What was answered before question i; questions that were not asked stay empty.
+const earlier = (answers,i) => Array.from({length:i},(_,k) => answers[k] ?? null);
 function start() {
   current = {page:'home'};
   trail = [];
@@ -329,11 +349,16 @@ document.addEventListener('click',async e => {
       return render();
     case 'home': return start();
     case 'back': return back();
-    case 'hello': return go('hello',0,[]);
-    case 'answer': return go('follow',i,[...answers.slice(0,i),index]);
+    case 'hello':
+    case 'long': long = action==='long'; return go('hello',0,[]);
+    case 'answer': {
+      const updated = [...earlier(answers,i),index];
+      // The short conversation goes straight from the first question to the second.
+      return !long && i===2 ? go('question',3,updated) : go('follow',i,updated);
+    }
     case 'skip':
     case 'advance': {
-      const updated = action==='skip' ? [...answers.slice(0,i),null] : answers;
+      const updated = action==='skip' ? [...earlier(answers,i),null] : answers;
       return go(i===3?'permission':'question',i+1,updated);
     }
     case 'say': {
