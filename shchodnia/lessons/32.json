@@ -1,0 +1,262 @@
+{
+ "day": 32,
+ "date": "2026-12-31",
+ "slot": "afternoon",
+ "title": "З ким ти дивишся фільм? Movie night, tea and good company",
+ "grammar": {
+  "title": "Instrumental 1/3: with whom, and as what (з другом, з подругою, лікарем)",
+  "intro": "Today you start a new case, the instrumental. It answers two useful questions. З ким? = With whom? You say з and change the ending: друг → з другом, подруга → з подругою. Food and drink work the same way: чай з молоком. The second question is Ким він працює? = What does he do for a living? Here there is no з, only the new ending: Він працює лікарем. The table shows the endings, with sentences for a movie night.",
+  "table": [
+   [
+    "друг · friend",
+    "з другом",
+    "Я дивлюся новий фільм з другом."
+   ],
+   [
+    "молоко · milk",
+    "з молоком",
+    "Максим п'є чай з молоком."
+   ],
+   [
+    "лікар · doctor",
+    "лікарем",
+    "Ірина працює лікарем. (a job: no з)"
+   ],
+   [
+    "Андрій · a man's name",
+    "з Андрієм",
+    "Оксана говорить з Андрієм."
+   ],
+   [
+    "подруга · friend (a woman)",
+    "з подругою",
+    "Олена сидить з подругою."
+   ],
+   [
+    "картопля · potatoes",
+    "з картоплею",
+    "Ми їмо рибу з картоплею."
+   ],
+   [
+    "я, ти · I, you",
+    "зі мною, з тобою",
+    "Ти дивитимешся фільм зі мною?"
+   ],
+   [
+    "він · he",
+    "з ним",
+    "Я часто дивлюся фільми з ним."
+   ],
+   [
+    "вона · she",
+    "з нею",
+    "Мей п'є каву з нею."
+   ]
+  ],
+  "tips": [
+   "The endings: -ом after most hard consonants and for words in -о (другом, молоком); -ем or -єм for soft words, which end in -ь or -й, and also for лікар and кухар (лікарем, Андрієм). Words in -а get -ою (подругою), and words like картопля get -ею (картоплею). The Russian ending -ой is always wrong here.",
+   "The little word з has two meanings, and the ending shows which one. With the genitive it means from: з роботи = from work. With the instrumental it means with: з другом = with a friend.",
+   "Learn the pronouns as whole phrases: зі мною, з тобою, з ним, з нею. Before мною the word з becomes зі, because з мною is hard to say."
+  ],
+  "drill": [
+   {
+    "q": "Максим сидить біля екрана з ___. (друг)",
+    "opts": [
+     "друга",
+     "другом",
+     "другем",
+     "другу"
+    ],
+    "a": "другом",
+    "en": "Maksym is sitting near the screen with a friend. (з + instrumental, a hard consonant: -ом)"
+   },
+   {
+    "q": "Спочатку Оксана п'є каву з ___, а потім дивиться фільм. (молоко)",
+    "opts": [
+     "молоком",
+     "молока",
+     "молоко",
+     "молокою"
+    ],
+    "a": "молоком",
+    "en": "First Oksana drinks coffee with milk, and then she watches the movie. (words in -о: -ом)"
+   },
+   {
+    "q": "У фільмі цей чоловік працює ___. (кухар)",
+    "opts": [
+     "кухар",
+     "кухаря",
+     "кухаром",
+     "кухарем"
+    ],
+    "a": "кухарем",
+    "en": "In the movie this man works as a cook. (a job: no з, and кухар takes -ем, like лікарем)"
+   },
+   {
+    "q": "Мей тихо говорить з ___. (подруга)",
+    "opts": [
+     "подругой",
+     "подругу",
+     "подругою",
+     "подруга"
+    ],
+    "a": "подругою",
+    "en": "Mei is talking quietly with her friend. (words in -а: -ою; подругой has a Russian ending)"
+   },
+   {
+    "q": "Мабуть, я сяду з ___. Там добре чути фільм. (Андрій)",
+    "opts": [
+     "Андрія",
+     "Андрієм",
+     "Андрійом",
+     "Андрію"
+    ],
+    "a": "Андрієм",
+    "en": "I'll probably sit with Andrii. You can hear the movie well there. (-й becomes -єм)"
+   },
+   {
+    "q": "Ти хочеш дивитися цей фільм зі ___? (я)",
+    "opts": [
+     "мною",
+     "мене",
+     "мной",
+     "мені"
+    ],
+    "a": "мною",
+    "en": "Do you want to watch this movie with me? (зі мною; мной is Russian)"
+   },
+   {
+    "q": "Скоро ми ___ новий фільм разом. (дивитися)",
+    "opts": [
+     "дивилися",
+     "дивитимуться",
+     "дивитиметься",
+     "дивитимемося"
+    ],
+    "a": "дивитимемося",
+    "en": "Soon we will watch a new movie together. (скоро = future, ми: дивити + мемо + ся)"
+   },
+   {
+    "q": "Оксана часто ___ до подруги на таксі. (їхати / їздити)",
+    "opts": [
+     "їде",
+     "їсть",
+     "їздить",
+     "їздять"
+    ],
+    "a": "їздить",
+    "en": "Oksana often goes to her friend's place by taxi. (часто = a habit, by transport, вона: їздить; їсть means eats)"
+   }
+  ]
+ },
+ "gloss": {
+  "а": "and, but",
+  "андрій": "Andrii (a man's name)",
+  "андрійом": "wrong form; say Андрієм (-й becomes -єм)",
+  "андрію": "to Andrii · from Андрі́й, dative; after \"with\" say з Андрієм",
+  "андрія": "Andrii · from Андрі́й, genitive = accusative",
+  "андрієм": "Andrii · from Андрі́й, instrumental (з Андрієм = with Andrii)",
+  "біля": "near, next to (+ genitive)",
+  "вона": "she",
+  "він": "he",
+  "говорить": "speaks, is talking · from говори́ти, present, he / she",
+  "дивилися": "watched · from диви́тися, past, we / you / they; for \"soon\" say дивитимемося",
+  "дивити": "the start of диви́тися (to watch) without -ся",
+  "дивитимемося": "we will watch · from диви́тися, one-word future, we",
+  "дивитиметься": "he / she will watch · from диви́тися, one-word future, he / she",
+  "дивитимешся": "you will watch · from диви́тися, one-word future, you (one friend)",
+  "дивитимуться": "they will watch · from диви́тися, one-word future, they",
+  "дивитися": "to watch, to look (process)",
+  "дивиться": "watches, is watching · from диви́тися, present, he / she",
+  "дивишся": "you watch, you are watching · from диви́тися, present, you (one friend)",
+  "дивлюся": "I watch, I am watching · from диви́тися, present, I",
+  "до": "to (+ genitive)",
+  "добре": "well",
+  "друг": "friend (a man)",
+  "друга": "friend · from друг, genitive = accusative",
+  "другем": "wrong form; say другом",
+  "другом": "friend · from друг, instrumental (з другом = with a friend)",
+  "другу": "to a friend · from друг, dative; after \"with\" say з другом",
+  "екрана": "screen · from екра́н, genitive (after біля)",
+  "ем": "instrumental ending for words in -ь and for лікар, кухар: лікарем",
+  "ею": "instrumental ending for words in -я: картоплею",
+  "з": "with (+ instrumental); from (+ genitive)",
+  "зі": "with; the form of з before мною",
+  "й": "the letter й",
+  "каву": "coffee · from ка́ва, accusative",
+  "картоплею": "potatoes · from карто́пля, instrumental (з картоплею = with potatoes)",
+  "картопля": "potatoes",
+  "ким": "whom; as what · from хто, instrumental (З ким? = With whom? Ким він працює? = What is his job?)",
+  "кухар": "cook",
+  "кухарем": "as a cook · from ку́хар, instrumental",
+  "кухаром": "wrong form; say кухарем",
+  "кухаря": "cook · from ку́хар, genitive = accusative",
+  "лікар": "doctor",
+  "лікарем": "as a doctor · from лі́кар, instrumental",
+  "мабуть": "probably, maybe",
+  "максим": "Maksym (a man's name)",
+  "мей": "Mei (a woman's name)",
+  "мемо": "ending for ми in the one-word future: дивитимемося",
+  "мене": "me · from я, genitive = accusative; after \"with\" say зі мною",
+  "мені": "to me · from я, dative; after \"with\" say зі мною",
+  "ми": "we",
+  "мной": "wrong: Russian; say мною",
+  "мною": "me · from я, instrumental (зі мною = with me)",
+  "молока": "milk · from молоко́, genitive",
+  "молоко": "milk",
+  "молоком": "milk · from молоко́, instrumental (з молоком = with milk)",
+  "молокою": "wrong form: -ою is for words in -а; say молоком",
+  "на": "on, by (на таксі = by taxi)",
+  "нею": "her · from вона́, instrumental (з нею = with her)",
+  "ним": "him · from він, instrumental (з ним = with him)",
+  "новий": "new · masculine, nominative = accusative",
+  "о": "the letter о; the ending of words like молоко",
+  "ой": "a Russian ending; in Ukrainian say -ою",
+  "оксана": "Oksana (a woman's name)",
+  "олена": "Olena (a woman's name)",
+  "ом": "instrumental ending: другом, молоком",
+  "ою": "instrumental ending for words in -а: подругою",
+  "п'є": "drinks, is drinking · from пи́ти, present, he / she",
+  "подруга": "friend (a woman)",
+  "подруги": "friend · from по́друга, genitive (after до)",
+  "подругой": "wrong: Russian ending; say подругою",
+  "подругою": "friend · from по́друга, instrumental (з подругою = with a friend)",
+  "подругу": "friend · from по́друга, accusative; after \"with\" say з подругою",
+  "потім": "then, after that",
+  "працює": "works · from працюва́ти, present, he / she",
+  "разом": "together",
+  "рибу": "fish · from ри́ба, accusative",
+  "роботи": "work · from робо́та, genitive (з роботи = from work)",
+  "сидить": "sits, is sitting · from сиді́ти, present, he / she",
+  "скоро": "soon",
+  "спочатку": "first, at first",
+  "ся": "the -ся at the end of verbs like дивитися",
+  "сяду": "I will sit down · from сі́сти, future, I",
+  "таксі": "taxi; the form never changes",
+  "там": "there",
+  "ти": "you (one friend)",
+  "тихо": "quietly; it is quiet",
+  "тобою": "you · from ти, instrumental (з тобою = with you)",
+  "у": "in; у друга = a friend has",
+  "фільм": "movie · nominative = accusative",
+  "фільми": "movies · from фільм, plural",
+  "фільмі": "movie · from фільм, locative (у фільмі = in the movie)",
+  "хочеш": "you want · from хоті́ти, present, you (one friend)",
+  "цей": "this · masculine",
+  "чай": "tea · nominative = accusative",
+  "часто": "often",
+  "чоловік": "man; husband",
+  "чути": "to hear; добре чути = you can hear it well",
+  "ь": "the soft sign",
+  "я": "I",
+  "єм": "instrumental ending for words in -й: Андрієм",
+  "ірина": "Iryna (a woman's name)",
+  "їде": "is going (by transport) right now · from ї́хати, present, he / she; for a habit say їздить",
+  "їздити": "to go by transport (often, as a habit)",
+  "їздить": "goes by transport (often) · from ї́здити, present, he / she",
+  "їздять": "they go by transport (often) · from ї́здити, present, they",
+  "їмо": "we eat, we are eating · from ї́сти, present, we",
+  "їсть": "eats, is eating · from ї́сти, present, he / she",
+  "їхати": "to go by transport (now, one trip)"
+ }
+}
