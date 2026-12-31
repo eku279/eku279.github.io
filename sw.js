@@ -10,6 +10,7 @@ const FILES = {
   '/shliakh/': [],
   '/susidy/': ['/susidy/arkushi.pdf', '/susidy/sheets.pdf'],
   '/odesa/power/': [],
+  '/odesa/103/': [],
   '/chytannia/': ['/buzz.js', '/chytannia/texts.js', '/chytannia/teksty.pdf'],
   '/klub/': ['/klub/sessions.js', '/klub/nabir.pdf'],
   '/uroky/': ['/uroky/lessons.js', '/uroky/zaniattia.pdf'],

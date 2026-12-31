@@ -34,6 +34,14 @@ A separate page in Chinese and English: the words in outage notices, how to read
 
 **https://eku279.github.io/odesa/power/** (English: https://eku279.github.io/odesa/power/?l=en)
 
+## 叫救护车 / Calling an ambulance
+
+点选谁病了、怎么了，就有乌克兰语给旁边的人看，或者自己在电话里念；还有调度员会问的话。中文、英文、乌克兰文。由AI（Claude）制作，还没有医生、调度员或母语者检查过，欢迎指正。
+
+Tap who is ill and what happened, and the page gives Ukrainian to show someone or to read out on the phone, plus the questions a dispatcher asks. Made with AI (Claude); no doctor, dispatcher or native speaker has checked it yet. Corrections are welcome.
+
+**https://eku279.github.io/odesa/103/**
+
 ## 内容 / Contents
 
 - 来之前：该不该来、签证和文件、行李、路线 / Before you come: deciding, visa and papers, packing, the route
