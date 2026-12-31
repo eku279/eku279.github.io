@@ -14,7 +14,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 HOME = "https://eku279.github.io"
-OTHER_REPOS = ("/reformed-library/",)
+OTHER_REPOS = ("/reformed-library/", "/sound-shelf/")
 LINK = re.compile(r"""(?:href|src)=\\?["']([^"'\\${}<>\s]+)|["'](https://eku279\.github\.io[^"'\\${}<>\s]*)["']""")
 
 
