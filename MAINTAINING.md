@@ -2,7 +2,7 @@
 
 Notes for whoever changes the site: Edison, Claude and the correction agent. Read the part on a page before you edit it. The front page of the project, for visitors, is [README.md](README.md): keep it short, and put everything technical here.
 
-The videos and podcast behind many of these pages have their own index, the [Reformed Library](https://eku279.github.io/reformed-library/) ([code](https://github.com/eku279/reformed-library)). Short sounds for his videos and for new sounds on these pages are on the [Sound shelf](https://eku279.github.io/sound-shelf/) ([code](https://github.com/eku279/sound-shelf)): 136 of the 160 need no credit.
+The videos and podcast behind many of these pages have their own index, the [Reformed Library](https://eku279.github.io/reformed-library/) ([code](https://github.com/eku279/reformed-library)). Short sounds for his videos and for new sounds on these pages are on the [Sound shelf](https://eku279.github.io/sound-shelf/) ([code](https://github.com/eku279/sound-shelf)): most need no credit, and its CREDITS.md says which do.
 
 | Folder | Page |
 |---|---|
