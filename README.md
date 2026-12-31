@@ -26,6 +26,7 @@ There is much more: English and Chinese courses, help with money and papers, pla
 - **Check a page in your field.** AI helped make the texts, voices and pictures, and some pages still need a person who knows the subject:
   - a pastor for the [church glossary](https://eku279.github.io/glossary/?lang=en) and the [catechisms](https://eku279.github.io/catechism/en/)
   - a psychologist for the [grief group kit](https://eku279.github.io/ne-naodyntsi/) and [When a child grieves](https://eku279.github.io/dytyna/)
+  - a veteran and a chaplain for [A seat for a veteran](https://eku279.github.io/veteran/?l=en)
   - a lawyer for the [evidence folder](https://eku279.github.io/dokazy/)
   - a teacher for [School at home](https://eku279.github.io/doma/)
 - **Use the open data.** The [glossary](glossary) has 400 church words in English, Ukrainian and Chinese (MIT). The two [Reformed catechisms](catechism) are in Ukrainian (CC0).
@@ -61,6 +62,7 @@ Then open http://localhost:8000. [MAINTAINING.md](MAINTAINING.md) explains every
 - **Перевір сторінку зі своєї галузі.** Тексти, озвучення й малюнки створено за допомогою ШІ, і деякі сторінки ще має перевірити фахівець:
   - пастор: [церковний словник](https://eku279.github.io/glossary/) і [катехизиси](https://eku279.github.io/catechism/)
   - психолог: [«Не наодинці»](https://eku279.github.io/ne-naodyntsi/) і [«Коли дитина сумує»](https://eku279.github.io/dytyna/)
+  - ветеран і капелан: [«Місце для ветерана»](https://eku279.github.io/veteran/)
   - юрист: [«Папка доказів»](https://eku279.github.io/dokazy/)
   - учитель: [«Школа вдома»](https://eku279.github.io/doma/)
 - **Користуйся відкритими даними:** [словник](glossary) на 400 церковних слів українською, англійською та китайською (MIT) і два [реформатські катехизиси](catechism) українською (CC0).

@@ -62,6 +62,7 @@ PAGE = {
     "/oblik/": ("Що змінюється у 17, 18 і 25 років і що зробити заздалегідь", "What changes at 17, 18 and 25, and what to do ahead of time"),
     "/napriam/": ("Професія в час ШІ", "Your profession in the age of AI"),
     "/shahrai/": ("Навчися розпізнавати шахраїв", "Learn to spot a scam"),
+    "/veteran/": ("Як церкві зустріти ветерана та його родину", "How a church can welcome a veteran and their family"),
     "/dytyna/": ("Для дорослих, поруч із якими сумує дитина", "For adults beside a grieving child"),
     "/ne-naodyntsi/": ("План групи підтримки. Психолог його ще не перевірив", "A plan for a support group, not yet checked by a psychologist"),
     "/den/": ("Спокійніший день, коли вимикають світло", "A calmer day during power cuts"),
