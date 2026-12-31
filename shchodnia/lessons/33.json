@@ -1,0 +1,282 @@
+{
+ "day": 33,
+ "date": "2026-12-31",
+ "slot": "evening",
+ "title": "Де ти стоїш? Finding a friend in the city",
+ "grammar": {
+  "title": "Instrumental 2/3: how and where (автобусом, ключем, перед аптекою, з друзями)",
+  "intro": "In the last lesson you used the instrumental for with whom (з другом) and for a job (лікарем). Today it does two more things. First, it says how you travel or what tool you use, and there is no з: Я їду автобусом. = I am going by bus. Second, it says where something is after five small words: перед (in front of), за (behind), під (under), над (above) and між (between). So when a friend calls and asks: Де ти?, you can say: Я перед аптекою. The endings are the ones you know, plus the plural.",
+  "table": [
+   [
+    "автобус · bus",
+    "автобусом",
+    "Максим їде до центру автобусом. (how: no з)"
+   ],
+   [
+    "маршрутка · minibus",
+    "маршруткою",
+    "Оксана їде до церкви маршруткою."
+   ],
+   [
+    "ключ · key",
+    "ключем",
+    "Господиня відчиняє двері ключем. (a tool: no з)"
+   ],
+   [
+    "аптека · pharmacy",
+    "перед аптекою",
+    "Я стою перед аптекою."
+   ],
+   [
+    "магазин · store",
+    "за магазином",
+    "Зупинка за магазином."
+   ],
+   [
+    "міст · bridge",
+    "під мостом",
+    "Машина стоїть під мостом."
+   ],
+   [
+    "море · sea",
+    "над морем",
+    "Сонце вже над морем."
+   ],
+   [
+    "банк, церква · bank, church",
+    "між банком і церквою",
+    "Андрій чекає між банком і церквою."
+   ],
+   [
+    "друзі · friends",
+    "з друзями",
+    "Лі йде до парку з друзями."
+   ]
+  ],
+  "tips": [
+   "After ж, ч, ш and щ the ending is -ем, not -ом: ключ → ключем. Море also gets -ем: морем. Names and words in -ія get -ією: Марія → з Марією.",
+   "You can say by bus in two ways, and both are right: автобусом or на автобусі. Don't add з here: з автобусом means together with a bus. The word таксі never changes, so say на таксі.",
+   "The plural is easy, because men, women and things all get -ами or -ями: студентами, подругами, друзями. Learn two special forms by heart: з людьми (with people) and з дітьми (with children)."
+  ],
+  "drill": [
+   {
+    "q": "Мабуть, Максим їде додому ___. (автобус)",
+    "opts": [
+     "автобусом",
+     "автобуса",
+     "автобусем",
+     "автобусу"
+    ],
+    "a": "автобусом",
+    "en": "Maksym is probably going home by bus. (how you travel: no з, a hard consonant: -ом)"
+   },
+   {
+    "q": "Де ти? Я чекаю на тебе перед ___. (аптека)",
+    "opts": [
+     "аптеку",
+     "аптекой",
+     "аптекою",
+     "аптеки"
+    ],
+    "a": "аптекою",
+    "en": "Where are you? I'm waiting for you in front of the pharmacy. (перед + instrumental: -ою; аптекой has a Russian ending)"
+   },
+   {
+    "q": "Ірина відчиняє двері ___. (ключ)",
+    "opts": [
+     "ключом",
+     "ключем",
+     "ключа",
+     "ключу"
+    ],
+    "a": "ключем",
+    "en": "Iryna is opening the door with a key. (a tool: no з; after ч: -ем; ключом is Russian)"
+   },
+   {
+    "q": "Зупинка між ___ і магазином. (парк)",
+    "opts": [
+     "парку",
+     "парк",
+     "парке",
+     "парком"
+    ],
+    "a": "парком",
+    "en": "The stop is between the park and the store. (між + instrumental: -ом; парке is Russian)"
+   },
+   {
+    "q": "Знову дощ! Ми стоїмо під ___. (міст)",
+    "opts": [
+     "містом",
+     "мостом",
+     "мосту",
+     "мост"
+    ],
+    "a": "мостом",
+    "en": "Rain again! We are standing under the bridge. (міст: the і becomes о, мостом; містом is from місто, city)"
+   },
+   {
+    "q": "Мей гуляє в парку з ___. (друзі)",
+    "opts": [
+     "друзів",
+     "друзьями",
+     "друзям",
+     "друзями"
+    ],
+    "a": "друзями",
+    "en": "Mei is walking in the park with her friends. (plural: -ями; друзьями is Russian spelling)"
+   },
+   {
+    "q": "Друзі, ви довго ___ чекати на зупинці? (бути)",
+    "opts": [
+     "будеш",
+     "будуть",
+     "будете",
+     "будемо"
+    ],
+    "a": "будете",
+    "en": "Friends, will you be waiting at the stop for a long time? (ви: будете; довго needs the process verb чекати)"
+   },
+   {
+    "q": "Спочатку я ___ свіжий хліб, а потім піду до церкви пішки. (купити)",
+    "opts": [
+     "куплю",
+     "купю",
+     "купить",
+     "купила"
+    ],
+    "a": "куплю",
+    "en": "First I will buy fresh bread, and then I will walk to church. (я: куплю, with an extra л)"
+   }
+  ]
+ },
+ "gloss": {
+  "а": "and, but",
+  "автобус": "bus",
+  "автобуса": "bus · from авто́бус, genitive; for \"by bus\" say автобусом",
+  "автобусем": "wrong form; say автобусом",
+  "автобусом": "by bus · from авто́бус, instrumental",
+  "автобусу": "bus · from авто́бус, dative; for \"by bus\" say автобусом",
+  "автобусі": "bus · from авто́бус, locative (на автобусі = by bus)",
+  "ами": "instrumental plural ending: студентами",
+  "андрій": "Andrii (a man's name)",
+  "аптека": "pharmacy",
+  "аптеки": "pharmacy · from апте́ка, genitive; after перед say аптекою",
+  "аптекой": "wrong: Russian ending; say аптекою",
+  "аптекою": "pharmacy · from апте́ка, instrumental (перед аптекою = in front of the pharmacy)",
+  "аптеку": "pharmacy · from апте́ка, accusative; after перед say аптекою",
+  "банк": "bank",
+  "банком": "bank · from банк, instrumental",
+  "будемо": "we will · from бу́ти, future, we; with ви say будете",
+  "будете": "you will · from бу́ти, future, you (more than one, or polite)",
+  "будеш": "you will · from бу́ти, future, you (one friend); with ви say будете",
+  "будуть": "they will · from бу́ти, future, they; with ви say будете",
+  "бути": "to be",
+  "в": "in",
+  "вже": "already",
+  "ви": "you (more than one person, or polite)",
+  "відчиняє": "opens, is opening · from відчиня́ти, present, he / she",
+  "господиня": "landlady; lady of the house",
+  "гуляє": "walks, takes a walk · from гуля́ти, present, he / she",
+  "двері": "door · from две́рі, always plural, nominative = accusative",
+  "де": "where",
+  "до": "to (+ genitive)",
+  "довго": "for a long time",
+  "додому": "home (going home)",
+  "дощ": "rain",
+  "другом": "friend · from друг, instrumental (з другом = with a friend)",
+  "друзьями": "wrong: Russian spelling; say друзями",
+  "друзям": "to friends · from друг, dative plural; after \"with\" say друзями",
+  "друзями": "friends · from друг, instrumental plural (з друзями = with friends)",
+  "друзі": "friends · from друг, plural",
+  "друзів": "friends · from друг, genitive or accusative plural; after \"with\" say друзями",
+  "дітьми": "children · from ді́ти, instrumental (special form)",
+  "ем": "instrumental ending after ж, ч, ш, щ, and in морем",
+  "ж": "the letter ж",
+  "з": "with (+ instrumental); from (+ genitive)",
+  "за": "behind (+ instrumental)",
+  "знову": "again",
+  "зупинка": "stop (bus stop)",
+  "зупинці": "stop · from зупи́нка, locative (на зупинці = at the stop)",
+  "йде": "is going (on foot) · from йти, present, he / she",
+  "ключ": "key",
+  "ключа": "key · from ключ, genitive; for \"with a key\" say ключем",
+  "ключем": "with a key · from ключ, instrumental",
+  "ключом": "wrong: Russian; say ключем",
+  "ключу": "key · from ключ, dative; for \"with a key\" say ключем",
+  "купила": "bought · from купи́ти, past, feminine; for the future say куплю",
+  "купити": "to buy (result)",
+  "купить": "he / she will buy · from купи́ти, future, he / she; with я say куплю",
+  "куплю": "I will buy · from купи́ти, future, I",
+  "купю": "wrong form; say куплю",
+  "л": "the letter л",
+  "людьми": "people · from лю́ди, instrumental (special form)",
+  "лі": "Li (a Chinese name)",
+  "лікарем": "as a doctor · from лі́кар, instrumental",
+  "мабуть": "probably, maybe",
+  "магазин": "store",
+  "магазином": "store · from магази́н, instrumental (за магазином = behind the store)",
+  "максим": "Maksym (a man's name)",
+  "маршрутка": "minibus",
+  "маршруткою": "by minibus · from маршру́тка, instrumental",
+  "марія": "Mariia (a woman's name)",
+  "марією": "Mariia · from Марі́я, instrumental (з Марією = with Mariia)",
+  "машина": "car",
+  "мей": "Mei (a woman's name)",
+  "ми": "we",
+  "море": "sea",
+  "морем": "sea · from мо́ре, instrumental (над морем = above the sea)",
+  "мост": "wrong: Russian; say міст, and after під say мостом",
+  "мостом": "bridge · from міст, instrumental (під мостом = under the bridge)",
+  "мосту": "bridge · from міст, genitive, dative or locative; after під say мостом",
+  "між": "between (+ instrumental)",
+  "міст": "bridge",
+  "місто": "city",
+  "містом": "city · from мі́сто, instrumental (над містом = above the city); \"bridge\" is мостом",
+  "на": "on, at, by; to (на роботу = to work); for (чекати на тебе = to wait for you)",
+  "над": "above, over (+ instrumental)",
+  "о": "the letter о",
+  "оксана": "Oksana (a woman's name)",
+  "ом": "instrumental ending: автобусом, парком",
+  "ою": "instrumental ending for words in -а: аптекою",
+  "парк": "park; after між say парком",
+  "парке": "wrong: Russian; after між say парком",
+  "парком": "park · from парк, instrumental",
+  "парку": "park · from парк, genitive or locative (до парку = to the park; в парку = in the park); after між say парком",
+  "перед": "in front of (+ instrumental)",
+  "подругами": "friends (women) · from по́друга, instrumental plural",
+  "потім": "then, after that",
+  "під": "under (+ instrumental)",
+  "піду": "I will go (on foot) · from піти́, future, I",
+  "пішки": "on foot",
+  "свіжий": "fresh · masculine",
+  "сонце": "sun",
+  "спочатку": "first, at first",
+  "стою": "I stand, I am standing · from стоя́ти, present, I",
+  "стоїмо": "we stand, we are standing · from стоя́ти, present, we",
+  "стоїть": "stands, is standing; is parked · from стоя́ти, present, he / she / it",
+  "стоїш": "you stand, you are standing · from стоя́ти, present, you (one friend)",
+  "студентами": "students · from студе́нт, instrumental plural",
+  "таксі": "taxi; the form never changes",
+  "тебе": "you · from ти, accusative (after чекати на)",
+  "ти": "you (one friend)",
+  "хліб": "bread · nominative = accusative",
+  "центру": "center · from центр, genitive (after до)",
+  "церква": "church",
+  "церкви": "church · from це́рква, genitive (after до)",
+  "церквою": "church · from це́рква, instrumental",
+  "ч": "the letter ч",
+  "чекати": "to wait (process)",
+  "чекаю": "I wait, I am waiting · from чека́ти, present, I",
+  "чекає": "waits, is waiting · from чека́ти, present, he / she",
+  "ш": "the letter ш",
+  "щ": "the letter щ",
+  "я": "I",
+  "ями": "instrumental plural ending: друзями",
+  "і": "and; also the letter і",
+  "ірина": "Iryna (a woman's name)",
+  "ія": "ending of names like Марія",
+  "ією": "instrumental ending for words in -ія: Марією",
+  "їде": "is going (by transport) · from ї́хати, present, he / she",
+  "їду": "I am going (by transport) · from ї́хати, present, I"
+ }
+}
