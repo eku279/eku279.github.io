@@ -1,0 +1,264 @@
+{
+ "day": 34,
+ "date": "2027-01-01",
+ "slot": "evening",
+ "title": "Що Андрій робить перед проповіддю? Notes, nerves and a good interpreter",
+ "grammar": {
+  "title": "Instrumental 3/3: mixed practice (з пастором, з церкви, перед проповіддю)",
+  "intro": "This is the last part on the instrumental, so today you mix it with cases you already know. The small word before the noun often decides the ending, and sometimes the question does. З ким? = With whom? → з пастором (instrumental). Звідки? = From where? → з церкви (genitive). Де? = Where? → на сцені (locative). There is one new use, too: перед can also mean before, in time. Перед проповіддю = before the sermon. The table follows a church service from beginning to end.",
+  "table": [
+   [
+    "пастор · pastor",
+    "з пастором",
+    "Андрій говорить з пастором. (with)"
+   ],
+   [
+    "перекладач · interpreter",
+    "перекладачем",
+    "Максим працює перекладачем. (a job: no з)"
+   ],
+   [
+    "зібрання · meeting, service",
+    "перед зібранням",
+    "Ми п'ємо чай перед зібранням. (before)"
+   ],
+   [
+    "проповідь · sermon",
+    "перед проповіддю",
+    "Андрій молиться перед проповіддю. (before)"
+   ],
+   [
+    "люди · people",
+    "перед людьми",
+    "Тепер він стоїть перед людьми. (in front of)"
+   ],
+   [
+    "сцена · stage",
+    "на сцені",
+    "Перекладач теж на сцені. (where: locative)"
+   ],
+   [
+    "проповідь · sermon",
+    "під час проповіді",
+    "Мей пише під час проповіді. (during: genitive)"
+   ],
+   [
+    "ми, ви, вони · we, you, they",
+    "з нами, з вами, з ними",
+    "Бог з нами."
+   ],
+   [
+    "церква · church",
+    "з церкви",
+    "Ірина повертається з церкви. (from: genitive)"
+   ]
+  ],
+  "tips": [
+   "When you see з, ask which question it answers. З ким? (with whom) takes the instrumental: з подругою. Звідки? (from where) takes the genitive: з роботи, з церкви.",
+   "Three time words, two cases. Before takes the instrumental: перед проповіддю. During and after take the genitive: під час проповіді, після проповіді.",
+   "Проповідь is a feminine word that ends in -ь. Words like this get -ю, and the last consonant is often doubled: проповідь → проповіддю, ніч → ніччю. Words in -ння get -нням: зібрання → зібранням."
+  ],
+  "drill": [
+   {
+    "q": "Максим добре знає англійську й працює ___. (перекладач)",
+    "opts": [
+     "перекладач",
+     "перекладачем",
+     "перекладача",
+     "перекладачом"
+    ],
+    "a": "перекладачем",
+    "en": "Maksym knows English well and works as an interpreter. (a job: no з; after ч: -ем, like лікарем and кухарем)"
+   },
+   {
+    "q": "Андрій трохи нервує перед ___. (проповідь)",
+    "opts": [
+     "проповіді",
+     "проповідь",
+     "проповідою",
+     "проповіддю"
+    ],
+    "a": "проповіддю",
+    "en": "Andrii is a little nervous before the sermon. (перед + instrumental; -ь: double д and add -ю)"
+   },
+   {
+    "q": "Мабуть, пастор зараз говорить з ___. (Андрій)",
+    "opts": [
+     "Андрієм",
+     "Андрію",
+     "Андрія",
+     "Андрійом"
+    ],
+    "a": "Андрієм",
+    "en": "The pastor is probably talking with Andrii now. (with whom: instrumental, -й becomes -єм)"
+   },
+   {
+    "q": "Оксана сидить між Максимом і ___. (подруга)",
+    "opts": [
+     "подругу",
+     "подругой",
+     "подругою",
+     "подруги"
+    ],
+    "a": "подругою",
+    "en": "Oksana is sitting between Maksym and her friend. (між + instrumental: -ою; подругой has a Russian ending)"
+   },
+   {
+    "q": "Друзі, можна сісти з ___? (ви)",
+    "opts": [
+     "вас",
+     "вами",
+     "вам",
+     "ви"
+    ],
+    "a": "вами",
+    "en": "Friends, may I sit with you? (з + instrumental: з вами)"
+   },
+   {
+    "q": "Ірина пізно повертається додому з ___. (церква)",
+    "opts": [
+     "церквою",
+     "церкву",
+     "церкві",
+     "церкви"
+    ],
+    "a": "церкви",
+    "en": "Iryna comes home late from church. (from where: з + genitive, not the instrumental)"
+   },
+   {
+    "q": "Під час проповіді перекладач стоїть на ___. (сцена)",
+    "opts": [
+     "сцені",
+     "сцену",
+     "сценою",
+     "сцена"
+    ],
+    "a": "сцені",
+    "en": "During the sermon the interpreter stands on the stage. (where: на + locative)"
+   },
+   {
+    "q": "Завтра ми ___ до зібрання разом. (готуватися)",
+    "opts": [
+     "готувалися",
+     "готуватимуться",
+     "готуватимемося",
+     "готуватиметься"
+    ],
+    "a": "готуватимемося",
+    "en": "Tomorrow we will prepare for the meeting together. (завтра = future, ми: готувати + мемо + ся)"
+   }
+  ]
+ },
+ "gloss": {
+  "англійську": "English · from англі́йська, accusative",
+  "андрій": "Andrii (a man's name)",
+  "андрійом": "wrong form; say Андрієм",
+  "андрію": "Andrii · from Андрі́й, dative; for \"with Andrii\" say Андрієм",
+  "андрія": "Andrii · from Андрі́й, genitive or accusative; for \"with Andrii\" say Андрієм",
+  "андрієм": "Andrii · from Андрі́й, instrumental (з Андрієм = with Andrii)",
+  "бог": "God",
+  "вам": "to you · from ви, dative; for \"with you\" say вами",
+  "вами": "you · from ви, instrumental (з вами = with you)",
+  "вас": "you · from ви, genitive or accusative; for \"with you\" say вами",
+  "ви": "you (more than one person, or polite)",
+  "вони": "they",
+  "він": "he",
+  "говорить": "speaks, is talking · from говори́ти, present, he / she",
+  "готувалися": "prepared, were preparing · from готува́тися, past, plural; for tomorrow say готуватимемося",
+  "готувати": "to prepare, to cook; here the first part of готуватимемося",
+  "готуватимемося": "we will prepare, we will get ready · from готува́тися, future, we",
+  "готуватиметься": "he / she will prepare · from готува́тися, future, he / she; with ми say готуватимемося",
+  "готуватимуться": "they will prepare · from готува́тися, future, they; with ми say готуватимемося",
+  "готуватися": "to get ready, to prepare (до + genitive = for)",
+  "д": "the letter д",
+  "де": "where",
+  "до": "for, to (+ genitive)",
+  "добре": "well",
+  "додому": "home (going home)",
+  "друзі": "friends · from друг, plural",
+  "ем": "instrumental ending after ж, ч, ш, щ",
+  "з": "with (+ instrumental); from (+ genitive)",
+  "завтра": "tomorrow",
+  "зараз": "now",
+  "звідки": "from where",
+  "знає": "knows · from зна́ти, present, he / she",
+  "зібрання": "meeting, church service; also its genitive (до зібрання = for the meeting)",
+  "зібранням": "meeting, service · from зібра́ння, instrumental (перед зібранням = before the meeting)",
+  "й": "and (short form of і, next to a vowel); also the letter й",
+  "ким": "whom · from хто, instrumental (з ким = with whom)",
+  "кухарем": "cook · from ку́хар, instrumental (as a cook)",
+  "люди": "people",
+  "людьми": "people · from лю́ди, instrumental (перед людьми = in front of people)",
+  "лікарем": "doctor · from лі́кар, instrumental (as a doctor)",
+  "мабуть": "probably",
+  "максим": "Maksym (a man's name)",
+  "максимом": "Maksym · from Макси́м, instrumental (between Maksym and …)",
+  "мей": "Mei (a woman's name)",
+  "мемо": "the \"we\" part of the one-word future: готуватимемося",
+  "ми": "we",
+  "можна": "may I, it is allowed",
+  "молиться": "prays, is praying · from моли́тися, present, he / she",
+  "між": "between (+ instrumental)",
+  "на": "on",
+  "нами": "us · from ми, instrumental (з нами = with us)",
+  "нервує": "is nervous · from нервува́ти, present, he / she",
+  "ними": "them · from вони́, instrumental (з ними = with them)",
+  "ння": "ending of words like зібрання",
+  "нням": "instrumental ending of words in -ння: зібранням",
+  "ніч": "night",
+  "ніччю": "night · from ніч, instrumental (перед ніччю = before the night)",
+  "оксана": "Oksana (a woman's name)",
+  "ою": "instrumental ending of words in -а: подругою",
+  "п'ємо": "we drink, we are drinking · from пи́ти, present, we",
+  "пастор": "pastor",
+  "пастором": "pastor · from па́стор, instrumental (з пастором = with the pastor)",
+  "перед": "before; in front of (+ instrumental)",
+  "перекладач": "interpreter, translator",
+  "перекладача": "interpreter · from переклада́ч, genitive or accusative; for a job say перекладачем",
+  "перекладачем": "interpreter · from переклада́ч, instrumental (as an interpreter)",
+  "перекладачом": "wrong form; after ч say перекладачем",
+  "пише": "writes, is writing · from писа́ти, present, he / she",
+  "повертається": "returns, comes back · from поверта́тися, present, he / she",
+  "подруга": "friend (a woman)",
+  "подруги": "friend · from по́друга, genitive; after між say подругою",
+  "подругой": "wrong: Russian ending; say подругою",
+  "подругою": "friend (a woman) · from по́друга, instrumental (з подругою = with a friend)",
+  "подругу": "friend · from по́друга, accusative; after між say подругою",
+  "працює": "works · from працюва́ти, present, he / she",
+  "проповіддю": "sermon · from про́повідь, instrumental (перед проповіддю = before the sermon)",
+  "проповідою": "wrong form; say проповіддю",
+  "проповідь": "sermon",
+  "проповіді": "sermon · from про́повідь, genitive (під час проповіді = during the sermon); after перед say проповіддю",
+  "під": "in під час = during",
+  "пізно": "late",
+  "після": "after (+ genitive)",
+  "разом": "together",
+  "робить": "does, is doing · from роби́ти, present, he / she",
+  "роботи": "work · from робо́та, genitive (з роботи = from work)",
+  "сидить": "sits, is sitting · from сиді́ти, present, he / she",
+  "стоїть": "stands, is standing · from стоя́ти, present, he / she",
+  "сцена": "stage",
+  "сценою": "stage · from сце́на, instrumental; for \"on the stage\" say на сцені",
+  "сцену": "stage · from сце́на, accusative; with стоїть say на сцені",
+  "сцені": "stage · from сце́на, locative (на сцені = on the stage)",
+  "ся": "the ending of reflexive verbs: готуватися",
+  "сісти": "to sit down",
+  "теж": "too, also",
+  "тепер": "now",
+  "трохи": "a little",
+  "церква": "church",
+  "церкви": "church · from це́рква, genitive (з церкви = from church)",
+  "церквою": "church · from це́рква, instrumental; for \"from church\" say з церкви",
+  "церкву": "church · from це́рква, accusative; for \"from church\" say з церкви",
+  "церкві": "church · from це́рква, locative (в церкві = in the church); for \"from church\" say з церкви",
+  "ч": "the letter ч",
+  "чай": "tea",
+  "час": "time; in під час = during",
+  "що": "what; that",
+  "ь": "the soft sign",
+  "ю": "instrumental ending: проповіддю, ніччю",
+  "єм": "instrumental ending after a soft sound: Андрієм",
+  "і": "and",
+  "ірина": "Iryna (a woman's name)"
+ }
+}
