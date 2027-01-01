@@ -45,11 +45,28 @@ T = {
                topics="Topics:", parts="Read in shorter passages", req="How can we pray for you?", reqp="Write on Instagram. Your request will not appear on this page.", reqb="Message @edi2730"),
 }
 OWN = {   # what differs between the two sets
-    "chapters": {"uk": dict(name="Біблія, розділ за розділом", whole="Прочитай увесь розділ у своїй Біблії.", prev="Попередній розділ", nextb="Наступний розділ", more="Ще про цей розділ"),
-                 "en": dict(name="The Bible, chapter by chapter", whole="Read the whole chapter in your own Bible.", prev="Previous chapter", nextb="Next chapter", more="More on this chapter")},
+    "chapters": {"uk": dict(name="Біблія, розділ за розділом", whole="Прочитай увесь розділ у своїй Біблії або", web="онлайн на Bible.com", prev="Попередній розділ", nextb="Наступний розділ", more="Ще про цей розділ"),
+                 "en": dict(name="The Bible, chapter by chapter", whole="Read the whole chapter in your own Bible or", web="online at Bible.com", prev="Previous chapter", nextb="Next chapter", more="More on this chapter")},
     "sections": {"uk": dict(name="Біблія, уривок за уривком", whole="Прочитай увесь уривок у своїй Біблії.", prev="Попередній уривок", nextb="Наступний уривок", more="Ще про цей уривок", full="Весь розділ"),
                  "en": dict(name="The Bible, passage by passage", whole="Read the whole passage in your own Bible.", prev="Previous passage", nextb="Next passage", more="More on this passage", full="The whole chapter")},
 }
+
+# Where the whole chapter can be read: Ohienko (186) and the Berean Standard Bible (3034) on Bible.com, with its short names of the 66 books.
+USFM = ("GEN EXO LEV NUM DEU JOS JDG RUT 1SA 2SA 1KI 2KI 1CH 2CH EZR NEH EST JOB PSA PRO ECC SNG ISA JER LAM EZK DAN HOS JOL AMO OBA JON MIC NAM HAB ZEP HAG ZEC MAL "
+        "MAT MRK LUK JHN ACT ROM 1CO 2CO GAL EPH PHP COL 1TH 2TH 1TI 2TI TIT PHM HEB JAS 1PE 2PE 1JN 2JN 3JN JUD REV").split()
+
+
+def online(b, c, lang):
+    """Links to the whole chapter on Bible.com. Ohienko counts most psalms one lower, joins or divides a few, and has four chapters in Joel."""
+    n = [c[0]]
+    if lang == "uk" and len(c) > 3:   # "10", "9:22–39", "114–115": his own numbers from index.json
+        n = [int(x) for x in c[3].split(":")[0].split("–")]
+    elif lang == "uk" and b["id"] == "joel" and c[0] > 1:
+        n = {2: [2, 3], 3: [4]}[c[0]]
+    code = USFM[b["n"] - 1]
+    link = lambda x, words: f'<a href="https://www.bible.com/bible/{"186/%s.%d.UBIO" % (code, x) if lang == "uk" else "3034/%s.%d.BSB" % (code, x)}" target="_blank" rel="noopener">{words}</a>'   # noqa: E731
+    web = OWN["chapters"][lang]["web"]
+    return link(n[0], web) if len(n) == 1 else f"{web}: " + " і ".join(link(x, f"{b['uk']}&nbsp;{x}") for x in n)
 
 
 def said(kind, url, title, en):
@@ -106,8 +123,8 @@ def crumbs(way):
     return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/") + "</script>"
 
 
-def page(kind, lang, b, part, d, name, nav, more, tags, parts, scene, verse):
-    """One reading. nav = (previous, next): each (address, name, title) or None."""
+def page(kind, lang, b, part, d, name, nav, more, tags, parts, scene, verse, web=""):
+    """One reading. nav = (previous, next): each (address, name, title) or None. web = links to the whole chapter."""
     t, o = T[lang], OWN[kind][lang]
     slug = f"{b['id']}-{part}"
     here, title = HOME + address(kind, b["id"], part, lang), f"{name}: {d['title']}"
@@ -137,7 +154,7 @@ def page(kind, lang, b, part, d, name, nav, more, tags, parts, scene, verse):
 <img class="art" data-scene="{scene}" alt="">
 </header>
 <main>
-<section class="vs"><div class="in"><h2>{t['read']}</h2>{''.join(f'<p><sup>{n}</sup>{x}</p>' for n, x in d['v'])}<p class="ref">{keep(f"{name}, {t['ver']}. {o['whole']}")}</p>{f'<div data-remember="{b["id"]} {part}"></div>' if lights else ''}</div></section>
+<section class="vs"><div class="in"><h2>{t['read']}</h2>{''.join(f'<p><sup>{n}</sup>{x}</p>' for n, x in d['v'])}<p class="ref">{keep(f"{name}, {t['ver']}. {o['whole']}")}{f" {web}." if web else ""}</p>{f'<div data-remember="{b["id"]} {part}"></div>' if lights else ''}</div></section>
 <section class="main"><div class="in"><h2>{t['main']}</h2><p>{keep(d['main'])}</p></div></section>
 <section class="pts"><div class="in">{''.join(f'<article><h3>{keep(h)}</h3><p>{keep(p)}</p></article>' for h, p in d['points'])}<article><h3>{t['gos']}</h3><p>{keep(d['gospel'])}</p></article>
 <div class="do"><h3>{t['ask']}</h3><ol>{''.join(f'<li>{keep(q)}</li>' for q in d['ask'])}</ol><div class="step"><h3>{t['step']}</h3><p>{keep(d['step'])}</p></div></div></div></section>
@@ -179,7 +196,7 @@ def pages(site):
                 nav = (step(flat[i - 1]) if i else None, step(flat[i + 1]) if i + 1 < len(flat) else None)
                 parts = [(address("sections", b["id"], s[0], lang), s[2 if en else 1], s[4 if en else 3]) for s in books.get(b["id"], {"ch": []})["ch"] if len(s) < 6 and int(s[0].split("-")[0]) == n]
                 more = site.related(b["n"], (n, 1), (n, 999), lang)
-                out[f"chapters/{b['id']}-{n}/{'en/' if en else ''}index.html"] = page("chapters", lang, b, str(n), data[n][lang], label(b, c), nav, more, tags(f"{b['id']} {n}"), parts, scene("chapters", b, n), f"{b['en']} {n}:1")
+                out[f"chapters/{b['id']}-{n}/{'en/' if en else ''}index.html"] = page("chapters", lang, b, str(n), data[n][lang], label(b, c), nav, more, tags(f"{b['id']} {n}"), parts, scene("chapters", b, n), f"{b['en']} {n}:1", online(b, c, lang))
                 i += 1
         flat = [(b, s) for b in site.se for s in b["ch"]]
         label = lambda b, s: f"{b[lang]} {s[2 if en else 1]}"   # noqa: E731

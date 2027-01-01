@@ -40,6 +40,8 @@ def main():
                 continue
             if link.startswith(HOME):
                 link = link[len(HOME):] or "/"
+            if link.startswith("https://www.bible.com/") and name.parts[0] == "chapters" and not name.parts[1].endswith("-1"):
+                continue   # over two thousand links made by one line of tools/readings.py: each book’s first chapter is enough
             if link.startswith("http"):
                 outside.setdefault(link, name)
                 continue

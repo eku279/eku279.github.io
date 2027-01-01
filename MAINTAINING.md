@@ -149,6 +149,7 @@ The fonts are on the site itself, in `fonts/`, so no page waits for Google's fon
 - After a change to the texts, GitHub writes the pages again by itself (`.github/workflows/readings.yml`), about a minute later.
 - “More on this chapter” shows up to three pages on the same verses, chosen from `bible/passages.json`, and the topics of that reading.
 - Old links such as `/chapters/#john-3` still work: the lists send them on. Don’t take that out, because people have shared such links.
+- Under the verses each chapter page links to the whole chapter on Bible.com: Ohienko in Ukrainian, the Berean Standard Bible in English. `online()` in `tools/readings.py` makes the address; it knows that Ohienko counts most psalms one lower and has four chapters in Joel.
 - Titles that are somebody’s words (“Dead people don’t rise”) stand in quotation marks (`said` in `tools/readings.py`), so that an objection never looks like our own claim.
 
 ## Who has checked what
