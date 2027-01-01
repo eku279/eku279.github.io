@@ -39,6 +39,8 @@ const el = (tag, o = {}, ...kids) => { const e = Object.assign(document.createEl
 const shuffle = a => { a = [...a]; for (let i = a.length; i > 1;) { const j = Math.random() * i-- | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const kept = {}, get = f => (kept[f] ||= fetch(ROOT + 'chapters/data/' + f + '.json').then(r => { if (!r.ok) throw 0; return r.json(); }).catch(e => { delete kept[f]; throw e; }));
 const num = c => (lang() === 'uk' && c.lu) || c.c, name = (B, c) => `${B[lang()]} ${num(c)}`;
+/* One verse: Ohienko's psalms can be a range (“146–147”, “9:1–21”), and some of his verses stand in another chapter and bring its number along (“4:14”). */
+const ref = (B, c, v) => `${B[lang()]} ${`${v}`.includes(':') ? v : `${`${num(c)}`.split(/[:–]/)[0]}:${v}`}`;
 const first = s => (s.match(/^.+?[.!?]["”»]?(?= |$)/) || [s])[0];
 
 /* ---------- lamps ---------- */
@@ -118,7 +120,7 @@ const verses = c => c[lang()].v;
 function choose(B, c, i, game) { const v = verses(c); return v.length > 1 && el('div', { className: 'row' }, el('span', { textContent: t().pickV }), ...v.map((x, k) => { const b = el('button', { type: 'button', textContent: x[0], onclick: () => game(B, c, k) }); b.setAttribute('aria-pressed', k === i); b.setAttribute('aria-label', `${t().verse} ${x[0]}`); return b; })); }
 function build(B, c, i) {
   const [n, text] = verses(c)[i], parts = cut(text), got = [], q = quietOf(B, c); let miss = 0, left = shuffle(parts.map((p, k) => k)); if (parts.length > 2 && left.every((x, k) => x === k)) left = left.reverse();
-  still(q); title(t().build, `${name(B, c)}:${n}`);
+  still(q); title(t().build, ref(B, c, n));
   const say = note(t().buildP), slot = el('p', { className: 'big slot', lang: lang() }), chips = el('div', { className: 'chips' }), undo = btn(t().undo, () => { left.push(got.pop()); miss = 0; draw(); });
   const draw = () => {
     slot.textContent = got.map(k => parts[k]).join(' ') || ' '; undo.hidden = !got.length; undo.style.display = got.length ? '' : 'none';
@@ -130,7 +132,7 @@ function build(B, c, i) {
     if (k !== want) left[left.indexOf(want)] = k; // the same word stands twice in the verse
     left.splice(left.indexOf(k), 1); got.push(want); miss = 0; say.textContent = t().buildP; draw(); fx(left.length ? 'tap' : 'right', q);
     if (left.length) (chips.children[0]).focus({ preventScroll: true });
-    else { const go = btn(t().toFade, () => fade(B, c, i), true); screen(el('p', { className: 'big soft', textContent: text }), el('p', { className: 'ref', textContent: `${name(B, c)}:${n}, ${t().ver}` }), note(t().built), choose(B, c, i, build), acts(go, btn(t().again, () => build(B, c, i)), btn(t().done, () => box.close()))); go.focus({ preventScroll: true }); }
+    else { const go = btn(t().toFade, () => fade(B, c, i), true); screen(el('p', { className: 'big soft', textContent: text }), el('p', { className: 'ref', textContent: `${ref(B, c, n)}, ${t().ver}` }), note(t().built), choose(B, c, i, build), acts(go, btn(t().again, () => build(B, c, i)), btn(t().done, () => box.close()))); go.focus({ preventScroll: true }); }
   };
   draw(); screen(choose(B, c, i, build), say, slot, chips, acts(undo));
 }
@@ -138,7 +140,7 @@ function build(B, c, i) {
 /* ---------- fading verse ---------- */
 function fade(B, c, i) {
   const [n, text] = verses(c)[i], w = text.split(/(\s+)/), at = shuffle(w.map((x, k) => k).filter(k => /[\p{L}\p{N}]/u.test(w[k]))); let step = 0, all = false;
-  still(quietOf(B, c)); title(t().fade, `${name(B, c)}:${n}`);
+  still(quietOf(B, c)); title(t().fade, ref(B, c, n));
   const say = note(''), p = el('p', { className: 'big', lang: lang() }), row = el('div', { className: 'acts' });
   const draw = () => {
     const gone = new Set(all ? [] : at.slice(0, Math.round(at.length * step / 4)));
@@ -147,7 +149,7 @@ function fade(B, c, i) {
     const go = all ? btn(t().again, () => { all = false; step = 0; draw(); }, true) : step < 4 ? btn(step < 3 ? t().hide : t().hideAll, () => { step++; fx('page', quietOf(B, c)); draw(); }, true) : btn(t().show, () => { all = true; fx('right', quietOf(B, c)); draw(); }, true);
     row.replaceChildren(go, ...(all ? [btn(t().build, () => build(B, c, i)), btn(t().done, () => box.close())] : [])); if (body.contains(row)) go.focus({ preventScroll: true });
   };
-  draw(); screen(choose(B, c, i, fade), say, p, el('p', { className: 'ref', textContent: `${name(B, c)}:${n}, ${t().ver}` }), row);
+  draw(); screen(choose(B, c, i, fade), say, p, el('p', { className: 'ref', textContent: `${ref(B, c, n)}, ${t().ver}` }), row);
 }
 
 /* ---------- what came first? ---------- */
@@ -175,12 +177,12 @@ function which(B) {
   const pool = soft(B).filter(c => c.en.v.length), L = lang(), set = shuffle(pool).slice(0, 5); let r = 0;
   const round = () => {
     const c = set[r], long = c[L].v.filter(v => v[1].split(/\s+/).length > 7), v = shuffle(long.length ? long : c[L].v)[0];
-    const near = shuffle(pool.filter(x => x !== c)).slice(0, 2), say = note(t().whichP), list = el('ul', { className: 'cards' }), row = acts(); let open_ = true;
+    const near = shuffle(pool.filter(x => x !== c && !x[L].v.some(w => w[1] === v[1]))).slice(0, 2), say = note(t().whichP), list = el('ul', { className: 'cards' }), row = acts(); let open_ = true;
     still(quietOf(B, c)); title(t().which, `${B[L === 'uk' ? 'titleUk' : 'titleEn']}, ${t().of(r + 1, set.length)}`);
     const help = btn(t().help, () => { say.textContent = c[L].story; });
     for (const x of [c, ...near].sort((a, b) => a.c - b.c)) { const b = el('button', { type: 'button', onclick: () => {
       if (!open_) return; if (x !== c) { fx('wrong', quietOf(B, c)); b.classList.add('no'); say.textContent = `${t().no} ${first(x[L].story)}`; return; }
-      open_ = false; fx('right', quietOf(B, c)); b.classList.add('gold'); say.textContent = `${t().yes} ${name(B, c)}:${v[0]}.`; const go = btn(t().nxt, () => (++r < set.length ? round() : end()), true); row.replaceChildren(go); go.focus({ preventScroll: true });
+      open_ = false; fx('right', quietOf(B, c)); b.classList.add('gold'); say.textContent = `${t().yes} ${ref(B, c, v[0])}.`; const go = btn(t().nxt, () => (++r < set.length ? round() : end()), true); row.replaceChildren(go); go.focus({ preventScroll: true });
     } }, el('b', { textContent: x[L].title }), el('span', { textContent: name(B, x) })); list.append(el('li', {}, b)); }
     row.append(help); screen(el('p', { className: 'big soft', textContent: v[1] }), say, list, row);
   };

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="uk"><head><meta charset="utf-8"><title>Світло на дорозі</title>
-<meta name="claude:search" content="A winding night road with 66 lamps, one for each book of the Bible, in Ukrainian and English. The reader lights a lamp for each chapter read and opens short games on each book: put the story in order, which chapter is it, build the verse and a fading verse. No points and no streaks.">
+<meta name="claude:search" content="A winding night road with 66 lamps, one for each book of the Bible, in Ukrainian and English. The reader lights a lamp for each chapter read and opens short games on most books: put the story in order, and which chapter is it. The verse games are on the page of each chapter. No points and no streaks.">
 <meta name="description" content="Дорога з 66 лампами, по одній на кожну книгу Біблії, і короткі ігри до розділів. · A road with 66 lamps, one for each book of the Bible, and short games on the chapters.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://eku279.github.io/games/road/">
-<meta property="og:type" content="website"><meta property="og:url" content="https://eku279.github.io/games/road/"><meta property="og:title" content="Світло на дорозі"><meta property="og:description" content="Прочитай розділ Біблії й засвіти лампу. І чотири короткі гри до кожної книги."><meta property="og:image" content="https://eku279.github.io/games/road/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:url" content="https://eku279.github.io/games/road/"><meta property="og:title" content="Світло на дорозі"><meta property="og:description" content="Прочитай розділ Біблії й засвіти лампу. І короткі ігри майже до кожної книги."><meta property="og:image" content="https://eku279.github.io/games/road/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b2a1b'/%3E%3Cpath d='M11 10h10v14H11z' fill='%23f4c443'/%3E%3Cpath d='M9 9l4-4h6l4 4zM8 24h16v3H8z' fill='%23eef5e9'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/fonts/geologica.css">
 <style>
@@ -41,7 +41,7 @@ footer{background:var(--pale);margin-top:44px;padding-block:28px 40px}footer .in
 </style></head><body>
 <header class="sky"><div class="in">
 <div class="bar"><a href="/chapters/" id="back">Біблія, розділ за розділом</a><div class="lang" role="group" aria-label="Мова / Language"><button id="l-uk" lang="uk" aria-pressed="true">Українська</button><button id="l-en" lang="en" aria-pressed="false">English</button></div></div>
-<div class="head"><h1 id="h1">Світло на дорозі</h1><p id="lead">Прочитай розділ Біблії й засвіти лампу. Можна читати в будь-якому порядку й робити перерви: лампи не гаснуть.</p><blockquote id="ps">Для моєї ноги Твоє слово світильник, то світло для стежки моєї.<cite>Псалми 119:105, переклад Огієнка</cite></blockquote></div></div>
+<div class="head"><h1 id="h1">Світло на дорозі</h1><p id="lead">Прочитай розділ Біблії й засвіти лампу. Можна читати в будь-якому порядку й робити перерви: лампи не гаснуть.</p><blockquote id="ps">Для моєї ноги Твоє слово світильник, то світло для стежки моєї.<cite>Псалом 118:105, переклад Огієнка</cite></blockquote></div></div>
 <svg id="hill" viewBox="0 0 900 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg></header>
 <main class="in"><div class="now"><p id="count" role="status"></p><button class="mode" id="mode" type="button" aria-pressed="false"></button></div><div id="map"></div></main>
 <footer><div class="in"><div id="foot" style="display:grid;gap:12px"></div><button class="link" id="wipe" type="button"></button><div id="sure" hidden><span></span><button class="mode" type="button"></button><button class="mode" type="button"></button></div></div></footer>
@@ -51,7 +51,7 @@ footer{background:var(--pale);margin-top:44px;padding-block:28px 40px}footer .in
 {
 const $ = i => document.getElementById(i), { lamps, offers, open, flame, words, ROOT } = ChapterGames;
 const S = {
-  uk: { back: 'Біблія, розділ за розділом', h: 'Світло на дорозі', lead: 'Прочитай розділ Біблії й засвіти лампу. Можна читати в будь-якому порядку й робити перерви: лампи не гаснуть.', ps: ['Для моєї ноги Твоє слово світильник, то світло для стежки моєї.', 'Псалми 119:105, переклад Огієнка'],
+  uk: { back: 'Біблія, розділ за розділом', h: 'Світло на дорозі', lead: 'Прочитай розділ Біблії й засвіти лампу. Можна читати в будь-якому порядку й робити перерви: лампи не гаснуть.', ps: ['Для моєї ноги Твоє слово світильник, то світло для стежки моєї.', 'Псалом 118:105, переклад Огієнка'],
     parts: ['Закон', 'Історія Ізраїля', 'Пісні та мудрість', 'Пророки', 'Євангелія та Дії', 'Листи та Об’явлення'], none: 'Жодна лампа ще не світиться. Прочитай один розділ, і засвітиться перша.', count: (n, b) => `Прочитано розділів: ${n}. Книг, у яких є світло: ${b} із 66.`,
     mode: 'Позначати прочитане', modeP: 'Торкнися розділу, щоб засвітити його або погасити.', readP: 'Торкнися розділу, щоб його прочитати.', games: 'Ігри до цієї книги', verse: 'Ігри з окремими віршами є на сторінці кожного розділу.', close: 'Закрити', soon: 'Розділ із пунктирною рамкою ще не готовий.', of: (a, b) => `прочитано ${a} з ${b}`, wipe: 'Погасити всі лампи', sure: 'Погасити всі? Скасувати це не можна.', y: 'Так, погасити', n: 'Ні', fail: 'Не вдалося завантажити список. Онови сторінку.',
     foot: ['Лампи зберігаються тільки в цьому браузері й нікому не надсилаються.', 'Лампа лише нагадує, які розділи вже прочитано. Бог приймає людину лише через віру в Христа, а не за кількість прочитаних розділів.', 'Сторінку й ігри створено за допомогою ШІ (Claude).'] },
