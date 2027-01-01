@@ -65,6 +65,8 @@ section{padding-block:clamp(28px,6vw,52px)}
 .pray article{display:grid;gap:4px;padding-block:6px}#others{scroll-margin-top:20px}.pray h3{color:var(--gold)}.pray .ref{color:#fff}
 .end .in{display:grid;gap:26px}.end .nx{display:grid;gap:8px}.end summary{cursor:pointer;min-height:44px;padding-block:9px}.nav{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}.nav a:not(.btn){display:inline-flex;align-items:center;min-height:44px}.all{display:flex;flex-wrap:wrap;gap:4px 16px}.all a{min-height:44px;display:inline-flex;align-items:center}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 24px;border-radius:999px;background:var(--gold);color:#13281b;font-weight:600;text-decoration:none;justify-self:start}
+/* near the end only "write to Edison" is solid; the others are outlined */
+.end .btn.line,.end .share .btn{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px currentColor}
 footer{background:var(--pale);padding-block:28px 40px}footer .in{display:grid;gap:12px;font-size:15px}footer small{font-size:15px}
 </style>
 <main id="app"></main>
@@ -505,7 +507,7 @@ const keep=h=>h.replace(/ (?=\d+:\d)/g,'&nbsp;').replace(/\d+:\d+(?:[–-]\d+(?:
 let L='ua';try{const s=localStorage.getItem('site-lang');L=(s?s!='uk':localStorage.getItem('today-lang')=='en')?'en':'ua'}catch{}
 const last=DAYS[DAYS.length-1],hash=()=>location.hash.match(/^#(?:day-(\d+)|pray)(-pray)?$/)||[];
 const pick=()=>DAYS.find(d=>d.n==hash()[1])||last;
-const draw=()=>{const D=pick(),d=D[L],t=T[L],i=DAYS.indexOf(D),a=DAYS[i-1],b=DAYS[i+1],many=DAYS.length>1,out=(u,x)=>`<a class="btn" href="${u}" target="_blank" rel="noopener">${x}</a>`,cur=x=>x==D?' aria-current="page"':'';
+const draw=()=>{const D=pick(),d=D[L],t=T[L],i=DAYS.indexOf(D),a=DAYS[i-1],b=DAYS[i+1],many=DAYS.length>1,out=(u,x,c="")=>`<a class="btn${c}" href="${u}" target="_blank" rel="noopener">${x}</a>`,cur=x=>x==D?' aria-current="page"':'';
 document.documentElement.lang=L=='ua'?'uk':'en';document.title=t.name;$('name').textContent=t.name;
 for(const k of['ua','en'])$('l-'+k).setAttribute('aria-pressed',k==L);
 $('day').textContent=`${t.day} ${D.n} · ${d.ref}`;$('title').textContent=d.title;$('intro').textContent=d.intro;
@@ -518,7 +520,7 @@ ${d.note?`<section class="note"><div class="in"><h2>${t.from}</h2><p>${d.note}</
 <section class="pray"><div class="in"><h2>${t.pray}</h2><p class="big">${d.prayer}</p><hr><h2 id="others">${t.tog}</h2>${d.others.map(o=>`<article><h3>${o[0]}</h3><p>${o[1]}</p><p class="ref">${o[2]}</p></article>`).join('')}</div></section>
 <section class="choose"><div class="in"><div data-pick></div></div></section>
 <section class="end"><div class="in"><div class="nx" id="vid" hidden></div><div class="nx"><h3>${t.next}: ${d.next[0]}</h3><p>${d.next[1]}</p>${many?`<div class="nav">${b?`<a class="btn" href="#day-${b.n}">${t.nextb}</a>`:''}${a?`<a href="#day-${a.n}">${t.prev}</a>`:''}</div><details><summary>${t.all}</summary><div class="all">${DAYS.map(x=>`<a href="#day-${x.n}"${cur(x)}>${x.n}. ${x[L].ref}</a>`).join('')}</div></details>`:''}</div>
-<div data-share="#day-${D.n}"></div><div class="nx"><h3>${t.grow}</h3><p>${t.growp}</p>${out(GROW,t.growb)}</div><div class="nx"><h3>${t.req}</h3><p>${t.reqp}</p>${out(IG,t.reqb)}</div></div></section>`);
+<div data-share="#day-${D.n}"></div><div class="nx"><h3>${t.grow}</h3><p>${t.growp}</p>${out(GROW,t.growb," line")}</div><div class="nx"><h3>${t.req}</h3><p>${t.reqp}</p>${out(IG,t.reqb)}</div></div></section>`);
 vids(d.ref,t);window.sitePick?.();
 $('foot').innerHTML=t.foot.map(x=>`<p>${x}</p>`).join('')};
 // Finds the day's videos by its reference, so a new day needs nothing extra. videos.json is written by tools/connect.py.
