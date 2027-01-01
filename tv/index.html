@@ -193,7 +193,7 @@ const PAIRS = [   // [picture, English, Ukrainian, Chinese] on the left and on t
 const LINEUPS = [   // picture, what to line up by, and the two ends of the line
   ['🎂', ['Your birthday', 'День народження', '生日'], ['January → December', 'січень → грудень', '一月 → 十二月']],
   ['⏰', ['When you got up today', 'Коли ви сьогодні встали', '今天几点起床'], ['early → late', 'рано → пізно', '早 → 晚']],
-  ['🚶', ['How long it took to get here', 'Скільки часу ви сюди добиралися', '今天来这里花了多长时间'], ['short → long', 'швидко → довго', '短 → 长']],
+  ['🚶', ['How long it took to get here', 'Скільки часу ви сюди добиралися', '今天来这里花了多长时间'], ['short → long', 'недовго → довго', '短 → 长']],
   ['👟', ['Your shoe size', 'Розмір взуття', '鞋码'], ['small → big', 'малий → великий', '小 → 大']],
 ];
 const TALKS = [   // for groups of four with a cup of tea. No questions about loss, war or money
@@ -540,7 +540,9 @@ const draw = () => {
 $('board').onclick = e => { const b = e.target.closest('[data-g]'); if (b) { sound('card'); location.hash = b.dataset.g; } };
 $('reset').onclick = () => { score = [0, 0]; store('tv-score', score); draw(); };
 document.querySelector('.lang').onclick = e => { const b = e.target.closest('button'); if (!b) return; lang = b.lang; try { localStorage.setItem('site-lang', lang); } catch {} draw(); };
-addEventListener('keydown', e => { if (!open || e.repeat || e.target.closest?.('button') && e.key !== ' ' || ![' ', 'ArrowRight', 'Enter', 'PageDown'].includes(e.key)) return; const b = document.querySelector('.acts .big') || document.querySelector('.acts button'); if (b) { e.preventDefault(); b.click(); } });
+/* Space is the big button, also after a click on another one; whoever walks through the buttons with Tab presses the one they are on. */
+let tabbing = false; addEventListener('pointerdown', () => { tabbing = false; }, true); addEventListener('keydown', e => { if (e.key === 'Tab') tabbing = true; }, true);
+addEventListener('keydown', e => { if (!open || e.repeat || e.target.closest?.('button,a') && (e.key !== ' ' || tabbing) || ![' ', 'ArrowRight', 'Enter', 'PageDown'].includes(e.key)) return; const b = document.querySelector('.acts .big') || document.querySelector('.acts button'); if (b) { e.preventDefault(); b.click(); } });
 addEventListener('hashchange', () => { scrollTo(0, 0); route(); });
 $('vol').querySelectorAll('button').forEach((b, i) => { b.onclick = () => louder(i); });
 document.querySelectorAll('.sfx').forEach(b => { b.onclick = () => hear(b.dataset.k, !heard[b.dataset.k]); });

@@ -16,7 +16,7 @@ h2{margin:0;font:700 10mm/1 Unbounded,sans-serif;letter-spacing:-.04em}h2 span{c
 @media print{body{background:none}header{display:none}.view{padding:0;overflow:visible}.sheet{margin:0;break-after:page}.sheet:last-child{break-after:auto}}
 </style></head><body>
 <header><a href="/tv/" id="back"></a><p id="say"></p><button type="button" onclick="print()" id="go"></button></header>
-<main class="view" id="view"></main>
+<main class="view" id="view" tabindex="0" aria-label="People Bingo"></main>
 <script>
 /* Four people bingo cards, two on a sheet, in English, Ukrainian and Chinese. To change a square, change its line in S. */
 const S=[['speaks three languages','розмовляє трьома мовами','会说三种语言'],['plays an instrument','грає на музичному інструменті','会演奏一种乐器'],['has been to five countries','побувала в п’яти країнах','去过五个国家'],['was born in winter','народилася взимку','冬天出生'],['has a pet','має домашнього улюбленця','养宠物'],['can cook borshch','вміє варити борщ','会做乌克兰红菜汤'],['likes spicy food','любить гостру їжу','爱吃辣'],['came to Odesa this year','приїхала до Одеси цього року','今年来到敖德萨'],['has never played UNO','ніколи не грала в UNO','从来没玩过 UNO']];
