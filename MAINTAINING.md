@@ -245,6 +245,10 @@ Each part of the home page starts with a few picture cards: windows (`.wins`) fo
 
 The moving picture at the top of README.md is `.github/preview.gif`, a recording of the home page, Psalm 1 and Two by Two.
 
+## The Odesa shore at the bottom of the home page
+
+`home/shore.svg` is one ink drawing in the page's own dark blue and green (stairs, opera house, lighthouse, boats), written by `tools/shore.py`: change the script and run `python3 tools/shore.py`, don't edit the SVG. It is simplified, not a map. It loads only near the end of the page, has an empty `alt` and carries no words. Keep the help numbers above it, on plain white. On a phone only the middle shows (stairs and lighthouse).
+
 ## "What do you need today?"
 
 The home page starts with six buttons (`#need` in `index.html`). Each opens a short list of links, written as something a person would say. A new page that answers a need gets a line there as well as its door. The doors stand in groups that open with a tap (`.grp`). Keep each list at six lines or fewer. What people tap is never stored or sent.

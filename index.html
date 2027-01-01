@@ -76,6 +76,8 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 .wins b,.screens b{display:block;margin-top:9px;font-size:20px;line-height:1.25;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-wrap:balance}.wins a:hover b,.screens a:hover b{text-decoration-thickness:3px}
 .wins+.grp{margin-top:26px}.all{display:inline-flex;align-items:center;min-height:48px;margin-top:12px;font-weight:600}
 @media(min-width:760px){.wins{grid-template-columns:repeat(4,1fr);gap:22px}.screens{grid-template-columns:repeat(3,1fr);gap:24px 22px}}
+/* The page ends at the sea: one ink drawing of the Odesa shore (home/shore.svg), below the help numbers. */
+footer{padding-bottom:0}.shore{display:block;width:100%;height:clamp(230px,27.5vw,560px);object-fit:cover;object-position:46% 100%;margin-top:clamp(20px,4vw,40px)}
 </style></head><body>
 <header><div class="in bar"><span><span lang="uk">Едісон Ву, Одеса</span><span lang="en">Edison Wu, Odesa</span></span><div class="lang" role="group" aria-label="Мова / Language"><button type="button" data-s="uk" lang="uk" class="keep" aria-pressed="true">Українська</button><button type="button" data-s="en" lang="en" class="keep" aria-pressed="false">English</button></div></div>
 <div class="in head"><h1><span lang="uk">Двері відчинено</span><span lang="en">The door is open</span></h1><p><span lang="uk">Тут зібрано безкоштовні матеріали про Біблію, віру та допомогу у важкий час. Відчини будь-які двері.</span><span lang="en">Free pages about the Bible, faith and help for hard times. Open any door.</span></p>
@@ -171,7 +173,7 @@ details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;f
 <p>It is for personal use only. It is not offered to the public, and nobody else can sign up for it. <a href="privacy.html">Privacy policy</a>. Contact: through the <a href="https://www.youtube.com/@reformedexplainer">Reformed Explainer</a> channel on YouTube.</p></div>
 <div class="more" lang="uk"><p>Те саме українською: Channel Manager — це приватний інструмент, яким власник сайту керує власними YouTube-каналами. Він працює на його комп’ютері й з’єднується з YouTube через офіційний YouTube API.</p>
 <ul><li>Завантажує й планує його власні відео</li><li>Змінює назви, описи, обкладинки, субтитри й плейлисти його власних відео</li><li>Читає коментарі під його відео й відповідає на них</li><li>Читає кількість переглядів та іншу статистику його каналів</li></ul>
-<p>Лише для особистого користування. Інструмент не пропонують іншим, і зареєструватися в ньому не можна. <a href="privacy.uk.html">Політика приватності</a>. Зв’язок: через канал <a href="https://www.youtube.com/@reformedexplainer">Reformed Explainer</a> на YouTube.</p></div></details></div></div></footer>
+<p>Лише для особистого користування. Інструмент не пропонують іншим, і зареєструватися в ньому не можна. <a href="privacy.uk.html">Політика приватності</a>. Зв’язок: через канал <a href="https://www.youtube.com/@reformedexplainer">Reformed Explainer</a> на YouTube.</p></div></details></div></div><img class="shore" src="home/shore.svg" width="1600" height="440" alt="" loading="lazy"></footer>
 <script>
 {const R=document.documentElement,T={uk:document.title,en:'Edison Wu, Odesa: free pages about the Bible and faith'},B=document.querySelectorAll('[data-s]');
 const set=l=>{R.lang=R.dataset.l=l;document.title=T[l];B.forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==l));try{localStorage.setItem('home-lang',l)}catch{}};
