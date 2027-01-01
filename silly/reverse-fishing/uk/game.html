@@ -240,7 +240,7 @@ const snap=pose=>{const c=cur();SFX.shut();S.fed=S.catches.reduce((a,x)=>a+BAITS
  const len=Math.round(pose==='flat'?rnd(168,174):pose==='stretch'?rnd(180,189):rnd(84,118)),kg=+(70+S.fed+rnd(-.2,.2)).toFixed(1),under=len<c.F.lim;
  const line=pose==='flat'?pick('say'+c.F.id,c.F.say):pose==='stretch'?c.F.big:c.F.small,e={f:c.f,b:c.b,pose,len,kg,under,line};
  S.catches.push(e);saved.book.push(e);store();setMode('photo');
- show(`<div class="card">${photo(c.f,c.b,pose)}<div class="nums"><div><span class="big">${len} см</span>${under?'Менше за норму':pose==='stretch'?'Заявлено':'Відповідає нормі'}</div><div><span class="big">${kg.toFixed(1)} кг</span>${c.B.inc}</div><div><span class="big">№ ${saved.book.length}</span>У книзі рекордів</div></div><p class="quote"><b>${c.F.short}:</b> ${line}</p><button class="go" id="back">Назад на пірс</button></div>`);
+ show(`<div class="card">${photo(c.f,c.b,pose)}<div class="nums"><div><span class="big">${len} см</span>${under?'Менше за норму':pose==='stretch'?'Заявлено':'Відповідає нормі'}</div><div><span class="big">${kg.toFixed(1).replace('.',',')} кг</span>${c.B.inc}</div><div><span class="big">№ ${saved.book.length}</span>У книзі рекордів</div></div><p class="quote"><b>${c.F.short}:</b> ${line}</p><button class="go" id="back">Назад на пірс</button></div>`);
  $('back').onclick=()=>{$('veil').hidden=true;setMode('return');SFX.plop();ui({who:c.F.short,say:pick('free'+c.F.id,c.F.free),act:'',alt:'',m:null,cap:null})}};
 const next=()=>{S.i++;approach()};
 const endPic=k=>{const L=S.catches,last=L[L.length-1];if(last)return photo(last.f,last.b,last.pose);
@@ -248,12 +248,12 @@ const endPic=k=>{const L=S.catches,last=L[L.length-1];if(last)return photo(last.
 const LEAF=`<div class="leaf"><h3>Отже, ви менші за норму</h3><p>Короткий порадник для повернених осіб</p><ul><li>Це не вирок. Це рулетка.</li><li>Більшість людей досягає повної довжини, коли встає.</li><li>Вас можуть упіймати знову. Будь ласка, вдайте здивування, для них це багато важить.</li><li>Не чекайте біля поручня. Ми про вас не забудемо. Ми просто будемо зайняті.</li><li>Бережіть листівку від води. Нам не вдалося.</li></ul></div>`;
 const finish=()=>{const k=endFor(),E=ENDS[k],n=S.catches.length,first=!saved.ends.includes(k);if(first)saved.ends.push(k);store();setMode('end');S.end=k;SFX.end();$('count').textContent='';
  const best=n?Math.max(...S.catches.map(c=>c.len))+' см':'Немає';ui({say:'Кінець пірса.',act:'',alt:'',m:null,cap:null});
- show(`<div class="card"><h2>${E.t}</h2>${k==='leaflet'?LEAF:endPic(k)}<p>${E.x}</p><div class="nums"><div><span class="big">${n}</span>Разів витягли</div><div><span class="big">${S.escapes}</span>Разів зірвалися</div><div><span class="big">${best}</span>Найбільша довжина</div></div><p>${first?'Новий фінал. ':''}Фіналів знайдено: ${saved.ends.length} з 7.</p><div class="row"><button class="go" id="again">Пройтися ще раз</button><button id="eb">Книга рекордів</button></div></div>`);
+ show(`<div class="card"><h2>${E.t}</h2>${k==='leaflet'?LEAF:endPic(k)}<p>${E.x}</p><div class="nums"><div><span class="big">${n}</span>Усього витягли</div><div><span class="big">${S.escapes}</span>Усього зірвалося</div><div><span class="big">${best}</span>Найбільша довжина</div></div><p>${first?'Новий фінал. ':''}Фіналів знайдено: ${saved.ends.length} з 7.</p><div class="row"><button class="go" id="again">Пройтися ще раз</button><button id="eb">Книга рекордів</button></div></div>`);
  $('again').onclick=begin;$('eb').onclick=()=>openBook()};
 let under=null;
 const openBook=()=>{if($('book'))return;under=$('veil').hidden?null:[...$('veil').childNodes];S.pause=true;S.hold=false;
  const L=[...saved.book].reverse();
- const d=document.createElement('div');d.innerHTML=`<div class="card" id="book"><h2>Книга рекордів Підпірсового товариства рибалок</h2>${L.length?`<p>${saved.book.length} ${plural_(saved.book.length,'улов|улови|уловів')}. Усіх відпущено.</p><div id="list">${L.map(c=>`<article>${photo(c.f,c.b,c.pose)}<div><b>${FISH[c.f].n}</b>${c.len} см, ${(+c.kg).toFixed(1)} кг<br>Наживка: ${BAITS[c.b].n.toLowerCase()}${c.under?'<br>Менше за норму':''}</div></article>`).join('')}</div>`:'<p>Уловів ще немає. Першу сторінку охайно розлінували олівцем, і всі тепер на неї дивляться.</p>'}<b>Знайдені фінали</b><p class="found">${Object.keys(ENDS).map(k=>saved.ends.includes(k)?`<span>${ENDS[k].t}</span>`:'<s>Ще не знайдено</s>').join('')}</p><button class="go" id="close">Закрити книгу</button></div>`;
+ const d=document.createElement('div');d.innerHTML=`<div class="card" id="book"><h2>Книга рекордів Підпірсового товариства рибалок</h2>${L.length?`<p>${saved.book.length} ${plural_(saved.book.length,'улов|улови|уловів')}. Усіх відпущено.</p><div id="list">${L.map(c=>`<article>${photo(c.f,c.b,c.pose)}<div><b>${FISH[c.f].n}</b>${c.len} см, ${(+c.kg).toFixed(1).replace('.',',')} кг<br>Наживка: ${BAITS[c.b].n.toLowerCase()}${c.under?'<br>Менше за норму':''}</div></article>`).join('')}</div>`:'<p>Уловів ще немає. Першу сторінку охайно розлінували олівцем, і всі тепер на неї дивляться.</p>'}<b>Знайдені фінали</b><p class="found">${Object.keys(ENDS).map(k=>saved.ends.includes(k)?`<span>${ENDS[k].t}</span>`:'<s>Ще не знайдено</s>').join('')}</p><button class="go" id="close">Закрити книгу</button></div>`;
  $('veil').replaceChildren(d.firstChild);$('veil').hidden=false;$('veil').scrollTop=0;$('close').focus({preventScroll:true});
  $('close').onclick=()=>{S.pause=false;if(under){$('veil').replaceChildren(...under)}else{$('veil').replaceChildren();$('veil').hidden=true}}};
 
@@ -268,7 +268,7 @@ $('alt').onclick=()=>{if(S.pause)return;wake();if(S.mode==='tempt')giveIn();else
 addEventListener('keydown',e=>{if(e.key==='Escape'&&$('close'))return $('close').click();if((e.key===' '||e.key==='Enter')&&(S.mode==='tempt'||S.mode==='reel')&&!S.pause){const a=document.activeElement;if(a&&a.tagName==='BUTTON'&&a!==act)return;e.preventDefault();if(!e.repeat)press()}});
 addEventListener('keyup',e=>{if(e.key===' '||e.key==='Enter')S.hold=false});
 $('bookBtn').onclick=openBook;
-$('mute').onclick=()=>{wake();muted=!muted;$('mute').textContent=muted?'Вимкнути звук':'Звук увімкнено';$('mute').setAttribute('aria-pressed',muted)};
+$('mute').onclick=()=>{wake();muted=!muted;$('mute').textContent=muted?'Звук вимкнено':'Звук увімкнено';$('mute').setAttribute('aria-pressed',muted)};
 
 /* ---------- loop ---------- */
 let speed=1,last=0,clock=0;

@@ -16,13 +16,13 @@ button:disabled{opacity:.5;cursor:default}
 h1,h2,p,ul,ol{margin:0}
 #app{height:100%;display:grid;grid-template-rows:auto minmax(200px,1fr) auto}
 header{background:var(--deep);color:#fff;display:flex;align-items:center;gap:12px;padding:6px 12px}
-header b{font-size:17px;line-height:1.1}
+header b{font-size:15px;line-height:1.1}
 header span{font-size:14px;display:block;font-weight:500;opacity:.9}
 #meter{flex:1;font-size:14px}
 #bar{height:12px;border-radius:6px;background:#0d1a3f;border:1px solid #8ea4de;overflow:hidden;margin-top:3px}
 #bar i{display:block;height:100%;width:0;background:#f6dc92;transition:width .3s}
 #bar.hot i{background:#ff7a6b}
-#snd{background:transparent;color:#fff;border-color:#8ea4de;font-size:14px;width:92px;flex:none}
+#snd{background:transparent;color:#fff;border-color:#8ea4de;font-size:14px;width:64px;padding:4px;flex:none}
 #stage{position:relative;overflow:hidden;background:repeating-linear-gradient(90deg,#2e4f9f 0 26px,#27448c 26px 30px,#3a5db3 30px 34px,#27448c 34px 38px);user-select:none;-webkit-user-select:none}
 #sign{position:absolute;left:0;right:0;top:0;height:100%;background:radial-gradient(ellipse at 40% 20%,#ffffff2e,#0000 60%)}
 #table{position:absolute;left:0;right:0;bottom:0;height:45%;background:linear-gradient(#a9683c,#8a4f2b 70%,#5f3219 70%,#4c2712);border-top:4px solid #c98a58}
@@ -51,7 +51,7 @@ header span{font-size:14px;display:block;font-weight:500;opacity:.9}
 #find{background:#fffaf0;border:1px solid var(--mline);padding:9px 11px 6px;margin:8px 0;min-height:88px}
 #find b{font-weight:700}
 .tools{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
-.tools button{padding:5px 2px 4px;font-size:15px;display:grid;justify-items:center;gap:1px;line-height:1.1;position:relative}
+.tools button{padding:5px 0 4px;font-size:13px;display:grid;justify-items:center;gap:1px;line-height:1.1;position:relative}
 .tools svg{width:28px;height:26px}
 .tools button[aria-pressed=true]{background:var(--blue);color:#fff}
 .tools .dn::after{content:"";position:absolute;right:4px;top:4px;width:10px;height:10px;border-radius:50%;background:var(--red)}
@@ -96,7 +96,7 @@ header{grid-column:1/-1;padding:8px 20px}header b{font-size:22px}
 <div id="app">
 <header><div><b>Інспектор подушок</b><span id="cnt">Бюро у справах подушок</span></div>
 <div id="meter"><span id="ml">Сонливість: немає</span><div id="bar" role="meter" aria-label="Сонливість" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div></div>
-<button id="snd" aria-pressed="false">Звук вимкнено</button></header>
+<button id="snd" aria-pressed="false">Звук: ні</button></header>
 <main id="stage"><div id="sign"></div><div id="owner"></div><div id="table"></div><div id="shadow"></div>
 <canvas id="gl" tabindex="0" role="application" aria-label="Подушка. Щоб перевірити, тримайте пальцем, мишею або пробілом. Щоб збити, тягніть або натискайте стрілки."></canvas>
 <div id="fx"></div>
@@ -219,7 +219,7 @@ const P=[
  x:'Холодний бік витратив у липні гість, який перевертав її кожні чотири хвилини.',
  A:'Гаразд. Спатиму на стіні.',W:'Я сам її попереджав. Вона тільки потеплішала.',R:'Якщо знайдете холодний бік, скажіть, що мені шкода.'}
 ];
-const TOOLS=['Натиск','Збити','Кинути','Слухати','Прилягти'],
+const TOOLS=['Натиск','Збити','Кинути','Слухати','Лягти'],
 HOW=['Притисніть подушку й відпустіть.','Швидко потріть подушку з боку в бік.','Потягніть подушку вгору й відпустіть. Можна й просто торкнутися.','Прикладіть вухо до подушки й не рухайтеся.','Покладіть голову на подушку на дві секунди. Не на три.'],
 COST=[5,4,3,6,8],
 MUR=[['Обережно з кутом. Він сором’язливий.','Зазвичай незнайомим вона не дозволяє.','А рукавичка обов’язкова?','У неї мама була диванна.'],['Вона щойно від перукаря.','Це офіційний ритм?','Я роблю це вдома. Коли сам на сам.','Лагідніше. У неї паморочиться.'],['Ой.','Упала гарним боком.','А бланка на таке немає?','Я на це не дивлюся.'],['Що вона каже? Ні. Не кажіть мені.','Я теж ніколи не знаю, що їй сказати.','Зазвичай вона балакучіша.','Я чую власне серце. Це має значення?'],['Який у вас мирний вигляд. Це дозволено?','За такого світла дві секунди — це довго.','Ви повільно кліпнули, інспекторе.','Пригасити лампу?']],
@@ -244,7 +244,7 @@ const save=()=>{try{localStorage.setItem('pillow-inspector',JSON.stringify(mem))
 /* ---------- Sound ---------- */
 let ac=null,on=false,nb=null;
 $('snd').onclick=()=>{on=!on;if(on){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){on=false}}
- $('snd').textContent=on?'Звук увімкнено':'Звук вимкнено';$('snd').setAttribute('aria-pressed',on);if(on)puff(.5)};
+ $('snd').textContent=on?'Звук: так':'Звук: ні';$('snd').setAttribute('aria-pressed',on);if(on)puff(.5)};
 function noise(f,d,g,q=1,f2=f,at=0){if(!on||!ac)return;if(!nb){nb=ac.createBuffer(1,ac.sampleRate*2,ac.sampleRate);const c=nb.getChannelData(0);for(let i=0;i<c.length;i++)c[i]=Math.random()*2-1}
  const t=ac.currentTime+at,s=ac.createBufferSource(),b=ac.createBiquadFilter(),a=ac.createGain();s.buffer=nb;b.type='lowpass';b.Q.value=q;b.frequency.setValueAtTime(f,t);b.frequency.exponentialRampToValueAtTime(f2,t+d);
  a.gain.setValueAtTime(.0001,t);a.gain.linearRampToValueAtTime(g,t+Math.min(.04,d/4));a.gain.exponentialRampToValueAtTime(.0001,t+d);s.connect(b).connect(a).connect(ac.destination);s.start(t);s.stop(t+d+.05)}
@@ -380,7 +380,7 @@ function start(){const by=v=>shuf(P.filter(p=>p.v===v)).sort((a,b)=>mem.s.includ
  $('title').className='hid';$('end').className='';bring()}
 function bring(){mode='test';S.t={};hideP=false;const p=cur();shape(p);held=false;lift=1.1;vl=0;tool=0;size();face('n');say(p.c);$('cnt').textContent=`Справа ${S.i+1} з ${S.list.length}`;panel();meter()}
 function panel(msg){const p=cur(),n=Object.keys(S.t).length;
- $('panel').innerHTML=`<h2>${p.n}</h2><p class="sub">Справа ${p.no}. Власник: ${p.o}</p><div id="find" class="type" aria-live="polite">${msg||(S.t[tool]?`<b>${TOOLS[tool]}.</b> ${S.t[tool]}`:`<b>${TOOLS[tool]}.</b> ${HOW[tool]}`)}</div>
+ $('panel').innerHTML=`<h2>${p.n}</h2><p class="sub">Справа ${p.no}. ${/^(Пані|Леді)/.test(p.o)?'Власниця':'Власник'}: ${p.o}</p><div id="find" class="type" aria-live="polite">${msg||(S.t[tool]?`<b>${TOOLS[tool]}.</b> ${S.t[tool]}`:`<b>${TOOLS[tool]}.</b> ${HOW[tool]}`)}</div>
  <div class="tools">${TOOLS.map((t,i)=>`<button id="t${i}" aria-pressed="${i===tool}" class="${S.t[i]?'dn':''}" aria-label="${t}${S.t[i]?', зроблено':''}"><svg viewBox="0 0 28 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${icon[i]}"/></svg>${t}</button>`).join('')}</div>
  <div class="row"><button id="tea" ${S.tea?'':'disabled'}>Холодний чай (лишилося ${S.tea})</button><button id="rep" class="pri" ${n<2?'disabled':''}>${n<2?`Потрібно ще перевірок: ${2-n}`:'Скласти звіт'}</button></div>${board()}`;
  TOOLS.forEach((t,i)=>$('t'+i).onclick=()=>{tool=i;click();endHold(true);panel()});
@@ -441,12 +441,12 @@ function endHold(cancel){const h=hold;hold=null;press.on=false;$('clock').style.
  if(tool===2){held=false;if(cancel){return}
   if(lift<.35){hold=null;auto=.95}else vl=0;h.t=0;if(mode==='test')dropWait=true;return}
  puff(.4);if(cancel||mode!=='test')return;
- if(tool===0){if(h.t>.35){const f=pil.feel;done(0,` <b>${(f.dep*9.6).toFixed(1)} см.</b>`)}else panel('<b>Натиск.</b> Закоротко. Це було вітання.')}
+ if(tool===0){if(h.t>.35){const f=pil.feel;done(0,` <b>${(f.dep*9.6).toFixed(1).replace('.',',')} см.</b>`)}else panel('<b>Натиск.</b> Закоротко. Це було вітання.')}
  if(tool===1&&!h.done)panel('<b>Збити.</b> Недостатньо. Тріть з боку в бік, ніби справді цього хочете.');
  if(tool===3&&!h.done)panel('<b>Слухати.</b> Ви пішли посеред речення. Не рухайтеся довше.');
- if(tool===4){if(h.t<1.6)panel(`<b>Прилягти.</b> ${h.t.toFixed(1)} с. Юридично це не відпочинок. Тримайте дві.`);
-  else if(h.t<=2.5)done(4,` <b>${h.t.toFixed(1)} с, згідно з правилами.</b>`);
-  else{S.over++;done(4,` <b>${h.t.toFixed(1)} с. Це порушення номер ${S.over}. На третьому буде слухання.</b>`)}}}
+ if(tool===4){if(h.t<1.6)panel(`<b>Лягти.</b> ${h.t.toFixed(1).replace('.',',')} с. Юридично це не відпочинок. Тримайте дві.`);
+  else if(h.t<=2.5)done(4,` <b>${h.t.toFixed(1).replace('.',',')} с, згідно з правилами.</b>`);
+  else{S.over++;done(4,` <b>${h.t.toFixed(1).replace('.',',')} с. Це порушення номер ${S.over}. На третьому буде слухання.</b>`)}}}
 let auto=0,dropWait=false;
 cv.addEventListener('pointerdown',e=>{e.preventDefault();cv.focus({preventScroll:true});try{cv.setPointerCapture(e.pointerId)}catch(_){}const r=cv.getBoundingClientRect();begin(e.clientX-r.left,e.clientY-r.top)});
 cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();move(e.clientX-r.left,e.clientY-r.top)});
@@ -464,14 +464,14 @@ function tick(t){requestAnimationFrame(tick);const rt=Math.min(.3,(t-last)/1000|
   if(mode==='test'){const s=pil.s;if(tool===0&&hold.t>1.2)drowse(rt*2.4*s);
    if(tool===3&&!hold.done&&hold.t>.25&&!hold.v){hold.v=1;voice(pil.id)}
    if(tool===3&&!hold.done&&hold.t>1.4){hold.done=true;done(3)}
-   if(tool===4&&hold){drowse(rt*(hold.t>2.5?11+13*s:2.5*s));const c=$('clock');if(hold){c.style.display='grid';$('bubble').classList.add('hid');c.className=hold.t>2.5?'over':hold.t>=1.6?'ok':'';c.firstElementChild.textContent=hold.t.toFixed(1)}}}
+   if(tool===4&&hold){drowse(rt*(hold.t>2.5?11+13*s:2.5*s));const c=$('clock');if(hold){c.style.display='grid';$('bubble').classList.add('hid');c.className=hold.t>2.5?'over':hold.t>=1.6?'ok':'';c.firstElementChild.textContent=hold.t.toFixed(1).replace('.',',')}}}
   const e=$('hd');if(e){const zz=clamp(SC/150,1,1.75),w0=parseFloat(e.style.width),w=w0*zz,hh=parseFloat(e.style.height)*zz,px=tool===1?CX+press.tx*SC*1.6:tool===0||tool===3?clamp(hx,CX-SC,CX+SC):CX,L=pil.look,ds=tool===3?.25:.55;
    const cy=tool===0||tool===3?hy+press.dep*L.h*SC*ds:CY-L.h*SC*(1.05-press.dep*.62)-(tool===4?-SC*.1:0)+(tool===1?-press.ty*SC:0);
    e.style.transformOrigin='0 0';e.style.transform=`scale(${zz})`;e.style.left=px-w/2+'px';e.style.top=(tool===4?cy-hh*.72:cy-hh+14)+'px'}}
  if(auto>0&&!hold){held=true;lift+=(auto+.05-lift)*Math.min(1,dt*9);if(lift>=auto){auto=0;held=false;vl=0}}
  const n=Math.max(1,Math.ceil(dt*130));for(let i=0;i<n;i++)sim(Math.max(dt,.001)/n);
  if(dropWait&&!held&&lift===0&&!auto&&!hold){dropWait=false;if(mode==='test'&&tool===2)setTimeout(()=>{if(mode==='test')done(2)},350)}
- const z=S&&mode!=='end'?S.z:0,bl=RM?0:Math.max(0,Math.sin(t/900)-.55)*Math.max(0,z-45)*.25,tg=mode==='sleep'?56:z>45?(z-45)*.34+bl:0;lid+=(tg-lid)*Math.min(1,dt*(mode==='sleep'?2.4:4));$('l1').style.height=$('l2').style.height=lid.toFixed(1)+'%';
+ const z=S&&mode!=='end'?S.z:0,bl=RM?0:Math.max(0,Math.sin(t/900)-.55)*Math.max(0,z-45)*.25,tg=mode==='sleep'?56:z>45?(z-45)*.34+bl:0;lid+=(tg-lid)*Math.min(1,dt*(mode==='sleep'?2.4:4));$('l1').style.height=$('l2').style.height=lid.toFixed(1).replace('.',',')+'%';
  if(mode!=='end')draw()}
 const ro=new ResizeObserver(size);ro.observe($('stage'));
 window.PI={get s(){return S},get mode(){return mode},P,get lift(){return lift}};

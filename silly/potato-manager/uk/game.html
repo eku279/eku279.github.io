@@ -20,7 +20,7 @@ h1:focus,h2:focus{outline:0}
 #bar{display:flex;align-items:center;gap:10px;height:48px;padding:0 8px 0 16px;background:var(--deep);color:var(--pale);flex:none}
 #co{display:flex;align-items:center;gap:8px;flex:1;font-weight:700;white-space:nowrap;overflow:hidden}
 #co svg{width:26px;height:18px;flex:none}#co span{overflow:hidden;text-overflow:ellipsis}
-#bar button{background:none;border:0;height:44px;padding:0 9px;font-size:14px;color:var(--pale);white-space:nowrap;border-radius:8px}
+#bar button{background:none;border:0;height:44px;padding:0 6px;font-size:14px;color:var(--pale);white-space:nowrap;border-radius:8px}
 #qq{font-size:14px;color:var(--gold);font-weight:700;white-space:nowrap}
 #stage{position:relative;height:clamp(130px,21vh,210px);flex:none;overflow:hidden;background:var(--wall);transition:height .35s}
 #stage svg{width:100%;height:100%;display:block}
@@ -190,7 +190,7 @@ const IDLE=['Стан картоплини: картоплина.','Стан к�
 const TONE=[['Повільно зачитати цифри','На знак поваги аналітики опустили ручки.'],['Зачитати цифри двічі','Друге читання визнали оптимістичнішим.'],['Не відповідати на запитання','Оплески з полегшенням. Запитань ні в кого не було.'],['Відповісти на одне запитання, від картоплини','Зала чекала дев’ять хвилин. Запитання було добре.'],['Показати на лінію','Усі подивилися на лінію. Лінія витримала.'],['Подякувати лінії','Лінії подякували.'],['Повернути графік до стіни','Кажуть, стіна обережно підбадьорена.'],['Прошепотіти підсумок','«Одна», — прошепотіли ви. Чоловік ззаду заплющив очі.'],['Зробити довгу паузу','Паузу процитували три газети.'],['Звинуватити пору року','Пора року відмовилася коментувати.'],['Устати, а потім сісти','Аналітики назвали презентацію мінливою, з сильним завершенням.'],['Пообіцяти те саме й надалі','Це перша обіцянка, яку компанія точно виконає.']];
 const SAY=['Ми й далі оцінюємо її як картоплину.','Я прийшов із запитаннями, а йду в чужому пальті.','Фундаментальні показники круглі.','Якщо прибрати із цифр картоплину, цифри читати набагато легше.','Я роками стежу за цією компанією і досі думаю про обід.','Зростання пласке, але дуже переконливо пласке.','Бачимо обмежений потенціал згори й доволі гарний низ.','Оцінити її важко. А ще вона тверда, і це добрий знак.','Я просив прогнозу. Мені знову показали картоплину.','Прогноз коричневий.','Керівництво має втомлений вигляд. Картоплина ні.','Тримати. Бажано обома руками.','Ми підвищили її рейтинг із «картоплини» до «тієї самої картоплини».'];
 const WHO=['Старший аналітик','Молодший аналітик, стоячи','Аналітик, телефоном','Аналітик, який прийшов полагодити проєктор','Керівник пенсійного фонду','Аналітик, уже на пенсії'];
-const LEG=['«Присутня».','«Прийнятно, при доброму світлі».','«Той, що з кріслом».','«Твердо, але зайве».','«Надійні руки, поруч із картоплиною».','«Часто в кімнаті».','«Високий зріст, як на квартал».','«Не картоплина».'];
+const LEG=['«У наявності».','«Прийнятно, при доброму світлі».','«Це хтось із кріслом».','«Твердо, але зайве».','«Надійні руки, поруч із картоплиною».','«Часто в кімнаті».','«Високий зріст, як на квартал».','«Не картоплина».'];
 const END={
 onion:{k:'o',n:'Злиття',t:'Злиття з цибулиною',m:'Схвалити злиття з цибулиною',b:['Тепер дві компанії — це одна компанія. Картоплину й цибулину познайомили, поклали за чотири сантиметри одна від одної й сфотографували, як вони одна на одну не дивляться.','Спільні активи подвоїлися, їх тепер два. На підписанні були сльози, усі в тих, хто сидів поруч із цибулиною.','Вас лишили на посаді директора з відстані.'],h:'1 і цибулина'},
 soup:{k:'s',n:'Суп',t:'Компанію ліквідовано',m:'Схвалити пропозицію їдальні',b:['У рішенні було слово «ліквідувати». Їдальня зрозуміла його як «зробити рідким» і принесла каструлю.','Суп був картопляний із пореєм. Правління з’їло по дві миски й висловило подяку. Аудитори записали актив як «спожитий у звичайному перебігу діяльності».','Бракувало солі. Про це є примітка у звітності.'],h:'0 (приблизно 4 миски)'},
@@ -270,7 +270,7 @@ function plan(){
  const p=un.slice(0,4);store.set('seen',[...seen,...p]);const E=id=>['ev',id];
  return [['mission'],...shuf([E(p[0]),E(pick(CONS)[0])]),['rep'],...shuf([E(p[1]),['review']]),['rep'],['rebrand'],E(pick(CRIS)[0]),['rep'],E(p[2]),E(p[3]),['rep'],['final']];
 }
-function kpi(hit=[]){const f=S.price.toFixed(2);$('kpi').innerHTML=[['p',f,'Ціна акції'],['m',S.mo+'%','Бойовий дух'],['s',(S.sy+'').replace('-','−'),'Синергія'],['n',S.fin?({soup:0,sweet:0,grow:9})[S.fin]??1:1,(S.fin==='grow'||S.fin==='soup'||S.fin==='sweet')?'Картоплин':'Картоплина']].map(([k,v,l])=>`<div class="${hit.includes(k)?'hit':''}"><b>${v}</b><span>${l}</span></div>`).join('')}
+function kpi(hit=[]){const f=S.price.toFixed(2).replace('.',',');$('kpi').innerHTML=[['p',f,'Ціна акції'],['m',S.mo+'%','Бойовий дух'],['s',(S.sy+'').replace('-','−'),'Синергія'],['n',S.fin?({soup:0,sweet:0,grow:9})[S.fin]??1:1,(S.fin==='grow'||S.fin==='soup'||S.fin==='sweet')?'Картоплин':'Картоплина']].map(([k,v,l])=>`<div class="${hit.includes(k)?'hit':''}"><b>${v}</b><span>${l}</span></div>`).join('')}
 function doc(html,k){document.body.dataset.k=k||'ev';const d=$('doc');d.innerHTML=html;d.classList.remove('in');void d.offsetWidth;d.classList.add('in');$('desk').scrollTop=0;scrollTo(0,0);const h=d.querySelector('h1,h2');if(h&&S.i>=0){h.tabIndex=-1;h.focus({preventScroll:true})}}
 const on=(sel,fn)=>$('doc').querySelectorAll(sel).forEach((b,i)=>b.onclick=()=>fn(i,b));
 const head=(a,t)=>`<p class="from"><span>${a}</span><span>${S.q?'Квартал '+S.q:''}</span></p><h2>${t}</h2>`;
@@ -291,7 +291,7 @@ function beat(b){
 function shift(tend={}){
  for(const k in tend)if(k in S.w)S.w[k]+=tend[k];
  const o=[],dir=R()<.54?1:-1;let d=dir*(.06+R()*.62);if(S.price+d<.2)d=.31;d=Math.round(d*100)/100;S.price=Math.round((S.price+d)*100)/100;S.hist.push(S.price);
- const r=draw(d>0?'pU':'pD');S.why.push([d,r]);o.push([d>0,(d>0?'+':'−')+Math.abs(d).toFixed(2),'Ціна акції',r]);
+ const r=draw(d>0?'pU':'pD');S.why.push([d,r]);o.push([d>0,(d>0?'+':'−')+Math.abs(d).toFixed(2).replace('.',','),'Ціна акції',r]);
  const m=R()<.5,up=R()<.52;let v=2+(R()*11|0);
  if(m){let nv=S.mo+(up?v:-v);nv=Math.max(3,Math.min(104,nv));v=Math.abs(nv-S.mo)||1;S.mo=nv;o.push([up,(up?'+':'−')+v,'Бойовий дух',draw(up?'mU':'mD')])}
  else{S.sy+=up?v:-v;o.push([up,(up?'+':'−')+v,'Синергія',draw(up?'sU':'sD')])}
@@ -350,7 +350,7 @@ const CH=[
 function priceChart(){
  const h=S.hist,mx=Math.max(...h)+.15,mn=Math.min(...h)-.15,X=i=>34+i*(286/Math.max(1,h.length-1)),Y=v=>104-(v-mn)/(mx-mn)*74;
  const big=S.why.slice(-3).reduce((a,b)=>Math.abs(b[0])>Math.abs(a[0])?b:a),l=h.length-1;
- return ['Ціна акції',`Найбільше зрушення: ${big[1]}`,svg(`<path d="M30 112H330" stroke="#2a1019" stroke-width="1.5"/><path d="M${h.map((v,i)=>X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('L')}" fill="none" stroke="${PL}" stroke-width="3" stroke-linejoin="round"/><circle cx="${X(l)}" cy="${Y(h[l])}" r="6" fill="${G}" stroke="${PL}" stroke-width="2"/>`+T(X(l)+6,Y(h[l])<34?Y(h[l])+24:Y(h[l])-11,h[l].toFixed(2),'end','font-weight="700"')+T(30,130,'Призначення')+T(330,130,'Зараз','end'),134)];
+ return ['Ціна акції',`Найбільше зрушення: ${big[1]}`,svg(`<path d="M30 112H330" stroke="#2a1019" stroke-width="1.5"/><path d="M${h.map((v,i)=>X(i).toFixed(1)+' '+Y(v).toFixed(1)).join('L')}" fill="none" stroke="${PL}" stroke-width="3" stroke-linejoin="round"/><circle cx="${X(l)}" cy="${Y(h[l])}" r="6" fill="${G}" stroke="${PL}" stroke-width="2"/>`+T(X(l)+6,Y(h[l])<34?Y(h[l])+24:Y(h[l])-11,h[l].toFixed(2).replace('.',','),'end','font-weight="700"')+T(30,130,'Призначення')+T(330,130,'Зараз','end'),134)];
 }
 const fig=([t,s,g])=>`<figure><figcaption>${t}<small>${s}</small></figcaption>${g}</figure>`;
 function report(){
@@ -371,7 +371,7 @@ function ending(k){
  snd.stamp();setTimeout(snd.end,250);scene();kpi();$('qq').textContent='Кінець року';$('quit').hidden=true;
  say({onion:'Картоплину й цибулину лишили поговорити.',soup:'Картоплина досі в будівлі, певним чином.',grow:'Картоплини нерухомі.',retire:'Картоплина нерухома, але з власної волі.',boss:'Картоплина готова вас прийняти.',ipo:'Картоплина нерухома. Ринок ні.',sweet:'Батат нерухомий.',split:'Усі чотирнадцять нерухомі.',same:'Стан картоплини: картоплина.'}[k]);
  const ch=S.price-4.1;
- doc(`<p class="from"><span>Фінал: ${E.n}</span><span>${isNew?'Нове в архіві':'Уже в архіві'}</span></p><h2>${E.t}</h2>${E.b.map(p=>`<p>${p}</p>`).join('')}<dl><div><dt>Картоплин у власності</dt><dd>${E.h}</dd></div><div><dt>Ціна акції</dt><dd>${S.price.toFixed(2)} (${ch<0?'−':'+'}${Math.abs(ch).toFixed(2)})</dd></div><div><dt>Оцінка картоплини</dt><dd>${S.rate} з 20</dd></div><div><dt>Вас запам’ятали так</dt><dd>${pick(LEG)}</dd></div></dl><blockquote>«${S.mission}»<cite>Місія: ${pick(['виконано','формально виконано','більше не згадували','знайшли за батареєю'])}</cite></blockquote><button class="go">Прийняти іншу посаду</button><p class="sub">Фіналів у архіві: ${g.length} з ${EK.length}</p><ul class="file">${EK.map(x=>`<li class="${g.includes(x)?'got':''}">${g.includes(x)?END[x].n:'Ще не в архіві'}</li>`).join('')}</ul>`,'end');
+ doc(`<p class="from"><span>Фінал: ${E.n}</span><span>${isNew?'Нове в архіві':'Уже в архіві'}</span></p><h2>${E.t}</h2>${E.b.map(p=>`<p>${p}</p>`).join('')}<dl><div><dt>Картоплин у власності</dt><dd>${E.h}</dd></div><div><dt>Ціна акції</dt><dd>${S.price.toFixed(2).replace('.',',')} (${ch<0?'−':'+'}${Math.abs(ch).toFixed(2).replace('.',',')})</dd></div><div><dt>Оцінка картоплини</dt><dd>${S.rate} з 20</dd></div><div><dt>Вас запам’ятали так</dt><dd>${pick(LEG)}</dd></div></dl><blockquote>«${S.mission}»<cite>Місія: ${pick(['виконано','формально виконано','більше не згадували','знайшли за батареєю'])}</cite></blockquote><button class="go">Прийняти іншу посаду</button><p class="sub">Фіналів у архіві: ${g.length} з ${EK.length}</p><ul class="file">${EK.map(x=>`<li class="${g.includes(x)?'got':''}">${g.includes(x)?END[x].n:'Ще не в архіві'}</li>`).join('')}</ul>`,'end');
  on('.go',()=>{snd.paper();title()});
 }
 /* ---------- CONTROLS ---------- */
