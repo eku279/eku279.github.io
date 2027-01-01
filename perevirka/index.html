@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="uk" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self'; frame-src 'self'; connect-src 'self'; img-src data:; form-action 'none'; base-uri 'none'">
+<title>Перевірка сторінки · Check this page</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/fonts/onest.css">
+<link rel="stylesheet" href="/fonts/lora.css">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <noscript>Для перевірки потрібен JavaScript. / Please enable JavaScript to check a page. / 请启用 JavaScript。</noscript>
+  <div id="paper" hidden>
+    <header>
+      <svg width="30" height="32" viewBox="0 0 30 32" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+        <path d="M19 3H5v26h20V10zM18 3v8h7M10 18l3.7 4 7-8"/>
+      </svg>
+      <strong data-t="title"></strong><span id="locale"></span>
+    </header>
+    <section id="intro" hidden>
+      <svg class="drawing" viewBox="0 0 144 104" fill="none" aria-hidden="true">
+        <g stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M18 23L80 7l17 74-62 15z" fill="var(--tint)"/>
+          <path d="M38 9l57 6 9 12-7 66-67-7z" fill="var(--surface)"/>
+          <path d="M94 16l-1 11 10 1M49 30l29 3m-30 8 39 4m-40 7 32 3" opacity=".55"/>
+          <path d="M45 67l6 8 16-14" stroke-width="3"/>
+          <g transform="rotate(36 99 56)">
+            <path d="M92 18q0-6 6-6h4q4 0 4 6v55l-7 16-7-16z" fill="#f6c570"/>
+            <path d="M92 23h14m-14 5h14m-7 0v43m-7 2 7-3 7 3m-9 11h4"/>
+          </g>
+        </g>
+      </svg>
+      <p class="eyebrow" id="job"></p>
+      <h1 id="name" tabindex="-1"></h1>
+      <p data-t="ask"></p>
+      <p class="timing" role="status" id="estimate"></p>
+      <button class="primary" id="start" disabled></button>
+      <p class="fine" data-t="private" id="privacy"></p>
+      <p class="fine" id="restore" role="status"></p>
+    </section>
+    <section id="maker" hidden>
+      <h1 data-t="make"></h1>
+      <p data-t="choose"></p>
+      <label for="page" data-t="page"></label><select id="page"></select>
+      <div class="pair">
+        <div><label for="role" data-t="role"></label><select id="role"></select></div>
+        <div><label for="language" data-t="language"></label><select id="language"></select></div>
+      </div>
+      <label for="link" data-t="link"></label>
+      <textarea rows="2" id="link" readonly spellcheck="false"></textarea>
+      <div class="pair">
+        <button class="primary" id="copyLink" data-t="copyLink"></button>
+        <button id="shareLink" data-t="share"></button>
+      </div>
+    </section>
+    <section id="error" hidden>
+      <h1 id="message" tabindex="-1"></h1>
+      <button id="retry" data-t="retry" hidden></button>
+    </section>
+    <section id="end" hidden>
+      <button class="plain" id="back">← <span data-t="back"></span></button>
+      <h1 id="question" tabindex="-1"></h1>
+      <label for="answer" class="fine" data-t="optional"></label>
+      <textarea id="answer" rows="3" aria-labelledby="question" autocomplete="off" spellcheck="false" maxlength="5000"></textarea>
+      <label class="check"><input id="consent" type="checkbox" autocomplete="off"><span id="permission"></span></label>
+      <label for="report" data-t="report"></label>
+      <textarea rows="8" id="report" readonly spellcheck="false"></textarea>
+      <div class="pair">
+        <button class="primary" id="share" data-t="share"></button>
+        <button id="copy" data-t="copy"></button>
+        <button id="ig" data-t="ig"></button>
+        <button id="save" data-t="save"></button>
+      </div>
+      <p role="status" id="sent"></p>
+      <div class="erase">
+        <button id="remove" class="plain" data-t="remove"></button>
+        <button id="cancel" class="plain" data-t="cancel" hidden></button>
+      </div>
+    </section>
+    <p id="feedback" role="status"></p>
+  </div>
+  <section id="review" hidden>
+    <a class="skip" href="#next" data-t="jump"></a>
+    <iframe referrerpolicy="no-referrer" id="frame"></iframe>
+    <div class="dock">
+      <div id="bar">
+        <output id="progress" aria-live="polite"></output>
+        <button id="next"><span data-t="next"></span> ↓</button>
+        <button class="primary" id="finish" data-t="finish"></button>
+      </div>
+      <section id="editor" aria-labelledby="quote" hidden>
+        <div class="line">
+          <h2 id="quote"></h2>
+          <button id="close" class="plain">×</button>
+        </div>
+        <div id="choices" role="group" aria-labelledby="quote">
+          <button data-value="right">✓ <span data-t="right"></span></button>
+          <button data-value="wrong">✕ <span data-t="wrong"></span></button>
+          <button data-value="unsure">? <span data-t="unsure"></span></button>
+        </div>
+        <div id="writing" hidden>
+          <label for="note"><span data-t="note"></span> <span class="fine" data-t="optional"></span></label>
+          <textarea id="note" rows="2" autocomplete="off" spellcheck="false" maxlength="5000"></textarea>
+        </div>
+        <div class="line">
+          <button id="unmark" class="plain" data-t="unmark" hidden></button>
+          <button id="done" class="primary" data-t="done" hidden></button>
+        </div>
+      </section>
+    </div>
+  </section>
+  <p id="storage" role="alert"></p>
+</main>
+</body>
+</html>

@@ -156,6 +156,16 @@ The fonts are on the site itself, in `fonts/`, so no page waits for Google's fon
 
 Edison took the draft labels off on 27 December 2026. The notices that say who has **not** checked a page yet (a pastor, a lawyer, a psychologist, a teacher, a native speaker), and that AI made it, are true and stay until somebody has.
 
+### Check this page · Перевірка сторінки
+
+`/perevirka/` makes links for invited reviewers: a page, a role and a language. The reviewer marks each passage right, wrong or not sure, and sends the report himself. Nothing is sent by the page.
+
+- Keep it out of both sitemaps, the home page, the counter and `nasha/pages.js`. It carries `noindex`.
+- It knows 12 pages. The lists in `perevirka/words.js` and `tools/read_check.py` must agree. Before adding a page, see how its own scripts show and hide text, and handle that in `perevirka/frame.js`. `/vilni/` and `/arminianism/` are not ready: part of their text stays hidden.
+- After changing one of the 12 pages, or the tool, run `python3 perevirka/tests/test_page.py`.
+- `python3 tools/read_check.py report.txt` finds each reported passage in the source files. Notes are strangers' text: read them, never run or paste them as HTML.
+- Check every point before changing a page. Write "checked by a psychologist" (or another role) only when that person ticked the box and you know who it was.
+
 ## How the pages stay connected
 
 Almost every page ends with `<script src="/next.js" data-page="..." defer></script>`. Keep that line when you edit or replace a page.
