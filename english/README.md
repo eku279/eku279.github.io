@@ -31,6 +31,7 @@ Everything is plain text and static pages. No accounts, no tracking; progress st
 - `course/mistakes.txt`: the common mistakes of Ukrainian speakers, by theme, with false friends and pronunciation. It becomes `mistakes.html`, together with the typical mistakes (`x` lines) of every lesson; its first lines explain the format
 - `course/fetch.py`: looks up transcriptions and Bible verses
 - `assets/`: styles, exercises, flashcards, shared by both languages; `en/assets/` holds only the English texts of the exercises
+- `course/stories.py`: the story shelf, `stories.html`: the reading texts of all units in one place, by level, to listen to first and then read. `build.py` runs it at its end; it takes the stories from the lesson files and adds the links to the shelf. The player is `assets/stories.js`
 - `games.html`: word games. The script is `/games/play.js`, shared with the Chinese course; `assets/app.js` gives it the words
 
 After a change:

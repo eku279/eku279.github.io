@@ -10,7 +10,7 @@ In the templates below, ⟦українською¦in English⟧ is the wording 
 Needs only Python 3.9+. After adding new words or a new verse, run fetch.py first
 (see the README): it fills words-ipa.json and verses.json.
 """
-import html, json, re, sys, pathlib
+import atexit, html, json, re, subprocess, sys, pathlib
 import en_texts
 
 HERE = pathlib.Path(__file__).resolve().parent
@@ -18,6 +18,8 @@ ROOT = HERE.parent
 SITE, HOME = "https://eku279.github.io", "/english/"
 LANG = "uk"
 ERR = []
+if __name__ == "__main__":   # when everything is written: the story shelf and the links to it
+    atexit.register(lambda: ERR or subprocess.run([sys.executable, str(HERE / "stories.py")], check=True))
 
 LEVELS = {
     "a0": ("З нуля", "Прочитаєш прості слова, привітаєшся, розкажеш про себе й купиш щось у магазині."),
