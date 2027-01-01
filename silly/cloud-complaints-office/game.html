@@ -55,7 +55,7 @@ button.go{background:var(--hot);color:#fff;box-shadow:0 3px 0 #86200d}
 @media(min-width:760px){#bar b{font-size:22px}#say{margin-left:150px;min-height:112px}#text{font-size:19px}#end{height:56%;padding-top:32px}#end h2{font-size:44px}#gal{grid-template-columns:repeat(7,1fr)}}
 @media(prefers-reduced-motion:reduce){#say.new #text,#stamp{animation:none}}
 </style></head><body>
-<canvas id="sky" aria-label="A cloud you can push and pull"></canvas>
+<canvas id="sky" tabindex="0" role="application" aria-label="A cloud you can push and pull. With keys: Space takes the next part, the arrows move it"></canvas>
 <div id="bar"><b id="brand" hidden>Cloud Complaints Office</b><span id="count" hidden></span><i style="flex:1" id="gap"></i>
 <button id="mute" aria-label="Mute sound" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5v5h3.5L11 17.500V4.500L6.5 8.500Z" fill="currentColor"/><path id="mu" d="M14.5 8.200q2 2.8 0 5.600M17 6q3.6 5 0 10"/></svg></button></div>
 <div id="csay" hidden></div><div id="note" hidden></div><div id="stamp" hidden></div>
@@ -244,6 +244,11 @@ const up=e=>{const h=held.get(e.pointerId);if(!h)return;held.delete(e.pointerId)
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 for(const t of['touchstart','touchmove'])cv.addEventListener(t,e=>e.preventDefault(),{passive:false});
 cv.addEventListener('contextmenu',e=>e.preventDefault());
+// the same with keys: Space takes the next part of the cloud, the arrows move it
+let kp=-1;cv.addEventListener('keydown',e=>{const k=e.key,d={ArrowLeft:[-14,0],ArrowRight:[14,0],ArrowUp:[0,-14],ArrowDown:[0,14]}[k];if(!d&&k!==' ')return;e.preventDefault();if(mode!=='play'||busy)return;wake();
+ if(job&&job.clear&&puffs.length<14&&k===' '){const r=15+Math.random()*13,x=(Math.random()-.5)*hw,y=(Math.random()-.5)*hh;puffs.push({px:x,py:y,ox:x+70,oy:y-26,or:r,R:r,r:4,vr:0,x,y,vx:0,vy:0});kp=puffs.length-1;snd.fluff();return}
+ if(!puffs.length)return;if(k===' '||!puffs[kp]){kp=(kp+1)%puffs.length;puffs[kp].vr=230;snd.fluff();if(k===' ')return}
+ const b=puffs[kp],w=puffs.map(p=>p===b?1:.7*Math.exp(-((Math.hypot(p.px-b.px,p.py-b.py)/58)**2)));puffs.forEach((p,i)=>{if(w[i]>.03)place(p,p.px+d[0]*w[i],p.py+d[1]*w[i])});dragged+=14;st.drag+=14});
 
 /* ---------- Every frame ---------- */
 let lastN=1;

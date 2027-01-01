@@ -554,7 +554,7 @@ async function start(){
  // 7 pay
  const e=await pay();finish(e||decide())}
 async function rival(q){mood('ge',1);await say(PW,q[0]);await say(GE,q[1],{hold:false});const[a,d]=await answer([2,3,4].map(i=>q[i][2])),r=q[a+2];G.g.push(a);impress(8);moodFor('pw');mood('ge',a===1?2:4);G.notes.push(r[2]);await say(r[0],r[1],{act:d,note:r[2]})}
-async function panelQ(q){const nap=q[0]==='The panel';['pw','iy','be','th'].forEach(i=>mood(i,0));sleep('th',nap||Math.random()<.35&&q[0]!==TH);
+async function panelQ(q){const nap=q[0]==='Комісія';['pw','iy','be','th'].forEach(i=>mood(i,0));sleep('th',nap||Math.random()<.35&&q[0]!==TH);
  await say(q[0],q[1],{hold:false});const[a,d]=await answer([2,3,4].map(i=>q[i][2])),r=q[a+2];if(nap&&a===0||r[0]===TH)sleep('th',false);impress(8);
  const id={[TH]:'th',[IY]:'iy',[BE]:'be'}[r[0]];['pw','iy','be','th'].forEach(i=>mood(i,1));mood(id,pick([2,3]));G.notes.push(r[2]);await say(r[0],r[1],{act:d,note:r[2]})}
 async function test(){set('test');status('Тест із таблицею','Запис 1 з 5');const v=[],pool=TEST.map(shuffle);grid(v);

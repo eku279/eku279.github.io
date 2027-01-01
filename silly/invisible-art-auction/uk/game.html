@@ -39,7 +39,7 @@ button:active:not(:disabled){transform:translateY(1px)}
 .look #lens{animation:look 1.7s ease-in-out both}
 @keyframes look{0%{opacity:0;transform:translate(-150%,-40%)}15%{opacity:1}35%{transform:translate(10%,-80%)}60%{transform:translate(-90%,-30%)}85%{opacity:1;transform:translate(-30%,-60%)}100%{opacity:0;transform:translate(30%,20%)}}
 .tag,#plaque{background:linear-gradient(#f3d58c,#c5923a);color:#35120a;font-size:13px;line-height:1.15;padding:3px 9px;border-radius:2px;box-shadow:0 2px 0 #5d3d11;text-align:center}
-#plaque{position:absolute;left:50%;top:61%;transform:translateX(-50%);z-index:2;white-space:nowrap}
+#plaque{position:absolute;left:50%;top:61%;transform:translateX(-50%);z-index:2;width:max-content;max-width:94vw;text-align:center}
 .side{position:absolute;bottom:16%;height:50%;width:25%;z-index:3}
 .side svg{width:100%;height:100%;overflow:visible}
 #auc{left:0}#exp{right:0}
@@ -143,13 +143,13 @@ const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(R()*(i+
 const START=100,FEE=2,REWARD=12,FINE=6;
 /* ---------- the works ---------- t title, a artist, d period, c condition, n note, h handkerchiefs, s shape, m material, e expert */
 const LOTS=[
-{t:'Жінка, яка не з’явилася біля вікна',a:'Гендрік Ваел',d:'c. 1645',c:'Легке вицвітання.',n:'Вікна теж не показано.',h:4,s:'tall',m:'Gold',e:'Вона щойно пішла. Кімната ще тепла від неї.'},
+{t:'Жінка, яка не з’явилася біля вікна',a:'Гендрік Ваел',d:'бл. 1645',c:'Легке вицвітання.',n:'Вікна теж не показано.',h:4,s:'tall',m:'Gold',e:'Вона щойно пішла. Кімната ще тепла від неї.'},
 {t:'Натюрморт, у якому все з’їдено',a:'Маартен Крумм',d:'1702',c:'Легке вицвітання. Часткова втрата лимона.',n:'Тарілку продано окремо.',h:3,s:'wide',m:'Wood',e:'Він не залишив нам нічого. Навіть виноградинки. Яка чесність.'},
 {t:'Гавань, доки ніхто не глянув',a:'Джосая Пенгаллоу',d:'1811',c:'Пошкоджено водою, як вважають, навмисно.',n:'Усюди маються на увазі човни.',h:3,s:'wide',m:'Gold',e:'Я чую чайок. Чайок немає. Саме це я й чую.'},
 {t:'Портрет пана, який відмовився позувати',a:'Лавінія Тоск',d:'1768',c:'Добрий. Модель не постаріла.',n:'Додається лист із відмовою.',h:4,s:'oval',m:'Gold',e:'Погляньте на очі. Погляньте, куди він їх не спрямував.'},
 {t:'Четверо коней, відсутні',a:'Гаспар Улет',d:'1834',c:'Легке вицвітання. Двох коней відреставровано.',n:'Найбільша відома робота художника без коней.',h:5,s:'wide',m:'Gold',e:'Усі четверо. Зникли чвалом. Перепрошую, мені потрібні хвилинка й стілець.'},
 {t:'Зимовий краєвид, білий період',a:'Сольвейг Марн',d:'1897',c:'Вицвів із білого в ніякий.',n:'Належить до пізнього білого періоду, коли біла скінчилася.',h:3,s:'sq',m:'Silv',e:'Спершу відчуваєш холод. Потім відчуваєш протяг. Це різні почуття.'},
-{t:'Мініатюра таємниці',a:'Автор невідомий, навмисно',d:'c. 1720',c:'Краї потерті. Зберігалася в кишені.',n:'Просимо не питати персонал.',h:2,s:'tiny',m:'Gold',e:'Я сказала б, що на ній, але мені довірили це по секрету.'},
+{t:'Мініатюра таємниці',a:'Автор невідомий, навмисно',d:'бл. 1720',c:'Краї потерті. Зберігалася в кишені.',n:'Просимо не питати персонал.',h:2,s:'tiny',m:'Gold',e:'Я сказала б, що на ній, але мені довірили це по секрету.'},
 {t:'Етюд до більшого Нічого',a:'Бенедикт Аурль',d:'1888',c:'Легке вицвітання, нижня половина.',n:'Готова робота значно більша, і в ній менше всього.',h:2,s:'sm',m:'Wood',e:'Тут він ще тільки вчиться, що опускати. Початок упевнений.'},
 {t:'Більше Нічого',a:'Бенедикт Аурль',d:'1889',c:'Легке вицвітання, усі половини.',n:'Робота тривала одинадцять місяців. Сусіди скаржилися на тишу.',h:5,s:'sq',m:'Gold',e:'Я тридцять років чекала, щоб стати перед нею. І досі не певна, чи стою.'},
 {t:'Автопортрет із заплющеними очима',a:'Петра Ліндкване',d:'1911',c:'Стабільний. Художниця його не бачила.',n:'Що роботу закінчено, їй сказала сестра.',h:4,s:'tall',m:'Wood',e:'Вона не знала, який у неї в ту мить вигляд. Тепер не знає ніхто.'},
@@ -157,7 +157,7 @@ const LOTS=[
 {t:'Кухня, четверта ранку, світло вимкнено',a:'Дорріт Гейл',d:'1936',c:'Легке вицвітання, хоча за такого світла важко сказати.',n:'Під час чищення гомілкою виявлено стілець.',h:3,s:'land',m:'Wood',e:'Хтось стоїть біля шафки. І забув навіщо. Я теж.'},
 {t:'Пікнік, скасований',a:'Юстас Феннімур',d:'1874',c:'Легка вогкість.',n:'Покривало лишилося в екіпажі.',h:3,s:'land',m:'Gold',e:'Бутерброди. Подумайте про бутерброди. Їх уже зробили.'},
 {t:'Комітет, кворуму немає',a:'Корнеліс Баарт',d:'1679',c:'Легке вицвітання всіх дванадцяти членів.',n:'Замовлена Комітетом, який не зміг її затвердити.',h:3,s:'wide',m:'Wood',e:'Дванадцятеро, і не прийшов ніхто. Просто чуєш, як ведуть протокол.'},
-{t:'Триптих: до, під час, після',a:'Ілзе Вандермоот',d:'c. 1530',c:'Легке вицвітання. «Під час» зникло після «після».',n:'Завіси оригінальні.',h:5,s:'trip',m:'Gold',e:'«До» — нічого. «Під час» — нічого. «Після», і тут я завжди не витримую, — нічого.'},
+{t:'Триптих: до, під час, після',a:'Ілзе Вандермоот',d:'бл. 1530',c:'Легке вицвітання. «Під час» зникло після «після».',n:'Завіси оригінальні.',h:5,s:'trip',m:'Gold',e:'«До» — нічого. «Під час» — нічого. «Після», і тут я завжди не витримую, — нічого.'},
 {t:'Кіт, який іде геть',a:'Мірабель Оск',d:'1906',c:'Подряпини, ліворуч унизу.',n:'Увесь березень художниця тримала двері відчиненими.',h:4,s:'land',m:'Gold',e:'Він був тут. Він нас обміркував. У нього інші справи.'},
 {t:'Етюд рук (у кишенях)',a:'Лавінія Тоск',d:'1761',c:'Легке вицвітання на манжетах.',n:'З тих років, коли руки їй не давалися.',h:2,s:'sm',m:'Silv',e:'Десять пальців. Я порахувала їх там, де їх немає.'},
 {t:'Драбина художника, яку забрав власник',a:'Руфус Келловей-Дент',d:'1852',c:'На підлозі під роботою дві вм’ятини.',n:'Пояснює, чому вище плеча нічого й не пробували.',h:2,s:'tall',m:'Wood',e:'Він просив ще один день. Один. День.'},
@@ -316,14 +316,14 @@ t=head()+`<p class="meta">${l.a}, ${l.d}. ${l.n}<br><b>Стан:</b> ${q.fake?q.
 const d=S.looking?'disabled':'';a=`<button class="go w" data-a="begin" ${d}>Почати торги</button><button data-a="inspect" ${S.looked||S.btn<FEE?'disabled':''}>Придивитися (${FEE})</button><button data-a="accuse" ${d||(S.accd?'disabled':'')}>Вигукнути: «Підробка!»</button><button class="w" data-a="sit" ${d}>Пропустити цей лот</button>`}
 if(S.ph==='bid'){const n=nx(b.price),who=b.holder==='you'?'попереду ви':b.holder!=null?'попереду '+mid(RIV[b.holder].s):'поки нікого';
 t=`<p class="meta"><b>${l.t}</b></p><div class="price"><span class="num">${b.none?openAt():b.price}</span><span>${b.none?'початкова ціна. Ніхто не ворухнувся.':bt(b.price).replace(/^\d+ /,'')+', '+who}</span></div>`+
-`<p class="say">${b.call?`<b>${b.call}</b> `:''}${b.line[0]==='You'?'Ви '+b.line[1]:`<b>${b.line[0]}:</b> «${b.line[1]}»`}</p>`+(b.first?`<p class="say"><b>${b.first[0]}:</b> «${b.first[1]}»</p>`:'')+
+`<p class="say">${b.call?`<b>${b.call}</b> `:''}${b.line[0]==='Ви'?'Ви '+b.line[1]:`<b>${b.line[0]}:</b> «${b.line[1]}»`}</p>`+(b.first?`<p class="say"><b>${b.first[0]}:</b> «${b.first[1]}»</p>`:'')+
 `<ul class="room">${b.parts.map(p=>{const r=RIV[p.id];return `<li class="${p.out?'x':''}">${r.s} ${p.out?(p.id===3?' більше не торгуються':' більше не торгується'):spent(p)?r.tell:r.keen}.</li>`}).join('')}</ul>`+(b.learn!=null?`<p class="find">Ви помічаєте звичку: ${mid(RIV[b.learn].s)} ${RIV[b.learn].learn}.</p>`:'');
 a=`<button class="go w" data-a="raise" ${b.busy||n>S.btn?'disabled':''}>${n>S.btn&&!b.busy?'Бракує ґудзиків':'Підняти табличку: '+n}</button><button class="w" data-a="let" ${b.busy?'disabled':''}>Поступитися</button>`}
 if(S.ph==='res'){const r=S.res;t=head();
-if(r.who==='you')t+=`<div class="price"><span class="num">${r.price}</span><span>ґудз. Вона ваша.</span></div><p class="say"><b>Аукціоніст:</b> «${r.line}»</p>`+(q.fog&&S.col.filter(c=>c.fog!=null).length>1?`<p class="find">Тепер ця картина належить вам ${S.col.filter(c=>c.fog!=null).length===3?'тричі':'двічі'}.</p>`:'');
+if(r.who==='you')t+=`<div class="price"><span class="num">${r.price}</span><span>${plural_(r.price,'ґудзик|ґудзики|ґудзиків')}. Вона ваша.</span></div><p class="say"><b>Аукціоніст:</b> «${r.line}»</p>`+(q.fog&&S.col.filter(c=>c.fog!=null).length>1?`<p class="find">Тепер ця картина належить вам ${S.col.filter(c=>c.fog!=null).length===3?'тричі':'двічі'}.</p>`:'');
 else if(r.who==='forg')t+=`<p class="say">${r.line}</p><p class="find">Лот знято. Аукціон дякує вам. Винагорода: ${bt(REWARD)}.</p>`;
 else if(r.who===null)t+=`<p class="say"><b>Аукціоніст:</b> «${r.line}»</p>`;
-else t+=`<div class="price"><span class="num">${r.price}</span><span>ґудз. Покупець: ${mid(RIV[r.who].s)}</span></div><p class="say">«${r.line}»</p><p class="say"><b>${RIV[r.who].s}:</b> «${r.own}»</p>`+(S.looked&&q.fake?'<p class="find">Ви щось знаєте про цю картину. Ви мовчите, і це їй личить.</p>':'');
+else t+=`<div class="price"><span class="num">${r.price}</span><span>${plural_(r.price,'ґудзик|ґудзики|ґудзиків')}. Покупець: ${mid(RIV[r.who].s)}</span></div><p class="say">«${r.line}»</p><p class="say"><b>${RIV[r.who].s}:</b> «${r.own}»</p>`+(S.looked&&q.fake?'<p class="find">Ви щось знаєте про цю картину. Ви мовчите, і це їй личить.</p>':'');
 if(S.b&&S.b.learn!=null)t+=`<p class="find">Помічено звичку: ${mid(RIV[S.b.learn].s)} ${RIV[S.b.learn].learn}.</p>`;
 a=`<button class="go w" data-a="next">${S.i<S.q.length-1?(S.q[S.i+1].fog?'Наступний лот, якийсь знайомий':'Наступний лот'):'Забрати колекцію додому'}</button>`}
 const kb=$('act').contains(document.activeElement);$('txt').innerHTML=t;$('act').innerHTML=a;if(kb)$('act').querySelector('button:not(:disabled)')?.focus({preventScroll:true});$('txt').scrollTop=S.find&&!S.looking||S.ph==='bid'&&b.learn!=null?9999:0}

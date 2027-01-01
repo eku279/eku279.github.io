@@ -137,7 +137,7 @@ canvas{display:block;width:100%;height:100%;touch-action:manipulation}
  <header id="bug"><div class="sw"></div><div class="nm"><b id="bn"></b><span id="bv"></span></div>
   <div id="dry"><span id="dv">0.0000</span><small>% dry</small></div><div id="clk"><span id="cv">00:00</span><small id="ch">1st half</small></div>
   <button id="mute" aria-label="Sound"></button><button id="pause" aria-label="Pause"><svg width="20" height="20"><path d="M4 2h4v16H4zM12 2h4v16h-4z" fill="#10172b"/></svg></button></header>
- <section id="view"><canvas id="cv1" aria-label="The wall. It is wet. Do not touch it."></canvas>
+ <section id="view"><canvas id="cv1" tabindex="0" role="button" aria-label="The wall. It is wet. Do not touch it."></canvas>
   <div id="rep" hidden></div><div id="stat" hidden></div><div id="flag" hidden></div></section>
  <section id="talk" aria-live="polite"></section>
  <section id="cmd"><div id="cmds"></div><div id="half" hidden><button id="clap">Applaud politely</button><button id="skip">Skip the show</button></div><div id="ask" hidden></div></section>
@@ -614,6 +614,7 @@ $('mute').onclick=()=>{muted=!muted;audio();if(ac)master.gain.value=muted?0:.8;t
 $('cmds').innerHTML=Object.entries(CMDS).map(([k,c])=>'<button id="c-'+k+'">'+c.b+'</button>').join('');
 for(const k in CMDS)$('c-'+k).onclick=()=>command(k);
 $('cv1').onclick=e=>{const r=$('cv1').getBoundingClientRect(),x=((e.clientX-r.left)/r.width-.045)/.91,y=((e.clientY-r.top)/r.height-.07)/.68;if(x>0&&x<1&&y>0&&y<1)touch(x,y)};
+$('cv1').onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();touch(.25+R()*.5,.3+R()*.4)}};
 $('sws').innerHTML=PAINTS.map((p,i)=>'<button id="sw'+i+'" aria-label="'+p.n+'" style="background:'+p.c+'"></button>').join('');
 PAINTS.forEach((p,i)=>$('sw'+i).onclick=()=>{sel=i;save();home()});
 function home(){

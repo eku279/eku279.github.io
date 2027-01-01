@@ -516,7 +516,7 @@ function bite(x){S.bites++;const el=document.createElement('div');el.className='
 const LAB={sleep:'zzz',eat:'жує',wrong:'не туди',hide:'не в',pit:'піт-стоп'};
 function face(x){x.el.className='sn '+(x.st=='go'?'run':x.st)+(x.st=='wrong'?' назад':'');x.tag.textContent=x.i||(x.st=='pit')?LAB[x.st]||'':x.n+(LAB[x.st]&&S.t>0?': '+LAB[x.st]:'')}
 function say(who,t,cls){if(!S||S.quiet)return;const l=$('#log');if(!l)return;const nm=who=='me'?S.sn[0].n:WHO[who];l.querySelector('.new')?.classList.remove('new');
- const d=document.createElement('div');d.className='msg new '+(who=='rc'?'rc ':'')+(who=='you'?'ви ':'');const b=document.createElement('b');b.textContent=nm+':';d.append(b,' '+t);l.prepend(d);while(l.children.length>45)l.lastChild.remove();l.scrollTop=0;S.last=S.t;S.said++;
+ const d=document.createElement('div');d.className='msg new '+(who=='rc'?'rc ':'')+(who=='you'?'you ':'');const b=document.createElement('b');b.textContent=nm+':';d.append(b,' '+t);l.prepend(d);while(l.children.length>45)l.lastChild.remove();l.scrollTop=0;S.last=S.t;S.said++;
  (who=='rc'?SFX.rc:who=='you'?SFX.you:SFX.radio)()}
 const later=(d,f)=>S.q.push([S.t+d,f]);
 const ICO={on:'<svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9z" fill="#fff"/><path d="M16 8q4 4 0 8M19 5q7 7 0 14" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/></svg>',off:'<svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 9v6h4l6 5V4L7 9z" fill="#fff"/><path d="M16 9l6 6M22 9l-6 6" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg>'};
@@ -635,7 +635,7 @@ function skip(){if(!S||S.over)return;if(S.t<0){say('rc','Перегони ще �
   d.innerHTML=`<div><h2>${f.h}</h2>${f.r&&reason?`<p>${reason}</p>`:''}${f.p.map(p=>`<p>${p}</p>`).join('')}<div class="o"></div></div>`;SFX.sad();
   f.o.forEach((o,k)=>{const b=document.createElement('button');b.textContent=o[0];if(!k)b.className='go';b.onclick=()=>{if(!S||S.over){d.remove();return}
    if(o[1]===0){d.remove();mor(3);say('eng',pick(['Добре, що ви знову з нами. Ви нічого не пропустили, і це було прекрасно.','Дякую. Механіки знову наділи кепки.']))}
-   else if(o[1]=='GO'){d.remove();jump()}else if(o[1]=='OUT'){d.remove();S.skips++;finish('resign')}
+   else if(o[1]=='СТАРТ'){d.remove();jump()}else if(o[1]=='КІНЕЦЬ'){d.remove();S.skips++;finish('resign')}
    else if(typeof o[1]=='number')show(o[1]);else{reason=tx(o[1]);show(i+1)}};d.querySelector('.o').append(b)});d.querySelector('button').focus()};show(0)}
 function jump(){if(S.fin||S.t>198)return;S.skips++;if(S.ask)controls();S.quiet=1;const end=Math.min(203,S.t+30),l=$('#log'),d=document.createElement('div');while(S.t<end&&!S.fin){step(.1);if(S.ask){controls()}}S.quiet=0;mor(-9);S.last=S.t;S.nextEv=Math.max(S.nextEv,S.t+9);S.nextChat=S.t+8;
  say('rc','Тридцять секунд перегонів перемотано. Говорити про них ніхто не буде.');later(3,()=>say('eng',S.skips==1?'Механіки зняли кепки. Ви пропустили найкраще. Що саме, я не скажу.':'Тобіас пішов сидіти у фургоні. Салат із ним.'))}

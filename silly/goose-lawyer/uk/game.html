@@ -113,7 +113,7 @@ body[data-view=docket] #app{grid-template-rows:minmax(190px,40%) auto minmax(0,1
   <p id="room"></p>
   <div id="ui">
    <input id="vol" type="range" min="0" max="100" value="12" aria-label="Гучність «ґа»" style="--v:12">
-   <div id="zones" aria-hidden="true"><span>Пошепки</span><span>Навідно</span><span>Суворо</span><span>Нищівно</span></div>
+   <div id="zones" aria-hidden="true"><span>Пошепки</span><span>З натяком</span><span>Суворо</span><span>Нищівно</span></div>
    <button id="honk" class="big">Тримайте, щоб ґелґотати</button>
   </div>
   <button id="go" class="big" hidden>Далі</button>
@@ -122,7 +122,7 @@ body[data-view=docket] #app{grid-template-rows:minmax(190px,40%) auto minmax(0,1
 </div>
 <script>
 /* ---------- The words. Every m[] and r[] runs whispered, leading, stern, devastating. best = the volume the moment calls for. ---------- */
-const ZONES=['Пошепки','Навідно','Суворо','Нищівно'];
+const ZONES=['Пошепки','З натяком','Суворо','Нищівно'];
 const HONKS=['ґа','Ґа?','Ґа.','ҐА'];
 const CASES=[
 {id:'sandwich',def:'Джеральд',title:'Мала Осока проти Джеральда',charge:'Крадіжка бутерброда',blurb:'З яйцем і крес-салатом, одна половина, взята з лавки серед білого дня.',goose:{body:'#f6f2f4',shade:'#cfc6d2',spot:0},
@@ -259,7 +259,7 @@ const CASES=[
   r:['Якось я застав одного, коли він погойдувався. Я вимкнув у фургоні світло й лишив його.','Там була черга. У ній стояла моя мати. Двічі.','У матері хворе стегно. Він танцював у її темпі.','Дев’ятнадцять… це було… це були сільські танці. Була дівчина. У неї була алергія на пір’я.'],
   broke:'Я навіть НЕ ЛЮБЛЮ лебедів! Я хотів займатися кульками! Батько казав, що в кульок немає майбутнього!',held:'Я кажу, що це була нечесна конкуренція. І ще скажу, що мати просила його візитівку.'},
  close:{say:'Захиснице, ваше завершальне слово. Молодята в залі. Вона принесла фотографії.',room:'Уся зала сидить на краєчках крісел. Не кричіть. Кажіть від серця.',best:2,
-  m:['Вони просили лебедя. А отримали того, хто лишився помогти зі стільцями.','Коли вони постаріють і відкриють той альбом, кого, по-вашому, вони шукатимуть найперше?','Його просили бути прекрасним один день. У нього була одна серветка й жодної підготовки. Шановні присяжні, він був прекрасний. Захист завершив.','ВІН НЕ ЛЕБІДЬ! ВІН НІКОЛИ НЕ БУВ ЛЕБЕДЕМ! І ВОНИ ЗАПРОСИЛИ Б ЙОГО ЗНОВУ ХОЧ ЗАВТРА!'],
+  m:['Вони просили лебедя. А отримали того, хто лишився допомогти зі стільцями.','Коли вони постаріють і відкриють той альбом, кого, по-вашому, вони шукатимуть найперше?','Його просили бути прекрасним один день. У нього була одна серветка й жодної підготовки. Шановні присяжні, він був прекрасний. Захист завершив.','ВІН НЕ ЛЕБІДЬ! ВІН НІКОЛИ НЕ БУВ ЛЕБЕДЕМ! І ВОНИ ЗАПРОСИЛИ Б ЙОГО ЗНОВУ ХОЧ ЗАВТРА!'],
   r:['У залі наречений кладе голову на плече нареченої. Для нього це великий крок.','Наречена піднімає альбом. Він на обкладинці.','Якусь мить ніхто не певен, хто такий Дезмонд, і це не має значення.','«Запросили б!» — кричить наречена. Її просять бути тихо. Вона не буде.']},
  win:'Дезмонд виходить із суду із незаплямованим ім’ям і замовленням на серпень.',
  fine:'Суд визнає Дезмонда лебедем для всіх урочистих потреб. Лебедів повідомили.',
@@ -454,14 +454,14 @@ async function beat(b,my){
  ui('honk',b.room);status();
  const h=await new Promise(r=>pend=r);live(my);ui('wait','');$('ui').hidden=true;$('room').hidden=false;$('room').textContent='До протоколу занесено «ґа».';
  await perform(h,my);const z=zone(h.v),d=Math.abs(z-b.best);
- add('honk z'+(h.wheeze?0:z),`<b>Захисниця, ${h.wheeze?'briefly':ZONES[z].toLowerCase()}</b><span>${h.wheeze?'хххх':HONKS[z]}</span>`);
+ add('honk z'+(h.wheeze?0:z),`<b>Захисниця, ${h.wheeze?'коротко':ZONES[z].toLowerCase()}</b><span>${h.wheeze?'хххх':HONKS[z]}</span>`);
  shot('quill');$('room').textContent='Панна Квілл друкує, що це означало.';
  const m=add('mean','<b>У записі панни Квілл, судової стенографістки</b><q></q>');await sleep(260);live(my);
  await type(m.lastChild,(h.wheeze?R(WHEEZE):b.m[z]).replace(/«/g,'„').replace(/»/g,'“'),my);await sleep(420);live(my);
  $('room').textContent='';
  if(h.wheeze){G.wheeze++;await say('judge',R(WHEEZER),my);return{d:9,z:-1,m}}
  G.n[z]++;G.score+=[13,6,0,-7][d];drawJury(G.score/130);return{d,z,m}}
-function status(){const s=$('status');if(!G||!S.w||!G.inBox){s.hidden=true;return}s.hidden=false;s.textContent=(S.w.duck?'Качур':S.w.name.replace(/^(\S+) .* (\S+)$/,'$1 $2'))+': '+['composed','uneasy','shaken','розкладено на частини'][S.wm]}
+function status(){const s=$('status');if(!G||!S.w||!G.inBox){s.hidden=true;return}s.hidden=false;s.textContent=(S.w.duck?'Качур':S.w.name.replace(/^(\S+) .* (\S+)$/,'$1 $2'))+': '+['спокій','тривога','розгубленість','розкладено на частини'][S.wm]}
 async function warn(z,my){if(z==3&&G.n[3]>1&&G.n[3]<7&&G.n[3]%2==0){gavel(2);S.jm=2;drawJudge();await say('judge',PATIENCE[(G.n[3]/2-1)%4],my);S.jm=0;drawJudge()}}
 
 async function witness(w,b1,b2,my){

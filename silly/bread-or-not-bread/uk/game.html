@@ -109,7 +109,7 @@ const slits=(xs,y,h)=>xs.map(x=>L(`M${x} ${y}q10 ${h/2} -2 ${h}`,D,4)+L(`M${x+4}
 const I=[
 {t:1,n:'Буханець',d:()=>sh(80)+P('M22 178V128C10 96 40 84 62 88Q100 74 146 86C182 80 196 108 180 130V178Q100 186 22 178Z',C)+P('M146 86C182 80 196 108 180 130V178Q164 181 146 181Z',D,'opacity=".45"')+slits([58,86,114],92,40)+L('M34 112q8-14 24-14',W,4,'opacity=".8"'),
  q:'Почнемо легенько. Чи ні? Так. Легенько. Чи ні?',
- y:'Це буханець хліба. Він був підписаний. Підпис дивився на вас. Та все одно вражає.',
+ y:'Це буханець хліба. Він був підписаний. Напис дивився на вас. Та все одно вражає.',
  x:'Це був буханець хліба. Ми взяли його для розминки. Розминка вас перемогла.'},
 {t:1,n:'Скибка',d:()=>sh(60)+P(slice,D)+P('M60 174V98C40 90 44 60 70 58Q100 49 130 58C156 60 160 90 140 98V174Q100 179 60 174Z',W)+[[82,84],[112,76],[98,112],[122,130],[78,140],[106,152],[124,100]].map(([x,y],i)=>E(x,y,3+i%3,2+i%2,'#e9c98f')).join(''),
  q:'Не поспішайте. У неї немає ні верху, ні низу, і чому, вона не каже.',
@@ -327,7 +327,7 @@ const pick=a=>a[Math.random()*a.length|0];
 const mix=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[b[i],b[j]]=[b[j],b[i]]}return b};
 const deck=a=>{let d=[];return()=>{if(!d.length)d=mix(a);return d.pop()}};
 const deal=Object.fromEntries(Object.entries({sb:SURE.B,sn:SURE.N,story:STORY,fill:FILL,judge:JUDGE,ad:ADS,baker:BAKER,poll:POLL,rem:REMOVE,touch:TOUCH}).map(([k,v])=>[k,deck(v)]));
-const talk=(w,t)=>{$('who').textContent=w;$('line').textContent=t;$('line').className=w=='In the studio'?'dir':''};
+const talk=(w,t)=>{$('who').textContent=w;$('line').textContent=t;$('line').className=w=='У студії'?'dir':''};
 const act=h=>{$('act').innerHTML=h};
 let skip=null,pausing=null;
 const wait=ms=>new Promise(r=>{const t=setTimeout(done,ms);function done(){clearTimeout(t);skip=null;r()}skip=done});
@@ -355,7 +355,7 @@ const ask=()=>new Promise(r=>{
   if(!l||l.disabled)return;fx.tap();const k=l.dataset.l;S.used[k]=1;S.life++;S.clean=false;nerve(-1);$('act').onclick=null;
   $('extra').innerHTML='';$('line').style.minHeight='';
   if(k=='baker'){const[b1,b2]=deal.baker();mood('look','worry');talk('Пекар, телефоном',b1);await choose(['«Не поспішайте»']);talk('Пекар, телефоном',b2);await choose(['Лагідно покласти слухавку']);mood('stare','calm');talk(HOST,'У слухавці тиша. І, здається, у пекаря більше немає впевненості. Ваша відповідь, будь ласка.')}
-  if(k=='poll'){mood('calm');talk('Глядачі','Глядачі проголосували. Дехто двічі.');$('extra').innerHTML=`<div class="poll">${deal.poll().map(([n,v])=>`<span>${n}</span><i class="${n=='Toast'?'t':''}" style="width:${v/51*100}%"></i><b>${v}%</b>`).join('')}</div>`;$('line').style.minHeight='0'}
+  if(k=='poll'){mood('calm');talk('Глядачі','Глядачі проголосували. Дехто двічі.');$('extra').innerHTML=`<div class="poll">${deal.poll().map(([n,v])=>`<span>${n}</span><i class="${n=='Тост'?'t':''}" style="width:${v/51*100}%"></i><b>${v}%</b>`).join('')}</div>`;$('line').style.minHeight='0'}
   if(k=='rem'){mood('stare','worry','calm');talk(HOST,deal.rem())}
   draw();$('act').onclick=on};
  draw();$('act').onclick=on});
