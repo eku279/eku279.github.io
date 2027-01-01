@@ -91,7 +91,7 @@ The videos and podcast behind many of these pages have their own index, the [Ref
 | [`bible`](https://eku279.github.io/bible/) | Find by Bible passage: everything on the site about a chapter |
 | `tools` | Scripts that GitHub runs every Monday |
 
-`tools/connect.py` links the catechism, the daily reading and the two courses to videos in the [Reformed Library](https://github.com/eku279/reformed-library). To change which videos stand under a catechism question, edit `catechism/videos-map.json`. `tools/check_links.py` looks for broken links. `tools/sitemap.py` writes `sitemap.xml`, the page list for Google.
+`tools/connect.py` links the catechism, the daily reading and the two courses to videos in the [Reformed Library](https://github.com/eku279/reformed-library). To change which videos stand under a catechism question, edit `catechism/videos-map.json`. `tools/check_links.py` looks for broken links. `tools/sitemap.py` writes `sitemap.xml`, the page list for Google, and `sitemap-main.xml`, a short list with only the main pages.
 
 After every change GitHub also runs the tests in `.github/workflows/tests.yml`. If one fails, it sends an email.
 

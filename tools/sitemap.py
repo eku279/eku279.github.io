@@ -1,10 +1,11 @@
-"""Write sitemap.xml, the list of pages that Google reads. GitHub runs it every Monday; run it yourself after adding a page.
+"""Write sitemap.xml, the list of pages that Google reads, and sitemap-main.xml, a short list with only the main pages. GitHub runs it every Monday; run it yourself after adding a page.
 
     python3 tools/sitemap.py
 
 Every index.html is listed, and every other page that names itself in <link rel="canonical">.
 Pages that only send the reader on, templates and pages marked noindex are left out.
-The Reformed Library writes a list of its own; robots.txt points to both.
+The short list leaves out the single chapters, passages, topics, lessons and silly games: they are most of the long list,
+and a new site gets only a few visits from Google a day. The Reformed Library writes a list of its own; robots.txt points to all three.
 """
 import re
 from pathlib import Path
@@ -24,6 +25,8 @@ def address(page):
 
 
 pages = sorted({a for p in ROOT.rglob("*.html") if ".git" not in p.parts and p.name != "template.html" and (a := address(p))})
-(ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-    + "".join(f"<url><loc>{a}</loc></url>\n" for a in pages) + "</urlset>\n", encoding="utf-8")
-print(len(pages), "pages in sitemap.xml")
+main = [a for a in pages if not re.match(HOME + r"(chapters|sections|topics|english|silly)/.", a)]
+for name, some in ("sitemap.xml", pages), ("sitemap-main.xml", main):
+    (ROOT / name).write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        + "".join(f"<url><loc>{a}</loc></url>\n" for a in some) + "</urlset>\n", encoding="utf-8")
+    print(len(some), "pages in", name)

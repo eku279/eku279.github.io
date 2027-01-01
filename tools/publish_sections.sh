@@ -18,7 +18,7 @@ for try in 1 2 3 4 5 6; do
   python3 tools/topics.py
   python3 tools/readings.py
   python3 tools/sitemap.py
-  git add -A chapters sections topics bible/passages.json sitemap.xml
+  git add -A chapters sections topics bible/passages.json sitemap.xml sitemap-main.xml
   git commit -qm "Passages: $msg" || { echo "Nothing new"; exit 0; }
   git push -q origin main && { echo "Published: $msg"; exit 0; }
   sleep $((RANDOM % 15 + 5))
