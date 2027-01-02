@@ -40,6 +40,7 @@ ul{padding-left:20px;margin:10px 0 0}li{margin:6px 0}
 .opts button.right{border-color:var(--ok);color:var(--ok);font-weight:700}
 .opts button.wrong{border-color:var(--red);color:var(--red);text-decoration:line-through}
 .fb{font-size:15.5px;color:var(--mute);margin-top:6px}
+#again .btn{margin-top:4px}#again .all{font-weight:700;color:var(--ok)}
 .w{cursor:pointer;border-radius:4px;-webkit-tap-highlight-color:transparent}.w:hover{text-decoration:underline dotted;text-underline-offset:4px}
 .w.hit{background:var(--red);color:var(--bg);box-shadow:0 0 0 3px var(--red)}
 #tip{position:absolute;z-index:10;left:8px;top:0;max-width:min(330px,calc(100vw - 16px));padding:10px 14px 12px;border-radius:12px;background:var(--ink);color:var(--bg);font-size:16px;line-height:1.4;box-shadow:0 8px 24px rgb(0 0 0/.28)}
@@ -142,8 +143,8 @@ function lists(){
   const n=L.filter(l=>has(l.day)).length;
   $('#streak').textContent=[s?`${s}-day streak`:'',n?`${n} lesson${n>1?'s':''} done`:''].filter(Boolean).join(' · ');
 }
-function mcq(item,day,i,redo){
-  const n=Q.push({item,day,i,redo})-1;
+function mcq(item,day,i,redo,again){
+  const n=Q.push({item,day,i,redo,again})-1;
   return `<div class="q" data-q="${n}"><div class="uk" lang="uk">${esc(item.q)}</div><div class="opts" lang="uk">${item.opts.map((o,k)=>`<button data-k="${k}">${esc(o)}</button>`).join('')}</div><div class="fb"></div></div>`;
 }
 function mark(el,k){
@@ -154,10 +155,27 @@ function mark(el,k){
 function score(){const a=[...document.querySelectorAll('.q[data-ok]')].filter(x=>!Q[+x.dataset.q].redo);$('#score').textContent=a.length?` · ${a.filter(x=>x.dataset.ok==='1').length} of ${a.length} right`:''}
 function answer(el,k){
   const e=Q[+el.dataset.q],p=P[e.day]||(P[e.day]={}),ok=mark(el,k);speak(e.item.a);
+  if(e.again)return roundEnd();
   if(e.redo){if(ok){p.m=(p.m||[]).filter(x=>x!==e.i);touch(e.day)}return}
   const c=(p.p||'').padEnd(L[cur].n,'-').split('');c[e.i]=String(k);p.p=c.join('');
   p.m=(p.m||[]).filter(x=>x!==e.i);if(!ok)p.m.push(e.i);
-  touch(e.day);score();
+  touch(e.day);score();offer();
+}
+/* "Try the missed ones again": practice only. Nothing is saved and p.m stays as it is, so the second try under the next lesson still comes. */
+let D=[];
+const missed=()=>{const p=((P[L[cur].day]||{}).p||'').padEnd(D.length,'-');return p.slice(0,D.length).includes('-')?[]:D.map((q,i)=>i).filter(i=>D[i].opts[+p[i]]!==D[i].a)};
+const againBtn=(ids,t)=>`<button class="btn" data-again="${ids.join()}">${t}</button>`;
+function offer(){const m=missed();$('#again').innerHTML=m.length?`<p class="fb">${m.length===1?'You missed 1 question.':`You missed ${m.length} questions.`}</p>${againBtn(m,m.length===1?'Try the missed one again':'Try the missed ones again')}`:''}
+function mix(a){const b=[...a];do{for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}}while(a.length>1&&b.every((x,i)=>x===a[i]));return b}
+function round(ids){
+  const box=$('#again'),order=ids.length>1?mix(ids):ids;
+  box.innerHTML=`<h3>${ids.length===1?'The missed one again':'The missed ones again'}</h3>`+order.map(i=>mcq({...D[i],opts:mix(D[i].opts)},L[cur].day,i,true,true)).join('')+'<div id="left" role="status"></div>';
+  box.scrollIntoView({block:'start'});box.querySelector('.opts button').focus({preventScroll:true});
+}
+function roundEnd(){
+  const qs=[...document.querySelectorAll('#again .q')];if(qs.some(x=>!x.dataset.ok))return;
+  const m=qs.filter(x=>x.dataset.ok==='0').map(x=>Q[+x.dataset.q].i);
+  $('#left').innerHTML=m.length?`<p class="fb">${m.length} still to get right.</p>${againBtn(m,m.length===1?'Try that one again':'Try those again')}`:'<p class="all">✅ All right now. Молодець!</p>';
 }
 let turn=0;
 async function open(i){
@@ -167,15 +185,16 @@ async function open(i){
   try{d=await load(l.day);const m=prev&&(P[prev.day]||{}).m;if(m&&m.length)pd=await load(prev.day).catch(()=>null)}
   catch{if(me===turn)$('#lesson').innerHTML='<section><p>This lesson could not load. Check the internet and try again.</p><button class="btn" data-go="'+i+'">Try again</button></section>';return}
   if(me!==turn)return;
-  G={...(pd?pd.gloss:{}),...d.gloss};Q=[];const g=d.grammar,again=pd?P[prev.day].m.filter(x=>pd.grammar.drill[x]):[];
+  G={...(pd?pd.gloss:{}),...d.gloss};Q=[];D=d.grammar.drill;const g=d.grammar,again=pd?P[prev.day].m.filter(x=>pd.grammar.drill[x]):[];
   $('#lesson').innerHTML=`<section><h2>${esc(g.title)}</h2><p>${esc(g.intro)}</p>
   <table><thead><tr><th>Word</th><th>Form</th><th>Change</th></tr></thead><tbody>${g.table.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="en">${esc(r[2])}</td></tr>`).join('')}</tbody></table>
   <ul>${g.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
   <h3>Quick drill<span class="en" id="score" role="status"></span></h3>${g.drill.map((q,k)=>mcq(q,l.day,k)).join('')}
+  <div id="again"></div>
   ${again.length?`<h3>Second try from lesson ${prev.day}</h3>`+again.map(k=>mcq(pd.grammar.drill[k],prev.day,k,true)).join(''):''}</section>
   <section class="done" id="end"></section>`;
   end();
-  const p=(P[l.day]||{}).p||'';document.querySelectorAll('.q').forEach(el=>{const e=Q[+el.dataset.q],c=p[e.i];if(!e.redo&&c>='0'&&e.item.opts[+c]!==undefined)mark(el,+c)});score();
+  const p=(P[l.day]||{}).p||'';document.querySelectorAll('.q').forEach(el=>{const e=Q[+el.dataset.q],c=p[e.i];if(!e.redo&&c>='0'&&e.item.opts[+c]!==undefined)mark(el,+c)});score();offer();
 }
 function end(){const l=L[cur],n=`${NEXT[l.slot]||NEXT.morning}, as long as one of your last two lessons is done.`;
   $('#end').innerHTML=has(l.day)?`<p>Lesson ${l.day} is done. Молодець!</p><p>${n}</p>`:`<button class="btn" id="fin">Mark lesson ${l.day} done</button><p>${n}</p>`}
@@ -208,6 +227,7 @@ document.addEventListener('click',async e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.dataset.say)return speak(b.dataset.say);
   if(b.dataset.go!==undefined){open(+b.dataset.go);scrollTo(0,0);return}
+  if(b.dataset.again){round(b.dataset.again.split(',').map(Number));return}
   if(b.id==='fin'){const n=L[cur].day;(P[n]||(P[n]={})).d=today();touch(n,true);lists();end();$('#sub').textContent+=' · ✅ done';return}
   if(b.id==='copy'){
     const url=location.origin+location.pathname+'#me='+pack({k:key||undefined,p:P});
