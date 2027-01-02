@@ -54,6 +54,7 @@ WORDS = {
     "/ukryttia/": "укриття тривога діти ігри shelter alarm children games",
     "/napriam/": "професія ші штучний інтелект кар’єра спеціальність ai career profession job future",
     "/dorosle/": "студент гуртожиток бюджет оренда договір student dorm budget rent contract adulting",
+    "/naipershe/": "пастор проповідник проповідь євангелія моралізм процвітання перевірка проповіді pastor preacher sermon gospel preaching moralism prosperity check",
     "/church/": "ші штучний інтелект chatgpt промпт запит церква ai prompt church pastor",
     "/glossary/": "словник слово переклад термін glossary dictionary word translation term",
     "/interpreter/": "перекладач проповідь переклад interpreter translate sermon",
