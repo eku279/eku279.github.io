@@ -156,7 +156,7 @@
     ],
     "adult": [
       "Чим останнє запитання Ісуса відрізняється від запитання вчителя Закону про ближнього?",
-      "How is Jesus’ last question different from the lawyer’s question about a neighbor?"
+      "How is Jesus’ last question different from the one the expert in the law asked about his neighbor?"
     ],
     "prayer": [
       "Господи Ісусе, прости нам, що ми так часто шукаємо собі виправдань. Змилуйся над нами й навчи нас бути милосердними. Амінь.",
@@ -259,7 +259,7 @@
       "Why do you think Jesus answered the grumbling with a story about joy?"
     ],
     "prayer": [
-      "Ісусе, дякуємо, що Ти приймаєш грішників. Допоможи нам покаятися й радіти, коли інші приходять до Тебе. Амінь.",
+      "Ісусе, дякуємо, що Ти приймаєш грішників. Допоможи нам каятися й радіти, коли інші приходять до Тебе. Амінь.",
       "Jesus, thank You for welcoming sinners. Help us repent and rejoice when others come to You. Amen."
     ]
   },
@@ -344,7 +344,7 @@
     ],
     "small": [
       "Хто стояв віддалік і не підводив очей?",
-      "Who stood far away and looked down?"
+      "Who stood far away and wouldn’t even look up?"
     ],
     "older": [
       "Про що просив митник і про що говорив фарисей?",
@@ -357,6 +357,10 @@
     "prayer": [
       "Боже, прости нам, що ми дивимося на інших зверхньо. Змилуйся над нами заради Ісуса. Амінь.",
       "God, forgive us for looking down on others. Have mercy on us for Jesus’ sake. Amen."
+    ],
+    "note": [
+      "Митники тоді збирали гроші для влади, і багато людей їх зневажали.",
+      "Tax collectors gathered money for the rulers, and many people despised them."
     ]
   },
   {
@@ -447,8 +451,8 @@
       "What happened to the stone at the tomb?"
     ],
     "older": [
-      "Чи відразу апостоли повірили жінкам?",
-      "Did the apostles believe the women right away?"
+      "Що апостоли подумали про слова жінок?",
+      "What did the apostles think of the women’s words?"
     ],
     "adult": [
       "Що змінилося для жінок, коли вони пригадали слова Ісуса?",

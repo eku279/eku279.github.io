@@ -111,7 +111,7 @@ class Page(unittest.TestCase):
                 self.assertEqual(p.inner_text('.plan .prayer'), d.locator('.prayer').inner_text())
                 self.assertEqual(p.inner_text('.plan .point'), d.locator('.point').inner_text())
                 self.assertEqual(p.inner_text('.plate'),d.locator('.ref').inner_text())
-                self.assertEqual(p.locator('#warning aside').count(),int(i in (4,5,13)))
+                self.assertEqual(p.locator('#warning aside').count(),int(i in (4,5,11,13)))
                 self.assertEqual(p.locator('#verses [lang='+lang+'] [data-verse-key]').all_text_contents(),
                                  [data[str(c)][str(n)] for n in range(start,end+1)])
                 self.fits(p)
