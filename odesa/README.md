@@ -42,6 +42,14 @@ Tap who is ill and what happened, and the page gives Ukrainian to show someone o
 
 **https://eku279.github.io/odesa/103/**
 
+## 把押金要回来 / Get your deposit back
+
+搬走前按日期做什么，可以直接发给房东的乌克兰语，房东找借口时怎么回答，押金收据和交房单，离开乌克兰以后还能做什么。中文、英文、乌克兰文。由AI（Claude）制作，没有经过律师或母语者审核，不是法律意见。欢迎指正。
+
+What to do before moving out, with dates; Ukrainian messages to send the landlord; answers to common excuses; a deposit receipt and a handover record; what still works from abroad. Made with AI (Claude); no lawyer or native speaker has checked it, and it isn't legal advice. Corrections are welcome.
+
+**https://eku279.github.io/odesa/deposit/**
+
 ## 内容 / Contents
 
 - 来之前：该不该来、签证和文件、行李、路线 / Before you come: deciding, visa and papers, packing, the route
