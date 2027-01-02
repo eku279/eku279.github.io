@@ -1,0 +1,257 @@
+{
+ "day": 35,
+ "date": "2027-01-02",
+ "slot": "afternoon",
+ "title": "Скільки тобі років? Planning an English club for children",
+ "grammar": {
+  "title": "Dative 1/3: to me, to you, to him (мені подобається, нам треба, їй сім років)",
+  "intro": "Today you start a new case, the dative. It answers the question Кому? = To whom? You already know one of its words: мені. Ukrainian uses the dative in three places where English uses I, you or he. Liking: Мені подобається ця ідея. = I like this idea. Needing: Мені треба йти. = I need to go. Age: Мені двадцять років. = I am twenty. So in these three sentences don't start with я. Today you learn these words, from мені to їм. The table shows them in sentences about planning a club for children.",
+  "table": [
+   [
+    "я · I",
+    "мені",
+    "Мені подобається ця ідея."
+   ],
+   [
+    "ти · you (one friend, a child)",
+    "тобі",
+    "Скільки тобі років?"
+   ],
+   [
+    "він · he",
+    "йому",
+    "Йому сім років."
+   ],
+   [
+    "вона · she",
+    "їй",
+    "Їй треба вивчити ці слова."
+   ],
+   [
+    "ми · we",
+    "нам",
+    "Нам потрібна велика кімната."
+   ],
+   [
+    "ви · you (more people, or polite)",
+    "вам",
+    "Вам подобається наш план?"
+   ],
+   [
+    "вони · they",
+    "їм",
+    "Їм подобаються короткі пісні."
+   ],
+   [
+    "діти · children",
+    "дітям",
+    "Дітям потрібні ігри."
+   ],
+   [
+    "хто · who",
+    "кому",
+    "Кому потрібен підручник?"
+   ]
+  ],
+  "tips": [
+   "With подобається, look at the thing you like, not at the person. One thing: Мені подобається ця пісня. Many things: Мені подобаються ці пісні.",
+   "There are two ways to say need. With a verb, use треба, which never changes: Нам треба купити м'яч. With a thing, use потрібен, and it agrees with the thing: потрібен м'яч, потрібна дошка, потрібне світло, потрібні ручки.",
+   "For age, the number decides the word. After 2, 3 and 4 say роки: Йому чотири роки. From 5 to 20 say років: Їй вісім років. From 21 on, look at the last word of the number: двадцять один рік, двадцять два роки, двадцять п'ять років, тридцять років."
+  ],
+  "drill": [
+   {
+    "q": "Привіт! Скільки ___ років? (ти)",
+    "opts": [
+     "тебе",
+     "тобі",
+     "ти",
+     "тебя"
+    ],
+    "a": "тобі",
+    "en": "Hi! How old are you? (age: dative, ти becomes тобі; тебя is Russian)"
+   },
+   {
+    "q": "Дітям ___ ці короткі вправи. (подобатися)",
+    "opts": [
+     "подобається",
+     "подобатися",
+     "подобаються",
+     "подобаємося"
+    ],
+    "a": "подобаються",
+    "en": "The children like these short exercises. (many exercises: подобаються)"
+   },
+   {
+    "q": "Це Олена. Скоро ___ буде вісім років. (вона)",
+    "opts": [
+     "вона",
+     "її",
+     "ей",
+     "їй"
+    ],
+    "a": "їй",
+    "en": "This is Olena. She will soon be eight. (age: dative, вона becomes їй; ей is Russian)"
+   },
+   {
+    "q": "Для клубу нам ___ велика кімната. (потрібен)",
+    "opts": [
+     "потрібна",
+     "потрібен",
+     "потрібно",
+     "потрібні"
+    ],
+    "a": "потрібна",
+    "en": "For the club we need a big room. (кімната is feminine: потрібна)"
+   },
+   {
+    "q": "Після заняття діти граються з ___. (м'яч)",
+    "opts": [
+     "м'ячом",
+     "м'яч",
+     "м'ячем",
+     "м'яча"
+    ],
+    "a": "м'ячем",
+    "en": "After the class the children play with a ball. (з + instrumental; after ч: -ем, like ключем)"
+   },
+   {
+    "q": "Мабуть, ___ подобається наша ідея. (вони)",
+    "opts": [
+     "вони",
+     "їм",
+     "їх",
+     "ними"
+    ],
+    "a": "їм",
+    "en": "They probably like our idea. (liking: dative, вони becomes їм)"
+   },
+   {
+    "q": "Наша церква між мостом і ___. (парк)",
+    "opts": [
+     "парку",
+     "парк",
+     "паркем",
+     "парком"
+    ],
+    "a": "парком",
+    "en": "Our church is between the bridge and the park. (між + instrumental: -ом, like мостом)"
+   },
+   {
+    "q": "Максим теж прийде до клубу, але спочатку ___ треба купити ручки. (він)",
+    "opts": [
+     "йому",
+     "його",
+     "він",
+     "ним"
+    ],
+    "a": "йому",
+    "en": "Maksym will come to the club too, but first he needs to buy pens. (needing: dative, він becomes йому)"
+   }
+  ]
+ },
+ "gloss": {
+  "але": "but",
+  "буде": "will be · from бу́ти, future, he / she / it",
+  "вам": "to you · from ви, dative (вам подобається = you like)",
+  "велика": "big · from вели́кий, feminine",
+  "ви": "you (more than one person, or polite)",
+  "вивчити": "to learn (result)",
+  "вона": "she; for her age say їй",
+  "вони": "they; for \"they like\" say їм подобається",
+  "вправи": "exercises · from впра́ва, nominative plural",
+  "він": "he; for \"he needs\" say йому треба",
+  "вісім": "eight",
+  "граються": "play, are playing · from гра́тися, present, they",
+  "два": "two",
+  "двадцять": "twenty",
+  "для": "for (+ genitive)",
+  "до": "to (+ genitive)",
+  "дошка": "board",
+  "діти": "children",
+  "дітям": "to children · from ді́ти, dative (дітям подобається = children like)",
+  "ей": "wrong: Russian form; say їй",
+  "ем": "instrumental ending after ж, ч, ш, щ",
+  "з": "with (+ instrumental)",
+  "заняття": "class, lesson; also its genitive (після заняття = after the class)",
+  "його": "him · from він, accusative or genitive; for \"he needs\" say йому треба",
+  "йому": "to him · from він, dative (йому треба = he needs to)",
+  "йти": "to go (on foot)",
+  "клубу": "club · from клуб, genitive (для клубу = for the club)",
+  "ключем": "key · from ключ, instrumental (with a key)",
+  "кому": "to whom · from хто, dative (кому потрібен = who needs)",
+  "короткі": "short · from коро́ткий, plural",
+  "купити": "to buy (result)",
+  "кімната": "room",
+  "м'яч": "ball; after з (with) say м'ячем",
+  "м'яча": "ball · from м'яч, genitive; after з (with) say м'ячем",
+  "м'ячем": "ball · from м'яч, instrumental (з м'ячем = with a ball)",
+  "м'ячом": "wrong form; after ч say м'ячем",
+  "мабуть": "probably",
+  "максим": "Maksym (a man's name)",
+  "мені": "to me · from я, dative (мені подобається = I like)",
+  "ми": "we",
+  "мостом": "bridge · from міст, instrumental (між мостом і парком = between the bridge and the park)",
+  "між": "between (+ instrumental)",
+  "нам": "to us · from ми, dative (нам треба = we need to)",
+  "наш": "our (masculine)",
+  "наша": "our · from наш, feminine",
+  "ним": "him · from він, instrumental (з ним = with him); for \"he needs\" say йому треба",
+  "ними": "them · from вони́, instrumental (з ними = with them); for \"they like\" say їм подобається",
+  "один": "one (masculine)",
+  "олена": "Olena (a woman's name)",
+  "ом": "instrumental ending: парком, мостом",
+  "п'ять": "five",
+  "парк": "park; after між say парком",
+  "паркем": "wrong form; say парком",
+  "парком": "park · from парк, instrumental (між мостом і парком = between the bridge and the park)",
+  "парку": "park · from парк, genitive or locative (в парку = in the park); after між say парком",
+  "план": "plan",
+  "подобатися": "to be pleasing; мені подобається = I like",
+  "подобаються": "are pleasing · from подо́батися, present, they (many things: мені подобаються = I like them)",
+  "подобаємося": "we are pleasing · from подо́батися, present, we; for many things say подобаються",
+  "подобається": "is pleasing · from подо́батися, present, he / she / it (one thing: мені подобається = I like it)",
+  "потрібен": "needed (masculine): нам потрібен м'яч = we need a ball",
+  "потрібна": "needed · from потрі́бен, feminine",
+  "потрібне": "needed · from потрі́бен, neuter",
+  "потрібно": "it is necessary; with велика кімната say потрібна",
+  "потрібні": "needed · from потрі́бен, plural",
+  "привіт": "hi",
+  "прийде": "will come · from прийти́, future, he / she",
+  "підручник": "textbook",
+  "після": "after (+ genitive)",
+  "пісня": "song",
+  "пісні": "songs · from пі́сня, nominative plural",
+  "роки": "years · from рік, nominative plural (after 2, 3, 4)",
+  "років": "years · from рік, genitive plural (after 5 to 20, and after скільки)",
+  "ручки": "pens · from ру́чка, plural",
+  "рік": "year (after 1)",
+  "світло": "light",
+  "скоро": "soon",
+  "скільки": "how much, how many",
+  "слова": "words · from сло́во, plural",
+  "спочатку": "first, at first",
+  "сім": "seven",
+  "тебе": "you · from ти, genitive or accusative; for age say тобі",
+  "тебя": "wrong: Russian form; say тобі",
+  "теж": "too, also",
+  "ти": "you (one friend); for age say тобі",
+  "тобі": "to you · from ти, dative (скільки тобі років? = how old are you?)",
+  "треба": "it is necessary, need to (never changes)",
+  "тридцять": "thirty",
+  "хто": "who",
+  "це": "this is",
+  "церква": "church",
+  "ця": "this · from цей, feminine",
+  "ці": "these · from цей, plural",
+  "ч": "the letter ч",
+  "чотири": "four",
+  "я": "I",
+  "і": "and",
+  "ігри": "games · from гра, nominative plural",
+  "ідея": "idea",
+  "їй": "to her · from вона́, dative (їй сім років = she is seven)",
+  "їм": "to them · from вони́, dative (їм подобається = they like)",
+  "їх": "them · from вони́, accusative or genitive; for \"they like\" say їм подобається",
+  "її": "her · from вона́, accusative or genitive; for her age say їй"
+ }
+}
