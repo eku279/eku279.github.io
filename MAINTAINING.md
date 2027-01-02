@@ -6,7 +6,9 @@ The videos and podcast behind many of these pages have their own index, the [Ref
 
 | Folder | Page |
 |---|---|
-| [`today`](https://eku279.github.io/today/) | Слово на сьогодні, a passage from John and prayers for each day |
+| [`vsi`](https://eku279.github.io/vsi/) | Усі сторінки / All pages: every page in groups. **A new page gets its door here**, in `vsi/index.html` (a line `<li>` in the group where it fits), not on the home page. The search finds it from there |
+| [`napysaty`](https://eku279.github.io/napysaty/) | Написати Едісонові / Write to Edison: a letter for people without Instagram. It goes to Edison’s private Google Form, and Google tells him by email; the page promises that only he reads it. Nothing is kept in the browser. Someone who writes that they don’t want to live, or are being hurt at home, sees a phone number at once (`SOS`, the same words as in `search.js`): keep that, the line for people under 18 and the one about urgent help |
+| [`today`](https://eku279.github.io/today/) | Слово на сьогодні, a passage from John and prayers for each day. `today/index.html` holds only the newest day; every day has a page of its own, `today/day-3/`. To add a day, copy the newest block in `DAYS`, raise `n`, fill it in and add its picture to `ART`, as always: GitHub then runs `tools/today.mjs`, which moves the older day out and writes all pages. To correct an older day, change its block in `today/day-<n>/index.html`; to change the look or a label, change only `today/index.html`; then run `node tools/today.mjs`. Never edit `LIST` or the text between `<!--plain-->` and `<!--/plain-->` |
 | [`start`](https://eku279.github.io/start/) | З чого почати / Where to start: short reading paths for people who are new to the Bible. «Що в тебе зараз?» (What are you going through?, `#needs`) gives six readings for each of seven needs (`chains` belongs to `vilni`); what someone picks there is never stored. Both lists are in `start/paths.json`; the readings themselves are those of `chapters` and `sections` |
 | [`topics`](https://eku279.github.io/topics/) | Знайти за темою / Find by topic: 39 topics, each with a page that joins readings, lessons, questions, doctrines, words, help and videos. To add or change a topic, edit `topics/topics.json`; `tools/topics.py` looks up the titles and writes the pages. The search box understands everyday sentences in both languages (`topics/find.js`): the phrases stand under `say` in `topics.json`, and `node tools/test_topics.mjs` tests it. What people type stays in their browser. Words about not wanting to live, or about violence at home, bring up a phone number first: keep that |
 | [`chapters`](https://eku279.github.io/chapters/) | Біблія, розділ за розділом: a short devotional on each of the 1,189 chapters. The texts are in `chapters/data`, one file per book; `index.json` is the menu. Each chapter has its own address, `chapters/john-3/` and `chapters/john-3/en/`: those pages are written by `tools/readings.py`, so never edit them. How the texts are written: `chapters/GUIDE.md`; `tools/chapters.py` builds the data |
@@ -246,7 +248,7 @@ Every door of the courtyard has a plate with the name of its page, in Ukrainian 
 
 ## Picture cards on the home page
 
-Each part of the home page starts with a few picture cards: windows (`.wins`) for pages, screens (`.screens`) for games. The pictures are in `home/` (480 × 480, no words in them), cut from the `share.png` of those pages, from the first window of `koly` and from the cover of the book on Samuel. The others come straight from `scenes` and `games`. The groups under them (`.grp`) still list every page: a new page gets a door there, and a card only in place of another one.
+The home page has four picture cards (`.wins`) under “Start here”. The pictures are in `home/` (480 × 480, no words in them), cut from the `share.png` of those pages, from the first window of `koly` and from the cover of the book on Samuel. Keep it at four: a new card only in place of another one. Under them stand the groups of `vsi`, and nothing else: until January 2027 the home page listed every page itself, and nobody could find anything.
 
 The moving picture at the top of README.md is `.github/preview.gif`, a recording of the home page, Psalm 1 and Two by Two.
 
@@ -256,7 +258,15 @@ The moving picture at the top of README.md is `.github/preview.gif`, a recording
 
 ## "What do you need today?"
 
-The home page starts with six buttons (`#need` in `index.html`). Each opens a short list of links, written as something a person would say. A new page that answers a need gets a line there as well as its door. The doors stand in groups that open with a tap (`.grp`). Keep each list at six lines or fewer. What people tap is never stored or sent.
+The home page starts with six buttons (`#need` in `index.html`). Each opens a short list of links, written as something a person would say. A new page that answers a need may get a line there, in place of a weaker one, as well as its door in `vsi`. Keep each list at six lines or fewer. What people tap is never stored or sent.
+
+## Search
+
+The home page, `vsi` and `404.html` have one search box: `search.js`, with its look in `search.css`. It looks through `search.json`, a list of the doors of `vsi`, the topics, the talks, the lessons of `counsel`, the windows of `koly`, the doctrines and the games, with the rules of “Find by topic” (`topics/find.js`), and it understands «Івана 3» and “Romans 8”. What people type stays in their browser. Words about not wanting to live, or about violence at home, bring up a phone number first: keep that.
+
+- `python3 tools/search.py` writes `search.json`; GitHub does it after a change and every Monday. More words for a page that people may type: `WORDS` in that file.
+- `404.html` is what GitHub shows for a wrong address. It is opened at any depth, so its links must start with `/`.
+- `front.css` and `lang.js` hold the common look and the language switch of `vsi`, `napysaty` and `404.html`.
 
 ## Visit counter
 

@@ -116,6 +116,28 @@ with sync_playwright() as p:
     hard = [t["id"] for t in json.loads((ROOT / "topics/topics.json").read_text("utf-8"))["topics"] if t.get("group") == "hard"]
     ok("…and knows every topic of the group for hard times", hard and all(re.search(quiet, f"/topics/{t}/") for t in hard), [t for t in hard if not re.search(quiet, f"/topics/{t}/")])
 
+    # --- the search of the home page: everyday words, a chapter, and a phone number for someone in danger
+    site.asked.clear()
+    g = new("/"); say = lambda q: (g.fill("#sq", ""), g.fill("#sq", q), g.wait_for_timeout(500), g.inner_text(".sr"))[-1]   # noqa: E731
+    g.click("#sq"); g.wait_for_timeout(500)
+    for q, want in {"робота": "Резюме разом", "стоматолог": "Зуби й очі", "не можу заснути": "Тривога", "Рим 8": "Римлян 8", "qwzx": "нічого не знайшлося"}.items():
+        ok(f"search: {q}", want in say(q), g.inner_text(".sr"))
+    ok("search: someone who doesn't want to live sees the phone number first", g.locator(".sr .sos").count() == 0 and say("не хочу жити").strip().startswith("Якщо ти в небезпеці") and "0800210160" in g.get_attribute(".sr .sos a", "href"))
+    ok("search: violence at home too", "15-47" in say("чоловік мене б’є"))
+    g.click('[data-s="en"]'); ok("search: the same in English", "Is this a scam?" in say("scam") and "John 3" in say("John 3:16") and not g.errs, g.errs)
+    ok("nobody is told what was typed", not [a for a in site.asked if re.search("scam|%D0", a[0] + a[1])])
+    site.rules = [("search.json", "fail")]; g = new("/"); g.fill("#sq", "робота"); g.wait_for_timeout(400); ok("search: says when it doesn't load", "/vsi/" in g.inner_html(".sr")); site.rules = []
+
+    # --- the letter to Edison
+    g = new("/napysaty/"); g.click("#go"); ok("/napysaty/ asks for a few words first", g.inner_text("#e-message") and g.evaluate("document.activeElement.name") == "message")
+    g.fill("[name=message]", "Test"); g.click("#go"); g.wait_for_selector("#bad a"); ok("/napysaty/ says that it didn't send and keeps the text", g.input_value("[name=message]") == "Test" and not g.errs, g.errs)
+    g.fill("[name=message]", "Я не хочу жити"); g.wait_for_timeout(500); ok("/napysaty/ shows a phone number to someone in danger", "0800210160" in g.inner_html("#sos"))
+
+    # --- the days of today: old links lead to the page of that day
+    g = new("/today/#day-3-pray"); g.wait_for_url("**/today/day-3/#pray"); ok("/today/#day-3-pray opens day 3", "1:9" in g.inner_text("#day") and not g.errs, g.errs)
+    g = new("/today/"); newest = g.inner_text("#day"); g.locator(".nav a:not(.btn)").click(); g.wait_for_selector(".nav a.btn"); g.locator(".nav a.btn").click(); g.wait_for_timeout(400)
+    ok("/today/: a day back and a day on is the newest day again", g.inner_text("#day") == newest and g.url.endswith("/today/"), g.url)
+
     # --- the keyboard and screen readers
     g = new("/"); g.focus(".ask button"); g.keyboard.press("Enter"); g.wait_for_timeout(300)
     ok("the home page: after a need, the next stop is its first answer", g.evaluate("document.activeElement.innerText") == "У мене горе", g.evaluate("document.activeElement.outerHTML"))

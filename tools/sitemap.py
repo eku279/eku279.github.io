@@ -4,7 +4,7 @@
 
 Every index.html is listed, and every other page that names itself in <link rel="canonical">.
 Pages that only send the reader on, templates and pages marked noindex are left out.
-The short list leaves out the single chapters, passages, topics, lessons and silly games: they are most of the long list,
+The short list leaves out the single chapters, passages, topics, days, lessons and silly games: they are most of the long list,
 and a new site gets only a few visits from Google a day. The Reformed Library writes a list of its own; robots.txt points to all three.
 """
 import re
@@ -25,7 +25,7 @@ def address(page):
 
 
 pages = sorted({a for p in ROOT.rglob("*.html") if ".git" not in p.parts and p.name != "template.html" and (a := address(p))})
-main = [a for a in pages if not re.match(HOME + r"(chapters|sections|topics|english|silly)/.", a)]
+main = [a for a in pages if not re.match(HOME + r"(chapters|sections|topics|english|silly|today)/.", a)]
 for name, some in ("sitemap.xml", pages), ("sitemap-main.xml", main):
     (ROOT / name).write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"<url><loc>{a}</loc></url>\n" for a in some) + "</urlset>\n", encoding="utf-8")

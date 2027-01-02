@@ -58,8 +58,8 @@ const make = topics => {
   };
 };
 
-if (typeof document === 'undefined') globalThis.makeFind = make;
-else {
+globalThis.makeFind = make;   // search.js uses it too, on the home page and others
+if (typeof document !== 'undefined' && document.getElementById('hits')) {
   const $ = id => document.getElementById(id), q = $('q'), rows = [...document.querySelectorAll('[data-id]')];
   const find = make(rows.map(li => ({id: li.dataset.id, name: li.dataset.name, line: li.dataset.line, find: li.dataset.find, say: li.dataset.say})));
   const look = () => {

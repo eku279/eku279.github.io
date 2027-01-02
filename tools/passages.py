@@ -59,9 +59,8 @@ def add(kind, uk, en, url, found, main=()):
 
 
 def today():
-    for n, uk, en in re.findall(r"\{n:(\d+),.*?\nua:\{ref:'([^']+)'.*?\nen:\{ref:'([^']+)'", read("today/index.html"), re.S):
-        titles = [re.search(rf"ref:'{re.escape(r)}',(?:from:\d+,)?title:'((?:[^'\\]|\\.)*)'", read("today/index.html"))[1].replace("\\'", "’") for r in (uk, en)]
-        add("today", *titles, f"/today/#day-{n}", [], refs(en))
+    for n, _, en, *titles in json.loads(re.search(r"const LIST=(\[.*?\]);\n", read("today/index.html"), re.S)[1]):   # written by tools/today.mjs
+        add("today", *titles, f"/today/day-{n}/", [], refs(en))
 
 
 def by_chapter():

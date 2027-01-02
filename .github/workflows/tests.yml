@@ -24,6 +24,8 @@ jobs:
         run: python3 tools/check_links.py --here
       - name: Does the topic search understand everyday sentences?
         run: node tools/test_topics.mjs
+      - name: Can every day of the daily reading be read?
+        run: node tools/today.mjs | tail -1
       - name: Are the two help pages built from their newest rules?
         run: |
           python3 dokazy/build.py
