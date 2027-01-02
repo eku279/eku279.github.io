@@ -48,6 +48,7 @@ window.SHELF = [
     ['in', '/interpreter/', '#3f5f8a', '#ffd8c7', 'Перекладаєш проповідь?', 'Interpreting a sermon?', 'Помічник перекладача проповіді', 'Sermon interpreter’s helper', 'Вірші й церковні слова двома мовами', 'Verses and church words in two languages'],
     ['dz', '/dzvinok/', '#2340a8', '#ffe08a', 'Хто подзвонить самотнім?', 'Who will call the lonely?', 'Дзвінок щочетверга', 'A call every Thursday', 'Усе для щотижневих дзвінків літнім людям', 'All you need for weekly calls to older people'],
     ['ve', '/veteran/', '#43264f', '#ffd35c', 'Як зустріти ветерана?', 'How do you welcome a veteran?', 'Місце для ветерана', 'A seat for a veteran', 'Перші хвилини, слова, зала, план на місяць', 'The first minutes, words, the building, a month’s plan'],
+    ['di', '/dity/', '#14264a', '#ffc52e', 'Починаєте дитяче служіння?', 'Starting a children’s ministry?', 'Дитяче служіння з нуля', 'Children’s ministry from scratch', 'Безпека, помічники, година з дітьми, аркуші для друку', 'Safety, helpers, an hour with the children, sheets to print'],
     ['sv', '/svitlo/', '#371d3c', '#ffe3a3', 'Служіння без світла?', 'A service without power?', 'Церква без світла', 'Church without power', 'План на випадок відключення', 'A plan for power cuts']]]
 ];
 window.SETS = [

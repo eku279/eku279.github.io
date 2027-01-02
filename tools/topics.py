@@ -76,6 +76,7 @@ PAGE = {
     "/simia/": ("Чотирнадцять вечорів з Євангелієм від Луки", "Fourteen evenings in Luke’s Gospel"),
     "/shliakh/": ("Навчання вдома рік за роком, від народження до 18 років", "Learning at home year by year, from birth to 18"),
     "/books/": ("Біблійні історії для читання вголос", "Bible stories to read aloud"),
+    "/dity/": ("Для церкви: як почати дитяче служіння", "For a church: how to start a children’s ministry"),
     "/klub/": ("Шість занять, щоб допомагати дітям з уроками", "Six sessions for a homework club"),
     "/chytannia/": ("Тренажер читання для підлітків", "Reading practice for teenagers"),
     "/arminianism/": ("Як погляд на благодать змінює проповідь, молитву й опіку про людей", "How a view of grace changes preaching, prayer and care for people"),
