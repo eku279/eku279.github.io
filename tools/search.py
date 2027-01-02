@@ -39,6 +39,7 @@ WORDS = {
     "/counsel/": "тривога гнів провина сором прощення шлюб звички anxiety worry anger guilt shame forgiveness marriage habits counseling",
     "/dytyna/": "дитина смерть похорон сумує child grief funeral",
     "/dopomoha/": "гроші виплати допомога субсидія пільги впо переселенець пенсія соціальна money benefits payments subsidy displaced idp welfare",
+    "/posvidka/": "посвідка проживання іноземець іноземка віза міграційна служба дмс волонтер місіонер residence permit trp visa foreigner migration volunteer missionary posvidka",
     "/zuby-ochi/": "стоматолог зуб зуби очі окуляри офтальмолог лікар dentist tooth teeth eyes glasses doctor",
     "/rezume/": "робота резюме вакансія співбесіда роботодавець cv resume job work vacancy interview employer",
     "/oblik/": "військовий облік тцк повістка відстрочка призов 18 25 резерв military registration draft summons deferment",

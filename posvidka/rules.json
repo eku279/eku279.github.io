@@ -1,0 +1,705 @@
+{
+ "checked": "2027-01-02",
+ "note": "Unofficial. Temporary residence permit in Ukraine. Every text is [Ukrainian, English]. No personal data.",
+ "src": {
+  "L": [
+   "Закон № 3773-VI про правовий статус іноземців",
+   "Law 3773-VI on the legal status of foreigners",
+   "https://zakon.rada.gov.ua/laws/show/3773-17"
+  ],
+  "P": [
+   "Порядок оформлення посвідки, постанова № 322",
+   "The permit procedure, Cabinet Resolution 322",
+   "https://zakon.rada.gov.ua/laws/show/322-2018-%D0%BF"
+  ],
+  "M": [
+   "Сторінка Державної міграційної служби",
+   "Migration Service page on the permit",
+   "https://dmsu.gov.ua/poslugi/dokumentuvannya-inozemcziv/tymchasove-prozhivannya.html"
+  ],
+  "F": [
+   "ДМС: вартість з 1 січня 2027 року",
+   "Migration Service: prices from 1 January 2027",
+   "https://dmsu.gov.ua/news/dms/22521.html"
+  ],
+  "N": [
+   "Національна соціальна сервісна служба: для організацій",
+   "National Social Service: for organisations",
+   "https://nssu.gov.ua/volonterstvo/informatsiia-dlia-ustanov-ta-orhanizatsii"
+  ],
+  "V": [
+   "Нацсоцслужба: нові правила для волонтерів (PDF, англійською)",
+   "National Social Service: the new rules for volunteers (PDF)",
+   "https://nssu.gov.ua/storage/app/sites/22/uploaded-files/volonterstov-eng-3-info-3.pdf"
+  ],
+  "R": [
+   "Закон № 1871-IX про реєстрацію місця проживання",
+   "Law 1871-IX on registering an address",
+   "https://zakon.rada.gov.ua/laws/show/1871-20"
+  ],
+  "K": [
+   "Кодекс про адміністративні правопорушення, стаття 203",
+   "Code of Administrative Offences, article 203",
+   "https://i.factor.ua/ukr/law-42/section-228/article-35634"
+  ],
+  "C": [
+   "Центр демократії та верховенства права: контакти ДМС для волонтерів",
+   "Centre for Democracy and Rule of Law: contacts for volunteers",
+   "https://cedem.org.ua/en/news/new-rules-foreign-volunteers/"
+  ],
+  "J": [
+   "Resident: посвідка на підставі роботи",
+   "Resident, a law firm: permits for work",
+   "https://resident.in.ua/en/knowledge/temporary-residence/residence-permit-work"
+  ],
+  "W": [
+   "Закон № 3236-VI про волонтерську діяльність",
+   "Law 3236-VI on volunteering",
+   "https://zakon.rada.gov.ua/laws/show/3236-17"
+  ],
+  "D": [
+   "ДП «Документ»: вартість",
+   "ДП «Документ»: prices",
+   "https://ukraina.pasport.org.ua/services/temporary-residence-permit"
+  ]
+ },
+ "common": [
+  {
+   "n": [
+    "Паспортний документ",
+    "Passport"
+   ],
+   "who": [
+    "ви",
+    "you"
+   ],
+   "how": [
+    "Оригінал, його відразу повернуть. Якщо вам потрібна віза типу D, візьміть і копію сторінки з нею. Маєте кілька громадянств? Потрібні всі паспорти.",
+    "The original; you get it back at once. If you need a type D visa, also a copy of the page with the visa. Several citizenships? Bring every passport."
+   ]
+  },
+  {
+   "n": [
+    "Засвідчений переклад сторінки паспорта з особистими даними",
+    "Certified Ukrainian translation of the passport page with your details"
+   ],
+   "who": [
+    "перекладач і нотаріус",
+    "a translator and a notary"
+   ],
+   "how": [
+    "Оригінал перекладу залишиться в міграційній службі. Замовте одразу два: другий знадобиться, коли реєструватимете адресу.",
+    "The Migration Service keeps the original translation. Order two at once: you need the second one to register your address."
+   ]
+  },
+  {
+   "n": [
+    "Поліс медичного страхування",
+    "Health insurance policy"
+   ],
+   "who": [
+    "страхова компанія",
+    "an insurance company"
+   ],
+   "how": [
+    "Оригінал. Поліс має діяти весь строк посвідки, а не лише перші місяці.",
+    "The original. It must cover the whole term of the permit, not only the first months."
+   ]
+  },
+  {
+   "n": [
+    "Документ про сплату адміністративного збору",
+    "Receipt for the fee"
+   ],
+   "who": [
+    "ви, після оплати",
+    "you, after paying"
+   ],
+   "how": [
+    "Оригінал. З 1 січня 2027 року разом 1176 грн. Докладніше в розділі «Скільки це коштує».",
+    "The original. From 1 January 2027 it is 1,176 UAH in all. See “What it costs”."
+   ]
+  },
+  {
+   "n": [
+    "Документ із податковим номером (РНОКПП)",
+    "Document with your Ukrainian tax number"
+   ],
+   "who": [
+    "податкова служба",
+    "the tax service"
+   ],
+   "how": [
+    "Лише якщо він у вас уже є.",
+    "Only if you already have one."
+   ]
+  },
+  {
+   "n": [
+    "Договір оренди або інший документ про житло",
+    "Lease or another paper about your home"
+   ],
+   "who": [
+    "власник житла",
+    "the owner of your home"
+   ],
+   "how": [
+    "Не обов'язково, але радимо. Без нього двоє працівників прийдуть перевірити адресу.",
+    "Not required, but we suggest it. Without it, two officers will come to check the address."
+   ]
+  }
+ ],
+ "groups": {
+  "volunteer": {
+   "b": [
+    "Волонтерство",
+    "Volunteering"
+   ],
+   "v": "no",
+   "visa": [
+    "Під час воєнного стану й ще рік після нього віза типу D не потрібна. Виняток не діє для громадян Росії. Правила в'їзду не змінилися: кому потрібна віза, щоб в'їхати, тому вона потрібна й далі.",
+    "During martial law and for one year after it, you don't need a type D visa. This doesn't apply to Russian citizens. The entry rules are unchanged: if you need a visa to enter Ukraine, you still need it."
+   ],
+   "papers": [
+    {
+     "n": [
+      "Подання організації, що залучає волонтерів",
+      "Request from the organisation that engages you"
+     ],
+     "who": [
+      "організація, у якій ви волонтерите",
+      "the organisation you volunteer with"
+     ],
+     "how": [
+      "Відомості про організацію мають бути на сайті Національної соціальної сервісної служби.",
+      "The organisation's details must be published on the website of the National Social Service."
+     ]
+    },
+    {
+     "n": [
+      "Свідоцтво про державну реєстрацію організації",
+      "State registration certificate of the organisation"
+     ],
+     "who": [
+      "та сама організація",
+      "the same organisation"
+     ],
+     "how": [
+      "Оригінал показують, копія залишається у справі.",
+      "The original is shown and a copy stays in your file."
+     ]
+    }
+   ],
+   "last": [
+    "Щонайбільше рік, потім її можна обміняти на нову.",
+    "At most one year, then it can be renewed."
+   ],
+   "trap": [
+    "Якщо вас залучає організація, якої немає в переліку, за цією підставою посвідки не дадуть. Перевірте <a href=\"https://nssu.gov.ua/volonterstvo/ustanovy-shcho-zaluchaiut-do-svoiei-diialnosti-volonteriv-dlia-provadzhennia-volonterskoi-diialnosti-na-terytorii-ukrainy\" target=\"_blank\" rel=\"noopener noreferrer\">перелік на сайті служби</a>, перш ніж щось обіцяти чи купувати. Для міжнародних і регіональних волонтерських програм правила трохи інші: там подання готує державний орган, який відповідає за програму.",
+    "If you volunteer with an organisation that isn't on the list, you can't get the permit for this reason. Check <a href=\"https://nssu.gov.ua/volonterstvo/ustanovy-shcho-zaluchaiut-do-svoiei-diialnosti-volonteriv-dlia-provadzhennia-volonterskoi-diialnosti-na-terytorii-ukrainy\" target=\"_blank\" rel=\"noopener noreferrer\">the list on the service's website</a> before you promise or buy anything. International and regional volunteer programmes work a little differently: there the request comes from the state body in charge of the programme."
+   ],
+   "src": [
+    "L",
+    "P",
+    "V"
+   ]
+  },
+  "church": {
+   "b": [
+    "Церковне або релігійне служіння",
+    "Church or religious work"
+   ],
+   "v": "yes",
+   "visa": [
+    "Спершу потрібна довгострокова віза типу D. Її оформлює посольство чи консульство України за кордоном.",
+    "You first need a long-stay type D visa from a Ukrainian embassy or consulate abroad."
+   ],
+   "papers": [
+    {
+     "n": [
+      "Подання релігійної організації",
+      "Request from the religious organisation"
+     ],
+     "who": [
+      "церква чи інша релігійна організація, яка вас запрошує",
+      "the church or other religious organisation that invites you"
+     ],
+     "how": [
+      "Його готує сама організація.",
+      "The organisation writes it."
+     ]
+    },
+    {
+     "n": [
+      "Погодження державного органу, який зареєстрував релігійну організацію",
+      "Approval from the state body that registered the organisation"
+     ],
+     "who": [
+      "державний орган, а не церква",
+      "a state body, not the church"
+     ],
+     "how": [
+      "Його отримує церква. Назва органу є в її реєстраційних документах. Почніть із цього документа.",
+      "The church obtains it. The name of the body is in the church's registration papers. Start with this one."
+     ]
+    }
+   ],
+   "last": [
+    "Щонайбільше рік, потім її можна обміняти на нову.",
+    "At most one year, then it can be renewed."
+   ],
+   "trap": [
+    "Багато хто думає, що пільга для волонтерів без візи типу D діє й для місіонерів. У законі названо лише волонтерів і працівників гуманітарних представництв, а релігійних працівників там немає. Запитайте в міграційній службі про свій випадок, перш ніж їхати.",
+    "Many people think that missionaries can also use the volunteers' exception from the type D visa. The law names only volunteers and staff of humanitarian offices, not religious workers. Ask the Migration Service about your own case before you travel."
+   ],
+   "src": [
+    "L",
+    "P"
+   ]
+  },
+  "study": {
+   "b": [
+    "Навчання",
+    "Study"
+   ],
+   "v": "yes",
+   "visa": [
+    "Спершу потрібна довгострокова віза типу D. Її оформлює посольство чи консульство України за кордоном.",
+    "You first need a long-stay type D visa from a Ukrainian embassy or consulate abroad."
+   ],
+   "papers": [
+    {
+     "n": [
+      "Копії наказів про зарахування та про періоди навчання",
+      "Copies of the school's orders on enrolment and on study periods"
+     ],
+     "who": [
+      "ваш заклад освіти",
+      "your school or university"
+     ],
+     "how": [
+      "Заклад має їх засвідчити.",
+      "The school must certify them."
+     ]
+    },
+    {
+     "n": [
+      "Зобов'язання закладу освіти повідомити про відрахування",
+      "The school's written promise to report if you are expelled"
+     ],
+     "who": [
+      "ваш заклад освіти",
+      "your school or university"
+     ],
+     "how": [
+      "Оригінал.",
+      "The original."
+     ]
+    }
+   ],
+   "last": [
+    "На період навчання, указаний у наказі закладу.",
+    "For the study period named in the school's order."
+   ],
+   "trap": [
+    "Якщо ви покинули навчання або вас відрахували, заклад повідомляє міграційну службу, і підстави для посвідки більше немає. Спершу подбайте про нову підставу: для неї може знадобитися нова віза типу D.",
+    "If you leave or are expelled, the school tells the Migration Service and your reason for the permit is gone. Arrange a new reason first. It may need a new type D visa."
+   ],
+   "src": [
+    "L",
+    "P"
+   ]
+  },
+  "job": {
+   "b": [
+    "Робота в Україні",
+    "A job in Ukraine"
+   ],
+   "v": "yes",
+   "visa": [
+    "Спершу потрібна довгострокова віза типу D. Її оформлює посольство чи консульство України за кордоном.",
+    "You first need a long-stay type D visa from a Ukrainian embassy or consulate abroad."
+   ],
+   "papers": [
+    {
+     "n": [
+      "Дозвіл на застосування праці іноземця",
+      "Work permit"
+     ],
+     "who": [
+      "отримує роботодавець",
+      "your employer applies for it"
+     ],
+     "how": [
+      "Оригінал повернуть. Якщо дозвіл вам за законом не потрібен, подають трудовий договір або гіг-контракт. Закордонні українці додають своє посвідчення.",
+      "You get the original back. If the law lets you work without one, bring the employment or gig contract instead. Holders of the “Ukrainian abroad” certificate (<span lang=\"uk\">закордонний українець</span>) add that certificate."
+     ]
+    },
+    {
+     "n": [
+      "Зобов'язання роботодавця повідомити ДМС і службу зайнятості про дострокове припинення договору",
+      "The employer's written promise to tell the Migration Service and the Employment Service if the contract ends early"
+     ],
+     "who": [
+      "роботодавець",
+      "your employer"
+     ],
+     "how": [
+      "Оригінал.",
+      "The original."
+     ]
+    }
+   ],
+   "last": [
+    "Стільки, скільки діє дозвіл на роботу. Якщо дозвіл не потрібен, зазвичай не більш як рік.",
+    "As long as the work permit. If you need no work permit, usually at most one year."
+   ],
+   "trap": [
+    "Посвідка діє не довше за дозвіл на роботу. Спершу продовжують дозвіл, а вже потім обмінюють посвідку.",
+    "The card lasts no longer than the work permit. Extend the work permit first, then renew the card."
+   ],
+   "src": [
+    "L",
+    "P",
+    "J"
+   ]
+  },
+  "spouse": {
+   "b": [
+    "Шлюб із громадянином чи громадянкою України",
+    "Married to a Ukrainian citizen"
+   ],
+   "v": "yes",
+   "visa": [
+    "Якщо ви приїхали до чоловіка чи дружини, спершу потрібна віза типу D. Якщо ви вже мали посвідку з іншої підстави й тут одружилися, закон і тоді здебільшого вимагає цієї візи. Запитайте в міграційній службі заздалегідь, поки діє стара посвідка.",
+    "If you came to join your husband or wife, you first need a type D visa. If you already had a permit for another reason and married here, the law usually still asks for this visa. Ask the Migration Service early, while your old permit is valid."
+   ],
+   "papers": [
+    {
+     "n": [
+      "Документ про шлюб",
+      "Marriage document"
+     ],
+     "who": [
+      "РАЦС або установа країни, де ви одружилися",
+      "the registry office, or the authority of the country where you married"
+     ],
+     "how": [
+      "Іноземний документ треба легалізувати (часто досить апостиля) і подати з нотаріально засвідченим перекладом.",
+      "A foreign document has to be legalised (often an apostille is enough) and translated with a notary's certificate."
+     ]
+    },
+    {
+     "n": [
+      "Паспорт чоловіка або дружини",
+      "Your husband's or wife's Ukrainian passport"
+     ],
+     "who": [
+      "ваш чоловік чи дружина",
+      "your husband or wife"
+     ],
+     "how": [
+      "Він чи вона приходить із ним особисто. Якщо під час воєнного стану це неможливо через військову службу, потрібне підтвердження.",
+      "He or she brings it in person. If military service makes that impossible during martial law, bring proof."
+     ]
+    }
+   ],
+   "last": [
+    "Щонайбільше рік, потім її можна обміняти на нову.",
+    "At most one year, then it can be renewed."
+   ],
+   "trap": [
+    "Іноземне свідоцтво про шлюб без апостиля чи легалізації не приймуть. Оформіть це вдома, перш ніж їхати.",
+    "A foreign marriage certificate without an apostille or legalisation won't be accepted. Have it done at home before you travel."
+   ],
+   "src": [
+    "L",
+    "P"
+   ]
+  },
+  "family": {
+   "b": [
+    "Приєднання до рідних, які живуть тут за посвідкою",
+    "Joining family who live here on a permit"
+   ],
+   "v": "yes",
+   "visa": [
+    "Спершу потрібна довгострокова віза типу D. Її оформлює посольство чи консульство України за кордоном.",
+    "You first need a long-stay type D visa from a Ukrainian embassy or consulate abroad."
+   ],
+   "papers": [
+    {
+     "n": [
+      "Документ, що підтверджує родинний зв'язок",
+      "Document that proves the family tie"
+     ],
+     "who": [
+      "РАЦС або установа вашої країни",
+      "the Ukrainian registry office or an authority in your country"
+     ],
+     "how": [
+      "Іноземний документ треба легалізувати й подати з нотаріально засвідченим перекладом.",
+      "A foreign document has to be legalised and translated with a notary's certificate."
+     ]
+    },
+    {
+     "n": [
+      "Підтвердження, що родич може вас утримувати",
+      "Proof that your relative can support you"
+     ],
+     "who": [
+      "ваш родич",
+      "your relative"
+     ],
+     "how": [
+      "Запитайте в міграційній службі, які саме папери приймають.",
+      "Ask the Migration Service which papers it accepts."
+     ]
+    },
+    {
+     "n": [
+      "Посвідка родича, до якого ви приїхали",
+      "The permit of the relative you are joining"
+     ],
+     "who": [
+      "ваш родич",
+      "your relative"
+     ],
+     "how": [
+      "Він чи вона приходить із нею особисто. Якщо під час воєнного стану це неможливо через військову службу, потрібне підтвердження.",
+      "He or she brings it in person. If military service makes that impossible during martial law, bring proof."
+     ]
+    }
+   ],
+   "last": [
+    "Щонайбільше рік, потім її можна обміняти на нову.",
+    "At most one year, then it can be renewed."
+   ],
+   "trap": [
+    "Дитині до 16 років посвідку оформлює родич, до якого вона приїхала, а не сама дитина.",
+    "For a child under 16, the relative the child came to join files the application, not the child."
+   ],
+   "src": [
+    "L",
+    "P"
+   ]
+  },
+  "office": {
+   "b": [
+    "Робота в українському представництві іноземної організації",
+    "Work at the Ukrainian office of a foreign organisation"
+   ],
+   "v": "ask",
+   "visa": [
+    "Зазвичай спершу потрібна віза типу D. Виняток: представництво зареєстроване в Україні й є отримувачем гуманітарної допомоги за законом. Тоді під час воєнного стану й рік після нього ця віза не потрібна (крім громадян Росії). Правила в'їзду не змінилися: кому потрібна віза, щоб в'їхати, тому вона потрібна й далі.",
+    "Usually you first need a type D visa. The exception: the office is registered in Ukraine and is a recipient of humanitarian aid under the law. Then you don't need this visa during martial law and for one year after it (except Russian citizens). The entry rules are unchanged: if you need a visa to enter Ukraine, you still need it."
+   ],
+   "papers": [
+    {
+     "n": [
+      "Подання філії або представництва",
+      "Request from the branch or representative office"
+     ],
+     "who": [
+      "представництво, де ви працюєте",
+      "the office where you work"
+     ],
+     "how": [
+      "Оригінал.",
+      "The original."
+     ]
+    }
+   ],
+   "last": [
+    "Щонайбільше рік, потім її можна обміняти на нову.",
+    "At most one year, then it can be renewed."
+   ],
+   "trap": [
+    "Працювати на гуманітарну організацію ще не означає мати право на виняток щодо візи. Попросіть представництво показати документ, що воно є отримувачем гуманітарної допомоги.",
+    "Working for a humanitarian organisation doesn't by itself give you the visa exception. Ask the office to show you that it is a registered recipient of humanitarian aid."
+   ],
+   "src": [
+    "L",
+    "P",
+    "V"
+   ]
+  },
+  "medical": {
+   "b": [
+    "Медична або реабілітаційна допомога на волонтерських засадах",
+    "Medical or rehabilitation volunteering"
+   ],
+   "v": "ask",
+   "visa": [
+    "Запитайте в міграційній службі, чи потрібна вам віза типу D. Виняток у законі написано для волонтерів, а про медиків-волонтерів окремо там не сказано.",
+    "Ask the Migration Service whether you need a type D visa. The exception in the law is written for volunteers and doesn't mention medical volunteers separately."
+   ],
+   "papers": [
+    {
+     "n": [
+      "Подання закладу охорони здоров'я",
+      "Request from the health facility"
+     ],
+     "who": [
+      "лікарня або організація, яка вас залучає",
+      "the hospital or organisation that engages you"
+     ],
+     "how": [
+      "Вона також повідомляє Міністерство охорони здоров'я, на який строк вас залучає.",
+      "It also tells the Ministry of Health for how long it engages you."
+     ]
+    },
+    {
+     "n": [
+      "Документи про освіту й кваліфікацію",
+      "Education and qualification documents"
+     ],
+     "who": [
+      "ваш заклад освіти чи орган, що видає дозволи",
+      "your school or licensing body"
+     ],
+     "how": [
+      "Легалізовані або з апостилем країни, де ви працюєте. Вони потрібні закладу, який вас залучає. Запитайте, чи подавати копії й до міграційної служби.",
+      "Legalised, or with an apostille from the country where you work. The hospital or organisation needs them to engage you. Ask whether the Migration Service wants copies too."
+     ]
+    }
+   ],
+   "last": [
+    "Щонайбільше рік, потім її можна обміняти на нову.",
+    "At most one year, then it can be renewed."
+   ],
+   "trap": [
+    "Ця підстава діє лише для тих, хто приїхав під час воєнного стану, і не діє для громадян Росії та Білорусі.",
+    "This reason is only for people who came during martial law, and not for citizens of Russia or Belarus."
+   ],
+   "src": [
+    "L",
+    "P"
+   ]
+  },
+  "other": {
+   "b": [
+    "Щось інше",
+    "Something else"
+   ],
+   "v": "ask",
+   "visa": [
+    "Здебільшого спершу потрібна віза типу D, але закон має й інші винятки. Запитайте в міграційній службі.",
+    "Most people first need a type D visa, but the law has other exceptions. Ask the Migration Service."
+   ],
+   "papers": [],
+   "last": [
+    "Це залежить від підстави: для засновників компаній два роки, для проєктів технічної допомоги строк проєкту, для військових за контрактом строк контракту й ще пів року, для тих, хто допомагав Силам оборони, три або чотири роки. У решті випадків не більш як рік.",
+    "It depends on the reason: two years for company founders, the length of the project for technical assistance, the contract and six more months for soldiers under contract, three or four years for people who helped the defence forces. Otherwise at most one year."
+   ],
+   "trap": [
+    "Закон має ще кілька підстав: робота для іноземних медіа, проєкти міжнародної технічної допомоги, культурні, наукові й освітні програми, вкладення щонайменше 100 000 євро в українську компанію, служба в Силах оборони або допомога їм. Повний перелік паперів є на сторінці міграційної служби. Військовим за контрактом і частині тих, хто допомагав Силам оборони, медичне страхування подавати не треба.",
+    "The law has several more reasons: work for foreign media, international technical assistance projects, cultural, scientific and educational programmes, at least 100,000 euros invested in a Ukrainian company, and service in the defence forces or help to them. The Migration Service page has the full list of papers. Soldiers under contract and some people who helped the defence forces don't have to show health insurance."
+   ],
+   "src": [
+    "M",
+    "P",
+    "L"
+   ]
+  }
+ },
+ "after": [
+  {
+   "t": [
+    "30 календарних днів",
+    "30 calendar days"
+   ],
+   "d": [
+    "Зареєструвати адресу, свою і дітей до 14 років. Строк рахують від дня, коли ви отримали посвідку. Ідіть до центру надання адміністративних послуг (ЦНАП) із посвідкою, паспортом, його засвідченим перекладом, документом про житло або згодою власника і квитанцією. Для дитини візьміть свідоцтво про народження. Заздалегідь запитайте, як власник має дати згоду. Переїхали? Зареєструйтеся за новою адресою, теж протягом 30 днів.",
+    "Register your address, and that of your children under 14. The days run from the day you receive the card. Go to a service centre (<span lang=\"uk\">ЦНАП</span>) with your permit, passport, its certified translation, a paper about your home or the owner's consent, and the fee receipt. For a child, bring the birth certificate. Ask beforehand how the owner has to give consent. If you move, register at the new address, again within 30 days."
+   ]
+  },
+  {
+   "t": [
+    "3 робочі дні",
+    "3 working days"
+   ],
+   "d": [
+    "Загубили паспорт, отримали новий, загубили посвідку або її вкрали? Письмово повідомте міграційну службу. Про крадіжку посвідки повідомте й поліцію.",
+    "Lost your passport, got a new one, lost your permit, or had it stolen? Tell the Migration Service in writing. If the permit was stolen, tell the police too."
+   ]
+  },
+  {
+   "t": [
+    "10 днів",
+    "10 days"
+   ],
+   "d": [
+    "Змінилося щось у документах, які ви подавали? Принесіть нові туди, де видали посвідку.",
+    "Something changed in the papers you handed in? Take the new ones to the office that issued your permit."
+   ]
+  },
+  {
+   "t": [
+    "1 місяць",
+    "1 month"
+   ],
+   "d": [
+    "Змінилися дані на самій картці, наприклад прізвище? Подайте документи на обмін. Якщо через це треба спершу поміняти паспорт, місяць рахують від дня, коли ви отримали новий паспорт.",
+    "The details printed on the card changed, for example your surname? Apply for a new card. If you have to change your passport first, the month runs from the day you get the new passport."
+   ]
+  },
+  {
+   "t": [
+    "7 днів",
+    "7 days"
+   ],
+   "d": [
+    "Посвідка закінчилася без обміну або її відкликали? За цей час треба здати картку, зняти адресу з реєстрації та виїхати з України. Після відкликання строк рахують від дня, коли ви отримали копію рішення. Тому шукайте нову підставу, поки діє стара посвідка.",
+    "The permit ran out without renewal, or it was revoked? In this time you have to hand in the card, cancel your address registration and leave Ukraine. After a revocation, the days run from the day you receive a copy of the decision. So arrange a new reason to stay while your old permit is still valid."
+   ]
+  }
+ ],
+ "say": [
+  [
+   "Добрий день. Я хочу подати документи на посвідку на тимчасове проживання.",
+   "Hello. I want to apply for a temporary residence permit.",
+   "DOB-ryi den. ya KHO-chu po-DA-ty do-ku-MEN-ty na PO-svid-ku na tym-cha-SO-ve pro-zhy-VAN-nya."
+  ],
+  [
+   "Перевірте, будь ласка, чи є всі документи.",
+   "Please check whether I have all the papers.",
+   "pe-re-VIR-te, bud LAS-ka, chy ye vsi do-ku-MEN-ty."
+  ],
+  [
+   "Чого бракує?",
+   "What is missing?",
+   "cho-HO bra-KU-ye?"
+  ],
+  [
+   "Дайте, будь ласка, письмове повідомлення, що треба виправити.",
+   "Please give me a written note of what has to be corrected.",
+   "DAI-te, bud LAS-ka, pys-MO-ve po-vi-DOM-len-nya, shcho TRE-ba VY-pra-vy-ty."
+  ],
+  [
+   "У моєму імені помилка.",
+   "There is a mistake in my name.",
+   "u mo-YE-mu EE-me-ni po-MYL-ka."
+  ],
+  [
+   "Коли буде готова посвідка?",
+   "When will the permit be ready?",
+   "ko-LY BU-de ho-TO-va PO-svid-ka?"
+  ],
+  [
+   "Де можна сплатити збір?",
+   "Where can I pay the fee?",
+   "de MOZH-na spla-TY-ty zbir?"
+  ],
+  [
+   "Говоріть, будь ласка, повільніше.",
+   "Please speak more slowly.",
+   "ho-vo-RIT, bud LAS-ka, po-VIL-ni-she."
+  ],
+  [
+   "Хтось тут говорить англійською?",
+   "Does anyone here speak English?",
+   "khtos tut ho-VO-ryt an-HLEEY-sko-yu?"
+  ]
+ ]
+}

@@ -51,6 +51,9 @@ jobs:
       - name: Nearly 18, nearly 25
         if: ${{ !cancelled() }}
         run: /tmp/venv/bin/python oblik/tests/test_page.py
+      - name: Residence permit
+        if: ${{ !cancelled() }}
+        run: /tmp/venv/bin/python posvidka/tests/test_page.py
       - name: A slow or broken connection, the keyboard, and what leaves the browser
         if: ${{ !cancelled() }}
         run: /tmp/venv/bin/python tools/test_pages.py
