@@ -33,6 +33,7 @@ window.SHELF = [
   [['Діти, навчання, молодь', 'Children, learning, young people'], [
     ['bk', '/books/', '#92550f', '#fff1c9', 'Що почитати малечі?', 'What to read to little ones?', 'Біблійні книжки з малюнками', 'Bible picture books', 'Біблійні історії для дітей 4–7 років', 'Bible stories for ages 4 to 7'],
     ['uk', '/ukryttia/', '#2b3f73', '#ffe08a', 'Чим зайняти дітей в укритті?', 'What can children do in the shelter?', 'Ігри в укритті', 'Games for the shelter', 'Тихі ігри на 10, 20 чи 40 хвилин', 'Quiet games for 10, 20 or 40 minutes'],
+    ['fw', '/simia/', '#48291c', '#f3dbac', 'Як молитися з дітьми?', 'How can we pray with our children?', 'Сімейне богослужіння', 'Family worship', 'Чотирнадцять вечорів з Євангелієм від Луки', 'Fourteen evenings in Luke’s Gospel'],
     ['sl', '/shliakh/', '#241748', '#ffc933', 'Думаєш про навчання вдома?', 'Thinking about homeschooling?', 'Від колиски до вісімнадцяти', 'From the cradle to eighteen', 'Чого вчити рік за роком, від народження до 18', 'What to teach year by year, from birth to 18'],
     ['cy', '/chytannia/', '#b23c22', '#ffe9d6', 'Важко вчитатися в текст?', 'Hard to follow a text?', 'Вчитайся', 'Read closely', 'Тренажер читання для підлітків', 'Reading practice for teenagers'],
     ['en', '/english/', '#1d5fa8', '#ffe36e', 'Потрібна англійська?', 'Need English?', 'Англійська з нуля', 'English from zero', 'Курс від A0 до C2 з поясненнями українською', 'A course from A0 to C2 for Ukrainian speakers'],
@@ -50,5 +51,5 @@ window.SETS = [
   [['Для гостей', 'For visitors'], ['ne', 'py', 'st', 'ko', 'td']],
   [['Для нових вірян', 'For new believers'], ['gr', 'td', 'wo', 'ro', 'do', 'da']],
   [['Допомога людям поруч', 'Help for neighbours'], ['ko', 'dp', 'zu', 'rz', 'dn', 'sh']],
-  [['Для родин', 'For families'], ['bk', 'uk', 'dy', 'sl', 'en', 'ko']]
+  [['Для родин', 'For families'], ['bk', 'uk', 'dy', 'sl', 'fw', 'en', 'ko']]
 ];

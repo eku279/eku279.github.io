@@ -71,6 +71,7 @@ PAGE = {
     "/odesa/30/": ("Для тих, кого щойно евакуювали", "For people who have just been evacuated"),
     "/ukryttia/": ("Тихі ігри для дітей на 10, 20 чи 40 хвилин", "Quiet games for children for 10, 20 or 40 minutes"),
     "/doma/": ("Готові уроки для дітей 3–18 років", "Ready lessons for ages 3 to 18"),
+    "/simia/": ("Чотирнадцять вечорів з Євангелієм від Луки", "Fourteen evenings in Luke’s Gospel"),
     "/shliakh/": ("Навчання вдома рік за роком, від народження до 18 років", "Learning at home year by year, from birth to 18"),
     "/books/": ("Біблійні історії для читання вголос", "Bible stories to read aloud"),
     "/klub/": ("Шість занять, щоб допомагати дітям з уроками", "Six sessions for a homework club"),

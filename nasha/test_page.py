@@ -22,6 +22,8 @@ with sync_playwright() as p:
     q.goto(U); q.wait_for_timeout(600)
     shot = lambda n, full=True: OUT and q.screenshot(path=str(OUT / f'{n}.png'), full_page=full)
     ok('nothing to share at first', q.is_hidden('#out')); shot('make-uk')
+    q.click('[data-set="3"]')
+    ok('families include family worship', q.locator('[data-id="fw"][aria-pressed=true]').count() == 1 and q.get_attribute('[data-see="fw"]', 'href').split('?')[0] == '/simia/')
     q.fill('#n', 'Церква «Нове життя & Надія»'); q.fill('#c', 'Одеса'); q.click('[data-set="0"]')
     ok('a set chooses five pages', q.locator('[aria-pressed=true]').count() == 5)
     q.click('[data-id="dp"]'); q.click('[data-id="py"]')

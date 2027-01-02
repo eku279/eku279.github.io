@@ -1,0 +1,943 @@
+<!DOCTYPE html>
+<html lang="uk" data-l="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Сімейне богослужіння: десять хвилин удома · Family worship: ten minutes at home</title>
+<meta name="description" content="Як читати Біблію й молитися разом. Чотирнадцять вечорів з Євангелієм від Луки. Family worship at home, with fourteen evenings in Luke’s Gospel.">
+<link rel="canonical" href="https://eku279.github.io/simia/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://eku279.github.io/simia/">
+<meta property="og:title" content="Сімейне богослужіння · Family worship">
+<meta property="og:description" content="Десять хвилин удома з Євангелієм від Луки · Ten minutes at home in Luke’s Gospel">
+<meta property="og:image" content="https://eku279.github.io/simia/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='4' y='1' width='24' height='30' rx='2' fill='%23432b1d'/%3E%3Cpath stroke='%23ddb775' stroke-width='4' d='M10 7h12'/%3E%3Cpath stroke='%23fff9e9' stroke-width='4' d='M8 15h16M8 23h16'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="/fonts/vollkorn.css">
+<link rel="stylesheet" href="/fonts/golos-text.css">
+<style>
+@font-face{font-family:Scripture;src:url(/chapters/fonts/literata.woff2) format('woff2');font-weight:400 700;font-display:swap}
+:root{color-scheme:light dark;--ink:#232d32;--head:#34231c;--sub:#445861;--wall:#e1eaed;--bg:#f9fbfc;--panel:#fff;--line:#b7c7cc;--action:#42271a;--on:#fffaf1;--link:#22556a;--red:#9c3427;--focus:#0071a3}
+@media(prefers-color-scheme:dark){
+ :root{--ink:#eff3f5;--head:#fff6e8;--sub:#bfced6;--wall:#1d2b34;--bg:#121b21;--panel:#202d35;--line:#50636d;--action:#f4e4ca;--on:#372218;--link:#addded;--red:#ffab97;--focus:#9ddfff}
+}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color:var(--ink);background:var(--bg);font:400 18px/1.55 'Golos Text',system-ui,sans-serif}
+[data-l=uk]:not(:has(#english:checked)) body [lang=en]:not(.keep),[data-l=en] body [lang=uk]:not(.keep),html:has(#english:checked) body [lang=uk]:not(.keep),[hidden],html:not(.ready) .js{display:none!important}
+h1,h2,h3,p,ul,ol,dd,dl{margin:0}
+h1,h2,h3{color:var(--head);font:700 clamp(30px,4vw,42px)/1.12 Vollkorn,Georgia,serif;text-wrap:balance}
+h3{font-size:24px;line-height:1.22}
+p,dd,li{overflow-wrap:anywhere;text-wrap:pretty}
+a,button,summary,select,label{min-height:48px;cursor:pointer}
+button,select,input{font:inherit;color:inherit;accent-color:var(--action)}
+button,select{border:1px solid var(--sub);border-radius:8px;background:var(--panel);padding:8px 15px}
+a{display:inline-flex;align-items:center;color:var(--link);text-underline-offset:4px;font-weight:600}
+button:hover,.primary:hover{filter:brightness(1.12)}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+small,.note,footer,aside,.back,.lang,.ref,.step .duration{font-size:16px}
+small,.note,.ref{color:var(--sub)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.in,main>section{width:min(100% - 36px,740px);margin:auto}
+.wide{width:min(100% - 36px,1070px);margin:auto}
+main>section,footer{padding:clamp(34px,5vw,60px) 0;border-top:1px solid var(--line)}
+main>section{display:grid;gap:18px}
+main>section:first-child{border:0}
+.primary{display:inline-flex;justify-content:center;align-items:center;gap:20px;padding:14px 23px;border-radius:9px;min-height:56px;background:var(--action);color:var(--on);font-weight:600;text-decoration:none;border:none;justify-self:start}
+header{background:var(--wall);position:relative;isolation:isolate;border-bottom:1px solid var(--line)}
+header:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(119deg,#ffffff12 16%,transparent 16% 24%,#ffffff12 24% 42%,transparent 42%),radial-gradient(ellipse at 25% 55%,#ffffff1f,transparent 72%);filter:blur(10px);clip-path:inset(0)}
+.bar,.lang,.back,.footline,.tools,.choices,.step h3,.tick,.time{display:flex;align-items:center}
+.bar,.footline,.tools,.step h3{justify-content:space-between;gap:12px}
+.bar{padding:14px 0;border-bottom:1px solid var(--line)}
+.back{min-width:48px;text-decoration:none;color:var(--ink);gap:9px}
+.lang{border:1px solid var(--sub);border-radius:9px}
+.lang button{background:none;border:none;padding:0 14px;border-radius:7px}
+.lang [aria-pressed=true],.time label:has(:checked){background:var(--action);color:var(--on)}
+.hero{display:grid;grid-template-columns:1.45fr 1fr;align-items:center;padding:40px 0 62px;gap:26px}
+h1{font-size:clamp(49px,5.55vw,76px);letter-spacing:-.035em;line-height:1.01}
+h1 em{display:block;color:var(--sub);font-size:.58em;font-style:normal;font-weight:500;letter-spacing:-.02em;margin-top:10px;line-height:1.13}
+.intro p{font-size:clamp(19px,1.75vw,22px);max-width:40ch;margin:22px 0 27px}
+.intro .primary{font-size:20px}
+.hero .primary svg{width:21px}
+.board,.plan{--grain:repeating-linear-gradient(2deg,#94613536 0px,transparent 2px 5px,#1a090336 6px,transparent 8px 13px),linear-gradient(107deg,#382014,#613a22 30%,#422416 64%,#311b10);background:var(--grain);color:#25160e;border-radius:6px;border:2px solid #331c11;box-shadow:inset 0 1px 2px #bc8b5a, inset 0 -4px 2px #1e0e08aa,0 3px 2px #25150d59,3px 12px 17px #10161940,8px 28px 35px #1f252818}
+.board{position:relative;width:min(94%,352px);justify-self:center;margin-top:36px;padding:14px 16px 19px;container-type:inline-size;transform:rotate(.5deg)}
+.cord{position:absolute;width:65%;height:46px;bottom:100%;left:17.5%;filter:drop-shadow(2px 4px 2px #0004);z-index:-1}
+.crown{display:flex;gap:12px;align-items:center;justify-content:center;font:600 max(16px,6.1cqw)/1 Vollkorn,serif;text-transform:uppercase;letter-spacing:.17em;background:linear-gradient(#23110999,#371e11);color:#efcb86;height:16cqw;border-radius:50% 50% 0 0/48% 48% 0 0;box-shadow:0 1px 1px #9f7045,inset 0 2px 4px #190e09;padding-top:2%}
+.crown:before,.crown:after{content:"";width:15%;height:1px;background:linear-gradient(90deg,transparent,#ddb677)}
+.crown:after{transform:rotate(180deg)}
+.rack{background:linear-gradient(90deg,#110906,#24130d 50%,#110906);margin-top:9px;padding:5cqw 3.7cqw 3.4cqw;box-shadow:inset 0 3px 6px #000,0 1px 1px #ad815a}
+.slip,.plate{background:linear-gradient(#fefbf1,#ede5d2);font:700 9.9cqw/1 Vollkorn,serif;letter-spacing:.03em;display:flex;align-items:center;justify-content:center;padding-top:.12em;height:16cqw;position:relative;border-radius:2px;box-shadow:0 2px 0 #c6bca6,0 6px 4px #0009,inset 0 -2px 5px #8d7a571a}
+.slip{margin-top:4.2cqw}
+.slip:after{content:"";position:absolute;left:-2%;right:-2%;height:1.9cqw;bottom:-1.6cqw;background:var(--grain);border-top:1px solid #855b3c;box-shadow:0 2px 3px #0009}
+.plate{width:80%;margin:auto auto 6cqw;background:linear-gradient(109deg,#b78b46,#e6c47f 35%,#c49a54);height:13.6cqw;font-size:7.7cqw;box-shadow:inset 0 1px 1px #ffedaf,0 2px 0 #765128,0 5px 5px #0007}
+.plate:before,.plate:after{content:"";position:absolute;height:1.8cqw;width:1.8cqw;border-radius:100%;left:5%;background:linear-gradient(55deg,#735123 42%,#3d280e 45% 55%,#ae8847 58%);box-shadow:0 1px 1px #fff8}
+.plate:after{left:auto;right:5%}
+.choices{align-items:end;gap:18px}
+.choices>div{flex:1.45}.choices fieldset{border:none;padding:0;margin:0;flex:1}
+.choices label,.choices legend{font-weight:600;padding:0}
+select{display:block;width:100%;margin-top:7px;height:52px;padding:0 8px}
+.time{margin-top:7px;gap:6px}
+.time label{position:relative;display:grid;place-items:center;border-radius:8px;background:var(--panel);border:1px solid var(--sub);flex:1;height:52px}
+.time input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.time label:focus-within{outline:3px solid var(--focus);outline-offset:2px}
+.plan{padding:12px 14px 18px;display:grid;gap:14px}
+.plan .ref{color:#f5d190;font:600 23px/1.3 Vollkorn,serif;text-align:center;padding-top:6px}
+.step{background:var(--panel);color:var(--ink);border-radius:3px;box-shadow:0 4px #20100a,inset 0 -2px #0001;padding:0 20px 18px}
+.step h3{font-size:22px;letter-spacing:.055em;color:#28190f;background:linear-gradient(#fffaf0,#eee6d6);margin:0 -20px 14px;padding:12px 20px 9px;border-bottom:1px solid #b9a887}
+.duration{font-family:'Golos Text',sans-serif;letter-spacing:0;white-space:nowrap}
+.step p+p,.step p+details,.step .point,.step aside,.step .bible,.reading p,.reading h3,.reading .passage,.passage p+p,.bible p+p,dd+dt,details[open]>h3,details[open]>.bible{margin-top:12px}
+.step .say,.prayer,.question{font-weight:600}
+.step summary{color:var(--link)}
+summary{display:flex;align-items:center;justify-content:space-between;list-style:none;gap:12px;padding:14px 0;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";flex:none;width:10px;height:10px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:0 7px 5px 0}
+details[open]>summary:after{transform:rotate(225deg);margin-bottom:-4px}
+details[open]{padding-bottom:14px}
+.step details[open]{padding-bottom:0}
+.row,.hard details,#chomu details{border-top:1px solid var(--line)}
+.row{display:flex;align-items:flex-start}
+.row details{flex:1}
+.row summary{font:700 23px/1.25 Vollkorn,serif;padding:18px 0}
+.row summary small{display:block;font:500 16px/1.45 'Golos Text',sans-serif;margin-bottom:5px}
+.tick{order:-1;width:48px;flex:none;height:76px}
+.tick input{height:25px;width:25px;margin:0;cursor:pointer}
+.reading{margin-left:-48px;padding:4px 0 12px}
+aside{background:var(--wall);border-inline-start:4px solid var(--link);padding:14px 16px;margin:16px 0}
+.bible{font:400 20px/1.65 Scripture,Georgia,serif}
+.bible [data-verse-key]{white-space:pre-wrap}
+.bible sup{font:600 16px/1 'Golos Text',sans-serif;margin-right:.45em;color:var(--red)}
+.passage{padding:18px 0;border-block:1px solid var(--line)}
+dt{font-weight:600;color:var(--sub)}
+.tools,.footline{flex-wrap:wrap}.tools .note{max-width:46ch}
+#bezpeka ul{padding:0;list-style:none}
+#bezpeka li{padding:7px 0}
+footer{background:var(--wall)}
+footer .in>p{margin-top:14px}
+footer .nextstep a{display:inline-flex;align-items:center;min-height:48px}
+/* Links inside running text: a tall tap area that doesn't push the lines apart. */
+footer p a,footer .report a,#bezpeka a{display:inline;padding:16px 14px;margin-inline:-14px;overflow-wrap:anywhere}
+#bezpeka a{white-space:nowrap}
+footer small{font-size:16px}
+footer .nextstep{width:100%}
+#paper{display:none}
+@media(max-width:760px){
+ .bar{padding:9px 0;gap:6px}.back svg{display:none}.lang button{padding:0 10px}
+ .hero{grid-template-columns:1fr;gap:12px;text-align:center;padding:26px 0 32px}
+ h1{font-size:clamp(36px,9vw,52px);line-height:1.02}
+ h1 em{font-size:.64em;margin-top:6px}
+ .intro p{font-size:18px;margin:15px auto 18px;line-height:1.45;text-wrap:balance}
+ .intro .primary{font-size:18px}
+ .board{width:min(72%,265px);padding:10px 11px 14px;margin-top:33px}
+ .cord{height:34px}.rack{margin-top:6px}
+ .choices{display:grid;grid-template-columns:1fr;gap:12px}
+ .plan{margin-inline:-8px;padding:8px 9px 13px;gap:11px}
+ .step{padding:0 13px 15px}.step h3{font-size:19px;margin-inline:-13px;padding-inline:13px;letter-spacing:.02em}
+ .reading{margin-left:-48px}.tick{width:48px}.row summary{font-size:21px}
+ .tools{gap:6px}
+}
+@page{size:A4 portrait;margin:16mm}
+@media print{
+ :root{color-scheme:light}
+ body>:not(#paper){display:none!important}
+ body,#paper,#paper *{background:white;color:black;box-shadow:none}
+ #paper{display:block;font:14pt/1.4 'Golos Text',sans-serif}
+ #paper h2{font-size:24pt;padding-bottom:4mm;border-bottom:2pt solid;margin-bottom:6mm}
+ #paper h3{font-size:20pt;margin:10mm 0 3mm}
+ #paper p{margin:2mm 0}#paper ol+p{margin-top:6mm}
+ #paper ol{list-style:none;padding:0}
+ #paper li{display:flex;align-items:center;gap:3mm;min-height:11mm;border-bottom:.6pt solid}
+ #paper li:before{content:"";width:5mm;height:5mm;flex:none;border:1pt solid}
+ #paper li b{width:40mm;flex:none}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="wide bar">
+<a href="/" class="back"><svg width="29" height="27" viewBox="0 0 32 28" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M2 13 16 2l14 11M6 10v15h20V10M16 24V13q-4-3-7-2v9q4 0 7 3 3-3 7-3v-9q-3-1-7 2"/></svg><span lang="uk">На головну</span><span lang="en">Home</span></a>
+<div class="lang js" role="group" aria-label="Мова / Language"><button data-s="uk" lang="uk" class="keep" aria-pressed="true">Українська</button><button data-s="en" lang="en" class="keep" aria-pressed="false">English</button></div>
+<noscript><label style="display:flex;align-items:center;gap:8px"><input id="english" type="checkbox"> English</label></noscript>
+</div>
+<div class="wide hero">
+<div class="intro">
+<h1><span lang="uk">Сімейне богослужіння:<em>десять хвилин удома</em></span><span lang="en">Family worship:<em>ten minutes at home</em></span></h1>
+<p><span lang="uk">Сімейне богослужіння — це час, коли ви разом читаєте Біблію, говорите про прочитане, молитеся й співаєте Богові.</span><span lang="en">Family worship is time to read the Bible together, talk about what you’ve read, pray and sing to God.</span></p>
+<a href="#sohodni" class="primary"><span lang="uk">Почати сьогодні</span><span lang="en">Start tonight</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+</div>
+<div class="board">
+<svg aria-hidden="true" class="cord" viewBox="0 0 220 46" preserveAspectRatio="none">
+<path d="M2 48 110 6 218 48" fill="none" stroke="#37251e" stroke-width="3"/><circle cx="110" cy="6" r="5.5" fill="#312117"/><circle cx="109" cy="5" r="3.6" fill="#bb9459"/>
+</svg>
+<div class="crown"><span lang="uk">Сьогодні</span><span lang="en">Tonight</span></div>
+<div class="rack"><div class="plate"><span lang="uk">Луки 2:8–20</span><span lang="en">Luke 2:8–20</span></div>
+<div class="slip"><span lang="uk">ЧИТАЙМО</span><span lang="en">READ</span></div><div class="slip"><span lang="uk">ПОГОВОРІМО</span><span lang="en">TALK</span></div><div class="slip"><span lang="uk">МОЛІМОСЯ</span><span lang="en">PRAY</span></div><div class="slip"><span lang="uk">СПІВАЙМО</span><span lang="en">SING</span></div></div>
+</div>
+</div>
+</header>
+
+<main>
+<section id="sohodni" tabindex="-1">
+<h2><span lang="uk">План на сьогодні</span><span lang="en">Tonight’s plan</span></h2>
+<div class="choices">
+<div><label for="who-uk" lang="uk">Хто вдома?</label><label for="who-en" lang="en">Who’s at home?</label>
+<select id="who-uk" lang="uk" autocomplete="off">
+<option>Діти до 6 років</option><option selected>Діти 6–11 років</option><option>Підлітки</option><option>Двоє дорослих</option><option>Мама або тато з дітьми</option><option>Не всі вірять у Бога</option>
+</select>
+<select id="who-en" lang="en" autocomplete="off">
+<option>Children under 6</option><option selected>Children aged 6–11</option><option>Teenagers</option><option>Two adults</option><option>One parent with children</option><option>Not everyone believes</option>
+</select></div>
+<fieldset><legend><span lang="uk">Скільки хвилин маєте?</span><span lang="en">How many minutes?</span></legend>
+<div class="time"><label><input type="radio" name="time" value="5" autocomplete="off">5</label><label><input type="radio" name="time" value="10" checked autocomplete="off">10</label><label><input type="radio" name="time" value="15" autocomplete="off">15</label></div></fieldset>
+</div>
+<div class="footline"><span class="note"><span lang="uk">Хвилини рахувати не треба. Можна й коротше.</span><span lang="en">The times are a guide. You can stop sooner.</span></span><a href="#vechory"><span lang="uk">Обрати інший вечір ↓</span><span lang="en">Choose another evening ↓</span></a></div>
+<noscript><style>
+.dynamic,#current,[data-time],[data-who]{display:none}
+.reading{margin:0}
+#sohodni:has(.time [value="5"]:checked) [data-time="5"],
+#sohodni:has(.time [value="10"]:checked) [data-time="10"],
+#sohodni:has(.time [value="15"]:checked) [data-time="15"]{display:revert}
+html:not(:has(#english:checked)) #sohodni:has(#who-uk option:nth-child(1):checked) [data-who="0"]{display:block}
+html:not(:has(#english:checked)) #sohodni:has(#who-uk option:nth-child(2):checked) [data-who="1"]{display:block}
+html:not(:has(#english:checked)) #sohodni:has(#who-uk option:nth-child(3):checked) [data-who="2"]{display:block}
+html:not(:has(#english:checked)) #sohodni:has(#who-uk option:nth-child(4):checked) [data-who="3"]{display:block}
+html:not(:has(#english:checked)) #sohodni:has(#who-uk option:nth-child(5):checked) [data-who="4"]{display:block}
+html:not(:has(#english:checked)) #sohodni:has(#who-uk option:nth-child(6):checked) [data-who="5"]{display:block}
+html:has(#english:checked) #sohodni:has(#who-en option:nth-child(1):checked) [data-who="0"]{display:block}
+html:has(#english:checked) #sohodni:has(#who-en option:nth-child(2):checked) [data-who="1"]{display:block}
+html:has(#english:checked) #sohodni:has(#who-en option:nth-child(3):checked) [data-who="2"]{display:block}
+html:has(#english:checked) #sohodni:has(#who-en option:nth-child(4):checked) [data-who="3"]{display:block}
+html:has(#english:checked) #sohodni:has(#who-en option:nth-child(5):checked) [data-who="4"]{display:block}
+html:has(#english:checked) #sohodni:has(#who-en option:nth-child(6):checked) [data-who="5"]{display:block}
+</style>
+<p><span lang="uk">Читайте по черзі уривки з переліку нижче. Біля кожного є запитання й молитва.</span><span lang="en">Read the passages in order below. Each comes with questions and a prayer.</span></p></noscript>
+<div class="plan">
+<noscript><div class="ref"><span lang="uk">План на будь-який вечір</span><span lang="en">For any evening</span></div></noscript>
+<div class="ref" aria-live="polite" id="current"><span lang="uk">Вечір 1 · Луки 2:8–20</span><span lang="en">Evening 1 · Luke 2:8–20</span></div>
+<div class="step">
+<h3><span lang="uk">ЧИТАЙМО</span><span lang="en">READ</span> <span class="duration"><b class="js">4</b><noscript><b data-time="5">2</b><b data-time="10">4</b><b data-time="15">5</b></noscript> <span lang="uk">хв</span><span lang="en">min</span></span></h3>
+<p data-who="0"><span lang="uk">Сядьте поруч із дитиною. «Хочеш, я почитаю тобі з Біблії? Можеш слухати й малювати».</span><span lang="en">Sit close together. “Shall I read you something from the Bible? You can draw while you listen.”</span></p>
+<p data-who="1"><span lang="uk">Читайте вголос. «Я почну. Хто хоче прочитати наступний вірш?»</span><span lang="en">Read aloud. “I’ll start. Who’d like to read the next verse?”</span></p>
+<p data-who="2"><span lang="uk">Дайте підлітку вибрати. «Ти сьогодні почитаєш чи я?»</span><span lang="en">Offer a choice. “Would you like to read aloud or shall I read tonight?”</span></p>
+<p data-who="3"><span lang="uk">Домовтеся, хто почне. «Почитаємо по черзі? Я можу почати».</span><span lang="en">Decide who’ll start. “Shall we take turns? I can go first.”</span></p>
+<p data-who="4"><span lang="uk">Зберіться там, де вам зручно. «Сідайте біля мене. Я почитаю, а ви послухайте».</span><span lang="en">Find a comfortable spot. “Come sit by me. I’ll read and you can listen.”</span></p>
+<p data-who="5"><span lang="uk">Запросіть без тиску. «Я почитаю з Євангелія від Луки. Можеш послухати, якщо хочеш».</span><span lang="en">Leave the choice open. “I’m going to read from Luke. You’re welcome to listen if you’d like.”</span></p>
+<p data-time="5"><span lang="uk">Прочитайте уривок один раз. Якщо встигли лише кілька віршів, поговоріть про них.</span><span lang="en">Read through once. If you only have time for a few verses, talk about those.</span></p>
+<p data-time="10"><span lang="uk">Прочитайте уривок повільно, з паузами.</span><span lang="en">Read the passage slowly, pausing as you go.</span></p>
+<p data-time="15"><span lang="uk">Прочитайте весь уривок. «Яке речення прочитаємо ще раз?»</span><span lang="en">Read the whole passage. “Which sentence shall we read again?”</span></p>
+<div id="warning"></div>
+<details class="js" id="read"><summary><span lang="uk">Відкрити уривок</span><span lang="en">Open the passage</span></summary><div id="verses"></div></details>
+<noscript><a href="#vechory"><span lang="uk">Вибрати уривок нижче</span><span lang="en">Choose a reading below</span></a></noscript>
+</div>
+<div class="step">
+<h3><span lang="uk">ПОГОВОРІМО</span><span lang="en">TALK</span> <span class="duration"><b class="js">3</b><noscript><b data-time="5">1</b><b data-time="10">3</b><b data-time="15">5</b></noscript> <span lang="uk">хв</span><span lang="en">min</span></span></h3>
+<p data-who="0"><span lang="uk">Запитайте й зачекайте. Дитина може відповісти одним словом або щось показати.</span><span lang="en">Ask the question. A word or a gesture is enough.</span></p>
+<p data-who="1"><span lang="uk">Запитайте й дайте дітям час подумати.</span><span lang="en">Ask, then give the children time to think.</span></p>
+<p data-who="2"><span lang="uk">Вислухайте до кінця, навіть якщо не згодні.</span><span lang="en">Hear them out, even if you disagree.</span></p>
+<p data-who="3"><span lang="uk">Дайте одне одному час відповісти.</span><span lang="en">Give each other time to answer.</span></p>
+<p data-who="4"><span lang="uk">Нехай відповість, хто хоче. Можете почати самі.</span><span lang="en">Let a willing child answer first, or go first yourself.</span></p>
+<p data-who="5"><span lang="uk">Запитайте, лише якщо людина хоче поговорити. Можна й подумати над запитанням наодинці.</span><span lang="en">Ask only if the other person wants to talk. You can also think it over by yourself.</span></p>
+<p class="question dynamic"></p>
+<p data-time="5"><span lang="uk">Однієї відповіді досить.</span><span lang="en">One answer is enough.</span></p>
+<p data-time="10"><span lang="uk">Якщо всі мовчать, поділіться однією думкою.</span><span lang="en">If nobody speaks, share one thought.</span></p>
+<p data-time="15"><span lang="uk">Якщо хочете, знайдіть разом в уривку слова, які підказали вам відповідь.</span><span lang="en">If anyone would like to, look together for the words that helped you answer.</span></p>
+<p class="point dynamic"></p>
+</div>
+<div class="step">
+<h3><span lang="uk">МОЛІМОСЯ</span><span lang="en">PRAY</span> <span class="duration"><b class="js">2</b><noscript><b data-time="5">1</b><b data-time="10">2</b><b data-time="15">3</b></noscript> <span lang="uk">хв</span><span lang="en">min</span></span></h3>
+<p data-who="0"><span lang="uk">Помоліться вголос. «Наприкінці разом скажемо „амінь“, якщо хочеш».</span><span lang="en">Pray aloud. “You can say ‘amen’ with me.”</span></p>
+<p data-who="1"><span lang="uk">Прочитайте молитву. «Хто хоче, може додати одне речення».</span><span lang="en">Read the prayer. “You can add a sentence if you want to.”</span></p>
+<p data-who="2"><span lang="uk">Дайте час на тиху молитву. «Я помолюся вголос. Ти можеш молитися подумки».</span><span lang="en">Make room for silence. “I’ll pray out loud. You can pray quietly.”</span></p>
+<p data-who="3"><span lang="uk">Один із вас може прочитати молитву за обох.</span><span lang="en">One of you can read the prayer for both of you.</span></p>
+<p data-who="4"><span lang="uk">Прочитайте молитву за всю родину. Дітям можна просто послухати.</span><span lang="en">Pray for the whole family. The children can just listen.</span></p>
+<p data-who="5"><span lang="uk">Помоліться самі. Не просіть нікого повторювати за вами.</span><span lang="en">Pray on your own. Don’t ask anyone to repeat the words.</span></p>
+<p class="prayer dynamic"></p>
+<p data-time="15"><span lang="uk">Згадайте ще когось, хто потребує допомоги. «Господи, покажи, як ми можемо допомогти».</span><span lang="en">Think of someone who needs help. “Lord, show us how we can help.”</span></p>
+</div>
+<div class="step">
+<h3><span lang="uk">СПІВАЙМО</span><span lang="en">SING</span> <span class="duration"><b class="js">1</b><noscript><b data-time="5">1</b><b data-time="10">1</b><b data-time="15">2</b></noscript> <span lang="uk">хв</span><span lang="en">min</span></span></h3>
+<p data-who="0"><span lang="uk">Заспівайте дитині куплет. «Якщо знаєш слова, підспівуй».</span><span lang="en">Sing a verse to your child. “Join in if you know the words.”</span></p>
+<p data-who="1"><span lang="uk">Запропонуйте знайому пісню. «Заспіваймо один куплет, як у церкві».</span><span lang="en">Pick a familiar song. “Let’s sing one verse like we do at church.”</span></p>
+<p data-who="2"><span lang="uk">Дайте підлітку вибрати. «Яку пісню про Бога тобі хочеться заспівати?»</span><span lang="en">Let your teenager choose. “Is there a song about God you’d like to sing?”</span></p>
+<p data-who="3"><span lang="uk">Заспівайте разом. «Яку пісню ми обоє знаємо?»</span><span lang="en">Sing together. “Which hymn do we both know?”</span></p>
+<p data-who="4"><span lang="uk">Почніть знайому пісню. «Можете підспівувати».</span><span lang="en">Start a song you know. “Sing along if you’d like.”</span></p>
+<p data-who="5"><span lang="uk">Заспівайте самі, якщо це нікому не заважає. «Я закінчу псалмом».</span><span lang="en">Sing on your own if it won’t disturb anyone. “If you don’t mind, I’ll sing one verse.”</span></p>
+<p><span lang="uk">Або прочитайте вголос Псалом 116.</span><span lang="en">Or read Psalm 117 aloud.</span></p>
+<div lang="uk" class="bible"><p><sup>1</sup><span data-verse-key="uk PSA 116:1">Славте Господа, усі народи!
+Хваліть Його, усі племена!</span></p>
+<p><sup>2</sup><span data-verse-key="uk PSA 116:2">Бо велика милість Його над нами
+й істина Господня – навіки.
+Алілуя!</span></p></div><div lang="en" class="bible"><p><sup>1</sup><span data-verse-key="en PSA 117:1">Praise the LORD, all you nations! Extol Him, all you peoples!</span></p>
+<p><sup>2</sup><span data-verse-key="en PSA 117:2">For great is His loving devotion toward us, and the faithfulness of the LORD endures forever. Hallelujah!</span></p></div>
+</div>
+</div>
+<a href="#vechory"><span lang="uk">До переліку вечорів ↓</span><span lang="en">Go to the evenings ↓</span></a>
+</section>
+
+<section id="vechory">
+<h2><span lang="uk">Чотирнадцять вечорів з Євангелієм від Луки</span><span lang="en">Fourteen evenings in Luke’s Gospel</span></h2>
+<p class="js"><span lang="uk">Натисніть на назву, і цей уривок з’явиться в плані. Позначте галочкою те, що вже прочитали.</span><span lang="en">Open an evening to change the plan above. Tick a reading when you’ve finished it.</span></p>
+<div class="list">
+<div class="row">
+<details class="evening" id="vechir-1">
+<summary><span><small><span lang="uk">Вечір 1</span><span lang="en">Evening 1</span> · <span class="ref"><span lang="uk">Луки 2:8–20</span><span lang="en">Luke 2:8–20</span></span></small><span lang="uk">Добра звістка для пастухів</span><span lang="en">Good news for the shepherds</span></span></summary>
+<div class="reading">
+<a href="#sohodni" class="use primary js"><span lang="uk">Взяти на сьогодні</span><span lang="en">Use tonight</span> ↑</a>
+<div class="passage"><div lang="uk" class="bible"><p><sup>8</sup><span data-verse-key="uk LUK 2:8">Були ж у тій місцевості пастухи, які стояли в полі й охороняли вночі свою отару.</span></p>
+<p><sup>9</sup><span data-verse-key="uk LUK 2:9">Аж ось ангел Господа з’явився біля них, і слава Господня засіяла навколо, і великий страх охопив їх.</span></p>
+<p><sup>10</sup><span data-verse-key="uk LUK 2:10">І промовив до них ангел: «Не бійтеся! Я приніс вам добру звістку, яка буде великою радістю для всього народу!</span></p>
+<p><sup>11</sup><span data-verse-key="uk LUK 2:11">Сьогодні в місті Давида народився вам Спаситель – Христос Господь!</span></p>
+<p><sup>12</sup><span data-verse-key="uk LUK 2:12">І ось вам знак: знайдете сповите Немовля, Яке лежатиме в яслах».</span></p>
+<p><sup>13</sup><span data-verse-key="uk LUK 2:13">І раптом разом з ангелом з’явилося численне небесне військо, яке прославляло Бога, кажучи:</span></p>
+<p><sup>14</sup><span data-verse-key="uk LUK 2:14">«Слава Богу на небесах,
+а на землі мир людям, в яких перебуває Його добра воля!»</span></p>
+<p><sup>15</sup><span data-verse-key="uk LUK 2:15">Коли ангели повернулися на небо, пастухи почали говорити один одному: «Ходімо до Віфлеєма й побачимо, що там сталося, про що Господь сповістив нас».</span></p>
+<p><sup>16</sup><span data-verse-key="uk LUK 2:16">І пішли вони швидко до Віфлеєма й знайшли Марію, Йосифа й Немовля, покладене в ясла.</span></p>
+<p><sup>17</sup><span data-verse-key="uk LUK 2:17">Побачивши їх, вони розповіли все, що їм було сказано про Цю Дитину.</span></p>
+<p><sup>18</sup><span data-verse-key="uk LUK 2:18">Усі, хто чув, дивувалися тому, що розповідали пастухи про Нього.</span></p>
+<p><sup>19</sup><span data-verse-key="uk LUK 2:19">Марія ж зберігала всі ці слова у своєму серці та роздумувала над ними.</span></p>
+<p><sup>20</sup><span data-verse-key="uk LUK 2:20">І повернулись пастухи, прославляючи та вихваляючи Бога за все те, що почули й побачили, і за те, що все було так, як їм було сказано.</span></p></div><div lang="en" class="bible"><p><sup>8</sup><span data-verse-key="en LUK 2:8">And there were shepherds residing in the fields nearby, keeping watch over their flocks by night.</span></p>
+<p><sup>9</sup><span data-verse-key="en LUK 2:9">Just then an angel of the Lord stood before them, and the glory of the Lord shone around them, and they were terrified.</span></p>
+<p><sup>10</sup><span data-verse-key="en LUK 2:10">But the angel said to them, “Do not be afraid! For behold, I bring you good news of great joy that will be for all the people:</span></p>
+<p><sup>11</sup><span data-verse-key="en LUK 2:11">Today in the city of David a Savior has been born to you. He is Christ the Lord!</span></p>
+<p><sup>12</sup><span data-verse-key="en LUK 2:12">And this will be a sign to you: You will find a baby wrapped in swaddling cloths and lying in a manger.”</span></p>
+<p><sup>13</sup><span data-verse-key="en LUK 2:13">And suddenly there appeared with the angel a great multitude of the heavenly host, praising God and saying:</span></p>
+<p><sup>14</sup><span data-verse-key="en LUK 2:14">“Glory to God in the highest, and on earth peace to men on whom His favor rests!”</span></p>
+<p><sup>15</sup><span data-verse-key="en LUK 2:15">When the angels had left them and gone into heaven, the shepherds said to one another, “Let us go to Bethlehem and see this thing that has happened, which the Lord has made known to us.”</span></p>
+<p><sup>16</sup><span data-verse-key="en LUK 2:16">So they hurried off and found Mary and Joseph and the Baby, who was lying in the manger.</span></p>
+<p><sup>17</sup><span data-verse-key="en LUK 2:17">After they had seen the Child, they spread the message they had received about Him.</span></p>
+<p><sup>18</sup><span data-verse-key="en LUK 2:18">And all who heard it were amazed at what the shepherds said to them.</span></p>
+<p><sup>19</sup><span data-verse-key="en LUK 2:19">But Mary treasured up all these things and pondered them in her heart.</span></p>
+<p><sup>20</sup><span data-verse-key="en LUK 2:20">The shepherds returned, glorifying and praising God for all they had heard and seen, which was just as the angel had told them.</span></p></div></div>
+<h3><span lang="uk">Головне</span><span lang="en">Main point</span></h3><p class="point"><span lang="uk">Пастухи чують радісну звістку про те, що для них народився Спаситель, Христос Господь.</span><span lang="en">The shepherds hear good news that a Savior has been born for them, Christ the Lord.</span></p>
+<h3><span lang="uk">Одне запитання на вибір</span><span lang="en">Choose one question</span></h3><dl><dt><span lang="uk">До 6 років</span><span lang="en">Under 6</span></dt><dd class="small"><span lang="uk">Де лежало Немовля?</span><span lang="en">Where was the baby lying?</span></dd><dt><span lang="uk">6–11 років</span><span lang="en">Ages 6–11</span></dt><dd class="older"><span lang="uk">Як пастухи впізнали Дитину, про яку їм сказав ангел?</span><span lang="en">How did the shepherds know they had found the right baby?</span></dd><dt><span lang="uk">Підліткам і дорослим</span><span lang="en">Teens and adults</span></dt><dd class="adult"><span lang="uk">Що для пастухів означало почути, що Спаситель народився й для них?</span><span lang="en">What did it mean for the shepherds to hear that the Savior was born for them too?</span></dd></dl>
+<h3><span lang="uk">Молитва</span><span lang="en">Prayer</span></h3><p class="prayer"><span lang="uk">Отче, дякуємо, що Ти послав нам Спасителя. Допоможи нам довіряти Ісусові й радіти Йому. Амінь.</span><span lang="en">Father, thank You for sending us a Savior. Help us trust Jesus and find joy in Him. Amen.</span></p>
+<a lang="uk" href="/sections/luke-2-1/">Читати більше →</a><a lang="en" href="/sections/luke-2-1/en/">Longer reading →</a>
+</div></details>
+<label class="tick js"><input type="checkbox" value="1"><span class="sr"><span lang="uk">Прочитали</span><span lang="en">Finished</span> · <span lang="uk">Вечір 1</span><span lang="en">Evening 1</span></span></label>
+</div>
+<div class="row">
+<details class="evening" id="vechir-2">
+<summary><span><small><span lang="uk">Вечір 2</span><span lang="en">Evening 2</span> · <span class="ref"><span lang="uk">Луки 5:1–11</span><span lang="en">Luke 5:1–11</span></span></small><span lang="uk">Два човни, повні риби</span><span lang="en">Two boats full of fish</span></span></summary>
+<div class="reading">
+<a href="#sohodni" class="use primary js"><span lang="uk">Взяти на сьогодні</span><span lang="en">Use tonight</span> ↑</a>
+<div class="passage"><div lang="uk" class="bible"><p><sup>1</sup><span data-verse-key="uk LUK 5:1">Одного разу, коли Ісус знаходився біля озера Генезарет і натовп людей тиснувся до Нього, аби слухати Слово Боже,</span></p>
+<p><sup>2</sup><span data-verse-key="uk LUK 5:2">Він побачив два човни, що стояли біля берега. А рибалки, вийшовши з них, чистили сіті.</span></p>
+<p><sup>3</sup><span data-verse-key="uk LUK 5:3">Ісус увійшов до одного з човнів, який належав Симонові, попросив його відплисти трохи від берега й, присівши, навчав людей із човна.</span></p>
+<p><sup>4</sup><span data-verse-key="uk LUK 5:4">Коли ж закінчив говорити, сказав Симонові:
+―Відпливи на глибину, та закиньте сіті для лову.</span></p>
+<p><sup>5</sup><span data-verse-key="uk LUK 5:5">Симон сказав у відповідь:
+―Наставнику, ми цілу ніч працювали та нічого не впіймали, але за Твоїм словом я закину сіті.</span></p>
+<p><sup>6</sup><span data-verse-key="uk LUK 5:6">Зробивши це, піймали так багато риби, що сіті почали рватись.</span></p>
+<p><sup>7</sup><span data-verse-key="uk LUK 5:7">Вони покликали й своїх товаришів з іншого човна, щоб прийшли допомогти їм. Ті прийшли й наповнили рибою обидва човни так, що вони стали потопати.</span></p>
+<p><sup>8</sup><span data-verse-key="uk LUK 5:8">Побачивши це, Симон Петро припав до колін Ісуса та промовив:
+―Господи, відійди від мене, бо я людина грішна!</span></p>
+<p><sup>9</sup><span data-verse-key="uk LUK 5:9">Адже страх охопив його й усіх, хто був із ним, від такої кількості спійманої риби,</span></p>
+<p><sup>10</sup><span data-verse-key="uk LUK 5:10">а також Якова та Івана, синів Зеведеєвих, котрі були спільниками Симона.
+І промовив Ісус до Симона:
+―Не бійся, віднині будеш ловити людей.</span></p>
+<p><sup>11</sup><span data-verse-key="uk LUK 5:11">Витягнувши човни на берег, вони залишили все та пішли за Ним.</span></p></div><div lang="en" class="bible"><p><sup>1</sup><span data-verse-key="en LUK 5:1">On one occasion, while Jesus was standing by the Lake of Gennesaret with the crowd pressing in on Him to hear the word of God,</span></p>
+<p><sup>2</sup><span data-verse-key="en LUK 5:2">He saw two boats at the edge of the lake. The fishermen had left them and were washing their nets.</span></p>
+<p><sup>3</sup><span data-verse-key="en LUK 5:3">Jesus got into the boat belonging to Simon and asked him to put out a little from shore. And sitting down, He taught the people from the boat.</span></p>
+<p><sup>4</sup><span data-verse-key="en LUK 5:4">When Jesus had finished speaking, He said to Simon, “Put out into deep water and let down your nets for a catch.”</span></p>
+<p><sup>5</sup><span data-verse-key="en LUK 5:5">“Master,” Simon replied, “we have worked hard all night without catching anything. But because You say so, I will let down the nets.”</span></p>
+<p><sup>6</sup><span data-verse-key="en LUK 5:6">When they had done so, they caught such a large number of fish that their nets began to tear.</span></p>
+<p><sup>7</sup><span data-verse-key="en LUK 5:7">So they signaled to their partners in the other boat to come and help them, and they came and filled both boats so full that they began to sink.</span></p>
+<p><sup>8</sup><span data-verse-key="en LUK 5:8">When Simon Peter saw this, he fell at Jesus’ knees. “Go away from me, Lord,” he said, “for I am a sinful man.”</span></p>
+<p><sup>9</sup><span data-verse-key="en LUK 5:9">For he and his companions were astonished at the catch of fish they had taken,</span></p>
+<p><sup>10</sup><span data-verse-key="en LUK 5:10">and so were his partners James and John, the sons of Zebedee. “Do not be afraid,” Jesus said to Simon. “From now on you will catch men.”</span></p>
+<p><sup>11</sup><span data-verse-key="en LUK 5:11">And when they had brought their boats ashore, they left everything and followed Him.</span></p></div></div>
+<h3><span lang="uk">Головне</span><span lang="en">Main point</span></h3><p class="point"><span lang="uk">Симон просить Ісуса відійти, бо знає, що він грішник, а Ісус кличе його за Собою.</span><span lang="en">Simon knows he is a sinner and asks Jesus to leave, yet Jesus calls him to follow Him.</span></p>
+<h3><span lang="uk">Одне запитання на вибір</span><span lang="en">Choose one question</span></h3><dl><dt><span lang="uk">До 6 років</span><span lang="en">Under 6</span></dt><dd class="small"><span lang="uk">Чим наповнилися обидва човни?</span><span lang="en">What filled both boats?</span></dd><dt><span lang="uk">6–11 років</span><span lang="en">Ages 6–11</span></dt><dd class="older"><span lang="uk">Що сказав Ісус, коли Симон злякався?</span><span lang="en">What did Jesus say when Simon was afraid?</span></dd><dt><span lang="uk">Підліткам і дорослим</span><span lang="en">Teens and adults</span></dt><dd class="adult"><span lang="uk">Чому, на вашу думку, Ісус кличе за Собою людину, яка щойно визнала свій гріх?</span><span lang="en">Why do you think Jesus calls a man who has just admitted his sin to follow Him?</span></dd></dl>
+<h3><span lang="uk">Молитва</span><span lang="en">Prayer</span></h3><p class="prayer"><span lang="uk">Господи Ісусе, ми теж грішимо. Дякуємо, що Ти кличеш грішників за Собою. Навчи нас слухатися Тебе. Амінь.</span><span lang="en">Lord Jesus, we sin too. Thank You for calling sinners to follow You. Teach us to obey You. Amen.</span></p>
+<a lang="uk" href="/sections/luke-5-1/">Читати більше →</a><a lang="en" href="/sections/luke-5-1/en/">Longer reading →</a>
+</div></details>
+<label class="tick js"><input type="checkbox" value="2"><span class="sr"><span lang="uk">Прочитали</span><span lang="en">Finished</span> · <span lang="uk">Вечір 2</span><span lang="en">Evening 2</span></span></label>
+</div>
+<div class="row">
+<details class="evening" id="vechir-3">
+<summary><span><small><span lang="uk">Вечір 3</span><span lang="en">Evening 3</span> · <span class="ref"><span lang="uk">Луки 5:17–26</span><span lang="en">Luke 5:17–26</span></span></small><span lang="uk">Крізь дах до Ісуса</span><span lang="en">Through the roof to Jesus</span></span></summary>
+<div class="reading">
+<a href="#sohodni" class="use primary js"><span lang="uk">Взяти на сьогодні</span><span lang="en">Use tonight</span> ↑</a>
+<div class="passage"><div lang="uk" class="bible"><p><sup>17</sup><span data-verse-key="uk LUK 5:17">Одного дня, коли Ісус навчав людей, були там фарисеї та вчителі Закону, що прийшли з усіх сіл Галілеї та Юдеї, а також з Єрусалима; і сила Господня була з Ним, щоби зцілювати,</span></p>
+<p><sup>18</sup><span data-verse-key="uk LUK 5:18">І ось декілька людей принесли на носилках паралізованого та хотіли внести його й поставити перед Ісусом.</span></p>
+<p><sup>19</sup><span data-verse-key="uk LUK 5:19">Не маючи можливості внести його через натовп, вони залізли на дах та спустили його разом із носилками через отвір у покрівлі на середину, прямо перед Ісусом.</span></p>
+<p><sup>20</sup><span data-verse-key="uk LUK 5:20">Побачивши їхню віру, Він промовив: «Друже, прощаються тобі гріхи твої!»</span></p>
+<p><sup>21</sup><span data-verse-key="uk LUK 5:21">Книжники та фарисеї почали розмірковувати кажучи: «Хто Він такий, що богохульствує? Хто може прощати гріхи, окрім Самого Бога?»</span></p>
+<p><sup>22</sup><span data-verse-key="uk LUK 5:22">Але Ісус, знаючи їхні думки, відповів: «Чому ви так роздумуєте у ваших серцях?</span></p>
+<p><sup>23</sup><span data-verse-key="uk LUK 5:23">Що легше сказати: „Прощаються тобі гріхи твої!“ чи „Встань і ходи!“?</span></p>
+<p><sup>24</sup><span data-verse-key="uk LUK 5:24">Але щоб ви знали: Син Людський має владу на землі прощати гріхи».І промовив до паралізованого: «Кажу тобі: встань, візьми свої носилки та йди додому!»</span></p>
+<p><sup>25</sup><span data-verse-key="uk LUK 5:25">Той відразу ж встав перед ними, узяв те, на чому лежав, і пішов додому, прославляючи Бога.</span></p>
+<p><sup>26</sup><span data-verse-key="uk LUK 5:26">Усіх охопив подив, і почали прославляти Бога. Сповнені страхом, вони говорили: «Дивовижні речі ми бачили сьогодні!»</span></p></div><div lang="en" class="bible"><p><sup>17</sup><span data-verse-key="en LUK 5:17">One day Jesus was teaching, and the Pharisees and teachers of the law were sitting there. People had come from Jerusalem and from every village of Galilee and Judea, and the power of the Lord was present for Him to heal the sick.</span></p>
+<p><sup>18</sup><span data-verse-key="en LUK 5:18">Just then some men came carrying a paralyzed man on a mat. They tried to bring him inside to set him before Jesus,</span></p>
+<p><sup>19</sup><span data-verse-key="en LUK 5:19">but they could not find a way through the crowd. So they went up on the roof and lowered him on his mat through the tiles into the middle of the crowd, right in front of Jesus.</span></p>
+<p><sup>20</sup><span data-verse-key="en LUK 5:20">When Jesus saw their faith, He said, “Friend, your sins are forgiven.”</span></p>
+<p><sup>21</sup><span data-verse-key="en LUK 5:21">But the scribes and Pharisees began thinking to themselves, “Who is this man who speaks blasphemy? Who can forgive sins but God alone?”</span></p>
+<p><sup>22</sup><span data-verse-key="en LUK 5:22">Knowing what they were thinking, Jesus replied, “Why are you thinking these things in your hearts?</span></p>
+<p><sup>23</sup><span data-verse-key="en LUK 5:23">Which is easier: to say, ‘Your sins are forgiven,’ or to say, ‘Get up and walk?’</span></p>
+<p><sup>24</sup><span data-verse-key="en LUK 5:24">But so that you may know that the Son of Man has authority on the earth to forgive sins...” He said to the paralytic, “I tell you, get up, pick up your mat, and go home.”</span></p>
+<p><sup>25</sup><span data-verse-key="en LUK 5:25">And immediately the man stood up before them, took what he had been lying on, and went home glorifying God.</span></p>
+<p><sup>26</sup><span data-verse-key="en LUK 5:26">Everyone was taken with amazement and glorified God. They were filled with awe and said, “We have seen remarkable things today.”</span></p></div></div>
+<h3><span lang="uk">Головне</span><span lang="en">Main point</span></h3><p class="point"><span lang="uk">Зціливши чоловіка, Ісус показав, що має владу прощати гріхи.</span><span lang="en">By healing the man, Jesus showed that He has authority to forgive sins.</span></p>
+<h3><span lang="uk">Одне запитання на вибір</span><span lang="en">Choose one question</span></h3><dl><dt><span lang="uk">До 6 років</span><span lang="en">Under 6</span></dt><dd class="small"><span lang="uk">Як чоловік потрапив до кімнати, де був Ісус?</span><span lang="en">How did the man get into the room with Jesus?</span></dd><dt><span lang="uk">6–11 років</span><span lang="en">Ages 6–11</span></dt><dd class="older"><span lang="uk">Що Ісус сказав чоловікові ще до того, як той зміг ходити?</span><span lang="en">What did Jesus say to the man before he could walk?</span></dd><dt><span lang="uk">Підліткам і дорослим</span><span lang="en">Teens and adults</span></dt><dd class="adult"><span lang="uk">Як зцілення чоловіка допомагає повірити, що Ісус справді простив йому гріхи?</span><span lang="en">How does the man’s healing help us believe that Jesus really forgave his sins?</span></dd></dl>
+<h3><span lang="uk">Молитва</span><span lang="en">Prayer</span></h3><p class="prayer"><span lang="uk">Ісусе, Ти знаєш усе, що ми зробили. Прости нам наші гріхи й допоможи довіряти Твоєму слову. Амінь.</span><span lang="en">Jesus, You know everything we’ve done. Forgive our sins and help us take You at Your word. Amen.</span></p>
+<a lang="uk" href="/sections/luke-5-12/">Читати більше →</a><a lang="en" href="/sections/luke-5-12/en/">Longer reading →</a>
+</div></details>
+<label class="tick js"><input type="checkbox" value="3"><span class="sr"><span lang="uk">Прочитали</span><span lang="en">Finished</span> · <span lang="uk">Вечір 3</span><span lang="en">Evening 3</span></span></label>
+</div>
+<div class="row">
+<details class="evening" id="vechir-4">
+<summary><span><small><span lang="uk">Вечір 4</span><span lang="en">Evening 4</span> · <span class="ref"><span lang="uk">Луки 8:22–25</span><span lang="en">Luke 8:22–25</span></span></small><span lang="uk">Буря на озері</span><span lang="en">A storm on the lake</span></span></summary>
+<div class="reading">
+<a href="#sohodni" class="use primary js"><span lang="uk">Взяти на сьогодні</span><span lang="en">Use tonight</span> ↑</a>
+<aside><span lang="uk">Якщо дитині страшно, побудьте поруч. Ісус утихомирив ту бурю, але не обіцяв, що з нами ніколи не станеться лиха.</span><span lang="en">If your child is frightened, stay close. Jesus calmed that storm. He didn’t promise that nothing bad would ever happen to us.</span></aside><div class="passage"><div lang="uk" class="bible"><p><sup>22</sup><span data-verse-key="uk LUK 8:22">Одного дня Ісус та Його учні увійшли в човен, і Він сказав їм: «Переплиньмо на другий бік озера».
+І вони вирушили.</span></p>
+<p><sup>23</sup><span data-verse-key="uk LUK 8:23">Коли вони пливли, Він заснув. Аж раптом на озері здійнялася велика буря. Вода почала заливати їх, і вони були в небезпеці.</span></p>
+<p><sup>24</sup><span data-verse-key="uk LUK 8:24">Приступивши, учні розбудили Ісуса, кажучи:
+―Наставнику, Наставнику, ми гинемо!
+Він прокинувся, наказав вітрові та хвилям зупинитися, і настала тиша.</span></p>
+<p><sup>25</sup><span data-verse-key="uk LUK 8:25">Тоді сказав їм:
+―Де ваша віра?
+Вони ж, налякані та здивовані, говорили один до одного:
+―Хто Він такий, що наказує, а вітер і вода підкоряються Йому?</span></p></div><div lang="en" class="bible"><p><sup>22</sup><span data-verse-key="en LUK 8:22">One day Jesus said to His disciples, “Let us cross to the other side of the lake.” So He got into a boat with them and set out.</span></p>
+<p><sup>23</sup><span data-verse-key="en LUK 8:23">As they sailed, He fell asleep, and a windstorm came down on the lake, so that the boat was being swamped, and they were in great danger.</span></p>
+<p><sup>24</sup><span data-verse-key="en LUK 8:24">The disciples went and woke Him, saying, “Master, Master, we are perishing!” Then Jesus got up and rebuked the wind and the raging waters, and they subsided, and all was calm.</span></p>
+<p><sup>25</sup><span data-verse-key="en LUK 8:25">“Where is your faith?” He asked. Frightened and amazed, they asked one another, “Who is this? He commands even the winds and the water, and they obey Him!”</span></p></div></div>
+<h3><span lang="uk">Головне</span><span lang="en">Main point</span></h3><p class="point"><span lang="uk">Учні кличуть Ісуса на допомогу й бачать, що навіть вітер і вода слухаються Його.</span><span lang="en">The disciples cry out to Jesus and see that even the wind and water obey Him.</span></p>
+<h3><span lang="uk">Одне запитання на вибір</span><span lang="en">Choose one question</span></h3><dl><dt><span lang="uk">До 6 років</span><span lang="en">Under 6</span></dt><dd class="small"><span lang="uk">Кого розбудили учні?</span><span lang="en">Who did the disciples wake up?</span></dd><dt><span lang="uk">6–11 років</span><span lang="en">Ages 6–11</span></dt><dd class="older"><span lang="uk">Що здивувало учнів, коли буря вщухла?</span><span lang="en">What amazed the disciples when the storm died down?</span></dd><dt><span lang="uk">Підліткам і дорослим</span><span lang="en">Teens and adults</span></dt><dd class="adult"><span lang="uk">Що ми можемо сказати Ісусові, коли небезпека ще не минула?</span><span lang="en">What can we say to Jesus while we’re still in danger?</span></dd></dl>
+<h3><span lang="uk">Молитва</span><span lang="en">Prayer</span></h3><p class="prayer"><span lang="uk">Господи Ісусе, нам часом дуже страшно. Почуй нас і допоможи нам довіряти Тобі навіть тоді, коли небезпека триває. Амінь.</span><span lang="en">Lord Jesus, sometimes we’re very afraid. Hear us and help us trust You even while the danger lasts. Amen.</span></p>
+<a lang="uk" href="/sections/luke-8-22/">Читати більше →</a><a lang="en" href="/sections/luke-8-22/en/">Longer reading →</a>
+</div></details>
+<label class="tick js"><input type="checkbox" value="4"><span class="sr"><span lang="uk">Прочитали</span><span lang="en">Finished</span> · <span lang="uk">Вечір 4</span><span lang="en">Evening 4</span></span></label>
+</div>
+<div class="row">
+<details class="evening" id="vechir-5">
+<summary><span><small><span lang="uk">Вечір 5</span><span lang="en">Evening 5</span> · <span class="ref"><span lang="uk">Луки 10:25–37</span><span lang="en">Luke 10:25–37</span></span></small><span lang="uk">Хто був ближнім?</span><span lang="en">Who was a neighbor?</span></span></summary>
+<div class="reading">
+<a href="#sohodni" class="use primary js"><span lang="uk">Взяти на сьогодні</span><span lang="en">Use tonight</span> ↑</a>
+<aside><span lang="uk">Малечі можна переказати початок притчі своїми словами. Чоловік лежав край дороги поранений, а двоє людей пройшли повз нього. Далі прочитайте вірші 33–37.</span><span lang="en">For little ones, retell the start of the parable in your own words. A man lay hurt by the road and two people walked past. Then read verses 33–37.</span></aside><div class="passage"><div lang="uk" class="bible"><p><sup>25</sup><span data-verse-key="uk LUK 10:25">І ось один учитель Закону піднявся та, спокушаючи Його, сказав:
+―Учителю, що мені робити, щоб успадкувати життя вічне?</span></p>
+<p><sup>26</sup><span data-verse-key="uk LUK 10:26">Ісус відповів йому:
+―Що в Законі написано? Як читаєш?</span></p>
+<p><sup>27</sup><span data-verse-key="uk LUK 10:27">Він відповів:
+―«Люби Господа Бога свого всім серцем своїм, і всією своєю душею, і всією силою своєю, і всім розумом своїм» і «ближнього свого – як самого себе».</span></p>
+<p><sup>28</sup><span data-verse-key="uk LUK 10:28">Ісус же сказав:
+―Правильно ти відповів, роби так і будеш жити!</span></p>
+<p><sup>29</sup><span data-verse-key="uk LUK 10:29">Але той, бажаючи виправдати себе, сказав Ісусові:
+―А хто мій ближній?</span></p>
+<p><sup>30</sup><span data-verse-key="uk LUK 10:30">Ісус відповів:
+―Один чоловік ішов з Єрусалима в Єрихон та потрапив до рук розбійників, котрі роздягли його, побили та пішли далі, залишивши його напівмертвим.</span></p>
+<p><sup>31</sup><span data-verse-key="uk LUK 10:31">Випадково тією ж дорогою проходив священник і, побачивши його, пройшов повз нього.</span></p>
+<p><sup>32</sup><span data-verse-key="uk LUK 10:32">Також і левіт, прийшовши на те місце, подивився й пішов далі.</span></p>
+<p><sup>33</sup><span data-verse-key="uk LUK 10:33">Але один самарянин, який був у подорожі, підійшов і, побачивши його, зглянувся над ним.</span></p>
+<p><sup>34</sup><span data-verse-key="uk LUK 10:34">Він підійшов, перев’язав йому рани, намастивши їх олією та вином, поклав його на свою худобину та привіз до заїжджого двору, де доглядав за ним.</span></p>
+<p><sup>35</sup><span data-verse-key="uk LUK 10:35">Наступного дня, від’їжджаючи, дав два динарії господареві та сказав: «Подбай про нього, а якщо витратиш на нього більше, я поверну тобі, коли вертатимусь».</span></p>
+<p><sup>36</sup><span data-verse-key="uk LUK 10:36">Хто з цих трьох, на твою думку, був ближнім того, хто потрапив до рук розбійників?</span></p>
+<p><sup>37</sup><span data-verse-key="uk LUK 10:37">Він відповів:
+―Той, хто зглянувся над ним.
+Ісус сказав:
+―Іди та роби так само.</span></p></div><div lang="en" class="bible"><p><sup>25</sup><span data-verse-key="en LUK 10:25">One day an expert in the law stood up to test Him. “Teacher,” he asked, “what must I do to inherit eternal life?”</span></p>
+<p><sup>26</sup><span data-verse-key="en LUK 10:26">“What is written in the Law?” Jesus replied. “How do you read it?”</span></p>
+<p><sup>27</sup><span data-verse-key="en LUK 10:27">He answered, “‘Love the Lord your God with all your heart and with all your soul and with all your strength and with all your mind’ and ‘Love your neighbor as yourself.’”</span></p>
+<p><sup>28</sup><span data-verse-key="en LUK 10:28">“You have answered correctly,” Jesus said. “Do this and you will live.”</span></p>
+<p><sup>29</sup><span data-verse-key="en LUK 10:29">But wanting to justify himself, he asked Jesus, “And who is my neighbor?”</span></p>
+<p><sup>30</sup><span data-verse-key="en LUK 10:30">Jesus took up this question and said, “A man was going down from Jerusalem to Jericho when he fell into the hands of robbers. They stripped him, beat him, and went away, leaving him half dead.</span></p>
+<p><sup>31</sup><span data-verse-key="en LUK 10:31">Now by chance a priest was going down the same road, but when he saw him, he passed by on the other side.</span></p>
+<p><sup>32</sup><span data-verse-key="en LUK 10:32">So too, when a Levite came to that spot and saw him, he passed by on the other side.</span></p>
+<p><sup>33</sup><span data-verse-key="en LUK 10:33">But when a Samaritan on a journey came upon him, he looked at him and had compassion.</span></p>
+<p><sup>34</sup><span data-verse-key="en LUK 10:34">He went to him and bandaged his wounds, pouring on oil and wine. Then he put him on his own animal, brought him to an inn, and took care of him.</span></p>
+<p><sup>35</sup><span data-verse-key="en LUK 10:35">The next day he took out two denarii and gave them to the innkeeper. ‘Take care of him,’ he said, ‘and on my return I will repay you for any additional expense.’</span></p>
+<p><sup>36</sup><span data-verse-key="en LUK 10:36">Which of these three do you think was a neighbor to the man who fell into the hands of robbers?”</span></p>
+<p><sup>37</sup><span data-verse-key="en LUK 10:37">“The one who showed him mercy,” replied the expert in the law. Then Jesus told him, “Go and do likewise.”</span></p></div></div>
+<h3><span lang="uk">Головне</span><span lang="en">Main point</span></h3><p class="point"><span lang="uk">Учитель Закону хоче виправдати себе, а Ісус розповідає йому про милосердя, якого нам усім бракує.</span><span lang="en">The expert in the law wants to justify himself, and Jesus tells him of a mercy that we all fall short of.</span></p>
+<h3><span lang="uk">Одне запитання на вибір</span><span lang="en">Choose one question</span></h3><dl><dt><span lang="uk">До 6 років</span><span lang="en">Under 6</span></dt><dd class="small"><span lang="uk">Хто перев’язав чоловікові рани?</span><span lang="en">Who bandaged the man’s wounds?</span></dd><dt><span lang="uk">6–11 років</span><span lang="en">Ages 6–11</span></dt><dd class="older"><span lang="uk">Як самарянин подбав про чоловіка, коли вже мусив їхати далі?</span><span lang="en">How did the Samaritan care for the man when he had to leave?</span></dd><dt><span lang="uk">Підліткам і дорослим</span><span lang="en">Teens and adults</span></dt><dd class="adult"><span lang="uk">Чим останнє запитання Ісуса відрізняється від запитання вчителя Закону про ближнього?</span><span lang="en">How is Jesus’ last question different from the lawyer’s question about a neighbor?</span></dd></dl>
+<h3><span lang="uk">Молитва</span><span lang="en">Prayer</span></h3><p class="prayer"><span lang="uk">Господи Ісусе, прости нам, що ми так часто шукаємо собі виправдань. Змилуйся над нами й навчи нас бути милосердними. Амінь.</span><span lang="en">Lord Jesus, forgive us for making so many excuses. Have mercy on us and teach us to show mercy. Amen.</span></p>
+<a lang="uk" href="/sections/luke-10-30/">Читати більше →</a><a lang="en" href="/sections/luke-10-30/en/">Longer reading →</a>
+</div></details>
+<label class="tick js"><input type="checkbox" value="5"><span class="sr"><span lang="uk">Прочитали</span><span lang="en">Finished</span> · <span lang="uk">Вечір 5</span><span lang="en">Evening 5</span></span></label>
+</div>
+<div class="row">
+<details class="evening" id="vechir-6">
+<summary><span><small><span lang="uk">Вечір 6</span><span lang="en">Evening 6</span> · <span class="ref"><span lang="uk">Луки 11:1–4</span><span lang="en">Luke 11:1–4</span></span></small><span lang="uk">Як молитися?</span><span lang="en">How do we pray?</span></span></summary>
+<div class="reading">
+<a href="#sohodni" class="use primary js"><span lang="uk">Взяти на сьогодні</span><span lang="en">Use tonight</span> ↑</a>
+<div class="passage"><div lang="uk" class="bible"><p><sup>1</sup><span data-verse-key="uk LUK 11:1">Одного разу Ісус молився, і, коли Він закінчив, один з учнів промовив до Нього:
+―Господи, навчи нас молитися, як і Іван навчив своїх учнів!</span></p>
+<p><sup>2</sup><span data-verse-key="uk LUK 11:2">Він промовив:
+―Коли молитесь, то кажіть:
+«Отче наш, Що на небесах,
+нехай святиться ім’я Твоє!
+Нехай прийде Царство Твоє!
+Нехай буде воля Твоя, як на небі, так і на землі!</span></p>
+<p><sup>3</sup><span data-verse-key="uk LUK 11:3">Хліб наш щоденний дай нам кожного дня.</span></p>
+<p><sup>4</sup><span data-verse-key="uk LUK 11:4">І прости нам гріхи наші,
+бо і ми прощаємо всім боржникам нашим.
+І не введи нас у спокусу,
+але визволи нас від лукавого».</span></p></div><div lang="en" class="bible"><p><sup>1</sup><span data-verse-key="en LUK 11:1">One day in a place where Jesus had just finished praying, one of His disciples requested, “Lord, teach us to pray, just as John taught his disciples.”</span></p>
+<p><sup>2</sup><span data-verse-key="en LUK 11:2">So Jesus told them, “When you pray, say: ‘Father, hallowed be Your name. Your kingdom come.</span></p>
+<p><sup>3</sup><span data-verse-key="en LUK 11:3">Give us each day our daily bread.</span></p>
+<p><sup>4</sup><span data-verse-key="en LUK 11:4">And forgive us our sins, for we also forgive everyone who sins against us. And lead us not into temptation.’”</span></p></div></div>
+<h3><span lang="uk">Головне</span><span lang="en">Main point</span></h3><p class="point"><span lang="uk">Ісус учить нас звертатися до Отця й просити Його і про хліб, і про прощення.</span><span lang="en">Jesus teaches us to come to the Father for both bread and forgiveness.</span></p>
+<h3><span lang="uk">Одне запитання на вибір</span><span lang="en">Choose one question</span></h3><dl><dt><span lang="uk">До 6 років</span><span lang="en">Under 6</span></dt><dd class="small"><span lang="uk">Про яку їжу Ісус учить нас просити?</span><span lang="en">What food does Jesus teach us to ask for?</span></dd><dt><span lang="uk">6–11 років</span><span lang="en">Ages 6–11</span></dt><dd class="older"><span lang="uk">Про що Ісус учить молитися ще до того, як ми попросимо хліба?</span><span lang="en">What does Jesus teach us to pray for before we ask for bread?</span></dd><dt><span lang="uk">Підліткам і дорослим</span><span lang="en">Teens and adults</span></dt><dd class="adult"><span lang="uk">Які слова цієї молитви вам сьогодні найважче сказати Отцеві?</span><span lang="en">Which words of this prayer are hardest for you to say to the Father today?</span></dd></dl>
+<h3><span lang="uk">Молитва</span><span lang="en">Prayer</span></h3><p class="prayer"><span lang="uk">Отче, дякуємо, що Ісус навчає нас молитися. Дай нам сьогодні те, чого ми потребуємо. Прости нас і допоможи нам прощати. Амінь.</span><span lang="en">Father, thank You that Jesus teaches us to pray. Give us what we need today. Forgive us and help us forgive others. Amen.</span></p>
+<a lang="uk" href="/sections/luke-11-1/">Читати більше →</a><a lang="en" href="/sections/luke-11-1/en/">Longer reading →</a>
+</div></details>
+<label class="tick js"><input type="checkbox" value="6"><span class="sr"><span lang="uk">Прочитали</span><span lang="en">Finished</span> · <span lang="uk">Вечір 6</span><span lang="en">Evening 6</span></span></label>
+</div>
+<div class="row">
+<details class="evening" id="vechir-7">
+<summary><span><small><span lang="uk">Вечір 7</span><span lang="en">Evening 7</span> · <span class="ref"><span lang="uk">Луки 12:22–31</span><span lang="en">Luke 12:22–31</span></span></small><span lang="uk">Ворони й лілії</span><span lang="en">Ravens and lilies</span></span></summary>
+<div class="reading">
+<a href="#sohodni" class="use primary js"><span lang="uk">Взяти на сьогодні</span><span lang="en">Use tonight</span> ↑</a>
+<div class="passage"><div lang="uk" class="bible"><p><sup>22</sup><span data-verse-key="uk LUK 12:22">Потім Він промовив до своїх учнів:
+―Тому Я кажу вам: не турбуйтеся про життя – що будете їсти, ні про тіло – що будете вдягати.</span></p>
+<p><sup>23</sup><span data-verse-key="uk LUK 12:23">Бо життя більше за їжу, а тіло – за одяг.</span></p>
+<p><sup>24</sup><span data-verse-key="uk LUK 12:24">Погляньте на воронів: вони не сіють і не жнуть, не мають скарбниць та амбарів, і все ж Бог їх годує. Наскільки ж ви цінніші за цих птахів!</span></p>
+<p><sup>25</sup><span data-verse-key="uk LUK 12:25">І хто з вас, турбуючись, може додати до свого зросту хоч лікоть?</span></p>
+<p><sup>26</sup><span data-verse-key="uk LUK 12:26">Якщо ви навіть і найменшого зробити не можете, чому турбуєтесь про інше?</span></p>
+<p><sup>27</sup><span data-verse-key="uk LUK 12:27">Подивіться, як ростуть лілії: вони не працюють і не прядуть. Та Я кажу вам: навіть Соломон у всій своїй величі не одягався так, як будь-яка з них.</span></p>
+<p><sup>28</sup><span data-verse-key="uk LUK 12:28">Якщо ж Бог так одягає траву на полі, котра сьогодні є, а завтра буде кинута у вогонь, то наскільки краще Він одягне вас, маловіри?</span></p>
+<p><sup>29</sup><span data-verse-key="uk LUK 12:29">Не шукайте, що вам їсти та пити, і не турбуйтеся про це.</span></p>
+<p><sup>30</sup><span data-verse-key="uk LUK 12:30">Бо все це язичники цього світу шукають, але ваш Отець знає, що потребуєте.</span></p>
+<p><sup>31</sup><span data-verse-key="uk LUK 12:31">Краще шукайте Царства Його, а все це додасться вам.</span></p></div><div lang="en" class="bible"><p><sup>22</sup><span data-verse-key="en LUK 12:22">Then Jesus said to His disciples, “Therefore I tell you, do not worry about your life, what you will eat, or about your body, what you will wear.</span></p>
+<p><sup>23</sup><span data-verse-key="en LUK 12:23">For life is more than food, and the body more than clothes.</span></p>
+<p><sup>24</sup><span data-verse-key="en LUK 12:24">Consider the ravens: They do not sow or reap, they have no storehouse or barn; yet God feeds them. How much more valuable you are than the birds!</span></p>
+<p><sup>25</sup><span data-verse-key="en LUK 12:25">Who of you by worrying can add a single hour to his life?</span></p>
+<p><sup>26</sup><span data-verse-key="en LUK 12:26">So if you cannot do such a small thing, why do you worry about the rest?</span></p>
+<p><sup>27</sup><span data-verse-key="en LUK 12:27">Consider how the lilies grow: They do not labor or spin. Yet I tell you, not even Solomon in all his glory was adorned like one of these.</span></p>
+<p><sup>28</sup><span data-verse-key="en LUK 12:28">If that is how God clothes the grass of the field, which is here today and tomorrow is thrown into the furnace, how much more will He clothe you, O you of little faith!</span></p>
+<p><sup>29</sup><span data-verse-key="en LUK 12:29">And do not be concerned about what you will eat or drink. Do not worry about it.</span></p>
+<p><sup>30</sup><span data-verse-key="en LUK 12:30">For the Gentiles of the world strive after all these things, and your Father knows that you need them.</span></p>
+<p><sup>31</sup><span data-verse-key="en LUK 12:31">But seek His kingdom, and these things will be added unto you.</span></p></div></div>
+<h3><span lang="uk">Головне</span><span lang="en">Main point</span></h3><p class="point"><span lang="uk">Ісус нагадує учням, що Отець знає їхні потреби, і кличе їх шукати Його Царства.</span><span lang="en">Jesus reminds the disciples that their Father knows their needs and calls them to seek His kingdom.</span></p>
+<h3><span lang="uk">Одне запитання на вибір</span><span lang="en">Choose one question</span></h3><dl><dt><span lang="uk">До 6 років</span><span lang="en">Under 6</span></dt><dd class="small"><span lang="uk">Хто годує воронів?</span><span lang="en">Who feeds the ravens?</span></dd><dt><span lang="uk">6–11 років</span><span lang="en">Ages 6–11</span></dt><dd class="older"><span lang="uk">Що Ісус хоче показати учням на прикладі птахів?</span><span lang="en">What does Jesus want the disciples to learn from the birds?</span></dd><dt><span lang="uk">Підліткам і дорослим</span><span lang="en">Teens and adults</span></dt><dd class="adult"><span lang="uk">Про що ви сьогодні хвилюєтеся і як можете розповісти про це Отцеві?</span><span lang="en">What’s worrying you today, and how could you tell the Father about it?</span></dd></dl>
+<h3><span lang="uk">Молитва</span><span lang="en">Prayer</span></h3><p class="prayer"><span lang="uk">Отче, Ти знаєш, чого нам бракує. Дай нам хліба на сьогодні й навчи нас шукати Твого Царства. Амінь.</span><span lang="en">Father, You know what we lack. Give us bread for today and teach us to seek Your kingdom. Amen.</span></p>
+<a lang="uk" href="/sections/luke-12-13/">Читати більше →</a><a lang="en" href="/sections/luke-12-13/en/">Longer reading →</a>
+</div></details>
+<label class="tick js"><input type="checkbox" value="7"><span class="sr"><span lang="uk">Прочитали</span><span lang="en">Finished</span> · <span lang="uk">Вечір 7</span><span lang="en">Evening 7</span></span></label>
+</div>
+<div class="row">
+<details class="evening" id="vechir-8">
+<summary><span><small><span lang="uk">Вечір 8</span><span lang="en">Evening 8</span> · <span class="ref"><span lang="uk">Луки 15:1–7</span><span lang="en">Luke 15:1–7</span></span></small><span lang="uk">Загублена вівця</span><span lang="en">The lost sheep</span></span></summary>
+<div class="reading">
+<a href="#sohodni" class="use primary js"><span lang="uk">Взяти на сьогодні</span><span lang="en">Use tonight</span> ↑</a>
+<div class="passage"><div lang="uk" class="bible"><p><sup>1</sup><span data-verse-key="uk LUK 15:1">Усі митники та грішники приходили до Ісуса, щоб послухати Його.</span></p>
+<p><sup>2</sup><span data-verse-key="uk LUK 15:2">Але фарисеї та книжники нарікали кажучи:
+―Він грішників приймає та їсть разом із ними.</span></p>
+<p><sup>3</sup><span data-verse-key="uk LUK 15:3">Тоді Він розповів їм притчу:</span></p>
+<p><sup>4</sup><span data-verse-key="uk LUK 15:4">―Який чоловік із вас, маючи сто овець та загубивши одну з них, не залишить дев’яносто дев’ять у пустелі та не піде шукати загублену, доки не знайде її?</span></p>
+<p><sup>5</sup><span data-verse-key="uk LUK 15:5">І, знайшовши, з радістю покладе її на свої плечі.</span></p>
+<p><sup>6</sup><span data-verse-key="uk LUK 15:6">Прийшовши додому, він покличе своїх друзів та сусідів, кажучи їм: «Радійте зі мною, бо я знайшов мою загублену вівцю».</span></p>
+<p><sup>7</sup><span data-verse-key="uk LUK 15:7">Кажу вам: на небі буде більше радості за одного грішника, що кається, ніж за дев’яноста дев’ятьох праведників, які не потребують покаяння.</span></p></div><div lang="en" class="bible"><p><sup>1</sup><span data-verse-key="en LUK 15:1">Now all the tax collectors and sinners were gathering around to listen to Jesus.</span></p>
+<p><sup>2</sup><span data-verse-key="en LUK 15:2">So the Pharisees and scribes began to grumble: “This man welcomes sinners and eats with them.”</span></p>
+<p><sup>3</sup><span data-verse-key="en LUK 15:3">Then Jesus told them this parable:</span></p>
+<p><sup>4</sup><span data-verse-key="en LUK 15:4">“What man among you, if he has a hundred sheep and loses one of them, does not leave the ninety-nine in the pasture and go after the one that is lost, until he finds it?</span></p>
+<p><sup>5</sup><span data-verse-key="en LUK 15:5">And when he finds it, he joyfully puts it on his shoulders,</span></p>
+<p><sup>6</sup><span data-verse-key="en LUK 15:6">comes home, and calls together his friends and neighbors to tell them, ‘Rejoice with me, for I have found my lost sheep!’</span></p>
+<p><sup>7</sup><span data-verse-key="en LUK 15:7">In the same way, I tell you that there will be more joy in heaven over one sinner who repents than over ninety-nine righteous ones who do not need to repent.</span></p></div></div>
+<h3><span lang="uk">Головне</span><span lang="en">Main point</span></h3><p class="point"><span lang="uk">Ісус приймає грішників і розповідає, як на небі радіють навіть одному грішникові, який кається.</span><span lang="en">Jesus welcomes sinners and tells of the joy in heaven when even one sinner repents.</span></p>
+<h3><span lang="uk">Одне запитання на вибір</span><span lang="en">Choose one question</span></h3><dl><dt><span lang="uk">До 6 років</span><span lang="en">Under 6</span></dt><dd class="small"><span lang="uk">Куди чоловік поклав вівцю, коли знайшов її?</span><span lang="en">Where did the man put the sheep when he found it?</span></dd><dt><span lang="uk">6–11 років</span><span lang="en">Ages 6–11</span></dt><dd class="older"><span lang="uk">З ким чоловік хотів поділитися радістю?</span><span lang="en">Who did the man want to share his joy with?</span></dd><dt><span lang="uk">Підліткам і дорослим</span><span lang="en">Teens and adults</span></dt><dd class="adult"><span lang="uk">Чому у відповідь на нарікання Ісус розповів саме про радість?</span><span lang="en">Why do you think Jesus answered the grumbling with a story about joy?</span></dd></dl>
+<h3><span lang="uk">Молитва</span><span lang="en">Prayer</span></h3><p class="prayer"><span lang="uk">Ісусе, дякуємо, що Ти приймаєш грішників. Допоможи нам покаятися й радіти, коли інші приходять до Тебе. Амінь.</span><span lang="en">Jesus, thank You for welcoming sinners. Help us repent and rejoice when others come to You. Amen.</span></p>
+<a lang="uk" href="/sections/luke-15-1/">Читати більше →</a><a lang="en" href="/sections/luke-15-1/en/">Longer reading →</a>
+</div></details>
+<label class="tick js"><input type="checkbox" value="8"><span class="sr"><span lang="uk">Прочитали</span><span lang="en">Finished</span> · <span lang="uk">Вечір 8</span><span lang="en">Evening 8</span></span></label>
+</div>
+<div class="row">
+<details class="evening" id="vechir-9">
+<summary><span><small><span lang="uk">Вечір 9</span><span lang="en">Evening 9</span> · <span class="ref"><span lang="uk">Луки 15:11–24</span><span lang="en">Luke 15:11–24</span></span></small><span lang="uk">Батько біжить назустріч</span><span lang="en">A father runs to meet his son</span></span></summary>
+<div class="reading">
+<a href="#sohodni" class="use primary js"><span lang="uk">Взяти на сьогодні</span><span lang="en">Use tonight</span> ↑</a>
+<div class="passage"><div lang="uk" class="bible"><p><sup>11</sup><span data-verse-key="uk LUK 15:11">Він також сказав:
+―Один чоловік мав двох синів.</span></p>
+<p><sup>12</sup><span data-verse-key="uk LUK 15:12">Молодший із них сказав батькові: «Батьку, дай мені мою частину спадщини». І той поділив між ними майно.</span></p>
+<p><sup>13</sup><span data-verse-key="uk LUK 15:13">Через декілька днів молодший син, зібравши все, відправився в далекий край і там розтратив усе своє майно, живучи розпусно.</span></p>
+<p><sup>14</sup><span data-verse-key="uk LUK 15:14">Коли ж він усе витратив, настав великий голод у тім краю, і він почав бідувати.</span></p>
+<p><sup>15</sup><span data-verse-key="uk LUK 15:15">І пішов та пристав до одного з жителів того краю, а той послав його на свої поля пасти свиней.</span></p>
+<p><sup>16</sup><span data-verse-key="uk LUK 15:16">Він бажав би наїстися хоча б стручками ріжкового дерева, які їли свині, але ніхто не давав йому.</span></p>
+<p><sup>17</sup><span data-verse-key="uk LUK 15:17">Опам’ятавшись, він сказав: «Скільки наймитів мого батька мають хліба вдосталь, а я тут помираю з голоду!</span></p>
+<p><sup>18</sup><span data-verse-key="uk LUK 15:18">Встану, піду до свого батька та скажу йому: „Батьку, согрішив я проти Неба та проти тебе</span></p>
+<p><sup>19</sup><span data-verse-key="uk LUK 15:19">і вже не достойний називатися твоїм сином. Прийми мене, як одного з твоїх наймитів!“»</span></p>
+<p><sup>20</sup><span data-verse-key="uk LUK 15:20">І, вставши, пішов до свого батька.
+Коли він був ще далеко, батько побачив його, змилосердився над ним та побіг до нього, обійняв його та почав цілувати.</span></p>
+<p><sup>21</sup><span data-verse-key="uk LUK 15:21">Син промовив до нього: «Батьку! Я согрішив проти Неба й проти тебе і вже недостойний називатися твоїм сином!»</span></p>
+<p><sup>22</sup><span data-verse-key="uk LUK 15:22">Батько ж промовив до своїх рабів: «Принесіть швидко найкращу одежу, одягніть його і дайте перстень йому на руку та взуття на ноги!</span></p>
+<p><sup>23</sup><span data-verse-key="uk LUK 15:23">Приведіть відгодоване теля та заколіть його! Будемо їсти та веселитись,</span></p>
+<p><sup>24</sup><span data-verse-key="uk LUK 15:24">бо цей син мій був мертвий та ожив, пропав та знайшовся!» І почали веселитися.</span></p></div><div lang="en" class="bible"><p><sup>11</sup><span data-verse-key="en LUK 15:11">Then Jesus said, “There was a man who had two sons.</span></p>
+<p><sup>12</sup><span data-verse-key="en LUK 15:12">The younger son said to him, ‘Father, give me my share of the estate.’ So he divided his property between them.</span></p>
+<p><sup>13</sup><span data-verse-key="en LUK 15:13">After a few days, the younger son got everything together and journeyed to a distant country, where he squandered his wealth in wild living.</span></p>
+<p><sup>14</sup><span data-verse-key="en LUK 15:14">After he had spent all he had, a severe famine swept through that country, and he began to be in need.</span></p>
+<p><sup>15</sup><span data-verse-key="en LUK 15:15">So he went and hired himself out to a citizen of that country, who sent him into his fields to feed the pigs.</span></p>
+<p><sup>16</sup><span data-verse-key="en LUK 15:16">He longed to fill his belly with the pods the pigs were eating, but no one would give him a thing.</span></p>
+<p><sup>17</sup><span data-verse-key="en LUK 15:17">Finally he came to his senses and said, ‘How many of my father’s hired servants have plenty of food? But here I am, starving to death!</span></p>
+<p><sup>18</sup><span data-verse-key="en LUK 15:18">I will get up and go back to my father and say to him, “Father, I have sinned against heaven and against you.</span></p>
+<p><sup>19</sup><span data-verse-key="en LUK 15:19">I am no longer worthy to be called your son. Make me like one of your hired servants.”’</span></p>
+<p><sup>20</sup><span data-verse-key="en LUK 15:20">So he got up and went to his father. But while he was still in the distance, his father saw him and was filled with compassion. He ran to his son, embraced him, and kissed him.</span></p>
+<p><sup>21</sup><span data-verse-key="en LUK 15:21">The son declared, ‘Father, I have sinned against heaven and against you. I am no longer worthy to be called your son.’</span></p>
+<p><sup>22</sup><span data-verse-key="en LUK 15:22">But the father said to his servants, ‘Quick! Bring the best robe and put it on him. Put a ring on his finger and sandals on his feet.</span></p>
+<p><sup>23</sup><span data-verse-key="en LUK 15:23">Bring the fattened calf and kill it. Let us feast and celebrate.</span></p>
+<p><sup>24</sup><span data-verse-key="en LUK 15:24">For this son of mine was dead and is alive again! He was lost and is found!’ So they began to celebrate.</span></p></div></div>
+<h3><span lang="uk">Головне</span><span lang="en">Main point</span></h3><p class="point"><span lang="uk">Ісус розповідає, як батько біжить назустріч синові, що змарнував усе й повертається додому.</span><span lang="en">Jesus tells of a father who runs to welcome the son who squandered everything and is coming home.</span></p>
+<h3><span lang="uk">Одне запитання на вибір</span><span lang="en">Choose one question</span></h3><dl><dt><span lang="uk">До 6 років</span><span lang="en">Under 6</span></dt><dd class="small"><span lang="uk">Що зробив тато, коли ще здалеку побачив сина?</span><span lang="en">What did the father do when he saw his son in the distance?</span></dd><dt><span lang="uk">6–11 років</span><span lang="en">Ages 6–11</span></dt><dd class="older"><span lang="uk">На що сподівався син і як батько його зустрів?</span><span lang="en">What did the son hope for, and how did his father welcome him?</span></dd><dt><span lang="uk">Підліткам і дорослим</span><span lang="en">Teens and adults</span></dt><dd class="adult"><span lang="uk">Що ця притча Ісуса говорить про Бога людині, якій соромно повернутися до Нього?</span><span lang="en">What does Jesus’ story tell someone who feels too ashamed to come back to God?</span></dd></dl>
+<h3><span lang="uk">Молитва</span><span lang="en">Prayer</span></h3><p class="prayer"><span lang="uk">Отче, ми згрішили проти Тебе. Прости нас заради Ісуса. Дякуємо, що Ти з радістю приймаєш тих, хто кається. Амінь.</span><span lang="en">Father, we’ve sinned against You. Forgive us for Jesus’ sake. Thank You for the joy You take in welcoming those who repent. Amen.</span></p>
+<a lang="uk" href="/sections/luke-15-11/">Читати більше →</a><a lang="en" href="/sections/luke-15-11/en/">Longer reading →</a>
+</div></details>
+<label class="tick js"><input type="checkbox" value="9"><span class="sr"><span lang="uk">Прочитали</span><span lang="en">Finished</span> · <span lang="uk">Вечір 9</span><span lang="en">Evening 9</span></span></label>
+</div>
+<div class="row">
+<details class="evening" id="vechir-10">
+<summary><span><small><span lang="uk">Вечір 10</span><span lang="en">Evening 10</span> · <span class="ref"><span lang="uk">Луки 17:11–19</span><span lang="en">Luke 17:11–19</span></span></small><span lang="uk">Один повернувся</span><span lang="en">One came back</span></span></summary>
+<div class="reading">
+<a href="#sohodni" class="use primary js"><span lang="uk">Взяти на сьогодні</span><span lang="en">Use tonight</span> ↑</a>
+<div class="passage"><div lang="uk" class="bible"><p><sup>11</sup><span data-verse-key="uk LUK 17:11">Ідучи до Єрусалима, Ісус проходив між Самарією та Галілеєю.</span></p>
+<p><sup>12</sup><span data-verse-key="uk LUK 17:12">І коли Він входив в одне село, зустріли Його десятеро прокажених. Вони зупинилися неподалік</span></p>
+<p><sup>13</sup><span data-verse-key="uk LUK 17:13">та голосно прокричали:
+―Ісусе, Наставнику, змилуйся над нами!</span></p>
+<p><sup>14</sup><span data-verse-key="uk LUK 17:14">Побачивши їх, Він сказав:
+―Ідіть та покажіться священникам!
+І, коли вони йшли, очистилися.</span></p>
+<p><sup>15</sup><span data-verse-key="uk LUK 17:15">Один із них, побачивши, що зцілився, повернувся, голосно прославляючи Бога.</span></p>
+<p><sup>16</sup><span data-verse-key="uk LUK 17:16">І припав лицем до ніг Ісуса, дякуючи Йому. Він був самарянином.</span></p>
+<p><sup>17</sup><span data-verse-key="uk LUK 17:17">Ісус промовив:
+―Хіба не десять очистилося? Де ж дев’ять?</span></p>
+<p><sup>18</sup><span data-verse-key="uk LUK 17:18">Невже жоден із них, окрім цього чужинця, не повернувся віддати славу Богові?</span></p>
+<p><sup>19</sup><span data-verse-key="uk LUK 17:19">Потім сказав йому:
+―Встань та йди, твоя віра спасла тебе!</span></p></div><div lang="en" class="bible"><p><sup>11</sup><span data-verse-key="en LUK 17:11">While Jesus was on His way to Jerusalem, He was passing between Samaria and Galilee.</span></p>
+<p><sup>12</sup><span data-verse-key="en LUK 17:12">As He entered one of the villages, He was met by ten lepers. They stood at a distance</span></p>
+<p><sup>13</sup><span data-verse-key="en LUK 17:13">and raised their voices, shouting, “Jesus, Master, have mercy on us!”</span></p>
+<p><sup>14</sup><span data-verse-key="en LUK 17:14">When Jesus saw them, He said, “Go, show yourselves to the priests.” And as they were on their way, they were cleansed.</span></p>
+<p><sup>15</sup><span data-verse-key="en LUK 17:15">When one of them saw that he was healed, he came back, praising God in a loud voice.</span></p>
+<p><sup>16</sup><span data-verse-key="en LUK 17:16">He fell facedown at Jesus’ feet in thanksgiving to Him—and he was a Samaritan.</span></p>
+<p><sup>17</sup><span data-verse-key="en LUK 17:17">“Were not all ten cleansed?” Jesus asked. “Where then are the other nine?</span></p>
+<p><sup>18</sup><span data-verse-key="en LUK 17:18">Was no one found except this foreigner to return and give glory to God?”</span></p>
+<p><sup>19</sup><span data-verse-key="en LUK 17:19">Then Jesus said to him, “Rise and go; your faith has made you well!”</span></p></div></div>
+<h3><span lang="uk">Головне</span><span lang="en">Main point</span></h3><p class="point"><span lang="uk">Ісус зцілив десятьох, а коли самарянин повернувся подякувати, Ісус заговорив з ним про його віру.</span><span lang="en">Jesus healed ten people, and when the Samaritan came back to thank Him, Jesus spoke to him about his faith.</span></p>
+<h3><span lang="uk">Одне запитання на вибір</span><span lang="en">Choose one question</span></h3><dl><dt><span lang="uk">До 6 років</span><span lang="en">Under 6</span></dt><dd class="small"><span lang="uk">Скільки людей повернулося подякувати Ісусові?</span><span lang="en">How many people came back to thank Jesus?</span></dd><dt><span lang="uk">6–11 років</span><span lang="en">Ages 6–11</span></dt><dd class="older"><span lang="uk">Що зробив самарянин, коли побачив, що одужав?</span><span lang="en">What did the Samaritan do when he saw he was well?</span></dd><dt><span lang="uk">Підліткам і дорослим</span><span lang="en">Teens and adults</span></dt><dd class="adult"><span lang="uk">Чому, на вашу думку, Ісус звернув увагу на те, що повернувся саме чужинець?</span><span lang="en">Why do you think Jesus drew attention to the fact that it was a foreigner who came back?</span></dd></dl>
+<h3><span lang="uk">Молитва</span><span lang="en">Prayer</span></h3><p class="prayer"><span lang="uk">Ісусе, дякуємо, що Ти почув тих десятьох. Почуй і нас, коли просимо про милість. Навчи нас помічати Твою доброту. Амінь.</span><span lang="en">Jesus, thank You for hearing those ten people. Hear us too when we ask for mercy. Teach us to notice Your kindness. Amen.</span></p>
+<a lang="uk" href="/sections/luke-17-11/">Читати більше →</a><a lang="en" href="/sections/luke-17-11/en/">Longer reading →</a>
+</div></details>
+<label class="tick js"><input type="checkbox" value="10"><span class="sr"><span lang="uk">Прочитали</span><span lang="en">Finished</span> · <span lang="uk">Вечір 10</span><span lang="en">Evening 10</span></span></label>
+</div>
+<div class="row">
+<details class="evening" id="vechir-11">
+<summary><span><small><span lang="uk">Вечір 11</span><span lang="en">Evening 11</span> · <span class="ref"><span lang="uk">Луки 18:9–14</span><span lang="en">Luke 18:9–14</span></span></small><span lang="uk">Дві молитви</span><span lang="en">Two prayers</span></span></summary>
+<div class="reading">
+<a href="#sohodni" class="use primary js"><span lang="uk">Взяти на сьогодні</span><span lang="en">Use tonight</span> ↑</a>
+<div class="passage"><div lang="uk" class="bible"><p><sup>9</sup><span data-verse-key="uk LUK 18:9">Тим, хто був упевнений в особистій праведності та принижував інших, Ісус розповів таку притчу:</span></p>
+<p><sup>10</sup><span data-verse-key="uk LUK 18:10">―Двоє чоловіків прийшли в Храм помолитися. Один був фарисеєм, а інший – митником.</span></p>
+<p><sup>11</sup><span data-verse-key="uk LUK 18:11">Фарисей стояв і так собі молився: «Боже, дякую Тобі за те, що я не такий, як інші люди, – грабіжники, неправедні, невірні або як цей митник.</span></p>
+<p><sup>12</sup><span data-verse-key="uk LUK 18:12">Я пощу двічі на тиждень, даю десятину зі всякого прибутку!»</span></p>
+<p><sup>13</sup><span data-verse-key="uk LUK 18:13">А митник стояв здалека й не смів навіть очей звести на небо, але бив себе в груди та казав: «Боже, змилуйся наді мною, грішним!»</span></p>
+<p><sup>14</sup><span data-verse-key="uk LUK 18:14">Кажу вам: цей чоловік повернувся додому виправданий, а не той; бо кожний, хто себе підносить, буде принижений, а хто себе принижує, буде піднесений.</span></p></div><div lang="en" class="bible"><p><sup>9</sup><span data-verse-key="en LUK 18:9">To some who trusted in their own righteousness and viewed others with contempt, He also told this parable:</span></p>
+<p><sup>10</sup><span data-verse-key="en LUK 18:10">“Two men went up to the temple to pray. One was a Pharisee and the other a tax collector.</span></p>
+<p><sup>11</sup><span data-verse-key="en LUK 18:11">The Pharisee stood by himself and prayed, ‘God, I thank You that I am not like the other men—swindlers, evildoers, adulterers—or even like this tax collector.</span></p>
+<p><sup>12</sup><span data-verse-key="en LUK 18:12">I fast twice a week and pay tithes of all that I acquire.’</span></p>
+<p><sup>13</sup><span data-verse-key="en LUK 18:13">But the tax collector stood at a distance, unwilling even to lift up his eyes to heaven. Instead, he beat his breast and said, ‘God, have mercy on me, a sinner!’</span></p>
+<p><sup>14</sup><span data-verse-key="en LUK 18:14">I tell you, this man, rather than the Pharisee, went home justified. For everyone who exalts himself will be humbled, but the one who humbles himself will be exalted.”</span></p></div></div>
+<h3><span lang="uk">Головне</span><span lang="en">Main point</span></h3><p class="point"><span lang="uk">Ісус каже, що Бог виправдав митника, який просив милості, а не фарисея, який вихваляв себе.</span><span lang="en">Jesus says God justified the tax collector who asked for mercy, not the Pharisee who praised himself.</span></p>
+<h3><span lang="uk">Одне запитання на вибір</span><span lang="en">Choose one question</span></h3><dl><dt><span lang="uk">До 6 років</span><span lang="en">Under 6</span></dt><dd class="small"><span lang="uk">Хто стояв віддалік і не підводив очей?</span><span lang="en">Who stood far away and looked down?</span></dd><dt><span lang="uk">6–11 років</span><span lang="en">Ages 6–11</span></dt><dd class="older"><span lang="uk">Про що просив митник і про що говорив фарисей?</span><span lang="en">What did the tax collector ask for, and what did the Pharisee talk about?</span></dd><dt><span lang="uk">Підліткам і дорослим</span><span lang="en">Teens and adults</span></dt><dd class="adult"><span lang="uk">Чому нам буває легше помітити чужий гріх, ніж попросити в Бога милості для себе?</span><span lang="en">Why is it sometimes easier to spot someone else’s sin than to ask God for mercy ourselves?</span></dd></dl>
+<h3><span lang="uk">Молитва</span><span lang="en">Prayer</span></h3><p class="prayer"><span lang="uk">Боже, прости нам, що ми дивимося на інших зверхньо. Змилуйся над нами заради Ісуса. Амінь.</span><span lang="en">God, forgive us for looking down on others. Have mercy on us for Jesus’ sake. Amen.</span></p>
+<a lang="uk" href="/sections/luke-18-9/">Читати більше →</a><a lang="en" href="/sections/luke-18-9/en/">Longer reading →</a>
+</div></details>
+<label class="tick js"><input type="checkbox" value="11"><span class="sr"><span lang="uk">Прочитали</span><span lang="en">Finished</span> · <span lang="uk">Вечір 11</span><span lang="en">Evening 11</span></span></label>
+</div>
+<div class="row">
+<details class="evening" id="vechir-12">
+<summary><span><small><span lang="uk">Вечір 12</span><span lang="en">Evening 12</span> · <span class="ref"><span lang="uk">Луки 19:1–10</span><span lang="en">Luke 19:1–10</span></span></small><span lang="uk">Ісус у домі Закхея</span><span lang="en">Jesus at Zacchaeus’ house</span></span></summary>
+<div class="reading">
+<a href="#sohodni" class="use primary js"><span lang="uk">Взяти на сьогодні</span><span lang="en">Use tonight</span> ↑</a>
+<div class="passage"><div lang="uk" class="bible"><p><sup>1</sup><span data-verse-key="uk LUK 19:1">Ісус зайшов у Єрихон та проходив через місто.</span></p>
+<p><sup>2</sup><span data-verse-key="uk LUK 19:2">І ось один багатий чоловік, на ім’я Закхей, який був старший над митниками,</span></p>
+<p><sup>3</sup><span data-verse-key="uk LUK 19:3">бажав бачити Ісуса, але через натовп не міг, оскільки був малого зросту.</span></p>
+<p><sup>4</sup><span data-verse-key="uk LUK 19:4">Тоді побіг уперед та заліз на шовковицю, щоб побачити Ісуса, бо тією дорогою Він мав проходити.</span></p>
+<p><sup>5</sup><span data-verse-key="uk LUK 19:5">Прийшовши на те місце, Ісус глянув угору та промовив до нього:
+―Закхею, злізь скоріше, бо сьогодні Я повинен залишитись у твоєму домі.</span></p>
+<p><sup>6</sup><span data-verse-key="uk LUK 19:6">Той поспішно зліз і радо прийняв Його.</span></p>
+<p><sup>7</sup><span data-verse-key="uk LUK 19:7">Побачивши це, усі почали нарікати говорячи:
+―Він зайшов у гостину до грішного чоловіка.</span></p>
+<p><sup>8</sup><span data-verse-key="uk LUK 19:8">Закхей же встав та сказав Господеві:
+―Господи! Половину свого майна я віддаю бідним і, якщо когось чимось обманув, повертаю вчетверо.</span></p>
+<p><sup>9</sup><span data-verse-key="uk LUK 19:9">Тоді Ісус сказав йому:
+―Сьогодні спасіння прийшло в цей дім, адже й він син Авраама.</span></p>
+<p><sup>10</sup><span data-verse-key="uk LUK 19:10">Бо Син Людський прийшов знайти та спасти загублене.</span></p></div><div lang="en" class="bible"><p><sup>1</sup><span data-verse-key="en LUK 19:1">Then Jesus entered Jericho and was passing through.</span></p>
+<p><sup>2</sup><span data-verse-key="en LUK 19:2">And there was a man named Zacchaeus, a chief tax collector, who was very wealthy.</span></p>
+<p><sup>3</sup><span data-verse-key="en LUK 19:3">He was trying to see who Jesus was, but could not see over the crowd because he was small in stature.</span></p>
+<p><sup>4</sup><span data-verse-key="en LUK 19:4">So he ran on ahead and climbed a sycamore tree to see Him, since Jesus was about to pass that way.</span></p>
+<p><sup>5</sup><span data-verse-key="en LUK 19:5">When Jesus came to that place, He looked up and said, “Zacchaeus, hurry down, for I must stay at your house today.”</span></p>
+<p><sup>6</sup><span data-verse-key="en LUK 19:6">So Zacchaeus hurried down and welcomed Him joyfully.</span></p>
+<p><sup>7</sup><span data-verse-key="en LUK 19:7">And all who saw this began to grumble, saying, “He has gone to be the guest of a sinful man!”</span></p>
+<p><sup>8</sup><span data-verse-key="en LUK 19:8">But Zacchaeus stood up and said to the Lord, “Look, Lord, half of my possessions I give to the poor, and if I have cheated anyone, I will repay it fourfold.”</span></p>
+<p><sup>9</sup><span data-verse-key="en LUK 19:9">Jesus said to him, “Today salvation has come to this house, because this man too is a son of Abraham.</span></p>
+<p><sup>10</sup><span data-verse-key="en LUK 19:10">For the Son of Man came to seek and to save the lost.”</span></p></div></div>
+<h3><span lang="uk">Головне</span><span lang="en">Main point</span></h3><p class="point"><span lang="uk">Ісус першим заговорив із Закхеєм і пояснив, що прийшов шукати й спасати загублених.</span><span lang="en">Jesus spoke to Zacchaeus first and explained that He came to seek and save the lost.</span></p>
+<h3><span lang="uk">Одне запитання на вибір</span><span lang="en">Choose one question</span></h3><dl><dt><span lang="uk">До 6 років</span><span lang="en">Under 6</span></dt><dd class="small"><span lang="uk">Куди виліз Закхей, щоб побачити Ісуса?</span><span lang="en">What did Zacchaeus climb to see Jesus?</span></dd><dt><span lang="uk">6–11 років</span><span lang="en">Ages 6–11</span></dt><dd class="older"><span lang="uk">Що Закхей вирішив зробити зі своїми грошима, коли Ісус прийшов до нього?</span><span lang="en">What did Zacchaeus decide to do with his money when Jesus came to visit?</span></dd><dt><span lang="uk">Підліткам і дорослим</span><span lang="en">Teens and adults</span></dt><dd class="adult"><span lang="uk">Чому важливо, що Ісус покликав Закхея ще до того, як той пообіцяв повернути гроші?</span><span lang="en">Why does it matter that Jesus called Zacchaeus before he offered to repay anyone?</span></dd></dl>
+<h3><span lang="uk">Молитва</span><span lang="en">Prayer</span></h3><p class="prayer"><span lang="uk">Господи Ісусе, дякуємо, що Ти прийшов шукати й спасати таких, як ми. Допоможи нам виправити те зло, яке ми вчинили. Амінь.</span><span lang="en">Lord Jesus, thank You for coming to seek and save people like us. Help us put right the wrong we’ve done. Amen.</span></p>
+<a lang="uk" href="/sections/luke-19-1/">Читати більше →</a><a lang="en" href="/sections/luke-19-1/en/">Longer reading →</a>
+</div></details>
+<label class="tick js"><input type="checkbox" value="12"><span class="sr"><span lang="uk">Прочитали</span><span lang="en">Finished</span> · <span lang="uk">Вечір 12</span><span lang="en">Evening 12</span></span></label>
+</div>
+<div class="row">
+<details class="evening" id="vechir-13">
+<summary><span><small><span lang="uk">Вечір 13</span><span lang="en">Evening 13</span> · <span class="ref"><span lang="uk">Луки 23:32–43</span><span lang="en">Luke 23:32–43</span></span></small><span lang="uk">Прохання на хресті</span><span lang="en">A request on the cross</span></span></summary>
+<div class="reading">
+<a href="#sohodni" class="use primary js"><span lang="uk">Взяти на сьогодні</span><span lang="en">Use tonight</span> ↑</a>
+<aside><span lang="uk">Малечі можна сказати своїми словами, що Ісус помирав на хресті, а поруч із Ним був чоловік, який учинив зло. Прочитайте лише вірші 42–43.</span><span lang="en">For little ones, explain in your own words that Jesus was dying on a cross beside a man who had done wrong. Read just verses 42–43.</span></aside><div class="passage"><div lang="uk" class="bible"><p><sup>32</sup><span data-verse-key="uk LUK 23:32">Разом з Ісусом вели на страту двох злочинців.</span></p>
+<p><sup>33</sup><span data-verse-key="uk LUK 23:33">Коли вони прийшли на місце, яке звалося «місце Черепа», там розіп’яли Його й злочинців: одного – праворуч, а іншого – ліворуч від Нього.</span></p>
+<p><sup>34</sup><span data-verse-key="uk LUK 23:34">Ісус же казав: «Отче, прости їм, бо не знають, що чинять!»
+Коли ж ділили Його одяг між собою, то кидали жереб.</span></p>
+<p><sup>35</sup><span data-verse-key="uk LUK 23:35">Народ стояв та дивився. Керівники ж насміхалися з Нього, кажучи: «Інших рятував, нехай врятує Себе, якщо Він Христос, Божий Обранець!»</span></p>
+<p><sup>36</sup><span data-verse-key="uk LUK 23:36">Глузували з Нього й воїни. Вони давали Йому кислого вина</span></p>
+<p><sup>37</sup><span data-verse-key="uk LUK 23:37">й казали: «Якщо Ти Цар юдеїв, спаси Себе Самого!»</span></p>
+<p><sup>38</sup><span data-verse-key="uk LUK 23:38">Над Ним був напис:
+це цар юдеїв.</span></p>
+<p><sup>39</sup><span data-verse-key="uk LUK 23:39">Один із розіп’ятих злочинців богохульствував проти Нього, кажучи:
+―Хіба Ти не Христос? Спаси Себе й нас!</span></p>
+<p><sup>40</sup><span data-verse-key="uk LUK 23:40">А другий відповів, докоряючи йому:
+―Чи ти не боїшся Бога, коли й сам на те саме засуджений?</span></p>
+<p><sup>41</sup><span data-verse-key="uk LUK 23:41">Ми покарані справедливо за те, що зробили, а Цей не зробив нічого поганого.</span></p>
+<p><sup>42</sup><span data-verse-key="uk LUK 23:42">І сказав:
+―Ісусе, згадай мене, коли прийдеш у Царство Твоє!</span></p>
+<p><sup>43</sup><span data-verse-key="uk LUK 23:43">Ісус відповів:
+―Істинно кажу тобі: сьогодні будеш зі Мною в раю.</span></p></div><div lang="en" class="bible"><p><sup>32</sup><span data-verse-key="en LUK 23:32">Two others, who were criminals, were also led away to be executed with Jesus.</span></p>
+<p><sup>33</sup><span data-verse-key="en LUK 23:33">When they came to the place called The Skull, they crucified Him there, along with the criminals, one on His right and the other on His left.</span></p>
+<p><sup>34</sup><span data-verse-key="en LUK 23:34">Then Jesus said, “Father, forgive them, for they do not know what they are doing.” And they divided up His garments by casting lots.</span></p>
+<p><sup>35</sup><span data-verse-key="en LUK 23:35">The people stood watching, and the rulers sneered at Him, saying, “He saved others; let Him save Himself if He is the Christ of God, the Chosen One.”</span></p>
+<p><sup>36</sup><span data-verse-key="en LUK 23:36">The soldiers also mocked Him and came up to offer Him sour wine.</span></p>
+<p><sup>37</sup><span data-verse-key="en LUK 23:37">“If You are the King of the Jews,” they said, “save Yourself!”</span></p>
+<p><sup>38</sup><span data-verse-key="en LUK 23:38">Above Him was posted an inscription: THIS IS THE KING OF THE JEWS.</span></p>
+<p><sup>39</sup><span data-verse-key="en LUK 23:39">One of the criminals who hung there heaped abuse on Him. “Are You not the Christ?” he said. “Save Yourself and us!”</span></p>
+<p><sup>40</sup><span data-verse-key="en LUK 23:40">But the other one rebuked him, saying, “Do you not even fear God, since you are under the same judgment?</span></p>
+<p><sup>41</sup><span data-verse-key="en LUK 23:41">We are punished justly, for we are receiving what our actions deserve. But this man has done nothing wrong.”</span></p>
+<p><sup>42</sup><span data-verse-key="en LUK 23:42">Then he said, “Jesus, remember me when You come into Your kingdom!”</span></p>
+<p><sup>43</sup><span data-verse-key="en LUK 23:43">And Jesus said to him, “Truly I tell you, today you will be with Me in Paradise.”</span></p></div></div>
+<h3><span lang="uk">Головне</span><span lang="en">Main point</span></h3><p class="point"><span lang="uk">Ісус на хресті обіцяє чоловікові, який просить згадати про нього, що той буде з Ним у раю.</span><span lang="en">On the cross Jesus promises the man who asks to be remembered that he will be with Him in paradise.</span></p>
+<h3><span lang="uk">Одне запитання на вибір</span><span lang="en">Choose one question</span></h3><dl><dt><span lang="uk">До 6 років</span><span lang="en">Under 6</span></dt><dd class="small"><span lang="uk">З ким буде цей чоловік у раю?</span><span lang="en">Who will the man be with in paradise?</span></dd><dt><span lang="uk">6–11 років</span><span lang="en">Ages 6–11</span></dt><dd class="older"><span lang="uk">Про що чоловік попросив Ісуса і що Ісус йому пообіцяв?</span><span lang="en">What did the man ask Jesus for, and what did Jesus promise him?</span></dd><dt><span lang="uk">Підліткам і дорослим</span><span lang="en">Teens and adults</span></dt><dd class="adult"><span lang="uk">На що міг покластися цей чоловік, коли вже не мав часу виправити скоєне?</span><span lang="en">What could this man rely on when there was no time left to put things right?</span></dd></dl>
+<h3><span lang="uk">Молитва</span><span lang="en">Prayer</span></h3><p class="prayer"><span lang="uk">Господи Ісусе, Ти помер на хресті за грішників. Прости нас і допоможи нам покладатися тільки на Тебе. Амінь.</span><span lang="en">Lord Jesus, You died on the cross for sinners. Forgive us and help us rely on You alone. Amen.</span></p>
+<a lang="uk" href="/sections/luke-23-33/">Читати більше →</a><a lang="en" href="/sections/luke-23-33/en/">Longer reading →</a>
+</div></details>
+<label class="tick js"><input type="checkbox" value="13"><span class="sr"><span lang="uk">Прочитали</span><span lang="en">Finished</span> · <span lang="uk">Вечір 13</span><span lang="en">Evening 13</span></span></label>
+</div>
+<div class="row">
+<details class="evening" id="vechir-14">
+<summary><span><small><span lang="uk">Вечір 14</span><span lang="en">Evening 14</span> · <span class="ref"><span lang="uk">Луки 24:1–12</span><span lang="en">Luke 24:1–12</span></span></small><span lang="uk">Порожня гробниця</span><span lang="en">The empty tomb</span></span></summary>
+<div class="reading">
+<a href="#sohodni" class="use primary js"><span lang="uk">Взяти на сьогодні</span><span lang="en">Use tonight</span> ↑</a>
+<div class="passage"><div lang="uk" class="bible"><p><sup>1</sup><span data-verse-key="uk LUK 24:1">Першого дня тижня, рано-вранці, вони прийшли до гробниці та принесли пахощі, які приготували.</span></p>
+<p><sup>2</sup><span data-verse-key="uk LUK 24:2">І виявили, що камінь від гробниці був відвалений.</span></p>
+<p><sup>3</sup><span data-verse-key="uk LUK 24:3">Увійшовши, не знайшли тіла Господа Ісуса.</span></p>
+<p><sup>4</sup><span data-verse-key="uk LUK 24:4">І раптом перед розгубленими жінками з’явилися двоє чоловіків у яскравих одежах.</span></p>
+<p><sup>5</sup><span data-verse-key="uk LUK 24:5">Налякані жінки схилили свої обличчя до землі. Але ті сказали їм: «Чому ви шукаєте Живого серед мертвих?</span></p>
+<p><sup>6</sup><span data-verse-key="uk LUK 24:6">Немає Його тут: Він воскрес! Згадайте, як Він говорив вам, коли ще був у Галілеї:</span></p>
+<p><sup>7</sup><span data-verse-key="uk LUK 24:7">„Син Людський має бути виданий у руки грішників і розіп’ятий, а третього дня воскресне“».</span></p>
+<p><sup>8</sup><span data-verse-key="uk LUK 24:8">І вони пригадали собі слова Ісуса.</span></p>
+<p><sup>9</sup><span data-verse-key="uk LUK 24:9">Повернувшись від гробниці, розповіли про все одинадцятьом і всім іншим.</span></p>
+<p><sup>10</sup><span data-verse-key="uk LUK 24:10">То були Марія Магдалина, Іванна, Марія – мати Якова, та інші жінки, які сказали про це апостолам.</span></p>
+<p><sup>11</sup><span data-verse-key="uk LUK 24:11">Але ці слова їм здалися нісенітницями, і не повірили їм.</span></p>
+<p><sup>12</sup><span data-verse-key="uk LUK 24:12">Однак Петро піднявся та побіг до гробниці. Нахилившись, він побачив тільки льняну тканину. І повернувся додому, здивований тим, що сталося.</span></p></div><div lang="en" class="bible"><p><sup>1</sup><span data-verse-key="en LUK 24:1">On the first day of the week, very early in the morning, the women came to the tomb, bringing the spices they had prepared.</span></p>
+<p><sup>2</sup><span data-verse-key="en LUK 24:2">They found the stone rolled away from the tomb,</span></p>
+<p><sup>3</sup><span data-verse-key="en LUK 24:3">but when they entered, they did not find the body of the Lord Jesus.</span></p>
+<p><sup>4</sup><span data-verse-key="en LUK 24:4">While they were puzzling over this, suddenly two men in radiant apparel stood beside them.</span></p>
+<p><sup>5</sup><span data-verse-key="en LUK 24:5">As the women bowed their faces to the ground in terror, the two men asked them, “Why do you look for the living among the dead?</span></p>
+<p><sup>6</sup><span data-verse-key="en LUK 24:6">He is not here; He has risen! Remember how He told you while He was still in Galilee:</span></p>
+<p><sup>7</sup><span data-verse-key="en LUK 24:7">‘The Son of Man must be delivered into the hands of sinful men, and be crucified, and on the third day rise again.’”</span></p>
+<p><sup>8</sup><span data-verse-key="en LUK 24:8">Then they remembered His words.</span></p>
+<p><sup>9</sup><span data-verse-key="en LUK 24:9">And when they returned from the tomb, they reported all these things to the Eleven and to all the others.</span></p>
+<p><sup>10</sup><span data-verse-key="en LUK 24:10">It was Mary Magdalene, Joanna, Mary the mother of James, and the other women with them who told this to the apostles.</span></p>
+<p><sup>11</sup><span data-verse-key="en LUK 24:11">But their words seemed like nonsense to them, and they did not believe the women.</span></p>
+<p><sup>12</sup><span data-verse-key="en LUK 24:12">Peter, however, got up and ran to the tomb. And after bending down and seeing only the linen cloths, he went away, wondering to himself what had happened.</span></p></div></div>
+<h3><span lang="uk">Головне</span><span lang="en">Main point</span></h3><p class="point"><span lang="uk">Жінки не знайшли тіла Ісуса й почули, що Він воскрес, як і казав.</span><span lang="en">The women found no body in the tomb and heard that Jesus had risen, just as He said He would.</span></p>
+<h3><span lang="uk">Одне запитання на вибір</span><span lang="en">Choose one question</span></h3><dl><dt><span lang="uk">До 6 років</span><span lang="en">Under 6</span></dt><dd class="small"><span lang="uk">Що сталося з каменем біля гробниці?</span><span lang="en">What happened to the stone at the tomb?</span></dd><dt><span lang="uk">6–11 років</span><span lang="en">Ages 6–11</span></dt><dd class="older"><span lang="uk">Чи відразу апостоли повірили жінкам?</span><span lang="en">Did the apostles believe the women right away?</span></dd><dt><span lang="uk">Підліткам і дорослим</span><span lang="en">Teens and adults</span></dt><dd class="adult"><span lang="uk">Що змінилося для жінок, коли вони пригадали слова Ісуса?</span><span lang="en">What changed for the women when they remembered Jesus’ words?</span></dd></dl>
+<h3><span lang="uk">Молитва</span><span lang="en">Prayer</span></h3><p class="prayer"><span lang="uk">Отче, дякуємо, що Ісус воскрес. Коли ми сумніваємося, допоможи нам пригадати Його слова й повірити Йому. Амінь.</span><span lang="en">Father, thank You that Jesus rose from the dead. When we doubt, help us remember His words and believe Him. Amen.</span></p>
+<a lang="uk" href="/sections/luke-24-1/">Читати більше →</a><a lang="en" href="/sections/luke-24-1/en/">Longer reading →</a>
+</div></details>
+<label class="tick js"><input type="checkbox" value="14"><span class="sr"><span lang="uk">Прочитали</span><span lang="en">Finished</span> · <span lang="uk">Вечір 14</span><span lang="en">Evening 14</span></span></label>
+</div></div>
+<div class="tools js"><span class="note" id="memory"><span lang="uk">Позначки зберігаються лише в цьому браузері.</span><span lang="en">Ticks stay in this browser only.</span></span><span class="note" id="temporary" role="status" hidden><span lang="uk">Позначки зникнуть, коли ви закриєте або оновите сторінку.</span><span lang="en">Ticks will disappear when you close or reload this page.</span></span><button id="clear"><span lang="uk">Зняти всі позначки</span><span lang="en">Clear all ticks</span></button></div>
+<h3><span lang="uk">Що читати далі?</span><span lang="en">What next?</span></h3>
+<p><span lang="uk">Читайте далі про двох учнів, які йшли до Еммауса (Луки 24:13 і далі). Або почніть Євангеліє від Івана.</span><span lang="en">Continue at Luke 24:13, where two disciples are on the road to Emmaus. Or start John’s Gospel.</span></p>
+<div class="footline"><a lang="uk" href="/sections/luke-24-13/">Дорога до Еммауса →</a><a lang="en" href="/sections/luke-24-13/en/">The road to Emmaus →</a><a href="/today/"><span lang="uk">Євангеліє від Івана →</span><span lang="en">John’s Gospel →</span></a></div>
+</section>
+<section id="chomu">
+<h2><span lang="uk">Навіщо збиратися вдома?</span><span lang="en">Why worship at home?</span></h2>
+<p><span lang="uk">Бог спасає нас Своєю благодаттю через віру в Христа. Сімейним богослужінням ми нічого не заслуговуємо. Дитина не стає християнином лише тому, що ми читаємо з нею Біблію. Немає й гарантії, що вона повірить. Ми читаємо дітям Боже Слово і просимо Бога дати їм віру. Це може зробити тільки Він.</span><span lang="en">God saves by grace through faith in Christ. Family worship earns us nothing. It can’t make a child a Christian or guarantee faith. We read God’s Word with our children and ask Him to give them faith. Only He can do that.</span></p>
+<p><span lang="uk">Бог звелів Ізраїлеві берегти Його слова в серці й говорити про них з дітьми вдома й дорогою, зранку і ввечері (Повторення Закону 6:6–7). Так і в нас розмова про Бога може початися за сніданком.</span><span lang="en">God told Israel to keep His words in their hearts and talk about them with their children at home and on the road, at bedtime and in the morning (Deuteronomy 6:6–7). In our homes too, a conversation about God can start over breakfast.</span></p>
+<p><span lang="uk">У Псалмі 77:4 йдеться про те, як важливо розповідати дітям про Господні діла. Бог доручає батькові вести родину й виховувати дітей, не дратуючи їх (Ефесян 6:4). Мами теж навчають (Приповісті 1:8).</span><span lang="en">Psalm 78:4 reminds us to tell our children what the Lord has done. God calls fathers to lead and bring up their children without provoking them (Ephesians 6:4). Mothers teach too (Proverbs 1:8).</span></p>
+<p><span lang="uk">Павло згадує віру бабусі й мами Тимофія. Сам Тимофій знав Писання змалку (2 Тимофію 1:5 і 3:15). Якщо ви мама чи бабуся і читаєте дітям Біблію самі, це добра й важлива справа.</span><span lang="en">Paul remembers the faith of Timothy’s grandmother and mother. Timothy knew the Scriptures from childhood (2 Timothy 1:5 and 3:15). If you’re a mother or grandmother reading the Bible to the children on your own, you’re doing good and important work.</span></p>
+<p><span lang="uk">Павло писав церкві в Колосах, щоб віряни навчали одне одного й співали Богові (Колосян 3:16). Ця порада добра й для родини. Сімейне богослужіння не замінює недільного богослужіння в церкві.</span><span lang="en">Paul wrote to a church about teaching one another and singing to God (Colossians 3:16). That’s good advice for a family too. Worship at home doesn’t replace Sunday worship with the church.</span></p>
+<details><summary><span lang="uk">Прочитати вірші з Псалмів і Послань</span><span lang="en">Read the verses from Psalms and the letters</span></summary><h3><span lang="uk">Псалом 77:4</span><span lang="en">Psalm 78:4</span></h3><div lang="uk" class="bible"><p><sup>4</sup><span data-verse-key="uk PSA 77:4">Не будемо приховувати їх від синів наших,
+розкажемо наступному поколінню
+про хвалу Господа й могутність Його,
+про чудеса, які Він здійснив.</span></p></div><div lang="en" class="bible"><p><sup>4</sup><span data-verse-key="en PSA 78:4">We will not hide them from their children, but will declare to the next generation the praises of the LORD and His might, and the wonders He has performed.</span></p></div><h3><span lang="uk">Ефесян 6:4</span><span lang="en">Ephesians 6:4</span></h3><div lang="uk" class="bible"><p><sup>4</sup><span data-verse-key="uk EPH 6:4">Батьки, не дратуйте ваших дітей, а виховуйте їх у дисципліні та вченні Господа.</span></p></div><div lang="en" class="bible"><p><sup>4</sup><span data-verse-key="en EPH 6:4">Fathers, do not provoke your children to wrath; instead, bring them up in the discipline and instruction of the Lord.</span></p></div><h3><span lang="uk">2 Тимофію 1:5</span><span lang="en">2 Timothy 1:5</span></h3><div lang="uk" class="bible"><p><sup>5</sup><span data-verse-key="uk 2TI 1:5">Я згадую твою нелицемірну віру, яка була спочатку у твоєї бабусі Лоїди й матері Євникії і яку, впевнений, маєш і ти.</span></p></div><div lang="en" class="bible"><p><sup>5</sup><span data-verse-key="en 2TI 1:5">I am reminded of your sincere faith, which first dwelt in your grandmother Lois and your mother Eunice, and I am convinced is in you as well.</span></p></div><h3><span lang="uk">2 Тимофію 3:15</span><span lang="en">2 Timothy 3:15</span></h3><div lang="uk" class="bible"><p><sup>15</sup><span data-verse-key="uk 2TI 3:15">Ти з дитинства знаєш Святі Писання, які можуть дати тобі мудрість, що веде до спасіння через віру в Христа Ісуса.</span></p></div><div lang="en" class="bible"><p><sup>15</sup><span data-verse-key="en 2TI 3:15">From infancy you have known the Holy Scriptures, which are able to make you wise for salvation through faith in Christ Jesus.</span></p></div><h3><span lang="uk">Колосян 3:16</span><span lang="en">Colossians 3:16</span></h3><div lang="uk" class="bible"><p><sup>16</sup><span data-verse-key="uk COL 3:16">Нехай Слово Христа щедро перебуває у вас, коли навчаєте й наставляєте одне одного в усій мудрості, із вдячністю співаючи Богові у ваших серцях псалми, гімни та духовні пісні.</span></p></div><div lang="en" class="bible"><p><sup>16</sup><span data-verse-key="en COL 3:16">Let the word of Christ richly dwell within you as you teach and admonish one another with all wisdom, and as you sing psalms, hymns, and spiritual songs with gratitude in your hearts to God.</span></p></div></details>
+</section>
+
+<section id="yak">
+<h2><span lang="uk">Як це робити?</span><span lang="en">How does it work?</span></h2>
+<p><b><span lang="uk">Читайте.</span><span lang="en">Read.</span></b> <span lang="uk">Виберіть одну книгу Біблії. Читайте вголос, потроху, уривок за уривком. Завтра почніть із того місця, де зупинилися.</span><span lang="en">Choose one book of the Bible. Read a little aloud, in order. Tomorrow, pick up where you left off.</span></p>
+<p><b><span lang="uk">Говоріть про прочитане.</span><span lang="en">Talk.</span></b> <span lang="uk">Досить одного запитання. Якщо дитина запитає про щось складне, «Не знаю, давайте дізнаємося» — добра відповідь.</span><span lang="en">One question is enough. If your child asks something difficult, “I don’t know. Let’s find out” is a good answer.</span></p>
+<p><b><span lang="uk">Моліться.</span><span lang="en">Pray.</span></b> <span lang="uk">Подякуйте Богові, визнайте перед Ним свій гріх і попросіть про те, чого потребуєте. Дитина може помолитися одним реченням.</span><span lang="en">Thank God, confess your sin to Him and ask for what you need. A child can pray one sentence.</span></p>
+<p><b><span lang="uk">Співайте.</span><span lang="en">Sing.</span></b> <span lang="uk">Одного куплета досить. Інструмент не потрібен. Не потрапляєте в ноти? Нічого страшного. Або разом прочитайте вголос псалом.</span><span lang="en">One verse is plenty. You don’t need an instrument. It’s fine to sing out of tune. You can also read a psalm aloud together.</span></p>
+<p><span lang="uk">Хочете додати катехизис? Візьміть одне запитання на тиждень. Повторіть відповідь і поговоріть про те, що вона означає.</span><span lang="en">Want to add a catechism? Take one question a week. Repeat the answer and talk about what it means.</span></p>
+<a lang="uk" href="/catechism/">Вибрати запитання з катехизису →</a><a lang="en" href="/catechism/en/">Choose a catechism question →</a>
+</section>
+
+<section id="vazhko">
+<h2><span lang="uk">Коли важко</span><span lang="en">When it’s hard</span></h2>
+<div class="hard">
+<details><summary><span lang="uk">«Діти й хвилини не всидять»</span><span lang="en">“The kids won’t sit still.”</span></summary>
+<p><span lang="uk">Можна слухати й на ходу. Не сваріть, не карайте й не соромте дитину за те, що крутиться. Дайте їй кубики, поки читаєте.</span><span lang="en">Children can listen while they move. Never scold, punish or shame a child for fidgeting. Let them play with blocks while you read.</span></p></details>
+<details><summary><span lang="uk">«Я ж погано знаю Біблію»</span><span lang="en">“I don’t know the Bible well enough.”</span></summary>
+<p><span lang="uk">Ви можете вчитися разом. Прочитайте уривок і запитайте одне одного, що нового ви дізналися про Ісуса.</span><span lang="en">You can learn together. Tonight, read the passage and ask what you learned about Jesus.</span></p></details>
+<details><summary><span lang="uk">«Уже два тижні нічого не читали»</span><span lang="en">“We stopped for two weeks.”</span></summary>
+<p><span lang="uk">Надолужувати не треба. Відкрийте наступний уривок і почитайте п’ять хвилин.</span><span lang="en">There’s no catching up to do. Open the next passage and read for five minutes.</span></p></details>
+<details><summary><span lang="uk">«Мій чоловік не вірить» або «Моя дружина не вірить»</span><span lang="en">“My husband or wife doesn’t believe.”</span></summary>
+<p><span lang="uk">Скажіть прямо, що хочете почитати разом Біблію. Якщо почуєте «ні», не наполягайте. Не тисніть, не хитруйте й не соромте (1 Петра 3:1–2). Можна просто запитати: «Ми зараз почитаємо Біблію. Хочеш до нас?»</span><span lang="en">Invite your spouse openly and accept a no. Never pressure, trick or shame them (1 Peter 3:1–2). Try “We’re about to read the Bible. Would you like to join us?”</span></p></details>
+<details><summary><span lang="uk">«Підлітки тільки очі закочують»</span><span lang="en">“My teenagers roll their eyes.”</span></summary>
+<p><span lang="uk">Не соромте й не карайте за щирі сумніви. Запитайте наодинці, що саме дратує, і вислухайте, не перебиваючи.</span><span lang="en">Never shame or punish honest doubts. Ask privately what bothers them and listen without interrupting.</span></p></details>
+<details><summary><span lang="uk">«З дітьми немає кому читати, крім мене»</span><span lang="en">“I’m leading on my own.”</span></summary>
+<p><span lang="uk">Ви можете почати вже сьогодні. Коли вкладатимете дітей спати, прочитайте кілька віршів і помоліться за кожного на ім’я.</span><span lang="en">You can start tonight. At bedtime, read a few verses and pray for each child by name.</span></p></details>
+<details><summary><span lang="uk">«Ми зараз далеко одне від одного» або «Хтось із наших у війську»</span><span lang="en">“One of us is far away or serving in the army.”</span></summary>
+<p><span lang="uk">Можна читати той самий уривок у різний час. Ніколи не запитуйте, де саме служить людина. І самі не називайте місця служби під час розмови телефоном. Якщо зв’язку немає, помоліться за неї вдома.</span><span lang="en">You can read the same passage at different times. Never ask where someone is serving. Don’t say it on a call either. If you can’t get through, pray for them at home.</span></p></details>
+<details><summary><span lang="uk">«Немає світла» або «Ми ночуємо в укритті»</span><span lang="en">“The power’s out, or we’re spending the night in a shelter.”</span></summary>
+<p><span lang="uk">Спершу подбайте про безпеку. Якщо сил немає, можна тихо сказати лише кілька слів. «Господи Ісусе, нам страшно. Допоможи нам».</span><span lang="en">Take care of safety first. If you’re exhausted, a few quiet words are enough. “Lord Jesus, we’re afraid. Please help us.”</span></p></details>
+<details><summary><span lang="uk">«Та ми ж годину тому посварилися»</span><span lang="en">“We had a fight an hour ago.”</span></summary>
+<p><span lang="uk">Дайте одне одному час заспокоїтися. Якщо ви когось образили, попросіть пробачення за конкретні слова чи вчинок. Не вимагайте відповіді одразу.</span><span lang="en">Give each other time to settle. If you hurt someone, say exactly what you’re sorry for. Don’t demand an immediate response.</span></p></details>
+<details><summary><span lang="uk">«Я живу сам» або «Я живу сама»</span><span lang="en">“I live alone.”</span></summary>
+<p><span lang="uk">Ви можете читати й молитися наодинці. Якщо хочеться товариства, запропонуйте комусь із церкви раз на тиждень обговорювати прочитане.</span><span lang="en">You can read and pray on your own. If you’d like company, invite someone from church to talk about the reading once a week.</span></p></details>
+</div>
+<aside id="bezpeka"><b><span lang="uk">Якщо вдома когось кривдять, сімейне богослужіння не зупинить насильства. Подбайте про безпеку й зверніться по допомогу. Телефони допомоги в Україні</span><span lang="en">If someone is being hurt at home, family worship won’t stop the abuse. Seek safety and help. Numbers in Ukraine</span></b>
+<ul><li><span lang="uk">Поліція</span><span lang="en">Police</span>: <a href="tel:102">102</a>. <span lang="uk">Екстрена допомога</span><span lang="en">Emergency</span>: <a href="tel:112">112</a></li><li><span lang="uk">Домашнє насильство, «Ла Страда-Україна»</span><span lang="en">Domestic violence, La Strada-Ukraine</span>: <a href="tel:116123">116 123</a></li><li><span lang="uk">Урядова гаряча лінія, цілодобово</span><span lang="en">Government hotline, day and night</span>: <a href="tel:1547">15-47</a></li><li><span lang="uk">Дітям і підліткам</span><span lang="en">For children and teenagers</span>: <a href="tel:116111">116 111</a> <span lang="uk">(будні, вдень; уночі дзвоніть 102)</span><span lang="en">(weekdays, daytime; at night call 102)</span></li></ul></aside>
+</section>
+
+<section id="arkush">
+<h2><span lang="uk">Аркуш на холодильник</span><span lang="en">A sheet for the fridge</span></h2>
+<p><span lang="uk">На одній сторінці А4 — чотири кроки й усі чотирнадцять уривків. Ставте позначки олівцем.</span><span lang="en">One A4 page with the four steps and all fourteen passages. Tick them off in pencil.</span></p>
+<button id="print" class="primary js"><span lang="uk">Надрукувати українською</span><span lang="en">Print in English</span></button>
+<noscript><span lang="uk">Виберіть «Друк» у меню браузера.</span><span lang="en">Choose Print in your browser menu.</span></noscript>
+</section>
+
+<section id="davno">
+<h2><span lang="uk">Так робили й раніше</span><span lang="en">An old idea</span></h2>
+<p><span lang="uk">24 серпня 1647 року в Единбурзі Генеральна асамблея Церкви Шотландії схвалила настанови щодо сімейного богослужіння. У другому пункті родинам радять молитися, прославляти Бога, читати Писання, просто пояснювати катехизис і разом обговорювати прочитане.</span><span lang="en">On 24 August 1647 in Edinburgh, the General Assembly of the Church of Scotland approved the Directory for Family Worship. Section II describes prayer and praise, reading Scripture, simple catechism teaching and conversation for the good of the whole family.</span></p>
+<a href="https://thewestminsterstandard.org/directory-for-family-worship/"><span lang="uk">Настанови 1647 року англійською ↗</span><span lang="en">Read the 1647 Directory ↗</span></a>
+</section>
+</main>
+<footer><div class="in">
+<h2><span lang="uk">З ким поговорити?</span><span lang="en">Who can you talk to?</span></h2>
+<p><span lang="uk">Ця сторінка не замінить церкви. Поговоріть із пастором або зрілим вірянином у вашій громаді.</span><span lang="en">This page can’t replace a church. Talk to your pastor or a mature believer in your congregation.</span></p>
+<p lang="uk">Також можна написати <a href="https://www.instagram.com/edi2730/">@edi2730 в Instagram</a>. Якщо вам немає 18, спершу скажіть про це батькам або опікунам.</p><p lang="en">You can also write to <a href="https://www.instagram.com/edi2730/">@edi2730 on Instagram</a>. If you are under 18, tell a parent or guardian first.</p>
+<p lang="uk"><b>Потрібна допомога просто зараз?</b> Якщо ви в небезпеці, дзвоніть 112. «Людина в біді»: <span style="white-space:nowrap">0 800 210 160</span>, цілодобово, безкоштовно.</p><p lang="en"><b>Need help right now?</b> If you are in danger, call your local emergency number. In Ukraine, call 112, or «Людина в біді» for support at any hour: <span style="white-space:nowrap">0 800 210 160</span>, free.</p>
+<p data-report></p>
+<p><span lang="uk">Сторінку підготовлено за допомогою ШІ (ChatGPT) і перевірено за допомогою Claude. Перевірка за допомогою Google Antigravity ще попереду. Пастор її ще не перевіряв.</span><span lang="en">Made with the help of AI (ChatGPT) and checked with Claude. Review with Google Antigravity is still to come. No pastor has checked it yet.</span></p>
+<p><span lang="uk">Англійський текст Біблії — Berean Standard Bible, суспільне надбання.</span><span lang="en">English Bible: Berean Standard Bible, public domain.</span></p>
+<p class="keep">Новий Завіт і Книга Псалмів, Бібліка® Відкрита Новий Переклад Українською™ © 2022 Biblica, Inc. New Testament and Psalms, Biblica® Open New Ukrainian Translation™, Copyright © 2022 by Biblica, Inc. <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. “Biblica” is a trademark registered in the United States Patent and Trademark Office by Biblica, Inc. Used with permission. The wording is unchanged; only the file format is different. The files <code>bible/uk-*.json</code> stay under CC BY-SA 4.0.</p>
+<p><a href="/"><span lang="uk">Усі безкоштовні сторінки</span><span lang="en">All free pages</span></a></p>
+</div></footer>
+<div id="paper">
+<h2><span lang="uk">Сімейне богослужіння</span><span lang="en">Family worship</span></h2>
+<p><b><span lang="uk">Читання.</span><span lang="en">Read.</span></b> <span lang="uk">Прочитайте вголос один уривок з Євангелія від Луки.</span><span lang="en">Take one passage from Luke and read it aloud.</span></p>
+<p><b><span lang="uk">Розмова.</span><span lang="en">Talk.</span></b> <span lang="uk">Що ми дізналися про Ісуса?</span><span lang="en">What did we learn about Jesus?</span></p>
+<p><b><span lang="uk">Молитва.</span><span lang="en">Pray.</span></b> <span lang="uk">Подякуйте Богові, визнайте гріх, попросіть допомоги.</span><span lang="en">Give thanks, confess sin and ask for help.</span></p>
+<p><b><span lang="uk">Спів.</span><span lang="en">Sing.</span></b> <span lang="uk">Заспівайте куплет або разом прочитайте псалом.</span><span lang="en">Try one verse of a hymn or read a psalm together.</span></p>
+<h3><span lang="uk">Чотирнадцять вечорів</span><span lang="en">Fourteen evenings</span></h3>
+<ol><li><b><span lang="uk">Луки 2:8–20</span><span lang="en">Luke 2:8–20</span></b> <span lang="uk">Добра звістка для пастухів</span><span lang="en">Good news for the shepherds</span></li>
+<li><b><span lang="uk">Луки 5:1–11</span><span lang="en">Luke 5:1–11</span></b> <span lang="uk">Два човни, повні риби</span><span lang="en">Two boats full of fish</span></li>
+<li><b><span lang="uk">Луки 5:17–26</span><span lang="en">Luke 5:17–26</span></b> <span lang="uk">Крізь дах до Ісуса</span><span lang="en">Through the roof to Jesus</span></li>
+<li><b><span lang="uk">Луки 8:22–25</span><span lang="en">Luke 8:22–25</span></b> <span lang="uk">Буря на озері</span><span lang="en">A storm on the lake</span></li>
+<li><b><span lang="uk">Луки 10:25–37</span><span lang="en">Luke 10:25–37</span></b> <span lang="uk">Хто був ближнім?</span><span lang="en">Who was a neighbor?</span></li>
+<li><b><span lang="uk">Луки 11:1–4</span><span lang="en">Luke 11:1–4</span></b> <span lang="uk">Як молитися?</span><span lang="en">How do we pray?</span></li>
+<li><b><span lang="uk">Луки 12:22–31</span><span lang="en">Luke 12:22–31</span></b> <span lang="uk">Ворони й лілії</span><span lang="en">Ravens and lilies</span></li>
+<li><b><span lang="uk">Луки 15:1–7</span><span lang="en">Luke 15:1–7</span></b> <span lang="uk">Загублена вівця</span><span lang="en">The lost sheep</span></li>
+<li><b><span lang="uk">Луки 15:11–24</span><span lang="en">Luke 15:11–24</span></b> <span lang="uk">Батько біжить назустріч</span><span lang="en">A father runs to meet his son</span></li>
+<li><b><span lang="uk">Луки 17:11–19</span><span lang="en">Luke 17:11–19</span></b> <span lang="uk">Один повернувся</span><span lang="en">One came back</span></li>
+<li><b><span lang="uk">Луки 18:9–14</span><span lang="en">Luke 18:9–14</span></b> <span lang="uk">Дві молитви</span><span lang="en">Two prayers</span></li>
+<li><b><span lang="uk">Луки 19:1–10</span><span lang="en">Luke 19:1–10</span></b> <span lang="uk">Ісус у домі Закхея</span><span lang="en">Jesus at Zacchaeus’ house</span></li>
+<li><b><span lang="uk">Луки 23:32–43</span><span lang="en">Luke 23:32–43</span></b> <span lang="uk">Прохання на хресті</span><span lang="en">A request on the cross</span></li>
+<li><b><span lang="uk">Луки 24:1–12</span><span lang="en">Luke 24:1–12</span></b> <span lang="uk">Порожня гробниця</span><span lang="en">The empty tomb</span></li></ol>
+<p>eku279.github.io/simia/</p>
+</div>
+<script>
+{
+const root = document.documentElement;
+const one = s => document.querySelector(s), all = s => [...document.querySelectorAll(s)];
+const groups = all('.choices select'), readings = all('.evening'), ticks = all('.tick input');
+let current = readings[0];
+function language(l) {
+  root.dataset.l = root.lang = l;
+  document.title = l === 'uk' ? 'Сімейне богослужіння: десять хвилин удома' : 'Family worship: ten minutes at home';
+  all('[data-s]').forEach(b => b.setAttribute('aria-pressed', b.dataset.s === l));
+}
+let initial = new URLSearchParams(location.search).get('l');
+if (!['en','uk'].includes(initial)) {
+  try { initial = localStorage.getItem('site-lang'); } catch {}
+}
+language(initial === 'en' || initial === 'zh' ? 'en' : 'uk');
+all('[data-s]').forEach(b => b.onclick = () => {
+  language(b.dataset.s);
+  try { localStorage.setItem('site-lang', b.dataset.s); } catch {}
+});
+
+// Every word is already in the HTML. Only copy trusted, static fragments from the chosen reading.
+function plan() {
+  const group = groups[0].selectedIndex, time = one('.time :checked').value;
+  const minutes = {5:[2,1,1,1],10:[4,3,2,1],15:[5,5,3,2]}[time];
+  all('[data-who]').forEach(p => p.hidden = Number(p.dataset.who) !== group);
+  all('[data-time]').forEach(p => p.hidden = p.dataset.time !== time);
+  all('.duration b').forEach((b,i) => b.textContent = minutes[i]);
+  const question = ['small','older','adult','adult','older','adult'][group];
+  one('.question').innerHTML = current.querySelector('.'+question).innerHTML;
+}
+function use(d) {
+  current = d;
+  one('#current').innerHTML = d.querySelector('summary small').innerHTML;
+  one('.plate').innerHTML = d.querySelector('.ref').innerHTML;
+  one('#warning').innerHTML = d.querySelector('aside')?.outerHTML || '';
+  one('#verses').innerHTML = d.querySelector('.passage').innerHTML;
+  for (const sel of ['.point','.prayer']) one('.plan '+sel).innerHTML = d.querySelector(sel).innerHTML;
+  plan();
+}
+groups.forEach(s => s.onchange = () => {
+  groups.forEach(t => t.selectedIndex = s.selectedIndex);
+  plan();
+});
+one('.time').onchange = plan;
+readings.forEach(d => {
+  d.ontoggle = () => { if (d.open) use(d); };
+  d.querySelector('.use').onclick = () => use(d);
+});
+use(current);
+function deepLink() {
+  const target = document.getElementById(location.hash.slice(1));
+  if (readings.includes(target)) {
+    target.open = true;
+    use(target);
+    target.scrollIntoView();
+  }
+}
+const key = 'simia-done';
+function temporary() {
+  one('#memory').hidden = true;
+  one('#temporary').hidden = false;
+}
+try {
+  const done = JSON.parse(localStorage.getItem(key) || '[]');
+  ticks.forEach(t => t.checked = Array.isArray(done) && done.includes(t.value));
+} catch { temporary(); }
+function save() {
+  const done = ticks.filter(t => t.checked).map(t => t.value);
+  try {
+    if (done.length) localStorage.setItem(key,JSON.stringify(done));
+    else localStorage.removeItem(key);
+  } catch { temporary(); }
+}
+ticks.forEach(t => t.onchange = save);
+one('#clear').onclick = () => { ticks.forEach(t => t.checked = false); save(); };
+one('#print').onclick = () => window.print();
+root.classList.add('ready');
+deepLink();
+addEventListener('hashchange',deepLink);
+}
+</script>
+<script src="/next.js" data-page="simia" defer></script>
+<script src="/report.js" defer></script>
+</body>
+</html>
