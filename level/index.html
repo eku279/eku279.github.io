@@ -151,6 +151,8 @@ const shuffle = n => { const a = [...Array(n).keys()]; for (let i = n - 1; i > 0
 // S.ans and S.heard answers given ({ r: right or not, v: what was answered, -1 is "I don't know" }), S.ear listening: 1 yes, 0 skipped, S.want wishes, S.end result shown
 let l = 'uk', S = {}, Q;
 try { const s = new URLSearchParams(location.search).get('l') || localStorage.getItem('site-lang'); if (s) l = T[s] ? s : 'en'; S = JSON.parse(sessionStorage.getItem('level-run-2')) || {}; } catch {}
+// /level/?group#chinese is for a group that has its own club: no invitation to the Chinese Club or the Skinia English Club, and a shared result keeps this address
+const group = new URLSearchParams(location.search).has('group');
 const keep = () => { try { sessionStorage.setItem('level-run-2', JSON.stringify(S)); } catch {} };
 // A level is passed with `win` right answers before `out` wrong ones, or at once when the first `quick` are all right.
 // Grammar: 7 before 3 (or the first 5), choice and own answers in turn. Listening: 4 before 2, four answers each. The result is the lowest level that was not passed.
@@ -291,7 +293,7 @@ const draw = () => {
   const wish = ways.filter(k => S.want.includes(k)).map(k => t.wants[k][1]).join(sep);
   // lessons on what went wrong, from the learner's own level down: the nearest level first, no lesson twice
   const todo = []; [...run.log].sort((a, b) => b[0] - a[0]).forEach(([c, i, a]) => { const q = ask(c, i); if (!a.r && c <= lv && !todo.some(x => x.l === q.l)) todo.push(q); }); todo.splice(4);
-  const url = HOME + 'level/', note = (...x) => l === 'zh' ? `（${x.filter(Boolean).join('，')}）` : ` (${x.filter(Boolean).join(', ')})`;
+  const url = HOME + 'level/' + (group ? '?group#' + S.lang : ''), note = (...x) => l === 'zh' ? `（${x.filter(Boolean).join('，')}）` : ` (${x.filter(Boolean).join(', ')})`;
   const msg = [talks ? `${t.msg[S.lang]}${col}${t.mspeaks}${dot}` : asked ? t.msg[S.lang] + col.trim() : `${t.msg[S.lang]}${col}${L}${sep}${t.zero}${dot}`,
     asked && `${t.part[S.lang]}${col}${L}${note(t.mright(run.right, S.ans.length), t.mstart(LV[S.start]))}${dot}`,
     S.start !== -1 && `${t.hearing}${col}${heard ? E + note(t.mright(ears.right, S.heard.length)) : t.mskip}${dot}`,
@@ -299,7 +301,7 @@ const draw = () => {
     todo.length && `${t.mtodo}${todo.map(q => `${say(q.n)} [${q.l.toUpperCase()}]`).join('; ')}${dot}`,
     wish && `${t.mwant}${wish}${dot}`].filter(Boolean).join('\n');
   // the Skinia English Club and the Chinese Club: the result can go to a registration made at /skinia/ or /chinese-club/, or be taken along to a new one
-  const zhClub = S.lang === 'chinese', club = zhClub ? '/chinese-club/' : '/skinia/', K = zhClub ? window.chineseClub : window.skinia, me = K && K.reg.get(), c = zhClub ? { ...t.reg, ...t.reg2 } : t.reg, short = heard ? `${L} (${t.hearing.toLowerCase()}${col}${E})` : L;
+  const zhClub = S.lang === 'chinese', club = zhClub ? '/chinese-club/' : '/skinia/', K = group ? null : zhClub ? window.chineseClub : window.skinia, me = K && K.reg.get(), c = zhClub ? { ...t.reg, ...t.reg2 } : t.reg, short = heard ? `${L} (${t.hearing.toLowerCase()}${col}${E})` : L;
   const full = [`${L}`, `listening ${heard ? E : 'not checked'}`, asked ? `${run.right} of ${S.ans.length} right, started at ${LV[S.start]}` : 'starts from zero', heard && `listening ${ears.right} of ${S.heard.length} right`,
     S.want.length && 'wants ' + ways.filter(k => S.want.includes(k)).map(k => T.en.wants[k][1]).join(', '), todo.length && 'review ' + todo.map(q => q.l.toUpperCase()).join(', ')].filter(Boolean).join('; ');
   const clubBox = !K ? '' : me ? `<section class="send"><h2>${c.h}</h2><p>${esc(c.p(me.name))}</p><div class="acts"><button type="button" class="btn" id="reg">${c.b}</button></div><p id="regsay" role="status"></p></section>`
