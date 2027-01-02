@@ -1,6 +1,6 @@
 # Свій напрям · Find your direction
 
-https://eku279.github.io/napriam/
+https://edisonwu.org/napriam/
 
 A free page for Ukrainian university students who don't know what to do now that AI can do part of their work. In Ukrainian, with an English switch.
 

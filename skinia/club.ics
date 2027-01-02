@@ -1,6 +1,6 @@
 BEGIN:VCALENDAR
 VERSION:2.0
-PRODID:-//eku279.github.io//Skinia English Club//UK
+PRODID:-//edisonwu.org//Skinia English Club//UK
 BEGIN:VTIMEZONE
 TZID:Europe/Kiev
 BEGIN:STANDARD
@@ -19,13 +19,13 @@ TZNAME:EEST
 END:DAYLIGHT
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:skinia-english-club@eku279.github.io
+UID:skinia-english-club@edisonwu.org
 DTSTAMP:20261228T080000Z
 DTSTART;TZID=Europe/Kiev:20270109T130000
 DTEND;TZID=Europe/Kiev:20270109T140000
 RRULE:FREQ=WEEKLY;BYDAY=SA
 SUMMARY:English Club
 LOCATION:Церква «Скинія»\, провулок Футуристів\, 7\, Одеса
-URL:https://eku279.github.io/skinia/
+URL:https://edisonwu.org/skinia/
 END:VEVENT
 END:VCALENDAR

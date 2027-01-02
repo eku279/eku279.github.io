@@ -13,14 +13,14 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-HOME = "https://eku279.github.io"
+HOME = "https://edisonwu.org"
 OTHER_REPOS = ("/reformed-library/", "/sound-shelf/")
-LINK = re.compile(r"""(?:href|src)=\\?["']([^"'\\${}<>\s]+)|["'](https://eku279\.github\.io[^"'\\${}<>\s]*)["']""")
+LINK = re.compile(r"""(?:href|src)=\\?["']([^"'\\${}<>\s]+)|["'](https://edisonwu\.org[^"'\\${}<>\s]*)["']""")
 
 
 def found(url):
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (link check for eku279.github.io)"})
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (link check for edisonwu.org)"})
         with urllib.request.urlopen(req, timeout=30):
             return True
     except urllib.error.HTTPError as e:

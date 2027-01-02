@@ -20,6 +20,7 @@ For AI tools that review or build something for this site, such as ChatGPT (Code
 ## When you build
 
 - Give complete files, not fragments, and say which files are new or changed.
+- The site's address is https://edisonwu.org/. Never write the old github.io address into a page.
 - Every page needs Ukrainian and English. A change in one language needs the same change in the other.
 - Many pages are written by scripts. Change the source file that MAINTAINING.md names, not the finished page.
 - Test the page in a browser at phone width, and say what you tested and what you couldn't.

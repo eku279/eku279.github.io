@@ -16,7 +16,7 @@ const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..')
 const need = m => { for (const b of [ROOT + '/', process.cwd() + '/', process.env.TWINS_MODULES || '/']) try { return createRequire(b)(m); } catch {} throw Error(`npm install --no-save ${m}`); };
 const acorn = need('acorn'), walk = need('acorn-walk');
 const CONFIG = JSON.parse(fs.readFileSync(ROOT + '/tools/twins/config.json', 'utf8'));
-const CYR = /[\u0400-\u04ff]/, HOME = 'https://eku279.github.io';
+const CYR = /[\u0400-\u04ff]/, HOME = 'https://edisonwu.org';
 
 const INLINE = /^\/?(a|b|i|em|strong|span|q|br|small|u|sup|sub|code|mark|s|kbd|wbr|var|abbr|cite|tspan)$/i;
 const ATTR = /(\s(?:aria-label|title|alt|placeholder|content|aria-description|data-label|label)\s*=\s*)("[^"]*"|'[^']*')/gi;

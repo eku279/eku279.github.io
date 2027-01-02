@@ -1,6 +1,6 @@
 # Чверть години · A quarter of an hour
 
-https://eku279.github.io/uroky/
+https://edisonwu.org/uroky/
 
 Twelve 15-minute lessons, in Ukrainian only, for teachers whose class is in a shelter during an alert: four each for grades 1 to 4, 5 to 8 and 9 to 11. Quiet, no internet or slides; three need no paper. Each has the steps by minute, a pupil sheet and answers.
 

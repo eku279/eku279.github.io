@@ -126,8 +126,8 @@ function advance() {
 }
 
 /* ---------- start ---------- */
-const ONSITE = location.hostname === 'eku279.github.io', REPORT = document.createElement('p'); REPORT.className = 'fine'; REPORT.dataset.report = ''; /* /report.js writes the "Found a mistake?" links into it */
-const FACEHTML = '<header id="top"><a id="home" href="https://eku279.github.io/games/" target="_blank" rel="noopener"></a><span id="status"></span><button id="lng" type="button"></button><button id="snd" type="button"></button></header><main id="app"><div id="stage"><canvas id="cv"></canvas><h1 id="h1"></h1><div id="toast" role="status" hidden></div></div><div id="panel"></div></main><div id="later" hidden></div>';
+const ONSITE = location.hostname === 'edisonwu.org', REPORT = document.createElement('p'); REPORT.className = 'fine'; REPORT.dataset.report = ''; /* /report.js writes the "Found a mistake?" links into it */
+const FACEHTML = '<header id="top"><a id="home" href="https://edisonwu.org/games/" target="_blank" rel="noopener"></a><span id="status"></span><button id="lng" type="button"></button><button id="snd" type="button"></button></header><main id="app"><div id="stage"><canvas id="cv"></canvas><h1 id="h1"></h1><div id="toast" role="status" hidden></div></div><div id="panel"></div></main><div id="later" hidden></div>';
 function boot(w, h) {
   document.body.innerHTML = FACEHTML; $('#later').append(REPORT); if (ONSITE) $('#home').removeAttribute('target'); CW = w; CH = h; lo = mkc(w, h); c = lo.getContext('2d', { willReadFrequently: true }); cv = $('#cv'); m = cv.getContext('2d');
   $('#lng').onclick = () => { lang = lang === 'uk' ? 'en' : 'uk'; try { localStorage.setItem('site-lang', lang); } catch {} paint(); }; $('#snd').onclick = () => { mute(); paint(); };
@@ -140,4 +140,4 @@ function titleView(p, { lead, begin, cont }) {
   el('p', lead, 'lead', p); const r = el('div', null, 'row', p); if (cont) btn(COMMON.cont, cont, 'main', r); btn(cont ? COMMON.fresh : COMMON.start, begin, cont ? 'btn' : 'main', r); btn(COMMON.about, () => show(aboutView), 'btn', r); el('p', COMMON.made, 'fine', p);
 }
 function aboutView(p) { el('h2', COMMON.about, '', p); for (const t of GAME.about) el('p', t, '', p); el('h2', COMMON.added, '', p); for (const t of GAME.added) el('p', t, '', p); el('p', GAME.music, 'fine', p); el('p', COMMON.nasb, 'fine', p); el('p', COMMON.made, 'fine', p); p.append(REPORT); btn(COMMON.back, () => GAME.title_(), 'main', el('div', null, 'row', p)); }
-function links(p, list) { const l = el('div', null, 'links', p); for (const [t, u] of list) { const a = el('a', t, '', l); a.href = 'https://eku279.github.io' + u; if (!ONSITE) { a.target = '_blank'; a.rel = 'noopener'; } } }
+function links(p, list) { const l = el('div', null, 'links', p); for (const [t, u] of list) { const a = el('a', t, '', l); a.href = 'https://edisonwu.org' + u; if (!ONSITE) { a.target = '_blank'; a.rel = 'noopener'; } } }

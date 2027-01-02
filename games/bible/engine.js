@@ -5,7 +5,7 @@ const GAMES = [], $ = s => document.querySelector(s), H = 400;
 const clamp = (v, a, b) => v < a ? a : v > b ? b : v, lerp = (a, b, t) => a + (b - a) * t;
 const hash = n => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
 const CALM = matchMedia('(prefers-reduced-motion:reduce)').matches;
-const SITE = 'https://eku279.github.io', NEW = location.hostname === 'eku279.github.io' ? '' : ' target="_blank" rel="noopener"'; // on the site itself the lesson opens in the same tab
+const SITE = 'https://edisonwu.org', NEW = location.hostname === 'edisonwu.org' ? '' : ' target="_blank" rel="noopener"'; // on the site itself the lesson opens in the same tab
 
 /* ---------- language and saving ---------- */
 let lang = 'uk', done = {};

@@ -1,7 +1,7 @@
 /* The church's name and its list stand only in the link, after #. A browser doesn't send that part to anybody, and nothing is saved.
    Form of the link: /nasha/#<name|town in base64url>.<two letters for each page>      #edit=<the same> opens it for changes */
 {
-const HOME = 'https://eku279.github.io/nasha/', MAX = 8, $ = i => document.getElementById(i), R = document.documentElement;
+const HOME = 'https://edisonwu.org/nasha/', MAX = 8, $ = i => document.getElementById(i), R = document.documentElement;
 const ALL = SHELF.flatMap(g => g[1]), BY = Object.fromEntries(ALL.map(p => [p[0], p]));
 const en = () => R.dataset.lang === 'en', T = (u, e) => en() ? e : u, esc = s => s.replace(/[&<>"]/g, c => `&#${c.charCodeAt()};`);
 const both = (u, e) => `<u-a>${u}</u-a><e-n>${e}</e-n>`;

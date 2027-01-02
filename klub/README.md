@@ -1,6 +1,6 @@
 # Після уроків · After class
 
-https://eku279.github.io/klub/
+https://edisonwu.org/klub/
 
 A free kit, in Ukrainian only, for a church that wants to run a weekly homework club for grades 5 to 7. Six ready 45-minute sessions (a short text, one maths skill, the child's own homework, a game), a three-week checklist, child safety rules, and sheets to print: parents' consent, a register, a short check for the first and last session.
 

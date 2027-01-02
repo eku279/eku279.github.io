@@ -1,6 +1,6 @@
 # Подбаймо про сусідів · Neighbour check-in sheets
 
-https://eku279.github.io/susidy/
+https://edisonwu.org/susidy/
 
 Seven A4 sheets for one stairwell of an apartment building, in Ukrainian with an English switch, for looking in on each other in long power cuts: a notice, neighbours' cards, a coordinator's list, slips for pairs, a round log, a guide for the doorstep, and a list of shared supplies. Ready-made PDFs: `arkushi.pdf` (Ukrainian) and `sheets.pdf` (English), for up to 10 flats, with the lift advice and the Odesa phone numbers.
 

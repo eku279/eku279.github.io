@@ -12,7 +12,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), HOME = join(ROOT, 'today/index.html'), SITE = 'https://eku279.github.io';
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..'), HOME = join(ROOT, 'today/index.html'), SITE = 'https://edisonwu.org';
 const stop = why => { console.error('today.mjs: ' + why); process.exit(1); };
 const value = code => new Function(`return (${code})`)();
 const plainAt = /<!--plain-->[\s\S]*?<!--\/plain-->/;

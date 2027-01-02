@@ -1,6 +1,6 @@
 # Питна вода в Одесі · Drinking water in Odesa
 
-https://eku279.github.io/voda/
+https://edisonwu.org/voda/
 
 The free city pump rooms (бювети) by district, repairs that were announced, the phone numbers to call first, how much water to keep at home, and what not to drink. In Ukrainian with an English switch. Ready-made A4 notices for a stairwell: `arkush.pdf` (Ukrainian) and `sheet.pdf` (English).
 

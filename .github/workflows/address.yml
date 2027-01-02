@@ -1,0 +1,35 @@
+name: Address
+
+# The site moved from the github.io address to https://edisonwu.org/ on January 2, 2027.
+# Drafts made before that day still carry the old address: this puts the new one in, with tools/address.py, and saves it.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency: address
+
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - name: Put the new address where the old one still stands
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for try in 1 2 3 4; do
+            python3 tools/address.py
+            git add -u
+            git diff --cached --quiet && { echo "No old address left."; exit 0; }
+            git commit -qm "Use the site's new address, edisonwu.org"
+            git push -q && exit 0
+            # Somebody else was quicker: start again from the newest version.
+            git fetch -q origin main && git reset -q --hard origin/main
+          done
+          exit 1

@@ -3,8 +3,8 @@
 <title>Який у мене рівень?</title>
 <meta name="claude:search" content="A ten-minute level check for people learning English or Chinese, with instructions in Ukrainian, English and Chinese. Choice, typed and word-order questions, then short recordings to listen to; questions get easier or harder with each answer. The result from A0 to C2, one level for grammar and one for listening, names the lessons to start with and can be sent to a teacher. Yellow wall with a white doorframe and pencil height marks. Also: placement test, language level quiz.">
 <meta name="description" content="Перевір свій рівень англійської чи китайської приблизно за 10 хвилин: граматика, слова й слухання. Безкоштовно, без реєстрації. · Check your English or Chinese level in about 10 minutes.">
-<link rel="canonical" href="https://eku279.github.io/level/">
-<meta property="og:type" content="website"><meta property="og:url" content="https://eku279.github.io/level/"><meta property="og:title" content="Який у мене рівень? · What’s my level?"><meta property="og:description" content="Англійська або китайська, приблизно 10 хвилин. English or Chinese, about 10 minutes."><meta property="og:image" content="https://eku279.github.io/level/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://edisonwu.org/level/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://edisonwu.org/level/"><meta property="og:title" content="Який у мене рівень? · What’s my level?"><meta property="og:description" content="Англійська або китайська, приблизно 10 хвилин. English or Chinese, about 10 minutes."><meta property="og:image" content="https://edisonwu.org/level/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f6c945'/%3E%3Cpath d='M9 3h14v29H9z' fill='%23fff'/%3E%3Cpath d='M9 9h6M9 15h9M9 21h6M9 27h6' stroke='%2317333f' stroke-width='2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="/fonts/caveat.css"><link rel="stylesheet" href="/fonts/literata.css"><link rel="stylesheet" href="/fonts/onest.css"><link rel="stylesheet" href="/fonts/yeseva-one.css"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@500&display=swap" media="print" onload="this.media='all'">
 <style>
@@ -46,7 +46,7 @@ a{color:#0b5a78;text-underline-offset:3px}button{font:inherit;color:inherit;curs
 @media(max-width:640px){#app.q{grid-template-columns:44px minmax(0,1fr);gap:16px}#app.start{gap:18px}}
 @media(max-width:520px){.acts .btn{flex:1 1 100%}.opts button,.pick button{padding-inline:14px}}
 </style>
-<div class="wall"><div class="in"><div class="bar"><a href="https://eku279.github.io/" id="home"></a><div class="lang" role="group" aria-label="Мова / Language / 语言"><button type="button" data-s="uk" lang="uk">Укр</button><button type="button" data-s="en" lang="en">Eng</button><button type="button" data-s="zh" lang="zh">中文</button></div></div>
+<div class="wall"><div class="in"><div class="bar"><a href="https://edisonwu.org/" id="home"></a><div class="lang" role="group" aria-label="Мова / Language / 语言"><button type="button" data-s="uk" lang="uk">Укр</button><button type="button" data-s="en" lang="en">Eng</button><button type="button" data-s="zh" lang="zh">中文</button></div></div>
 <main id="app"><svg id="frame" aria-hidden="true"></svg><div id="step" aria-live="polite"><h1>Який у мене рівень?</h1></div></main></div></div>
 <style>
 .more{padding-block:clamp(26px,5vw,48px)}.more:empty{display:none}.more .link{justify-self:start}.more .in{display:grid;gap:clamp(24px,5vw,44px)}.more section{display:grid;gap:10px;justify-items:start}
@@ -62,7 +62,7 @@ footer{padding-block:28px 48px;font-size:15px;color:var(--soft);border-top:1px s
 <footer><div class="in" id="foot"></div></footer>
 <script>
 {
-const LV = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'], R = document.documentElement, $ = s => document.querySelector(s), HOME = 'https://eku279.github.io/';
+const LV = ['A0', 'A1', 'A2', 'B1', 'B2', 'C1', 'C2'], R = document.documentElement, $ = s => document.querySelector(s), HOME = 'https://edisonwu.org/';
 const T = {
   uk: {
     home: 'Едісон Ву, Одеса', title: 'Який у мене рівень?', lead: 'Спершу граматика й слова, потім короткі записи для слухання. Запитання стають легшими або складнішими залежно від твоїх відповідей. Тест триває приблизно 10 хвилин.', which: 'Яку мову перевіримо?',

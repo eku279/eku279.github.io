@@ -142,7 +142,7 @@ def problems():
                 json.loads(new)
             except ValueError:
                 bad.append(f"{name} can no longer be read")
-        fresh = {x for x in set(LINK.findall(new)) - set(LINK.findall(old)) if not x.startswith("https://eku279.github.io/")}
+        fresh = {x for x in set(LINK.findall(new)) - set(LINK.findall(old)) if not x.startswith("https://edisonwu.org/")}
         if fresh:
             bad.append(f"a link or contact was added or changed in {name}")
         numbers = lambda s: sorted(re.findall(r"\d[\d ()\u00a0-]{1,}\d", s))

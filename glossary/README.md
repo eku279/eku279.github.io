@@ -1,7 +1,7 @@
 # Церковний словник / Church glossary / 教会词汇表
 
 400 common Christian words in English, Ukrainian and Simplified Chinese, for sermon interpreters and Bible teachers.
-Page: https://eku279.github.io/glossary/
+Page: https://edisonwu.org/glossary/
 
 **Status: draft.** The glossary was written by AI (Claude) and reviewed by a second AI (Gemini). No pastor or native speaker has checked it yet, so please check a word before you rely on it. Corrections are welcome: write to [@edi2730](https://www.instagram.com/edi2730/) on Instagram.
 

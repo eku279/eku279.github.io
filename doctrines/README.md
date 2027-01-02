@@ -1,6 +1,6 @@
 # У що вірять християни / What Christians believe
 
-30 Christian doctrines in plain Ukrainian and English, as a page and as open data: https://eku279.github.io/doctrines/
+30 Christian doctrines in plain Ukrainian and English, as a page and as open data: https://edisonwu.org/doctrines/
 
 **Status: draft.** The texts were written by AI (Claude) and reviewed by a second AI (Gemini). No pastor or native speaker has checked them yet. Please don't use them as a church's official teaching.
 

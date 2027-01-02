@@ -1,7 +1,7 @@
 # Помічник перекладача проповіді / Sermon interpreter's helper
 
 Paste a sermon outline in English or Ukrainian. Beside each line the page shows the Bible verses in both languages, church words, idioms, names and numbers, and leaves room for the interpreter's own notes.
-Page: https://eku279.github.io/interpreter/
+Page: https://edisonwu.org/interpreter/
 
 **Status: draft.** The idioms, names and tips were written by AI (Claude) and reviewed by a second AI (Gemini). No pastor or native speaker has checked them yet, so read the sheet through before a service. Corrections are welcome: [open an issue](https://github.com/eku279/eku279.github.io/issues/new) or write to [@edi2730](https://www.instagram.com/edi2730/) on Instagram.
 

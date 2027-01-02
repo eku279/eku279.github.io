@@ -7,9 +7,9 @@
 <meta name="google" content="notranslate">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Безкоштовна пам'ятка: які заяви подавати до Реєстру збитків, які документи зібрати і що приготувати перед поданням у Дії. Нічого не треба вписувати чи завантажувати.">
-<meta property="og:type" content="website"><meta property="og:url" content="https://eku279.github.io/dokazy/"><meta property="og:title" content="Папка доказів"><meta property="og:description" content="Війна пошкодила чи забрала дім? Які заяви подати до Реєстру збитків і які документи зібрати.">
-<link rel="canonical" href="https://eku279.github.io/dokazy/">
-<meta property="og:image" content="https://eku279.github.io/dokazy/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="website"><meta property="og:url" content="https://edisonwu.org/dokazy/"><meta property="og:title" content="Папка доказів"><meta property="og:description" content="Війна пошкодила чи забрала дім? Які заяви подати до Реєстру збитків і які документи зібрати.">
+<link rel="canonical" href="https://edisonwu.org/dokazy/">
+<meta property="og:image" content="https://edisonwu.org/dokazy/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="no-referrer">
 <style>
@@ -78,7 +78,7 @@ footer{background:var(--desk2);color:var(--dink)}footer a{color:inherit}
 <p id="src"></p>
 <p><u-a>Відкритий код, ліцензія MIT, © 2026 Edison Wu.</u-a><e-n>Open source, MIT licence, © 2026 Edison Wu.</e-n> <a href="https://github.com/eku279/eku279.github.io/tree/main/dokazy" target="_blank" rel="noopener noreferrer"><u-a>Код і правила</u-a><e-n>Code and rules</e-n></a></p>
 <p><u-a><b>Знайшли помилку або чогось бракує?</b> Напишіть в <a href="https://ig.me/m/edi2730" target="_blank" rel="noopener noreferrer">Instagram @edi2730</a> і назвіть сторінку: «Папка доказів». Або <a href="https://github.com/eku279/eku279.github.io/issues/new?title=/dokazy/" target="_blank" rel="noopener noreferrer">на GitHub</a> (потрібен обліковий запис, звернення бачать усі). Особистих даних не пишіть.</u-a><e-n><b>Found a mistake, or is something missing?</b> Write to <a href="https://ig.me/m/edi2730" target="_blank" rel="noopener noreferrer">@edi2730 on Instagram</a> and name the page: “Evidence folder”. Or <a href="https://github.com/eku279/eku279.github.io/issues/new?title=/dokazy/" target="_blank" rel="noopener noreferrer">on GitHub</a> (needs an account; everyone can see reports). Leave out personal details.</e-n></p>
-<p><a href="https://eku279.github.io/"><u-a>Усі безкоштовні сторінки</u-a><e-n>All free pages</e-n></a></p>
+<p><a href="https://edisonwu.org/"><u-a>Усі безкоштовні сторінки</u-a><e-n>All free pages</e-n></a></p>
 </div></footer>
 <p class="sr" id="say" role="status"></p>
 <div id="print"></div>
@@ -150,7 +150,7 @@ ${d?`<li>${T('Якщо ви власник, спершу повідомте пр
 
 const lines=n=>'<p class="line"></p>'.repeat(n);
 const PR={
-list:()=>`<h1>Мій перелік для Реєстру збитків</h1><p>Заяви: ${cats().map(c=>`<b>${c}</b> ${R.categories[c].name[0]}`).join('; ')}.</p>${R.evidence.filter(has).map(g=>`<h2>${g.title[0]}</h2><ul>${g.items.map((t,i)=>`<li>${S.have[g.id+i]?'☑':'☐'} ${t[0]}</li>`).join('')}</ul>`).join('')}<h2>Що приготувати для заяви</h2><ul>${R.prepare.filter(has).flatMap(x=>x.items).map(t=>`<li>☐ ${t[0]}</li>`).join('')}</ul><p>Подають тільки на вебпорталі Дія: diia.gov.ua. Неофіційна пам'ятка, eku279.github.io/dokazy. Юрист її не перевіряв, тому перед поданням порадьтеся з юристом. Безоплатна консультація: 0 800 213 103.</p>`,
+list:()=>`<h1>Мій перелік для Реєстру збитків</h1><p>Заяви: ${cats().map(c=>`<b>${c}</b> ${R.categories[c].name[0]}`).join('; ')}.</p>${R.evidence.filter(has).map(g=>`<h2>${g.title[0]}</h2><ul>${g.items.map((t,i)=>`<li>${S.have[g.id+i]?'☑':'☐'} ${t[0]}</li>`).join('')}</ul>`).join('')}<h2>Що приготувати для заяви</h2><ul>${R.prepare.filter(has).flatMap(x=>x.items).map(t=>`<li>☐ ${t[0]}</li>`).join('')}</ul><p>Подають тільки на вебпорталі Дія: diia.gov.ua. Неофіційна пам'ятка, edisonwu.org/dokazy. Юрист її не перевіряв, тому перед поданням порадьтеся з юристом. Безоплатна консультація: 0 800 213 103.</p>`,
 table:()=>`<h1>Перелік речей і витрат</h1><p>Заповніть від руки. У колонці «Як визначили ціну» напишіть: чек, кошторис, ціна подібної речі зараз або з пам'яті.</p><table><tr><th style="width:34%">Річ або витрата</th><th style="width:14%">Кількість</th><th style="width:13%">Ціна, грн</th><th style="width:13%">Разом, грн</th><th style="width:26%">Як визначили ціну</th></tr>${'<tr><td></td><td></td><td></td><td></td><td></td></tr>'.repeat(22)}</table>`,
 witness:()=>`<h1>Письмове свідчення</h1><p>Неофіційний зразок. Пишіть від руки, тільки те, що бачили самі або знаєте напевно.</p><p>Я, (прізвище, ім'я, по батькові)</p>${lines(1)}<p>Моя адреса і телефон</p>${lines(2)}<p>Кого я знаю і ким ця людина мені доводиться (сусід, знайомий, родич)</p>${lines(2)}<p>За якою адресою ця людина жила або мала майно, і відколи</p>${lines(2)}<p>Що сталося з цим житлом чи майном, коли, і звідки я це знаю</p>${lines(8)}<p>Я розумію, що це свідчення можуть додати до заяви в Реєстр збитків.</p><p>Дата ____________________ &nbsp;&nbsp; Підпис ____________________</p>`};
 

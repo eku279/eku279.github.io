@@ -40,7 +40,7 @@ class Links(HTMLParser):
 
 def check_link(url, ids):
     parts = urlsplit(url)
-    assert parts.netloc in ("", "eku279.github.io"), url
+    assert parts.netloc in ("", "edisonwu.org"), url
     path = parts.path
     if path:
         assert path.startswith("/"), url
@@ -132,7 +132,7 @@ class Roadmap(unittest.TestCase):
         for url in sorted(links.urls):
             with self.subTest(link=url):
                 check_link(url, links.ids)
-        self.assertIn("https://eku279.github.io/shliakh/", (ROOT / "sitemap.xml").read_text())
+        self.assertIn("https://edisonwu.org/shliakh/", (ROOT / "sitemap.xml").read_text())
         self.assertTrue((HERE / "share.png").is_file())
 
     def test_ruler_and_layout(self):

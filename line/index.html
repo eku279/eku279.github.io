@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="uk"><head><meta charset="utf-8"><title>Залишайся на лінії · Stay on the line</title>
 <meta name="description" content="Тренажер із вивчення Біблії для нових вірян: вісім навичок, короткі вправи й відповідь одразу. Безкоштовно. · A free Bible study trainer for new believers: eight skills, short exercises, answers at once.">
-<link rel="canonical" href="https://eku279.github.io/line/">
-<meta property="og:type" content="website"><meta property="og:url" content="https://eku279.github.io/line/">
+<link rel="canonical" href="https://edisonwu.org/line/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://edisonwu.org/line/">
 <meta property="og:title" content="Залишайся на лінії · Stay on the line"><meta property="og:description" content="Навчися вивчати Біблію: вісім навичок із вправами. · Learn to study the Bible: eight skills with exercises.">
-<meta property="og:image" content="https://eku279.github.io/line/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="https://edisonwu.org/line/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f4c4a'/%3E%3Cpath d='M2 10q14 5 28 0' stroke='%23fff' stroke-width='2' fill='none'/%3E%3Cpath d='M9 12h14v13H9z' fill='%23fff'/%3E%3Cpath d='M12 8v6M20 8v6' stroke='%23f2a285' stroke-width='3'/%3E%3C/svg%3E">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="/fonts/rubik.css">
@@ -232,7 +232,7 @@ function group() {
 <section><h2>${t().g2}</h2><ul class="tips">${t().gt.map(g => `<li>${g}</li>`).join('')}</ul></section>
 <section><h2>${t().g3}</h2><ol class="meet">${S.map((s, i) => `<li><h3>${i + 1}. <a href="#${s.id}">${x(s.n)}</a></h3><p><b>${t().talk}:</b> ${x(s.g)}</p><p><b>${t().pairs}:</b> ${x(s.own[0])}</p></li>`).join('')}</ol><p>${t().g4}</p></section><div class="nav"><button class="btn" data-h="line">${t().go}</button><button class="link" data-h="">${t().home}</button></div></div>`;
 }
-const card = () => `<h1>${t().ctitle}</h1><p>${t().cpass}: ______________________________</p>${S.map((s, i) => `<div class="i"><b>${i + 1}. ${x(s.n)}</b><p>${x(s.ask)}</p><div class="l"></div><div class="l"></div></div>`).join('')}<p style="font-size:9pt;margin-top:12pt">eku279.github.io/line</p>`;
+const card = () => `<h1>${t().ctitle}</h1><p>${t().cpass}: ______________________________</p>${S.map((s, i) => `<div class="i"><b>${i + 1}. ${x(s.n)}</b><p>${x(s.ask)}</p><div class="l"></div><div class="l"></div></div>`).join('')}<p style="font-size:9pt;margin-top:12pt">edisonwu.org/line</p>`;
 function draw(move) {
   R.lang = L; document.title = L == 'uk' ? 'Залишайся на лінії · Рости у Христі' : 'Stay on the line · Growing in Christ'; $('#up').textContent = t().up;
   for (const l of ['uk', 'en']) $('#l-' + l).setAttribute('aria-pressed', l == L);

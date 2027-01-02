@@ -20,7 +20,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "plakaty"
-HOME = "https://eku279.github.io"
+HOME = "https://edisonwu.org"
 P = json.loads((OUT / "posters.json").read_text(encoding="utf-8"))
 esc = html.escape
 

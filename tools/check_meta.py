@@ -16,7 +16,7 @@ import sys
 from collections import Counter
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-HOME = "https://eku279.github.io"
+HOME = "https://edisonwu.org"
 bad, own, langs = [], {}, {}
 PLAIN = {"/privacy.html", "/privacy.uk.html"}   # nobody shares these: no picture and no canonical needed
 

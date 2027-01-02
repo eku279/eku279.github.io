@@ -1,6 +1,6 @@
 # План дня за світлом · Plan your day around the power
 
-https://eku279.github.io/den/
+https://edisonwu.org/den/
 
 A free page for families living with power cuts, in Ukrainian with an English switch. A parent picks the outage group (Odesa and the region) or taps the hours without power, ticks what the home is like and what needs doing, and gets a timed plan to tick off, copy or print.
 

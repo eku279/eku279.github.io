@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-HOME = "https://eku279.github.io"
+HOME = "https://edisonwu.org"
 esc = lambda s: html.escape(s, quote=True)   # noqa: E731
 read = lambda p: json.loads((ROOT / p).read_text(encoding="utf-8"))   # noqa: E731
 

@@ -61,7 +61,7 @@ const LESSONS = [
  d:[['Прочитайте Буття 1 короткими частинами, по одному дню. Щоразу разом кажіть: «І побачив Бог, що це добре».','У кожній клітинці намалюйте, що Бог створив того дня.','Самого Бога не малюйте. Поясніть: Бога ніхто ніколи не бачив (Івана 1:18), тож ми малюємо те, що Він створив.','Подякуйте Богові за одну річ із малюнка.'],
     ['Read Genesis 1 in short parts, one day at a time. Say together each time that God saw it was good.','In each box, draw what God made that day.','Don’t draw God Himself. Explain that no one has ever seen God (John 1:18), so we draw what He made.','Thank God for one thing in the picture.']],
  q:[[['Що Бог створив першого дня?','What did God make on the first day?'],['Світло (Буття 1:3–5).','Light (Genesis 1:3–5).']],[['Коли з’явилися сонце, місяць і зорі?','When did the sun, moon and stars appear?'],['Четвертого дня (Буття 1:14–19).','On the fourth day (Genesis 1:14–19).']],[['Кого Бог створив на Свій образ?','Whom did God make in His image?'],['Людей, чоловіка й жінку (Буття 1:27).','People, male and female (Genesis 1:27).']]],
- l:['https://eku279.github.io/chapters/#genesis-1',['Роздум на Буття 1','Devotional on Genesis 1']]},
+ l:['https://edisonwu.org/chapters/#genesis-1',['Роздум на Буття 1','Devotional on Genesis 1']]},
 
 /* ---------- 6 to 10 ---------- */
 {a:1,s:'ukr',m:25,t:['Іменник: хто? що?','Nouns: who? what?'],
@@ -111,7 +111,7 @@ const LESSONS = [
  d:[['Прочитайте книгу Йони за чотири дні, по розділу на день. У ній лише чотири розділи.','Після кожного розділу намалюйте одну сцену й підпишіть одним реченням.','На карті знайдіть, де була Ніневія (біля сучасного Мосула в Іраку). Йона поплив у протилежний бік.','Поговоріть: на кого Йона злився наприкінці? Чому Бог пожалів місто?'],
     ['Read the book of Jonah over four days, a chapter a day. It has only four chapters.','After each chapter, draw one scene and write one sentence under it.','Find where Nineveh was on the map (near today’s Mosul in Iraq). Jonah sailed the opposite way.','Talk about it: who was Jonah angry with at the end? Why did God spare the city?']],
  q:[[['Куди Бог послав Йону?','Where did God send Jonah?'],['До Ніневії (Йони 1:2).','To Nineveh (Jonah 1:2).']],[['Скільки Йона був у рибі?','How long was Jonah in the fish?'],['Три дні й три ночі (1:17 або 2:1, залежно від перекладу).','Three days and three nights (1:17, or 2:1 in some Bibles).']],[['Чим закінчується книга?','How does the book end?'],['Божим запитанням: чи не мав Він пожаліти Ніневію? (4:11)','With a question from God: should He not care about Nineveh? (4:11)']],[['Про що Ісус згадав, коли говорив про Йону?','What did Jesus speak of when He mentioned Jonah?'],['Про Свою смерть і воскресіння: три дні й три ночі (Матвія 12:40).','His own death and resurrection: three days and three nights (Matthew 12:40).']]],
- l:['https://eku279.github.io/chapters/#jonah-1',['Роздум на Йони 1','Devotional on Jonah 1']]},
+ l:['https://edisonwu.org/chapters/#jonah-1',['Роздум на Йони 1','Devotional on Jonah 1']]},
 
 /* ---------- 10 to 15 ---------- */
 {a:2,s:'ukr',m:35,t:['Факт чи думка?','Fact or opinion?'],
@@ -161,7 +161,7 @@ const LESSONS = [
  d:[['Прочитайте Луки 15:1–3. Хто слухає Ісуса і хто нарікає? Саме цим людям Він розповідає притчу.','Прочитайте 15:11–32. Випишіть, що робить кожен: молодший син, батько, старший син.','Порівняйте з двома попередніми притчами (вівця й монета). Що повторюється в кінці кожної?','Напишіть, що мав би зробити старший син далі. Ісус цього не розповів.'],
     ['Read Luke 15:1–3. Who is listening to Jesus, and who is grumbling? These are the people He tells the parable to.','Read 15:11–32. Write down what each one does: the younger son, the father, the older son.','Compare the two parables before it (the sheep and the coin). What is repeated at the end of each?','Write what the older son should do next. Jesus doesn’t tell us.']],
  q:[[['Чому нарікали фарисеї та книжники?','Why were the Pharisees and scribes grumbling?'],['Бо Ісус приймав грішників і їв з ними (15:2).','Because Jesus welcomed sinners and ate with them (15:2).']],[['Що зробив батько, коли побачив сина здалека?','What did the father do when he saw his son far off?'],['Зглянувся, побіг, обійняв і поцілував (15:20).','He felt compassion, ran, embraced him and kissed him (15:20).']],[['На кого схожий старший син?','Who is the older son like?'],['На тих, хто нарікав: він близько до дому, але не радіє милості.','The grumblers: he is close to home but takes no joy in mercy.']]],
- l:['https://eku279.github.io/chapters/#luke-15',['Роздум на Луки 15','Devotional on Luke 15']]},
+ l:['https://edisonwu.org/chapters/#luke-15',['Роздум на Луки 15','Devotional on Luke 15']]},
 
 /* ---------- 15 to 18 ---------- */
 {a:3,s:'ukr',m:45,t:['Теза, аргумент, приклад','Thesis, argument, example'],
@@ -206,13 +206,13 @@ const LESSONS = [
     ['Find five things in the advert: who the employer is, what the work is, where, the pay, and the kind of contract.','Ask in writing about anything missing before the first day of work.','Warning signs: they ask you to pay in advance, they ask for an SMS code or your card details, or they refuse a contract.','Write three questions for the employer and practise asking them aloud.']],
  q:[[['В оголошенні 20 000 грн до вирахування податків. Скільки прийде на картку, якщо забирають 18 % і 5 %?','An advert says 20,000 UAH before tax. How much reaches your card if 18% and 5% are taken?'],['15 400 грн: 20 000 − 3600 − 1000.','15,400 UAH: 20,000 − 3,600 − 1,000.']],[['«Надішли код, щоб ми оформили картку». Що робити?','"Send us the code so we can set up your card." What do you do?'],['Не надсилати й припинити розмову. Код потрібен лише тому, хто хоче дістатися до твоїх грошей.','Don’t send it, and end the conversation. Only someone after your money needs that code.']]],
  f:['Яків 5:4 каже, що Бог чує, коли робітникам не платять. А Колосян 3:23 закликає працювати щиро, як для Господа.','James 5:4 says God hears when workers are not paid. Colossians 3:23 calls us to work heartily, as for the Lord.'],
- l:['https://eku279.github.io/dorosle/',['Доросле життя: гроші, житло, робота','Adult life: money, housing, work']]},
+ l:['https://edisonwu.org/dorosle/',['Доросле життя: гроші, житло, робота','Adult life: money, housing, work']]},
 {a:3,s:'bib',m:45,t:['«Усе можу»: читаємо в контексті','"I can do all things": reading in context'],
  n:['Біблія, зошит','A Bible, an exercise book'],
  d:[['Прочитайте лише Филип’ян 4:13 і запишіть, що це могло б означати на футболці спортсмена.','Тепер прочитайте 4:10–13. Де Павло пише цього листа (1:13)? Чого він «навчився»?','Одним реченням перекажіть, що саме Павло може «в Тому, Хто зміцнює».','Знайдіть, де ця думка торкається вашого тижня: у нестачі чи в достатку?'],
     ['Read only Philippians 4:13 and write what it might mean on an athlete’s T-shirt.','Now read 4:10–13. Where is Paul writing from (1:13)? What has he "learned"?','In one sentence, say what Paul can do through Him who gives strength.','Find where this touches your own week: in need, or in plenty?']],
  q:[[['Про що Павло говорить у 4:11–12?','What is Paul talking about in 4:11–12?'],['Про вміння бути вдоволеним у голоді й у ситості, у нестачі й у достатку.','Being content in hunger and in fullness, in need and in plenty.']],[['Чи обіцяє 4:13 перемогу в будь-якій справі?','Does 4:13 promise success in everything?'],['Ні. Христос дає силу лишатися вірним і вдоволеним за будь-яких обставин.','No. Christ gives strength to stay faithful and content in any circumstances.']],[['Яке правило читання звідси видно?','What rule of reading does this show?'],['Спершу прочитай те, що стоїть до вірша й після нього.','First read what comes before and after the verse.']]],
- l:['https://eku279.github.io/workbook/',['Зошит: як читати уривок Біблії','Workbook: how to read a Bible passage']]}
+ l:['https://edisonwu.org/workbook/',['Зошит: як читати уривок Біблії','Workbook: how to read a Bible passage']]}
 ];
 
 /* Library: g = age groups it suits, u = address, t = name, d = what it gives */
@@ -225,14 +225,14 @@ const LIB = [
 {g:[2,3],s:'sci',u:'https://phet.colorado.edu/uk/',t:['PhET','PhET'],d:['Безкоштовні досліди на екрані: фізика, хімія, біологія, математика. Частина сторінок англійською.','Free experiments on screen: physics, chemistry, biology, maths.']},
 {g:[2,3],s:'ukr',u:'https://www.ukrlib.com.ua/',t:['УкрЛіб','UkrLib'],d:['Твори шкільної програми для 5–11 класів, біографії письменників, аудіокниги. Є реклама.','Set books for grades 5 to 11, writers’ biographies and audiobooks. In Ukrainian, with adverts.']},
 {g:[0,1],s:'eng',u:'https://learnenglishkids.britishcouncil.org/',t:['LearnEnglish Kids','LearnEnglish Kids'],d:['Пісні, історії, ігри та картки для друку від Британської Ради. Курси з учителем там платні.','Songs, stories, games and printable cards from the British Council. The courses with a teacher cost money.']},
-{g:[2,3],s:'eng',u:'https://eku279.github.io/english/',t:['Англійська від A0 до C2','English from A0 to C2'],d:['Курс цього сайту для тих, хто говорить українською. У кожному розділі є читання з Біблії.','This site’s course for Ukrainian speakers. Each unit has a Bible reading.']},
-{g:[2,3],s:'eng',u:'https://eku279.github.io/chinese/',t:['Китайська з нуля','Chinese from zero'],d:['Друга іноземна мова: курс цього сайту українською та англійською.','A second foreign language: this site’s course in Ukrainian and English.']},
+{g:[2,3],s:'eng',u:'https://edisonwu.org/english/',t:['Англійська від A0 до C2','English from A0 to C2'],d:['Курс цього сайту для тих, хто говорить українською. У кожному розділі є читання з Біблії.','This site’s course for Ukrainian speakers. Each unit has a Bible reading.']},
+{g:[2,3],s:'eng',u:'https://edisonwu.org/chinese/',t:['Китайська з нуля','Chinese from zero'],d:['Друга іноземна мова: курс цього сайту українською та англійською.','A second foreign language: this site’s course in Ukrainian and English.']},
 {g:[3],s:'all',u:'https://testportal.gov.ua/',t:['УЦОЯО','Testing centre (UCEQA)'],d:['Офіційний сайт вступних тестів: архів завдань минулих років і новини про НМТ.','The official site for entrance tests: an archive of past papers and news about the NMT. In Ukrainian.']},
-{g:[3],s:'lif',u:'https://eku279.github.io/napriam/',t:['Свій напрям','Find your direction'],d:['Допомога з вибором фаху: що змінює штучний інтелект у 15 галузях.','Help with choosing a field: what AI changes in 15 of them.']},
-{g:[0,1],s:'bib',u:'https://eku279.github.io/books/',t:['Книжки з малюнками за Біблією','Bible picture books'],d:['Безкоштовні книжки для читання вголос. Поки що англійською.','Free books for reading aloud, in English so far.']},
-{g:[1,2,3],s:'bib',u:'https://eku279.github.io/chapters/',t:['Біблія, розділ за розділом','The Bible, chapter by chapter'],d:['Короткий роздум на кожен розділ для щоденного читання.','A short devotional on every chapter for daily reading.']},
-{g:[2,3],s:'bib',u:'https://eku279.github.io/catechism/',t:['Два катехизми українською','Two catechisms in Ukrainian'],d:['Запитання й відповіді про основи віри для навчання напам’ять.','Questions and answers on the basics of the faith, to learn by heart.']},
-{g:[1,2],s:'bib',u:'https://eku279.github.io/games/',t:['Ігри','Games'],d:['Ігри зі словами для англійської та китайської, ігри за уривками Біблії.','Word games for English and Chinese, and games on Bible passages.']}
+{g:[3],s:'lif',u:'https://edisonwu.org/napriam/',t:['Свій напрям','Find your direction'],d:['Допомога з вибором фаху: що змінює штучний інтелект у 15 галузях.','Help with choosing a field: what AI changes in 15 of them.']},
+{g:[0,1],s:'bib',u:'https://edisonwu.org/books/',t:['Книжки з малюнками за Біблією','Bible picture books'],d:['Безкоштовні книжки для читання вголос. Поки що англійською.','Free books for reading aloud, in English so far.']},
+{g:[1,2,3],s:'bib',u:'https://edisonwu.org/chapters/',t:['Біблія, розділ за розділом','The Bible, chapter by chapter'],d:['Короткий роздум на кожен розділ для щоденного читання.','A short devotional on every chapter for daily reading.']},
+{g:[2,3],s:'bib',u:'https://edisonwu.org/catechism/',t:['Два катехизми українською','Two catechisms in Ukrainian'],d:['Запитання й відповіді про основи віри для навчання напам’ять.','Questions and answers on the basics of the faith, to learn by heart.']},
+{g:[1,2],s:'bib',u:'https://edisonwu.org/games/',t:['Ігри','Games'],d:['Ігри зі словами для англійської та китайської, ігри за уривками Біблії.','Word games for English and Chinese, and games on Bible passages.']}
 ];
 
 /* Week: every = daily blocks [subject, minutes]; days = Monday to Friday extras */

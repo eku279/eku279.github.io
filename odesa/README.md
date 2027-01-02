@@ -6,7 +6,7 @@ A guide for Chinese students coming to Odesa, Ukraine, to study music: what to t
 
 Довідник для китайських студентів, які їдуть до Одеси вивчати музику. Українська версія допоможе викладачам і працівникам міжнародних відділів перевірити зміст.
 
-**打开 / Open: https://eku279.github.io/odesa/** (English: https://eku279.github.io/odesa/?l=en · Українська: https://eku279.github.io/odesa/?l=uk)
+**打开 / Open: https://edisonwu.org/odesa/** (English: https://edisonwu.org/odesa/?l=en · Українська: https://edisonwu.org/odesa/?l=uk)
 
 > 中国驻乌克兰大使馆目前提醒中国公民暂勿来乌（2026年12月11日）。请先看指南的第一部分。
 >
@@ -18,13 +18,13 @@ A guide for Chinese students coming to Odesa, Ukraine, to study music: what to t
 
 The same page holds a second guide, for Ukrainians moving to Odesa from other regions: first days, IDP status, payments, housing, doctors, school, work, safety. In Ukrainian and English. Switch at the top of the page.
 
-**https://eku279.github.io/odesa/ua/** (English: https://eku279.github.io/odesa/?g=ua&l=en)
+**https://edisonwu.org/odesa/ua/** (English: https://edisonwu.org/odesa/?g=ua&l=en)
 
 ## Moving to Odesa
 
 The same page holds a third guide, for English speakers coming from abroad to live, work or volunteer: visas and permits, dual citizenship, the route, housing, money and tax, wartime safety, doctors, Ukrainian phrases. In English only. Switch at the top of the page. Written with Claude and reviewed by Gemini; no lawyer has checked it.
 
-**https://eku279.github.io/odesa/en/**
+**https://edisonwu.org/odesa/en/**
 
 ## 敖德萨停电指南 / Blackout basics
 
@@ -32,7 +32,7 @@ The same page holds a third guide, for English speakers coming from abroad to li
 
 A separate page in Chinese and English: the words in outage notices, how to read the schedule, what to do before, during and after a cut, and phrases to show. A draft; corrections are welcome.
 
-**https://eku279.github.io/odesa/power/** (English: https://eku279.github.io/odesa/power/?l=en)
+**https://edisonwu.org/odesa/power/** (English: https://edisonwu.org/odesa/power/?l=en)
 
 ## 叫救护车 / Calling an ambulance
 
@@ -40,7 +40,7 @@ A separate page in Chinese and English: the words in outage notices, how to read
 
 Tap who is ill and what happened, and the page gives Ukrainian to show someone or to read out on the phone, plus the questions a dispatcher asks. Made with AI (Claude); no doctor, dispatcher or native speaker has checked it yet. Corrections are welcome.
 
-**https://eku279.github.io/odesa/103/**
+**https://edisonwu.org/odesa/103/**
 
 ## 把押金要回来 / Get your deposit back
 
@@ -48,7 +48,7 @@ Tap who is ill and what happened, and the page gives Ukrainian to show someone o
 
 What to do before moving out, with dates; Ukrainian messages to send the landlord; answers to common excuses; a deposit receipt and a handover record; what still works from abroad. Made with AI (Claude); no lawyer or native speaker has checked it, and it isn't legal advice. Corrections are welcome.
 
-**https://eku279.github.io/odesa/deposit/**
+**https://edisonwu.org/odesa/deposit/**
 
 ## 内容 / Contents
 

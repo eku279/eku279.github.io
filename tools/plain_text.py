@@ -40,7 +40,7 @@ def doctrines(page):
     data = json.JSONDecoder().raw_decode(page[page.index("const G=") + 8:])[0]
     uk, en = page[page.index("\nuk:{title:"):page.index("\nen:{title:")], page[page.index("\nen:{title:"):]
     keys = {k: re.search(r"\b%s:\['(.*?)'" % k, uk[uk.index("keys:{"):])[1] for k in ("all", "prot", "ref", "diff")}
-    foot = lambda part: re.search(r"foot:`(.*?)`", part, re.S)[1].replace("${SITE}", "https://eku279.github.io").replace("\n", "")
+    foot = lambda part: re.search(r"foot:`(.*?)`", part, re.S)[1].replace("${SITE}", "https://edisonwu.org").replace("\n", "")
     out = [tag("h1", label(uk, "title")), tag("p", label(uk, "lead")), tag("p", label(uk, "draft"))]
     for g in data:
         out += [tag("h2", g["uk"][0]), tag("p", g["uk"][1])]

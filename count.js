@@ -3,7 +3,7 @@
    What is sent: the address of the page (never what stands after # or ?, so not what someone picked or searched; for a topic such as grief only /topics/), and "poster" if it was opened from a printed QR code.
    Like every request, it also shows the counter the visitor's internet address and browser. GoatCounter says it doesn't store internet addresses: goatcounter.com/help/privacy
    Not counted: /rezume/, /dokazy/ and /dopomoha/ (they promise to send nothing and don't load next.js), the pages in SKIP, people whose browser asks not to be tracked,
-   and any browser where eku279.github.io/#nocount was opened once (#count undoes it). */
+   and any browser where edisonwu.org/#nocount was opened once (#count undoes it). */
 {
 const CODE = 'edi2730';
 const SKIP = ['/rezume/', '/dokazy/', '/dopomoha/', '/istoria/', '/vilni/', '/vira/', '/games/bible/', '/games/road/', '/games/stories/', '/games/christiana/', '/games/paul/', '/games/timeline/', '/games/promise/', '/games/catechism/'];   // from /istoria/ on: these tell people that nothing is sent
@@ -15,7 +15,7 @@ try {
   if (location.hash === '#count') localStorage.removeItem('no-count');
   off = !!localStorage.getItem('no-count');
 } catch {}
-if (CODE && location.hostname === 'eku279.github.io' && !SKIP.some(p => path.startsWith(p)) && !off && !navigator.webdriver && !navigator.globalPrivacyControl && navigator.doNotTrack !== '1') {
+if (CODE && location.hostname === 'edisonwu.org' && !SKIP.some(p => path.startsWith(p)) && !off && !navigator.webdriver && !navigator.globalPrivacyControl && navigator.doNotTrack !== '1') {
   const poster = new URLSearchParams(location.search).has('qr');
   const dot = new Image();
   dot.referrerPolicy = 'no-referrer';

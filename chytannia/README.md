@@ -1,6 +1,6 @@
 # Вчитайся · Read closely
 
-https://eku279.github.io/chytannia/
+https://edisonwu.org/chytannia/
 
 A free reading trainer for Ukrainian teenagers, in Ukrainian only. Six short texts on three levels, five questions each. After a first mistake the reader sees which paragraph to reread; after the second try the page explains the answer and highlights the words that prove it. The result counts first tries and shows three skills: find, understand, evaluate.
 

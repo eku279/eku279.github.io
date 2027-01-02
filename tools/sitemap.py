@@ -11,7 +11,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-HOME = "https://eku279.github.io/"
+HOME = "https://edisonwu.org/"
 
 
 def address(page):

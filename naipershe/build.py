@@ -11,7 +11,7 @@ import html
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-URL = "https://eku279.github.io/naipershe/"
+URL = "https://edisonwu.org/naipershe/"
 TITLE = ("Найперше", "Of first importance")
 DESC = ("Чи звучить Євангелія у ваших проповідях? Для пасторів і проповідників: як вона зникає, перевірка трьох останніх проповідей і план на чотири неділі",
         "Is the gospel in your preaching? For pastors and preachers: four ways it goes missing, a check of your last three sermons and a plan for four Sundays")

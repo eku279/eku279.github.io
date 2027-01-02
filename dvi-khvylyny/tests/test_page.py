@@ -14,7 +14,7 @@ import zxingcpp
 
 ROOT = Path(__file__).resolve().parents[2]
 SHOTS = Path(sys.argv[1]) if len(sys.argv) == 2 else None
-BASE = 'https://eku279.github.io/'
+BASE = 'https://edisonwu.org/'
 TALKS = {
     'war': ('Якщо Бог є, чому йде війна?', 'If there is a God, why is there a war?'),
     'proof': ('Наука все пояснила. Де докази, що Бог є?', 'Science has explained everything. Where is the proof of God?'),

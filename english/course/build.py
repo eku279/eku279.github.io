@@ -15,7 +15,7 @@ import en_texts
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
-SITE, HOME = "https://eku279.github.io", "/english/"
+SITE, HOME = "https://edisonwu.org", "/english/"
 LANG = "uk"
 ERR = []
 if __name__ == "__main__":   # when everything is written: the story shelf and the links to it
@@ -230,7 +230,7 @@ def page(path, title, desc, body, level="", data=None):
 <header class="top"><a class="brand" href="{up}index.html">⟦Англійська¦English⟧ A0–C2</a>
 <nav><a href="{up}index.html#levels">⟦Рівні¦Levels⟧</a><a href="{up}words.html">⟦Слова¦Words⟧</a><a href="{up}games.html">⟦Ігри¦Games⟧</a><a class="twin" href="{other}" lang="{to}" hreflang="{to}">⟦English¦Українська⟧</a></nav></header>
 <main id="main">{body}</main>
-<footer class="foot"><p>⟦Безкоштовний відкритий курс Едісона Ву.¦A free, open course by Edison Wu.⟧ <a href="https://eku279.github.io/">⟦Інші безкоштовні сторінки¦Other free pages⟧</a>. <a href="https://github.com/eku279/eku279.github.io/tree/main/english">⟦Код і тексти на GitHub¦Code and texts on GitHub⟧</a></p>
+<footer class="foot"><p>⟦Безкоштовний відкритий курс Едісона Ву.¦A free, open course by Edison Wu.⟧ <a href="https://edisonwu.org/">⟦Інші безкоштовні сторінки¦Other free pages⟧</a>. <a href="https://github.com/eku279/eku279.github.io/tree/main/english">⟦Код і тексти на GitHub¦Code and texts on GitHub⟧</a></p>
 <p>⟦Уроки написано за допомогою ШІ, тож помилки можливі. Якщо помітиш, напиши в¦The lessons were written with the help of AI, so mistakes are possible. If you notice one, write on⟧ <a href="https://www.instagram.com/edi2730/">Instagram @edi2730</a>.</p></footer>
 {d}<script src="{css}app.js"></script>{nxt}</body></html>
 """

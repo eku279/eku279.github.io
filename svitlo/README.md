@@ -1,6 +1,6 @@
 # План церкви на випадок відключення світла · A blackout plan for your church
 
-https://eku279.github.io/svitlo/
+https://edisonwu.org/svitlo/
 
 A free page for churches in Ukraine, in Ukrainian with an English switch. A pastor ticks what the church has (lamps, power station, generator, Starlink), and the page builds a plan to print or copy: the day before, the first five minutes, the service without power, what to power first, who does what, messages to send, and what is missing.
 

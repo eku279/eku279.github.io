@@ -1,9 +1,9 @@
 # Англійська A0–C2
 
 Безкоштовний курс англійської для тих, хто говорить українською: граматика, слова, вимова, діалоги, читання, письмо й тести.
-Сайт: https://eku279.github.io/english/
+Сайт: https://edisonwu.org/english/
 
-*A free English course for Ukrainian speakers, from the alphabet to C2. American English with British notes. The same course with the explanations in English: https://eku279.github.io/english/en/. There, words, examples and dialogues still have their Ukrainian translation.*
+*A free English course for Ukrainian speakers, from the alphabet to C2. American English with British notes. The same course with the explanations in English: https://edisonwu.org/english/en/. There, words, examples and dialogues still have their Ukrainian translation.*
 
 | Level | Lessons | Status |
 |---|---|---|

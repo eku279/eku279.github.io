@@ -15,7 +15,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LIBRARY = "https://eku279.github.io/reformed-library/library.json"
+LIBRARY = "https://edisonwu.org/reformed-library/library.json"
 JOHN = 43
 SONG = re.compile(r"(.+) \((?:[1-3] )?[A-Z][A-Za-z ]+ \d+\)")   # the song videos are the Shorts titled "Until the Rain (2 Samuel 21)": a whole chapter, no verses
 
