@@ -6,7 +6,7 @@
    and any browser where eku279.github.io/#nocount was opened once (#count undoes it). */
 {
 const CODE = 'edi2730';
-const SKIP = ['/rezume/', '/dokazy/', '/dopomoha/', '/istoria/', '/vilni/', '/games/bible/', '/games/road/', '/games/stories/', '/games/christiana/', '/games/paul/', '/games/timeline/', '/games/promise/', '/games/catechism/'];   // from /istoria/ on: these tell people that nothing is sent
+const SKIP = ['/rezume/', '/dokazy/', '/dopomoha/', '/istoria/', '/vilni/', '/vira/', '/games/bible/', '/games/road/', '/games/stories/', '/games/christiana/', '/games/paul/', '/games/timeline/', '/games/promise/', '/games/catechism/'];   // from /istoria/ on: these tell people that nothing is sent
 const QUIET = /^\/topics\/(anger|darkness|death|doubt|family-faith|fear|forgiving|grief|guilt|loneliness|marriage|sin|suffering|temptation|war)\//;   // these say something about the reader: counted together, as /topics/
 const path = location.pathname.replace(/index\.html$/, '').replace(QUIET, '/topics/');
 let off = false;

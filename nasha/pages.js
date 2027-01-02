@@ -17,6 +17,7 @@ window.SHELF = [
     ['tu', '/tulip/', '#8a5a12', '#fff0c4', 'Чи спасіння повністю від благодаті?', 'Is salvation all of grace?', 'Благодать від початку до кінця', 'Grace from first to last', 'П’ять пунктів кальвінізму й 32 складні вірші', 'The five points of Calvinism and 32 disputed verses']]],
   [['Коли важко', 'When life is hard'], [
     ['ko', '/koly/', '#96394a', '#f7d8bf', 'Важко на душі?', 'Heavy heart?', 'Коли болить', 'When it hurts', 'Втрата, самотність, безсоння, страх: прості поради й слова молитви', 'Loss, loneliness, sleepless nights and fear: simple advice and words to pray'],
+    ['wf', '/vira/', '#0f3342', '#f3e3b8', 'Важко вірити?', 'Is it hard to believe?', 'Коли віра хитається', 'When faith wavers', 'Вісім причин, для кожної уривок, молитва й один крок', 'Eight reasons, each with a passage, a prayer and one step'],
     ['co', '/counsel/', '#365a8c', '#ffe6b0', 'Гнів, тривога, провина?', 'Anger, worry, guilt?', 'Одягнути нове', 'Put on the new', '27 коротких біблійних уроків', '27 short Bible lessons'],
     ['vi', '/vilni/', '#1f5a6e', '#ffd9a0', 'Не можеш зупинитися?', 'Can’t stop?', 'Справді вільні', 'Free indeed', 'Залежність: кроки на важку хвилину, план і допомога рідним', 'Addiction: steps for a hard minute, a plan and help for families'],
     ['dy', '/dytyna/', '#5b5a9c', '#ffe3b8', 'Поруч сумує дитина?', 'Is a child near you grieving?', 'Коли дитина сумує', 'When a child grieves', 'Для батьків і вчителів недільної школи', 'For parents and Sunday school teachers']]],

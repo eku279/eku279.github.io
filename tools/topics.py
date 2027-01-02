@@ -40,7 +40,7 @@ T = {
 SECTION = {"lesson": "learn", "study": "learn", "counsel": "learn", "practice": "learn", "talk": "ask", "answer": "ask", "tulip": "ask", "start": "ask", "grief": "help", "game": "play"}
 LABEL = {"lesson": ("Рости у Христі", "Growing in Christ"), "study": ("Рости у Христі", "Growing in Christ"), "counsel": ("Одягнути нове", "Put on the new"), "practice": ("Як вивчати Біблію", "How to study the Bible"),
          "talk": ("Розмова на кухні", "Kitchen Talk"), "answer": ("Готові відповісти", "Ready to answer"), "tulip": ("Благодать від початку до кінця", "Grace from first to last"), "grief": ("Коли болить", "When it hurts")}
-LEARN, ASK = {"/start/", "/workbook/", "/line/", "/udvoh/", "/books/", "/dary/", "/vilni/"}, {"/pytannia/", "/apologetics/", "/rodyna/"}
+LEARN, ASK = {"/start/", "/workbook/", "/line/", "/udvoh/", "/books/", "/dary/", "/vilni/", "/vira/"}, {"/pytannia/", "/apologetics/", "/rodyna/"}
 # One line under the name of a whole page; the names themselves come from next.js.
 PAGE = {
     "/start/": ("Короткі шляхи для тих, хто вперше відкриває Біблію", "Short paths for people who are new to the Bible"),
@@ -49,6 +49,7 @@ PAGE = {
     "/udvoh/": ("Дванадцять зустрічей для нового й зрілого вірянина", "Twelve meetings for a new believer and a mature one"),
     "/dary/": ("З чого почати служити й як розпізнати свій дар", "Where to start serving, and how to recognize your gift"),
     "/vilni/": ("Що робити, коли тягне, як кинути безпечно і як допомогти близькій людині", "What to do when the pull comes, how to quit safely and how to help someone you love"),
+    "/vira/": ("Вісім причин, чому віра слабшає: уривок, молитва й один крок", "Eight reasons faith grows weak: a passage, a prayer and one step"),
     "/today/": ("Уривок і молитви на кожен день", "A passage and prayers for each day"),
     "/dvi-khvylyny/": ("Картки на телефоні, щоб почати розмову про віру", "Cards on your phone for starting a conversation about faith"),
     "/istoria/": ("П’ять запитань, щоб розповісти свою історію", "Five questions to help you tell your story"),
