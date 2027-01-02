@@ -80,6 +80,7 @@ PAGE = {
     "/klub/": ("Шість занять, щоб допомагати дітям з уроками", "Six sessions for a homework club"),
     "/chytannia/": ("Тренажер читання для підлітків", "Reading practice for teenagers"),
     "/naipershe/": ("Для проповідників: чи звучить Євангелія, перевірка трьох проповідей і план на чотири неділі", "For preachers: whether the gospel is heard, a check of three sermons and a plan for four Sundays"),
+    "/pidtrymka/": ("Для місіонерів: як знайти людей, які молитимуться й підтримуватимуть служіння", "For missionaries: how to find people who will pray for the work and support it"),
     "/arminianism/": ("Як погляд на благодать змінює проповідь, молитву й опіку про людей", "How a view of grace changes preaching, prayer and care for people"),
     "/church/": ("Готові запити до ШІ для уроку чи оголошення", "Ready-made AI prompts for a lesson or an announcement"),
     "/interpreter/": ("Вірші й церковні слова двома мовами", "Verses and church words in two languages"),

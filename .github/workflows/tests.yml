@@ -54,6 +54,9 @@ jobs:
       - name: Residence permit
         if: ${{ !cancelled() }}
         run: /tmp/venv/bin/python posvidka/tests/test_page.py
+      - name: Support for missionaries
+        if: ${{ !cancelled() }}
+        run: /tmp/venv/bin/python pidtrymka/tests/test_page.py
       - name: A slow or broken connection, the keyboard, and what leaves the browser
         if: ${{ !cancelled() }}
         run: /tmp/venv/bin/python tools/test_pages.py

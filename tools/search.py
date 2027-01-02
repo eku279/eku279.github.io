@@ -55,6 +55,7 @@ WORDS = {
     "/napriam/": "професія ші штучний інтелект кар’єра спеціальність ai career profession job future",
     "/dorosle/": "студент гуртожиток бюджет оренда договір student dorm budget rent contract adulting",
     "/naipershe/": "пастор проповідник проповідь євангелія моралізм процвітання перевірка проповіді pastor preacher sermon gospel preaching moralism prosperity check",
+    "/pidtrymka/": "місіонер місіонерка підтримка фінансова збір коштів пожертви фандрейзинг бюджет спонсор лист до церкви податки missionary support raising fundraising donors budget letters taxes pidtrymka",
     "/church/": "ші штучний інтелект chatgpt промпт запит церква ai prompt church pastor",
     "/glossary/": "словник слово переклад термін glossary dictionary word translation term",
     "/interpreter/": "перекладач проповідь переклад interpreter translate sermon",
